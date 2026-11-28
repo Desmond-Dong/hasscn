@@ -46,6 +46,10 @@ features:
     details: 汇总 Music Assistant 汉化文档与配置教程，快速搭建本地智能音乐系统。
     icon: 🎧
     link: /music-assistant/
+  - title: 🔊 Sendspin
+    details: 了解 Open Home Foundation 开源的多房间同步音频协议，让全屋音箱播放同一首歌。
+    icon: 🔊
+    link: /sendspin
   - title: 🔧 ESPHome
     details: 整理 ESPHome 中文教程与设备示例，帮助你低成本接入更多智能硬件。
     icon: 📟
