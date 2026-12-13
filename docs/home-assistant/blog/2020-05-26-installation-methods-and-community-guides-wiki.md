@@ -1,74 +1,75 @@
 ---
-title: 安装 Methods & Community Guides Wiki
-description: '我们最近曾宣布，打算弃用通用版 Home Assistant 安装器。后来我们发现，这种安装方式比预期中更受欢迎，因此暂时搁置了这个计划。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: 安装方法与社区指南 Wiki
+description: 概述我们将如何改进文档。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 安装 Methods & Community Guides Wiki
 
-我们最近曾宣布，打算弃用通用版 Home Assistant 安装器。后来我们发现，这种安装方式比预期中更受欢迎，因此暂时搁置了这个计划。
+# 安装方法与社区指南 Wiki
 
-针对这次公告，社区反馈中还提到：推荐安装方式的文档并不够完善，而且 home-assistant.io 上还存在许多其他安装指南，让人容易混淆。其中有些写得很好，有些则已经过时、不再准确，甚至内容缺失。
+我们最近宣布希望弃用通用的 Home Assistant 安装程序。我们发现这种安装方法比预期的更受欢迎，因此我们暂停了该计划。
 
-今天我想稍微退一步，从整体角度重新梳理安装方式：作为一个项目，我们究竟支持哪些安装方式？而“支持”又具体意味着什么？
+对我们公告的反馈还包括：首选的安装方法文档不完善，而且令人困惑，因为 home-assistant.io 上还有许多其他安装指南，有些很棒，有些已过时、不再正确，甚至缺失。
 
-## 文档现状
+今天我想退一步，从整体上审视各种安装方法。作为项目，我们支持哪些安装方法？"支持"又意味着什么。
 
-如果你看看我们目前的文档，就会发现内容有些分散。你可以在 Docker、虚拟机、NAS，或者各种 Linux 发行版上安装 Home Assistant。
+## 文档的现状
 
-之所以会有这么多指南，是因为从 Home Assistant 网站建立之初，我们就一直欢迎社区提交各种贡献，让 Home Assistant 能运行在尽可能多的平台上。平台越多越好！
+如果你查看我们的文档，会发现它杂乱无章。可以安装在 Docker 中、虚拟机中、NAS 上，或者众多 Linux 发行版之一上。
 
-但软件世界里没有什么是一成不变的。所有软件都会更新，以修复 Bug、堵住安全漏洞、提升性能，或者加入新功能。一个软件项目必须持续演进，否则就会停留在不安全的状态里。
+我们之所以有这么多指南，是因为自 Home Assistant 网站创建以来，我们一直乐于接受每一个让 Home Assistant 在任何平台上运行的贡献。多多益善！
 
-随着 Home Assistant 不断成长和演进，一些安装指南逐渐过时，甚至已经无法使用。很多时候，只有当用户提交问题反馈时，我们才知道某篇指南坏掉了。可一旦出了问题，如果联系不到最初的贡献者，我们往往也不知道该如何修复。
+然而，软件从来都不是一成不变的。所有软件都会通过更新来修复错误、修复安全漏洞、提升性能或添加新功能。作为一个软件应用，你需要随之成长，否则你就会被困在一个不安全的系统上。
 
-这确实会令人沮丧。官网上的任何一篇指南，都应该能帮助用户搭建出一个可用的系统，而且不仅今天能用，明天也应该能继续用。在这件事上，我们做得还不够好，我想为此道歉。
+因此，随着 Home Assistant 的成长和演进，其中一些安装指南已经过时并停止工作。甚至直到用户提出问题，我们才知道它坏了。而当他们提出时，除非能联系到原始贡献者，否则我们也不知道如何修复。
 
-## “官方支持的安装方式”定义
+这可能令人沮丧。我们官方网站上的任何指南都应该能引导你搭建一个可用的系统。一个不仅今天可用、明天也可用的系统。在这方面我们做得不好，对此我想道歉。
 
-今天，我们正式引入“官方支持”和“社区支持”这两种分类。在 Home Assistant 的语境下，所谓“官方支持的安装方式”指的是：
+## "官方支持的安装方法"的定义
 
-_“一种由 Home Assistant 项目官方支持的安装与运行方式。这意味着该安装方式会在官方文档中得到记录并经过测试。使用这种受支持的方式运行 Home Assistant，能够在现在和未来都提供最佳的用户体验。”_
+今天我们引入了"官方支持"与"社区支持"之间的分类。在 Home Assistant 语境中，官方支持的安装方法意味着：
 
-Home Assistant 团队不会阻止你使用非官方方式来运行 Home Assistant。但如果你在此过程中遇到问题，我们无法提供支持。对于提升社区支持方式兼容性的贡献，我们依然欢迎；前提是这些改动不能影响官方支持方式，不能引入大量特殊分支代码，也不能给 Home Assistant 开发团队带来明显的长期维护负担。
+_"一种由 Home Assistant 项目官方支持的安装和运行 Home Assistant 的方式。这意味着该安装方法已在官方文档中经过测试并记录在案。使用这种受支持的方法运行 Home Assistant，无论现在还是将来，都能带来最佳的用户体验。"_
 
-## 受支持的安装方式
+Home Assistant 团队不会阻止你使用非官方方法运行 Home Assistant。但是，我们无法帮助你解决遇到的问题。我们欢迎那些能提升与社区支持方法兼容性的贡献，前提是它们不影响官方支持的方法，不会添加大量代码例外，也不会给 Home Assistant 开发团队带来未来的维护负担。
 
-目前官方支持以下四种安装方式：
+## 受支持的安装方法
+
+以下是四种官方支持的安装方法：
 
   - **Home Assistant**<br>
-    Full 安装 of our all-inclusive home 自动化 system. Best in class home 自动化 is complemented with a UI for configuring your system, making 备份 and safe updates with automatic rollback.
+    完整安装我们的一体化智能家居自动化系统。一流的家居自动化还配备了一个用于配置系统、进行备份以及带自动回滚的安全更新的用户界面。
 
-    This method was previously known as “Hass.io”, and includes our Operating System (HassOS), the Supervisor, and 插件. It can be run on various single-board computers or in a virtual machine.
+    这种方法以前称为"Hass.io"，包括我们的操作系统（HassOS）、Supervisor 和附加组件。它可以运行在各种单板计算机或虚拟机上。
 
-  - **Home Assistant 容器**<br>
-    Run just the Home Assistant 核心 application on a native OCI compatible containerization system (like Docker). It does not provide the full Supervisor experience, and thus does not provide the Supervisor 面板 and 插件.
+  - **Home Assistant Container**<br>
+    在原生的 OCI 兼容容器化系统（如 Docker）上仅运行 Home Assistant Core 应用程序。它不提供完整的 Supervisor 体验，因此不提供 Supervisor 面板和附加组件。
 
-    This method has a new name, and was previously known as “Home Assistant 核心 on Docker”.
+    这种方法有了一个新名称，以前称为"Home Assistant Core on Docker"。
 
-  - **Home Assistant 受监管模式**<br>
-    The full Home Assistant experience on a regular Linux operating system. This method was previously known as “Hass.io on generic Linux”, 已安装 on top of, e.g., Debian.
+  - **Home Assistant Supervised**<br>
+    在常规 Linux 操作系统上获得完整的 Home Assistant 体验。这种方法以前称为"Hass.io on generic Linux"，安装在例如 Debian 之上。
 
-  - **Home Assistant 核心**<br>
-    Run the Home Assistant 核心 application directly on Python. It does not provide the full Supervisor experience, and thus does not provide the Supervisor 面板 and 插件.
+  - **Home Assistant Core**<br>
+    直接在 Python 上运行 Home Assistant Core 应用程序。它不提供完整的 Supervisor 体验，因此不提供 Supervisor 面板和附加组件。
 
-如你所见，Home Assistant 受监管模式不会被取消。
+如你所见，Home Assistant Supervised 方法将继续存在。
 
-不过，上述各项方式目前还缺少一些更细化的说明，比如受监管模式支持哪些操作系统，或者完整 Home Assistant 安装支持哪些硬件。我们希望很快补上这些细节。
+上面列出的每种方法还缺少具体细节，例如 Supervised 安装支持的操作系统，或完整 Home Assistant 安装支持的硬件。我们希望尽快提供这些细节。
 
-## Community Guides Wiki
+## 社区指南 Wiki
 
-Home Assistant 是一个开源项目，因此即使某种用法不在官方支持范围内，你依然可以按自己的方式使用它。我们欢迎这些替代性方案，也已经为社区建立了一个空间，方便大家提供、分享并共同维护额外文档。
+Home Assistant 是一个开源项目，你可以以任何你想要的方式使用它，即使它不受 Home Assistant 团队的官方支持。我们欢迎这些替代性的尝试，并为我们的社区创建了一个提供、分享和共同维护额外文档的场所。
 
-我们在论坛中新增了一个名为 “[Community Guides]” 的分区。每篇帖子都会自动转成 wiki 文章，方便其他成员一起维护，也可以直接在文章下方展开讨论。这个分区不仅适用于安装方式，也适用于任何指南、操作说明或教程。
+我们在论坛中新增了一个名为"[Community Guides]"的版块。每个帖子都会自动变成一篇 wiki 文章，其他成员可以帮助维护，并可以在文章下方直接讨论。这个版块不仅限于安装方法，而是任何指南、操作方法或教程。
 
-我们已经把若干原本位于官方文档中的指南迁移到了社区指南中。这些内容原本就被标记为“社区提供”，或者只面向非常特定的使用场景。
+我们已经将几篇指南从官方文档迁移到社区指南中。这些指南之前已被标记为"社区提供"的指南，或者是针对极其特定的配置环境。
 
-## 最后想说
+## 结语
 
-今天这篇博文，一方面是想更清楚地说明我们对受监管模式安装的立场；另一方面，也想补充说明我们当前正在面对的问题，以及正在推进的解决方案。清理并重新组织官方文档，是这项工作的第一步，而且非常重要。
+今天的博客文章是为了澄清我们对 Supervised 安装的立场，同时也为我们目前正在解决的问题和解决方案提供更多背景信息。清理和整理我们的官方文档是这一过程中的重要第一步。
 
-考虑到我们还没有把每种安装方式的具体细节全部整理完，你可能仍然会担心：自己当前的安装方案以后是否还会继续被支持。这些细节说明很快就会补充出来。我们无意阻止 Home Assistant 继续运行在社区支持的方式之上。
+意识到我们尚未完成每种安装方法的具体细节，你可能仍然想知道你的配置环境今后是否会受到支持。这些细节预计很快会公布。我们无意阻止 Home Assistant 在社区支持的方法下运行。
 
-感谢热情的社区成员积极发声并提供反馈。我们会在不久之后分享更具体的细节，敬请关注。
+感谢充满热情的社区，你们发声并对此提供了反馈。我们将在不久的将来分享更多具体细节，敬请期待。
 
 Paulus
 

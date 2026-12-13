@@ -1,94 +1,85 @@
 ---
 title: Emulated Hue
-description: '请注意，对于新的 Google Home 用户来说，emulatedhue 已不再可用。如果您以前没有配置过并成功使用它，请改用 Google Assistant(/home-assistant/integrations/googleassistant/) 集成或 Nabu Casa。'
-ha_category:
-  - Hub
 ha_release: 0.27
-ha_iot_class: Local Push
-ha_quality_scale: internal
 ha_domain: emulated_hue
-ha_integration_type: integration
-ha_codeowners:
-  - '@bdraco'
-  - '@Tho85'
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Other ecosystems
+ha_iot_class: Local Push
+ha_quality_scale: internal
+ha_codeowners:
+  - @bdraco
+  - @Tho85
+description: 在 Home Assistant 中模拟 Hue Bridge 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Emulated Hue
 
 :::warning
-请注意，对于新的 **Google Home** 用户来说，`emulated_hue` 已不再可用。如果您以前没有配置过并成功使用它，请改用 [Google Assistant](/home-assistant/integrations/google_assistant/) 集成或 [Nabu Casa cloud](/home-assistant/integrations/cloud) 集成。
-
-
+请注意，对于 **Google Home** 的新用户，`emulated_hue` 已无法使用。如果您之前没有设置并使其正常工作，请使用 [Google Home](/home-assistant/integrations/google_assistant/) 集成或 [Home Assistant Link](/home-assistant/integrations/cloud/) 集成。
 :::
-**Emulated Hue** 集成提供一个完全由软件实现的虚拟 [Philips Hue](https://www.philips-hue.com) 网桥，让支持 Hue API 的服务可以与 Home Assistant 实体交互。此功能的主要用途是让 Home Assistant 能在除了配置修改外无需额外成本的情况下，与 Amazon Echo 或 Google Home 协同工作。
 
-这个虚拟网桥可以打开或关闭实体，也可以调整可调光灯的亮度。媒体播放器的音量级别也可以作为亮度来控制。
+**Emulated Hue** 集成 提供一个虚拟的 [Philips Hue](https://www.philips-hue.com) 桥接器，完全由软件实现，允许支持 Hue API 的服务与 Home Assistant 实体（entity）交互。此功能的主要用途是让 Home Assistant 无需配置更改之外的成本即可与 Amazon Echo 或 Google Home 配合使用。
+虚拟桥接器可以打开/关闭实体，或调节可调光灯的亮度。媒体播放器的音量可以作为亮度来控制。
 
 :::important
-Philips Hue 灯具仍然需要物理 Hue Bridge 才能工作，这个虚拟网桥并不能取代物理网桥。它的作用是让 Home Assistant 能把非 Philips Hue 设备以 Philips Hue 设备的形式呈现给 Amazon Echo，从而让 Amazon Echo 通过内建支持来控制它们。
-
+Philips Hue 灯具需要物理 Hue Bridge 才能工作——此虚拟桥接器无法替代物理桥接器。它只是让 Home Assistant 能够将非 Philips Hue 设备以 Philips Hue 设备的形式呈现给 Amazon Echo，Amazon Echo 可通过内置支持对其进行控制。
 :::
+
 :::tip
-建议为运行 Home Assistant 的计算机分配一个静态 IP 地址。这是因为 Amazon Echo 通过 IP 地址发现设备，如果 IP 发生变化，Echo 将无法继续控制这些设备。通常最简单的做法是在路由器中进行设置，详情请参阅您的路由器说明书。
-
+建议为运行 Home Assistant 的计算机分配静态 IP 地址。这是因为 Amazon Echo 通过 IP 地址发现设备，如果 IP 发生变化，Echo 将无法控制它。最简单的方法是在路由器中设置，详情请参阅路由器手册。
 :::
+
 :::note
-Google Home 和 Alexa 都会使用它们最初设置时绑定的设备与 `emulated_hue` 通信。换句话说，如果您删除或更换了这个设备，`emulated_hue` 也会失效。若要恢复 `emulated_hue` 功能，请先备份 `config/.storage/emulated_hue.ids` 文件，删除原文件，然后重启您的 Home Assistant 实例。
+Google Home 和 Alexa 都使用最初设置时的设备与 `emulated_hue` 通信。换句话说：如果您移除/更换此设备，也会破坏 `emulated_hue`。要恢复 `emulated_hue` 功能，请备份 `config/.storage/emulated_hue.ids` 文件，删除原文件并重启您的 Home Assistant 实例。
 
-如果您新增了 Alexa 设备，或者升级到了较新的 Alexa 设备后发现无法找到设备，您必须将 `listen_port` 改为 `80`。如果 Alexa 返回 "value is out of range for device..."，说明在发现过程中开关被自动当成灯具添加了。请在 Alexa 应用中移除这些设备，在 Home Assistant 中打开所有开关，然后在 Alexa 应用中前往 "Add New Device"，选择 "Switch"，再选择 "other"，以正确添加它们。
-
-
+如果您添加或升级到较新的 Alexa 设备后找不到设备，必须将 listen_port 改为 80。如果 Alexa 回复 "value is out of range for device..."，表示开关在发现过程中被自动添加为灯。请在 Alexa 应用中移除每个设备。在 Home Assistant 中打开所有开关。在 Alexa 应用中进入"添加新设备"，选择"开关"，然后选择"其他"以正确添加它们。
 :::
+
 :::note
-[Sleep Cycle](https://www.sleepcycle.com) 和 [Sleep as Android](https://sleep.urbandroid.org) 这类智能闹钟应用可以通过 emulated_hue 打开和关闭实体。Sleep Cycle 仅在 iOS 应用中实现了这一功能，详情请参阅 [Sleep Cycle support](https://support.sleepcycle.com/hc/articles/207670385-Does-Sleep-Cycle-integrates-with-Phillips-Hue-)。该应用需要与 Google Home 相同的配置方式；如果在配置中将类型定义为 Alexa，则无法使用。
-
-
+[Sleep Cycle](https://www.sleepcycle.com) 和 [Sleep as Android](https://sleep.urbandroid.org)：智能闹钟应用可以使用 emulated_hue 来打开和关闭实体。Sleep Cycle 仅在 iOS 应用中实现了此功能，参见 [Sleep Cycle support](https://support.sleepcycle.com/hc/articles/207670385-Does-Sleep-Cycle-integrates-with-Phillips-Hue- )。该应用需要与 Google Home 相同的配置，如果配置中将类型定义为 Alexa 则无法工作。
 :::
+
 :::note
-Logitech Harmony 遥控器无法通过 Android 和 iOS 移动应用连接到这个模拟器，因为它们要求按下集线器上的实体按钮。您必须使用原装线缆配合 [MyHarmony 桌面软件](https://support.myharmony.com/download) 进行连接，然后选择 "Scan for Devices"。
-
-
+Logitech Harmony 遥控器无法通过 Android 和 iOS 移动应用连接到此模拟器，因为它们需要按下集线器上的物理按钮。必须使用 [MyHarmony 桌面软件](https://support.myharmony.com/download) 并使用原装线缆进行连接，然后"扫描设备"。
 :::
+
 ### 配置
 
-要启用模拟 Hue 网桥，请将以下任一配置添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用模拟的 Hue 桥接器，请在您的 `configuration.yaml` 文件中添加以下配置之一。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Google Home example configuration.yaml entry
 emulated_hue:
   listen_port: 80
-  # Google Home 无法在其他端口上工作。
+  # Google Home does not work on different ports.
 ```
 
 ```yaml
 # Amazon Echo example configuration.yaml entry
 emulated_hue:
   listen_port: 80
-  # Amazon Echo/Alexa 已无法在其他端口上工作。在 Alexa 应用中搜索 "Philips Hue Bridge V1 (round)" 以发现设备。
+  # Amazon Echo/Alexa stopped working on different ports. Search for "Philips Hue Bridge V1 (round)" in the Alexa App to discover devices.
 ```
 
 ```yaml
 type:
-  description: 要模拟的助手类型，可为 `alexa` 或 `google_home`。**此配置选项已弃用，并将在未来版本中移除。现在已不再需要定义 type。**
+  description: 我们要模拟的助手类型。可以是 `alexa` 或 `google_home`。**此配置选项已弃用，将在未来版本中移除。不再需要定义 type。**
   required: false
   type: string
   default: google_home
 host_ip:
-  description: 您的 Home Assistant 安装所运行的 IP 地址。如果未指定此选项，集成会尝试自行确定该地址。
+  description: 您的 Home Assistant 安装所运行的 IP 地址。如果不指定此选项，集成将尝试自行确定 IP 地址。
   required: false
   type: string
 listen_port:
-  description: "Hue bridge API Web 服务器运行的端口。可以使用系统上的任意空闲端口。不过，所有新的 Alexa 设备都要求 `listen_port: 80`。如果 Home Assistant 以非 root 用户运行且端口设置小于 `1024`，请参阅下方的 `setcap` 说明。"
+  description: "Hue 桥接器 API Web 服务器将运行的端口。可以是系统上任何空闲端口。但是，所有新的 Alexa 设备都要求 listen_port: 80。如果 Home Assistant 以非 root 用户运行且此值设置为低于 `1024`，请参阅下方的 `setcap` 说明。"
   required: false
   type: integer
   default: 8300
 advertise_ip:
-  description: 如果您需要覆盖用于 UPnP 发现的 IP 地址。（例如，在 Docker 中使用网络隔离时。）
+  description: 如果您需要覆盖用于 UPnP 发现的 IP 地址。（例如，在 Docker 中使用网络隔离时）
   required: false
   type: string
 advertise_port:
@@ -96,32 +87,32 @@ advertise_port:
   required: false
   type: integer
 upnp_bind_multicast:
-  description: 是否将 UPnP（SSDP）监听器绑定到组播地址（239.255.255.250），还是绑定到上方指定的（或自动确定的）单播 `host_ip` 地址。在某些特殊情况下，例如运行在 FreeBSD 或 FreeNAS jail 中时，您可能需要禁用此项。
+  description: 是否将 UPnP (SSDP) 监听器绑定到多播地址 (239.255.255.250)，还是绑定到上面指定的（单播）host_ip 地址（或自动确定的地址）。在特殊情况下，例如在 FreeBSD 或 FreeNAS jail 中运行时，您可能需要禁用此选项。
   required: false
   type: boolean
   default: true
 off_maps_to_on_domains:
-  description: 会将 "off" 命令映射为 "on" 命令的域。例如，如果列表中包含 `script`，而您让 Alexa "turn off the *water plants* script"，该命令会按您要求她打开该脚本来处理。
+  description: 将"关闭"命令映射为"打开"命令的域。例如，如果列表中包含 `script`，当您让 Alexa"关闭*给植物浇水*脚本"时，该命令将被处理为打开该脚本。
   required: false
   type: list
   default: [script, scene]
 expose_by_default:
-  description: "实体是否默认通过网桥暴露，而不是显式指定暴露（请参见下方的 `emulated_hue` 自定义配置）。警告：如果您的设备很多（所有暴露域合计超过 49 个），请谨慎使用此选项。暴露的设备数量超过 Alexa 支持的上限时，可能会导致它一个设备都看不到。如果您在发现设备时遇到问题，请尝试禁用此项，并一次只显式暴露少量设备，看看能否解决问题。"
+  description: "是否默认通过桥接器暴露实体，而不是显式指定（参见下方的 'emulated_hue' 自定义）。警告：如果您有大量设备（所有暴露的域中总共超过 49 个），使用此选项需谨慎。暴露的设备数量超过 Alexa 支持的数量可能导致它看不到任何设备。如果您无法让任何设备显示出来，请尝试禁用此选项，并一次只显式暴露少量设备，看看是否能解决问题。"
   required: false
   type: boolean
   default: true
 exposed_domains:
-  description: 当 `expose_by_default` 设为 true 时，默认暴露的域。
+  description: 当 `expose_by_default` 设置为 true 时默认暴露的域。
   required: false
   type: list
   default: [switch, light, group, input_boolean, media_player, fan, humidifier]
 entities:
-  description: 实体的自定义配置。
+  description: 实体的自定义设置。
   required: false
   type: list
 ```
 
-完整配置示例如下。请将这些配置项添加到 `configuration.yaml` 文件中。
+完整的配置示例如下所示。配置条目将添加到 `configuration.yaml` 文件中。
 
 ```yaml
 # Example configuration.yaml entry
@@ -143,45 +134,43 @@ emulated_hue:
       hidden: true
 ```
 
-以下属性可用于 `entities` 部分：
+以下是可在 `entities` 部分应用的属性：
 
-- **name**（*可选*）：emulated Hue 使用的名称。默认值为实体的友好名称。
-- **hidden**（*可选*）：emulated Hue 网桥是否应暴露该实体。添加 `hidden: false` 会将实体暴露给 Alexa。此属性的默认值由 `expose_by_default` 选项控制。
+- **name**（*可选*）：模拟 Hue 将使用的名称。默认为实体的友好名称。
+- **hidden**（*可选*）：模拟 Hue 桥接器是否应暴露该实体。添加 `hidden: false` 会将该实体暴露给 Alexa。此属性的默认值由 `expose_by_default` 选项控制。
 
 :::note
-这些属性过去位于 `homeassistant` 的 `customize` 部分，但现在已经移动到 `entities` 中。`homeassistant.customize` 下的 Emulated Hue 配置将在不久的将来弃用。
-
-
+这些属性以前位于 `homeassistant` 的 `customize` 部分下，但现在已移至 `entities`。`homeassistant.customize` 下的 Emulated Hue 配置将在不久的将来被弃用。
 :::
+
 ### 故障排除
 
-您可以在本地浏览器中访问以下 URL，以确认 `emulated_hue` 集成已加载并正在响应：
+您可以通过在本地浏览器中访问以下 URL 来验证 `emulated_hue` 集成是否已加载并正在响应：
 
-- `http://<HA IP Address>:80/description.xml` - 此 URL 应返回一个 XML 格式的描述文件。
-- `http://<HA IP Address>:80/api/v2/lights` - 此 URL 会返回 `emulated_hue` 暴露给 Alexa 的设备、灯具、场景、组等列表。
+- `http://<HA IP Address>:80/description.xml` - 此 URL 应返回一个 XML 格式的描述符文件。
+- `http://<HA IP Address>:80/api/v2/lights` - 这将返回 `emulated_hue` 暴露给 Alexa 的设备、灯、场景、分组等列表。
 
-您可以使用 `curl` 命令打开或关闭灯具：
+您可以使用 "curl" 命令打开或关闭灯：
+- `curl -X PUT -d '{"on":true}' http://<HA IP Address>/api/v2/lights/219/state` - 此命令打开灯 219。
 
-- `curl -X PUT -d '{"on":true}' http://<HA IP Address>/api/v2/lights/219/state` - 该命令会打开编号为 219 的灯。
-
-请确认上面的 URL 使用的是端口 80，而不是 8300（例如 `http://<HA IP Address>:80/description.xml`）。Google Home 和 Amazon Alexa/Echo（至少从 2019-08 固件开始）都要求使用端口 80。
+请验证上述 URL 使用的是端口 80，而不是端口 8300（例如 `http://<HA IP Address>:80/description.xml`）。Google Home 和 Amazon Alexa/Echo（自 2019-08 固件起）都要求使用端口 80。
 
 ### 平台特定说明
 
 #### Home Assistant Core
 
-如果您要以非 root 用户运行 Home Assistant 并使用端口 80，则需要额外执行一步操作。
+以非 root 用户运行 Home Assistant 并使用端口 80 需要一个额外的步骤。
 
 ##### Linux
 
-在 Linux 系统（如 Ubuntu、Debian）上，请执行以下命令，以允许 `emulated_hue` 在非 root 用户下使用端口 80：
+在 Linux 系统（Ubuntu、Debian 等）上，执行以下命令以允许 `emulated_hue` 以非 root 用户使用端口 80：
 
 ```bash
 sudo setcap 'cap_net_bind_service=+ep' /srv/homeassistant/homeassistant_venv/bin/python3
 ```
 
-请注意，具体路径会因安装方式不同而有所差异。例如，如果您按照 [Virtualenv 说明](/home-assistant/installation/linux/) 进行安装，路径会是 `/srv/homeassistant/bin/python3`。
+根据您的安装方式，路径可能有所不同。例如，如果您按照 [Virtualenv 说明](/home-assistant/installation/linux/) 操作，您的路径将是 `/srv/homeassistant/bin/python3`。
 
 ### 许可证
 
-这部分代码的大部分内容基于 Bruce Locke 的 [ha-local-echo](https://github.com/blocke/ha-local-echo) 项目，该项目最初以 MIT 许可证发布。许可证可在[这里](https://github.com/blocke/ha-local-echo/blob/b9bf5dcaae6d8e305e2283179ffba64bde9ed29e/LICENSE)查看。
+此代码的很大一部分基于 Bruce Locke 在其 [ha-local-echo](https://github.com/blocke/ha-local-echo) 项目中所做的工作，该项目最初以 MIT 许可证发布。许可证位于[此处](https://github.com/blocke/ha-local-echo/blob/b9bf5dcaae6d8e305e2283179ffba64bde9ed29e/LICENSE)。

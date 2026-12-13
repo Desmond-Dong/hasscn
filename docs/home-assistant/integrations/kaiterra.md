@@ -1,37 +1,33 @@
 ---
 title: Kaiterra
-description: 'Kaiterra 集成可让您通过 Kaiterra REST API(https://dev.kaiterra.com/) 查看 Laser Egg 或 Sensedge 设备的读数。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_iot_class: Cloud Polling
-ha_category:
-  - Health
-ha_release: '0.100'
-ha_codeowners:
-  - '@Michsior14'
+ha_release: 0.100
 ha_domain: kaiterra
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Air quality
+ha_iot_class: Cloud Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @Michsior14
 ha_platforms:
   - air_quality
   - sensor
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 将 Kaiterra 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Kaiterra
 
-**Kaiterra** 集成可让您通过 [Kaiterra REST API](https://dev.kaiterra.com/) 查看 Laser Egg 或 Sensedge 设备的读数。
+**Kaiterra** 集成 允许您通过 [Kaiterra REST API](https://dev.kaiterra.com/) 查看 Laser Egg 或 Sensedge 设备的读数。
 
-要使用此集成，您需要先在 [Kaiterra dashboard](https://dashboard.kaiterra.cn/) 注册账号、登记设备，然后在 `Settings -> Profile -> Developer` 下创建 API 密钥。
+要使用该 集成，您需要在 [Kaiterra dashboard](https://dashboard.kaiterra.cn/) 注册以获取 API 密钥，注册设备，并在 `Settings -> Profile -> Developer` 下创建密钥。
 
 ## 配置
 
-要在您的安装中启用 `kaiterra`，请将以下内容添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中启用 `kaiterra`，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 kaiterra:
   api_key: YOUR_API_KEY
   devices:
@@ -41,16 +37,16 @@ kaiterra:
 
 ```yaml
 api_key:
-  description: 您从 Kaiterra Dashboard 获取的个人 API 密钥。
+  description: 您在 Kaiterra Dashboard 中的个人 API 密钥。
   required: true
   type: string
 aqi_standard:
-  description: 空气质量指数标准。可用值为 `us`、`in`、`cn`。
+  description: 空气质量指数的标准。可用值为 `us`、`in`、`cn`。
   required: false
   type: string
   default: us
 scan_interval:
-  description: 轮询传感器状态变化的间隔，单位为秒。
+  description: 扫描传感器状态变化的时间间隔（以秒为单位）。
   required: false
   type: integer
   default: 30
@@ -59,12 +55,12 @@ preferred_units:
   required: false
   type: list
 devices:
-  description: 您要读取数据的设备列表。
+  description: 您想要获取读数的设备。
   required: true
   type: list
   keys:
     device_id:
-      description: 您要监控的设备 UUID。可在 Kaiterra Dashboard 中找到。
+      description: 您要监控的设备的 UUID。您可以从 Kaiterra Dashboard 获取。
       required: true
       type: string
     type:
@@ -72,7 +68,7 @@ devices:
       required: true
       type: string
     name:
-      description: 设备的自定义名称。
+      description: 您设备的自定义名称。
       required: false
       type: string
 ```

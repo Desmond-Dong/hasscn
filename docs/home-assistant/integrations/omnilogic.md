@@ -1,52 +1,57 @@
 ---
 title: Hayward Omnilogic
-description: 'Hayward OmniLogic(https://www.hayward-pool.com/shop/en/pools/omnilogic-i-auomni--1) 智能泳池和水疗技术控制。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Sensor
-  - Switch
 ha_release: 0.116
+ha_domain: omnilogic
+ha_integration_type: hub
+ha_category:
+  - Pools & spas
 ha_iot_class: Cloud Polling
 ha_config_flow: true
-ha_domain: omnilogic
 ha_platforms:
   - sensor
   - switch
-ha_integration_type: hub
+description: 配置 Hayward OmniLogic 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Hayward Omnilogic
 
-[Hayward OmniLogic](https://www.hayward-pool.com/shop/en/pools/omnilogic-i-auomni--1) 智能泳池和水疗技术控制。
+[Hayward OmniLogic](https://www.hayward-pool.com/shop/en/pools/omnilogic-i-auomni--1) 智能泳池和水疗（spa）技术控制。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- ***传感器*** - 气温、水温、可变泵速、加氯器设置、盐度、pH 值和 ORP
-- ***开关*** - 所有继电器、泵（单速、双速、变速）和基于继电器的灯。
+- ***传感器（sensor）*** - 空气温度、水温、变频泵速度、加氯机设置、盐度、pH 值和 ORP
+- ***开关（switch）*** - 所有继电器、水泵（单速、双速、变速）以及基于继电器的灯具。
 
-## Configuration
+## 配置
 
-To add the **Hayward Omnilogic** hub to your Home Assistant instance, use this My button:
+要将 Hayward Omnilogic hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=omnilogic)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=omnilogic).
-- From the list, select **Hayward Omnilogic**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=omnilogic) 按钮。
+
+- 搜索 **Hayward Omnilogic** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Known limitations
+## 已知限制
 
-- 该平台仅支持当前版本的传感器和开关。未来的版本将包括用于控制 Colorlogic 灯和泳池加热器的灯/热水器。
+- 当前版本仅支持传感器和开关。未来版本将加入灯具/热水器控制，用于控制 Colorlogic 灯具和泳池加热器。
 
-## Debugging integration
+## 调试集成
 
-如果您遇到集成问题，您可以将调试打印添加到日志中以帮助排除故障。
+如果您在使用该集成时遇到问题，可以在日志中添加调试输出以帮助排查故障。
 
 ```yaml
 logger:

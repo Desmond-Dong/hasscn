@@ -1,17 +1,17 @@
 ---
 title: ADS
-description: 'ADS（Automation Device Specification，自动化设备规范）集成描述了一个与设备无关、与现场总线无关的接口，用于在运行 TwinCAT(https://www.beckhoff.com/en-en/products/automation/twincat/) 的。'
-ha_category:
-  - Binary sensor
-  - Cover
-  - Hub
-  - Light
-  - Sensor
-  - Switch
-  - Valve
-ha_release: '0.60'
-ha_iot_class: Local Push
+ha_release: 0.60
 ha_domain: ads
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Building automation
+  - Boards & hardware interfaces
+ha_iot_class: Local Push
+ha_quality_scale: legacy
+ha_codeowners:
+  - @mrpasztoradam
 ha_platforms:
   - binary_sensor
   - cover
@@ -20,38 +20,29 @@ ha_platforms:
   - sensor
   - switch
   - valve
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_codeowners:
-  - '@mrpasztoradam'
-ha_quality_scale: legacy
+description: 通过 ADS 接口将 Home Assistant 连接到 TwinCAT 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# ADS
 
-**ADS**（Automation Device Specification，自动化设备规范）集成描述了一个与设备无关、与现场总线无关的接口，用于在运行 [TwinCAT](https://www.beckhoff.com/en-en/products/automation/twincat/) 的 [Beckhoff](https://www.beckhoff.com/) 自动化设备与其他实现该接口的设备之间通信。
+**ADS**（自动化设备规范）集成 描述了一种与设备无关、与现场总线无关的接口，用于在运行 [TwinCAT](https://www.beckhoff.com/en-en/products/automation/twincat/) 的 [Beckhoff](https://www.beckhoff.com/) 自动化设备与其他实现该接口的设备之间进行通信。
 
-目前 Home Assistant 支持以下设备类型：
+Home Assistant 目前支持以下设备类型：
 
-- [二值传感器](#binary-sensor)
-- [灯光](#light)
+- [二元传感器](#binary-sensor)
+- [灯](#light)
 - [传感器](#sensor)
 - [开关](#switch)
-- [遮盖](#cover)
+- [窗帘](#cover)
 - [选择器](#select)
 - [阀门](#valve)
 
 <!-- omit in toc -->
 ## 配置
 
-要启用 ADS，请将以下行添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用 ADS，请将以下行添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 ads:
   device: "127.0.0.1.1.1"
   port: 801
@@ -59,7 +50,7 @@ ads:
 
 ```yaml
 device:
-  description: 标识设备的 AMS NetId。
+  description: 用于标识该设备的 AMS NetId。
   required: true
   type: string
 port:
@@ -67,39 +58,24 @@ port:
   required: true
   type: integer
 ip_address:
-  description: ADS 设备的 IP 地址，如果未设置，将使用设备 ID 的前 4 个字节。
+  description: ADS 设备的 IP 地址；如果未设置，则使用设备 ID 的前 4 个字节。
   required: false
   type: string
 ```
 
-<!-- omit in toc -->
-## 动作
+## 动作列表
 
-ADS 集成会注册 `write_by_name` 动作，让您可以向 ADS 设备上的变量写入值。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-```json
-{
-    "adsvar": ".myvariable",
-    "adstype": "int",
-    "value": 123
-}
-```
+## 二元传感器
 
-动作参数：
+`ads` 二元传感器平台可用于监视 ADS 设备上的布尔值。
 
-- **adsvar**：ADS 设备上的变量名称。要在 *TwinCAT2* 中访问全局变量，请使用前导点 `.myvariable`；在 TwinCAT3 中请使用 `GBL.myvariable`。
-- **adstype**：指定变量的类型。使用以下之一：`int`、`byte`、`uint`、`bool`
-- **value**：将写入变量的值。
-
-## 二值传感器
-
-`ads` 二值传感器平台可用于监控 ADS 设备上的布尔值。
-
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 binary_sensor:
   - platform: ads
     adsvar: .boolean1
@@ -107,28 +83,28 @@ binary_sensor:
 
 ```yaml
 adsvar:
-  description: 您要在 ADS 设备上访问的变量名称。
+  description: 你希望在 ADS 设备上访问的变量名称。
   required: true
   type: string
 name:
-  description: 前端中灯光的标识符。
+  description: 二元传感器在前端中的标识符。
   required: false
   type: string
 device_class:
-  description: 设置[设备类别](/home-assistant/integrations/binary_sensor/)，更改前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
 ```
 
-## 灯光
+## 灯
 
-`ads` 灯光平台允许您控制连接的 ADS 灯光。
+`ads` 灯平台允许你控制所连接的 ADS 灯。
 
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 light:
   - platform: ads
     adsvar: GVL.enable_light
@@ -141,39 +117,41 @@ light:
 ```yaml
 adsvar:
   required: true
-  description: 开灯的布尔变量名称
+  description: 用于打开灯的布尔变量名称。
   type: string
 adsvar_brightness:
   required: false
-  description: 控制亮度的变量名称，在 PLC 端使用无符号整数
+  description: 控制亮度的变量名称。请在 PLC 侧使用无符号整数。
   type: string
 adsvar_color_temp_kelvin:
   required: false
-  description: 控制色温（开尔文）的变量名称，在 PLC 端使用无符号整数
+  description: 以开尔文为单位控制色温的变量名称。请在 PLC 侧使用无符号整数。
   type: string
 min_color_temp_kelvin:
   required: false
-  description: 最小色温（开尔文）（默认为 2000）
+  description: 最小色温（以开尔文为单位）。
   type: integer
+  default: 2000
 max_color_temp_kelvin:
   required: false
-  description: 最大色温（开尔文）（默认为 6500）
+  description: 最大色温（以开尔文为单位）。
   type: integer
+  default: 6500
 name:
   required: false
-  description: 前端中灯光的标识符
+  description: 灯在前端中的标识符。
   type: string
 ```
 
 ## 传感器
 
-`ads` 传感器平台允许读取 ADS 设备上数值变量的值。变量可以是 *BOOL*、*BYTE*、*INT*、*UINT*、*SINT*、*USINT*、*DINT*、*UDINT*、*WORD*、*DWORD*、*REAL* 或 *LREAL* 类型。
+`ads` 传感器平台允许读取 ADS 设备上数值变量的值。该变量的类型可以是 *BOOL*、*BYTE*、*INT*、*UINT*、*SINT*、*USINT*、*DINT*、*UDINT*、*WORD*、*DWORD*、*REAL* 或 *LREAL*。
 
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 sensor:
   - platform: ads
     adsvar: GVL.temperature
@@ -184,35 +162,35 @@ sensor:
 ```yaml
 adsvar:
   required: true
-  description: 您要访问的变量名称。
+  description: 你希望访问的变量名称。
   type: string
 adstype:
   required: false
-  description: ADS 变量的数据类型，可能的值有 bool、byte、int、uint、sint、usint、dint、udint、word、dword、real 和 lreal。
+  description: "ADS 变量的数据类型。可能的值：`bool`、`byte`、`int`、`uint`、`sint`、`usint`、`dint`、`udint`、`word`、`dword`、`real` 和 `lreal`。"
   default: int
   type: string
 name:
   required: false
-  description: 传感器的标识符。
+  description: 传感器在前端中的标识符。
   type: string
 factor:
   required: false
-  description: 在 Home Assistant 中显示之前除以存储值的因子。
+  description: 在 Home Assistant 中显示之前用于除以存储值的系数。
   default: 1
   type: integer
 ```
 
-*factor* 可用于实现固定小数位。例如，如果要显示带有两位小数的固定小数值，请将 *factor* 设置为 100。变量值 `123` 将显示为 `1.23`。
+*factor* 可用于实现固定小数位。例如，如果你希望显示带有两位小数的固定小数值，请将 *factor* 设置为 100。变量值 `123` 将显示为 `1.23`。
 
 ## 开关
 
-`ads` 开关平台访问连接的 ADS 设备上的布尔变量。变量通过其名称标识。
+`ads` 开关平台访问所连接 ADS 设备上的布尔变量。该变量通过其名称标识。
 
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 switch:
   - platform: ads
     adsvar: .global_bool
@@ -221,23 +199,23 @@ switch:
 ```yaml
 adsvar:
   required: true
-  description: 您要在 ADS 设备上访问的变量名称。
+  description: 你希望在 ADS 设备上访问的变量名称。
   type: string
 name:
   required: false
-  description: 前端中开关的标识符。
+  description: 开关在前端中的标识符。
   type: string
 ```
 
-## 遮盖
+## 窗帘
 
-`ads` 遮盖平台允许您控制连接的 ADS 遮盖。
+`ads` 窗帘平台允许你控制所连接的 ADS 窗帘。
 
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 cover:
   - platform: ads
     name: Curtain master bed room
@@ -251,43 +229,43 @@ cover:
 ```yaml
 adsvar:
   required: true
-  description: 返回遮盖当前状态的布尔变量名称（`True` = 已关闭）
+  description: "返回窗帘当前状态的布尔变量名称（`true` 表示关闭）。"
   type: string
 adsvar_position:
   required: false
-  description: 返回当前遮盖位置的变量名称，在 PLC 端使用字节变量
+  description: 返回窗帘当前位置的变量名称。请在 PLC 侧使用字节变量。
   type: string
 adsvar_set_position:
   required: false
-  description: 设置新遮盖位置的变量名称，在 PLC 端使用字节变量
+  description: 设置窗帘新位置的变量名称。请在 PLC 侧使用字节变量。
   type: string
 adsvar_open:
   required: false
-  description: 触发遮盖打开的布尔变量名称
+  description: 触发窗帘打开的布尔变量名称。
   type: string
 adsvar_close:
   required: false
-  description: 触发遮盖关闭的布尔变量名称
+  description: 触发窗帘关闭的布尔变量名称。
   type: string
 adsvar_stop:
   required: false
-  description: 触发遮盖停止的布尔变量名称
+  description: 触发窗帘停止的布尔变量名称。
   type: string
 name:
   required: false
-  description: 前端中遮盖的标识符
+  description: 窗帘在前端中的标识符。
   type: string
 device_class:
   required: false
-  description: 设置[设备类别](/home-assistant/integrations/cover/)，更改前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/cover/#device-class)，从而改变前端显示的设备状态和图标。
   type: device_class
 ```
 
 ## 选择器
 
-`ads` 选择器实体访问连接的 ADS 设备上的 ENUM（int）变量。变量通过其名称标识。您需要在 TwinCAT PLC 中设置相应的 ENUM。建议使用从 `0` 开始的显式值。
+`ads` 选择器实体访问所连接 ADS 设备上的 ENUM（int）变量。该变量通过其名称标识。你必须在 TwinCAT PLC 中设置相应的 ENUM。建议使用从 `0` 开始的显式值。
 
-```yaml
+```text
 TYPE E_SampleA :
 (
     e1 := 0,
@@ -297,11 +275,11 @@ TYPE E_SampleA :
 END_TYPE
 ```
 
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 select:
   - platform: ads
     adsvar: MAIN.eMyEnum
@@ -317,7 +295,7 @@ select:
 ```yaml
 adsvar:
   required: true
-  description: 您要在 ADS 设备上访问的变量名称。
+  description: 你希望在 ADS 设备上访问的变量名称。
   type: string
 options:
   required: true
@@ -325,19 +303,19 @@ options:
   type: string
 name:
   required: false
-  description: 前端中选择器的标识符。
+  description: 选择器在前端中的标识符。
   type: string
 ```
 
 ## 阀门
 
-`ads` 阀门实体访问连接的 ADS 设备上的布尔变量。变量通过其名称标识。
+`ads` 阀门实体访问所连接 ADS 设备上的布尔变量。该变量通过其名称标识。
 
-要使用您的 ADS 设备，首先需要设置您的 [ADS 中心](#configuration)，然后将以下内容添加到您的 "`configuration.yaml`"
-文件：
+要使用你的 ADS 设备，首先需要设置你的 [ADS 中心](#configuration)，然后将以下内容添加到你的 `configuration.yaml`
+文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 valve:
   - platform: ads
     adsvar: MAIN.bValveControl
@@ -346,10 +324,10 @@ valve:
 ```yaml
 adsvar:
   required: true
-  description: 您要在 ADS 设备上访问的变量名称。
+  description: 你希望在 ADS 设备上访问的变量名称。
   type: string
 name:
   required: false
-  description: 前端中阀门的标识符。
+  description: 阀门在前端中的标识符。
   type: string
 ```

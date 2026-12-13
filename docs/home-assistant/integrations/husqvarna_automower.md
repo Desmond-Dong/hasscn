@@ -1,22 +1,15 @@
 ---
 title: Husqvarna Automower
-description: 'Husqvarna Automower 集成通过 Husqvarna 的云 API 与 Husqvarna Automower 割草机器人建立连接。仅支持带有 Automower(R) Connect 或 Automower(R) Connect Module 的割草机。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Calendar
-  - Device tracker
-  - Event
-  - Lawn Mower
-  - Number
-  - Select
-  - Sensor
-  - Switch
 ha_release: 2024.3
+ha_domain: husqvarna_automower
+ha_integration_type: hub
+ha_category:
+  - Garden & plants
 ha_iot_class: Cloud Push
+ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - '@Thomas55555'
+  - @Thomas55555
 ha_platforms:
   - binary_sensor
   - button
@@ -29,241 +22,227 @@ ha_platforms:
   - select
   - sensor
   - switch
-ha_integration_type: hub
-ha_domain: husqvarna_automower
-ha_quality_scale: silver
+description: 将 Husqvarna Automower 割草机器人集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Husqvarna Automower
 
-**Husqvarna Automower** 集成通过 Husqvarna 的云 API 与 Husqvarna Automower 割草机器人建立连接。仅支持带有 _Automower(R) Connect_ 或 _Automower(R) Connect Module_ 的割草机。
+**Husqvarna Automower** 集成 通过 Husqvarna 的云 API 提供 Husqvarna Automower 割草机器人的连接。仅支持带有 *Automower® Connect* 或 *Automower® Connect Module* 的割草机器人。
 
-要使用此集成，你必须使用 Husqvarna 账户正确配置 OAuth2 凭据。有关整体流程的概览，请参阅[本指南](https://developer.husqvarnagroup.cloud/docs/get-started)。
-你需要提供用于 _Automower(R) Connect_ 手机应用的 Husqvarna 账户用户名和密码。大多数人会在首次设置割草机时创建 Husqvarna 账户。
+要使用此集成，您必须使用您的 Husqvarna 账户正确配置 OAuth2 凭据。有关该流程的总体概述，请参阅[此指南](https://developer.husqvarnagroup.cloud/docs/get-started)。
+需要使用您在 *Automower® Connect* 手机应用中使用的 Husqvarna 账户用户名/密码。大多数用户可能在割草机器人初始设置时已经创建了 Husqvarna 账户。
 
-1. 前往 [Husqvarna Developer Portal](https://developer.husqvarnagroup.cloud)，并使用你的 Husqvarna 账户登录。出现提示时，授权 _Developer Portal_ 访问 Husqvarna 账户。
+1. 前往 [Husqvarna Developer Portal](https://developer.husqvarnagroup.cloud) 并使用您的 Husqvarna 账户登录。出现提示时，授权 *Developer Portal* 访问您的 Husqvarna 账户。
 
-2. 登录后，你会自动跳转到 “My applications”。如果没有跳转，请前往 [Applications](https://developer.husqvarnagroup.cloud/applications)。
+2. 登录后，您将自动重定向到"My applications"。（否则请前往：[Applications](https://developer.husqvarnagroup.cloud/applications)）
 
-3. 创建新应用：
-   - Name 为必填项，但名称可自定义，例如 “My Home Assistant”
-   - Description 为可选项
-   - Redirect URL：`https://my.home-assistant.io/redirect/oauth`
-     确保复制粘贴后 URL 末尾没有附加多余空格。
+3. 创建一个新应用：
+   - 名称（Name）为必填项，可以是任意内容，例如"My Home Assistant"
+
+   - 描述（Description）为可选项
+
+   - 重定向 URL：`https://my.home-assistant.io/redirect/oauth`
+     请确保复制粘贴时 URL 末尾没有附加多余的空格。
 
     ![Create new Application](/home-assistant/images/integrations/husqvarna_automower/create_new_application.png)
 
-   - 选择 **CREATE**。系统会生成并显示 _Application Key_ 和 _Application Secret_。请像保护用户名和密码一样保护它们。
+   - 点击 **CREATE**。系统将生成并显示 *Application Key* 和 *Application Secret*。请像保护用户名和密码一样保护这些信息。
 
-4. 选择 **CONNECT NEW API**，然后连接 **Authentication API**。
+4. 点击 **CONNECT NEW API** 并连接 **Authentication API**。
    ![Authentication API*](/home-assistant/images/integrations/husqvarna_automower/connect_authentication_api.png)
 
-5. 再次选择 **CONNECT NEW API**，然后连接 **Automower Connect API**。
+5. 再次点击 **CONNECT NEW API** 并连接 **Automower Connect API**。
    ![Automower Connect API](/home-assistant/images/integrations/husqvarna_automower/connect_automower_api.png)
 
-6. 保持此浏览器标签页打开，然后继续进行 Home Assistant 配置。
+6. 在浏览器中保持此标签页打开，并继续进行 Home Assistant 配置。
    ![Application Overview](/home-assistant/images/integrations/husqvarna_automower/application_overview.png)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Husqvarna Automower hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=husqvarna_automower)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=husqvarna_automower) 按钮。
+
+- 搜索 **Husqvarna Automower** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 <details>
 <summary>我已手动禁用 My Home Assistant</summary>
 
-
-如果你的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
-则可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
+您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
 
-内部地址示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。
-
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。"
 
 </details>
 
-```yaml
-Name:
-  description: "输入这组凭据的名称。你可以自行命名。"
-OAuth Client ID:
-  description: "输入 Husqvarna 开发者应用中的 Application key。"
-OAuth Client Secret:
-  description: "输入 Husqvarna 开发者应用中的 Application secret。"
-```
+- **`Name`**：输入所提供凭据的名称。您可以选择自己喜欢的名称。
+- **`OAuth Client ID`**：输入您的 Husqvarna 开发者应用中的 Application key。
+- **`OAuth Client Secret`**：输入您的 Husqvarna 开发者应用中的 Application secret。
 
 ## 故障排除
 
-如果凭据有误，你可以在 [application credentials](/home-assistant/integrations/application_credentials/) 页面中将其删除。
+如果您的凭据出现错误，可以在[应用凭据](/home-assistant/integrations/application_credentials/)页面上删除它们。
 
 ## 实体
 
-启用 Husqvarna Automower 集成后，你应该会看到以下实体：
+启用 Husqvarna Automower 集成后，您应该会看到以下实体：
 
-### 二进制传感器
+### 二进制传感器（Binary sensor）
 
-此集成会创建以下二进制传感器：
+该集成将创建以下二进制传感器：
 
-- Battery charging  
-  _割草机当前正在充电。如果它因电量低而自主返回充电底座，或在充满电后离开底座开始割草，也会报告此状态。_
-- Leaving dock  
-  _割草机当前正在离开充电站，并前往起始点。_
+- 电池充电
+  *割草机器人当前正在充电。当它因电量低而自主返回充电座时，以及充满电后离开充电座去割草时，它会报告此状态。*
+- 离开充电座
+  *割草机器人当前正在离开充电站并前往起始点。*
 
-### 按钮（如可用）
+### 按钮（Button）（如果可用）
 
-此集成会创建以下按钮：
+该集成将创建以下按钮：
 
-- **Confirm Error**（如可用）：用于确认割草机的轻微错误。
-- **Reset cutting blade usage time**（如可用）：重置割草刀片使用时间。
-- **Sync clock**：将割草机时钟与 Home Assistant 中设置的时间同步。
+- **Confirm Error**（如果可用）：用于确认割草机器人的轻微错误。
+- **Reset cutting blade usage time**（如果可用）：重置切割刀片的使用时间。
+- **Sync clock**：将割草机器人的时钟与 Home Assistant 中设置的时间同步。
 
-### 日历
+### 日历（Calendar）
 
-此集成会为所有割草机创建一个日历实体。该日历会显示当前和即将到来的所有计划。
+该集成将为所有割草机器人创建一个 日历 实体。该日历显示所有当前和即将到来的日程安排。
 
-### 设备追踪器（如可用）
+### 设备追踪器（Device tracker）（如果可用）
 
-此集成会创建一个设备追踪器实体，用于显示割草机的位置。
+该集成将创建一个设备追踪器实体，以显示割草机器人的位置。
 
-### 事件（如可用）
+### 事件（Event）（如果可用）
 
-- 将最新错误显示为事件。
-- 包含附加上下文：`severity`、`latitude`、`longitude` 和 `date_time`。
+- 以事件形式显示最近的错误。
+- 包含附加上下文信息：`severity`、`latitude`、`longitude` 和 `date_time`。
 
-#### 属性示例
+#### 示例属性
 
-| Attribute     | Description                            |
+| 属性          | 描述                                     |
 |---------------|----------------------------------------|
-| `event_type`  | 错误代码（如 `tilt_error`）            |
-| `severity`    | 错误严重级别（如 `error`、`warning`） |
-| `latitude`    | 错误发生位置的纬度                     |
-| `longitude`   | 错误发生位置的经度                     |
-| `date_time`   | 错误发生的时间戳                       |
+| `event_type`  | 错误代码（例如 `tilt_error`）           |
+| `severity`    | 错误严重程度（例如 `error`、`warning`） |
+| `latitude`    | 发生错误的纬度                          |
+| `longitude`   | 发生错误的经度                          |
+| `date_time`   | 错误的时间戳                            |
 
 #### 使用场景
 
-- 当割草机被抬起或卡住时发送通知。
-- 在地图上显示最近一次错误的位置。
+- 当割草机器人被抬起或卡住时发送通知。
+- 在地图上显示最近错误的位置
 
 :::note
-只有在收到新消息时才会创建该实体。如果割草机尚未报告任何错误，则不会显示该实体。
-
+只有当收到新消息时才会创建该实体。如果割草机器人尚未报告任何错误，该实体将不会显示。
 :::
-### 割草机
 
-此集成会创建一个割草机实体来控制割草机。该实体可以：
+### 割草机（Lawn mower）
 
-- 恢复计划
+该集成将创建一个割草机实体来控制割草机器人。此实体可以：
+
+- 恢复日程安排
 - 暂停割草
-- 停靠至下一个计划开始
+- 停放至下一个日程安排
 
-### 数值（如可用）
+### 数字（Number）（如果可用）
 
-#### 割草高度
+#### 切割高度
 
-此集成会创建一个数值实体，用于更改割草机的割草高度。该实体默认禁用，你需要手动启用。API 无法检测割草机是否支持远程调整割草高度。在启用此功能前，请查阅割草机文档。根据不同机型，该实体可能只能被动作为传感器使用，而不能主动更改割草高度。
-可用值为 1（草更短）到 9（草更高）。
+该集成将创建一个数字实体，用于更改割草机器人的切割高度。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您必须手动启用它。API 无法检测割草机器人是否具备远程更改切割高度的能力。在启用此功能之前，请参阅割草机器人的文档。根据割草机器人的不同，您可能只能将该实体作为传感器被动使用，而不能主动使用它来更改切割高度。
+可能的取值范围为 1（草保持较短）到 9（草保持较高）。
 
-#### 工作区域割草高度
+#### 工作区域的切割高度
 
-如果你的割草机支持工作区域，此集成会为每个工作区域创建一个数值实体，用于更改该区域的割草高度。割草高度可设置为默认割草高度的 0%（草更短）到 100%（草更高）。注意：目前还无法通过 Home Assistant 更改默认割草高度。
+如果您的割草机器人支持工作区域，该集成将创建一个数字实体，用于更改割草机器人每个工作区域的切割高度。切割高度的可能取值为默认切割高度的 0%（草保持较短）到 100%（草保持较高）。注意：目前尚无法通过 Home Assistant 更改默认切割高度。
 
-### 选择（如可用）
+### 选择（Select）（如果可用）
 
-此集成会创建一个选择实体，用于选择割草机的前灯模式。
+该集成将创建一个选择实体，用于选择割草机器人的前照灯模式。
 
-### 传感器
+### 传感器（Sensor）
 
-此集成会创建以下传感器：
+该集成将创建以下传感器：
 
-- Battery level
-- Cutting blade usage time（如可用）
-- Error。例如：_Mower tilted_、_outside geofence_
-- Downtime（如可用）
-- Inactive reason（如可用）。例如：_Searching for satellites_ 或 _planning_
-- Remaining charging time
-- Restricted reason。例如：_Week schedule_、_frost_ 或 _daily limit_
-- Mode
-- Next start
-- Number of charging cycles
-- Number of collisions
-- Total charging time
-- Total cutting time
-- Total drive distance
-- Total running time
-- Total searching time
-- Uptime（如可用）
-- Work area（如可用）。例如：_My lawn_、_Front lawn_、_Back lawn_
+- 电池电量
+- 切割刀片使用时间（如果可用）
+- 错误。例如：*割草机器人倾斜*、*超出地理围栏*。
+- 停机时间（如果可用）
+- 不活动原因（如果可用）。例如：*正在搜索卫星*或*规划中*。
+- 剩余充电时间
+- 受限原因。例如：*周计划*、*霜冻*或*每日限制*。
+- 模式
+- 下次启动
+- 充电循环次数
+- 碰撞次数
+- 总充电时间
+- 总切割时间
+- 总行驶距离
+- 总运行时间
+- 总搜索时间
+- 正常运行时间（如果可用）
+- 工作区域（如果可用）。例如：*My lawn*、*Front lawn*、*Back lawn*
 
-对于每个启用了系统化割草的工作区域，还会创建以下传感器：
+对于每个启用了系统化割草的工作区域，将创建以下传感器：
 
-- Progress（百分比）
-- Last time completed
+- 进度（百分比）
+- 上次完成时间
 
-### 开关
+### 开关（Switch）
 
-#### Avoid（如可用）
+#### Avoid（如果可用）
 
-此集成会为你为割草机定义的每个禁入区创建一个开关。开关打开时，割草机会避开对应区域。开关关闭时，割草机会进入对应区域。
+该集成将为您的割草机器人定义的每个禁行区域创建一个开关。当开关打开时，割草机器人会避开相应区域。当开关关闭时，割草机器人会进入相应区域。
 
 #### Enable schedule
 
-此集成会创建一个开关，用于启用或禁用割草机的计划。开关打开时，割草机会按计划割草。开关关闭时，割草机会返回底座并停靠，直到另行通知。
+该集成将创建一个开关，用于启用或禁用割草机器人的日程安排。如果开关打开，割草机器人将按照日程安排进行割草。如果开关关闭，割草机器人将返回充电座并停放，直至另行通知。
 
-#### Work area（如可用）
+#### 工作区域（如果可用）
 
-此集成会为你为割草机定义的每个工作区域创建一个开关。开关打开时，割草机会割对应区域。开关关闭时，割草机不会割该区域。
+该集成将为您的割草机器人定义的每个工作区域创建一个开关。当开关打开时，割草机器人会在相应区域割草。当开关关闭时，割草机器人不会在相应区域割草。
 
-## 操作
+## 动作列表
 
-此集成提供以下操作：
-
-### Override schedule
-
-使用此操作，你可以让割草机在指定时间内割草或停靠。你可以使用 `override_mode` 属性选择覆盖模式。在此期间，所有现有计划都会被覆盖。持续时间可以用天、小时和/或分钟表示，范围必须在 1 分钟到 42 天之间。
-
-```yaml
-# Replace <name> with the name of your mower.
-action: husqvarna_automower.override_schedule
-target:
-  entity_id: lawn_mower.<name>
-data:
-  duration:
-    days: 1
-    hours: 12
-    minutes: 30
-  override_mode: mow  ### alternative: `park`
-```
-
-### Override schedule work area（如可用）
-
-使用此操作，你可以让割草机在指定工作区域内割草一段时间。你可以通过 `work_area_id` 属性指定工作区域。`work_area_id` 可从 `Work area` 传感器中获取。
-![Work area sensor](/home-assistant/images/integrations/husqvarna_automower/work_area_sensor.png)
-在此期间，所有现有计划都会被覆盖。持续时间可以用天、小时和/或分钟表示，范围必须在 1 分钟到 42 天之间。
-
-```yaml
-# Replace <name> with the name of your mower.
-action: husqvarna_automower.override_schedule_work_area
-target:
-  entity_id: lawn_mower.<name>
-data:
-  duration:
-    days: 1
-    hours: 12
-    minutes: 30
-  work_area_id: 123456 ### Work area ID for the "Front lawn" from the example above.
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 已知限制
 
-- 只有在 Automower Connect App 中配置的计划时段内，才能使用 `lawn_mower.start_mowing` 操作启动割草机。若要在计划时段外启动，请使用 `husqvarna_automower.override_schedule` 操作。这两种情况下都要求电池事先已充满。
-- 配备 EPOS 技术的割草机不支持禁入区处理。
+- 只能在 Automower Connect 应用中配置的日程安排期间使用 `lawn_mower.start_mowing` 动作启动割草机器人。要在计划时间之外启动割草机器人，请使用 `husqvarna_automower.override_schedule` 动作。在这两种情况下，电池都必须事先充满电。
+- 搭载 EPOS 技术的割草机器人不支持禁行区域处理。
 
 ## 移除集成
 
-你可以按照以下步骤移除此集成：
+可以按照以下步骤移除此集成：
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

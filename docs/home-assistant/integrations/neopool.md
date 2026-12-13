@@ -1,0 +1,408 @@
+---
+title: NeoPool
+ha_release: 2026.8
+ha_domain: neopool
+ha_integration_type: hub
+ha_category:
+  - Pools & spas
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @svasek
+ha_platforms:
+  - binary_sensor
+  - button
+  - diagnostics
+  - light
+  - number
+  - select
+  - sensor
+  - switch
+  - time
+description: 如何将 NeoPool / Sugar Valley 泳池控制器与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+---
+
+# NeoPool
+
+**NeoPool** 集成 集成将基于 **NeoPool 控制系统**（最初由 **Sugar Valley** 开发，2016 年被 **Hayward** 收购）构建的泳池控制器接入 Home Assistant。它完全通过 Modbus 在本地通信，可以通过您的网络（Modbus TCP）或直接串口连接（Modbus RTU），实时监控水质、过滤和水解，无需任何云服务依赖。
+
+同一套控制系统在全球以许多品牌名称销售，包括 **Hidrolife**、**Aquascenic**、**Oxilife**、**Bionet**、**Hidroniser**、**UVScenic**、**Station** 和 **Aquarite**，由 **Hayward**、**Brilix**（Albixon）、**Bayrol**、**Certikin**、**Poolstar**、**GrupAquadirect**、**Pentair**、**ProducPool**、**Pool Technologie**、**Kripsol** 等公司分销。
+
+:::note
+_VistaPool_ 是 Hayward 用于云端泳池管理的移动/网页应用名称。**NeoPool** 集成完全通过 Modbus 在本地工作，不需要也不使用 VistaPool 应用或任何云服务。如果您更希望使用云 API，请参阅 [Vistapool 集成](/home-assistant/integrations/vistapool/)。
+:::
+
+## 使用场景
+
+NeoPool 集成将您的泳池控制器接入 Home Assistant，提供全面的数据和控制能力。出现哪些实体取决于控制器报告了哪些模块和选项；不可用的实体会自动隐藏。
+
+- **监控水质**：跟踪 pH、氧化还原电位（Redox/ORP）、游离氯、电导率和水温。
+- **监控水解/电解**：读取当前产氯强度、电解槽电压、极性状态和电解槽磨损计数器。
+- **监控离子化**：读取当前离子化水平和极性。
+- **监控过滤**：读取当前模式、变频百分比和智能（Intelligent）模式的调度数据。
+- **跟踪反冲洗周期**：当 Besgo 自动过滤阀正在运行周期时，读取剩余时间。
+- **呈现泳池控制器的问题**：将报警状态作为传感器读数公开，并在控制器的 GPIO 配置寄存器损坏时提出修复问题。
+- **控制泳池灯**：当继电器定时器处于手动模式时，打开和关闭泳池灯继电器。需通过集成选项启用。
+- **控制过滤和继电器**：手动运行过滤泵、启动和停止反冲洗、驱动辅助继电器，以及切换控制器的配置标志。
+
+## 支持的设备
+
+该集成支持任何基于 NeoPool / Sugar Valley 平台构建、并公开标准 Modbus 寄存器集的泳池控制器，包括：
+
+- **Hayward**：Aquarite（带 NeoPool 选项）、Hidroniser、UVScenic、Station
+- **Sugar Valley**：Hidrolife、Aquascenic、Oxilife、Bionet
+- **Brilix**（Albixon）、**Bayrol**、**Certikin**、**Poolstar**、**GrupAquadirect**、**Pentair**、**ProducPool**、**Pool Technologie**、**Kripsol**，以及同一控制系统的其他区域性贴牌产品
+
+此处实现的 Modbus 协议遵循 Sugar Valley 官方的 _NeoPool Control System MODBUS Register description_ 文档。
+
+## 前提条件
+
+您的 NeoPool 控制器可以通过网络经由 Modbus TCP 网关访问，或通过直接串口（RS-485）连接访问。无论哪种方式，RS-485 接线都连接到控制器的 `WIFI` 或 `EXTERNAL` 端口（除非内部 LCD 已断开，**不要**使用 `DISPLAY`）。引脚排列（从上到下）为：
+
+```text
+.  ___
+1 |*  |– +12V (from internal power supply)
+2 |*  |– NC (not connected)
+3 |*  |– Modbus A+
+4 |*  |– Modbus B-
+5 |*__|– GND
+```
+
+该连接器是标准的 2.54 mm 5 针 PCB 母排。NeoPool 总线运行在 19200 波特率、1 个停止位、无校验、Modbus RTU。
+
+对于**网络**连接，请确保：
+
+- 您的 NeoPool 控制器已连接到家庭网络上的 Modbus TCP 网关（任何 RS-485 转 TCP 转换器，例如 USR-DR164）。
+- 网关已配置为 19200 波特率、1 个停止位、无校验、Modbus RTU。
+- 您知道网关的主机名或 IP 地址以及 TCP 端口。
+
+对于**串口**连接，请确保：
+
+- 控制器的 RS-485 总线已连接到 Home Assistant 主机上的 USB 转 RS485 适配器。或者，带有 RS-485 接口的 ESPHome 串口代理可以通过网络与 Home Assistant 共享该端口。详情请参阅[串口代理](/home-assistant/connectivity/serial/#serial-proxies)。
+- 您知道总线连接到了哪个串口。请使用稳定的 `/dev/serial/by-id/...` 路径，而不是 `/dev/ttyUSB0`，因为当 USB 设备重新排序或主机重启时，后者的映射可能会改变。
+
+:::note
+NeoPool 设备充当 Modbus _服务器_。本集成是 Modbus _客户端_。同一时间只能有一个 Modbus 客户端连接到给定的 Modbus 连接器。
+:::
+
+## 配置
+
+要将 NeoPool hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=neopool)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=neopool) 按钮。
+
+- 搜索 **NeoPool** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+设置开始时，需要选择控制器的访问方式：**网络（Modbus TCP / RTU-over-socket）**或**串口（Modbus RTU）**。
+
+### 配置参数
+
+对于网络连接：
+
+- **`Host`**：您的 Modbus TCP 网关的主机名或 IP 地址，例如 `192.168.1.50` 或 `pool-gateway.local`。
+- **`Port`**：您的 Modbus 网关的 TCP 端口。默认为 `502`。
+- **`Modbus framer`**：要使用的协议帧格式。`tcp` 适用于大多数网关。仅当您的网关通过 TCP 转发原始 RTU 帧（例如 ESPHome 流服务器）时才选择 `rtu`。
+
+对于串口连接：
+
+- **`Serial port`**：控制器的 RS-485 总线所连接的串口。请使用稳定的 `/dev/serial/by-id/...` 路径，而不是 `/dev/ttyUSB0`，因为后者的映射可能会改变。由 ESPHome 串口代理通过网络共享的端口会与本地端口一起列出。
+- **`Baud rate`**：RS-485 总线的波特率。NeoPool 控制器使用 `19200`。
+
+两种连接类型共享折叠的**更多选项**部分：
+
+- **`Unit ID`**：NeoPool 控制器的 Modbus 单元（服务器）ID。默认为 `1`。仅当控制器被分配了其他 ID 时才需要更改，例如多个设备共享一个连接的情况。
+
+## 选项
+
+要为 NeoPool 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 NeoPool 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+- **`Enable pool light relay`**：如果您的泳池控制器有泳池灯连接到照明继电器，请打开此选项。启用后，会添加一个**泳池灯**实体，以便您从 Home Assistant 控制灯光。默认关闭，因为控制器无法检测是否有实体灯连接到继电器。
+- **`Enable auxiliary relays 1 to 4`**：对于每个连接了设备的辅助继电器，请打开此选项。启用后，会为该继电器添加一个**辅助继电器**开关。默认关闭，因为控制器无法检测每个辅助继电器上是否连接了设备。
+- **`Enable cover sensor`**：如果泳池盖传感器连接到控制器，请打开此选项。启用后，会添加**启用泳池盖减量**开关，以便您切换由泳池盖驱动的水解减量。默认关闭，因为控制器无法检测是否存在泳池盖传感器。
+
+## 支持的功能
+
+该集成将控制器的运行时状态公开为传感器和二进制传感器实体，并为泳池灯继电器提供可选的灯光实体。在控制方面，它为过滤、反冲洗、辅助继电器和控制器的配置标志添加开关实体。在配置方面，它为控制器的可写设定点和数值添加数字（number）实体，为其枚举设置（如过滤模式以及定时器周期和模式）添加选择（select）实体，并为每日定时计划添加时间（time）实体。按钮实体涵盖设备维护操作。
+
+:::note
+只有由检测到的硬件模块或已启用的控制器选项支持的实体才会被注册。其余实体保持隐藏，直到相应模块或选项可用。下面每个条目都列出了该实体的具体要求。
+:::
+
+### 二进制传感器
+
+- **继电器状态**：每个控制器继电器的开/关状态，包括过滤泵、pH 酸泵、泳池灯以及辅助继电器 1 至 4。当相应的集成选项启用时，会添加泳池灯和辅助继电器状态。
+- **模块状态**：pH、Redox、氯和电导率模块是否正在主动测量或调节，以及它们的投药泵是否正在运行。当相应模块存在时添加。其中大多数是诊断性质的，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **水解状态**：水解模块是否已启用、正在调节、处于氯冲击（boost）模式，或被 Redox 或氯模块激活。当水解模块存在时添加。
+- **问题指示器**：水解和离子化产氯问题、氯流量传感器问题，以及离子化程序超时状态。当相应模块存在时添加。
+- **泳池盖**：泳池盖是否打开。除非过滤正在运行，否则读取为 `unknown`，因为控制器只有在那之后才会报告有效的泳池盖状态。当在集成选项中启用了泳池盖传感器时添加。
+- **加热**和**UV 灯**：加热继电器或 UV 灯是否开启。当控制器报告相应继电器时添加。
+
+### 按钮
+
+- **同步设备时间**：将 Home Assistant 的当前时间写入控制器的时钟。
+- **清除错误消息**：清除控制器的活动错误和报警消息。
+- **重置电解槽运行时间计数器**：重置用于跟踪电解槽磨损的部分运行时间计数器。当水解模块存在时添加。此按钮是一个配置实体，默认禁用，因为它会清除您可能希望保留的磨损计数器。
+
+### 灯光
+
+- **泳池灯**：打开和关闭泳池灯继电器。当在集成选项中启用了泳池灯继电器，且控制器配置了照明继电器时添加。实体状态反映继电器的实际状态，无论继电器处于自动还是手动模式。只有当灯光定时器设置为手动模式时才能打开或关闭灯光。如果定时器处于自动模式，Home Assistant 会显示错误且不会更改继电器，因此不会覆盖计划。将**灯光模式**选择设置为手动即可直接控制灯光。
+
+### 开关
+
+- **过滤**：打开或关闭过滤泵。实体状态反映泵的实际状态，无论过滤处于自动还是手动模式。只有当控制器处于手动过滤模式时才能打开或关闭。如果处于其他模式，或水解冲击（boost）处于活动状态，Home Assistant 会显示错误且不会更改泵，因此不会覆盖控制器。
+- **反冲洗**：按配置的时长启动反冲洗周期，或停止正在运行的周期。实体状态反映剩余周期时间。当配置了 Besgo 自动过滤阀时添加。当过滤阀处于自动模式时无法启动反冲洗。
+- **辅助继电器 1 至 4**：打开和关闭辅助继电器。为集成选项中启用的每个辅助继电器添加。与泳池灯一样，辅助继电器只能在其模式为手动时切换。请先将继电器的模式选择设置为手动。
+- **配置标志**：切换控制器设置，例如加热的气候模式、UV 模式、智能防冻以及高温时关闭水解。当控制器报告相应模块时添加每个标志。
+- **启用泳池盖减量**：切换由泳池盖驱动的水解减量。当在集成选项中启用了泳池盖传感器且控制器具有水解模块时添加。
+
+### 数字
+
+- **pH 最小值**和 **pH 最大值**：pH 调节的下限和上限设定点。当 pH 模块存在且控制器为该设定点报告了有效的投药继电器时添加（pH 最小值对应碱泵继电器，pH 最大值对应酸泵继电器）。
+- **Redox/ORP 设定点**：以 mV 为单位的目标氧化还原电位。当 Redox 模块存在时添加。
+- **游离氯设定点**：目标游离氯浓度。当氯模块存在时添加。
+- **水解目标产氯水平**：电解槽的目标产氯水平。当水解模块存在时添加。最大值、单位和步长取决于控制器：当它以百分比报告产量时为百分比，当它报告额定产氯速率时为 g/h。
+- **加热模式温度**：加热继电器的目标水温。当控制器具有加热继电器和温度传感器时添加。
+- **智能（Intelligent）模式温度**：智能（Intelligent）过滤模式的目标水温。当控制器具有加热继电器和温度传感器时添加。
+- **智能（Smart）最低温度**和**智能（Smart）最高温度**：限定智能（Smart）过滤模式的下限和上限水温。当存在温度传感器时添加。
+- **泳池盖减量**：泳池盖关闭时水解产量减少的百分比。当在集成选项中启用了泳池盖传感器且控制器具有水解模块时添加。
+- **水解关闭温度**：低于此水温时水解停止。当在集成选项中启用了泳池盖传感器且控制器具有水解模块和温度传感器时添加。
+
+### 传感器
+
+- **水温**：当前泳池水温（当存在温度传感器时）。
+- **pH**：测得的 pH 水平（当 pH 模块存在时）。
+- **Redox/ORP**：以 mV 为单位测得的氧化还原电位（当 Redox 模块存在时）。
+- **游离氯**：测得的氯浓度（当氯模块存在时）。
+- **电导率**：测得的水的电导率（当电导率模块存在时）。
+- **pH 泵状态**：pH 投药泵的当前状态（关闭、空闲、酸泵、碱泵、双泵）（当 pH 模块存在时）。
+- **pH 报警**：锁存的 pH 调节报警状态（当 pH 模块存在时）。
+- **水解强度**：当前产氯水平，以 % 为单位（当水解模块存在时）。
+- **水解电压**：当前电解槽电压（当水解模块存在时；诊断性质，默认禁用）。
+- **水解极性**：电解槽的当前极性（当水解模块存在时）。
+- **离子化强度**：当前离子化水平（当离子化模块存在时）。
+- **离子化极性**：离子化电极的当前极性（当离子化模块存在时）。
+- **过滤模式**：控制器报告的当前模式（手动、自动、加热、智能（Smart）、智能（Intelligent）、反冲洗）。
+- **过滤速度**：当前变频过滤百分比（当控制器报告变频泵时）。
+- **智能（Intelligent）模式时间间隔**和**距下一时间间隔的时间**：智能（Intelligent）模式的调度数据（当配置了加热继电器和温度传感器时）。
+- **反冲洗剩余时间**：活动反冲洗周期的剩余时间（当配置了 Besgo 自动过滤阀时）。
+- **过滤剩余时间**：当前过滤计划停止前的剩余时间，取自三个过滤定时器中正在运行的那个。默认禁用；如果您想跟踪它，请在实体注册表中启用它。
+- **电解槽运行时间计数器**：五个跟踪电解槽磨损的诊断计数器（当水解模块存在时）：总运行时间、自上次重置以来的运行时间、极性 1 和 2 的运行时间，以及极性切换次数。这五个计数器均为诊断性质且默认禁用；如果您想长期跟踪电解槽磨损，请在实体注册表中启用它们。
+
+### 时间
+控制器为每个定时器块存储每日开始和停止时间。这些实体让您可以从 Home Assistant 读取和更改该时间表。设置一个值会将其写回控制器。只有当匹配的过滤或继电器处于自动模式时，控制器才会遵循定时器的时间表。在手动模式下，时间表会被忽略，但时间仍然可读和可编辑。
+
+- **过滤定时器 1 到 3**：三个过滤时间表的开始和停止时间。第一个定时器的实体默认启用。第二和第三个定时器的实体默认禁用，因为大多数泳池只使用一个时间表。如果您的控制器使用多个时间表，请在实体注册表中启用它们。
+- **辅助继电器定时器 1 到 4**：每个辅助继电器时间表的开始和停止时间。为集成选项中启用的每个辅助继电器添加。每个继电器都有一个第二时间表，其实体默认禁用。如果您使用继电器的第二个每日时段，请在实体注册表中启用它们。
+- **泳池灯定时器**：泳池灯时间表的开始和停止时间。当集成选项中启用了泳池灯继电器时添加。
+
+### 选择（Select）
+
+这些实体暴露控制器的枚举设置。可用选项会根据控制器报告的硬件进行收窄，因此只有当匹配的模块或功能存在时才会显示相应选项。
+
+- **过滤模式**：当前活动的过滤模式（手动、自动、加热、智能、智慧）。只有当控制器具有加热继电器和温度传感器时才会提供加热和智能选项。反冲洗是仅显示模式，仅在控制器已经报告它时显示。
+- **过滤速度**：变速泵的实时变速级别（低、中、高）。只能在控制器处于手动过滤模式时更改。当控制器报告变速泵时添加。
+- **过滤定时器速度 1 到 3**：每个过滤时间表存储的速度，写入该定时器自己的槽位，因此不会改变正在运行的泵速度。第一个定时器的实体默认启用；第二和第三个默认禁用。当控制器报告变速泵时添加。
+- **增压模式**：水解氯冲击模式（未激活、激活、带氧化还原控制的激活）。当未检测到氧化还原模块时，氧化还原控制选项会被移除。当水解模块存在时添加，默认禁用。
+- **反冲洗阀门模式**：在自动和手动操作之间切换 Besgo 自动过滤阀。当配置了过滤阀时添加。
+- **反冲洗持续时间**和**反冲洗重复间隔**：反冲洗运行多长时间以及重复的频率。当配置了过滤阀时添加。
+- **智慧模式：最短过滤时间**：智慧（Intelligent）模式的最短每日运行时间。当控制器具有加热继电器和温度传感器时添加。
+- **pH 泵激活延迟**：pH 加药继电器激活前的延迟。当 pH 模块存在时添加。
+- **继电器模式**：在每个辅助继电器和泳池灯的自动（定时器驱动）与手动操作之间切换。为集成选项中启用的每个辅助继电器或泳池灯添加。
+- **定时器周期**：每个过滤、辅助继电器和泳池灯时间表重复的频率。为每个时间表添加，遵循与匹配定时器相同的选项限制。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+更改控制器的动作（**Set device time**）需要 Home Assistant 管理员账户。只读动作（**Get device time**）可供任何用户使用。
+
+## NeoPool 自动化示例
+
+这些动作可让您让控制器与 Home Assistant 保持同步。以下是一个帮助您入门的示例。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：保持控制器时钟同步
+
+控制器的实时时钟会随时间漂移。此自动化不是每天固定覆盖，而是每小时检查一次漂移，并且只在超过您选择的阈值时才校正时钟。`neopool.get_device_time` 动作返回漂移值，自动化据此采取行动。
+
+<details>
+<summary>保持时钟同步的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "NeoPool - keep the controller clock in sync"
+  triggers:
+    - trigger: time_pattern
+      hours: "/1"
+  actions:
+    - action: neopool.get_device_time
+      data:
+        device_id: abc123device456
+      response_variable: pool_time
+    - if:
+        - condition: template
+          value_template: "{{ pool_time.drift_seconds | abs > 120 }}"
+      then:
+        - action: neopool.set_device_time
+          data:
+            device_id: abc123device456
+```
+
+</details>
+
+</details>
+
+将 `abc123device456` 替换为您控制器的设备 ID。如果您只有一个 NeoPool 控制器，可以在两个动作中都省略 `device_id`。调高或调低模板中的 `120` 可以更改在时钟被校正之前您能容忍的漂移量。
+
+## 数据更新
+
+该集成以固定间隔通过 Modbus 轮询 控制器。为了保持响应速度，集成在每个更新周期内以尽可能少的请求从控制器读取数据。
+
+如果轮询周期失败（例如，因为 Modbus 网关或串口变得不可达），所有实体将转换为 `unavailable`，直到下一次成功轮询。
+
+## 重新配置
+
+如果您的控制器连接发生变化，例如 Modbus TCP 网关移动到不同的 IP 地址或端口、串口设备路径发生变化，或者您需要更改单元 ID、波特率或 Modbus 帧格式，您可以在不删除并重新添加集成的情况下更新连接设置：
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择 NeoPool 集成。
+3. 打开三点 [mdi:dots-vertical] 菜单，然后选择 **Reconfigure**。
+4. 更新设置并提交表单。
+
+集成在保存之前会根据控制器验证新设置。如果在新地址访问到的设备报告的序列号与最初配置的序列号不同，重新配置将被拒绝，以防止将配置项指向不同的控制器。
+
+您无法通过这种方式在网络连接和串口连接之间切换。要更改连接类型，请删除集成并重新添加。
+
+## 诊断
+
+此集成提供诊断信息以帮助排除故障。要下载诊断数据：
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择 NeoPool 集成。
+3. 打开三点 [mdi:dots-vertical] 菜单并选择 **Download diagnostics**。
+
+下载的文件包括配置项、从控制器读取的最新数据以及连接统计信息。主机、端口和控制器序列号等敏感值会被脱敏，显示为 `**REDACTED**`。
+
+## 已知限制
+
+- 不支持发现。Modbus TCP 网关不会暴露能够唯一识别网关后面 NeoPool 控制器的标准发现协议，因此必须手动配置集成。
+- 每个配置项一个控制器。支持多个物理控制器，但每个控制器都需要自己的配置项。
+- 不使用身份验证。Modbus TCP 本身没有身份验证机制；集成依赖于 Home Assistant 与网关之间的网络隔离。网关不应暴露给不受信任的网络。
+- DISPLAY 连接器是保留的。NeoPool 控制器在其 `DISPLAY` 连接器上暴露与 `WIFI` / `EXTERNAL` 上相同的协议，但内置 LCD 通常占用它。在 LCD 已连接的情况下连接到 `DISPLAY` 会导致冲突。
+- 变速泵支持取决于控制器固件。只有当控制器报告变速泵时才会注册过滤速度实体。
+- 泳池灯实体是可选启用的。控制器不会报告是否有物理灯连接到其照明继电器，因此只有在您在集成选项中启用它之后才会注册该实体。
+- 当泳池灯的定时器处于自动模式时，无法控制泳池灯。请先将 **Light mode** 选择设置为手动，然后才能从 Home Assistant 打开或关闭灯。
+- 辅助继电器和盖板下降开关是可选启用的。控制器不会报告每个辅助继电器连接了什么，也不会报告是否存在盖板传感器，因此只有在您在集成选项中启用它们之后才会注册这些开关。
+- 过滤和辅助继电器只能在手动模式下切换。请先将 **Filtration mode** 选择或继电器的模式选择设置为手动。当处于自动模式时，Home Assistant 会显示错误而不是覆盖时间表。
+
+## 故障排除
+
+### 设置期间无法连接
+
+#### 症状：初始配置流程期间出现 "Cannot connect"
+
+在尝试设置集成时，表单显示 **Cannot connect** 或 **Cannot read Modbus** 消息。
+
+#### 描述
+
+集成未能在超时时间内与控制器交换有效的 Modbus 应答。在网络连接上，网关可能不可达或拒绝 TCP 连接；在串口连接上，端口可能错误或被占用，或者线路设置可能不匹配。
+
+#### 解决方法
+
+对于网络连接：
+
+1. 通过 ping 网关 IP 验证 Home Assistant 可以访问 Modbus TCP 网关。
+2. 确认网关配置为 19200 波特率、1 个停止位、无校验（Modbus RTU）。
+
+对于串口连接：
+
+1. 确认串口正确且存在，例如 USB 适配器已插入，或者 ESPHome 串口代理在线且在您的网络上可访问。
+2. 确认波特率与控制器的总线匹配（`19200`）。
+
+对于任一连接：
+
+1. 检查 RS-485 接线（A+ / B− / GND），并确认连接器插入的是 `WIFI` 或 `EXTERNAL`，而不是 `DISPLAY`（当 LCD 已连接时）。
+2. 确保单元 ID 与控制器配置的 Modbus 地址匹配（默认为 `1`）。
+
+### 所有实体突然变为不可用
+
+#### 症状：每个 NeoPool 实体同时变为 `unavailable`
+
+集成提供的所有实体同时变为 `unavailable`，通常发生在网络变更、网关重启或串口或适配器断开之后。
+
+#### 描述
+
+集成已失去与控制器的联系。在连接恢复后的下一次成功轮询时，实体会自动恢复。
+
+#### 解决方法
+
+如果实体在几分钟以上仍不可用：
+
+1. 检查 Home Assistant 日志中的 `neopool` 错误。
+2. 在网络连接上，对 Modbus 网关断电重启，并验证没有其他设备占用了同一连接（每个网关端口一次只能有一个 Modbus 客户端）。
+3. 在串口连接上，确认适配器仍然连接（或 ESPHome 串口代理仍然在线），并且没有其他集成或应用程序使用同一端口。
+
+### 修复问题："Corrupted GPIO register"
+
+#### 症状：创建了一个消息为 "Corrupted GPIO register" 的修复问题
+
+集成在设置后不久或控制器重启后引发一个[修复问题](/home-assistant/integrations/repairs/)。
+
+#### 描述
+
+集成在控制器的 GPIO 配置寄存器中检测到一个已知的坏值。这通常指向一个在固件更新期间被部分写入或丢失的继电器配置。
+
+#### 解决方法
+
+按照修复流程中的步骤确认或修复该状况。一旦寄存器再次读取到有效值，该问题会自动清除。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

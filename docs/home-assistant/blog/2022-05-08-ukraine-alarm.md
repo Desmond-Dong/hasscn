@@ -1,26 +1,29 @@
 ---
-title: '2022.5.3：Ukraine Alarm 集成，空袭或炮击警报即时提醒'
-description: '2022 年 2 月，俄罗斯入侵乌克兰(https://en.wikipedia.org/wiki/2022RussianinvasionofUkraine)。此后两国一直处于战争状态。乌克兰平民随时可能遭遇交火，或成为俄军蓄意攻击目标。乌克兰推出了 Ukraine。'
+title: 2022.5.3：Ukraine Alarm 集成，获取空袭或炮击警报
+description: Home Assistant 特别版本，提供全新的 Ukraine Alarm 集成。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 2022.5.3：Ukraine Alarm 集成，空袭或炮击警报即时提醒
 
-2022 年 2 月，[俄罗斯入侵乌克兰](https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine)。此后两国一直处于战争状态。乌克兰平民随时可能遭遇交火，或成为俄军蓄意攻击目标。乌克兰推出了 [Ukraine 报警](https://www.ukrainealarm.com/) 服务，用于在附近出现战事时向民众发出通知。
+# 2022.5.3：Ukraine Alarm 集成，获取空袭或炮击警报
 
-今天我们发布了 Home Assistant 的一个特别版本，让全新的 Ukraine 报警 集成面向所有人开放。该集成由 [Paul Annekov](https://github.com/PaulAnnekov) 贡献。此集成会跟踪用户所在区域的警报，并以安全二元传感器的形式呈现。你可以在自动化中使用这些传感器，在危险来临时提醒家中成员。
+2022 年 2 月，[俄罗斯入侵乌克兰](https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine)。两国自此一直处于战争状态。乌克兰公民随时可能被卷入交火，或成为俄罗斯军队蓄意攻击的目标。乌克兰推出了 [Ukraine Alarm](https://www.ukrainealarm.com/) 服务，帮助公民在附近发生战斗时收到通知。
 
-使用这个 My 按钮将 Ukraine 报警添加到你的 Home Assistant：
+今天我们发布一个特别版本的 Home Assistant，让所有人都能使用全新的 Ukraine Alarm 集成。该集成由 [Paul Annekov](https://github.com/PaulAnnekov) 贡献。它会跟踪用户所在地区的警报，并以安全二进制传感器的形式呈现。这些传感器可用于自动化中，从而通知家中的成员存在危险。
+
+使用此 My 按钮将 Ukraine Alarm 添加到你的 Home Assistant：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ukraine_alarm)
 
 Бережіть себе,<br>
 Paulus
 
-_(英文截图位于乌克兰语截图下方)_
+_（乌克兰语截图之后的英文截图）_
 
-<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/integration_uk.png" class='no-shadow' alt="乌克兰语截图：Home Assistant 中 Ukraine 报警集成提供的安全传感器。">
+<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/integration_uk.png" class='no-shadow' alt="Screenshot in Ukranian of safety sensors provided by the Ukraine Alarm in integration in Home Assistant">
 
 <!--more-->
 
-<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/automation_uk.png" class='no-shadow' alt="乌克兰语截图：基于安全传感器可实现的自动化示例。">
+<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/automation_uk.png" class='no-shadow' alt="Screenshot in Ukranian of possible automations based on the safety sensors.">
 
-<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/integration.png" class='no-shadow' alt="截图：Home Assistant 中 Ukraine 报警集成提供的安全传感器。">
+<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/integration.png" class='no-shadow' alt="Screenshot of safety sensors provided by the Ukraine Alarm in integration in Home Assistant">
 
-<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/automation.png" class='no-shadow' alt="截图：基于安全传感器可实现的自动化示例。">
+<img src="/home-assistant/images/blog/2022-05-ukraine-alarm/automation.png" class='no-shadow' alt="Screenshot of possible automations based on the safety sensors.">

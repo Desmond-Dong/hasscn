@@ -1,209 +1,216 @@
 ---
 title: AlarmDecoder
-description: 关于如何使用 AlarmDecoder 设备将 DSC/Honeywell 报警面板集成到 Home Assistant 的说明。
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Sensor
 ha_release: 0.43
-ha_iot_class: Local Push
 ha_domain: alarmdecoder
+ha_integration_type: device
+ha_category:
+  - Alarm systems
+ha_iot_class: Local Push
 ha_config_flow: true
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
   - sensor
-ha_integration_type: device
+description: 关于如何使用 AlarmDecoder 设备将 DSC/Honeywell 报警主机与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# AlarmDecoder
 
-**AlarmDecoder** integration 允许拥有 DSC 或 Honeywell 报警面板的 Home Assistant 用户利用其报警系统和传感器为 Home Assistant 提供有关其家庭的丰富信息。Home Assistant 与报警面板之间的连接通过 Nu Tech Software Solutions 生产的设备（称为 AlarmDecoder）实现。AlarmDecoder 设备为报警面板提供串行、TCP/IP 套接字或 USB 接口，并在其中模拟报警键盘。
+**AlarmDecoder** 集成 集成让拥有 DSC 或 Honeywell 报警主机的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供关于家庭的丰富信息。Home Assistant 与报警主机之间的连接通过 Nu Tech Software Solutions 生产的一款名为 AlarmDecoder 的设备实现。AlarmDecoder 设备提供串口、TCP/IP 套接字或 USB 接口连接到报警主机，并模拟一个报警键盘。
 
 请访问 [AlarmDecoder 网站](https://www.alarmdecoder.com/) 了解有关 AlarmDecoder 设备的更多信息。
 
-目前 Home Assistant 支持以下 device 类型：
+Home Assistant 目前支持以下 设备 类型：
 
 - [报警控制面板](#alarm-control-panel)：报告报警状态，可用于布防/撤防系统
-- 传感器：模拟键盘显示
-- 二值传感器：报告区域状态
+- 传感器：模拟键盘显示屏
+- 二进制传感器：报告防区状态
 
-这是一个完全基于事件的集成。AlarmDecoder 设备发送的任何 event 都将立即反映在 Home Assistant 中。
+这是一个完全基于事件的集成。AlarmDecoder 设备发送的任何 事件 都会立即反映在 Home Assistant 中。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 AlarmDecoder device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-系统将提示您选择协议（即 `socket` 或 `serial`）。根据您的选择，系统将要求您提供以下连接信息：
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=alarmdecoder)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=alarmdecoder) 按钮。
+
+- 搜索 **AlarmDecoder** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+系统会提示您选择一种协议（例如 `socket` 或 `serial`）。根据您的选择，系统会要求您提供以下连接信息：
 
 - **socket**：
-  - **host** - 连接到报警面板的 AlarmDecoder 设备的主机名或 IP 地址。
-  - **port** - AlarmDecoder 可访问的端口（即 `10000`）。
+  - **host** - 连接到您报警主机的 AlarmDecoder 设备的主机名或 IP 地址。
+  - **port** - AlarmDecoder 可访问的端口（例如 `10000`）。
 - **serial**：
-  - **path** - AlarmDecoder 设备的路径（即 `/dev/ttyUSB0`）。
-  - **baud rate** - AlarmDecoder 设备的波特率（即 `115200`）。
+  - **path** - AlarmDecoder 设备的路径（例如 `/dev/ttyUSB0`）。
+  - **baud rate** - AlarmDecoder 设备的波特率（例如 `115200`）。
 
 ## 设置
 
-按照上述说明设置 AlarmDecoder 后，可以通过在 **[设置 > 设备与服务](https://my.home-assistant.io/redirect/integrations/)** 页面上的 _AlarmDecoder_ 卡片上选择 _选项_ 来配置布防设置和区域。
+按照上述说明完成 AlarmDecoder 的设置后，可以在**[![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)**页面上的 _AlarmDecoder_ 卡片中选择_选项_来配置布防设置和防区。
 
 ### 布防设置
 
-AlarmDecoder 目前有 3 个布防设置（如下所示）。
+AlarmDecoder 目前有 3 项布防设置（如下所示）。
 
-- **替代夜间模式** - 对于 Honeywell 系统，设置为 `true` 可在夜间布防时启用 _夜间留守_ 模式而不是 _即时_ 模式。对于 DSC 系统，设置为 `true` 可在夜间布防时启用 _无入口_ 模式而不是 _留守_ 模式。对于这两个系统，当此选项设置为 `true` 时，**无论 _布防需要密码_ 设置如何**，夜间布防都需要密码。有关更多信息，请参阅下面的[布防按键序列](#arming-key-sequences)部分。
-- **布防时自动旁路** - （仅限 Honeywell）设置为 `true` 可在布防前发送 `code` + `6#` 自动旁路所有打开的区域。仅当布防时有故障区域时，此设置才需要密码。
-- **布防需要密码** - 设置为 `false` 可启用无需密码的布防。有关更多信息，请参阅下面的[布防按键序列](#arming-key-sequences)部分。
+- **Alternative Night Mode（备用夜间模式）** - 对于 Honeywell 系统，设置为 `true` 可在夜间布防时启用 _Night-Stay_ 模式而非 _Instant_ 模式。对于 DSC 系统，设置为 `true` 可在夜间布防时启用 _No-Entry_ 模式而非 _Stay_ 模式。对于这两种系统，只要此选项设置为 `true`，夜间布防时就需要输入密码，**无论_布防需要密码_设置如何。**更多信息请参阅下文的[布防按键序列](#arming-key-sequences)部分。
+- **Auto Bypass on Arm（布防时自动旁路）** - （仅限 Honeywell）设置为 `true` 可在布防前通过发送 `code` + `6#` 自动旁路所有打开的防区。此设置仅在布防时存在故障防区的情况下才需要密码。
+- **Code Required for Arming（布防需要密码）** - 设置为 `false` 可在无需密码的情况下布防。更多信息请参阅下文的[布防按键序列](#arming-key-sequences)部分。
 
-### 区域
+### 防区
 
-可以通过选项表单添加、编辑和删除区域。
+要添加、编辑或删除防区，请前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 **AlarmDecoder**，选择**选项**，然后选择**防区**。
 
-添加到 AlarmDecoder 的每个 zone 都将创建自己的[二值传感器](https://www.home-assistant.io/integrations/binary_sensor/)。
+添加到 AlarmDecoder 的每个 zone 都会创建其对应的[二进制传感器](/home-assistant/integrations/binary_sensor/)。
 
-#### 添加新区域
+#### 添加新防区
 
-出现提示时，输入您要添加的 zone 编号。选择 _提交_ 进入下一个屏幕，系统将提示您输入[区域设置](#zone-settings)。再次选择 _提交_ 进行保存。
+在提示时，输入您要添加的 zone 编号。选择_提交_进入下一屏幕，系统会提示您输入[防区设置](#zone-settings)。再次选择_提交_以保存。
 
-**注意：** 输入的区域编号将作为属性显示在创建的二值传感器实体上，以便日后轻松编辑区域设置。
+**注意：**输入的防区编号将作为属性显示在所创建的二进制传感器实体上，以便日后轻松编辑防区设置。
 
-#### 编辑现有区域
+#### 编辑现有防区
 
-出现提示时，输入您要编辑的 zone 编号。选择 _提交_ 进入下一个屏幕，现有区域设置将被预填充。编辑区域设置并选择 _提交_ 保存更改。
+在提示时，输入您要编辑的 zone 编号。选择_提交_进入下一屏幕，现有防区设置将被预填充。编辑防区设置并选择_提交_以保存更改。
 
-#### 删除现有区域
+#### 删除现有防区
 
-出现提示时，输入您要删除的 zone 编号。选择 _提交_ 进入下一个屏幕，现有区域设置将被预填充。清除 _区域名称_ 字段并选择 _提交_。
+在提示时，输入您要删除的 zone 编号。选择_提交_进入下一屏幕，现有防区设置将被预填充。清空_防区名称_字段并选择_提交_。
 
-#### 区域设置
+#### 防区设置
 
-zone 的设置如下所述：
+zone 的设置说明如下：
 
-- **区域名称** - 区域的名称
-- **区域类型** - 传感器的类型（请参阅[设备类](https://www.home-assistant.io/integrations/binary_sensor/#device-class)）
-- **RF 序列号** - （可选）与无线 RF 区域关联的 RF 序列号。提供此字段允许 Home Assistant 将原始传感器数据关联到给定区域，从而可以直接监控状态、电池和监控状态。
-- **RF 回路** - （可选）与 RF 区域关联的回路编号（1、2、3 或 4）。提供此字段允许 Home Assistant 从原始传感器数据以及面板显示中读取打开/关闭状态，这意味着它可以正确显示报警布防时被旁路的 RF 区域是打开还是关闭。（这是 RF 区域的 relayaddr/relaychan 的替代方案。）
-- **继电器地址** - （可选）与区域关联的继电器或区域扩展板的地址。（例如：12、13、14 或 15）。通常用于面板不会发送旁路区域（如在家布防状态期间的运动）的情况，Vista 20P 就是一个例子。AlarmDecoder 可以模拟区域扩展板，面板可以编程为将区域事件推送到此虚拟扩展器。这允许使用旁路区域二值传感器。一个例子是在夜间使用旁路运动传感器进行基于运动的自动灯光，而系统在运动传感器被旁路的情况下布防。
-- **继电器通道** - （可选）与区域关联的继电器或区域扩展板的通道。（例如：继电器扩展板为 1、2、3 或 4，区域扩展板为 1 - 8）
+- **Zone Name（防区名称）** - 防区的名称
+- **Zone Type（防区类型）** - 传感器类型（参见[设备类别](/home-assistant/integrations/binary_sensor/#device-class)）
+- **RF Serial（RF 序列号）** - （可选）与无线 RF 防区关联的 RF 序列号。提供此字段可让 Home Assistant 将原始传感器数据关联到指定防区，从而直接监控状态、电池和监管状态。
+- **RF Loop（RF 回路）** - （可选）与 RF 防区关联的回路编号（1、2、3 或 4）。提供此字段可让 Home Assistant 除了从主机显示屏读取开/闭状态外，还能从原始传感器数据中读取开/闭状态，这意味着在报警布防时，它可以正确显示被旁路的 RF 防区为打开或关闭。（这是下文 relayaddr/relaychan 针对 RF 防区的替代方案。）
+- **Relay Address（继电器地址）** - （可选）要与该防区关联的继电器或防区扩展板的地址（例如：12、13、14 或 15）。通常用于主机不会发送被旁路防区（如在家布防状态下的移动探测器）的情况，Vista 20P 就是一个例子。AlarmDecoder 可以模拟一块防区扩展板，并且可以将主机编程为向该虚拟扩展板推送防区事件。这样就可以使用被旁路防区的二进制传感器。一个例子是在系统布防且移动探测器被旁路的情况下，夜间使用被旁路的移动探测器实现基于移动的自动灯光。
+- **Relay Channel（继电器通道）** - （可选）要与该防区关联的继电器或防区扩展板的通道（例如：继电器扩展板为 1、2、3 或 4，防区扩展板为 1 - 8）
 
 ## 报警控制面板
 
-报警面板上有多个属性可为您提供有关报警的更多信息。
+报警面板上有多个可用属性，可为您提供有关报警的更多信息。
 
 - `ac_power`：如果您的系统有交流电源供电，则设置为 `true`。
-- `alarm_event_occurred`：如果您的系统最近被触发，则设置为 `true`。当 `alarm_event_occurred` 为 `true` 时，必须通过输入您的密码 + 1（或调用 `alarm_control_panel.alarm_disarm` 动作）来清除它，然后才能尝试布防报警。
-- `backlight_on`：如果您的键盘背光亮起，则设置为 `true`。
-- `battery_low`：如果您的系统备用电池电量低，则设置为 `true`。
-- `check_zone`：如果您的系统检测到区域有问题，则设置为 `true`。
-- `chime`：如果您的系统的门铃已激活，则设置为 `true`。激活后，当报警撤防时，每当门或窗发生故障，您的系统都会发出蜂鸣声。
-- `entry_delay_off`：如果您的系统处于"即时"模式，则设置为 `true`，这意味着任何故障都会触发报警。
+- `alarm_event_occurred`：如果您的系统最近被触发，则设置为 `true`。当 `alarm_event_occurred` 为 `true` 时，必须先输入密码 + 1（或调用 `alarm_control_panel.alarm_disarm` 动作）清除该状态，然后才能尝试布防报警。
+- `backlight_on`：如果键盘背光已开启，则设置为 `true`。
+- `battery_low`：如果系统的备用电池电量低，则设置为 `true`。
+- `check_zone`：如果系统检测到某个防区存在问题，则设置为 `true`。
+- `chime`：如果系统的门铃提示音已激活，则设置为 `true`。激活后，只要在报警撤防状态下门或窗被触发，系统就会发出蜂鸣声。
+- `entry_delay_off`：如果您的系统处于"Instant"（即时）模式，则设置为 `true`，这意味着任何触发都会立即响起警报。
 - `programming_mode`：如果您的系统处于编程模式，则设置为 `true`。
-- `ready`：如果您的系统准备好布防，则设置为 `true`。任何故障，包括运动传感器，都会使此值为 `false`。
-- `zone_bypassed`：如果您的系统当前正在旁路某个区域，则设置为 `true`。
-- `code_arm_required`：设置为您的 AlarmDecoder 选项中指定的值。
+- `ready`：如果您的系统已准备好布防，则设置为 `true`。任何故障（包括移动传感器）都会使该值变为 `false`。
+- `zone_bypassed`：如果您的系统当前正在旁路某个防区，则设置为 `true`。
+- `code_arm_required`：设置为在 AlarmDecoder 选项中指定的值。
 
-## 动作
+## 动作列表
 
-**Alarm Decoder** integration 为您提供多个 actions 来控制您的报警。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-- `alarm_arm_away`：在外出模式下布防报警；所有故障都会触发报警。
-- `alarm_arm_home`：在留守模式下布防报警；门或窗的故障会触发报警。
-- `alarm_arm_night`：根据 `替代夜间模式` 选项布防报警。
-- `alarm_disarm`：从任何状态撤防报警。
-- `alarmdecoder.alarm_keypress`：向报警发送一串字符，就像您在键盘上触摸了这些键一样。
-- `alarmdecoder.alarm_toggle_chime`：切换报警的门铃状态。
+除此之外，**AlarmDecoder** 集成 集成还支持标准的报警控制面板动作来控制您的报警：离家布防、在家布防、夜间布防和撤防。
 
 :::note
-`alarm_arm_custom_bypass` 和 `alarm_trigger` 虽然在 Home Assistant 的动作列表中可用，但目前在 Alarm Decoder 平台上尚未实现。
-
+`alarm_arm_custom_bypass` 和 `alarm_trigger` 虽然在 Home Assistant 的动作列表中可用，但目前尚未在 AlarmDecoder 平台中实现。
 :::
-### 示例
 
-使用可用的 actions 和属性的组合，您可以创建开关模板。
+## 示例
 
-### 门铃状态和控制
+### 门铃提示音状态与控制
 
+结合可用的 动作 和属性，您可以创建开关模板。
 
 ```yaml
-- platform: template
-  switches:
-    alarm_chime:
-      friendly_name: Chime
-      value_template: "{{ is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) }}"
-      turn_on:
-        - condition: state
-          entity_id: alarm_control_panel.alarm_panel
-          attribute: chime
-          state: False
-        - action: alarmdecoder.alarm_toggle_chime
-          target:
+# Example configuration.yaml entry
+template:
+  - switch:
+      - name: "Chime"
+        unique_id: alarm_chime
+        state: >
+          {{ is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) }}
+        turn_on:
+          - condition: state
             entity_id: alarm_control_panel.alarm_panel
-          data:
-            code: !secret alarm_code
-      turn_off:
-        - condition: state
-          entity_id: alarm_control_panel.alarm_panel
-          attribute: chime
-          state: True
-        - action: alarmdecoder.alarm_toggle_chime
-          target:
+            attribute: chime
+            state: false
+          - action: alarmdecoder.alarm_toggle_chime
+            target:
+              entity_id: alarm_control_panel.alarm_panel
+            data:
+              code: !secret alarm_code
+        turn_off:
+          - condition: state
             entity_id: alarm_control_panel.alarm_panel
-          data:
-            code: !secret alarm_code
-      icon_template: >-
-        {% if is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) %}
-          mdi:bell-ring
-        {% else %}
-          mdi:bell-off
-        {% endif %}
+            attribute: chime
+            state: true
+          - action: alarmdecoder.alarm_toggle_chime
+            target:
+              entity_id: alarm_control_panel.alarm_panel
+            data:
+              code: !secret alarm_code
+        icon: >
+          {{ 'mdi:bell-ring'
+             if is_state_attr('alarm_control_panel.alarm_panel', 'chime', true)
+             else 'mdi:bell-off' }}
 ```
-
 
 ## 布防按键序列
 
-下表显示了不同面板品牌和配置设置组合用于布防的按键序列。它们取自 [adext](https://pypi.org/project/adext/) PyPI 包。
+下表显示了针对不同主机品牌和配置设置组合进行布防所使用的按键序列。它们取自 [adext](https://pypi.org/project/adext/) PyPI 软件包。
 
 ### Honeywell
 
 #### code_arm_required = true（默认）
 
-| 模式                                                    | 按键序列  |
+| 模式                                                    | 按键序列      |
 | ------------------------------------------------------- | ------------- |
 | `alarm_arm_home`                                        | `code` + `3`  |
 | `alarm_arm_away`                                        | `code` + `2`  |
-| `alarm_arm_night` (`alt_night_mode` = `false`，默认) | `code` + `7`  |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `code` + `7`  |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `code` + `33` |
 
 #### code_arm_required = false
 
-| 模式                                                    | 按键序列  |
+| 模式                                                    | 按键序列      |
 | ------------------------------------------------------- | ------------- |
 | `alarm_arm_home`                                        | `#3`          |
 | `alarm_arm_away`                                        | `#2`          |
-| `alarm_arm_night` (`alt_night_mode` = `false`，默认) | `#7`          |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `#7`          |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `code` + `33` |
 
 ### DSC
 
 #### code_arm_required = true（默认）
 
-| 模式                                                    | 按键序列  |
+| 模式                                                    | 按键序列      |
 | ------------------------------------------------------- | ------------- |
 | `alarm_arm_home`                                        | `code`        |
 | `alarm_arm_away`                                        | `code`        |
-| `alarm_arm_night` (`alt_night_mode` = `false`，默认) | `code`        |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `code`        |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `*9` + `code` |
 
 #### code_arm_required = false
 
 :::note
-下面的 `chr(4)` 和 `chr(5)` 序列分别等同于按下 <em>留守</em> 和 <em>外出</em> 键盘键（如 <a href='https://www.alarmdecoder.com/wiki/index.php/Protocol#Special_Keys'>AlarmDecoder 文档</a> 中所述）。
-
-
+下文中的 `chr(4)` 和 `chr(5)` 序列分别等同于按下键盘上的 <em>Stay</em>（在家）和 <em>Away</em>（离家）按键（如 <a href='https://www.alarmdecoder.com/wiki/index.php/Protocol#Special_Keys'>AlarmDecoder 文档</a>所述）。
 :::
-| 模式                                                    | 按键序列                   |
+
+| 模式                                                    | 按键序列                       |
 | ------------------------------------------------------- | ------------------------------ |
 | `alarm_arm_home`                                        | `chr(4)` + `chr(4)` + `chr(4)` |
 | `alarm_arm_away`                                        | `chr(5)` + `chr(5)` + `chr(5)` |
-| `alarm_arm_night` (`alt_night_mode` = `false`，默认) | `chr(4)` + `chr(4)` + `chr(4)` |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `chr(4)` + `chr(4)` + `chr(4)` |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `*9` + `code`                  |

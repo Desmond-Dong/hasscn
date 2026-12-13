@@ -1,0 +1,215 @@
+---
+title: Kiosker
+ha_release: 2026.5
+ha_domain: kiosker
+ha_integration_type: device
+ha_category:
+  - Phones & companion apps
+ha_iot_class: Local Polling
+ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @Claeysson
+ha_platforms:
+  - binary_sensor
+  - button
+  - sensor
+  - switch
+description: 将 Kiosker 与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+---
+
+# Kiosker
+
+[Kiosker](https://kiosker.io) 是一款功能强大且易于使用的 iPad 和 iPhone 网页信息亭（kiosk）应用。本集成使你可以通过 Kiosker API 控制你的 Kiosker 应用。
+
+## 前提条件
+
+本集成要求你已购买 Kiosker Pro 或拥有有效的 Kiosker 订阅。你可以免费试用 Kiosker（包括本集成）7 天。
+
+你需要在 Kiosker 设置中启用 API 服务器。你还需要生成一个访问令牌（access token），并找到设备的 IP 地址。有关如何配置 Kiosker 应用的更多信息，请参阅 [Kiosker 文档](https://docs.kiosker.io/#/api)。
+
+## 支持的设备
+
+你需要运行 26.4.1 或更高版本，本集成才能完全正常工作。
+
+## 配置
+
+要将 Kiosker device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kiosker)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kiosker) 按钮。
+
+- 搜索 **Kiosker** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：设备的 IP 地址或主机名。
+- **`API Token`**：从 Kiosker 应用生成的 API 令牌。
+- **`Use SSL`**：使用 HTTPS 连接到 Kiosker 应用。Kiosker API 必须已配置为 SSL。
+- **`Verify certificate`**：验证 SSL 证书。仅对有效证书启用。
+
+## 功能
+
+:::note
+由于 Apple 对设备控制的严格限制，无法通过本集成控制任何物理功能，例如屏幕或设备休眠。
+:::
+
+本集成将所有 Kiosker API 功能开放给 Home Assistant。
+
+## 支持的功能
+
+**Kiosker** 集成提供以下实体（entity）。
+
+### 传感器
+
+- **电池电量**
+  - 显示设备当前的电池电量百分比。
+- **最后交互**
+  - 显示设备最后一次被交互的时间。
+- **最后运动**
+  - 显示最后一次检测到运动的时间。当已安排带运动检测的屏幕保护程序或启用了摄像头传感器时可用。
+- **环境光**
+  - 显示当前的环境光照水平。当已安排带运动检测的屏幕保护程序或启用了摄像头传感器时可用。
+- **黑屏文本**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+  - 显示当前在黑屏上显示的文本。如果没有可见的黑屏，则默认为未知。
+- **黑屏图标**（默认禁用）
+  - 显示当前在黑屏上显示的 SF Symbol 图标名称。如果没有可见的黑屏，则默认为未知。
+- **黑屏背景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #000000）显示黑屏的背景颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏前景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #FFFFFF）显示黑屏的文本/图标颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏到期时间**（默认禁用）
+  - 显示黑屏到期前的剩余时间（秒）。如果没有可见的黑屏，则默认为未知。
+- **黑屏按钮背景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #FFFFFF）显示关闭按钮的背景颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏按钮前景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #000000）显示关闭按钮的文本颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏按钮文本**（默认禁用）
+  - 显示关闭按钮上的标签。如果没有可见的黑屏，则默认为未知。
+- **黑屏声音**（默认禁用）
+  - 显示黑屏显示时所播放声音的 SystemSoundID。如果没有可见的黑屏，则默认为未知。
+
+### 二进制传感器
+
+- **充电状态**
+  - 显示设备是否已连接充电器。
+- **屏幕保护程序状态**
+  - 显示屏幕保护程序当前是否处于活动状态。
+- **黑屏状态**
+  - 显示屏幕当前是否处于黑屏状态。
+- **黑屏可关闭**（默认禁用）
+  - 显示当前的黑屏是否可由用户关闭。当没有黑屏处于活动状态时显示为未知。
+
+### 开关
+
+- **禁用屏幕保护程序**
+  - 禁用当前处于活动状态的屏幕保护程序。
+
+### 按钮
+
+- **Ping**
+  - 向设备发送 ping 以验证其是否可达。当设备响应时会创建一条日志簿（logbook）条目。
+- **刷新页面**
+  - 重新加载设备上显示的当前页面。
+- **回到主页**
+  - 将设备导航到其配置的主页 URL。
+- **前进**
+  - 在浏览器历史记录中向前导航。
+- **后退**
+  - 在浏览器历史记录中向后导航。
+- **打印页面**
+  - 触发打印当前页面。
+- **清除缓存**
+  - 清除设备上的浏览器缓存。
+- **清除 Cookie**
+  - 清除设备上的所有 Cookie。
+- **关闭屏幕保护程序**
+  - 关闭当前处于活动状态的屏幕保护程序。
+- **清除黑屏**
+  - 清除当前处于活动状态的黑屏。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 数据更新
+
+本集成每 15 秒从设备获取一次数据。
+
+## 故障排除
+
+### 无法设置设备
+
+#### 症状
+
+尝试设置集成时，表单显示错误消息。
+
+##### 描述
+
+这意味着 Home Assistant 无法连接到 Kiosker 应用。
+
+##### 解决方法
+
+1. 确保 Kiosker 正在前台运行。
+2. 确保已在设置中启用 API。
+3. 确保你已生成 API 令牌。
+4. 确保主机名或 IP 地址正确。
+5. 如果你启用了 IP 过滤，请确保你的主机 IP 在白名单中。
+6. 如果你启用了 TLS，请确保你已在 Kiosker 应用中安装了有效证书，通常是自签名证书。
+7. 如果你启用了 `Verify certificate`，请确保证书有效，并且根证书在主机上被标记为受信任。
+
+### 设备变为不可用
+
+#### 症状
+
+设备和实体显示为灰色。
+
+##### 描述
+
+这意味着 Home Assistant 无法连接到 Kiosker 应用。
+
+##### 解决方法
+
+1. 确保 Kiosker 正在前台运行。
+2. 确保已在设置中启用 API。
+3. 确保你已生成 API 令牌且未更改过它。
+4. 确保主机名或 IP 地址正确且未发生更改。
+5. 如果你启用了 IP 过滤，请确保你的主机 IP 在白名单中。
+6. 如果你启用了 TLS，请确保你已在 Kiosker 应用中安装了有效证书，通常是自签名证书。
+7. 如果你启用了 `Verify certificate`，请确保证书有效，并且根证书在主机上被标记为受信任。
+
+### Home Assistant 要求你重新进行身份验证
+
+如果 Kiosker 应用中的 API 令牌被重新生成或更改，Home Assistant 会检测到身份验证失败并启动重新身份验证流程。在集成的通知上选择 **重新配置**，并输入新令牌。集成将重新连接，而不会丢失你现有的实体或自动化（automation）。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

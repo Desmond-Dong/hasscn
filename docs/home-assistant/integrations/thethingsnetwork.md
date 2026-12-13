@@ -1,26 +1,29 @@
 ---
-title: The Things Network
-description: 'The Things Network 集成允许您在 Home Assistant 中与 The Things Network(https://www.thethingsnetwork.org) 交互。这个由社区驱动的开放网络支持 LoRaWAN(https://www.lora-alliance.org/)。'
-ha_category:
-  - Hub
-  - Sensor
+title: The Things Network (Cloud Storage)
 ha_release: 0.55
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@angelnu'
 ha_domain: thethingsnetwork
+ha_integration_type: hub
+ha_category:
+  - Wireless protocols
+  - Web & data connectors
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @angelnu
 ha_platforms:
   - sensor
-ha_integration_type: hub
-ha_config_flow: true
+description: 在 Home Assistant 中读取 The Things Network 存储的设备数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# The Things Network
 
-**The Things Network** 集成允许您在 Home Assistant 中与 [The Things Network](https://www.thethingsnetwork.org) 交互。这个由社区驱动的开放网络支持 [LoRaWAN](https://www.lora-alliance.org/)，可实现低带宽（每条消息 51 字节）的远距离通信（约 5 到 15 公里）。[网关](https://www.thethingsnetwork.org/docs/gateways/) 会将从传感器接收到的数据传输到 The Things Network。
+# The Things Network (Cloud Storage)
+
+**The Things Network (Cloud Storage)** 集成 集成会根据 [The Things Network](https://www.thethingsnetwork.org/) 存储的已解码数据字段创建传感器。
+
+要通过 LoRaWAN 设备集成连接实时设备流量，请使用 [The Things Network](/home-assistant/integrations/thethingsnetwork_lorawan/)。
 
 The Things Network 支持多种集成方式来提供数据：
 
-| The Things Network Integration | Home Assistant platform |
+| The Things Network 集成 | Home Assistant 平台 |
 |---|---|
 | [MQTT](https://www.thethingsindustries.com/docs/integrations/mqtt) | [`MQTT`](/home-assistant/integrations/mqtt) |
 | [Storage](https://www.thethingsindustries.com/docs/integrations/storage) | [`thethingsnetwork`](#setup) |
@@ -28,19 +31,17 @@ The Things Network 支持多种集成方式来提供数据：
 
 Home Assistant 目前支持以下设备类型：
 
-- [Prerequisites](#prerequisites)
-- [Sensor](#sensor)
-
+- [前提条件](#prerequisites)
+- [传感器](#sensor)
 
 ## 前提条件
 
-
-1. 访问 [The Things Network Console](https://console.thethingsnetwork.org/) 网站，使用 The Things Network 凭据登录，并在 **Applications** 中选择您的应用。
+1. 访问 [The Things Network Console](https://console.thethingsnetwork.org/) 网站，使用您的 The Things Network 凭据登录，然后从 **Applications** 中选择您的应用程序。
    - **Application ID** 用于标识您的数据范围。
 
    ![Application overview](/home-assistant/images/integrations/thethingsnetwork/applications.png)
 
-2. 在 integrations 菜单下启用 storage 集成：
+2. 在集成菜单下，启用存储集成：
 
    ![Storage Integration](/home-assistant/images/integrations/thethingsnetwork/storage_integration.png)
 
@@ -48,17 +49,34 @@ Home Assistant 目前支持以下设备类型：
 
    ![Payload Formatters](/home-assistant/images/integrations/thethingsnetwork/payload_formatters.png)
 
-4. 您需要 API 密钥才能读取应用中的数据。
-   - 所需的最小权限为 `Read Application Traffic (uplink and downlink)`。
+4. 您需要一个 API 密钥才能读取应用程序中的数据。
+   - 所需的最低权限为 `Read Application Traffic (uplink and downlink)`。
 
    ![API keys](/home-assistant/images/integrations/thethingsnetwork/apis_key.png)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 The Things Network (Cloud Storage) hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=thethingsnetwork)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=thethingsnetwork) 按钮。
+
+- 搜索 **The Things Network (Cloud Storage)** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 传感器
 
-所有由 The Things Network 解码的上行消息（包括 `decoded_payload` 条目）都会由此集成处理。`decoded_payload` 中的每个字段都会作为一个 Home Assistant 传感器实体添加。
+The Things Network 解码的所有上行消息（包含 `decoded_payload` 条目）都将由此集成处理。`decoded_payload` 中的每个字段都会被添加为一个 Home Assistant 传感器实体。

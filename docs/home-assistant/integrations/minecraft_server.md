@@ -1,87 +1,189 @@
 ---
 title: Minecraft Server
-description: 'Minecraft(https://www.minecraft.net/en-us) 是由 Mojang Studios 开发的沙盒游戏。Minecraft 服务器允许玩家通过互联网或局域网与其他玩家一起游玩。Minecraft Server 集成让您可以在 Home Assistant 中获取。'
 ha_release: 0.106
+ha_domain: minecraft_server
+ha_integration_type: service
 ha_category:
-  - Binary sensor
-  - Sensor
+  - Gaming
 ha_iot_class: Local Polling
+ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - '@elmurato'
-  - '@zachdeibert'
-ha_domain: minecraft_server
+  - @elmurato
+  - @zachdeibert
 ha_platforms:
   - binary_sensor
   - diagnostics
   - sensor
-ha_integration_type: service
-ha_quality_scale: silver
+description: 有关如何将 Minecraft 服务器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Minecraft Server
 
-[Minecraft](https://www.minecraft.net/en-us) 是由 Mojang Studios 开发的沙盒游戏。Minecraft 服务器允许玩家通过互联网或局域网与其他玩家一起游玩。**Minecraft Server** 集成让您可以在 Home Assistant 中获取 Minecraft 服务器的信息。它同时支持 **Java Edition** 和 **Bedrock Edition** 服务器。
+[Minecraft](https://www.minecraft.net/en-us) 是由 Mojang Studios 开发的一款沙盒视频游戏。Minecraft 服务器允许玩家通过互联网或局域网与其他玩家一起游戏。**Minecraft Server** 集成可让您在 Home Assistant 中从 Minecraft 服务器获取信息。它支持 **Legacy Java Edition**、**Java Edition** 和 **Bedrock Edition** 服务器。
+
+## 使用场景
+
+- 监控 Minecraft 服务器是否在线并正常响应。
+- 跟踪玩家数量和服务器容量。
+- 查看服务器运行的版本。
+- 当服务器离线或玩家加入、离开时触发自动化。
 
 ## 前提条件
 
-- Minecraft Java Edition 服务器必须为 1.4 或更高版本。
-- 对于 1.7 或更高版本的服务器，必须在服务器配置文件（`server.properties`）中将 `enable-status` 参数设置为 `true`。
+- Minecraft Java Edition 服务器必须是 beta 版本 1.8+ 或正式版本 1.0+。
+- 正式版本 1.16+ 的 Minecraft Java Edition 服务器必须在服务器配置文件（`server.properties`）中将配置参数 `enable-status` 设置为 `true`。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+要将 Minecraft Server service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=minecraft_server)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=minecraft_server) 按钮。
+
+- 搜索 **Minecraft Server** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+在设置过程中，系统会提示您选择**服务器版本类型**并输入**服务器地址**。
+
+### 服务器版本类型
+
+**服务器版本类型**决定了从服务器获取状态信息时使用哪种协议。请从以下选项中选择一个：
+
+- **Legacy Java Edition**：Java Edition beta 1.8 至正式版本 1.6.4
+- **Java Edition**：Java Edition 正式版本 1.7+
+- **Bedrock Edition**：所有 Bedrock Edition 版本
+
+:::note
+默认为 **Java Edition**。
 :::
-
-在设置过程中，系统会提示您输入服务器的**地址**。
 
 ### 服务器地址
 
-**服务器地址**由主机名和端口组成，其中端口是可选的。对于 SRV 记录，端口会自动提取。对于其他所有情况，如果省略端口，则使用默认端口（Java Edition 为 25565，Bedrock Edition 为 19132）。以下是一些服务器地址示例：
+**服务器地址**由主机名和端口组成，其中端口是可选的。对于 SRV 记录，端口会自动提取。对于其他情况，如果省略端口，则使用默认端口（Java Edition 为 25565，Bedrock Edition 为 19132）。以下是一些服务器地址示例：
 
-- **SRV record**：`hypixel.net`
-- **Hostname**：`mc.hypixel.net:25565` 或 `mc.hypixel.net`
-- **IP address**：`192.168.0.123:19132` 或 `192.168.0.123`
-
-:::note
-默认值为 `localhost:25565`。
-
-Bedrock Edition 服务器不支持 SRV 记录。
-
-:::
-## 二进制传感器
-
-此集成会为 Minecraft 服务器提供以下信息的二进制传感器：
-
-- 连接状态
-
-## 传感器
-
-此集成会为 Minecraft 服务器提供以下信息的传感器：
-
-- 延迟
-- 版本
-- 协议版本
-- 在线玩家数量
-  - 如果可用，还会在状态属性中包含玩家名称列表（见下方说明）。
-- 最大玩家数量
-- 服务器消息 / 今日消息（MOTD）
-
-对于 Bedrock Edition 服务器，还会额外提供以下传感器：
-
-- Edition：Minecraft Pocket Edition（MCPE）或 Minecraft Education Edition（MCEE）
-- Game mode
-- Map name
+- **SRV 记录**：`hypixel.net`
+- **主机名**：`mc.hypixel.net:25565` 或 `mc.hypixel.net`
+- **IP 地址**：`192.168.0.123:19132` 或 `192.168.0.123`
 
 :::note
-玩家名称仅在 Java Edition 1.7 或更高版本服务器上可用。根据服务器不同，玩家名称列表可能不会完整显示。有些服务器和插件会限制或完全隐藏该列表，甚至会用虚假的玩家名称替换它，以在其中显示自定义消息。
-
+默认为 `localhost:25565`。
 :::
-## 移除此集成
 
-此集成遵循标准集成移除流程，不需要额外步骤。
+## 支持的功能
 
-### To remove an integration instance from Home Assistant
+此集成提供以下实体。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+### 二进制传感器
+
+- **连接状态**
+
+### 传感器
+
+- **延迟**
+- **版本**
+- **协议版本**
+- **在线玩家数量**
+  - 如果可用，会在状态属性中包含玩家名称列表。请参阅[已知限制](#known-limitations)。
+- **最大玩家数量**
+- **世界消息 / 每日消息（MOTD）**
+
+对于 Bedrock Edition 服务器，还提供以下传感器：
+
+- **版本类型**
+  - Minecraft Pocket Edition（MCPE）或 Minecraft Education Edition（MCEE）
+- **游戏模式**
+- **地图名称**
+
+## 自动化示例
+
+创建自动化的最简单方法是导入现成的蓝图，然后在 UI 中进行调整。以下示例涵盖了 Minecraft 服务器的常见警报和状态更新。
+
+如果您想构建自定义自动化：
+
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 选择**创建自动化**。
+3. 选择一个触发器，例如**状态**或**数值状态**。
+4. 选择相关的 Minecraft 服务器**实体**。
+5. 添加您想要运行的任何**条件**和**动作**。
+
+您也可以从蓝图开始，在导入后对其进行自定义。
+
+### 离线警报
+
+当您的 Minecraft 服务器在所选时长内保持离线时执行动作。
+包含一个可编辑的默认动作，可以在 UI 中自定义或删除。
+
+### 延迟警报
+
+当 Minecraft 服务器的延迟在所选时长内超过所选阈值时执行动作。
+包含一个可编辑的默认动作，可以在 UI 中自定义或删除。
+
+### 玩家数量变化
+
+当您的 Minecraft 服务器上在线玩家数量发生变化时执行动作。
+包含一个可编辑的默认动作，可以在 UI 中自定义或删除。
+
+## 数据更新
+
+此集成每 60 秒轮询一次已配置的 Minecraft 服务器，以刷新其状态信息。如果无法访问服务器，相关实体将变为不可用，连接状态传感器将关闭。
+
+## 已知限制
+
+- 玩家名称仅在正式版本 1.7.2+ 的 Java Edition 服务器上可用。
+
+- 视服务器而定，玩家名称列表可能无法完整显示。某些服务器和插件会限制或完全隐藏此列表，甚至用虚假的玩家名称替换，以便在其中显示一些自定义消息。
+
+- Bedrock Edition 服务器不支持 SRV 记录查询。
+
+## 故障排除
+
+### 服务器无法访问
+
+#### 症状：“无法连接到服务器”或连接传感器保持关闭
+
+在设置集成时，连接检查失败，或连接传感器保持关闭。
+
+#### 描述
+
+这通常意味着 Minecraft 服务器完全没有响应状态请求，或未按预期响应。
+
+#### 解决方法
+
+1. 确认所配置的主机名或 IP 地址以及端口是否正确。
+2. 如果您使用主机名或 SRV 记录，请确认 DNS 解析正确。
+3. 如果服务器位于另一个网络中，请检查防火墙和端口转发规则。
+4. 对于正式版本 1.16+ 的 Java Edition 服务器，请确认在服务器配置文件（`server.properties`）中配置参数 `enable-status` 已设置为 `true`。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需执行额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

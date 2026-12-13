@@ -1,46 +1,57 @@
 ---
 title: Times of the Day
-description: 'The Times of the Day integration provides a binary sensor that gets its values by checking if the current time is within defined time ranges. 本页属于 Home。'
-ha_category:
-  - Binary sensor
-  - Helper
 ha_release: 0.89
-ha_iot_class: Calculated
+ha_domain: tod
+ha_integration_type: helper
+ha_category:
+  - Calculate a value
+ha_iot_class: calculated
 ha_quality_scale: internal
 ha_config_flow: true
-ha_domain: tod
 ha_platforms:
   - binary_sensor
-ha_integration_type: helper
+description: 关于如何在 Home Assistant 中集成 Times of the Day 二进制传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Times of the Day
 
-The **Times of the Day** integration provides a binary sensor that gets its values by checking if the current time is within defined time ranges.
+**Times of the Day**（每日时段）集成 提供一个二进制传感器，它通过检查当前时间是否处于定义的时间范围内来获取其值。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Times of the Day helper 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Name:
-  description: The name the binary sensor should have. This can be changed later.
-On time:
-  description: The time when the sensor should turn on.
-Off time:
-  description: The time when the sensor should turn off.
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tod)
 
-## YAML configuration
+<details>
+<summary>手动配置步骤</summary>
 
-Alternatively, this integration can be configured and set up manually via YAML. This has some additional functionality over the UI setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-The time ranges can be provided as an absolute local time or by using the `sunrise` or `sunset` keyword, calculated based on the sun position for the location.
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-In addition, for sun position-based ranges, a negative or positive offset can be configured.
+- 在屏幕顶部，选择标签页：[![Open **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)。
+- 在右下角，选择
+  [![Open Create helper in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tod) 按钮。
 
-To enable the Times of Day binary sensor in your installation, add the
-following to your "`configuration.yaml`" file:
+- 搜索 **Times of the Day** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Name`**：二进制传感器应具有的名称。之后可以更改。
+- **`On time`**：传感器应开启的时间。
+- **`Off time`**：传感器应关闭的时间。
+
+## YAML 配置
+
+或者，可以通过 YAML 手动配置和设置此集成。与通过 UI 设置相比，这具有一些额外的功能。
+
+时间范围可以以绝对本地时间提供，也可以使用 `sunrise` 或 `sunset` 关键字，根据所在位置的太阳位置计算得出。
+
+此外，对于基于太阳位置的时间范围，可以配置负或正的偏移量。
+
+要在您的安装中启用 Times of Day 二进制传感器，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -61,38 +72,38 @@ binary_sensor:
 
 ```yaml
 name:
-  description: Name of the sensor.
+  description: 传感器的名称。
   required: true
   type: string
 before:
-  description: The absolute local time value or sun event for ending of the time range.
+  description: 时间范围结束的绝对本地时间值或太阳事件。
   required: true
   type: [string, time]
 before_offset:
-  description: The time offset of the ending time range.
+  description: 结束时间范围的时间偏移量。
   required: false
   type: time
 after:
-  description: The absolute local time value or sun event for beginning of the time range.
+  description: 时间范围开始的绝对本地时间值或太阳事件。
   required: true
   type: [string, time]
 after_offset:
-  description: The time offset of the beginning time range.
+  description: 开始时间范围的时间偏移量。
   type: time
   required: false
 unique_id:
-  description: An ID that uniquely identifies this sensor. This allows changing the name, icon, and entity_id from the web interface.
+  description: 唯一标识此传感器的 ID。这允许从网页界面更改名称、图标和 entity_id。
   type: string
   required: false
 ```
 
-## Considerations
+## 注意事项
 
-The primary purpose of this sensor is to use a simple time range definition instead of creating a complex template with references to `sun.sun` integration attributes.
+此传感器的主要目的是使用简单的时间范围定义，而不是创建引用 `sun.sun` 集成属性的复杂模板。
 
-The sensor state is ON when this condition `after` + `after_offset` <= `current time` < `before` + `before_offset`.
+当满足条件 `after` + `after_offset` <= `current time` < `before` + `before_offset` 时，传感器状态为 ON。
 
-If `after` time is later than `before` then the next day is considered, i.e.:
+如果 `after` 时间晚于 `before`，则考虑下一天，即：
 
 ```yaml
 binary_sensor:
@@ -102,35 +113,35 @@ binary_sensor:
     before: sunrise
 ```
 
-In the above example, the next day `sunrise` is calculated as a time range end.
+在上面的示例中，下一天的 `sunrise` 被计算为时间范围的结束。
 
-## Daylight Saving Time Handling
+## 夏令时处理
 
-The ToD sensor handles the following cases where the sensor interval:
-- does not exist at all
-- stops at a non-existent time
-- starts at a non-existent time.
+ToD 传感器处理以下传感器时间间隔的情况：
+- 完全不存在
+- 在不存在的时间结束
+- 在不存在的时间开始。
 
-To help understand all 3 cases, actual examples are provided below.
+为了帮助理解所有这 3 种情况，下面提供了实际示例。
 
-### Case 1: Sensor Interval Does Not Exist
+### 情况 1：传感器时间间隔不存在
 
-Let's make the following assumptions:
-- Daylight Saving starts at 2am
-- On the DST day, the ToD sensor interval is from non-existent 2:30am to non-existent 2:40am.
+让我们做以下假设：
+- 夏令时从凌晨 2 点开始
+- 在夏令时当天，ToD 传感器的时间间隔是从不存在的凌晨 2:30 到不存在的凌晨 2:40。
 
-In this case, the ToD sensor will not trigger since the 2:30am-2:40am interval does not exist on the day when time jumps from 2am to 3am. However, on the following day, the sensor resumed operating normally.
+在这种情况下，ToD 传感器不会触发，因为在时间从凌晨 2 点跳到凌晨 3 点的那一天，凌晨 2:30-2:40 的时间间隔不存在。然而，在第二天，传感器恢复正常运行。
 
-### Case 2: Sensor End Time Does Not Exist
+### 情况 2：传感器结束时间不存在
 
-- Daylight Saving starts at 2am
-- On the DST day, the ToD sensor interval is from 1:50am to non-existent 2:10am.
+- 夏令时从凌晨 2 点开始
+- 在夏令时当天，ToD 传感器的时间间隔是从凌晨 1:50 到不存在的凌晨 2:10。
 
-In this case, the ToD sensor will last 10 minutes starting at 1:50am and stop at 3am (the 2am-3am time is jumped over and does not exist).
+在这种情况下，ToD 传感器将从凌晨 1:50 开始持续 10 分钟，并在凌晨 3 点停止（凌晨 2 点到 3 点的时间被跳过，不存在）。
 
-### Case 3: Sensor Start Time Does Not Exist
+### 情况 3：传感器开始时间不存在
 
-- Daylight Saving starts at 2am
-- On the DST day, the ToD sensor interval is from non-existent 2:50am to 3:10am.
+- 夏令时从凌晨 2 点开始
+- 在夏令时当天，ToD 传感器的时间间隔是从不存在的凌晨 2:50 到凌晨 3:10。
 
-In this case, the ToD sensor will last 10 minutes, starting at 3:00am and stopping at 3:10am (the 2am-3am time is jumped over and does not exist).
+在这种情况下，ToD 传感器将持续 10 分钟，从凌晨 3:00 开始，到凌晨 3:10 停止（凌晨 2 点到 3 点的时间被跳过，不存在）。

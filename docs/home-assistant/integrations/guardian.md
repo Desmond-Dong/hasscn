@@ -1,19 +1,14 @@
 ---
 title: Elexa Guardian
-description: 'Elexa Guardian 集成可将 Elexa Guardian 水阀控制器(https://getguardian.com) 接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_iot_class: Local Polling
-ha_release: '0.111'
+ha_release: 0.111
+ha_domain: guardian
+ha_integration_type: device
 ha_category:
-  - Binary sensor
-  - Button
-  - Sensor
-  - Switch
-  - Valve
+  - Meters & leak detection
+ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@bachya'
-ha_domain: guardian
-ha_zeroconf: true
+  - @bachya
 ha_platforms:
   - binary_sensor
   - button
@@ -21,59 +16,53 @@ ha_platforms:
   - sensor
   - switch
   - valve
-ha_dhcp: true
-ha_integration_type: device
+description: 如何将 Guardian 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Elexa Guardian
 
-**Elexa Guardian** 集成可将 [Elexa Guardian 水阀控制器](https://getguardian.com) 接入 Home Assistant。
+**Elexa Guardian** 集成 集成将 [Elexa Guardian 水阀控制器](https://getguardian.com) 接入 Home Assistant。
 
-Home Assistant 当前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- **Binary sensor**：报告内置漏水检测器和接入点的状态
-- **Button**：提供各种配置控制
-- **Sensor**：报告设备检测到的温度和运行时长
-- **Switch**：允许您启用或禁用内置接入点
-- **Valve**：允许您打开和关闭阀门
+- **二进制传感器（binary sensor）**：报告板载漏水检测器和接入点的状态
+- **按钮（button）**：添加各种配置控制
+- **传感器（sensor）**：报告设备检测到的温度和运行时间
+- **开关（switch）**：允许您启用和禁用板载接入点
+- **阀门（valve）**：允许您打开和关闭阀门
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Elexa Guardian device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 操作
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=guardian)
 
-### 操作：配对传感器
+<details>
+<summary>手动配置步骤</summary>
 
-`guardian.pair_sensor` 操作用于向阀门控制器添加一个新的已配对传感器。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-| Data attribute | Optional | Description                                      |
-| ---------------------- | -------- | ------------------------------------------------ |
-| `uid`                    | yes      | The unique device ID on the bottom of the sensor.|
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-### 操作：取消配对传感器
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=guardian) 按钮。
 
-`guardian.unpair_sensor` 操作用于从阀门控制器中移除一个已配对传感器。
+- 搜索 **Elexa Guardian** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-| Data attribute | Optional | Description                                      |
-| ---------------------- | -------- | ------------------------------------------------ |
-| `uid`                    | yes      | The unique device ID on the bottom of the sensor.|
+</details>
 
-### 操作：升级固件
+## 动作列表
 
-`guardian.upgrade_firmware` 操作用于升级设备固件。
-
-| Data attribute | Optional | Description                                      |
-| ---------------------- | -------- | ------------------------------------------------ |
-| `url`                    | yes      | The URL of the server hosting the firmware file. |
-| `port`                   | yes      | The port on which the firmware file is served.   |
-| `filename`               | yes      | The firmware filename.                           |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 :::note
-并非所有操作都适用于所有 Guardian 阀门控制器固件版本。
-在提交与操作无法运行相关的缺陷前，请先确保已将阀门控制器升级到最新固件。
+并非所有 Guardian 阀门控制器固件都支持所有动作（action）。
+在提交与动作无法正常工作相关的错误报告之前，请确保已将阀门控制器升级到最新固件。
 :::
 
-## 已配对传感器说明
+## 配对传感器说明
 
-当已配对传感器首次添加到阀门控制器时，其某些属性（例如 `battery` 和 `temperature`）可能会返回不准确或异常的值。这是因为传感器此前尚未向阀门控制器发送过数据。您可以通过移动传感器来解决这个问题（当它发出蜂鸣声时，表示数据已发送到阀门控制器）。
+当配对传感器首次添加到阀门控制器时，它的多个属性（如 `battery` 和 `temperature`）可能会返回不准确或无意义的值。这是因为传感器从未向阀门控制器发送过数据，可以通过移动传感器（使其发出蜂鸣声，表示数据已发送到阀门控制器）来解决。

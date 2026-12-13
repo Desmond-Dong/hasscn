@@ -1,45 +1,47 @@
 ---
 title: Nutrichef
-description: 'Support for devices by Nutrichef in Home Assistant is provided by the INKBIRD(/home-assistant/integrations/inkbird) integration. 本页属于 Home Assistant 中文文档。'
-
-ha_category:
-  - Sensor
 ha_release: 2022.8
 ha_domain: nutrichef
 ha_integration_type: virtual
 ha_supporting_domain: inkbird
 ha_supporting_integration: INKBIRD
-ha_bluetooth: true
-ha_codeowners:
-  - '@bdraco'
-ha_config_flow: true
-ha_platforms:
-  - sensor
-ha_iot_class: Local Push
+description: 使用 INKBIRD 集成连接并控制您的 Nutrichef 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Nutrichef
 
-Support for devices by Nutrichef in Home Assistant is provided by the [INKBIRD](/home-assistant/integrations/inkbird) integration.
+Home Assistant 对 Nutrichef 设备的支持由
+[INKBIRD](/home-assistant/integrations/inkbird)
+集成提供。
 
-Nutrichef devices are either rebranded devices or devices that share a common communication protocol, making it possible to use them with the [INKBIRD](/home-assistant/integrations/inkbird) integration.
+Nutrichef 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
+[INKBIRD](/home-assistant/integrations/inkbird)
+集成来使用它们。
 
-## Configuration
+## 配置
 
-To add the **INKBIRD** integration to your Home Assistant instance, use this My button:
+要将 Nutrichef 集成 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=inkbird)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=inkbird).
-- From the list, select **INKBIRD**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=inkbird) 按钮。
+
+- 搜索 **Nutrichef** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Usage information
+## 使用信息
 
-For more documentation on how to use Nutrichef in Home Assistant, refer to the [INKBIRD integration documentation page](/home-assistant/integrations/inkbird).
+有关如何在 Home Assistant 中使用 Nutrichef 的更多文档，请参阅
+[INKBIRD 集成文档页面](/home-assistant/integrations/inkbird)。

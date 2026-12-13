@@ -1,37 +1,34 @@
 ---
 title: Timer
-description: '计时器（Timer） 集成旨在简化基于（动态）时长的自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Automation
-  - Helper
 ha_release: 0.57
-ha_quality_scale: internal
 ha_domain: timer
 ha_integration_type: helper
+ha_category:
+  - Store a value
+ha_quality_scale: internal
+description: 关于如何将计时器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Timer
 
-**计时器（Timer）** 集成旨在简化基于（动态）时长的自动化。
+**Timer**（计时器）集成 让您可以在 Home Assistant 中创建和管理倒计时计时器。
 
-当计时器结束或被取消时，会触发相应事件。这样您就可以区分：一个计时器是因为设定时长已到而从 `active` 切换到 `idle`，还是因为被取消而切换。要在自动化中控制计时器，可以使用下文列出的操作。当对一个已在运行的计时器调用 `start` 操作时，它会重置剩余时长并重新开始，而不会触发 canceled 或 finished 事件。例如，这让您很容易创建由运动触发的定时灯光。启动计时器通常会触发 started 事件；如果计时器原本处于暂停状态，则会触发 restarted 事件。
+您可以在自动化和脚本中使用计时器，例如让浴室排气扇运行 20 分钟、在洗衣快完成时提醒自己，或在人体感应停止后关闭灯光。
 
 :::note
-如果配置了 `restore` 选项，计时器会在 Home Assistant 启动和重启后恢复到正确的状态和剩余时间。
+如果配置了 `restore` 选项，计时器会在 Home Assistant 启动和重启时恢复到正确的状态和时间。
 
-但是，如果计时器在 Home Assistant 未运行期间到期，那么使用 `timer.finished` 事件的自动化在启动时**不会**被补触发。
-
+但是，如果计时器在 Home Assistant 未运行时到期，使用 `timer.finished` 事件的自动化在启动时**不会**触发。
 :::
+
 ## 配置
 
-配置计时器辅助项的首选方式是通过用户界面：前往 **[Settings > Devices & services > Helpers](https://my.home-assistant.io/redirect/helpers/)**，点击添加按钮，然后选择 [**Timer（计时器）**](https://my.home-assistant.io/redirect/config_flow_start/?domain=timer)。
+创建计时器的首选方式是通过用户界面。前往 [![Open **设置** > **设备与服务** > **辅助元素** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)，选择 **创建辅助元素**，然后选择 **Timer**。
 
-若要通过用户界面添加 Helpers，您的 `configuration.yaml` 中应包含 `default_config:`；除非您手动删除了它，否则默认应该已经存在。如果您移除了 `default_config:`，则必须先在 `configuration.yaml` 中添加 `timer:`，之后才能使用 UI。
+如果您从 `configuration.yaml` 中移除了 `default_config:`，请先添加 `timer:`，然后再从 UI 创建计时器。
 
-计时器也可以通过 `configuration.yaml` 配置：
-要在您的安装中添加计时器，请将以下内容添加到 `configuration.yaml` 文件中：
+您也可以在 YAML 中定义计时器。要添加计时器，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 timer:
   laundry:
     duration: "00:01:00"
@@ -39,7 +36,7 @@ timer:
 
 ```yaml
 "[alias]":
-  description: 计时器别名。允许多个条目。
+  description: 计时器的别名。允许多个条目。
   required: true
   type: map
   keys:
@@ -48,7 +45,7 @@ timer:
       required: false
       type: string
     duration:
-      description: Home Assistant 启动时的初始时长，单位可为秒或 `00:00:00` 格式。
+      description: Home Assistant 启动时的初始时长，以秒或 `00:00:00` 表示。
       required: false
       type: [integer, time]
       default: 0
@@ -57,154 +54,143 @@ timer:
       required: false
       type: icon
     restore:
-      description: 为 true 时，处于活动或暂停状态的计时器会在 Home Assistant 启动和重启后恢复到正确状态和时间。
+      description: 为 true 时，在 Home Assistant 启动或重启后恢复活动中和已暂停的计时器。
       required: false
       type: boolean
       default: false
 ```
 
-可从 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中选择图标用于计时器，并在名称前加上 `mdi:`。例如：`mdi:car`、`mdi:ambulance` 或 `mdi:motorbike`。
+## 配置选项
 
-## 可能的状态
+从 UI 创建或编辑计时器时，可以使用以下选项。
 
-| 状态 | 说明 |
-| ----- | ----------- |
-| `idle` | 计时器空闲，因为计时已结束、被取消，或从未启动 |
-| `active` | 计时器正在运行，因为它被（重新）启动了 |
-| `paused` | 计时器已暂停 |
+- **`Name`**：计时器的友好名称。
+- **`Duration`**：计时器的起始时长。
+- **`Icon`**：可选的计时器显示图标。
+- **`Restore`**：在 Home Assistant 启动或重启后恢复活动中和已暂停的计时器。
 
-## 事件
+从 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中选择一个图标，并加上 `mdi:` 前缀。
 
-| 事件 | 说明 |
-| --------------- | ----------- |
-| `timer.cancelled` | 当计时器被取消时触发 |
-| `timer.finished` | 当计时器完成时触发，并在事件数据中包含 `finished_at` 日期/时间。`finished_at` 通常应为当前时间，或前几秒内的时间。 |
-| `timer.started` | 当计时器启动时触发 |
-| `timer.restarted` | 当计时器重新启动时触发 |
-| `timer.paused` | 当计时器暂停时触发 |
+## 支持的功能
 
-## 操作
+**Timer** 集成提供计时器实体（entity），您可以在仪表盘、脚本和自动化中使用它们。
 
-### 操作：Start
+当您需要一个可以启动、暂停、更改、取消、完成、显示在仪表盘上或在多个自动化中重复使用的倒计时时，请使用计时器。与自动化的 `for` 选项不同，计时器是一个独立的实体，因此您可以查看它、管理它，并在多个地方使用同一个倒计时。如果您只需要等待另一个触发器或条件保持为真一段时间，使用该自动化的 `for` 选项通常更简单。
 
-`timer.start` 操作用于以指定时长启动或重新启动计时器。如果未提供时长，它会用初始值重新启动，或继续一个已暂停的计时器并使用其剩余时长。如果提供了新的时长，这个时长会一直生效到计时器结束或被取消，此后时长会恢复为原始配置值。时长可写为秒数，也可写成更易读的 `01:23:45` 格式。
-您也可以使用 `entity_id: all`，这样所有活动中的计时器都会被启动。
+- **计时器实体**
+  - **描述**：表示一个可以启动、暂停、更改、取消或完成的倒计时。
+  - **状态**：`idle`、`active` 和 `paused`。
+  - **备注**：计时器在完成、被取消或尚未启动时返回 `idle` 状态。
 
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------- |
-| `entity_id`            | 否 | 要执行操作的实体名称，例如 `timer.timer0`。 |
-| `duration`             | 是 | 计时结束前的时长，可为秒数或 `01:23:45` 格式。 |
+## 触发器列表
 
-### 操作：Change
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
-`timer.change` 操作用于更改正在运行中的计时器。它会基于给定的时长调整当前计时器。您也可以使用 `entity_id: all`，这样所有活动中的计时器都会被修改。您不能将时长延长到超出 `timer.start` 所设定的上限。
+## 条件列表
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id`            |      no  | Name of the entity to take action, e.g., `timer.timer0`. |
-| `duration`             |      no  | Duration in seconds or `00:00:00` to add or subtract from the running timer. |
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
-### 操作：Pause
+## 动作列表
 
-`timer.pause` 操作用于暂停正在运行的计时器。暂停后会保留剩余时长，以便后续继续运行。要恢复计时器，请在不传入 `duration` 的情况下调用 `timer.start`。您也可以使用 `entity_id: all`，这样所有活动中的计时器都会被暂停。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id`            |      no  | Name of the entity to take action, e.g., `timer.timer0`. |
+## 在仪表盘上显示计时器的完成时间
 
-### 操作：Cancel
+默认情况下，计时器的[平铺卡片](/home-assistant/dashboards/tile/)或[徽章](/home-assistant/dashboards/badges/)显示剩余时间。
+若要同时显示计时器的完成时间：
 
-`timer.cancel` 操作用于取消一个正在运行或已暂停的计时器。它会将时长重置为最近一次已知的初始值，但不会触发 `timer.finished` 事件。您也可以使用 `entity_id: all`，这样所有活动和暂停状态的计时器都会被取消。
+1. 启动计时器。
+   - 只有在计时器处于活动状态时，**Finishes at** 才会出现在 **State content** 列表中。
+2. 编辑您的仪表盘，并打开该计时器的平铺卡片或徽章。
+3. 在 **State content** 下，添加 **Finishes at**。
+4. 可选：要更改完成时间的显示方式，请选择一种 **Time format**。
+   - 默认使用 **Date and time**。若只显示时间（更适合小卡片），请选择 **Time**。
+   - 要使文本更短或更长，请选择一种 **Time format style**。
+5. 选择 **保存**。
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id`            |      no  | Name of the entity to take action, e.g., `timer.timer0`. |
+在 YAML 中，使用[平铺卡片](/home-assistant/dashboards/tile/#time_format)或[徽章](/home-assistant/dashboards/badges/#time_format)的 `time_format` 选项，例如 `time_format: time`。
 
-### 操作：Finish
+## 计时器自动化示例
 
-`timer.finish` 操作用于提前手动结束一个正在运行或已暂停的计时器。您也可以使用 `entity_id: all`，这样所有活动和暂停状态的计时器都会被结束。
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id`            |      no  | Name of the entity to take action, e.g., `timer.timer0`. |
+### 自动化：计时器完成后关闭浴室排气扇
 
-### 操作：Reload
+使用计时器让排气扇在淋浴后运行固定的时间。
 
-`timer.reload` 操作用于重新加载 `timer` 配置，而无需重启 Home Assistant。本操作不接受任何数据属性。
+- **触发器**：Timer finished
+  - **目标**：浴室排气扇计时器
+  - **触发条件**：每次
+- **动作**：关闭排气扇
 
-### 使用操作
+<details>
+<summary>浴室排气扇计时器的 YAML 示例</summary>
 
-前往 [**Settings** > **Developer tools** > **Actions**](https://my.home-assistant.io/redirect/developer_services/)，选择 `timer.start` 操作，然后点击 **Fill Example Data** 按钮。接着修改 `entity_id` 和 `duration`，再点击 **Perform action**。
-
-## 示例
-
-将名为 `test` 的计时器设置为 30 秒。
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# Example configuration.yaml entry
-timer:
-  test:
-    duration: "00:00:30"
-```
-
-### 从前端控制计时器
-
-```yaml
-# Example automations.yaml entry
-- alias: "Timerswitch"
-  id: "Timerstart"
-  # 当开关 pumprun 被设为 on 时启动计时器。
+automation: |
+  alias: "Turn off bathroom fan when the timer finishes"
   triggers:
-  - trigger: state
-    entity_id: switch.pumprun
-    to: "on"
+    - trigger: timer.finished
+      target:
+        entity_id: timer.bathroom_fan
   actions:
-  - action: timer.start
-    target:
-      entity_id: timer.test
-
-# 当计时器结束、时间耗尽时，发送另一条消息
-- alias: "Timerstop"
-  id: "Timerstop"
-  triggers:
-  - trigger: event
-    event_type: timer.finished
-    event_data:
-      entity_id: timer.test
-  actions:
-  - action: notify.nma
-    data:
-      message: "Timer stop"
+    - action: fan.turn_off
+      target:
+        entity_id: fan.bathroom
 ```
 
-### 手动控制计时器
+</details>
 
-借助 [`script`](/home-assistant/integrations/script/) 集成，您可以手动控制计时器（`timer` 配置示例见上文）。
+</details>
+
+### 自动化：仅剩五分钟时发送提醒
+
+在计时器即将完成时收到提醒，例如洗衣或烹饪时间快结束时。
+
+- **触发器**：Timer remaining time reached
+  - **目标**：洗衣计时器
+  - **剩余时间**：`00:05:00`
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+
+<details>
+<summary>洗衣计时器提醒的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-script:
-  start_timer:
-    alias: "Start timer"
-    sequence:
-      - action: timer.start
-        target:
-          entity_id: timer.test
-  pause_timer:
-    alias: "Pause timer"
-    sequence:
-      - action: timer.pause
-        target:
-          entity_id: timer.test
-  cancel_timer:
-    alias: "Cancel timer"
-    sequence:
-      - action: timer.cancel
-        target:
-          entity_id: timer.test
-  finish_timer:
-    alias: "Finish timer"
-    sequence:
-      - action: timer.finish
-        target:
-          entity_id: timer.test
+automation: |
+  alias: "Notify when five minutes remain on the laundry timer"
+  triggers:
+    - trigger: timer.remaining_time_reached
+      target:
+        entity_id: timer.laundry
+      options:
+        remaining: "00:05:00"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The laundry timer has five minutes left."
 ```
+
+</details>
+
+</details>
+
+## 已知限制
+
+- 如果计时器在 Home Assistant 未运行时完成，使用 **Timer finished** 触发器的自动化在启动后不会运行。
+
+## 移除集成
+
+要移除从 UI 创建的计时器，请前往 [![Open **设置** > **设备与服务** > **辅助元素** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)，选择该计时器并将其删除。
+
+如果您在 YAML 中配置了计时器，请将其从 `configuration.yaml` 文件中移除，然后重新加载或重启 Home Assistant。

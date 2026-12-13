@@ -1,56 +1,49 @@
 ---
 title: ZoneMinder
-description: 'ZoneMinder 集成将您的 ZoneMinder(https://www.zoneminder.com) 实例与 Home Assistant 进行设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Camera
-  - Hub
-  - Sensor
-  - Switch
 ha_release: 0.31
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@rohankapoorcom'
-  - '@nabbi'
 ha_domain: zoneminder
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Cameras
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @SteveGilvarry
+  - @nabbi
+  - @rohankapoorcom
 ha_platforms:
   - binary_sensor
   - camera
   - sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 如何将 ZoneMinder 集成到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# ZoneMinder
 
-**ZoneMinder** 集成将您的 [ZoneMinder](https://www.zoneminder.com) 实例与 Home Assistant 进行设置。
+**ZoneMinder** 集成 会将 Home Assistant 与您的 [ZoneMinder](https://www.zoneminder.com) 实例连接起来。
 
 目前 Home Assistant 支持以下设备类型：
 
-- [二值传感器](#binary-sensor)
+- [二进制传感器](#binary-sensor)
 - [摄像头](#camera)
 - [传感器](#sensor)
 - [开关](#switch)
 
 ## 配置
 
-要将集成添加到您的安装中，请将其添加到 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将该 集成 添加到您的安装中，请将其添加到 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 zoneminder:
   - host: ZM_HOST
 ```
 
 ```yaml
 host:
-  description: 您的 ZoneMinder 服务器主机（和可选端口），不包括协议。
+  description: 您的 ZoneMinder 服务器的主机（及可选端口），不包括协议方案。
   required: true
   type: string
 path:
@@ -59,12 +52,12 @@ path:
   type: string
   default: "`/zm/`"
 path_zms:
-  description: 流式传输 CGI 脚本的路径。这应与 ZM "Paths" 设置中的 `PATH_ZMS` 匹配。
+  description: 用于流媒体传输的 CGI 脚本路径。此路径应与 ZM 的“Paths”设置中的 `PATH_ZMS` 一致。
   required: false
   type: string
   default: "`/zm/cgi-bin/nph-zms`"
 ssl:
-  description: 如果您的 ZoneMinder 安装使用 SSL，则设置为 `true`。
+  description: 如果您的 ZoneMinder 安装使用 SSL，请设置为 `true`。
   required: false
   type: boolean
   default: false
@@ -78,7 +71,7 @@ username:
   required: false
   type: string
 password:
-  description: 您的 ZoneMinder 密码。如果 ZM 中启用了 `OPT_USE_AUTH`，则必需。
+  description: 您的 ZoneMinder 密码。如果 ZM 中启用了 `OPT_USE_AUTH`，则此项为必填。
   required: false
   type: string
 ```
@@ -86,7 +79,7 @@ password:
 ### 完整配置
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 zoneminder:
   - host: ZM_HOST
     path: ZM_PATH
@@ -97,53 +90,38 @@ zoneminder:
     password: YOUR_PASSWORD
 ```
 
-### 动作：设置运行状态
+## 动作列表
 
-`zoneminder.set_run_state` 动作更改 ZoneMinder 的当前运行状态。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-| 数据属性 | 可选 | 描述                       |
-| :--------------------- | :------- | :-------------------------------- |
-| `id`                   | 否       | ZoneMinder 实例的主机。  |
-| `name`                 | 否       | 要设置的新运行状态名称。 |
+## 二进制传感器
 
-例如，如果您的 ZoneMinder 实例配置了一个名为"Home"的运行状态，您可以编写一个[自动化](/home-assistant/getting-started/automation/)，通过包含以下[action](/home-assistant/getting-started/automation-action/)将 ZoneMinder 更改为"Home"运行状态：
-
- ```yaml
-actions:
-  action: zoneminder.set_run_state
-  data:
-    id: ZM_HOST
-    name: Home
-```
-
-## 二值传感器
-
-`zoneminder` 二值传感器平台允许您监控 [ZoneMinder](https://www.zoneminder.com) 安装的可用性。
+`zoneminder` 二进制传感器平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 安装的可用性。
 
 创建的每个 binary_sensor 将以配置 [ZoneMinder 集成](/home-assistant/integrations/zoneminder/)时使用的主机名命名。
 
 ## 摄像头
 
-`zoneminder` 摄像头平台允许您监控 [ZoneMinder](https://www.zoneminder.com) 摄像头的当前流。
+`zoneminder` 摄像头平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 摄像头的当前视频流。
 
 ### 配置
 
-要设置它，请将以下信息添加到您的 "`configuration.yaml`" 文件中：
+要进行设置，请将以下信息添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 camera:
   - platform: zoneminder
 ```
 
 ## 传感器
 
-`zoneminder` 传感器平台允许您监控 [ZoneMinder](https://www.zoneminder.com) 安装的当前状态，包括事件数量、摄像头的当前状态和 ZoneMinder 的当前运行状态。
+`zoneminder` 传感器平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 安装的当前状态，包括事件数量、摄像头的当前状态以及 ZoneMinder 当前的运行状态。
 
-要设置它，请将以下信息添加到您的 "`configuration.yaml`" 文件中：
+要进行设置，请将以下信息添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 sensor:
   - platform: zoneminder
     include_archived: false
@@ -156,7 +134,7 @@ include_archived:
   default: false
   type: boolean
 monitored_conditions:
-  description: 在前端显示的事件计数传感器。
+  description: 要在前端显示的事件计数传感器。
   required: false
   type: list
   keys:
@@ -177,13 +155,13 @@ monitored_conditions:
 `zoneminder` 开关平台允许您切换连接到 [ZoneMinder](https://www.zoneminder.com) 实例的所有摄像头的当前功能。
 
 :::important
-您必须已配置 [ZoneMinder 集成](/home-assistant/integrations/zoneminder/) 才能使用此功能，如果启用了 ZoneMinder 身份验证，集成配置中指定的账户必须具有"System"的"Edit"权限。
-
+您必须已配置 [ZoneMinder 集成](/home-assistant/integrations/zoneminder/)才能使用此功能；如果启用了 ZoneMinder 身份验证，则集成配置中指定的账户必须拥有“System”的“Edit”权限。
 :::
-要启用此开关，请将以下行添加到您的 "`configuration.yaml`" 文件中：
+
+要启用此开关，请将以下行添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 switch:
   - platform: zoneminder
     command_on: Modect
@@ -192,16 +170,15 @@ switch:
 
 ```yaml
 command_on:
-  description: 您希望摄像头在开启时运行的功能。
+  description: 打开时您希望摄像头运行的功能。
   required: true
   type: string
 command_off:
-  description: 您希望摄像头在关闭时运行的功能。
+  description: 关闭时您希望摄像头运行的功能。
   required: true
   type: string
 ```
 
 :::note
-ZoneMinder 安装的默认功能有：None、Monitor、Modect、Record、Mocord、Nodect。
-
+ZoneMinder 默认安装的功能有：None、Monitor、Modect、Record、Mocord、Nodect。
 :::

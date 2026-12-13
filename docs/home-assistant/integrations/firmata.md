@@ -1,87 +1,80 @@
 ---
 title: Firmata
-description: 'Firmata(https://github.com/firmata/protocol) 可用于将模拟和数字输入输出添加到 Home Assistant 中。这样一来，您就可以接入按钮、开关、运动探测器、继电器控制、传感器、电位器、调光器等设备。该集成目前可以通过串口或 USB 串口连接到 Firmata。'
-ha_category:
-  - Binary sensor
-  - DIY
-  - Light
-  - Sensor
-  - Switch
 ha_release: 0.114
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@DaAwesomeP'
 ha_domain: firmata
+ha_category:
+  - Boards & hardware interfaces
+ha_iot_class: Local Push
+ha_quality_scale: legacy
+ha_codeowners:
+  - @DaAwesomeP
 ha_platforms:
   - binary_sensor
   - light
   - sensor
   - switch
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 在 Home Assistant 中连接兼容 Arduino 的开发板 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Firmata
 
-[Firmata](https://github.com/firmata/protocol) 可用于将模拟和数字输入输出添加到 Home Assistant 中。这样一来，您就可以接入按钮、开关、运动探测器、继电器控制、传感器、电位器、调光器等设备。该集成目前可以通过串口或 USB 串口连接到 Firmata 开发板。
+[Firmata](https://github.com/firmata/protocol) 可用于为 Home Assistant 添加模拟和数字输入输出。这样可以支持按钮、开关、运动探测器、继电器控制、传感器、电位器和调光器。该集成目前可以通过串口或 USB 串口连接到 Firmata 开发板。
 
-Firmata 是一种面向微控制器的标准协议。大多数这类开发板都支持数字和模拟输入输出。[Arduino](https://www.arduino.cc/) 以及兼容 Arduino 的微控制器开发板是最常用于 Firmata 的开发板。
+Firmata 协议是一种用于微控制器的标准协议。大多数这类开发板都支持数字和模拟输入输出。[Arduino](https://www.arduino.cc/) 及兼容 Arduino 的微控制器开发板是与 Firmata 配合使用的最流行的开发板。
 
-目前，Home Assistant 支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary_sensors)
-- [Light](#lights)
-- [Sensor](#sensors)
-- [Switch](#switches)
+- [二进制传感器](#binary_sensors)
+- [灯](#lights)
+- [传感器](#sensors)
+- [开关](#switches)
 
 ## 配置
 
-您需要先向开发板上传 [Firmata 固件](https://github.com/firmata/)。请向开发板上传任意 `StandardFirmata` 示例程序；关于如何上传示例程序，请参阅 [Arduino 文档](https://www.arduino.cc/en/Main/Howto)。Firmata 可在 Arduino IDE 的 Library Manager 中获取。您也可以使用 [Firmata Express](https://github.com/MrYsLab/FirmataExpress)。
+您需要向开发板上传 [Firmata 固件](https://github.com/firmata/)。请向开发板上传任意 `StandardFirmata` 示例程序（sketch）；有关上传示例程序的更多信息，请参阅 [Arduino 文档](https://www.arduino.cc/en/Main/Howto)。Firmata 可在 Arduino IDE 的 Arduino Library Manager 中找到。您也可以使用 [Firmata Express](https://github.com/MrYsLab/FirmataExpress)。
 
-要将 Arduino 开发板接入 Home Assistant，请将以下部分添加到 `configuration.yaml` 文件中：
+要将 Arduino 开发板与 Home Assistant 集成，请在您的 `configuration.yaml` 文件中添加以下部分：
 
 :::warning
-Firmata 不会在断电重启之间保存最后状态。这意味着每次通电时，引脚都会被设为 off/low，并且在每次初始化后，它们会被设置为您在 YAML 中配置的默认值。
-
+Firmata 不会在断电后保存最后的状态。这意味着每次上电时引脚都会被设置为关闭/低电平，并且每次初始化后，它们都会被设置为您在 YAML 中配置的默认值。
 :::
+
 :::warning
-Firmata 在初始化期间可能会让引脚在 HIGH/LOW 之间切换。如果您的引脚不能被意外切换，您可能需要修改自己的 Firmata 示例程序；如果您使用的是继电器板，也可以将某个输出引脚作为 VCC。详情请参阅该 issue：[Make initial pin value configurable](https://github.com/firmata/arduino/issues/166)。
-
-
+Firmata 在初始化期间可能会将引脚在高/低电平之间循环切换。如果不希望引脚被意外切换，您可能需要修改您的 Firmata 示例程序，或者如果您使用的是继电器板，可以将一个输出引脚用作 VCC。详情请参阅此 issue：[Make initial pin value configurable](https://github.com/firmata/arduino/issues/166)。
 :::
-您可以配置多个 Firmata 开发板。每个开发板支持以下选项：
+
+您可以配置多个 Firmata 开发板。每个开发板具有以下选项：
 
 ```yaml
 serial_port:
-  description: 开发板连接到 Home Assistant 主机的端口。建议使用 `by-id` 引用，而不是像 `/dev/ttyACM0` 或 `/dev/ttyUSB0` 这样的数字编号设备名，因为前者在重启后不会变化。如果您使用的是 Home Assistant Operating System，可在 [Settings > System > Hardware](https://my.home-assistant.io/redirect/hardware/) 面板的 Hardware 对话框中找到已连接串口设备列表。
+  description: 开发板连接到 Home Assistant 主机的端口。建议使用 `by-id` 引用（而不是像 `/dev/ttyACM0` 或 `/dev/ttyUSB0` 这样的数字形式），因为这些引用在重启后不会改变。如果您使用的是 Home Assistant Operating System，可以在 {% my hardware title="Settings > System > Hardware" %} 面板的硬件对话框中找到已连接串口设备的列表。
   required: true
   type: string
 serial_baud_rate:
-  description: Arduino 示例程序使用的波特率。如果您使用 Firmata Express，则无需设置此选项。**如果您使用默认的 StandardFirmata，则应将其设为 `57600`。**
+  description: Arduino 示例程序的波特率。如果您使用的是 Firmata Express，则无需设置此选项。**如果您使用的是默认的 StandardFirmata，则应将其设置为 `57600`。**
   required: false
   type: integer
 arduino_instance_id:
-  description: 如果您使用 Firmata Express，则此值应与您在示例程序中设置的实例编号一致。
+  description: 如果您使用的是 Firmata Express，则此值应与您在示例程序中设置的实例编号一致。
   required: false
   type: integer
 arduino_wait:
-  description: 初始等待 Arduino 响应的时间，单位为秒。某些首次连接时响应较慢的开发板可能需要设置此选项。
+  description: 等待 Arduino 最初响应的时间（秒）。对于初次连接时响应较慢的开发板，可能需要使用此选项。
   required: false
   type: integer
 sleep_tune:
-  description: 发送命令后等待 Arduino 回复的时间，单位为秒。通常很少需要调整。
+  description: 发送命令后等待 Arduino 回复的时间（秒）。很少需要调整。
   required: false
   type: float
 sampling_interval:
-  description: 发送给 Firmata 的采样间隔，单位为毫秒。大多数 Firmata 示例程序会忽略小于 10 毫秒的间隔。
+  description: 发送给 Firmata 的采样间隔（毫秒）。大多数 Firmata 示例程序会忽略小于 10 毫秒的间隔。
   required: false
   type: integer
 switches:
-  description: 要配置的数字高低电平输出
+  description: 要配置的数字高/低电平输出
   required: false
   type: list
   keys:
     name:
-      description: 在 Home Assistant 中创建的实体名称
+      description: 要在 Home Assistant 中创建的实体（entity）的名称
       required: true
       type: string
     pin:
@@ -89,18 +82,18 @@ switches:
       required: true
       type: [integer, string]
     pin_mode:
-      description: 数字或模拟引脚的输出模式。对于开关，此项必须设为 `OUTPUT`。当前尚未实现其他输出模式。
+      description: 数字或模拟引脚的输出模式。对于开关，必须设置为 `OUTPUT`。目前未实现其他输出模式。
       required: true
       type: string
     initial:
-      description: 初始化后引脚的初始输出。请注意，如果启用了 `negate`，该值会被反转。
+      description: 初始化后引脚的初始输出。请注意，如果启用了 `negate`，则此值会被反转。
       required: false
-      default: False
+      default: false
       type: boolean
     negate:
       description: 反转数字引脚的输出
       required: false
-      default: False
+      default: false
       type: boolean
 lights:
   description: 要配置的 PWM/模拟输出
@@ -108,7 +101,7 @@ lights:
   type: list
   keys:
     name:
-      description: 在 Home Assistant 中创建的实体名称
+      description: 要在 Home Assistant 中创建的实体的名称
       required: true
       type: string
     pin:
@@ -116,45 +109,45 @@ lights:
       required: true
       type: [integer, string]
     pin_mode:
-      description: 数字或模拟引脚的输出模式。对于灯光，此项必须设为 `PWM`。当前尚未实现其他输出模式。
+      description: 数字或模拟引脚的输出模式。对于灯，必须设置为 `PWM`。目前未实现其他输出模式。
       required: true
       type: string
     initial:
-      description: 初始化后引脚的初始输出。该值应为 Home Assistant 风格的 0 到 255 之间的数值；如果配置了 `minimum` 和 `maximum`，此值会按该范围进行缩放。
+      description: 初始化后引脚的初始输出。这应该是一个类似 Home Assistant 的 0 到 255 之间的值；该值随后会被代入 `minimum`/`maximum` 缩放（如果已配置）。
       required: false
       default: 0
       type: integer
     minimum:
-      description: 发送的最小 PWM/模拟值（含）。这是引脚允许输出的最低值。Home Assistant 的亮度值（0 到 255）会以此值作为范围下限进行缩放。
+      description: 要发送的最小 PWM/模拟值（含）。这是引脚允许输出的最低值。Home Assistant 的亮度值（0 到 255）将以此值作为范围下限进行缩放。
       required: false
       default: 0
       type: integer
     maximum:
-      description: 发送的最大 PWM/模拟值（含）。这是引脚允许输出的最高值。Home Assistant 的亮度值（0 到 255）会以此值作为范围上限进行缩放。
+      description: 要发送的最大 PWM/模拟值（含）。这是引脚允许输出的最高值。Home Assistant 的亮度值（0 到 255）将以此值作为范围上限进行缩放。
       required: false
       default: 255
       type: integer
 binary_sensors:
-  description: 要配置的数字或模拟高低电平输入
+  description: 要配置的数字或模拟高/低电平输入
   required: false
   type: list
   keys:
     name:
-      description: 在 Home Assistant 中创建的实体名称
+      description: 要在 Home Assistant 中创建的实体的名称
       required: true
       type: string
     pin:
-      description: 开发板上的数字或模拟引脚编号。对于模拟引脚，必须使用其对应的数字编号。请使用与您的开发板相对应的引脚定义。例如，在 Arduino Uno 上，A2 对应的数字引脚编号是 16。
+      description: 开发板上的数字或模拟引脚编号。对于模拟引脚，必须使用对应的数字引脚编号。请使用与您的开发板对应的引脚图。例如，在 Arduino Uno 上，引脚 A2 对应数字引脚编号 16。
       required: true
       type: [integer, string]
     pin_mode:
-      description: 数字或模拟引脚的输入模式。支持的模式有 `INPUT` 和 `PULLUP`。请查阅开发板规格，以确认哪些引脚支持可选的内部上拉电阻。
+      description: 数字或模拟引脚的输入模式。支持的模式为 `INPUT` 和 `PULLUP`。请查看您的开发板规格，了解哪些引脚具有可选的内部上拉电阻。
       required: true
       type: string
     negate:
       description: 反转数字或模拟引脚的输入
       required: false
-      default: False
+      default: false
       type: boolean
 sensors:
   description: 要配置的模拟输入
@@ -162,32 +155,32 @@ sensors:
   type: list
   keys:
     name:
-      description: 在 Home Assistant 中创建的实体名称
+      description: 要在 Home Assistant 中创建的实体的名称
       required: true
       type: string
     pin:
-      description: 开发板上的模拟引脚编号。应采用 `A0`、`A1` 等形式。
+      description: 开发板上的模拟引脚编号。应采用 `A0` 或 `A1` 的形式。
       required: true
       type: string
     pin_mode:
-      description: 模拟引脚的输入模式。对于传感器，此项必须设为 `ANALOG`。当前尚未实现其他输入模式。
+      description: 模拟引脚的输入模式。对于传感器，必须设置为 `ANALOG`。目前未实现其他输入模式。
       required: true
       type: string
     differential:
-      description: 触发更新所需的最小差值。只有当新旧数值差的绝对值大于或等于此选项时，更新才会在 Home Assistant 中注册。**默认值为 `40`，以防止未连接的引脚频繁更新并堵塞 Home Assistant 历史记录。** 如果您希望记录所有更新，请将其设为 `1`。更新的速度取决于开发板发送数据的速度，通常会非常快。可设置的最小值为 `1`。
+      description: 触发更新的最小数值差。旧值与新值之差的绝对值必须大于或等于此选项，更新才会在 Home Assistant 中登记。**默认设置为 `40`，以防止未连接的引脚用更新堵塞 Home Assistant 的历史记录。** 将其设置为 `1` 可在 Home Assistant 中登记所有更新。更新的登记速度与开发板发送它们的速度一样快（非常快）。可设置的最小值为 `1`。
       required: false
       default: 40
       type: integer
 ```
 
 :::note
-如果您对同一个引脚进行了重复配置，集成在尝试设置第二个实体时会失败，并记录错误日志。
-
+如果您对同一个引脚进行了重复配置，该集成将无法配置它尝试设置的第二个配置，并会记录一条错误日志。
 :::
+
 :::note
-若要反转灯光输出，请将 `maximum` 设为 `0`，并将 `minimum` 设为 `255`。
-
+要反转/取反一个灯，请将 `maximum` 设置为 `0`，将 `minimum` 设置为 `255`。
 :::
+
 ```yaml
 # Example firmata configuration.yaml entry
 firmata:

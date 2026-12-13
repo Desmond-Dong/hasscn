@@ -1,19 +1,24 @@
 ---
-title: "RESTful Sensor"
-description: 'RESTful 传感器 集成正在使用由设备、应用程序或 Web 服务的 RESTful API(https://en.wikipedia.org/wiki/Representationalstatetransfer) 公开的给定端点。传感器支持 GET 和 POST 请求。'
-ha_category:
-  - Sensor
+title: RESTful 传感器
 ha_release: 0.7.4
 ha_iot_class: Local Polling
 ha_domain: rest
+ha_integration_type: service
+ha_category:
+  - Web & data connectors
+ha_platforms:
+  - binary_sensor
+  - notify
+  - sensor
+  - switch
+description: 如何将 REST 传感器集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# RESTful Sensor
 
-**RESTful 传感器** 集成正在使用由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 公开的给定端点。传感器支持 GET 和 POST 请求。
+**RESTful 传感器**集成会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。该传感器支持 GET 和 POST 请求。
 
-_提示：_ 如果你想使用同一端点创建多个 `sensors`，请使用 [RESTful](/home-assistant/integrations/rest) 的配置说明。
+_提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/home-assistant/integrations/rest) 的配置说明。
 
-要启用此传感器，请将以下行添加到“`configuration.yaml`”文件中以获取 GET 请求：
+要启用此传感器，请在您的 `configuration.yaml` 文件中添加以下行以进行 GET 请求：
 
 ```yaml
 # Example configuration.yaml entry
@@ -22,7 +27,7 @@ sensor:
     resource: http://IP_ADDRESS/ENDPOINT
 ```
 
-或者对于 POST 请求：
+或进行 POST 请求：
 
 ```yaml
 # Example configuration.yaml entry
@@ -34,7 +39,6 @@ sensor:
 ```
 
 或基于模板的请求：
-
 
 ```yaml
 # Example configuration.yaml entry
@@ -49,70 +53,69 @@ sensor:
         {{ (now() - timedelta(days = 1)).strftime('%Y-%m-%d') }}
 ```
 
-
 ```yaml
 authentication:
-  description:  HTTP 身份验证的类型。 `basic` 或 `digest`。
+  description:  HTTP 认证的类型。`basic` 或 `digest`。
   required: false
   type: string
 availability:
-  description: 定义实体状态是否可用的模板。
+  description: 定义一个模板，用于判断实体状态是否可用。
   required: false
   type: template
 device_class:
-  description: 设置 [class of the device](/home-assistant/integrations/sensor#device-class)，更改前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/sensor#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 encoding:
-  description: 如果共享数据的标头中未提供字符编码，则使用该字符编码。
+  description: 当共享数据的头部未提供编码时使用的字符编码。
   required: false
   type: string
   default: UTF-8
 force_update:
-  description: 即使值未更改，也会发送更新事件。如果您想在历史中获得有意义的价值图表，这很有用。
+  description: 即使值未改变也发送更新事件。如果您想在历史记录中拥有有意义的数值图表，这会很有用。
   required: false
   type: boolean
   default: false
 headers:
-  description: 请求的标头。
+  description: 请求的头部信息。
   required: false
   type: [template, list]
 icon:
-  description: 定义 REST 传感器图标的模板。
+  description: 为 REST 传感器的图标定义一个模板。
   required: false
   type: template
 json_attributes:
-  description: "从 JSON 字典结果中提取值然后设置为传感器属性的键列表。如果端点返回 `text/xml`、`application/xml` 或 `application/xhtml+xml` 内容类型的 XML，它将根据此 [specification](https://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html) 自动转换为 JSON"
+  description: "用于从 JSON 字典结果中提取值并将其设置为传感器属性（attribute）的键列表。如果端点返回带有 `text/xml`、`application/xml` 或 `application/xhtml+xml` 内容类型的 XML，它将根据此[规范](https://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html)自动转换为 JSON"
   required: false
   type: [string, list]
 json_attributes_path:
-  description: 引用 JSON 内容中 `json_attributes` 位置的 [JSONPath](https://goessner.net/articles/JsonPath/)。
+  description: 一个 [JSONPath](https://goessner.net/articles/JsonPath/)，引用 `json_attributes` 在 JSON 内容中的位置。
   required: false
   type: string
 method:
-  description: 请求的方法。 `POST` 或 `GET`。
+  description: 请求的方法。`POST` 或 `GET`。
   required: false
   type: string
   default: GET
 name:
-  description: 定义 REST 传感器名称的模板。
+  description: 为 REST 传感器的名称定义一个模板。
   required: false
   type: template
   default: REST Sensor
 params:
   description: 请求的查询参数。
   required: false
-  type: [template, list]  
+  type: [template, list]
 password:
-  description: 用于访问 REST 端点的密码。
+  description: 访问 REST 端点的密码。
   required: false
   type: string
 payload:
-  description: 通过 POST 请求发送的负载。取决于服务，但通常形成为 JSON。
+  description: 随 POST 请求发送的有效载荷。取决于服务，但通常以 JSON 形式构成。
   required: false
   type: string
 picture:
-  description: 定义REST传感器实体图片的模板。
+  description: 为 REST 传感器的实体图片定义一个模板。
   required: false
   type: template
 resource:
@@ -120,7 +123,7 @@ resource:
   required: true
   type: string
 resource_template:
-  description: 包含具有模板支持的值的资源或端点。
+  description: 包含该值的资源或端点，支持模板。
   required: true
   type: template
 scan_interval:
@@ -129,78 +132,85 @@ scan_interval:
   type: integer
   default: 30
 state_class:
-  description: 传感器的[state_class](https://developers.home-assistant.io/docs/core/entity/sensor#available-state-classes)。
+  description: 传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 timeout:
-  description: 定义在传感器标记为 `unavailable` 之前等待来自端点的数据的最长时间（以秒为单位）。
+  description: 定义等待端点数据的最长时间（以秒为单位），超过此时间后传感器将被标记为 `unavailable`。
   required: false
   type: integer
   default: 10
 unique_id:
-  description: 唯一标识该实体的 ID。这允许从 Web 界面更改 `name`、`icon` 和 `entity_id`。
+  description: 唯一标识此实体的 ID。这允许从 Web 界面更改 `name`、`icon` 和 `entity_id`。
   required: false
   type: string
 unit_of_measurement:
-  description: 定义传感器的测量单位（如果有）。
+  description: 定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 username:
-  description: 用于访问 REST 端点的用户名。
+  description: 访问 REST 端点的用户名。
   required: false
   type: string
 value_template:
-  description: "定义 [template](/home-assistant/docs/configuration/templating/#processing-incoming-data) 来提取值。"
+  description: "定义一个用于提取值的[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)。"
   required: false
   type: template
 verify_ssl:
   description: 验证端点的 SSL 证书。
   required: false
   type: boolean
-  default: True
+  default: true
 ```
 
 :::important
-使用 `resource` 或 `resource_template`。
-
+请使用 `resource` 或 `resource_template` 之一。
 :::
-`curl` 可以帮助您识别要在 Home Assistant 前端显示的变量。下面的示例显示了运行 [aREST](https://arest.io/) 的设备的 JSON 响应。
+
+`curl` 可以帮助您确定想要在 Home Assistant 前端中显示的变量。下面的示例展示了一个运行 [aREST](https://arest.io/) 的设备的 JSON 响应。
 
 ```bash
 $ curl -X GET http://192.168.1.31/temperature/
 {"temperature": 77, "id": "sensor02", "name": "livingroom", "connected": true}
 ```
 
-响应预计是一个字典或一个以字典作为第 0 个元素的列表。
+响应应为一个字典，或一个以字典作为第 0 个元素的列表。
 
-### Using templates
+### 使用模板
 
-For incoming data, a value template translates incoming JSON or raw data into a valid payload.
-Incoming payloads are rendered with possible JSON values, so when rendering, the `value_json` variable can be used to access attributes in a JSON-based payload. Otherwise, the `value` variable can be used for non-JSON payloads.
+对于传入的数据，值模板会将传入的 JSON 或原始数据转换为有效的载荷。
+传入的载荷会连同可能的 JSON 值一起渲染，因此在渲染时，可以使用 `value_json` 来访问基于 JSON 的载荷中的属性，否则可以使用 `value` 变量来处理非 JSON 的数据。
 
-The `this` variable can also be used in the template. The `this` attribute refers to the current [entity state](/home-assistant/docs/configuration/state_object) of the entity.
-Further information about the `this` variable can be found in the [template documentation](/home-assistant/integrations/template/#template-and-action-variables).
+此外，`this` 可以作为模板中的变量使用。`this` 属性指的是该实体当前的[实体状态](/home-assistant/docs/configuration/state_object)。
+关于 `this` 变量的更多信息，请参阅[模板文档](/home-assistant/integrations/template/#template-and-action-variables)。
 
 :::note
-**Example value template with JSON:**
+**使用 JSON 的值模板示例：**
 
-With the following payload:
+给定以下载荷：
 
 ```json
 { "state": "ON", "temperature": 21.902 }
 ```
 
-Template `{{ value_json.temperature | round(1) }}` renders to `21.9`.
+模板 `{{ value_json.temperature | round(1) }}` 渲染为 `21.9`。
 :::
+
+## 数据更新
+
+RESTful 传感器默认每 30 秒轮询一次配置的端点。要更改轮询频率，请将 `scan_interval` 选项设置为不同的值（以秒为单位）。
+
+如果您想手动刷新传感器，例如从自动化（automation）或脚本（script）中，请调用 [`homeassistant.update_entity` 动作](/home-assistant/integrations/homeassistant/#action-update-entity)并将目标设为该传感器。这会在正常轮询计划之外立即触发对端点的请求。
+
+`force_update` 选项改变的是状态更新的发布方式，而不是端点被轮询的频率。启用 `force_update` 后，传感器仍按配置的间隔轮询，但每次轮询都会发出状态改变事件，即使返回的值没有变化。这对于依赖状态改变事件的长期统计和历史图表非常有用。
 
 ## 示例
 
-在本节中，您将找到一些如何使用该传感器的现实示例。
+在本节中，您可以找到一些如何使用此传感器的实际示例。
 
-### 外部IP地址
+### 外部 IP 地址
 
-您可以使用 IPv4 和 IPv6 的 [ipify](https://www.ipify.org) 服务找到您的外部 IP 地址。
-
+您可以使用 [ipify](https://www.ipify.org) 服务查找您的外部 IP 地址，同时支持 IPv4 和 IPv6。
 
 ```yaml
 sensor:
@@ -215,11 +225,9 @@ sensor:
     value_template: "{{ value_json.ip }}"
 ```
 
-
 ### 来自本地 Glances 实例的单个值
 
 [glances](/home-assistant/integrations/glances) 传感器对所有暴露的值执行完全相同的操作。
-
 
 ```yaml
 sensor:
@@ -230,13 +238,11 @@ sensor:
     unit_of_measurement: MB
 ```
 
-
 ### 来自另一个 Home Assistant 实例的值
 
-家庭助理 [API](/home-assistant/developers/rest_api/) 公开来自连接的传感器的数据。如果您正在运行多个未连接的 Home Assistant 实例，您仍然可以从中获取信息。
+Home Assistant [API](https://www.home-assistant.io/developers/rest_api/) 暴露您所连接传感器的数据。如果您运行了多个未相互连接的 Home Assistant 实例，您仍然可以从它们获取信息。
 
-如果资源变量中的 Home Assistant 实例受 API 密码保护，您可以将 `?api_password=YOUR_PASSWORD` 附加到资源 URL 来进行身份验证或使用 `headers:`。
-
+如果 resource 变量中的 Home Assistant 实例受 API 密码保护，您可以在资源 URL 后附加 `?api_password=YOUR_PASSWORD` 进行身份验证，或使用 `headers:`。
 
 ```yaml
 sensor:
@@ -247,10 +253,9 @@ sensor:
     unit_of_measurement: "°C"
 ```
 
+### 访问受 HTTP 认证保护的端点
 
-### 访问受 HTTP 身份验证保护的端点
-
-REST 传感器支持 HTTP 身份验证和自定义标头。
+REST 传感器支持 HTTP 认证和自定义头部。
 
 ```yaml
 sensor:
@@ -264,7 +269,7 @@ sensor:
       Content-Type: application/json
 ```
 
-标题将包含所有相关详细信息。这还将使您能够访问受令牌保护的端点。
+头部将包含所有相关细节。这也使您能够访问受令牌保护的端点。
 
 ```bash
 Content-Length: 1024
@@ -275,7 +280,7 @@ Content-Type: application/json
 User-Agent: Home Assistant
 ```
 
-如果您要访问受 `Authorization` 标头中的 `Bearer` 令牌保护的资源，则可以将该令牌放入传感器配置的标头字段中（不推荐），或者将该令牌存储在 [`secrets.yaml`](/home-assistant/docs/configuration/secrets/) 文件中。在这种情况下，请务必在 `secrets` 文件中包含单词 `Bearer`。
+如果您访问的资源受 `Authorization` 头部中的 `Bearer` 令牌保护，您可以将令牌放在传感器配置的 header 字段中（不推荐），或将令牌存储在您的 [`secrets.yaml`](/home-assistant/docs/configuration/secrets/) 文件中。在后一种情况下，请确保在 `secrets` 文件中包含 `Bearer` 一词。
 
 ```yaml
 sensor:
@@ -291,10 +296,9 @@ sensor:
 my_sensor_secret_token: Bearer gh_DHQIXKVf6Pr4H8Yqz8uhApk_mnV6Zje6Pr4H8Yqz8A8nCxz6SBghQdS51
 ```
 
-### 使用 GitHub 获取最新版本的 Home Assistant
+### 使用 GitHub 获取 Home Assistant 的最新版本
 
-此示例与 [`updater`](/home-assistant/integrations/updater/) 集成非常相似，但信息是从 GitHub 接收的。
-
+此示例从 GitHub 获取最新的 Home Assistant 版本信息。
 
 ```yaml
 sensor:
@@ -310,11 +314,13 @@ sensor:
       User-Agent: Home Assistant REST sensor
 ```
 
+### 获取多个 JSON 属性并将其呈现为值
 
-### 获取多个 JSON 属性并将它们呈现为值
+:::note
+下面的大多数示例使用 `rest:` 配置格式，它属于 [RESTful 集成](/home-assistant/integrations/rest)。RESTful 集成允许从单个 HTTP 端点定义多个传感器，从而减少对同一服务的请求数量。如果您只需要从一个端点获取单个传感器，请使用上面示例中展示的 `sensor` 平台配置。
+:::
 
-[JSON Test](https://www.jsontest.com/) 返回自 [http://date.jsontest.com/](http://date.jsontest.com/) 纪元以来的当前时间、日期和毫秒数。
-
+[JSON Test](https://www.jsontest.com/) 从 [http://date.jsontest.com/](http://date.jsontest.com/) 返回当前时间、日期和自纪元以来的毫秒数。
 
 ```yaml
 rest:
@@ -330,9 +336,7 @@ rest:
         value_template: "{{ value_json.milliseconds_since_epoch }}"
 ```
 
-
-[JSONPlaceholder](https://jsonplaceholder.typicode.com/)提供示例JSON数据用于测试。在下面的示例中，JSONPath 查找 JSON 文档中的属性。 [JSONPath Online Evaluator](https://jsonpath.com/) 提供了一个测试 JSONPath 的工具。如果端点返回 XML，则在搜索属性之前将使用 `xmltodict` 将其转换为 JSON。您可能会发现此 [XML to JSON Converter](https://www.freeformatter.com/xml-to-json-converter.html) 对于测试 XML 如何转换为 JSON 很有帮助。
-
+[JSONPlaceholder](https://jsonplaceholder.typicode.com/) 提供用于测试的示例 JSON 数据。在下面的示例中，JSONPath 定位 JSON 文档中的属性。[JSONPath Online Evaluator](https://jsonpath.com/) 提供了一个测试您的 JSONPath 的工具。如果端点返回 XML，它将使用 `xmltodict` 转换为 JSON，然后再搜索属性。您可能会发现这个 [XML to JSON Converter](https://xmlable.com/json/) 有助于测试您的 XML 如何转换为 JSON。
 
 ```yaml
 sensor:
@@ -348,9 +352,7 @@ sensor:
     value_template: "{{ value_json[0].name }}"
 ```
 
-
-此示例从 [OpenWeatherMap](https://openweathermap.org/) 获取天气报告，将结果数据映射到 RESTful 传感器的属性，然后创建一组 [template](/home-assistant/integrations/template) 传感器来监视属性并以可用的形式显示值。
-
+此示例从 [OpenWeatherMap](https://openweathermap.org/) 获取天气报告，将结果数据映射到 RESTful 传感器的属性中，然后创建一组[模板](/home-assistant/integrations/template)传感器来监控这些属性并以可用的形式呈现这些值。
 
 ```yaml
 rest:
@@ -373,9 +375,7 @@ rest:
         unit_of_measurement: "%"
 ```
 
-
-此配置展示了如何从字典中提取多个值。此方法可避免 REST 服务泛滥，因为结果仅请求一次。根据该单个请求，可以使用模板传感器创建多个传感器。
-
+此配置展示了如何从字典中提取多个值。这种方法可以避免对 REST 服务造成过多请求，因为结果只请求一次。通过这一次请求，可以使用模板传感器创建多个传感器。
 
 ```json
 {
@@ -400,7 +400,6 @@ rest:
 }
 ```
 
-
 ```yaml
 rest:
     resource: "http://<address_to_rest_service>"
@@ -423,16 +422,14 @@ rest:
         unit_of_measurement: "°C"
 ```
 
-
-下面的示例展示了如何从 Steamist Steambath Wi-Fi 接口的 XML 文件中的字典中提取多个值。这些值用于创建多个传感器，而无需多次轮询端点。
-
+下面的示例展示了如何从 Steamist Steambath Wi-Fi 接口的 XML 文件中的字典提取多个值。这些值用于创建多个传感器，而无需多次轮询端点。
 
 ```yaml
 rest:
   # Steam Controller
   - resource: "http://192.168.1.105/status.xml"
     scan_interval: 15
-  
+
     sensor:
       - name: "Steam Temp"
         value_template: "{{ value_json['response']['temp0'] | regex_findall_index('([0-9]+)XF') }}"
@@ -443,13 +440,12 @@ rest:
         value_template: "{{ value_json['response']['time0'] }}"
         unit_of_measurement: "minutes"
 
-rest_command:  
+rest_command:
   set_steam_led:
     url: http://192.168.1.105/leds.cgi?led={{ led }}
 ```
 
-
-作为参考，上面示例中端点的 XML 内容如下：
+作为参考，上面示例中所示端点的 XML 内容如下：
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>

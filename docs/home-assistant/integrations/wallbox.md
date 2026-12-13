@@ -1,113 +1,142 @@
 ---
 title: Wallbox
-description: 'The Wallbox integration pulls data from the MyWallbox Portal(https://my.wallbox.com) for your Wallbox charging station. Use this integration to monitor。'
-ha_category:
-  - Car
 ha_release: 2021.6
-ha_iot_class: Cloud Polling
 ha_domain: wallbox
+ha_integration_type: device
+ha_category:
+  - EV charging
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @hesselonline
 ha_platforms:
+  - button
   - lock
   - number
   - select
   - sensor
   - switch
-ha_config_flow: true
-ha_codeowners:
-  - '@hesselonline'
-ha_integration_type: device
+description: 将 Wallbox 电动汽车充电桩的传感器集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Wallbox
 
-The **Wallbox** integration pulls data from the [MyWallbox Portal](https://my.wallbox.com) for your Wallbox charging station. 
-Use this integration to monitor the charging of your car by the **Wallbox** charger and modify settings such as **Charging Power**, **Energy Price**, **Solar Charging** and **Pause/Resume**. The energy usage collected by this integration can be used in the [Energy dashboard](/home-assistant/home-energy-management).
+**Wallbox** 集成 会从 [MyWallbox Portal](https://my.wallbox.com) 拉取您的 Wallbox 充电站的数据。
+使用此集成可以通过 **Wallbox** 充电桩监控汽车的充电情况，并修改 **充电功率**、**电价**、**太阳能充电** 和 **暂停/恢复** 等设置。此集成收集的用电量数据可用于 [能源仪表盘](https://www.home-assistant.io/home-energy-management)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Wallbox device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Station Serial Number:
-  description: "The Serial number of your charger. You can find it in the Wallbox App or on the Wallbox Portal."
-Username:
-  description: "This integration only supports a regular / email login, Apple or Google accounts are not supported."
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wallbox)
 
-## Sensors
+<details>
+<summary>手动配置步骤</summary>
 
-The integration adds the following sensors:
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-- Added energy (kWh)
-- Added green energy (kWh)
-- Added grid energy (kWh)
-- Added range (km)
-- Charging power (kW)
-- Charging speed
-- Charging time
-- Cost ([default currency])
-- Current mode
-- Depot price ([default currency]/kWh)
-- Energy price ([default currency]/kWh)
-- Max available power (A)
-- State of charge (%)
-- Status description
-- Max charging current (A)
-- Max ICP current (A)
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-## Number
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wallbox) 按钮。
 
-The integration adds the following number entities:
+- 搜索 **Wallbox** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-- Max charging current (A)
-- Max ICP current; this is the maximum current available for load balancing (A)
-- Energy price ([default currency]/kWh)
+</details>
 
-The number entity is only loaded if the supplied username has sufficient rights to change the Max. Charging Current.
+- **`Station Serial Number`**：充电桩的序列号。您可以在 Wallbox App 或 Wallbox Portal 中找到它。
+- **`Username`**：此集成仅支持常规/电子邮件登录，不支持 Apple 或 Google 账户。
 
-## Lock
+## 传感器
 
-The integration adds a lock entity, allowing you to lock the charger. Please note, this only works with a user with admin rights.
+该 集成 会添加以下传感器：
 
-## Select
+- 已充电量（kWh）
+- 已充绿色能源（kWh）
+- 已充电网电量（kWh）
+- 已增加续航（km）
+- 充电功率（kW）
+- 充电速度
+- 充电时间
+- 费用（[default currency]）
+- 当前模式
+- 电站价格（[default currency]/kWh）
+- 电价（[default currency]/kWh）
+- 最大可用功率（A）
+- 电池电量（%）
+- 状态描述
+- 最大充电电流（A）
+- 最大 ICP 电流（A）
 
-The integration adds a select entity to control solar charging options, allowing you to choose between **Eco mode**, **Full solar**, or **Disable solar charging**.
+## 数字（Number）
 
-## Switch
+该 集成 会添加以下数字实体：
 
-The integration adds a switch entity, allowing you to pause/resume the charging process.
+- 最大充电电流（A）
+- 最大 ICP 电流；这是可用于负载均衡的最大电流（A）
+- 电价（[default currency]/kWh）
 
-## Data updates
+仅当所提供的用户名具有修改最大充电电流的足够权限时，才会加载该数字 实体。
 
-Data is refreshed once every 90 seconds for owners of 1 charger, this rate is multiplied by the amount of chargers for owners of multiple Wallboxes. Note that this update interval has been chosen in conjunction with Wallbox to prevent overloading their infrastructure. Altering this refresh rate is not recommended.
+## 锁（Lock）
 
-## Troubleshooting
+该 集成 会添加一个锁 实体，允许您锁定充电桩。此功能仅对具有管理员权限的用户有效。
 
+## 选择（Select）
 
-### Setup errors
+该 集成 会添加一个选择 实体 来控制太阳能充电选项，允许您在 **Eco 模式**、**完全太阳能** 或 **禁用太阳能充电** 之间进行选择。
 
-- You can only use a regular login with this integration. 
-- Google or Apple logins are not supported. 
-- You can find the serial number of your charger in the Wallbox app or on the Wallbox Portal under the Chargers section.
+## 开关（Switch）
 
-### Connection failures
+该 集成 会添加一个开关 实体，允许您暂停/恢复充电过程。
 
-Users often report issues with the Wi-Fi reception of their charger; use a wired connection if possible. Also verify that the charger is communicating with the Wallbox Portal.
+## 按钮（Button）
 
+该 集成 会添加一个 **恢复计划** 按钮 实体。按下它可以恢复充电桩的预设计划和 EcoSmart 模式（在手动停止之后），其功能与 Wallbox 移动应用中的 **恢复计划** 操作相同。
 
-### Insufficient Rights
+此操作需要具有管理员权限的用户。如果配置的用户缺少该权限，按下按钮将失败并报错，同时会产生一个修复问题。详情请参阅 [权限不足](#insufficient-rights)。
 
-This integrations needs admin credentials to function properly. Please assign the user appropriate permissions in the Wallbox portal.
+## 数据更新
 
+对于拥有 1 个充电桩的用户，数据每 90 秒刷新一次；对于拥有多个 Wallbox 的用户，此刷新间隔会乘以充电桩的数量。请注意，此更新间隔是与 Wallbox 协商确定的，以避免使其基础设施过载。不建议更改此刷新频率。
 
-### Other issues
+## 故障排除
 
-Always first check whether the data is being received by the Wallbox Portal as this integration uses the same API. Many problems are related to the connectivity of the charger.
+### 设置错误
 
-## Removing the integration
+- 此集成只能使用常规登录方式。
+- 不支持 Google 或 Apple 登录。
+- 您可以在 Wallbox App 或 Wallbox Portal 的充电桩（Chargers）部分找到充电桩的序列号。
 
-### To remove an integration instance from Home Assistant
+### 连接失败
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+用户经常反映其充电桩的 Wi-Fi 接收存在问题；如有可能，请使用有线连接。同时请确认充电桩正在与 Wallbox Portal 通信。
+
+### 权限不足
+
+此集成需要管理员凭据才能正常运行。请在 Wallbox 门户中为该用户分配适当的权限。
+
+### 其他问题
+
+请务必首先检查 Wallbox Portal 是否正在接收数据，因为此集成使用相同的 API。许多问题都与充电桩的连接性有关。
+
+## 移除集成
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

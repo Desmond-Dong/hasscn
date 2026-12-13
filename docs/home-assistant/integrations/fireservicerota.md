@@ -1,120 +1,136 @@
 ---
 title: FireServiceRota
-description: 'FireServiceRota 是一款功能强大且灵活的消防员可用性、调度和调度系统。 它是荷兰BrandweerRooster(https://www.brandweerrooster.nl)的国际品牌，被荷兰200多个消防站使用。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Binary sensor
-  - Sensor
-  - Switch
-ha_iot_class: Cloud Polling
 ha_release: 2020.12
-ha_codeowners:
-  - '@cyberjunky'
-ha_config_flow: true
 ha_domain: fireservicerota
+ha_integration_type: service
+ha_category:
+  - Push notifications
+  - Calendars & to-dos
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @cyberjunky
 ha_platforms:
   - binary_sensor
   - sensor
   - switch
-ha_integration_type: service
+description: 如何在 Home Assistant 中配置 FireServiceRota 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # FireServiceRota
 
-FireServiceRota 是一款功能强大且灵活的消防员可用性、调度和调度系统。
-它是荷兰[BrandweerRooster](https://www.brandweerrooster.nl)的国际品牌，被荷兰200多个消防站使用。
+FireServiceRota 是一个功能强大且灵活的消防员可用性、排班和调度系统。
+它是荷兰 [BrandweerRooster](https://www.brandweerrooster.nl) 的国际品牌，荷兰有超过 200 个消防站正在使用该系统。
 
-FireServiceRota 集成为您提供有关当地消防局事件（紧急呼叫）的实时信息，并能够根据您的值班安排发送响应。
+FireServiceRota 集成可为你提供来自当地消防站的实时事故（紧急呼叫）信息，并可根据你的值班安排发送响应。
 
-您将需要 FireServiceRota 或 BrandweerRooster 帐户。
+你需要一个 FireServiceRota 或 BrandweerRooster 账户。
 
 :::caution
-警告：不要仅仅依赖此集成来拨打紧急电话！
-
-
+一句提醒：不要仅仅依赖此集成来处理你的紧急呼叫！
 :::
-该集成提供了以下平台：
 
-- 传感器：紧急呼叫传入。元数据除其他数据外，还包含事件位置和文本转语音 URL。该集成使用 WebSocket 客户端与服务连接以确保最小延迟。
-- 二进制传感器：您当前的值班状态（通过 FireServiceRota 移动应用程序和/或网站安排）。
-- 开关：紧急呼叫后启用 30 分钟。 “on”代表已确认的响应。使用它可以自动响应紧急呼叫并节省宝贵的时间。
+此集成提供以下平台：
 
-有关如何使用这些平台编写自动化程序，请阅读下面的“高级配置”部分。
+- 传感器：传入的紧急呼叫。元数据包含事故位置和文本转语音 URL，*以及其他数据*。该集成使用与服务之间的 WebSocket 客户端连接，以确保将延迟降至最低。
+- 二元传感器：你当前的值班状态（通过 FireServiceRota 移动应用和/或网站安排）。
+- 开关：在紧急呼叫后启用 30 分钟。“on”表示已确认响应。使用它来自动化你的紧急呼叫响应，节省宝贵的时间。
 
+有关如何使用这些平台编写自动化的信息，请阅读下面的“高级配置”部分。
 
-:::注意配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 FireServiceRota service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fireservicerota)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fireservicerota) 按钮。
+
+- 搜索 **FireServiceRota** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 实体
 
-创建以下实体类型：
+将创建以下实体类型：
 
-### 事件传感器
+### 事故传感器
 
-这是集成的主要实体，包含事件消息（其 `value`），它具有如下所述的多个属性。
+这是该集成的主要实体，包含的事故消息作为其 `value`，它有几个属性，如下所述。
 
-|属性 |描述 |
+| 属性                    | 说明                                                                 |
 | ----------------------- | ------------------------------------------------------------------- |
-| `trigger` |触发器类型，`new` 或 `update`。                                 |
-| `state` |事件的状况。                                          |
-| `created_at` |创建事件的日期和时间。                            |
-| `message_to_speech_url` |包含事件语音文本的 mp3 文件的 URL。 |
-| `prio` |事件的优先级 `a1`、`a2`、`b1` 或 `b2`。                 |
-| `type` |事件类型，例如`incident_alert`。                            |
-| `responder_mode` |响应模式，例如`available_in_schedule_is_acknowledgment`。  |
-| `can_respond_until` |接受回复之前的日期和时间。                           |
-| `latitude` |事件发生的纬度。                                       |
-| `longitude` |事件发生的经度。                                      |
-| `address_type` |地址类型，例如`home`。                                       |
-| `formatted_address` |字符串格式的地址。                                           |
-| `task_ids` |设备或任务的 ID。                                   |
+| `trigger`               | 触发器类型，`new` 或 `update`。                                       |
+| `state`                 | 事故的状态。                                                          |
+| `created_at`            | 事故创建时的日期和时间。                                              |
+| `message_to_speech_url` | 包含事故语音文本的 mp3 文件的 URL。                                   |
+| `prio`                  | 事故的优先级，`a1`、`a2`、`b1` 或 `b2`。                              |
+| `type`                  | 事故类型，例如 `incident_alert`。                                     |
+| `responder_mode`        | 响应模式，例如 `available_in_schedule_is_acknowledgment`。            |
+| `can_respond_until`     | 接受响应的截止日期和时间。                                            |
+| `latitude`              | 事故的纬度。                                                          |
+| `longitude`             | 事故的经度。                                                          |
+| `address_type`          | 地址类型，例如 `home`。                                               |
+| `formatted_address`     | 字符串格式的地址。                                                    |
+| `task_ids`              | 设备或任务的 ID。                                                     |
 
-### 工作二进制传感器
+### 值班二元传感器
 
-该实体反映您安排的值班，值可以是 `on` = 值班，`off` = 无值班。当您没有职责时，响应开关将被禁用，这意味着您无法响应呼叫。
+此实体反映你已安排的值班，值可以是 `on` = 值班，`off` = 无值班。当你没有值班时，响应开关会被禁用，这意味着你无法响应呼叫。
 
-|属性 |描述 |
+| 属性                    | 说明                                  |
 | ----------------------- | ------------------------------------- |
-| `start_time` |值班计划的开始日期和时间。 |
-| `end_time` |值班计划的结束日期和时间。   |
-| `available` | `true` 或 `false`。                    |
-| `active` | `true` 或 `false`。                    |
-| `assigned_function_ids` |函数 ID，例如`540`。            |
-| `skill_ids` |技能 ID，例如`6, 8`。              |
-| `type` |类型，例如`standby_duty`。            |
-| `assigned function` |分配的功能，例如`Chauffeur`。  |
+| `start_time`            | 值班安排的开始日期和时间。             |
+| `end_time`              | 值班安排的结束日期和时间。             |
+| `available`             | `true` 或 `false`。                    |
+| `active`                | `true` 或 `false`。                    |
+| `assigned_function_ids` | 职能 ID，例如 `540`。                  |
+| `skill_ids`             | 技能 ID，例如 `6, 8`。                 |
+| `type`                  | 类型，例如 `standby_duty`。            |
+| `assigned function`     | 分配的职能，例如 `Chauffeur`。         |
 
-### 事件响应开关
+### 事故响应开关
 
-使用此开关，您可以通过 GUI 手动控制开关或使用自动化操作来响应事件。
-每次收到事件时，它都会重置为 `unknown` 值。将其切换为 `on` 意味着您发送响应确认，将其切换回 `off` 则发送拒绝响应。
+通过此开关，你可以响应事故，既可以手动通过 GUI 控制开关，也可以使用自动化动作。
+每收到一次事故，它都会被重置为 `unknown` 值。将其切换到 `on` 表示你发送了响应确认，将其切换回 `off` 表示发送了响应拒绝。
 
 以下属性可用：
 
-|属性|描述 |
+| 属性                             | 说明                                  |
 | -------------------------------- | ------------------------------------ |
-| `user_name` |您的用户名。                       |
-| `assigned_skill_ids` |分配的技能 ID。                 |
-| `responded_at` |你回应的时间到了。                  |
-| `start_time` |事件响应开始时间。        |
-| `status` |响应状态，例如 `pending`。 |
-| `reported_status` |报告状态，例如 `shown_up`。   |
-| `arrived_at_station` | `true` 或 `false`。                   |
+| `user_name`                      | 你的用户名。                          |
+| `assigned_skill_ids`             | 分配的技能 ID。                       |
+| `responded_at`                   | 你响应的时间。                        |
+| `start_time`                     | 事故响应开始时间。                    |
+| `status`                         | 响应状态，例如 `pending`。            |
+| `reported_status`                | 报告的状态，例如 `shown_up`。         |
+| `arrived_at_station`             | `true` 或 `false`。                   |
 | `available_at_incident_creation` | `true` 或 `false`。                   |
-| `active_duty_function_ids` |活动功能 ID，例如 `540`。   |
+| `active_duty_function_ids`       | 活动职能 ID，例如 `540`。             |
 
 ## 高级配置
 
-通过自动化，您可以配置以下一项或多项有用的操作：
+通过自动化，你可以配置以下一项或多项有用的动作：
 
-1. 收到紧急事件时发出警报和/或开灯。
-2. 在穿衣服时使用文本转语音功能通过媒体播放器播放事件详细信息。
-3. 离开家时使用门传感器或按下按钮进行响应确认，让您的队友知道您正在路上。
-4. 将 FireServiceRota 仪表板投射到 Chromecast 设备。 （这需要 Nabu Casa 订阅）
+1. 收到紧急事故时发出警报和/或开灯。
+2. 在穿衣时使用文本转语音通过媒体播放器播放事故详情。
+3. 离家时使用门传感器发送响应确认，或按下按钮让你的队友知道你已经出发。
+4. 将 FireServiceRota 仪表盘投射到 Chromecast 设备。（这需要 Nabu Casa 订阅）
 
-这些记录如下。
+这些内容记录如下。
 
 ### 自动化示例
-
 
 ```yaml
 automation:
@@ -157,18 +173,17 @@ automation:
           entity_id: switch.incident_response
 
   - alias: "Cast FireServiceRota dashboard to Nest Hub"
-    triggers: 
+    triggers:
       - trigger: homeassistant
         event: start
     actions:
       - action: cast.show_lovelace_view
-        data: 
+        data:
           entity_id: media_player.nest_hub_bedroom
           view_path: fsr
 ```
 
-
-### 仪表板示例
+### 仪表盘示例
 
 ```yaml
 panel: true
@@ -206,16 +221,15 @@ views:
     type: horizontal-stack
 ```
 
-
-＃＃＃ 截屏
+### 屏幕截图
 
 <img src='/home-assistant/images/integrations/fireservicerota/dashboard.png' alt='Example of a FireServiceRota dashboard' class="no-shadow"/>
 
-此屏幕截图显示了 FireServiceRota 仪表板的外观。
+此屏幕截图展示了 FireServiceRota 仪表盘可能的样子。
 
 ## 调试
 
-当日志级别设置为 `debug` 时，FireServiceRota 集成将记录有关收到的 WebSocket 事件、收集的响应和值班状态以及其他消息的附加信息。将以下相关行添加到“`configuration.yaml`”：
+当日志级别设置为 `debug` 时，FireServiceRota 集成将记录有关收到的 WebSocket 事故、收集的响应和值班状态以及其他消息的附加信息。将相关行添加到 `configuration.yaml`：
 
 ```yaml
 logger:

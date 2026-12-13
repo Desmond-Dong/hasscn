@@ -1,47 +1,67 @@
 ---
 title: 17TRACK
-description: 'The 17TRACK integration allows users to get package data tied to their 17track.net(https://www.17track.net) account. The integration creates both summary。'
-ha_category:
-  - Postal Service
 ha_release: 0.83
-ha_config_flow: true
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@shaiu'
 ha_domain: seventeentrack
+ha_integration_type: service
+ha_category:
+  - Productivity & information
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @shaiu
 ha_platforms:
   - sensor
-ha_integration_type: service
+description: 关于如何在 Home Assistant 中使用 17track.net 数据的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # 17TRACK
 
-The **17TRACK** integration allows users to get package data tied to their [17track.net](https://www.17track.net) account. The integration creates both summary sensors, which show the number of packages in a current state (e.g., "In Transit"), as well as individual sensors for each package within the account.
+**17TRACK** 集成 允许用户获取与其 [17track.net](https://www.17track.net) 账户关联的包裹数据。该集成会创建汇总传感器（显示处于某种当前状态（例如“运输中”）的包裹数量），同时也会为账户中的每个包裹创建单独的传感器。
 
 :::important
-Although the 17track.net website states that account passwords cannot be longer than 16 characters, users can technically set longer-than-16-character passwords. These passwords **will not** work with the used API. Therefore, please ensure that your 17track.net password does not exceed 16 characters.
-
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+尽管 17track.net 网站声明账户密码不能超过 16 个字符，但用户实际上可以设置超过 16 个字符的密码。这些密码**无法**在所使用的 API 上正常工作。因此，请确保您的 17track.net 密码不超过 16 个字符。
 :::
 
-## Package statuses
+## 配置
 
-[17track's API](https://api.17track.net/en/doc) provides the following tracking statuses. The integration creates a sensor for each status, which contains the packages in that status. The sensor's displayed value is the number of packages in that status.
+要将 17TRACK service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-- Not found
-- In transit
-- Expired
-- Ready to be picked up
-- Undelivered
-- Delivered
-- Returned
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=seventeentrack)
 
-## Examples
+<details>
+<summary>手动配置步骤</summary>
 
-### Dashboard summary card
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-To display package information on your dashboard, first create a trigger-based template sensor that calls the `seventeentrack.get_packages` action:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=seventeentrack) 按钮。
+
+- 搜索 **17TRACK** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 包裹状态
+
+[17track 的 API](https://api.17track.net/en/doc) 提供以下追踪状态。该集成为每种状态创建一个传感器，其中包含处于该状态的包裹。传感器显示的值为处于该状态的包裹数量。
+
+- 未找到
+- 运输中
+- 已过期
+- 待取件
+- 未送达
+- 已送达
+- 已退回
+
+## 示例
+
+### 仪表盘汇总卡片
+
+要在仪表盘上显示包裹信息，首先创建一个基于触发器的模板传感器，用于调用 `seventeentrack.get_packages` 动作：
 
 ```yaml
 template:
@@ -65,8 +85,7 @@ template:
           packages: "{{ result.packages }}"
 ```
 
-Then use a templated Markdown card to list all packages in transit along with their status:
-
+然后使用模板化的 Markdown 卡片列出所有运输中的包裹及其状态：
 
 ```yaml
 type: markdown
@@ -80,62 +99,10 @@ content: >
   {% endfor %}
 ```
 
-
 :::tip
-To find your `config_entry_id`, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/), select the 17Track integration, click the three-dot menu, and select **Copy entry ID**.
-
+要查找您的 `config_entry_id`，请前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 17Track 集成，点击三点菜单，然后选择 **Copy entry ID**。
 :::
-## Actions
 
-### Action: Get packages
+## 动作列表
 
-The `seventeentrack.get_packages` action allows you to query the 17track API for the latest package data.
-
-| Data attribute | Optional | Description                                 |
-|------------------------|----------|---------------------------------------------|
-| `config_entry_id`      | No       | The ID of the 17Track service config entry. |
-| `package_state`        | yes      | A list of the package states.                |
-
-```yaml
-# Example automation action to retrieve packages with specific states from 17Track
-- action: seventeentrack.get_packages
-  data:
-    config_entry_id: 2b4be47a1fa7c3764f14cf756dc98991
-    package_state: ["Delivered", "In transit"]
-```
-
-### Action: Archive package
-
-The `seventeentrack.archive_package` action allows you to archive a package using the 17track API.
-
-| Data attribute            | Optional | Description                                 |
-|---------------------------|----------|---------------------------------------------|
-| `config_entry_id`         | No       | The ID of the 17Track service config entry. |
-| `package_tracking_number` | No       | The package tracking number.                |
-
-```yaml
-# Example automation action to archive a package with a tracking number
-- action: seventeentrack.archive_package
-  data:
-    config_entry_id: 2b4be47a1fa7c3764f14cf756dc98991
-    package_tracking_number: RU0103445624A
-```
-
-### Action: Add package
-
-The `seventeentrack.add_package` action allows you to add a package using the 17track API.
-
-| Data attribute            | Optional | Description                                   |
-| ------------------------- | -------- | --------------------------------------------- |
-| `config_entry_id`         | No       | The selected service to add the package to.   |
-| `package_tracking_number` | No       | The package tracking number to add.           |
-| `package_friendly_name`   | No       | The friendly name of the package to be added. |
-
-```yaml
-# Example automation action to add a package with tracking number and its friendly name
-- action: seventeentrack.add_package
-  data:
-    config_entry_id: 2b4be47a1fa7c3764f14cf756dc98991
-    package_tracking_number: RU0103445624A
-    package_friendly_name: "Example Package"
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

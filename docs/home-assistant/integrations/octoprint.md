@@ -1,134 +1,123 @@
 ---
 title: OctoPrint
-description: 'OctoPrint(https://octoprint.org/) 是 3D 打印机的 Web 界面。这是集成 OctoPrint 传感器的主要集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - 3D printing
-  - Binary sensor
-  - Button
-  - Number
-  - Sensor
-ha_config_flow: true
 ha_release: 0.19
-ha_codeowners:
-  - '@rfleming71'
-ha_iot_class: Local Polling
 ha_domain: octoprint
-ha_zeroconf: true
-ha_ssdp: true
+ha_integration_type: service
+ha_category:
+  - Printers
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @rfleming71
 ha_platforms:
   - binary_sensor
   - button
   - camera
+  - diagnostics
   - number
   - sensor
-ha_integration_type: service
+description: OctoPrint 与 Home Assistant 之间的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # OctoPrint
 
-[OctoPrint](https://octoprint.org/) 是 3D 打印机的 Web 界面。这是集成 OctoPrint 传感器的主要集成。
+[OctoPrint](https://octoprint.org/) 是一个用于 3D 打印机的网页界面。这是集成 OctoPrint 传感器的主要集成。
 
-## Configuration
+## 配置
 
-To add the **OctoPrint** service to your Home Assistant instance, use this My button:
+要将 OctoPrint service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=octoprint)
 
-OctoPrint can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=octoprint).
-- From the list, select **OctoPrint**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=octoprint) 按钮。
+
+- 搜索 **OctoPrint** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-```yaml
-username:
-  description: Username for the server.
-host:
-  description: Address of the server, e.g., `192.168.1.32`.
-port:
-  description:  Port of the server.
-path:
-  description: URL path of the server
-ssl:
-  description: Whether to use SSL or not when communicating.
-verify ssl:
-  description: Should the SSL certificate be validated.
-```
+- **`username`**：服务器的用户名。
+- **`host`**：服务器地址，例如 `192.168.1.32`。
+- **`port`**：服务器端口。
+- **`path`**：服务器的 URL 路径
+- **`ssl`**：通信时是否使用 SSL。
+- **`verify ssl`**：是否应验证 SSL 证书。
 
-### API key
+### API 密钥
 
-为了使集成正常工作，请检查 Octoprint 中的 [Discovery Plugin](https://docs.octoprint.org/en/master/bundledplugins/discovery.html) 是否已启用，并且在 **设置** > **打印机通知** 菜单中选中 **启用弹出窗口**。
-Octoprint 集成将尝试通过[应用程序密钥插件](https://docs.octoprint.org/en/master/bundledplugins/appkeys.html) 自行注册。在 Home Assistant 中提交配置 UI 后，以您刚刚在 Home Assistant 中输入凭据的用户身份登录 Octoprint，然后在提示中选择 **允许**。
+要使集成正常工作，请检查在 OctoPrint 中是否启用了 [Discovery 插件](https://docs.octoprint.org/en/master/bundledplugins/discovery.html)，并在 **Settings** > **Printer Notifications** 菜单中勾选了 **Enable popups**。
+OctoPrint 集成将尝试通过 [Application Keys 插件](https://docs.octoprint.org/en/master/bundledplugins/appkeys.html) 注册自身。在 Home Assistant 中提交配置界面后，请使用您刚刚在 Home Assistant 中输入的凭据对应的用户登录 OctoPrint，并在提示中选择 **Allow**。
 
-注意：您*必须*以要添加到 Home Assistant 的用户身份登录 Octoprint。如果您以任何其他用户身份登录 Octoprint，您将不会看到允许访问的提示。
+注意：您*必须*以要添加到 Home Assistant 的用户身份登录 OctoPrint。如果您以其他任何用户身份登录 OctoPrint，将不会看到允许访问的提示。
 
-## Binary sensor
+## 二进制传感器
 
 OctoPrint 集成提供以下二进制传感器：
 
-- Printing
-- Print Error
+- 正在打印
+- 打印错误
 
-## Sensor
+## 传感器
 
-OctoPrint 集成可让您监控 3D 打印机及其打印作业的各种状态。
+OctoPrint 集成让您可以监控 3D 打印机及其打印任务的多种状态。
 
-Supported sensors:
+支持的传感器：
 
-- 实际床温
-- 实际工具（喷嘴）温度
+- 实际热床温度
+- 实际喷头温度
 - 当前打印机状态
 - 预计完成时间
-- 工作完成百分比
+- 任务完成百分比
 - 预计开始时间
-- 目标床层温度
-- 目标工具（喷嘴）温度
+- 目标热床温度
+- 目标喷头温度
 - 当前文件名
 - 当前文件大小
 
-## Camera
+## 摄像头
 
-如果在 OctoPrint 中配置了摄像头源，则 OctoPrint 集成可提供摄像头源。
+如果在 OctoPrint 中配置了摄像头，OctoPrint 集成将提供摄像头画面。
 
-## Buttons
+## 按钮
 
 OctoPrint 集成提供以下按钮：
 
-- 暂停作业
-- 重新启动系统
-- 重新启动Octoprint
-- 恢复工作
-- 关机系统
-- 停止工作
+- 暂停任务
+- 重启系统
+- 重启 OctoPrint
+- 恢复任务
+- 关闭系统
+- 停止任务
 
-## Number
+## 数字
 
-OctoPrint 集成可让您设置目标床和工具温度。这些可写属性返回与目标温度传感器相同的数据，并且还允许通过自动化、脚本或实体卡交互来更改目标温度。
+OctoPrint 集成让您可以设置目标热床和喷头温度。这些可写属性返回与目标温度传感器相同的数据，并且还允许通过自动化、脚本或实体卡片交互来更改目标温度。
 
-- 设置目标床温度
-- 设置目标工具（喷嘴）温度
+- 设置目标热床温度
+- 设置目标喷头温度
 
-## Actions
+## 动作列表
 
-OctoPrint 集成提供以下操作，可以从自动化、脚本或作为按钮交互调用。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-- Connect to printer
+## 故障排除
 
-## Troubleshooting
+### 设备已为第二个实例配置
 
-### 设备已配置为第二个实例
-
-这通常是由于在 OctoPrint 实例之间复制/备份/恢复部分配置文件引起的。
+这通常是由于在 OctoPrint 实例之间复制/备份/恢复部分配置文件导致的。
 
 1. 通过 SSH 连接到正在添加的 OctoPrint 实例。
-2. 编辑实例的“config.yaml”（通常为“/home/pi/.octoprint”）
-3. 在“plugins/discovery”下，更改“upnpUuid”的值以具有不同的 uuid。
-4.重新启动OctoPrint服务
-5. 尝试再次添加实例。
+2. 编辑该实例的 `config.yaml`（通常位于 `/home/pi/.octoprint`）
+3. 在 `plugins/discovery` 下，将 `upnpUuid` 的值更改为不同的 uuid。
+4. 重启 OctoPrint 服务
+5. 再次尝试添加该实例。

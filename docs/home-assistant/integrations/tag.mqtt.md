@@ -1,108 +1,96 @@
 ---
-title: "MQTT tag scanner"
-description: 'The MQTT tag scanner integration uses an MQTT message payload to generate tag scanned events. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Tag scanner
+title: MQTT 标签扫描器
 ha_release: 0.116
-ha_iot_class: Configurable
+ha_iot_class: Local Push
 ha_domain: mqtt
+ha_integration_type: service
+ha_category:
+  - DIY & makers
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @emontnemery
+  - @jbouwh
+  - @bdraco
+ha_platforms:
+  - alarm_control_panel
+  - binary_sensor
+  - button
+  - camera
+  - climate
+  - cover
+  - date
+  - datetime
+  - device_tracker
+  - diagnostics
+  - event
+  - fan
+  - humidifier
+  - image
+  - infrared
+  - lawn_mower
+  - light
+  - lock
+  - notify
+  - number
+  - scene
+  - select
+  - sensor
+  - siren
+  - switch
+  - text
+  - time
+  - update
+  - vacuum
+  - valve
+  - water_heater
+description: 有关如何在 Home Assistant 中集成 MQTT 扫描器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# MQTT tag scanner
 
-The **MQTT tag scanner** integration uses an MQTT message payload to generate tag scanned events.
+# MQTT 标签扫描器
 
-## Configuration
+**MQTT 标签扫描器**集成使用 MQTT 消息有效载荷来生成标签扫描事件。
 
-仅通过 [MQTT discovery](/home-assistant/integrations/mqtt/#mqtt-discovery) 支持 MQTT 扫描仪，不支持通过 `configuration.yaml` 进行手动设置。
-发现主题必须是：`<discovery_prefix>/tag/[<node_id>/]<object_id>/config`。
+## 配置
+
+MQTT tag scanner 可以通过以下方式设置：
+
+- 通过[设备发现](/home-assistant/integrations/mqtt/#device-discovery-payload)，作为在设备的发现有效载荷中包含 `"platform": "{{ include.platform }}"`(`p`)的组件。
+- 通过[单个组件发现](/home-assistant/integrations/mqtt/#single-component-discovery-payload)，在发现主题 `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config` 上。
+
+以下配置变量适用于发现。设备信息的设置方式取决于配置方法。请参阅 [MQTT 设备配置](/home-assistant/integrations/mqtt/#mqtt-device-configuration)。
+
+不支持通过 `configuration.yaml` 进行手动设置。
 
 ```yaml
 topic:
-  description: The MQTT topic subscribed to receive tag scanned events.
+  description: 订阅用于接收标签扫描事件的 MQTT 主题。
   required: true
   type: string
 value_template:
-  description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) that returns a tag ID."
+  description: "定义一个返回标签 ID 的[模板](/home-assistant/docs/templating/where-to-use/#mqtt)。"
   required: false
   type: template
-device:
-  description: "Information about the device this device trigger is a part of to tie it into the [device registry](https://developers.home-assistant.io/docs/en/device_registry_index.html). At least one of identifiers or connections must be present to identify the device."
-  required: true
-  type: map
-  keys:
-    configuration_url:
-      description: 'A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://` or an internal `homeassistant://` URL.'
-      required: false
-      type: string
-    connections:
-      description: 'A list of connections of the device to the outside world as a list of tuples `[connection_type, connection_identifier]`. For example the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
-      required: false
-      type: list
-    hw_version:
-      description: The hardware version of the device.
-      required: false
-      type: string
-    identifiers:
-      description: A list of IDs that uniquely identify the device. For example a serial number.
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: The manufacturer of the device.
-      required: false
-      type: string
-    model:
-      description: The model of the device.
-      required: false
-      type: string
-    model_id:
-      description: The model identifier of the device.
-      required: false
-      type: string
-    name:
-      description: The name of the device.
-      required: false
-      type: string
-    serial_number:
-      description: "The serial number of the device."
-      required: false
-      type: string
-    suggested_area:
-      description: 'Suggest an area if the device isn’t in one yet.'
-      required: false
-      type: string
-    sw_version:
-      description: The firmware version of the device.
-      required: false
-      type: string
-    via_device:
-      description: 'Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.'
-      required: false
-      type: string
+{% include integrations/mqtt_device.md item="tag scanner" unique_id=false %}
 ```
 
-## Examples
+## 示例
 
-在本节中，您将找到一些如何使用该传感器的现实示例。
+在本节中，您将找到一些关于如何使用此传感器的实际示例。
 
-### 完整配置，包含从 JSON 数据中提取的标签 ID
+### 从 JSON 数据中提取标签 ID 的完整配置
 
-这是一个配置示例，其中标签 ID 是从 JSON 格式的 MQTT 消息中提取的。
-为了进行测试，您可以使用“mosquitto”或“mosquitto-clients”包附带的命令行工具“mosquitto_pub”来发送 MQTT 消息。
+这是一个从 JSON 格式的 MQTT 消息中提取标签 ID 的配置示例。
+要进行测试，您可以使用 `mosquitto` 或 `mosquitto-clients` 软件包附带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。
 
-发现标签扫描仪：
-
+发现标签扫描器：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -t homeassistant/tag/0AFFD2/config -m '{"topic": "0AFFD2/tag_scanned", "value_template": "{{ value_json.PN532.UID }}"}'
 ```
 
-
 生成标签扫描事件：
-
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -t 0AFFD2/tag_scanned -m '{"Time":"2020-09-28T17:02:10","PN532":{"UID":"E9F35959", "DATA":"ILOVETASMOTA"}}'
 ```
-
-

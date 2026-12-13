@@ -1,37 +1,33 @@
 ---
 title: Unitymedia Horizon HD Recorder
-description: 'Unitymedia Horizon HD Recorder 集成允许您从 Home Assistant 控制 Unitymedia(https://www.unitymedia.de) Horizon HD 录像机。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Media player
-ha_iot_class: Local Polling
 ha_release: 0.72
 ha_domain: horizon
-ha_platforms:
-  - media_player
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - media_player
+description: 将 Unitymedia Horizon HD Recorder 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Unitymedia Horizon HD Recorder
 
-**Unitymedia Horizon HD Recorder** 集成允许您从 Home Assistant 控制 [Unitymedia](https://www.unitymedia.de) Horizon HD 录像机。
+**Unitymedia Horizon HD Recorder** 集成 允许您从 Home Assistant 控制 [Unitymedia](https://www.unitymedia.de) Horizon HD Recorder。
 
-要将 Horizon HD 录像机添加到您的系统中，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将 Horizon HD Recorder 添加到您的安装中，请在您的 `configuration.yaml` 文件中添加以下内容。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 media_player:
   - platform: horizon
     host: 192.168.0.127
 ```
 
 ```yaml
-  host:
+host:
     description: 设备的主机名或地址。
     required: true
     type: string
@@ -40,11 +36,11 @@ media_player:
     required: false
     type: integer
   name:
-    description: 前端使用的设备名称。
+    description: 在前端中使用的设备名称。
     required: false
     type: string
 ```
 
-#### Horizon HD 录像机的准备
+#### Horizon HD Recorder 的准备工作
 
-需要在 Horizon 接收器的设置菜单中启用家庭网络（"Heimnetzwerk"）服务。设置好媒体库（"Medienbibliothek"）后，我们可以确定设备是开启还是关闭。没有这个，集成将无法启动。
+需要在 Horizon 接收机的设置菜单中启用家庭网络（"Heimnetzwerk"）服务。设置好媒体库（"Medienbibliothek"）后，我们就可以判断设备是开启还是关闭状态。否则，该集成将无法启动。

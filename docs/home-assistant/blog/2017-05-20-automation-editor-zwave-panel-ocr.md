@@ -1,192 +1,191 @@
 ---
-title: "Home Assistant 0.45: Automation editor, Z-Wave panel, OCR"
-description: "AXIS and Keene support, PiFace, Raspihats, and Datadog integrations"
+title: Home Assistant 0.45：自动化编辑器、Z-Wave 面板、OCR
+description: 新增 AXIS 和 Keene 支持、PiFace、Raspihats 以及 Datadog 集成 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant 0.45: Automation editor, Z-Wave panel, OCR
 
-<a href='/home-assistant/integrations/#版本/0.45'><img src='/home-assistant/images/blog/2017-05-0.45/components.png' style='border: 0;box-shadow: none;'></a>
+# Home Assistant 0.45：自动化编辑器、Z-Wave 面板、OCR
 
-欢迎来到 Home Assistant 又一次精彩发布！虽然一些贡献者和用户此时正齐聚 PyCon US 2017，我们仍然带来了一次相当出色的版本更新。
+<a href='/home-assistant/integrations/#version/0.45'><img src='/home-assistant/images/blog/2017-05-0.45/components.png' style='border: 0;box-shadow: none;'></a>
 
-本次发布的第一个亮点，是许多人一直在期待的功能：自动化编辑器。它目前仍处于实验阶段，很多内容还在持续完善中，但已经可以使用。你现在可以创建新的自动化，也可以编辑现有自动化。如果你是从全新配置开始，那已经可以直接使用；否则，请先查看[这些说明](/home-assistant/docs/automation/editor/)，让你的自动化做好在 UI 中编辑的准备。
+欢迎来到 Home Assistant 又一次精彩的发布！虽然一些贡献者和用户正在参加 PyCon US 2017，我们依然成功完成了这个出色的版本！
+
+本次发布的第一个功能是大家期待已久的：自动化编辑器！它仍处于实验阶段——许多功能还在完善中——但它已经可以使用了！你可以创建新的自动化（automation），也可以编辑现有的自动化。如果你是从全新的配置开始，那么一切就绪。否则，请查看[这些说明](/home-assistant/docs/automation/editor/)，让你的自动化准备好在用户界面中进行编辑。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-05-0.45/trigger.png' />
 </p>
 
-想看看新版本的实际效果，可以观看来自 [BRUHautomation](http://www.bruhautomation.com/) 的 [Ben](https://twitter.com/BRUHautomation) 制作的这个[视频](https://youtu.be/0j_hWdCTip4)。
+观看来自 [BRUHautomation](http://www.bruhautomation.com/) 的 [Ben](https://twitter.com/BRUHautomation) 制作的[视频](https://youtu.be/0j_hWdCTip4)，看看新版本的实际效果。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/0j_hWdCTip4" frameborder="0" allowfullscreen></iframe>
 </div>
 
-由于编辑器仍是实验功能，目前还有一些限制。现在仅支持 Chrome 和 Chromium，并不是所有触发器和动作都已支持，条件也暂时还不支持。不过基础已经搭好了，所以如果你想参与贡献，非常欢迎加入。
+由于编辑器还是实验性的，存在一些限制。包括：Chrome/Chromium 是唯一支持的浏览器、我们并不支持所有的触发器（trigger）和动作（action），而且尚不支持条件（condition）。但基础已经打好，所以如果你想为此做出贡献，快来帮忙吧！
 
-在 Z-Wave 方面，这次也有很多进展。最大的更新来自 [@turbokongen] 对 Z-Wave 面板的大幅扩展。你现在可以直接修改配置参数并管理自己的设备。
+在 Z-Wave 方面发生了不少事情。最重要的是，感谢 [@turbokongen]，我们对 Z-Wave 面板进行了重大扩展！你现在可以修改配置参数并管理你的设备了。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-05-0.45/zwave.png' />
 </p>
-感谢 Python Open Z-Wave 团队的努力，我们现在可以按需直接从 PyPI 安装它，不再需要你自己预先编译。这也有助于确保系统使用的 Python Open Z-Wave 版本与代码预期一致。
+感谢 Python Open Z-Wave 团队的工作，我们现在可以按需从 PyPi 安装它！不再需要自己预先编译。这应该能保证我们使用的 Python Open Z-Wave 版本与代码所期望的一致。
 
 :::warning
-
-如果你在 Open Z-Wave 的 `options.xml` 中设置了安全密钥，请把 `options.xml` 复制到 Home Assistant 配置目录中。只有保存在这里的选项才会被持久化。
-
+如果你在 Open Z-Wave 的 `options.xml` 中设置了安全密钥，请将 `options.xml` 复制到你的 Home Assistant 配置目录中。这是选项唯一会被持久化保存的地方。
 :::
 
-此外，[@armills] 还主导了相关工作，为 Z-Wave 实现了完整的测试覆盖。感谢所有辛苦付出。
+除此之外，[@armills] 带头努力，成功让 Z-Wave 实现了完整的测试覆盖率！感谢所有的辛勤付出！
 
-本次发布还带来了两个能让非智能设备稍微“聪明”一些的集成：[`file` 传感器][传感器.file docs] 和 [`seven_segments` OCR 图像处理平台][image_processing.seven_segments docs]。前者可以直接读取由日志程序或类似工具生成的纯文本文件；后者则能从包含七段数码管显示的截图中提取数值。
+本次发布还包含两个集成（integration），可以帮助你让非智能设备变得更智能一点。[ `file` 传感器][sensor.file docs]和 [`seven_segments` OCR 图像处理平台][image_processing.seven_segments docs]。前者只是读取一个由日志记录器等工具创建的纯文本文件。后者则从一张显示七段数码管的截取图像中提取数值。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-05-0.45/power-meter.png' />
 </p>
 
-最后，我们的 Docker 镜像现在已经基于 Python 3.6。这个版本比 Python 3.5 更快，占用内存也更少，确实很棒。
+最后同样重要的是，我们的 Docker 镜像现在基于 Python 3.6。这个版本比 Python 3.5 更快、内存占用更少。赚到了！
 
-如果你正在使用我们的[实验性 Hass.io 镜像][hass.io]，那么这次在面板服务方式上有一项破坏性变更。如果你已经有现有安装，请务必先把 supervisor 更新到最新版本，再升级 Home Assistant。如果你打算重新刷入新的 Hass.io 镜像，请确保只使用[安装页面][hass.io-安装]中提供的全新 0.8 镜像。
+如果你正在使用我们的[实验性 Hass.io 镜像][hass.io]，我们在面板的提供方式上做了一个破坏性变更。如果你已有安装，请确保在更新 Home Assistant 之前先将 Supervisor 更新到最新版本。如果你打算烧录新的 Hass.io 镜像，请确保只烧录[安装页面][hass.io-install]上链接的新 0.8 镜像。
 
 [hass.io]: https://community.home-assistant.io/t/introducing-hass-io/17296
-[hass.io-安装]: /hassio/installation/
+[hass.io-install]: /hassio/installation/
 
-## 新集成
+## 新增集成
 
-- 新增 raspihats 组件 ([@florincosta] - [#7392]) ([raspihats docs]) (new-platform)
-- 新增 Datadog 组件 ([@nunofgs] - [#7158]) ([datadog docs]) (new-platform)
-- 新增自动化配置面板支持 ([@balloob] - [#7509]) ([config.自动化 docs]) (new-platform)
-- 新增 Z-Wave 面板 API ([@turbokongen] - [#7456]) ([zwave docs]) ([zwave.api docs]) (new-platform)
-- 新增 myStrom 按钮支持 ([@fabaff] - [#7099]) ([binary_sensor.mystrom docs]) (new-platform)
-- 新增 PiFace Digital I/O 模块支持 ([@basschipper] - [#7494]) ([rpi_pfio docs]) ([binary_sensor.rpi_pfio docs]) ([开关.rpi_pfio docs]) (new-platform)
-- 新增 raspihats 二元传感器 ([@florincosta] - [#7508]) ([binary_sensor.raspihats docs]) (new-platform)
-- 新增 Lutron Serena 窗帘支持 ([@gurumitts] - [#7565]) ([lutron_caseta docs]) ([遮盖.lutron_caseta docs]) (new-platform)
-- 在传感器和遥控器平台新增 Kira 组件 ([@stu-gott] - [#7479]) ([kira docs]) ([遥控器.kira docs]) ([传感器.kira docs]) (new-platform)
-- 新增 File 传感器 ([@fabaff] - [#7569]) ([传感器.file docs]) (new-platform)
-- 新增 Seven segments OCR 图像处理平台 ([@fabaff] - [#7632]) ([image_processing.seven_segments docs]) (new-platform)
-- 新增 Axis 组件 ([@Kane610] - [#7381]) ([axis docs]) (new-platform)
+- 新增 raspihats 组件（[@florincosta] - [#7392]）（[raspihats docs]）（new-platform）
+- 新增 datadog 组件（[@nunofgs] - [#7158]）（[datadog docs]）（new-platform）
+- 新增自动化配置面板支持（[@balloob] - [#7509]）（[config.automation docs]）（new-platform）
+- Z-Wave 面板 API（[@turbokongen] - [#7456]）（[zwave docs]）（[zwave.api docs]）（new-platform）
+- myStrom 按钮支持（[@fabaff] - [#7099]）（[binary_sensor.mystrom docs]）（new-platform）
+- 支持 PiFace Digital I/O 模块（[@basschipper] - [#7494]）（[rpi_pfio docs]）（[binary_sensor.rpi_pfio docs]）（[switch.rpi_pfio docs]）（new-platform）
+- 新增 raspihats 二进制传感器（[@florincosta] - [#7508]）（[binary_sensor.raspihats docs]）（new-platform）
+- 支持 lutron serena 窗帘（[@gurumitts] - [#7565]）（[lutron_caseta docs]）（[cover.lutron_caseta docs]）（new-platform）
+- 为 sensor 和 remote 平台新增 Kira 组件（[@stu-gott] - [#7479]）（[kira docs]）（[remote.kira docs]）（[sensor.kira docs]）（new-platform）
+- 文件传感器（[@fabaff] - [#7569]）（[sensor.file docs]）（new-platform）
+- 七段数码管 OCR 图像处理（[@fabaff] - [#7632]）（[image_processing.seven_segments docs]）（new-platform）
+- Axis 组件（[@Kane610] - [#7381]）（[axis docs]）（new-platform）
 
-## 发布 0.45.1 - May 22
+## 0.45.1 版本 - 5 月 22 日
 
-- Fix telegram chats ([@azogue] - [#7689]) ([通知.telegram docs]) ([telegram_bot docs])
-- Fix playback control of web streams ([@cgtobi] - [#7683]) ([媒体播放器.volumio docs])
-- device_tracker.ubus: Handle empty results ([@tobygray] - [#7673]) ([device_tracker.ubus docs])
-- Allow fetching hass.io 面板 without auth ([@balloob] - [#7714]) ([hassio docs])
+- 修复 telegram 聊天（[@azogue] - [#7689]）（[notify.telegram docs]）（[telegram_bot docs]）
+- 修复网络流媒体的播放控制（[@cgtobi] - [#7683]）（[media_player.volumio docs]）
+- device_tracker.ubus：处理空结果（[@tobygray] - [#7673]）（[device_tracker.ubus docs]）
+- 允许在没有认证的情况下获取 hass.io 面板（[@balloob] - [#7714]）（[hassio docs]）
 
-## 如果你需要帮助
-欢迎使用我们非常活跃的 [论坛][forum]，或者加入聊天频道 [discord][discord]。发布说明虽然也开放评论，但我们更推荐你使用前面的沟通渠道。谢谢。
+## 如果你需要帮助……
+……请随时使用我们非常活跃的[论坛][forum]，或者加入我们的[聊天][discord]。发布说明已启用评论，但更建议你使用前述的沟通渠道。谢谢。
 
-## 反馈问题
-如果你遇到了这次发布引入的问题，请到我们的 [问题追踪器][issue] 提交反馈，并确保填写问题模板中的所有字段。
+## 报告问题
+遇到了本次发布引入的问题？请在我们的[问题追踪器][issue]中报告。请确保填写问题模板中的所有字段。
 
-## 不向后兼容的变更
+## 向后不兼容的变更
 
-- PyPI Openzwave ([@JshWright] - [#7415]) ([zwave docs]) (breaking change)
-- Remove listening to `homeassistant_start` with event 自动化 ([@balloob] - [#7474]) ([自动化.event docs]) (breaking change)
+- PyPI Openzwave（[@JshWright] - [#7415]）（[zwave docs]）（breaking change）
+- 移除事件自动化对 `homeassistant_start` 的监听（[@balloob] - [#7474]）（[automation.event docs]）（breaking change）
 
 <!--more-->
-## All changes
+## 全部变更
 
-- Add hass to rfxtrx object ([@danielhiversen] - [#6844])
-- Add new raspihats component ([@florincosta] - [#7392]) ([raspihats docs]) (new-platform)
-- 传感器.envirophat: add missing requirement ([@imrehg] - [#7451]) ([传感器.envirophat docs])
-- PyPI Openzwave ([@JshWright] - [#7415]) ([zwave docs]) (breaking change)
-- Add datadog component ([@nunofgs] - [#7158])
-- Add tests for deprecation 助手 ([@armills] - [#7452])
-- Forecasts for 天气 underground ([@pezinek] - [#7062]) ([传感器.wunderground docs])
-- 传感器.envirophat: add missing requirement ([@imrehg] - [#7451]) ([传感器.envirophat docs])
-- 开关 russound, pymysensors, and pocketcasts to pypi ([@andrey-git] - [#7449])
-- 升级 pymysensors to 0.10.0 ([@MartinHjelmare] - [#7469])
-- 升级 Dockerfile to Python 3.6 ([@balloob] - [#7471])
-- Test only dependencies ([@balloob] - [#7472])
-- 更新 to pyunifi 2.12 ([@finish06] - [#7468]) ([device_tracker.unifi docs])
-- Remove listening to homeassistant_start with event 自动化 ([@balloob] - [#7474]) ([自动化.event docs]) (breaking change)
-- Fix plant MIN_TEMPERATURE, MAX_TEMPERATURE validation ([@frog32] - [#7476]) ([plant docs])
-- Forecasts for 天气 underground ([@pezinek] - [#7062]) ([传感器.wunderground docs])
-- 升级 pymysensors to 0.10.0 ([@MartinHjelmare] - [#7469])
-- Fix plant MIN_TEMPERATURE, MAX_TEMPERATURE validation ([@frog32] - [#7476]) ([plant docs])
-- 更新 to pyunifi 2.12 ([@finish06] - [#7468]) ([device_tracker.unifi docs])
-- Uses pypi for deps ([@gurumitts] - [#7485]) ([lutron_caseta docs])
-- 0.44.2 ([@balloob] - [#7488])
-- LIFX: avoid out-of-bounds hue aborting the colorloop effect ([@amelchio] - [#7495])
-- 升级 async_timeout to 1.2.1 ([@fabaff] - [#7490])
-- Prevent printing of packets. ([@aequitas] - [#7492]) ([rflink docs])
-- 升级 beautifulsoup4 to 4.6.0 ([@fabaff] - [#7491]) ([传感器.scrape docs])
-- 开关 onkyo to pypi ([@andrey-git] - [#7497]) ([媒体播放器.onkyo docs])
-- Fixed potential AttributeError when checking for deleted sources ([@scarface-4711] - [#7502]) ([媒体播放器.denonavr docs])
-- Refactor sun component for correctness ([@armills] - [#7295])
-- new source only forces "play" if the current 状态 is "playing" ([@abmantis] - [#7506]) ([媒体播放器.spotify docs])
-- Correct retrieval of spotify shuffle 状态 ([@andersonshatch] - [#7505]) ([媒体播放器.spotify docs])
-- Fix sonos sleep timer ([@frog32] - [#7503]) ([媒体播放器.sonos docs])
-- Add support for 自动化 config 面板 ([@balloob] - [#7509]) ([自动化 docs]) ([config.自动化 docs]) ([config docs]) (new-platform)
-- Zwave 面板 api ([@turbokongen] - [#7456]) ([zwave docs]) ([zwave.api docs]) (new-platform)
-- 更新 Docker dev environment to python3.6 ([@frog32] - [#7520])
-- 开关 basicmodem and python-roku to pypi ([@andrey-git] - [#7514]) ([媒体播放器.roku docs]) ([传感器.modem_callerid docs])
-- 传感器.envirophat: do not set up platform if hardware is not attached ([@imrehg] - [#7438]) ([传感器.envirophat docs])
-- Telegram Bot enhancements with callback queries and new 通知 服务 ([@azogue] - [#7454]) ([telegram_bot docs]) ([通知.telegram docs]) ([telegram_bot.polling docs]) ([telegram_bot.服务.yaml docs]) ([telegram_bot.webhooks docs])
-- Add 密码 parameter to uvc component ([@nunofgs] - [#7499]) ([摄像头.uvc docs])
-- Don't interact with hass directly ([@fabaff] - [#7099]) ([binary_sensor.mystrom docs]) (new-platform)
-- Support for the PiFace Digital I/O module ([@basschipper] - [#7494]) ([rpi_pfio docs]) ([binary_sensor.rpi_pfio docs]) ([开关.rpi_pfio docs]) (new-platform)
-- 升级 limitlessled to 1.0.7 ([@corneyl] - [#7525]) ([灯光.limitlessled docs])
-- 更新 docstrings and 日志 messages ([@fabaff] - [#7526]) ([灯光.blinksticklight docs]) ([灯光.enocean docs]) ([灯光.flux_led docs]) ([灯光.insteon_local docs]) ([灯光.insteon_plm docs]) ([灯光.isy994 docs]) ([灯光.limitlessled docs]) ([灯光.mystrom docs])
-- Try to request current_location Automatic scope ([@armills] - [#7447])
-- Add myStrom 二元sensor ([@fabaff] - [#7530])
-- Add not-context-manager ([@fabaff] - [#7523])
-- Threadsafe configurator ([@Kane610] - [#7536]) ([configurator docs])
-- Fix for #7459 ([@deftdawg] - [#7544]) ([alexa docs])
-- 升级 sendgrid to 4.1.0 ([@fabaff] - [#7538]) ([通知.sendgrid docs])
-- Automatic 版本 bump ([@armills] - [#7555])
-- 升级 dweepy to 0.3.0 ([@fabaff] - [#7550]) ([dweet docs]) ([传感器.dweet docs])
-- Add SSL support to NZBGet 传感器 ([@tboyce021] - [#7553]) ([传感器.nzbget docs])
-- Do not 安装 all dependencies in dev mode ([@balloob] - [#7548])
-- Hide proximity updates in logbook ([@armills] - [#7549]) ([logbook docs])
-- Only 安装 tox in dev mode ([@balloob] - [#7557])
-- Support adding different server locations for Microsoft face component ([@tsvi] - [#7532]) ([microsoft_face docs])
-- Treat swing and 风扇 level as optional in Sensibo 温控. ([@andrey-git] - [#7560]) ([温控.sensibo docs])
-- LIFX: add lifx_set_state 服务 call ([@amelchio] - [#7552]) ([灯光.lifx docs])
-- Add raspihats 二元sensor ([@florincosta] - [#7508]) ([binary_sensor.raspihats docs]) (new-platform)
-- 更新 pywebpush to 1.0.0 ([@perosb] - [#7561]) ([通知.html5 docs])
-- Initialize sun with correct values. ([@aequitas] - [#7559]) ([sun docs])
-- Comment RasPi specific requirements ([@Juggels] - [#7562]) ([传感器.envirophat docs])
-- 更新 netdisco ([@balloob] - [#7563])
-- Support lutron serena shades ([@gurumitts] - [#7565]) ([lutron_caseta docs]) ([遮盖.lutron_caseta docs]) (new-platform)
-- Tests for zwave discovery logic ([@armills] - [#7566])
-- Tests for zwave 设置 features ([@armills] - [#7570])
-- Blink 版本 bump ([@fronzbot] - [#7571]) ([blink docs]) ([传感器.blink docs])
-- Fix systematic 警告 in influxdb 传感器 ([@bestlibre] - [#7541]) ([传感器.influxdb docs])
-- Fix Kodi specific 服务 registry and add descriptions ([@azogue] - [#7551]) ([媒体播放器.kodi docs])
-- Add Kira component to 传感器 and 遥控器 platforms ([@stu-gott] - [#7479]) ([kira docs]) ([遥控器.kira docs]) ([传感器.kira docs]) (new-platform)
-- Add tests for zwave network events ([@armills] - [#7573])
-- Additional Wink 门锁 features ([@w1ll1am23] - [#7445])
-- Websocket_api: avoid parallel drain ([@balloob] - [#7576]) ([websocket_api docs])
-- Remove more test requirements ([@balloob] - [#7574])
-- 摄像头.zoneminder: Handle old versions of zoneminder ([@mnoorenberghe] - [#7589]) ([摄像头.zoneminder docs])
-- Pass additional arguments to tox in test_docker ([@frog32] - [#7591])
-- Fix websocket api reaching queue ([@balloob] - [#7590]) ([websocket_api docs])
-- SMTP 通知 enhancements: full HTML emails and custom `product_name` in email headers ([@azogue] - [#7533]) ([通知.smtp docs])
-- 自动化 状态 Change For timer 属性 fix ([@armills] - [#7584]) ([自动化.状态 docs])
-- Add posibility to specify snmp protocol 版本 ([@jhemzal] - [#7564]) ([传感器.snmp docs])
-- Add sonos 报警 clock 更新 服务 ([@frog32] - [#7521]) ([媒体播放器.sonos docs])
-- Fix handling of single 用户 ([@mezz64] - [#7587]) ([eight_sleep docs])
-- File 传感器 ([@fabaff] - [#7569]) ([传感器.file docs]) (new-platform)
-- Make miflora monitored_conditions parameter optional ([@frog32] - [#7598]) ([传感器.miflora docs])
-- Force 自动化 ids to always be a string ([@balloob] - [#7612]) ([自动化 docs])
-- 更新 Docker base 图像 to python 3.6 ([@pschmitt] - [#7613])
-- Add Content-type: 图像/jpeg for 摄像头 proxy ([@olekenneth] - [#7581]) ([摄像头 docs])
-- Fix typo and 更新 style to match the other platforms ([@fabaff] - [#7621]) ([image_processing.opencv docs])
-- Bump pyvera - fixes issue with % in brightness levels. ([@pavoni] - [#7622]) ([vera docs])
-- Add kelvin/brightness_pct alternatives to 灯光.turn_on ([@amelchio] - [#7596]) ([灯光.lifx docs]) ([灯光 docs])
-- Add support for disabling tradfri groups ([@cnrd] - [#7593]) ([tradfri docs]) ([灯光.tradfri docs])
-- 更新 docstrings and comments ([@fabaff] - [#7626]) ([image_processing.openalpr_cloud docs]) ([image_processing.openalpr_local docs])
-- 升级 Sphinx to 1.6.1 ([@fabaff] - [#7624])
-- 更新 docstrings ([@fabaff] - [#7630]) ([image_processing docs]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs]) ([image_processing.microsoft_face_detect docs]) ([image_processing.microsoft_face_identify docs]) ([image_processing.opencv docs])
-- Kodi specific 服务 to call Kodi API methods ([@azogue] - [#7603]) ([媒体播放器.kodi docs])
-- Updated limitlessled requirement to v1.0.8 ([@corneyl] - [#7629])
-- Osram lightify Removed wrong assignment ([@commento] - [#7615]) ([灯光.osramlightify docs])
-- Updated dependency ([@danielperna84] - [#7638]) ([homematic docs])
-- Seven segments OCR 图像 processing ([@fabaff] - [#7632]) ([image_processing.seven_segments docs]) ([image_processing docs]) (new-platform)
-- Abort tests when instances leaked ([@balloob] - [#7623])
-- Coerce color_temp to int even when passed in as kelvin ([@amelchio] - [#7640]) ([灯光 docs])
-- Fix 自动化 failing to 设置 if no 自动化 specified ([@balloob] - [#7647]) ([自动化 docs])
+- 将 hass 添加到 rfxtrx 对象（[@danielhiversen] - [#6844]）
+- 新增 raspihats 组件（[@florincosta] - [#7392]）（[raspihats docs]）（new-platform）
+- sensor.envirophat：添加缺失的依赖（[@imrehg] - [#7451]）（[sensor.envirophat docs]）
+- PyPI Openzwave（[@JshWright] - [#7415]）（[zwave docs]）（breaking change）
+- 新增 datadog 组件（[@nunofgs] - [#7158]）
+- 为弃用辅助函数添加测试（[@armills] - [#7452]）
+- Weather Underground 的预报功能（[@pezinek] - [#7062]）（[sensor.wunderground docs]）
+- sensor.envirophat：添加缺失的依赖（[@imrehg] - [#7451]）（[sensor.envirophat docs]）
+- 将 russound、pymysensors 和 pocketcasts 切换到 pypi（[@andrey-git] - [#7449]）
+- 将 pymysensors 升级到 0.10.0（[@MartinHjelmare] - [#7469]）
+- 将 Dockerfile 升级到 Python 3.6（[@balloob] - [#7471]）
+- 仅测试依赖项（[@balloob] - [#7472]）
+- 更新到 pyunifi 2.12（[@finish06] - [#7468]）（[device_tracker.unifi docs]）
+- 移除事件自动化对 homeassistant_start 的监听（[@balloob] - [#7474]）（[automation.event docs]）（breaking change）
+- 修复 plant 的 MIN_TEMPERATURE、MAX_TEMPERATURE 校验（[@frog32] - [#7476]）（[plant docs]）
+- Weather Underground 的预报功能（[@pezinek] - [#7062]）（[sensor.wunderground docs]）
+- 将 pymysensors 升级到 0.10.0（[@MartinHjelmare] - [#7469]）
+- 修复 plant 的 MIN_TEMPERATURE、MAX_TEMPERATURE 校验（[@frog32] - [#7476]）（[plant docs]）
+- 更新到 pyunifi 2.12（[@finish06] - [#7468]）（[device_tracker.unifi docs]）
+- 依赖项使用 pypi（[@gurumitts] - [#7485]）（[lutron_caseta docs]）
+- 0.44.2（[@balloob] - [#7488]）
+- LIFX：避免越界的 hue 中止 colorloop 效果（[@amelchio] - [#7495]）
+- 将 async_timeout 升级到 1.2.1（[@fabaff] - [#7490]）
+- 防止打印数据包。（[@aequitas] - [#7492]）（[rflink docs]）
+- 将 beautifulsoup4 升级到 4.6.0（[@fabaff] - [#7491]）（[sensor.scrape docs]）
+- 将 onkyo 切换到 pypi（[@andrey-git] - [#7497]）（[media_player.onkyo docs]）
+- 修复检查已删除音源时潜在的 AttributeError（[@scarface-4711] - [#7502]）（[media_player.denonavr docs]）
+- 重构 sun 组件以提高正确性（[@armills] - [#7295]）
+- 仅当当前状态为 "playing" 时，新音源才强制 "play"（[@abmantis] - [#7506]）（[media_player.spotify docs]）
+- 修正 spotify 随机播放状态的获取（[@andersonshatch] - [#7505]）（[media_player.spotify docs]）
+- 修复 sonos 睡眠定时器（[@frog32] - [#7503]）（[media_player.sonos docs]）
+- 新增自动化配置面板支持（[@balloob] - [#7509]）（[automation docs]）（[config.automation docs]）（[config docs]）（new-platform）
+- Z-Wave 面板 API（[@turbokongen] - [#7456]）（[zwave docs]）（[zwave.api docs]）（new-platform）
+- 将 docker 开发环境更新到 python3.6（[@frog32] - [#7520]）
+- 将 basicmodem 和 python-roku 切换到 pypi（[@andrey-git] - [#7514]）（[media_player.roku docs]）（[sensor.modem_callerid docs]）
+- sensor.envirophat：如果硬件未连接则不设置平台（[@imrehg] - [#7438]）（[sensor.envirophat docs]）
+- Telegram Bot 增强：回调查询和新的通知服务（[@azogue] - [#7454]）（[telegram_bot docs]）（[notify.telegram docs]）（[telegram_bot.polling docs]）（[telegram_bot.services.yaml docs]）（[telegram_bot.webhooks docs]）
+- 为 uvc 组件添加密码参数（[@nunofgs] - [#7499]）（[camera.uvc docs]）
+- 不直接与 hass 交互（[@fabaff] - [#7099]）（[binary_sensor.mystrom docs]）（new-platform）
+- 支持 PiFace Digital I/O 模块（[@basschipper] - [#7494]）（[rpi_pfio docs]）（[binary_sensor.rpi_pfio docs]）（[switch.rpi_pfio docs]）（new-platform）
+- 将 limitlessled 升级到 1.0.7（[@corneyl] - [#7525]）（[light.limitlessled docs]）
+- 更新文档字符串和日志消息（[@fabaff] - [#7526]）（[light.blinksticklight docs]）（[light.enocean docs]）（[light.flux_led docs]）（[light.insteon_local docs]）（[light.insteon_plm docs]）（[light.isy994 docs]）（[light.limitlessled docs]）（[light.mystrom docs]）
+- 尝试请求 current_location 的 Automatic 权限范围（[@armills] - [#7447]）
+- 新增 myStrom 二进制传感器（[@fabaff] - [#7530]）
+- 添加 not-context-manager（[@fabaff] - [#7523]）
+- 线程安全的 configurator（[@Kane610] - [#7536]）（[configurator docs]）
+- 修复 #7459（[@deftdawg] - [#7544]）（[alexa docs]）
+- 将 sendgrid 升级到 4.1.0（[@fabaff] - [#7538]）（[notify.sendgrid docs]）
+- 自动版本号提升（[@armills] - [#7555]）
+- 将 dweepy 升级到 0.3.0（[@fabaff] - [#7550]）（[dweet docs]）（[sensor.dweet docs]）
+- 为 NZBGet 传感器添加 SSL 支持（[@tboyce021] - [#7553]）（[sensor.nzbget docs]）
+- 开发模式下不安装所有依赖项（[@balloob] - [#7548]）
+- 在 logbook 中隐藏 proximity 更新（[@armills] - [#7549]）（[logbook docs]）
+- 开发模式下只安装 tox（[@balloob] - [#7557]）
+- 支持 Microsoft face 组件添加不同的服务器位置（[@tsvi] - [#7532]）（[microsoft_face docs]）
+- 在 Sensibo Climate 中将摆风和风扇级别视为可选。（[@andrey-git] - [#7560]）（[climate.sensibo docs]）
+- LIFX：添加 lifx_set_state 服务调用（[@amelchio] - [#7552]）（[light.lifx docs]）
+- 新增 raspihats 二进制传感器（[@florincosta] - [#7508]）（[binary_sensor.raspihats docs]）（new-platform）
+- 将 pywebpush 更新到 1.0.0（[@perosb] - [#7561]）（[notify.html5 docs]）
+- 使用正确的值初始化 sun。（[@aequitas] - [#7559]）（[sun docs]）
+- 注释掉 RasPi 特定的依赖要求（[@Juggels] - [#7562]）（[sensor.envirophat docs]）
+- 更新 netdisco（[@balloob] - [#7563]）
+- 支持 lutron serena 窗帘（[@gurumitts] - [#7565]）（[lutron_caseta docs]）（[cover.lutron_caseta docs]）（new-platform）
+- zwave 发现逻辑的测试（[@armills] - [#7566]）
+- zwave 设置功能的测试（[@armills] - [#7570]）
+- Blink 版本号提升（[@fronzbot] - [#7571]）（[blink docs]）（[sensor.blink docs]）
+- 修复 influxdb 传感器中的系统性警告（[@bestlibre] - [#7541]）（[sensor.influxdb docs]）
+- 修复 Kodi 特定服务注册表并添加描述（[@azogue] - [#7551]）（[media_player.kodi docs]）
+- 为 sensor 和 remote 平台新增 Kira 组件（[@stu-gott] - [#7479]）（[kira docs]）（[remote.kira docs]）（[sensor.kira docs]）（new-platform）
+- 为 zwave 网络事件添加测试（[@armills] - [#7573]）
+- 额外的 Wink 锁功能（[@w1ll1am23] - [#7445]）
+- Websocket_api：避免并行 drain（[@balloob] - [#7576]）（[websocket_api docs]）
+- 移除更多测试依赖（[@balloob] - [#7574]）
+- camera.zoneminder：处理旧版本的 zoneminder（[@mnoorenberghe] - [#7589]）（[camera.zoneminder docs]）
+- 在 test_docker 中向 tox 传递额外参数（[@frog32] - [#7591]）
+- 修复 websocket api 达到队列（[@balloob] - [#7590]）（[websocket_api docs]）
+- SMTP 通知增强：完整的 HTML 邮件和邮件头中的自定义 `product_name`（[@azogue] - [#7533]）（[notify.smtp docs]）
+- 修复自动化状态变更时 timer 属性的问题（[@armills] - [#7584]）（[automation.state docs]）
+- 添加指定 snmp 协议版本的可能性（[@jhemzal] - [#7564]）（[sensor.snmp docs]）
+- 添加 sonos 闹钟更新服务（[@frog32] - [#7521]）（[media_player.sonos docs]）
+- 修复单用户的处理（[@mezz64] - [#7587]）（[eight_sleep docs]）
+- 文件传感器（[@fabaff] - [#7569]）（[sensor.file docs]）（new-platform）
+- 将 miflora 的 monitored_conditions 参数设为可选（[@frog32] - [#7598]）（[sensor.miflora docs]）
+- 强制自动化 ID 始终为字符串（[@balloob] - [#7612]）（[automation docs]）
+- 将 Docker 基础镜像更新到 python 3.6（[@pschmitt] - [#7613]）
+- 为 camera 代理添加 Content-type: image/jpeg（[@olekenneth] - [#7581]）（[camera docs]）
+- 修复拼写错误并更新样式以与其他平台保持一致（[@fabaff] - [#7621]）（[image_processing.opencv docs]）
+- 升级 pyvera - 修复亮度值中包含 % 的问题。（[@pavoni] - [#7622]）（[vera docs]）
+- 为 light.turn_on 添加 kelvin/brightness_pct 替代方案（[@amelchio] - [#7596]）（[light.lifx docs]）（[light docs]）
+- 添加禁用 tradfri 分组的功能（[@cnrd] - [#7593]）（[tradfri docs]）（[light.tradfri docs]）
+- 更新文档字符串和注释（[@fabaff] - [#7626]）（[image_processing.openalpr_cloud docs]）（[image_processing.openalpr_local docs]）
+- 将 Sphinx 升级到 1.6.1（[@fabaff] - [#7624]）
+- 更新文档字符串（[@fabaff] - [#7630]）（[image_processing docs]）（[image_processing.dlib_face_detect docs]）（[image_processing.dlib_face_identify docs]）（[image_processing.microsoft_face_detect docs]）（[image_processing.microsoft_face_identify docs]）（[image_processing.opencv docs]）
+- 调用 Kodi API 方法的 Kodi 特定服务（[@azogue] - [#7603]）（[media_player.kodi docs]）
+- 将 limitlessled 依赖更新到 v1.0.8（[@corneyl] - [#7629]）
+- Osram lightify 移除错误的赋值（[@commento] - [#7615]）（[light.osramlightify docs]）
+- 更新依赖（[@danielperna84] - [#7638]）（[homematic docs]）
+- 七段数码管 OCR 图像处理（[@fabaff] - [#7632]）（[image_processing.seven_segments docs]）（[image_processing docs]）（new-platform）
+- 当实例泄漏时中止测试（[@balloob] - [#7623]）
+- 即使以 kelvin 传入也将 color_temp 强制转换为 int（[@amelchio] - [#7640]）（[light docs]）
+- 修复未指定自动化时自动化设置失败的问题（[@balloob] - [#7647]）（[automation docs]）
 
 [#6844]: https://github.com/home-assistant/home-assistant/pull/6844
 [#7062]: https://github.com/home-assistant/home-assistant/pull/7062
@@ -332,21 +331,21 @@ description: "AXIS and Keene support, PiFace, Raspihats, and Datadog integration
 [@w1ll1am23]: https://github.com/w1ll1am23
 [alexa docs]: /integrations/alexa/
 [axis docs]: /integrations/axis/
-[config.自动化 docs]: /docs/自动化/editor/
-[自动化.event docs]: /docs/配置/events/
-[自动化.状态 docs]: /docs/配置/state_object/
+[config.automation docs]: /docs/automation/editor/
+[automation.event docs]: /docs/configuration/events/
+[automation.state docs]: /docs/configuration/state_object/
 
-[binary_sensor.mystrom docs]: /integrations/mystrom#binary-传感器
-[binary_sensor.raspihats docs]: /integrations/raspihats#binary-传感器
-[binary_sensor.rpi_pfio docs]: /integrations/rpi_pfio#binary-传感器
+[binary_sensor.mystrom docs]: /integrations/mystrom#binary-sensor
+[binary_sensor.raspihats docs]: /integrations/raspihats#binary-sensor
+[binary_sensor.rpi_pfio docs]: /integrations/rpi_pfio#binary-sensor
 [blink docs]: /integrations/blink/
-[摄像头 docs]: /integrations/摄像头
-[摄像头.uvc docs]: /integrations/uvc
-[摄像头.zoneminder docs]: /integrations/zoneminder#摄像头
-[温控.sensibo docs]: /integrations/sensibo
+[camera docs]: /integrations/camera
+[camera.uvc docs]: /integrations/uvc
+[camera.zoneminder docs]: /integrations/zoneminder#camera
+[climate.sensibo docs]: /integrations/sensibo
 [config docs]: /integrations/config
 [configurator docs]: /integrations/configurator/
-[遮盖.lutron_caseta docs]: /integrations/lutron_caseta/
+[cover.lutron_caseta docs]: /integrations/lutron_caseta/
 [datadog docs]: /integrations/datadog/
 [device_tracker.unifi docs]: /integrations/unifi
 [dweet docs]: /integrations/dweet/
@@ -362,53 +361,53 @@ description: "AXIS and Keene support, PiFace, Raspihats, and Datadog integration
 [image_processing.opencv docs]: /integrations/opencv
 [image_processing.seven_segments docs]: /integrations/seven_segments
 [kira docs]: /integrations/kira/
-[灯光 docs]: /integrations/灯光
-[灯光.blinksticklight docs]: /integrations/blinksticklight
-[灯光.enocean docs]: /integrations/enocean#灯光
-[灯光.flux_led docs]: /integrations/flux_led
-[灯光.insteon_local docs]: /integrations/insteon/
-[灯光.insteon_plm docs]: /integrations/insteon/
-[灯光.isy994 docs]: /integrations/isy994
-[灯光.lifx docs]: /integrations/lifx
-[灯光.limitlessled docs]: /integrations/limitlessled
-[灯光.mystrom docs]: /integrations/mystrom#灯光
-[灯光.osramlightify docs]: /integrations/osramlightify
-[灯光.tradfri docs]: /integrations/tradfri
+[light docs]: /integrations/light
+[light.blinksticklight docs]: /integrations/blinksticklight
+[light.enocean docs]: /integrations/enocean#light
+[light.flux_led docs]: /integrations/flux_led
+[light.insteon_local docs]: /integrations/insteon/
+[light.insteon_plm docs]: /integrations/insteon/
+[light.isy994 docs]: /integrations/isy994
+[light.lifx docs]: /integrations/lifx
+[light.limitlessled docs]: /integrations/limitlessled
+[light.mystrom docs]: /integrations/mystrom#light
+[light.osramlightify docs]: /integrations/osramlightify
+[light.tradfri docs]: /integrations/tradfri
 [logbook docs]: /integrations/logbook/
 [lutron_caseta docs]: /integrations/lutron_caseta/
-[媒体播放器.denonavr docs]: /integrations/denonavr/
-[媒体播放器.kodi docs]: /integrations/kodi
-[媒体播放器.onkyo docs]: /integrations/onkyo
-[媒体播放器.roku docs]: /integrations/roku#media-player
-[媒体播放器.sonos docs]: /integrations/sonos
-[媒体播放器.spotify docs]: /integrations/spotify
+[media_player.denonavr docs]: /integrations/denonavr/
+[media_player.kodi docs]: /integrations/kodi
+[media_player.onkyo docs]: /integrations/onkyo
+[media_player.roku docs]: /integrations/roku#media-player
+[media_player.sonos docs]: /integrations/sonos
+[media_player.spotify docs]: /integrations/spotify
 [microsoft_face docs]: /integrations/microsoft_face/
-[通知.html5 docs]: /integrations/html5
-[通知.sendgrid docs]: /integrations/sendgrid
-[通知.smtp docs]: /integrations/smtp
-[通知.telegram docs]: /integrations/telegram
+[notify.html5 docs]: /integrations/html5
+[notify.sendgrid docs]: /integrations/sendgrid
+[notify.smtp docs]: /integrations/smtp
+[notify.telegram docs]: /integrations/telegram
 [plant docs]: /integrations/plant/
 [raspihats docs]: /integrations/raspihats/
-[遥控器.kira docs]: /integrations/kira
+[remote.kira docs]: /integrations/kira
 [rflink docs]: /integrations/rflink/
 [rpi_pfio docs]: /integrations/rpi_pfio/
-[传感器.blink docs]: /integrations/blink
-[传感器.dweet docs]: /integrations/dweet#传感器
-[传感器.envirophat docs]: /integrations/envirophat
-[传感器.file docs]: /integrations/file#传感器
-[传感器.influxdb docs]: /integrations/influxdb#传感器
-[传感器.kira docs]: /integrations/kira
-[传感器.miflora docs]: /integrations/miflora
-[传感器.modem_callerid docs]: /integrations/modem_callerid
-[传感器.nzbget docs]: /integrations/nzbget
-[传感器.scrape docs]: /integrations/scrape
-[传感器.snmp docs]: /integrations/snmp#传感器
-[传感器.wunderground docs]: /integrations/wunderground
+[sensor.blink docs]: /integrations/blink
+[sensor.dweet docs]: /integrations/dweet#sensor
+[sensor.envirophat docs]: /integrations/envirophat
+[sensor.file docs]: /integrations/file#sensor
+[sensor.influxdb docs]: /integrations/influxdb#sensor
+[sensor.kira docs]: /integrations/kira
+[sensor.miflora docs]: /integrations/miflora
+[sensor.modem_callerid docs]: /integrations/modem_callerid
+[sensor.nzbget docs]: /integrations/nzbget
+[sensor.scrape docs]: /integrations/scrape
+[sensor.snmp docs]: /integrations/snmp#sensor
+[sensor.wunderground docs]: /integrations/wunderground
 [sun docs]: /integrations/sun/
-[开关.rpi_pfio docs]: /integrations/rpi_pfio#开关
+[switch.rpi_pfio docs]: /integrations/rpi_pfio#switch
 [telegram_bot docs]: /integrations/telegram_bot/
 [telegram_bot.polling docs]: /integrations/telegram_polling
-[telegram_bot.服务.yaml docs]: /integrations/telegram_bot/#通知-服务
+[telegram_bot.services.yaml docs]: /integrations/telegram_bot/#notification-services
 [telegram_bot.webhooks docs]: /integrations/telegram_webhooks
 [tradfri docs]: /integrations/tradfri/
 [vera docs]: /integrations/vera/
@@ -426,6 +425,6 @@ description: "AXIS and Keene support, PiFace, Raspihats, and Datadog integration
 [@tobygray]: https://github.com/tobygray
 [device_tracker.ubus docs]: /integrations/ubus
 [hassio docs]: /integrations/hassio/
-[媒体播放器.volumio docs]: /integrations/volumio
+[media_player.volumio docs]: /integrations/volumio
 [telegram_bot docs]: /integrations/telegram_bot/
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://discord.gg/home-assistant

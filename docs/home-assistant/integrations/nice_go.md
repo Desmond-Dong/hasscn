@@ -1,76 +1,89 @@
 ---
 title: Nice G.O.
-description: 'The Nice G.O. integration is used to integrate with Nice/Linear(https://linear-solutions.com/) and Mighty Mule(https://mightymule.com/) products. This。'
-
-ha_release: '2024.9'
+ha_release: 2024.9
+ha_domain: nice_go
+ha_integration_type: hub
 ha_category:
-  - Cover
-  - Event
-  - Light
-  - Switch
+  - Blinds & curtains
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - '@IceBotYT'
-ha_domain: nice_go
+  - @IceBotYT
 ha_platforms:
   - cover
   - diagnostics
   - event
   - light
   - switch
-ha_integration_type: hub
+description: 控制 Nice G.O. 车库门 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Nice G.O.
 
-The **Nice G.O.** integration is used to integrate with [Nice/Linear](https://linear-solutions.com/) and [Mighty Mule](https://mightymule.com/) products.
-This integration is used for garage doors and gate openers created by these companies.
+**Nice G.O.** 集成 用于与 [Nice/Linear](https://linear-solutions.com/) 和 [Mighty Mule](https://mightymule.com/) 产品集成。
+该集成用于这些公司生产的车库门和开门器。
 
-Home Assistant 中的设备名称是根据 Nice G.O. 移动应用程序中定义的名称生成的。
+Home Assistant 中的设备名称是根据您在 Nice G.O. 手机应用中定义的名称生成的。
 
-## Prerequisites
+## 前提条件
 
-确保您拥有 Nice G.O. 应用程序的工作帐户，并准备好您的电子邮件和密码。
+请确保您拥有一个可正常使用的 Nice G.O. 应用账户，并准备好您的电子邮件和密码。
 
-## Configuration
+## 配置
 
-To add the **Nice G.O.** hub to your Home Assistant instance, use this My button:
+要将 Nice G.O. hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nice_go)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=nice_go).
-- From the list, select **Nice G.O.**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nice_go) 按钮。
+
+- 搜索 **Nice G.O.** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Cover
+## 卷帘（Cover）
 
-与您的 Nice G.O. 帐户关联的车库门将显示为封面。
+与您的 Nice G.O. 账户关联的车库门将显示为卷帘（cover）。
 
-## Event
+## 事件（Event）
 
-每当障碍物被阻挡时，就会触发障碍物被阻挡事件实体。这可能是由任何导致关闭不成功的事件触发的。这可能包括关闭期间的光束阻挡、关闭之前的光束阻挡以及挡道的物体。
+每当栏杆受到阻碍时，栏杆受阻事件实体就会被触发。任何导致关闭失败的情况都可能触发此事件，包括关闭过程中光束被阻挡、关闭前光束被阻挡，以及有物体挡在中间。
 
-## Light
+## 灯（Light）
 
-车库门上的灯将显示为灯光。
+车库门上的灯将显示为灯（light）。
 
-## Switch
+## 开关（Switch）
 
-每个设备都将提供用于打开和关闭假期模式的开关。假期模式可防止通过物理控制点（例如壁挂式遥控器、无线键盘、遥控器或 HomeLink）操作门。它仍然可以通过家庭助理进行控制。
+每个设备都会提供一个用于开启和关闭度假模式的开关。度假模式可防止通过物理控制点（如墙壁控制台、无线键盘、遥控器或 HomeLink）操作门。但仍可以通过 Home Assistant 进行控制。
 
-## Removing the integration
+## 移除集成
 
-此集成遵循标准集成删除。不需要额外的步骤。
+该集成遵循标准的集成移除流程，无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

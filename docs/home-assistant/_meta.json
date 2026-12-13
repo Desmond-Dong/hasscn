@@ -1,7 +1,15 @@
 [
   {
+    "label": "动作",
+    "link": "/actions/"
+  },
+  {
     "label": "博客",
     "link": "/blog/"
+  },
+  {
+    "label": "构建模块",
+    "link": "/building-blocks/"
   },
   {
     "label": "更新日志",
@@ -14,6 +22,14 @@
   {
     "label": "常见任务",
     "link": "/common-tasks/"
+  },
+  {
+    "label": "条件",
+    "link": "/conditions/"
+  },
+  {
+    "label": "连接方式",
+    "link": "/connectivity/"
   },
   {
     "label": "仪表盘",
@@ -36,6 +52,10 @@
     "link": "/getting-started/"
   },
   {
+    "label": "帮助",
+    "link": "/help/"
+  },
+  {
     "label": "安装",
     "link": "/installation/"
   },
@@ -48,8 +68,12 @@
     "link": "/more-info/"
   },
   {
-    "label": "公开",
-    "link": "/public/"
+    "label": "模板函数",
+    "link": "/template-functions/"
+  },
+  {
+    "label": "触发器",
+    "link": "/triggers/"
   },
   {
     "label": "语音控制",

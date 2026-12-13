@@ -1,48 +1,44 @@
 ---
 title: Cisco Webex Teams
-description: 'Cisco Webex Teams 集成允许您从 Home Assistant 向 Cisco Webex(https://www.webex.com/suite/messaging.html)（以前称为 Cisco Spark 或 Cisco Webex Teams）发送富文本通知。'
-ha_category:
-  - Notifications
-ha_iot_class: Cloud Push
-ha_release: '0.40'
-ha_codeowners:
-  - '@fbradyirl'
+ha_release: 0.40
 ha_domain: cisco_webex_teams
-ha_platforms:
-  - notify
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Chat apps
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+ha_codeowners:
+  - @fbradyirl
+ha_platforms:
+  - notify
+description: 将 Cisco Webex 通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Cisco Webex Teams
 
-**Cisco Webex Teams** 集成允许您从 Home Assistant 向 [Cisco Webex](https://www.webex.com/suite/messaging.html)（以前称为 Cisco Spark 或 Cisco Webex Teams）发送富文本通知。
+**Cisco Webex Teams** 集成 集成允许你将来自 Home Assistant 的丰富通知发送到 [Cisco Webex](https://www.webex.com/suite/messaging.html)（前身为 Cisco Spark 或 Cisco Webex Teams）。
 
-要使用此通知平台，您需要一个应用（机器人）令牌。要获取令牌，请访问 [Cisco Webex for Developers](https://developer.webex.com/)。
+要使用此通知平台，你需要一个应用（机器人）令牌。要获取令牌，请访问 [Cisco Webex for Developers](https://developer.webex.com/)。
 
-- 详细说明可在 [Webex Teams 机器人文档](https://developer.webex.com/docs/bots) 的 **Creating a Webex Bot** 部分找到。
+- 详细说明可在 [Webex Teams 机器人文档](https://developer.webex.com/docs/bots)中标题为 **Creating a Webex Bot** 的章节中找到。
 
-您还需要指定要发送消息的 `room_id`。可以通过以下三种方式之一找到 `room_id`：
+你还需要指定要发布消息的 `room_id`。可以通过以下三种方式之一找到 `room_id`：
 
-1. 登录 [Cisco Webex for Developers](https://developer.webex.com/) 并导航到 `Documentation`>`Webex Messaging`>`All APIs`>`Messages`，然后选择 List Messages。
-2. 登录网页客户端 [web.webex.com](https://web.webex.com/)，
+1. 登录 [Cisco Webex for Developers](https://developer.webex.com/)，导航到 `Documentation`>`Webex Messaging`>`All APIs`>`Messages`，然后选择 List Messages。
+2. 登录 [web.webex.com](https://web.webex.com/) 上的网页客户端，
     - 选择房间（或创建新房间），
-    - 然后从 URL 复制房间 ID。
-3. 在 Webex 客户端中，按 Control+Shift+K（Windows）或 Command+Shift+K（macOS），这将自动将空间信息复制到剪贴板，您可以粘贴到记事本，其中将包含您的空间 ID。
+    - 然后从 URL 中复制房间 ID。
+3. 在 Webex 客户端中，按 Control+Shift+K（Windows）或 Command+Shift+K（macOS），这会自动将空间信息复制到剪贴板，你可以将其粘贴到记事本中，其中包含你的空间 ID。
 
 :::important
-您必须将机器人邮箱（格式为 `mybot@webex.bot`）作为参与者添加到上面指定的房间中。
+你必须将机器人邮箱（格式为 `mybot@webex.bot`）添加为上述指定房间的参与者。
+:::
 
-:::
-要在您的系统中启用此平台，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在你的安装中启用此平台，请将以下内容添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 notify:
   - name: NOTIFIER_NAME
     platform: cisco_webex_teams
@@ -52,21 +48,21 @@ notify:
 
 ## 富文本格式
 
-Webex 客户端可以通过白名单 HTML 标签渲染富文本。
+Webex 客户端可以通过一组白名单中的 HTML 标签渲染富文本。
 
-例如，您可以配置自动化以易于阅读的方式显示详细信息：
+例如，你可以配置自动化，以易于阅读的方式显示详细信息，如下所示：
 
 <p class='img'>
 <img src='/home-assistant/images/integrations/cisco_webex_teams/rich_formatting.png' />
-macOS 客户端中显示的富文本。
+在 macOS 客户端中显示的富文本。
 </p>
 
-以下是上述截图的自动化配置：
+以下是上述截图所对应的自动化：
 
 ```yaml
 
-# 富文本示例 1。
-# 显示带有红色横幅的单行消息
+# Rich Text Example 1.
+# Show a one line message with a red banner
 - alias: "Notify On Build Failing"
   triggers:
     - trigger: webhook
@@ -76,10 +72,9 @@ macOS 客户端中显示的富文本。
       data:
         message: "<blockquote class=danger>Build 0.89.5 compile failed."
 
-
-# 富文本示例 2。
-# 显示带有黄色横幅的标题和多行消息，
-# 包含列表、人员提及和链接
+# Rich Text Example 2.
+# Show a title and multi-line message with a yellow banner,
+# with lists, a person mention and a link
 - alias: "Notify On Build Unstable"
   triggers:
     - trigger: webhook
@@ -89,7 +84,7 @@ macOS 客户端中显示的富文本。
       data:
         title: "<strong>Build 0.89.6 is unstable.</strong>"
         message: "<blockquote class=warning>Version 0.89.6 failed verifications.
-        
+
         <ul>
           <li> test_osx
           <li> test_win_lint
@@ -100,9 +95,9 @@ macOS 客户端中显示的富文本。
         <p><small><i>View <a href='https://demo/testReport/'>Test Report</a></i></small><br></p>
         "
 
-# 富文本示例 3。
-# 显示带有蓝色横幅的标题和多行消息，
-# 包含列表、人员提及和链接
+# Rich Text Example 3.
+# Show a title and multi-line message with a blue banner,
+# with lists, a person mention and a link
 - alias: "Notify On Build Passing"
   triggers:
     - trigger: webhook
@@ -112,7 +107,7 @@ macOS 客户端中显示的富文本。
       data:
         title: "<strong>✅ Version 0.89.7 passed all tests and deployed to production!</strong>"
         message: "<blockquote class=info>Version 0.89.7 passed all verifications.
-        
+
         <ul>
           <li> test_cov
           <li> test_osx
@@ -123,20 +118,20 @@ macOS 客户端中显示的富文本。
         "
 ```
 
-以下是允许的 HTML 标签和属性列表：
+以下是允许的 HTML 标签和属性的列表：
 
 | 标签                                       | 更多信息                                                                                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<@personEmail:email@examplecompany.com>` | 用于通过电子邮件地址标记其他 Webex Team 用户。                                                                                                   |
+| `<@personEmail:email@examplecompany.com>` | 用于通过电子邮件地址标记另一个 Webex Team 用户。                                                                                                   |
 | `<a>`                                     | 定义超链接。允许属性 `href`。                                                                                                           |
-| `<blockquote>`                            | 定义从其他来源引用的部分。允许属性 `class`，可取值 `danger`、`warning`、`info`、`primary`、`secondary`。 |
-| `<b>`                                     | 定义粗体文本。                                                                                                                                      |
+| `<blockquote>`                            | 定义从另一个来源引用的部分。允许属性 `class`，其允许值为 `danger`、`warning`、`info`、`primary`、`secondary`。 |
+| `<b>`                                     | 定义粗体文本。                                                                                                                                    |
 | `<strong>`                                | 定义重要文本。                                                                                                                                 |
 | `<i>`                                     | 定义斜体文本。                                                                                                                                    |
-| `<em>`                                    | 定义强调文本。                                                                                                                                |
+| `<em>`                                    | 定义强调文本。                                                                                                                                    |
 | `<pre>`                                   | 定义预格式化文本。                                                                                                                              |
-| `<code>`                                  | 定义计算机代码片段。                                                                                                                       |
-| `<br>`                                    | 定义单行换行。                                                                                                                            |
+| `<code>`                                  | 定义一段计算机代码。                                                                                                                       |
+| `<br>`                                    | 定义单个换行。                                                                                                                            |
 | `<p>`                                     | 定义段落。                                                                                                                                    |
 | `<ul>`                                    | 定义无序列表。                                                                                                                              |
 | `<ol>`                                    | 定义有序列表。                                                                                                                              |
@@ -145,12 +140,12 @@ macOS 客户端中显示的富文本。
 
 ```yaml
 name:
-  description: 设置可选参数 `name` 允许创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
+  description: 设置可选参数 `name` 可以创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 token:
-  description: 您的应用（机器人）令牌。
+  description: 你的应用（机器人）令牌。
   required: true
   type: string
 room_id:

@@ -1,181 +1,110 @@
 ---
 title: Universal Powerline Bus (UPB)
-description: 'The Universal Powerline Bus (UPB) integration allows Home Assistant to connect to a Universal Powerline Bus Powerline Interface Module (UPB PIM) to get。'
-ha_category:
-  - Light
-  - Scene
-ha_release: '0.110'
-ha_config_flow: true
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@gwww'
+ha_release: 0.110
 ha_domain: upb
+ha_category:
+  - Lighting systems
+  - Plugs & switches
+ha_iot_class: Local Push
+ha_config_flow: true
+ha_codeowners:
+  - @gwww
 ha_platforms:
   - light
   - scene
-ha_integration_type: integration
+description: 设置 Universal Powerline Bus 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Universal Powerline Bus (UPB)
 
-The **Universal Powerline Bus (UPB)** integration allows Home Assistant to connect to a Universal Powerline Bus Powerline Interface Module (UPB PIM) to get status and control UPB devices and UPB links. The UPB PIM may be connected either to a serial port or over TCP. The integration implements the following platforms:
+**Universal Powerline Bus (UPB)** 集成允许 Home Assistant 连接到 Universal Powerline Bus 电力线接口模块（UPB PIM），以获取 UPB 设备和 UPB 链路的状态并进行控制。UPB PIM 可以通过串口或 TCP 连接。该集成实现了以下平台：
 
-- Light
-- Scene
+- 灯光
+- 场景
 
-## Prerequisites
+## 前提条件
 
-The UPB integration requires that an export from the `UPStart` UPB configuration program. To create an export, in `UPStart`, click the UPB button in the top left and select **Export to File**. This will create a file with the `.upe` extension. The file must be placed in the configuration directory of your Home Assistant installation.
+UPB 集成需要从 `UPStart` UPB 配置程序导出文件。要创建导出文件，请在 `UPStart` 中点击左上角的 UPB 按钮，然后选择 **Export to File**。这将创建一个扩展名为 `.upe` 的文件。该文件必须放置在 Home Assistant 安装的配置目录中。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Universal Powerline Bus (UPB) integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Device configuration
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=upb)
 
-Using UPStart, configure each UPB dimmer-switch to report its state when it is manually operated. If you omit this step, manual changes to a dimmer-switch's state (on/off/brightness) will *not* be reported to Home Assistant.
+<details>
+<summary>手动配置步骤</summary>
 
-## Events
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-An event is generated whenever a UPB Link is:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-- activated
-- deactivated
-- goes to a new level
-- fade is started
-- fade is stopped
-- blink is started
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=upb) 按钮。
 
-The event is `upb.scene_changed`.
+- 搜索 **Universal Powerline Bus (UPB)** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-The `event_data` contains the following:
+</details>
 
-- `command`: One of `activated`, `blink`, `deactivated`, `fade_started`,
-  `fade_stopped`, or `goto`.
-- `address`: The address of the link reporting the event. The `address`
-  is comprised of the UPB network number and the UPB Link number.
-  For example for UPB Network number 42 and UPB Link number 24 the
-  `address` would be 42_24.
-- `brightness_pct`: The brightness level as a percentage. `brightness_pct` is
-  reported as -1 if the brightness is a default level of brightness is not
-  applicable to the link change.
-- `rate`: The rate for link to transition to the new level. `rate` is
-  -1 for the default transition rate.
+## 设备配置
 
-## Actions
+使用 UPStart，将每个 UPB 调光开关配置为在手动操作时报告其状态。如果省略此步骤，手动更改调光开关的状态（开/关/亮度）将*不会*报告给 Home Assistant。
 
-Besides the standard actions provided by the Home Assistant [Light](/home-assistant/integrations/light/) and [Scene](/home-assistant/integrations/scene) integrations, the following extra actions are provided by the UPB integration:
+## 事件
 
-- `upb.light_fade_start`
-- `upb.light_fade_stop`
-- `upb.light_blink`
-- `upb.scene_deactivate`
-- `upb.scene_goto`
-- `upb.scene_fade_start`
-- `upb.scene_fade_stop`
-- `upb.scene_blink`
+每当 UPB 链路发生以下情况时，都会生成一个事件：
 
-### Rate transition time
+- 被激活
+- 被停用
+- 变更到新级别
+- 渐变开始
+- 渐变停止
+- 闪烁开始
 
-Both standard and custom actions that take a `transition` or a `rate` for changing brightness levels take time in seconds. The UPB
-system only offers a discrete set of transition times. As such, the transition time requested is changed to the closest time based on
-the table below. Note that this table does not apply to blink rates, only to brightness transition times.
+该事件为 `upb.scene_changed`。
 
-| Request rate >= | Requested rate < | Rate Used |
-| --------------- | ---------------- | --------- |
-| 0 seconds       | 0.4 seconds      | 0 seconds
-| 0.4 seconds     | 1.2 seconds      | 0.8 seconds
-| 1.2 seconds     | 2.45 seconds     | 1.6 seconds
-| 2.45 seconds    | 4.15 seconds     | 3.3 seconds
-| 4.15 seconds    | 5.8 seconds      | 5.0 seconds
-| 5.8 seconds     | 8.3 seconds      | 6.6 seconds
-| 8.3 seconds     | 15 seconds       | 10 seconds
-| 15 seconds      | 25 seconds       | 20 seconds
-| 25 seconds      | 45 seconds       | 30 seconds
-| 45 seconds      | 90 seconds       | 60 seconds
-| 1.5 minute      | 3.5 minutes      | 2 minutes
-| 3.5 minutes     | 7.5 minutes      | 5 minutes
-| 7.5 minutes     | 12.5 minutes     | 10 minutes
-| 12.5 minutes    | 22.5 minutes     | 15 minutes
-| 22.5 minutes    | 45 minutes       | 30 minutes
-| 45 minutes      | ∞                | 1 hour
+`event_data` 包含以下内容：
 
-### Action: Light fade start
+- `command`：`activated`、`blink`、`deactivated`、`fade_started`、
+  `fade_stopped` 或 `goto` 之一。
+- `address`：报告事件的链路地址。`address`
+  由 UPB 网络号和 UPB 链路号组成。
+  例如，对于 UPB 网络号 42 和 UPB 链路号 24，
+  `address` 将为 42_24。
+- `brightness_pct`：以百分比表示的亮度级别。如果亮度为默认级别或不适用于该链路变更，则 `brightness_pct` 报告为 -1。
+- `rate`：链路过渡到新级别的速率。默认过渡速率时 `rate` 为 -1。
 
-The `upb.light_fade_start` action starts a transition of a light to the specified level. Lights that are not dimmable ignore the fade start command.
+## 动作列表
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB light which to start fading operation.
-| `brightness` | no* | Integer between 0 and 255 for how bright the light should be, where 0 means the light is off, 1 is the minimum brightness and 255 is the maximum brightness. *Only one of `brightness` and `brightness_pct` may be used.
-| `brightness_pct`| no* | Number between 0 and 100 in percentage that specifies how bright the light should be, where 0 means the light is off, 1 is the minimum brightness and 100 is the maximum brightness. *Only one of `brightness` and `brightness_pct` may be used.
-| `rate` | yes | Number that represents the time (in seconds) the light should take to transition to the new state. See section on "Rate Transition Time" for how this time value is interpreted.
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-### Action: Light fade stop
+除了这些动作之外，UPB 灯光和场景还支持 Home Assistant [Light](/home-assistant/integrations/light/) 和 [Scene](/home-assistant/integrations/scene/) 集成提供的标准动作。
 
-The `upb.light_fade_stop` action stops a light when transitioning from one light level to another. Stops either a fade or a goto (goto occurs when using a `light.turn_on` or `light.turn_off`).
+## 速率过渡时间
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB light which to stop fading operation.
+所有接受 `transition` 或 `rate` 参数以更改亮度级别的标准动作和 UPB 动作都使用以秒为单位的时间。UPB 系统仅提供一组离散的过渡时间，因此请求的时间会根据下面的列表四舍五入到最接近的支持值。此舍入不适用于闪烁速率，仅适用于亮度过渡时间。
 
-### Action: Light blink
+- 最多 0.4 秒：0 秒
+- 0.4 至 1.2 秒：0.8 秒
+- 1.2 至 2.45 秒：1.6 秒
+- 2.45 至 4.15 秒：3.3 秒
+- 4.15 至 5.8 秒：5 秒
+- 5.8 至 8.3 秒：6.6 秒
+- 8.3 至 15 秒：10 秒
+- 15 至 25 秒：20 秒
+- 25 至 45 秒：30 秒
+- 45 至 90 秒：60 秒
+- 1.5 至 3.5 分钟：2 分钟
+- 3.5 至 7.5 分钟：5 分钟
+- 7.5 至 12.5 分钟：10 分钟
+- 12.5 至 22.5 分钟：15 分钟
+- 22.5 至 45 分钟：30 分钟
+- 45 分钟或更长：1 小时
 
-The `upb.light_blink` action starts a light blinking.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB light which to blink.
-| `rate` | no | Number between 0 and 4.25 that represents the time (in seconds) the rate the light blinks. Note the UPB implementation limits the blink rate to no faster than 1/3 of a second.
-
-### Action: Scene deactivate
-
-The `upb.scene_deactivate` action deactivates a scene. The term "deactivate" is a general UPB term that usually means to turn to the OFF state, but each individual device manufacturer can define it differently for their device.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB scene to deactivate.
-
-### Action: Scene goto
-
-The `upb.scene_goto` action starts a transition of a scene to the specified level.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB scene to transition.
-| `brightness` | no* | Integer between 0 and 255 for how bright the scene should be, where 0 means the scene is off, 1 is the minimum brightness and 255 is the maximum brightness. *Only one of `brightness` and `brightness_pct` may be used.
-| `brightness_pct`| no* | Number between 0 and 100 in percentage that specifies how bright the scene should be, where 0 means the scene is off, 1 is the minimum brightness and 100 is the maximum brightness. *Only one of `brightness` and `brightness_pct` may be used.
-| `rate` | yes | Number that represents the time (in seconds) the light should take to transition to the new state. See section on "Rate Transition Time" for how this time value is interpreted.
-
-### Action: Scene fade start
-
-The `upb.scene_fade_start` action starts a transition of a scene to the specified level. Lights within the scene that are not dimmable ignore the fade start command.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB scene to transition.
-| `brightness` | no* | Integer between 0 and 255 for how bright the scene should be, where 0 means the scene is off, 1 is the minimum brightness and 255 is the maximum brightness. *Only one of `brightness` and `brightness_pct` may be used.
-| `brightness_pct`| no* | Number between 0 and 100 in percentage that specifies how bright the scene should be, where 0 means the scene is off, 1 is the minimum brightness and 100 is the maximum brightness. *Only one of `brightness` and `brightness_pct` may be used.
-| `rate` | yes | Number that represents the time (in seconds) the light should take to transition to the new state. See section on "Rate Transition Time" for how this time value is interpreted.
-
-### Action: Scene fade stop
-
-The `upb.scene_fade_stop` action stops a scene when transitioning from one light level to another. Stops either a fade or a goto.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB scene which to stop fading operation.
-
-### Action: Scene blink
-
-The `upb.scene_blink` action starts a scene blinking.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | UPB scene which to blink.
-| `rate` | no | Number between 0 and 4.25 that represents the time (in seconds) the rate the scene blinks. Note the UPB implementation limits the blink rate to no faster than 1/3 of a second.
-
-## Examples
+## 示例
 
 ```yaml
 #automation:
@@ -199,14 +128,14 @@ The `upb.scene_blink` action starts a scene blinking.
 
 ```yaml
 #script:
- 
+
 all_lights_on:
   alias: "All Lights On"
   description: "Activate two UPB scenes named interior_lights and exterior_lights"
   sequence:
     - action: scene.turn_on
       target:
-        entity_id: 
+        entity_id:
           - scene.interior_lights
           - scene.exterior_lights
 
@@ -214,9 +143,9 @@ all_lights_off:
   alias: "All Lights Off"
   description: "Deactivate two UPB scenes named interior_lights and exterior_lights"
   sequence:
-    - action: upb.scene_deactivate
+    - action: upb.link_deactivate
       target:
-        entity_id: 
+        entity_id:
           - scene.interior_lights
           - scene.exterior_lights
 
@@ -232,14 +161,14 @@ kitchen_fade_on:
         rate: 10
 ```
 
-## Notes
+## 注意事项
 
-- A UPB device does not always report its current state. For example, if you call `upb.light_fade_start` and then, a few seconds later, call `upb.light_fade_stop`, the selected UPB device will not report its new brightness level. However, if you then call `homeassistant.update_entity` it will make the UPB device report its current state to Home Assistant.
-- Alterations to your UPB configuration with UpStart must be re-exported. The exported UPE file must have the same filename in the Home Assistant `config` directory.
+- UPB 设备并不总是报告其当前状态。例如，如果您调用 `upb.light_fade_start`，然后在几秒钟后调用 `upb.light_fade_stop`，所选的 UPB 设备将不会报告其新的亮度级别。但是，如果您随后调用 `homeassistant.update_entity`，它将使 UPB 设备向 Home Assistant 报告其当前状态。
+- 使用 UpStart 对 UPB 配置所做的更改必须重新导出。导出的 UPE 文件在 Home Assistant `config` 目录中必须具有相同的文件名。
 
-## Debugging
+## 调试
 
-Debug logs are often required to solve an issue. To enable UPB debug logs add the following to your "`configuration.yaml`" file in your Home Assistant `config` directory:
+调试日志通常是解决问题所必需的。要启用 UPB 调试日志，请在 Home Assistant `config` 目录中的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 logger:
@@ -248,4 +177,4 @@ logger:
     homeassistant.components.upb: debug
 ```
 
-After updating your configuration file, restart Home Assistant. The debug logs will be in the file `homeassistant.log` in the `config` directory.
+更新配置文件后，重启 Home Assistant。调试日志将位于 `config` 目录中的 `homeassistant.log` 文件中。

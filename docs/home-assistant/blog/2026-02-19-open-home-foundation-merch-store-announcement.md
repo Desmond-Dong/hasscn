@@ -1,34 +1,34 @@
 ---
-title: Open Home Foundation 周边商店上线了！
-description: '<img src="/home-assistant/images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.webp" alt="Open Home Foundation 周边商店上线了！" style="border:。'
-  同时顺手带走一些高质量周边！'
+title: Open Home Foundation 周边商店上线啦！
+description: Open Home Foundation 周边商店全新推出：轻松支持我们的使命，还能顺便入手一些优质周边！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Open Home Foundation 周边商店上线了！
 
-<img src="/home-assistant/images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.webp" alt="Open Home Foundation 周边商店上线了！" style="border: 0;box-shadow: none;">
+# Open Home Foundation 周边商店上线啦！
 
-没错，这一天终于来了：<a href="https://store.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation 周边商店</a>已经正式营业！🥳 虽然你们中有些人已经提前发现了它（甚至已经穿上 T 恤来证明了！），但我们还是想正式向整个社区宣布这件事，确保没人会错过参与的机会。
+<img src="/home-assistant/images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.webp" alt="The Open Home Foundation merch store is here!" style="border: 0;box-shadow: none;">
+
+是的，这一天终于到来了：<a href="https://store.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation 周边商品商店</a> 已经上线运营！🥳 虽然有些朋友已经自己找到了它（并且穿着 T 恤作为证明！），但我们还是想正式向整个社区宣布，让每个人都有机会参与其中。
 
 <!--more-->
 
 ## 表达你的支持
 
-如果你还不知道，其实已经有<a href="https://www.openhomefoundation.org/structure/" target="_blank" rel="noopener">多种方式可以支持我们</a>为智能家居中的隐私、选择和可持续性而努力：你可以订阅 [Home Assistant Cloud](/home-assistant/cloud/)，购买我们<a href="https://www.openhomefoundation.org/supporters/" target="_blank" rel="noopener">商业合作伙伴</a>的官方硬件，或者为<a href="https://www.openhomefoundation.org/projects/" target="_blank" rel="noopener">开源项目</a>贡献力量。
+如果你还不知道，其实已经有 <a href="https://www.openhomefoundation.org/structure/" target="_blank" rel="noopener">多种方式来支持我们的斗争</a>，为智能家居争取隐私、选择权和可持续发展的原则：你可以订阅 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud），从我们的 <a href="https://www.openhomefoundation.org/supporters/" target="_blank" rel="noopener">商业合作伙伴</a> 购买官方硬件，或者为 <a href="https://www.openhomefoundation.org/projects/" target="_blank" rel="noopener">开源项目</a> 做出贡献。
 
-现在，周边商店又提供了一个有趣且容易参与的新选择。无论你从一开始就支持我们，还是最近才了解我们的使命并认同我们的理念，这家商店都向所有人开放！
+周边商品商店为这些选择增添了一个有趣且易于参与的新选项。无论你从一开始就陪伴我们，还是最近才了解我们的使命并认同我们的理念，周边商品商店对所有人开放！
 
-## 把质量放在首位
+## 注重品质
 
-过去我们也曾通过按需生产服务提供周边，但那些平台无法给我们想要的控制力。现在有了自己的商店，我们可以亲自挑选每一件商品、检查质量（这个冬天我们尤其喜欢把连帽衫穿得暖暖的），并与同样重视可持续性的负责任制造商合作。
+我们曾通过按需定制服务提供过周边商品，但那些平台无法给予我们想要的掌控力。现在我们有了自己的商店，可以亲自挑选每一件商品，检查质量（今年冬天我们特别享受穿着连帽衫的温暖舒适），并与与我们一样致力于可持续发展的、有道德的制造商合作。
 
-更重要的是：在扣除生产和履约等成本之后，你的每一次购买都会直接支持我们的使命。每个商品页面都会清楚展示资金流向。
+重要的是：在覆盖生产和配送等成本之后，你的购买将直接为我们的使命做出贡献。你可以在每个产品页面上看到资金去向的明细。
 
 ## 商店里有什么？
 
-我们先从基础款开始：连帽衫、T 恤、Polo 衫，以及多种经典风格、配色和设计的配件。未来我们也计划继续扩展商品和品类。不过即便是现在，也应该已经能满足大多数人的喜好：从低调的标志款，到大胆表达立场的图案款都有。我们很喜欢的一款是 “Open Homes” T 恤，内部设计师用它很好地捕捉了社区的力量——一个基金会，千万个家庭。
+我们从基础款开始：连帽衫、T 恤、Polo 衫和配饰，涵盖多种经典款式、颜色和设计——并且我们制定了令人兴奋的计划，将随着时间推移扩展产品和品类。目前应该有适合每个人的选择：从低调的标志到大胆醒目、大声宣告你立场的图案。我们最喜欢的之一是"Open Homes"T 恤，我们的内部设计师在其中捕捉到了我们社区的力量——一个基金会，千万个家。
 
-## 轮到你了！
+## 交给你了！
 
-我们在打造首批系列时投入了很多心思与打磨，也迫不及待想让你去看看！你可以根据所在地访问我们的<a href="https://store.openhomefoundation.org/" target="_blank" rel="noopener">欧洲商店</a>或<a href="https://na-store.openhomefoundation.org/" target="_blank" rel="noopener">北美商店</a>：两边都提供完整的周边选择，并支持本地发货，更快、更方便，也能减少碳排放。
+我们在打造这第一个系列时倾注了许多心思和关怀，迫不及待想让你看看！你可以根据所在地区浏览我们的 <a href="https://store.openhomefoundation.org/" target="_blank" rel="noopener">欧洲</a> 或 <a href="https://na-store.openhomefoundation.org/" target="_blank" rel="noopener">北美商店</a>：两者都提供完整的商品选择，并提供本地配送，快捷方便（碳足迹也更低）。
 
-别忘了……这只是个开始。我们已经有很多关于下一步的想法，但我们同样想听听你的意见：你会想穿什么设计？你还希望看到哪些产品或材质？告诉我们吧，帮助我们一起打造一家社区真正喜爱的商店——当然，一如既往地公开进行。
+请记住……这仅仅是个开始。对于接下来的计划，我们已经有很多想法。但我们也想听听你的声音：你会穿什么样的设计？你还缺少哪些产品或材料？请告诉我们，帮助我们打造一个社区真正喜爱的商店——当然，是以开放的方式。

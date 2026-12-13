@@ -1,76 +1,132 @@
 ---
 title: Honeywell Lyric
-description: 'The Honeywell Lyric integration integrates the Lyric thermostat platform into Home Assistant. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Climate
-  - Sensor
 ha_release: 2021.3
+ha_domain: lyric
+ha_integration_type: hub
+ha_category:
+  - Thermostats & heating
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@timmo001'
-ha_domain: lyric
+  - @timmo001
 ha_platforms:
+  - binary_sensor
   - climate
+  - select
   - sensor
-ha_dhcp: true
-ha_integration_type: hub
+  - switch
+description: 如何将 Honeywell Lyric 集成接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Honeywell Lyric
 
-The **Honeywell Lyric** integration integrates the Lyric thermostat platform into Home Assistant.
+**Honeywell Lyric** 集成 将 Lyric 温控器平台接入 Home Assistant。
 
-## Setup
+## 设置
 
-To set up this integration, you first **must** set up a developer account with Honeywell using the same email address as your Resideo account:
+要设置此集成，您首先**必须**使用与 Resideo 账户相同的电子邮箱地址在 Honeywell 注册一个开发者账户：
 
-1. Go to the [developer site](https://developer.honeywellhome.com) and register with an account.
-2. Next, create a [new app](https://developer.honeywellhome.com/user/me/apps/add) via the `My Apps` section.
-   1. App Name: You can use any name here, but it must not contain special characters.
-   2. Callback URL: `https://my.home-assistant.io/redirect/oauth`
-   3. The app will be approved automatically. To view the **Consumer Key** and **Consumer Secret** values, select the name of the app.  Copy the values, you will need them later.
+1. 前往[开发者网站](https://developer.honeywellhome.com)并注册一个账户。
+2. 接下来，通过 `My Apps` 部分创建一个[新应用](https://developer.honeywellhome.com/user/me/apps/add)。
+   1. 应用名称：您可以使用任何名称，但不能包含特殊字符。
+   2. 回调 URL：`https://my.home-assistant.io/redirect/oauth`
+   3. 该应用会自动获得批准。要查看 **Consumer Key** 和 **Consumer Secret** 的值，请选择该应用的名称。复制这些值，稍后您会用到它们。
 
 <details>
-<summary>I have manually disabled My Home Assistant</summary>
+<summary>我已手动禁用 My Home Assistant</summary>
 
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
+您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-If you don't have [My Home Assistant](/home-assistant/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
-
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`." 
-
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。"
 
 </details>
 
-You can then add the integration in the frontend via the steps below.
+然后您就可以在 Home Assistant 中添加该集成。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+要将 Honeywell Lyric hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lyric)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lyric) 按钮。
+
+- 搜索 **Honeywell Lyric** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+集成设置时会要求输入 **Client ID** 和 **Client Secret**。它们对应您在 Honeywell 开发者网站上创建的应用中的 **Consumer Key** 和 **Consumer Secret** 值。详情请参阅[应用凭据](/home-assistant/integrations/application_credentials)。
+
+:::important
+在设置过程中，您将被重定向到 Honeywell 进行登录。请在此处使用您常用的 Resideo/Honeywell Home 账户，而不是您在开发者网站上创建的开发者账户。这是两个独立的账户，即使它们使用相同的电子邮箱地址。
 :::
 
-The integration configuration will ask for the **Client ID** and **Client Secret**, which correspond to the **Consumer** values in the app you created above. See [Application Credentials](/home-assistant/integrations/application_credentials) for more details.
+## 二进制传感器
 
-## Sensors
+此集成提供以下二进制传感器：
 
-This integration provides the following sensors:
+- **设备配对已启用**
+  - **描述**：指示温控器是否处于配对模式，以及是否可以接受新的房间传感器配件。
 
-| Name                | Description                                 |
-| ------------------- | ------------------------------------------- |
-| Indoor Temperature  | The reported temperature from the device    |
-| Indoor Humidity     | The reported humidity from the device       |
-| Outdoor Temperature | Lyric's outdoor temperature report          |
-| Outdoor Humidity    | Lyric's outdoor humidity                    |
-| Next Period Time    | The next time the thermostat will change    |
-| Setpoint Status     | A description of the setpoint of the device |
+## 选择（Select）
 
-Additional sensors will be created for each room sensor accessory assigned to a thermostat device, if applicable:
+- **房间优先级**
+  - **描述**：控制温控器使用哪个房间传感器进行温度读数。
+  - **选项**：**Follow me**，以及每个已配对房间传感器的名称（例如“卧室”或“办公室”）。
+  - **适用于**：至少配有一个房间传感器的 T9 和 T10 温控器。
 
-| Name                 | Description                                                       |
-| -------------------- | ----------------------------------------------------------------- |
-| Room Temperature     | The temperature reported from a room sensor accessory             |
-| Room Humidity        | The humidity reported from a room accessory                       |
+## 传感器
+
+此集成提供以下传感器：
+
+- **室内温度**
+  - **描述**：温控器报告的温度。
+
+- **室内湿度**
+  - **描述**：温控器报告的湿度。
+
+- **室外温度**
+  - **描述**：Lyric 报告的室外温度。
+
+- **室外湿度**
+  - **描述**：Lyric 报告的室外湿度。
+
+- **下一时段时间**
+  - **描述**：温控器下次切换到另一个设定点的时间。
+
+- **设定点状态**
+  - **描述**：温控器当前设定点的描述，例如 _Following Schedule_（跟随日程）、_Held Permanently_（永久保持）或 _Held until_（保持至）某个给定时间。
+
+- **日程状态**
+  - **描述**：温控器当前的日程状态，例如 _Resume_（恢复）。
+
+对于与温控器配对的每个房间传感器配件，都会创建一组额外的传感器：
+
+- **房间温度**
+  - **描述**：房间传感器配件报告的温度。
+
+- **房间湿度**
+  - **描述**：房间传感器配件报告的湿度。
+
+- **房间平均温度**
+  - **描述**：在该房间中测得的平均温度。
+
+## 开关
+
+- **紧急供暖**
+  - **描述**：打开或关闭紧急供暖。开启时，温控器的气候实体会将其模式显示为 **Heat**（制热）。关闭它会将温控器恢复为 **Heat**（制热）。
+  - **适用于**：提供紧急供暖模式的温控器，通常是控制带有辅助热源的热泵的温控器。

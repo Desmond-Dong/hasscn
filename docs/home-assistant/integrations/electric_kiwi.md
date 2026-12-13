@@ -1,48 +1,66 @@
 ---
 title: Electric Kiwi
-description: 'Electric Kiwi(https://www.electrickiwi.co.nz/) is an independent power and broadband company in New Zealand, offering variable rates for peak, shoulder。'
-ha_category:
-  - Energy
-ha_release: '2023.8'
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@mikey0000'
+ha_release: 2023.8
 ha_domain: electric_kiwi
+ha_integration_type: hub
+ha_category:
+  - Energy prices
+ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
 ha_config_flow: true
+ha_codeowners:
+  - @mikey0000
 ha_platforms:
   - select
   - sensor
-ha_integration_type: hub
-ha_quality_scale: bronze
+description: 在 Home Assistant 中设置 Electric Kiwi 服务的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Electric Kiwi
 
-[Electric Kiwi](https://www.electrickiwi.co.nz/) is an independent power and broadband company in New Zealand, offering variable rates for peak, shoulder, and off-peak pricing with a selectable hour of free power. 
+[Electric Kiwi](https://www.electrickiwi.co.nz/) 是新西兰一家独立的电力和宽带公司，提供高峰、平段和低谷的可变电价，并可选择一小时免费用电。
 
-This integration uses the official [Electric Kiwi API](https://developer.electrickiwi.co.nz) to provide account information, including balances and savings, and to show and select your hour of free power.
+此集成使用官方的 [Electric Kiwi API](https://developer.electrickiwi.co.nz) 提供账户信息，包括余额和节省金额，并显示和选择您的免费用电时段。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Electric Kiwi hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=electric_kiwi)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=electric_kiwi) 按钮。
+
+- 搜索 **Electric Kiwi** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::note
-The configuration uses `client_id` and `client_secret` provided to Home Assistant, so all you need to do is install the integration and authenticate using your account credentials. 
-
+配置使用提供给 Home Assistant 的 `client_id` 和 `client_secret`，因此您只需安装该集成并使用您的账户凭据进行身份验证即可。
 :::
+
 ## 支持的功能
 
-The integration provides `sensor` entities with account balances, billing, and hour of free power start and end time. It also provides a `select` entity to change the hour of free power.
+该集成提供包含账户余额、账单以及免费用电时段开始和结束时间的 `sensor` 实体。它还提供一个 `select` 实体，用于更改免费用电时段。
 
 ## 使用场景
 
-This integration can be used as part of an automation, for example, to turn on/off appliances automatically.
+此集成可以用作自动化的一部分，例如自动开启/关闭电器。
 
 ## 自动化示例
 
 <details>
 <summary>在免费用电时段运行热泵</summary>
-
 
 ```yaml
 alias: "Turn on expensive heat pump"
@@ -70,15 +88,28 @@ actions:
     data: {}
 ```
 
-
 </details>
 
-## 删除集成
+## 数据更新
 
-This integration follows standard integration removal, no extra steps are required.
+该集成每 20 分钟轮询一次 Electric Kiwi 以获取您的免费用电时段，每 6 小时获取一次您的账户余额。
 
-### 从 Home Assistant 中删除集成实例
+## 移除集成
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

@@ -1,90 +1,76 @@
 ---
-title: 'Community Highlights: 22nd edition'
-description: A new highlight with 2 new cards that you can use, blueprint for those
-  who always leave the door open and give your TV an upgrade with Hyperion project.
+title: 社区亮点：第 22 期
+description: 本期亮点带来 2 张可供使用的新卡片、为总是忘记关门的人准备的蓝图，以及通过 Hyperion 项目为你的电视升级。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Community Highlights: 22nd edition
 
-The 22nd edition of the Home Assistant Community Highlights! Some interesting
-things popped up around our community, we thought was worth sharing.
+# 社区亮点：第 22 期
 
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+Home Assistant 社区精选第 22 期！我们的社区里出现了一些有趣的内容，我们认为值得分享。
+
+想为下一期分享一些内容吗？
+请参阅[如何分享](#got-a-tip-for-the-next-edition)的信息。
 
 ./Klaas <br>
-*Intern on Home Assistant Energy*
+*Home Assistant Energy 实习生*
 
-## Blueprint of the week
+## 本周蓝图
 ------
 
-Are you one of those who always leave the doors open?
+你是那种总是忘记关门的人吗？
 
-Then this week we have a nice blueprint for you! [BasTijs](https://community.home-assistant.io/u/bastijs )
-has made a blueprint that announces through text-to-speech in the house,
-that a door is open and only stops when the door is closed again.
+那么本周我们为你准备了一个不错的蓝图！[BasTijs](https://community.home-assistant.io/u/bastijs )
+制作了一个蓝图，可以通过文本转语音在屋内播报某扇门是开着的，并且只有当门重新关上后才会停止。
 
-Try it out! Read more about it on the [community forum][week_blueprint] or
-安装 this 自动化 in your instance with a click on the My button!
+[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/)
 
-## Sun 卡片
+试试吧！在[社区论坛][week_blueprint]上了解更多信息，或者只需点击 My 按钮即可将此自动化安装到你的实例中！
+
+## 太阳卡片
 ------
 
 <div style="margin:0 auto; text-align:center">
-    <a href="https://github.com/AitorDB/home-assistant-sun-卡片" target="_blank">
+    <a href="https://github.com/AitorDB/home-assistant-sun-card" target="_blank">
         <img
             src='/home-assistant/images/blog/2021-05-21-community-highlights/sun-card.png'
-            alt="preview of the sun 卡片"
+            alt="preview of the sun card"
             style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'
         />
     </a>
 </div>
 
-On our [Home Assistant reddit][reddit] page we also encountered another nice
-project, namely that of [AitorDB](https://github.com/AitorDB). Who made a
-[Lovelace 卡片](https://github.com/AitorDB/home-assistant-sun-卡片) that shows
-the position of the sun when it rises, is at its highest point and sets again.
+在我们的 [Home Assistant reddit][reddit] 页面上，我们还发现了另一个不错的项目，即 [AitorDB](https://github.com/AitorDB) 的作品。他制作了一个 [Lovelace 卡片](https://github.com/AitorDB/home-assistant-sun-card)，可以显示太阳升起、到达最高点以及落下的位置。
 
-<a href="https://github.com/AitorDB/home-assistant-sun-卡片"><img style="border: 0;" src="https://gh-卡片.dev/repos/AitorDB/home-assistant-sun-卡片.svg"></a>
+<a href="https://github.com/AitorDB/home-assistant-sun-card"><img style="border: 0;" src="https://gh-card.dev/repos/AitorDB/home-assistant-sun-card.svg"></a>
 
-## Collapsed 卡片
+## 折叠卡片
 ------
 
-Is your Lovelace 仪表盘 overflowing with 卡片 and do you want to
-make some free space? Then try the 卡片 made by [RossMcMillan92](https://github.com/RossMcMillan92),
-which makes it possible to collapse entire 卡片 and reappear as a dropdown.
+你的 Lovelace 仪表盘是否被卡片塞满了，想要腾出一些空间？那就试试 [RossMcMillan92](https://github.com/RossMcMillan92) 制作的卡片，它可以将整张卡片折叠起来，并以下拉菜单的形式重新出现。
 
-<a href="https://github.com/RossMcMillan92/Lovelace-collapsable-卡片"><img style="border: 0;" src="https://gh-卡片.dev/repos/RossMcMillan92/Lovelace-collapsable-卡片.svg"></a>
+<a href="https://github.com/RossMcMillan92/lovelace-collapsable-cards"><img style="border: 0;" src="https://gh-card.dev/repos/RossMcMillan92/lovelace-collapsable-cards.svg"></a>
 
-## Hyperion - HA bridge
+## Hyperion - HA 桥接
 ------
 
-<iframe src="https://drive.google.com/file/d/1nQzYOKjLEz-CBqsog2uumT8Dyv8r0y-A/preview" width="100%" height="400" style="margin-bottom:15px;"></iframe>
+有些电视的背面装有 LED 灯，使电视的颜色能够延续到其背后的墙上，这也被称为 ambilight。如果你的电视没有配备此功能，你也可以通过 [Hyperion 项目](https://hyperion-project.org)自己动手实现。[pimw](https://community.home-assistant.io/u/pimw)
+还在我们的[社区论坛][community]上写了一篇[教程帖子](https://community.home-assistant.io/t/instruction-hyperion-ha-bridge-home-assistant/307708)，介绍如何将该桥接连接到 Home Assistant。
 
-You have those TVs where LEDs are mounted on the back so that the colors of
-the TV continue over the wall behind it, this is also called ambilight. If
-your TV is not equipped with this, you can also make this yourself through
-the [Hyperion project](https://hyperion-project.org). [pimw](https://community.home-assistant.io/u/pimw)
-has also written an [instruction post](https://community.home-assistant.io/t/instruction-hyperion-ha-bridge-home-assistant/307708)
-about this on our [community forum][community] on how to connect the bridge
-to Home Assistant.
-
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 ------
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的作品？
 
-[Click here to send us your Community Highlight suggestion](/home-assistant/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](https://www.home-assistant.io/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推吧！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]上分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 [#lounge at Discord][chat] 中给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant

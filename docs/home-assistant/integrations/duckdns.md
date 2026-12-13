@@ -1,99 +1,99 @@
 ---
 title: Duck DNS
-description: 'Duck DNS 集成让您的 Duck DNS 子域名与您当前的公共 IP 地址保持同步。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Network
-ha_iot_class: Cloud Polling
 ha_release: 0.55
 ha_domain: duckdns
 ha_integration_type: service
-ha_codeowners:
-  - '@tr4nt0r'
-ha_config_flow: true
+ha_category:
+  - Routers & network
+ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @tr4nt0r
+description: 让您的公网 IP 地址与您的 Duck DNS 子域名保持同步。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Duck DNS
 
-**Duck DNS** 集成让您的 Duck DNS 子域名与您当前的公共 IP 地址保持同步。
+**Duck DNS** 集成 可让您的 Duck DNS 子域名与您当前的公网 IP 地址保持同步。
 
 ## 关于 Duck DNS
 
-[Duck DNS](https://www.duckdns.org) 是一项免费的动态 DNS 服务，允许您将 `duckdns.org` 下的自定义子域名分配给路由器使用的公共 IP 地址。当您的互联网服务提供商动态分配 IP 地址（导致它们随时间变化）时，这尤其有用。Duck DNS 确保您选择的子域名始终指向正确的 IP。
+[Duck DNS](https://www.duckdns.org) 是一项免费的动态 DNS 服务，可让您在 `duckdns.org` 下为路由器使用的公网 IP 地址分配一个自定义子域名。当您的互联网服务提供商动态分配 IP 地址、导致其随时间变化时，这尤其有用。Duck DNS 可确保您选择的子域名始终指向正确的 IP。
 
 :::note
-如果您运行的是 Home Assistant 的 Duck DNS 应用（以前称为 Duck DNS 插件），则不需要此集成。该应用会让您的 IP 与 Duck DNS 保持更新。
-
-
-:::
-## 如何使用此集成
-
-- 让您的 Duck DNS 子域名自动与您的公共 IP 同步。
-- 更新 ACME DNS-01 挑战以进行自动 SSL 证书验证。
-
-## 先决条件
-
-要设置集成，您需要您的 Duck DNS 子域名和令牌。登录后，您可以在 [Duck DNS 主页](https://www.duckdns.org) 上找到这些信息。如果您没有账户，请使用您喜欢的方法（例如 GitHub、Google）注册，然后创建一个新的子域名。
-
-
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+如果您正在运行适用于 Home Assistant 的 Duck DNS 应用（以前称为 Duck DNS 附加组件），则无需此集成。该应用会将您的 IP 更新到 Duck DNS。
 :::
 
-### 配置参数
+## 此集成的用途
 
-```yaml
-  domain:
-    description: 您的 Duck DNS 子域名（不带 `.duckdns.org` 后缀）。
-    required: true
-  access_token:
-    description: 您的 Duck DNS 访问令牌。登录网站获取。
-    required: true
-```
+- 让您的 Duck DNS 子域名自动与您的公网 IP 保持同步。
+- 更新 ACME DNS-01 挑战，以实现自动 SSL 证书验证。
 
-## 动作 `set_txt`
+## 前提条件
 
-设置您 Duck DNS 子域名的 TXT 记录。
+要设置此集成，您需要您的 Duck DNS 子域名和令牌。您可以在登录后的 [Duck DNS 主页](https://www.duckdns.org) 上找到这些信息。如果您还没有账户，请使用您偏好的方式（例如 GitHub 或 Google）注册，然后创建一个新的子域名。
 
-| 数据属性               | 可选 | 描述                     |
-| ---------------------- | ---- | ------------------------ |
-| `config_entry_id`      | 否   | Duck DNS 集成 ID。       |
-| `txt`                  | 是   | TXT 记录的负载。         |
+## 配置
+
+要将 Duck DNS service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=duckdns)
 
 <details>
-<summary>YAML 配置示例</summary>
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-```yaml
-action: duckdns.set_txt
-data:
-  config_entry_id: 01234567890ABCDEF # 替换为您的实际配置条目 ID
-  txt: LoqXcYV8...jxAjEuX0.9jg46WB3...fm21mqTI # 替换为有效的 ACME DNS-01 挑战
-```
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=duckdns) 按钮。
+
+- 搜索 **Duck DNS** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
+### 配置参数
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
 ## 数据更新
 
-此集成每 5 分钟将您的公共 IP 与您的 Duck DNS 子域名同步一次。
+此集成每 5 分钟将您的公网 IP 与您的 Duck DNS 子域名同步一次。
 
 ## 已知限制
 
-- Duck DNS 错误不能清楚地表明身份验证失败。如果您重新创建了令牌，请确保使用新令牌更新您的 Duck DNS 配置条目。
-- 集成定期更新您的 Duck DNS 子域名，而不是持续监控您的公共 IP。长时间中断后，更新间隔会增加以减少不必要的请求。互联网连接恢复后，您的子域名可能需要长达 30 分钟才能反映您当前的 IP。
+- Duck DNS 的错误信息无法明确指示身份验证失败。如果您重新创建了令牌，请确保使用新令牌更新您的 Duck DNS 配置条目。
+- 此集成会定期更新您的 Duck DNS 子域名，而不是持续监控您的公网 IP。长时间断网后，更新间隔会增加以减少不必要的请求。一旦您的互联网连接恢复，您的子域名可能需要长达 30 分钟才能反映您当前的 IP。
 
 ## 故障排除
 
-**Duck DNS** 集成依赖于活动的互联网连接来更新子域名的 DNS 记录。如果遇到问题，请验证您的网络连接是否稳定，以及 Duck DNS 服务是否可访问。此外，Duck DNS 服务本身可能会遇到停机，无论是意外还是由于计划维护。
+**Duck DNS** 集成依赖有效的互联网连接来更新您子域名的 DNS 记录。如果遇到问题，请确认您的网络连接稳定且 Duck DNS 服务可访问。此外，Duck DNS 服务本身也可能出现停机，无论是意外停机还是计划维护。
 
-无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重新启动集成，问题再次出现后立即停止调试日志（*调试日志文件将自动开始下载*）。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
 
 ## 移除集成
 
-可以按照以下步骤移除此集成：
+此集成可以通过以下步骤移除：
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

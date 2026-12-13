@@ -1,256 +1,180 @@
 ---
-title: 拆分配置
-description: '您使用 Home Assistant 已经有一段时间了，您的 configuration.yaml 文件已经大到让人看了想哭。或者，您只是想从一开始就采用分布式的方法。以下是如何将 configuration.yaml 拆分成更易于管理（即：人类可读）的部分。'
+title: 拆分配置文件
+description: 使用 !include 指令将 configuration.yaml 拆分为更小、职责单一的文件，让配置保持易于管理。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/configuration/
+  - title: configuration.yaml file
+  - docs: /docs/configuration/packages
+  - title: Using packages to organize configuration files
 ---
-您使用 Home Assistant 已经有一段时间了，您的 **`configuration.yaml`** 文件已经大到让人看了想哭。或者，您只是想从一开始就采用分布式的方法。以下是如何将 **`configuration.yaml`** 拆分成更易于管理（即：人类可读）的部分。
 
-## 示例配置文件供参考
+如果您使用 YAML 配置 Home Assistant，您的 `configuration.yaml` 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。
 
-首先，一些社区成员提供了他们配置的清理版本（即：不包含 API 密钥/密码）供查看。您可以在 [GitHub 上的示例配置列表](https://github.com/search?q=topic%3Ahome-assistant-config&type=Repositories) 中查看。
+:::note
+大多数 Home Assistant 功能都是通过 UI 配置的，完全不需要编辑 `configuration.yaml`。如果您使用基于 YAML 的配置，并希望让文件保持井井有条，那么本页面正是为您准备的。
+:::
 
-由于代码并不总是有注释，请继续阅读以详细了解配置文件的结构方式。
+请继续阅读，了解如何组织配置文件的结构。
 
-## 分析配置文件
+## 拆分的工作原理
 
-在本节中，我们将使用一些示例配置文件，并更详细地了解它们的结构和格式。
+拆分时，`configuration.yaml` 文件保持原位不动。您将其中的部分内容移动到单独的文件中，并使用 YAML 标签 `!include` 来引用它们。在 YAML 需要值的地方使用此标签，例如作为某个键的值。`!include` 最常见的用途是作为顶级键（如 `script` 或 `sensor`）的值。
 
-现在您可能认为 **`configuration.yaml`** 在拆分过程中会被替换。然而，它实际上会保留下来，只是以一种更加简洁的形式。
-
-### 核心配置文件
-
-在这个精简版本中，我们仍然需要所谓的核心片段：
-
+一个全新的 `configuration.yaml` 包含几个不应删除的条目：
 ```yaml
-homeassistant:
-  # Name of the location where Home Assistant is running
-  name: "My Home Assistant Instance"
-  # Location required to calculate the time the sun rises and sets
-  latitude: 37
-  longitude: -121
-  # 'metric' for Metric, 'us_customary' for US Customary
-  unit_system: us_customary
-  # Pick yours from here: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-  time_zone: "America/Los_Angeles"
-  customize: !include customize.yaml
+# Loads a standard set of integrations. Keep this entry.
+default_config:
+
+# These files store automations, scripts, and scenes created in the UI.
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
 ```
+如果您添加了自定义配置或软件包，可能还会有一个 `homeassistant:` 键。它下面的任何 `!include` 语句（例如用于 `customize:` 或 `packages:` 的语句）都应保持嵌套在其中。
 
-### 缩进、包含、注释和模块化
+被包含的文件必须包含适用于其所在位置的有效 YAML。不要在被包含的文件中重复父键，也不要将整个被包含的文件缩进以匹配 `configuration.yaml` 中的缩进级别。
 
-请注意，`homeassistant:` 之后的每一行都缩进两个空格。由于 Home Assistant 中的配置文件基于 YAML 语言，缩进和间距很重要。还要注意 `customize:` 下面那个看似奇怪的条目。
-
-`!include customize.yaml` 是告诉 Home Assistant 在该位置插入 `customize.yaml` 解析内容的语句。被包含文件的内容必须是 YAML 数据，并且在其包含位置有效。这就是我们将一个庞大且难以阅读的文件（当它变大时）拆分成更易于管理的块的方法。
-
-现在，在我们开始拆分不同组件之前，让我们看看将保留在基础文件中的其他集成（在我们的示例中）：
-
+例如，如果 `configuration.yaml` 包含：
 ```yaml
-history:
-frontend:
-logbook:
-http:
-  api_password: "ImNotTelling!"
-
-ifttt:
-  key: ["nope"]
-
-mqtt:
-  sensor:
-    - name: "test sensor 1"
-      state_topic: "test/some_topic1"
-    - name: "test sensor 2"
-      state_topic: "test/some_topic2"
+customize: !include customize.yaml
 ```
-
-与核心片段一样，缩进很重要：
-
-- 集成标题（`mqtt:`）应该完全左对齐（即没有缩进）。
-- 键（`sensor:`）应该缩进两个空格。
-- 键 `sensor` 下面的列表 `-` 应该再缩进两个空格，后跟一个空格。
-- `mqtt` 传感器列表包含两个配置，每个配置有两个键。
-
-#### 注释
-
-# 符号（井号/磅号）表示"注释"，就命令解释而言。换句话说，任何以 `#` 为前缀的行都会被软件忽略。它仅供人类阅读。注释允许将文件分解以提高可读性，以及在保留条目的同时关闭功能。
-
-#### 模块化和粒度
-
-虽然这些集成中的某些在技术上可以移动到单独的文件中，但它们太小或是"一次性的"，拆分它们是多余的。
-
-现在，假设在 Home Assistant 配置目录中已经为以下每个创建了一个空白文件：
-
-```text
-automation.yaml
-zone.yaml
-sensor.yaml
-switch.yaml
-device_tracker.yaml
-customize.yaml
-```
-
-`automation.yaml` 将保存所有自动化集成详细信息。`zone.yaml` 将保存区域集成详细信息，依此类推。这些文件可以随意命名，但给它们起与其功能匹配的名称将使事情更容易跟踪。
-
-在基础配置文件中，添加以下条目：
-
+那么 `customize.yaml` 只包含属于 `customize:` 之下的条目：
 ```yaml
-automation: !include automation.yaml
-zone: !include zone.yaml
-sensor: !include sensor.yaml
+light.living_room:
+  friendly_name: "Living Room"
+  icon: mdi:ceiling-light
+
+switch.patio:
+  friendly_name: "Patio Switch"
+```
+您可以将相同的模式应用于任何集成：
+```yaml
 switch: !include switch.yaml
-device_tracker: !include device_tracker.yaml
+sensor: !include sensor.yaml
 ```
+为文件起与其用途相符的名称，这样更容易查找和维护。
 
-#### `!include` 语句和包用于拆分文件
+嵌套 `!include` 语句也是可行的。本身被包含的文件可以使用 `!include` 来引入更多文件。
 
-嵌套 `!include` 语句（在被 `!include` 的文件中使用 `!include`）也可以工作。
+### 缩进
 
-某些集成支持多个顶级 `!include` 语句。这包括定义 IoT 域的集成。例如，`light`、`switch` 或 `sensor`；以及 `automation`、`script` 和 `template` 集成，如果您给每个集成一个不同的标签。
+Home Assistant 配置文件使用 YAML，其中缩进非常重要。每级始终使用 2 个空格。
 
-其他集成的配置可以使用包进行拆分。要了解更多信息，请参阅[包](/home-assistant/docs/configuration/packages)页面。
+一般规则如下：
 
-#### 顶级键
+- 顶级键（如 `homeassistant:`、`mqtt:` 或 `sensor:`）完全左对齐，无缩进。
+- 嵌套在父键下的键缩进 2 个空格。
+- 列表项(`-`)缩进到正确的级别，值之前有一个空格。
+```yaml
+# Top-level key: no indent
+template:
+  # List item: 2 spaces
+  - sensor:
+      # Nested list item: 2 spaces more than its parent key
+      - name: "Living room temperature"
+        # Keys of a list item line up after the "- "
+        state: "{{ states('sensor.living_room_temperature') }}"
+```
+缩进不正确是配置文件无法加载的最常见原因之一。
 
-`light` 平台的多个顶级键示例。
+### 注释
 
+`#` 符号表示注释。该行中此符号之后的内容都会被 Home Assistant 忽略。注释可用于添加说明信息，或在不删除该行的情况下临时将其禁用。
+```yaml
+# Automations for public transport notifications
+automation public transport: !include public-transport-automation.yaml
+```
+### 多个顶级键
+一些集成支持多个顶层键，让你能够将其配置拆分到多个文件中。每个键必须具有不同的标签。这适用于诸如 `light`、`switch` 和 `sensor` 之类的 IoT 域集成，以及 `automation`、`script` 和 `template`。
+
+如果集成不支持多个顶层键，请改用[软件包](/home-assistant/docs/configuration/packages)。
+
+#### 多个顶层键的示例
+
+下面是一个使用 `light` 的示例。第一个键将一些条目保留为内联，而其他键则使用 `!include` 引入单独的文件：
+
+`configuration.yaml`
 ```yaml
 light:
-- platform: group
-  name: "Bedside Lights"
-  entities:
-    - light.left_bedside_light
-    - light.right_bedside_light
+  - platform: group
+    name: "Bedside Lights"
+    entities:
+      - light.left_bedside_light
+      - light.right_bedside_light
 
-# define more light groups in a separate file
+# More light groups in a separate file
 light groups: !include light-groups.yaml
 
-# define some light switch mappings in a different file
+# Light switch mappings in a different file
 light switches: !include light-switches.yaml
 ```
-
-其中 `light-groups.yaml` 可能如下所示：
-
+`light-groups.yaml`
 ```yaml
 - platform: group
   name: "Outside Lights"
   entities:
     - light.porch_lights
     - light.patio_lights
- ```
- 
-`light-switches.yaml` 包含：
-
+```
+`light-switches.yaml`
 ```yaml
 - platform: switch
   name: "Patio Lights"
   entity_id: switch.patio_lights
-  
+
 - platform: switch
   name: "Floor Lamp"
   entity_id: switch.floor_lamp_plug
 ```
-
-好了，现在基础文件中已经有了单个集成和 `!include` 语句，那么那些额外的文件里该放什么呢？
-
-让我们看看示例中的 `device_tracker.yaml` 文件：
-
+同样的模式也适用于 `automation`：
 ```yaml
-- platform: owntracks
-- platform: nmap_tracker
-  home_interval: 3
-  hosts: 192.168.2.0/24
+# Automations managed in the UI
+automation ui: !include automations.yaml
 
-  track_new_devices: true
-  interval_seconds: 40
-  consider_home: 120
+# Automations written by hand
+automation manual: !include automations_manual.yaml
 ```
+### 使用软件包
 
-这个小例子说明了"拆分"文件是如何工作的。在这种情况下，我们从两个设备追踪器条目（`owntracks` 和 `nmap`）开始。这些文件遵循 ["样式 1"](/home-assistant/getting-started/devices/#style-2-list-each-device-separately)，即完全左对齐的前导条目（`- platform: owntracks`），后跟缩进两个空格的参数条目。
-
-这个（大型）传感器配置为我们提供了另一个示例：
-
-```yaml
-### sensor.yaml
-### METEOBRIDGE #############################################
-- platform: tcp
-  name: "Outdoor Temp (Meteobridge)"
-  host: 192.168.2.82
-  timeout: 6
-  payload: "Content-type: text/xml; charset=UTF-8\n\n"
-  value_template: ""
-  unit: C
-- platform: tcp
-  name: "Outdoor Humidity (Meteobridge)"
-  host: 192.168.2.82
-  port: 5556
-  timeout: 6
-  payload: "Content-type: text/xml; charset=UTF-8\n\n"
-  value_template: ""
-  unit: Percent
-
-#### STEAM FRIENDS ##################################
-- platform: steam_online
-  api_key: ["not telling"]
-  accounts:
-    - 76561198012067051
-
-#### TIME/DATE ##################################
-- platform: time_date
-  display_options:
-    - "time"
-    - "date"
-- platform: worldclock
-  time_zone: Etc/UTC
-  name: "UTC"
-- platform: worldclock
-  time_zone: America/New_York
-  name: "Ann Arbor"
-```
-
-您会注意到这个示例包含一个次要参数部分（在 steam 部分下），以及注释如何用于将文件分解为部分的更好示例。
-
-以上所有内容都可以在使用包拆分文件时应用。要了解更多信息，请参阅[包](/home-assistant/docs/configuration/packages)页面。
-
-这差不多就是全部内容了。
-
-如果您遇到问题，请检查文件缩进并检查 [Home Assistant 日志](/home-assistant/integrations/logger/#viewing-logs)。如果所有方法都失败了，请前往我们的 [Discord 聊天服务器][discord] 并提问。
+配置还可以使用[软件包](/home-assistant/docs/configuration/packages)来组织，它让你能够将特定功能或房间的所有配置归入单个文件中。
 
 ## 调试配置文件
 
-如果您有许多配置文件，Home Assistant 提供了一个 CLI，允许您查看它如何解析这些文件。每种安装类型在常见任务中都有自己的章节：
+如果你有很多配置文件，Home Assistant 提供了一个 CLI，让你可以查看它如何解析这些文件。每种安装类型在常见任务中都有关于此内容的独立章节：
 
 - [操作系统](/home-assistant/common-tasks/os/#configuration-check)
 - [容器](/home-assistant/common-tasks/container/#configuration-check)
 
-## 高级用法
+<a id="advanced-usage"></a>
+## 包含整个目录
 
-我们提供四个高级选项来一次包含整个目录。请注意，您的文件必须具有 `.yaml` 文件扩展名；不支持 `.yml`。
+你还可以使用四个目录级的包含选项来一次性包含整个目录。目录级选项只扫描扩展名为 `.yaml` 的文件。扩展名为 `.yml` 的文件会被忽略。
 
-这将允许您从 `.yaml` 文件中 `!include` 具有 `.yml` 扩展名的文件；而这些 `.yml` 文件不会被以下命令本身导入。
+你仍然可以使用 `!include` 从 `.yaml` 文件内部直接加载 `.yml` 文件。
 
-- `!include_dir_list` 将目录内容作为列表返回，每个文件内容作为列表中的一个条目。列表条目根据文件名的字母数字顺序排序。
-- `!include_dir_named` 将目录内容作为字典返回，映射文件名 => 文件内容。
-- `!include_dir_merge_list` 将目录内容作为列表返回，通过将所有文件（应该包含列表）合并为一个大列表。
-- `!include_dir_merge_named` 将目录内容作为字典返回，通过加载每个文件并将其合并为一个大字典。
+- `!include_dir_list` 将目录的内容作为列表返回，每个文件的内容作为列表中的一个条目。列表条目根据文件名的字母数字顺序进行排序。
+- `!include_dir_named` 将目录的内容作为字典返回，该字典将文件名映射到文件内容。
+- `!include_dir_merge_list` 通过将所有文件（其中应包含列表）合并为单个列表，将目录的内容作为列表返回。
+- `!include_dir_merge_named` 通过加载每个文件并将其合并为单个字典，将目录的内容作为字典返回。
 
-这些操作是递归的。例如，使用 `!include_dir_list automation`，将包含下面显示的所有 6 个文件：
-
+这些选项会递归工作。例如，`!include_dir_list automation` 会包含下面显示的全部 6 个文件：
 ```bash
 .
 └── .homeassistant
     ├── automation
-    │   ├── lights
-    │   │   ├── turn_light_off_bedroom.yaml
-    │   │   ├── turn_light_off_lounge.yaml
-    │   │   ├── turn_light_on_bedroom.yaml
-    │   │   └── turn_light_on_lounge.yaml
-    │   ├── say_hello.yaml
-    │   └── sensors
-    │       └── react.yaml
+    │   ├── lights
+    │   │   ├── turn_light_off_bedroom.yaml
+    │   │   ├── turn_light_off_lounge.yaml
+    │   │   ├── turn_light_on_bedroom.yaml
+    │   │   └── turn_light_on_lounge.yaml
+    │   ├── say_hello.yaml
+    │   └── sensors
+    │       └── react.yaml
     └── configuration.yaml (not included)
 ```
-
 ### 示例：`!include_dir_list`
 
 `configuration.yaml`
-
 ```yaml
 automation:
   - alias: "Automation 1"
@@ -272,17 +196,13 @@ automation:
         target:
           entity_id: light.entryway
 ```
-
 可以转换为：
 
 `configuration.yaml`
-
 ```yaml
 automation: !include_dir_list automation/presence/
 ```
-
 `automation/presence/automation1.yaml`
-
 ```yaml
 alias: "Automation 1"
 triggers:
@@ -294,9 +214,7 @@ actions:
     target:
       entity_id: light.entryway
 ```
-
 `automation/presence/automation2.yaml`
-
 ```yaml
 alias: "Automation 2"
 triggers:
@@ -308,15 +226,12 @@ actions:
     target:
       entity_id: light.entryway
 ```
-
-需要注意的是，使用 `!include_dir_list` 时，每个文件必须只包含**一个**条目。
+使用 `!include_dir_list` 时，每个文件必须只包含**一个**条目。
 
 ### 示例：`!include_dir_named`
 
 `configuration.yaml`
-
 ```yaml
-
 alexa:
   intents:
     LocateIntent:
@@ -327,37 +242,32 @@ alexa:
       speech:
         type: plaintext
         text: >
-          
-            
-               is at 
-            
-          
-            I am sorry. Pootie! I do not know where  is.
-          
+          {%- for state in states.device_tracker -%}
+            {%- if state.name.lower() == User.lower() -%}
+              {{ state.name }} is at {{ state.state }}
+            {%- endif -%}
+          {%- else -%}
+            I am sorry. Pootie! I do not know where {{User}} is.
+          {%- endfor -%}
     WhereAreWeIntent:
       speech:
         type: plaintext
         text: >
-          
+          {%- if is_state('device_tracker.iphone', 'home') -%}
             iPhone is home.
-          
+          {%- else -%}
             iPhone is not home.
-          
+          {% endif %}
 ```
-
 可以转换为：
 
 `configuration.yaml`
-
 ```yaml
 alexa:
   intents: !include_dir_named alexa/
 ```
-
 `alexa/LocateIntent.yaml`
-
 ```yaml
-
 actions:
   action: notify.pushover
   data:
@@ -365,33 +275,27 @@ actions:
 speech:
   type: plaintext
   text: >
-    
-      
-         is at 
-      
-    
-      I am sorry. Pootie! I do not know where  is.
-    
+    {%- for state in states.device_tracker -%}
+      {%- if state.name.lower() == User.lower() -%}
+        {{ state.name }} is at {{ state.state }}
+      {%- endif -%}
+    {%- else -%}
+      I am sorry. Pootie! I do not know where {{User}} is.
+    {%- endfor -%}
 ```
-
 `alexa/WhereAreWeIntent.yaml`
-
 ```yaml
-
 speech:
   type: plaintext
   text: >
-    
+    {%- if is_state('device_tracker.iphone', 'home') -%}
       iPhone is home.
-    
+    {%- else -%}
       iPhone is not home.
-    
+    {% endif %}
 ```
-
 ### 示例：`!include_dir_merge_list`
-
 `configuration.yaml`
-
 ```yaml
 automation:
   - alias: "Automation 1"
@@ -413,17 +317,13 @@ automation:
         target:
           entity_id: light.entryway
 ```
-
 可以转换为：
 
 `configuration.yaml`
-
 ```yaml
 automation: !include_dir_merge_list automation/
 ```
-
 `automation/presence.yaml`
-
 ```yaml
 - alias: "Automation 1"
   triggers:
@@ -444,13 +344,11 @@ automation: !include_dir_merge_list automation/
       target:
         entity_id: light.entryway
 ```
-
-需要注意的是，使用 `!include_dir_merge_list` 时，您必须在每个文件中包含一个列表（每个列表项用连字符 [-] 表示）。每个文件可以包含一个或多个条目。
+使用 `!include_dir_merge_list` 时，您必须在每个文件中包含一个列表（每个列表项以连字符(`-`)表示）。每个文件可以包含一个或多个条目。
 
 ### 示例：`!include_dir_merge_named`
 
 `configuration.yaml`
-
 ```yaml
 group:
   bedroom:
@@ -472,17 +370,13 @@ group:
       - sensor.mailbox
       - camera.front_porch
 ```
-
 可以转换为：
 
 `configuration.yaml`
-
 ```yaml
 group: !include_dir_merge_named group/
 ```
-
 `group/interior.yaml`
-
 ```yaml
 bedroom:
   name: "Bedroom"
@@ -490,14 +384,12 @@ bedroom:
     - light.bedroom_lamp
     - light.bedroom_overhead
 hallway:
-  name: Hallway
+  name: "Hallway"
   entities:
     - light.hallway
     - thermostat.home
 ```
-
 `group/exterior.yaml`
-
 ```yaml
 front_yard:
   name: "Front Yard"
@@ -508,16 +400,13 @@ front_yard:
     - sensor.mailbox
     - camera.front_porch
 ```
+### 示例：将 `!include_dir_merge_list` 与 `automations.yaml` 结合使用
 
-### 示例：结合 `!include_dir_merge_list` 和 `automations.yaml`
-
-您想以更高级的方式拆分自动化，但仍希望能够[在 UI 中创建自动化](https://my.home-assistant.io/redirect/automations/)？
-在上面的章节中，我们介绍了嵌套 `!include`。下面是如何为自动化实现这一点。
+您想拆分自动化，同时仍然能够在 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/) 中创建它们吗？下面介绍如何针对自动化实现这一点。
 
 使用像 `manual` 或 `ui` 这样的标签，可以在配置中使用多个键：
 
 `configuration.yaml`
-
 ```yaml
 
 # My own handmade automations
@@ -526,5 +415,6 @@ automation manual: !include_dir_merge_list automations/
 # Automations I create in the UI
 automation ui: !include automations.yaml
 ```
+## 供参考的配置文件示例
 
-[discord]: https://discord.gg/c5DvZ4e
+一些社区成员分享了他们的配置版本，其中不包含 API 密钥和密码等敏感信息。您可以在 GitHub 上查看[示例配置列表](https://github.com/search?q=topic%3Ahome-assistant-config&type=Repositories)，或者在 [Home Assistant Discord](https://discord.gg/home-assistant) 上寻找其他示例。

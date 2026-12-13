@@ -1,61 +1,58 @@
 ---
 title: Neurio energy
-description: '将您的 Neurio(https://neur.io/) 仪表信息集成到 Home Assistant 中。要获取 API 密钥和密码，请登录您的 Neurio 帐户(https://my.neur.io/settings/applications/register) 并注册应用程序。'
-
-ha_category:
-  - Energy
-ha_iot_class: Cloud Polling
 ha_release: 0.14
 ha_domain: neurio_energy
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Meters & monitoring
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - sensor
+description: 将 Neurio 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Neurio energy
 
-将您的 [Neurio](https://neur.io/) 仪表信息集成到 Home Assistant 中。要获取 API 密钥和密码，请登录您的 [Neurio 帐户](https://my.neur.io/#settings/applications/register) 并注册应用程序。请注意，主页 URL 和回调 URL 是可选的。
+将您的 [Neurio](https://neur.io/) 电表信息集成到 Home Assistant 中。要获取 API 密钥和密钥（secret），请登录您的 [Neurio 账户](https://my.neur.io/#settings/applications/register) 并注册一个应用程序。请注意，主页 URL 和回调 URL 是可选的。
 
-To enable this integration in your installation, add the following to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. The integration is shown on the integrations page under [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/). Its entities are listed on the integration card itself and on the [**Entities**](https://my.home-assistant.io/redirect/entities/) tab.
+要在您的安装中启用此 集成，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
 sensor:
-  platform: neurio_energy
-  api_key: "CLIENT_ID"
-  api_secret: "CLIENT_SECRET"
-  sensor_id: "SENSOR_ID"
+  - platform: neurio_energy
+    api_key: "CLIENT_ID"
+    api_secret: "CLIENT_SECRET"
+    sensor_id: "SENSOR_ID"
 ```
 
-将使用以下名称创建四个传感器：
+将会创建四个传感器，名称如下：
 
-### Consumption
+### 用电
 
-- **能源使用量**：当前的有功功率使用量（以瓦为单位）。每 10 秒更新一次。
-- **每日能源使用量**：每日用电量（以千瓦时为单位）。每2.5分钟更新一次。
+- **Energy Usage**：当前有功功率使用量，单位为瓦特。每 10 秒更新一次。
+- **Daily Energy Usage**：每日用电量，单位为千瓦时。每 2.5 分钟更新一次。
 
-### Production
+### 发电
 
-- **能源生产**：当前太阳能/发电功率（瓦）。每 10 秒更新一次。
-- **每日能源生产**：每日太阳能/发电量（千瓦时）。每2.5分钟更新一次。
+- **Energy Production**：当前太阳能/发电功率，单位为瓦特。每 10 秒更新一次。
+- **Daily Energy Production**：每日太阳能/发电量，单位为千瓦时。每 2.5 分钟更新一次。
 
-生产传感器可用于监控连接到 Neurio 仪表的太阳能电池板或其他能源。
+发电传感器可用于监测连接到您的 Neurio 电表的太阳能电池板或其他发电来源。
 
 ```yaml
 api_key:
-  description: The API key for your account/application.
+  description: 您的账户/应用程序的 API 密钥。
   required: true
   type: string
 api_secret:
-  description: The API secret for your account/application.
+  description: 您的账户/应用程序的 API 密钥（secret）。
   required: true
   type: string
 sensor_id:
-  description: "The sensor ID, a hex number as shown on the [PWRView webpage](https://mypwrview.generac.com/#settings/sensors), e.g., `0x0000XXXXXXXXXXXX`."
+  description: "传感器 ID，是一个十六进制数字，显示在 [PWRView 网页](https://mypwrview.generac.com/#settings/sensors) 上，例如 `0x0000XXXXXXXXXXXX`。"
   required: true
   type: string
 ```

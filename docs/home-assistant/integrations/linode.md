@@ -1,56 +1,50 @@
 ---
 title: Linode
-description: 'Linode 集成可让您在 Home Assistant 中访问 Linode(https://linode.com) 系统的信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Switch
-  - System monitor
 ha_release: 0.57
-ha_iot_class: Cloud Polling
 ha_domain: linode
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Cloud & developer tools
+ha_iot_class: Cloud Polling
+ha_quality_scale: legacy
 ha_platforms:
   - binary_sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 在 Home Assistant 中设置 Linode 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Linode
 
-**Linode** 集成可让您在 Home Assistant 中访问 [Linode](https://linode.com) 系统的信息。
+**Linode** 集成 集成允许您从 Home Assistant 访问您的 [Linode](https://linode.com) 系统的信息。
 
-目前在 Home Assistant 中支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [开关](#switch)
 
 ## 设置
 
-从您的 Linode 账户获取 OAuth2 Access Token。
+从您的 Linode 账户获取 oAuth2 访问令牌（Access Token）。
 
 - <https://cloud.linode.com>
 - 登录
 - 选择 API Tokens
-- 创建 Personal Access Token
-- 分配权限范围（请选择完成任务所需的最小权限）
+- 创建个人访问令牌（Personal Access Token），
+- 分配范围（请选择所需的最小访问权限。）
 
 ## 配置
 
-要将 Linode 与 Home Assistant 集成，请将以下部分添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将 Linode 集成到 Home Assistant，请在您的 `configuration.yaml` 文件中添加以下部分。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 linode:
   access_token: YOUR_ACCESS_TOKEN
 ```
 
 ```yaml
-  access_token:
+access_token:
     description: Linode 访问令牌。
     required: true
     type: string
@@ -58,12 +52,12 @@ linode:
 
 ## 二进制传感器
 
-`linode` 二进制传感器平台可让您监控 Linode 节点。
+`linode` 二进制传感器平台允许您监控您的 Linode 节点。
 
-请将以下内容添加到 `configuration.yaml` 文件中：
+在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 binary_sensor:
   - platform: linode
     nodes:
@@ -72,27 +66,28 @@ binary_sensor:
 
 ```yaml
 nodes:
-  description: 您要控制的 VPS 列表。
+  description:  您想要控制的 VPS 列表。
   required: true
   type: string
 ```
 
 ## 开关
 
-`linode` 开关平台可让您开启或关闭 Linode 节点。
+`linode` 开关平台允许您开启和关闭您的 Linode 节点。
 
-请将以下内容添加到 `configuration.yaml` 文件中：
+在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 switch:
   - platform: linode
     nodes:
       - 'myvpsname'
 ```
 
-### Configuration variables for `linode`
-  nodes:
-    description: 您要控制的 VPS 列表。
+```yaml
+nodes:
+    description:  您想要控制的 VPS 列表。
     required: true
     type: string
+```

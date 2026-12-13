@@ -1,41 +1,40 @@
 ---
 title: 2015 年 6 月 10 日发布说明
-description: '哇，距离上次发布几乎过去了一个月，而这次发布内容非常丰富。你最可能不会直接注意到的一项重大变化是：前端已从 Polymer 0.5 升级到全新发布的 Polymer 1.0。Polymer 已被 Google 宣布为稳定版本，这让我们能够继续扩展此前一直在等待这一时刻的功能。'
+description: Polymer 1.0、恢复媒体播放器支持以及命令行开关。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 2015 年 6 月 10 日发布说明
 
-哇，距离上次发布几乎过去了一个月，而这次发布内容非常丰富。你最可能不会直接注意到的一项重大变化是：前端已从 Polymer 0.5 升级到全新发布的 Polymer 1.0。Polymer 已被 Google 宣布为稳定版本，这让我们能够继续扩展此前一直在等待这一时刻的功能。
+哇，距离上次发布已经过去将近一个月，而这次发布内容*非常丰富*。这次发布最大的部分可能是你不会注意到的一点：前端已从 Polymer 0.5 升级到全新发布的 Polymer 1.0。Polymer 已被 Google 大佬们宣布为稳定版，这将使我们能够扩展一直等待这一刻才到来的功能。
 
-这次发布还刷新了参与人数纪录：8 位！感谢 [Andythigpen](https://github.com/Andythigpen)、[Jamespcole](https://github.com/Jamespcole)、[Azelphur](https://github.com/Azelphur)、[Fabaff](https://github.com/Fabaff)、[Dutchy-](https://github.com/Dutchy-)、[Fbradyirl](https://github.com/Fbradyirl)、wind-rider 和 [ettisan](https://github.com/ettisan) 的贡献！
+本次发布创下了参与人数纪录：8 人！[Andythigpen](https://github.com/Andythigpen)、[Jamespcole](https://github.com/Jamespcole)、[Azelphur](https://github.com/Azelphur)、[Fabaff](https://github.com/Fabaff)、[Dutchy-](https://github.com/Dutchy-)、[Fbradyirl](https://github.com/Fbradyirl)、wind-rider 和 [ettisan](https://github.com/ettisan)，非常感谢你们的贡献！
 
-wind-rider 为本次发布带来了一个重要改进。他花时间恢复了 Chromecast 支持，并开始持续完善媒体播放器集成。这也带动了更多人加入，最终带来了焕然一新的媒体播放器体验，以及对 Music Player Daemon 的支持。
+本次发布中，wind-rider 带来了一项重大改进。他抽出时间恢复了 Chromecast 支持，并开始改进媒体播放器集成。这促使其他人加入进来，最终带来了焕然一新的媒体播放器体验以及对 Music Player Daemon 的支持。
 
 <p class='img'>
-  <img src='/home-assistant/images/screenshots/media_player-card.png' />   新媒体播放器卡片示例
+  <img src='/home-assistant/images/screenshots/media_player-card.png' />   新媒体播放器卡片的示例
 </p>
 
 :::note
-要更新到最新版本，请运行 <code>脚本/更新</code>。如果遇到问题，请在 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 提交反馈。
+若要更新到最新版本，请运行 <code>scripts/update</code>。请在 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 上报告任何问题。
 :::
 
 <!--more-->
 
-在介绍新支持的平台之前，先看看这次发布带来的其他改进：
+在介绍新支持的平台之前，以下是本次发布带来的其他改进：
 
-- 前端由 @balloob 升级到 Polymer 1.0
-- 通过 `!include` 关键字支持在 YAML 中包含其他文件（@andythigpen）
-- Vera 平台新增开关支持并修复多个问题（@jamespcole）
-- HTTP 组件增加 HTTP session 支持（@jamespcole）
-- 设备追踪器问题修复（@Dutchy-）
-- 设备追踪器平台问题修复（@fbradyirl）
-- 修复 Chromecast 支持（@wind-rider）
-- 媒体播放器改进（@balloob 与 @wind-rider）
-- Nest 恒温器问题修复（@balloob）
-- 修复设备追踪器死锁问题（@balloob）
-- 更新文档（@fabaff）
+- 前端升级到 Polymer 1.0，由 @balloob 完成
+- 使用 `!include` 关键字包含其他 YAML 文件，由 @andythigpen 完成
+- 为 Vera 平台添加开关支持并修复错误，由 @jamespcole 完成
+- 为 HTTP 组件添加 HTTP 会话支持，由 @jamespcole 完成
+- 设备跟踪器错误修复，由 @Dutchy- 完成
+- 设备跟踪器平台的错误修复，由 @fbradyirl 完成
+- 修复 Chromecast 支持，由 @wind-rider 完成
+- 媒体播放器改进，由 @balloob 和 @wind-rider 完成
+- Nest 恒温器错误修复，由 @balloob 完成
+- 修复设备跟踪器陷入死锁的问题，由 @balloob 完成
+- 更新文档，由 @fabaff 完成
 
 __Music Player Daemon__
-<img src='/home-assistant/images/supported_brands/mpd.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabaff 贡献了 Music Player Daemon 支持。mpd 平台让你可以在 Home Assistant 中控制 [Music Player Daemon](http://www.musicpd.org/)。目前支持播放控制，不支持播放列表管理。
+<img src='/home-assistant/images/supported_brands/mpd.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabaff 贡献了 MusicPlayerDaemon 支持。mpd 平台允许你从 Home Assistant 控制 [Music Player Daemon](http://www.musicpd.org/)。目前仅支持播放，不支持播放列表操作。
 
 ```yaml
 # Example configuration.yaml entry
@@ -47,7 +46,7 @@ media_player:
 ```
 
 __命令行开关__
-这是一个开关平台，在打开和关闭时会分别执行指定命令。它很可能会成为最受欢迎的平台之一，因为它让你可以把任何可通过命令行控制的开关类型集成进 Home Assistant，甚至包括调用其他脚本！
+一个在打开和关闭时发出特定命令的开关平台。这很可能成为我们最受欢迎的平台，因为它允许任何人将任何可通过命令行控制的开关类型集成到 Home Assistant 中，包括调用其他脚本！
 
 ```yaml
 # Example configuration.yaml entry
@@ -60,7 +59,7 @@ switch:
 ```
 
 __LimitlessLED__
-这个新平台可以让你在 Home Assistant 中控制 LimitlessLED 灯光。这些灯光也被称为 EasyBulb、AppLight、AppLamp、MiLight、LEDme、dekolight 或 iLight。
+这个新平台可以在 Home Assistant 中控制你的 LimitlessLED 灯。这些灯也被称为 EasyBulb、AppLight、AppLamp、MiLight、LEDme、dekolight 或 iLight。
 
 ```yaml
 # Example configuration.yaml entry
@@ -73,8 +72,8 @@ light:
   group_4_name: Kitchen
 ```
 
-__比特币传感器__
-<img src='/home-assistant/images/supported_brands/bitcoin.png' style='border:none; box-shadow: none; float: right;' height='50' /> Bitcoin 平台会显示 [Bitcoin](https://bitcoin.org) 网络的多项信息。如果你使用 [Blockchain.info](https://blockchain.info/) 在线钱包，该传感器还可以显示当前余额。
+__Bitcoin 传感器__
+<img src='/home-assistant/images/supported_brands/bitcoin.png' style='border:none; box-shadow: none; float: right;' height='50' /> bitcoin 平台显示关于 [Bitcoin](https://bitcoin.org) 网络的各种详细信息。如果你有来自 [Blockchain.info](https://blockchain.info/) 的在线钱包，该传感器能够显示你的当前余额。
 
 ```yaml
 # Example configuration.yaml entry
@@ -108,7 +107,7 @@ sensor:
 ```
 
 __SMTP 通知平台__
-<img src='/home-assistant/images/supported_brands/smtp.png' style='border:none; box-shadow: none; float: right;' height='50' /> SMTP 平台允许你把 Home Assistant 的通知发送到电子邮件收件人。
+<img src='/home-assistant/images/supported_brands/smtp.png' style='border:none; box-shadow: none; float: right;' height='50' /> smtp 平台允许你将来自 Home Assistant 的通知发送给电子邮件收件人。
 
 ```yaml
 # Example configuration.yaml entry
@@ -124,7 +123,7 @@ notify:
 ```
 
 __Syslog 通知平台__
-Syslog 平台允许你把 Home Assistant 的通知发送到本地 syslog。
+syslog 平台允许你将来自 Home Assistant 的通知发送到本地 syslog。
 
 ```yaml
 # Example configuration.yaml entry
@@ -133,10 +132,10 @@ notify:
 ```
 
 __瑞士公共交通传感器__
-瑞士公共交通传感器会提供瑞士境内指定起点到终点的后两班发车时间。查看[组件页面](/home-assistant/integrations/swiss_public_transport)了解更多设置方法。
+瑞士公共交通传感器会为你提供从瑞士境内指定地点到另一地点的接下来两个出发时间。有关如何设置的更多信息，请参阅[组件页面](/home-assistant/integrations/swiss_public_transport)。
 
-__Transmission 海龟模式开关__
-<img src='/home-assistant/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> Transmission 平台允许你在 Home Assistant 中控制 [Transmission](http://www.transmissionbt.com/) 客户端。该平台可让你开关其“备用速度限制”（也叫“海龟模式”）。
+__Transmission 乌龟模式开关__
+<img src='/home-assistant/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> transmission 平台允许你在 Home Assistant 中控制你的 [Transmission](http://www.transmissionbt.com/) 客户端。该平台使你能够切换到"替代速度限制"（又称"乌龟模式"）设置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -149,8 +148,8 @@ switch:
   password: YOUR_PASSWORD
 ```
 
-__Hikvision 摄像头运动检测支持__
-这个开关平台允许你控制 Hikvision 摄像头的运动检测设置。
+__Hikvision 摄像头移动侦测支持__
+此开关平台允许你控制 Hikvision 摄像头上的移动侦测设置。
 
 ```yaml
 # Example configuration.yaml entry

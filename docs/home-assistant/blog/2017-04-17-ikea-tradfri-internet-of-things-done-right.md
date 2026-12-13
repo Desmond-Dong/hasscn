@@ -1,128 +1,128 @@
 ---
-title: 'IKEA Trådfri: Internet of Things done right'
-description: We analyzed the recently released IKEA Trådfri hardware. It is the perfect
-  companion hardware to Home Assistant.
+title: IKEA Trådfri：物联网的正确做法
+description: 我们分析了最近发布的 IKEA Trådfri 硬件。它是与 Home Assistant 配合使用的完美硬件。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# IKEA Trådfri: Internet of Things done right
 
-上个月，IKEA 发布了一套名为 [Trådfri][tradfri] 的全新家庭自动化产品线。其中包括白光灯泡、调光遥控器、色温遥控器，以及运动传感器。经过将近两周的研究，我们得出的结论是：这将成为与 Home Assistant 搭配使用的理想硬件。以下是我们的核心结论：
+# IKEA Trådfri：物联网的正确做法
 
-  - **开箱即用。** 你只需购买已经配对好的灯泡和遥控器就能开始使用。只有当你想为灯光设置定时规则，或者想把手机当作遥控器时，才需要购买网关。
-  - **仅限本地的中枢。** 没有会收集你生活数据的云端服务，即使 IKEA 停止支持，它仍然可以继续工作。
-  - **基于开放标准。** 设备之间使用 Zigbee，与网关通信则使用 CoAP/dTLS。这意味着你不会被锁定在单一厂商生态中。你可以将它与 Philips Hue 灯泡和其他兼容厂商的产品配对。
-  - **价格亲民。** 灯光单买起价为 12 美元，和遥控器打包购买则是 20 美元起（美国价格）。
-  - **设计实用。** 网关内置了隐藏多余线缆的空间，遥控器则自带可上墙的磁吸底座。
-  - **可订阅变化（本地推送）。** 自动化可以通过订阅网关的变化，立即对设备状态变化作出响应。
-  - **将在 Home Assistant 0.43 中完整集成（计划于 4 月 22 日发布）。** 我们的社区构建了独立库 [pytradfri]，并已将其用于 Home Assistant。Home Assistant 会自动发现你网络中的网关，并引导你完成设置。
-  - **缺点：目前还没有与其他系统的太多集成。** 有传闻称 Homekit 支持会在 10 月上线，我也预计 Google Home 和 Amazon Echo 最终都会加入支持。在此之前，你可以用 Home Assistant 把它们连接起来。
-  - **半个缺点：你无法远程控制灯光。** 因为它仅支持本地控制，除非借助第三方集成，否则你无法远程控制灯光。
+上个月，IKEA 发布了名为 [Trådfri][tradfri] 的全新家居自动化产品线。它包括白色灯泡、调光遥控器、色温遥控器和运动传感器。经过近两周的研究，我们得出结论：这将是与 Home Assistant 配合使用的完美硬件。以下是我们分析的要点：
 
-点击“阅读更多”即可查看完整分析。
+ - **开箱即用。** 只需购买已经配对好的灯具和遥控器即可开始使用。只有当你想为灯光设置基于时间的规则，或想用手机作为遥控器时，才需要购买网关。
+ - **仅本地运行的集线器。** 没有收集你生活数据的云端，即使 IKEA 停止支持，它也会继续工作。
+ - **基于开放标准。** 设备之间使用 Zigbee，与网关通信则使用 CoAP/dTLS。这意味着你不会被单一供应商锁定。你可以将它与 Philips Hue 灯泡以及其他兼容供应商的产品配对。
+ - **价格实惠。** 灯具单买 12 美元起，与遥控器捆绑购买 20 美元起（美国价格）。
+ - **实用的设计。** 网关内置空间可以隐藏多余的线缆，遥控器附带可挂在墙上的磁性支架。
+ - **能够订阅变更（本地推送）。** 自动化可以通过订阅网关的变更，即时响应设备状态的变化。
+ - **在 Home Assistant 0.43 中完整集成（计划于 4 月 22 日发布）。** 我们的社区构建了一个独立的库 [pytradfri]，我们在 Home Assistant 中使用它。Home Assistant 会自动发现你网络中的网关，并引导用户完成设置。
+ - **缺点：尚未与其他系统集成。** 有传言称 Homekit 支持将于 10 月推出，我预计 Google Home 和 Amazon Echo 最终也会添加支持。在此之前，可以使用 Home Assistant 将它们连接起来。
+ - **半缺点：无法远程控制灯光。** 由于它仅支持本地运行，除非通过第三方集成，否则你将无法远程控制灯光。
 
-_(注意：我们与 IKEA 没有任何关联，也不会从销售中获得佣金。我们只是他们这条新产品线的忠实粉丝！)_
+点击"阅读更多"可查看完整分析。
+
+_（注：我们与 IKEA 没有任何关联，也不从销售中获得佣金。我们只是他们新产品线的忠实粉丝！）_
 
 <!--more-->
 ## 开箱即用
 
-IKEA Trådfri 专注于最基础也最重要的一点：做出真正开箱即用的产品。他们出售多种调光套装，每套都包含一个灯泡和一个已经配对好的遥控器，用来控制这个灯泡。你只要把灯泡装进灯座，把电池装进遥控器，然后它就能工作了。你不需要购买网关，不需要下载应用，也不需要拿手机来完成设置。甚至，你连互联网都不需要，就能开始使用！
+IKEA Trådfri 专注于基础：打造开箱即用的产品。他们销售各种调光套装，每套都包含一个灯具和一个已配对用于控制该灯具的遥控器。把灯泡装进灯座，把电池滑入遥控器，然后……它就能用了。无需购买网关、下载应用或用手机进行设置。甚至，你连互联网都不需要就能开始使用！
 
-只有当你想把手机当作遥控器，或者想设置家庭自动化时，你才需要购买网关。
+只有当你想用手机作为遥控器或设置家居自动化时，才需要购买网关。
 
 ## 仅在本地工作
 
-这个网关只在本地工作。它只有在同步时间和检查固件更新时才会连接互联网。这在很多方面都非常出色。
+网关仅在本地工作。它只在同步时间和检查固件更新时才会连接互联网。出于多种原因，这一点非常棒。
 
-**隐私与安全。** 除了你自己，没有人可以访问你家中的状态信息。而且在家中，你与网关之间的通信是加密的。
+**隐私与安全。** 除了你自己，没有人能访问你家的状态。而且在你家中，你与网关之间的通信是加密的。
 
-**可靠性与速度。** 所有通信始终都在本地完成。即使你的网络断开，你仍然可以控制灯光，自动化也依然会继续运行。即使 IKEA 未来决定停止支持，它仍然能够继续工作。
+**可靠性与速度。** 所有通信始终在本地进行。即使你的互联网中断，你仍然可以控制灯光，自动化也仍会运行。即使 IKEA 决定停止支持，它也会继续工作。
 
-想更深入了解这个网关的安全性，可以看看 [Matthew Garrett 的这篇博客文章][mjg59]。他的结论是：
+查看 [Matthew Garrett 的这篇博客文章][mjg59]，了解对网关安全性的更深入分析。他的结论是：
 
 <blockquote>
-  Overall: as far as design goes, this is one of the most secure IoT-style 设备 I've looked at. I haven't examined the COAP stack in detail to figure out whether it has any exploitable bugs, but the attack surface is pretty much as minimal as it could be while still retaining any functionality at all. I'm impressed.
+  总体而言：就设计而言，这是我研究过的最安全的物联网风格设备之一。我没有详细检查 COAP 协议栈以确定它是否存在可利用的漏洞，但它的攻击面在保留功能的前提下已经尽可能小了。令我印象深刻。
 </blockquote>
 
 ## 基于开放标准
 
-IKEA Trådfri 设备使用开放标准 Zigbee 进行通信。网关同时支持 Zigbee，并连接到你的网络，对外提供基于开放标准 CoAP 的 API。API 通信则通过开放标准 DTLS 来保障安全。
+IKEA Trådfri 设备使用开放标准 Zigbee 进行通信。网关既支持 Zigbee，也连接到你的网络，提供基于开放标准 CoAP 的 API。API 通信通过开放标准 DTLS 进行安全保护。
 
-因为它基于 Zigbee，你不需要这辈子都只买 IKEA 的设备。例如，Philips Hue 灯泡就可以很好地与 IKEA 网关配对。
+由于它基于 Zigbee，你不必一辈子只买 IKEA 的设备。例如，Philips Hue 灯泡可以与 IKEA 网关顺利配对。
 
-不过需要注意的是，有消息称反过来操作，也就是把 IKEA 灯泡配对到 Philips Hue 中枢，目前还不可行。根据 [Philips Hue 支持团队的一篇帖子][hue-support]，IKEA 正在处理这个问题：
+请注意，有报告称反过来——将 IKEA 灯泡配对到 Philips Hue 网桥——目前还不可行。根据 [Philips Hue 支持的一篇帖子][hue-support]，IKEA 正在解决这个问题：
 
 <blockquote>
-  The non-interoperability between the newly launched IKEA smart lighting products and the Philips Hue bridge has been analyzed. One of the issues found is that the IKEA bulbs report their ProfileID as corresponding to the Zigbee Home 自动化 (ZHA) profile rather than the Zigbee 灯光 Link (ZLL) profile. As the IKEA bulbs do not behave fully compliant with the ZLL standard, they are rejected by the Hue bridge. IKEA is aware of this and informed us their intent is to have the IKEA smart lighting bulbs to work with the Philips Hue bridge.
+  我们已经分析了新推出的 IKEA 智能照明产品与 Philips Hue 网桥之间不互操作的问题。发现的问题之一是，IKEA 灯泡报告的 ProfileID 对应的是 Zigbee Home Automation（ZHA）配置文件，而不是 Zigbee Light Link（ZLL）配置文件。由于 IKEA 灯泡的行为并未完全符合 ZLL 标准，因此被 Hue 网桥拒绝。IKEA 已知悉此事，并告知我们他们打算让 IKEA 智能照明灯泡与 Philips Hue 网桥协同工作。
 </blockquote>
 
-## 价格亲民
+## 价格实惠
 
-一只仅支持调光的 IKEA 白光灯泡起价为 12 美元。如果你想要一只能够调节灯光色温、提供不同白光效果（比如放松、冷白、专注等）的白光灯泡，那么价格是 18 美元。这些价格比竞争对手略低一些。目前在 Amazon 上，最便宜的纯调光白光灯泡价格约为 15 美元。
+仅支持调光的 IKEA 白色灯泡 12 美元起。如果你想要一个能控制色温以实现不同白色色调（放松、清爽、专注等）的白色灯泡，则需要花费 18 美元。这些价格略低于竞争对手。目前在 Amazon 上，最便宜的仅调光白色灯泡价格为 15 美元。
 
-不过，真正让这套系统脱颖而出的，是它那些价格低廉的遥控器和运动传感器。花 20 到 27 美元，你就能买到一只灯泡和一个遥控器。而在 Amazon 上，单独购买 Zigbee 遥控器目前起价就要 21 美元！
+然而，真正让这套系统与众不同的是各种便宜的遥控器和运动传感器。花费 20 到 27 美元，你就能得到一个灯具和一个遥控器。而 Amazon 上独立的 Zigbee 遥控器目前 21 美元起！
 
-遥控器是 [家庭自动化中非常重要的一环][perfect]。由于灯泡必须始终保持通电才能正常工作，所以你需要 Zigbee 开关和遥控器来控制灯光。而它们如此便宜这一点，真的会极大推动普及。
+遥控器是[家居自动化中非常重要的一个方面][perfect]。灯泡必须始终通电才能工作，因此你需要 Zigbee 开关和遥控器来控制灯光。它们如此便宜，将极大地促进普及。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2017-04-tradfri/prices.png' />
-不同调光套装的价格。
+各种调光套装的价格。
 </p>
 
-## 设计实用
+## 实用的设计
 
-灯泡和网关都采用了简洁的设计，很容易融入你的家居环境。不过他们也悄悄加入了一些非常棒、非常实用的细节。你可以把网关的外壳滑开并打开它。里面有一个小盒子用于放置实际电子元件，但大部分空间都是空的，因此你可以把多余的网线和 USB 线都卷起来收纳在里面！
+灯具和网关都采用简约设计，能轻松融入你的家中。他们还悄悄加入了一些出色且实用的设计。你可以滑下网关的外盖并将其打开。里面是一个容纳电子元件的小盒子，但主要空间是空的，这样你就可以把网关多余的网络线和 USB 线卷起来藏在里面！
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2017-04-tradfri/gateway.jpg' />
-你不需要的线缆都可以隐藏在网关内部。
+不需要的线缆可以藏在网关里。
 </p>
 
-另一个很贴心的设计是，遥控器自带可安装在墙上的磁吸底座。
+另一个不错的功能是，遥控器附带一个可安装在墙上的磁性支架。
 
-## 可订阅变化（本地推送）
+## 能够订阅变更（本地推送）
 
-这是一个让我非常兴奋的特性。通过订阅 Zigbee 网络中的变化，Home Assistant 可以在设备发生变化时立即收到通知，并在需要时触发自动化。
+这是一个让我非常兴奋的功能。通过能够订阅 Zigbee 网络中的变更，Home Assistant 可以即时收到变更通知，并在必要时触发自动化。
 
-这意味着，当你给某个灯泡通电时，你几乎可以立刻在 Home Assistant 中看到它变为开启状态。
+这意味着你可以打开一盏灯的电源，并立即在 Home Assistant 中看到它亮起。
 
-[_(Learn more about the different ways IoT 设备 broadcast changes)_][classification]
+[（了解更多关于物联网设备广播变更的不同方式）][classification]
 
-## 将在 Home Assistant 0.43 中完整集成（计划于 4 月 22 日发布）
+## 在 Home Assistant 0.43 中完整集成（计划于 4 月 22 日发布）
 
-Home Assistant 会自动发现你网络中的网关，并引导你完成设置。
+Home Assistant 会自动发现你网络中的网关，并引导用户完成设置。
 
-在 IKEA Trådfri 发布之后，我们的社区在 [Patrik] 的带领下迅速组织起来，并在 [论坛][forums] 中开始分析它的各个方面。很高兴地告诉你，最终成果是一个用于控制网关的独立 Python 库 [pytradfri]。这意味着从下一个版本 Home Assistant 0.43 开始，我们将自动发现你的网关，并集成你的所有灯光。
+IKEA Trådfri 发布后，我们的社区在 [Patrik] 的带领下迅速组织起来，并开始[在我们的论坛中][forums]分析各个方面。我很高兴地宣布，最终成果是一个用于控制网关的独立 Python 库 [pytradfri]。这意味着从我们的下一个版本 Home Assistant 0.43 开始，我们将自动发现你的网关并集成你所有的灯具。
 
-我们集成的初始版本还无法从网关流式接收事件。我们仍在研究这部分 API。
+我们集成的初始版本还不会从网关流式传输事件。我们仍在研究 API 的这一部分。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2017-04-tradfri/discovery.png' />
-在自动发现后，Home Assistant 会提示你完成与网关的配对。
+自动发现后，Home Assistant 会要求用户完成与网关的配对。
 </p>
 
-## 缺点：目前集成还不多
+## 缺点：目前集成不多
 
-目前最大的缺点是，由于这套系统刚刚推出，可用的集成还不多。有 [传闻] 说 Homekit 支持计划在 10 月到来。而考虑到它的 API 设计方式，我也预计 Google Home 和 Amazon Echo（Alexa）最终都会宣布支持。
+目前最大的缺点是，由于这套系统非常新，可用的集成还不多。有[传言][rumors]称 Homekit 计划在 10 月推出。鉴于 API 的构建方式，我预计 Google Home 和 Amazon Echo（Alexa）最终也会宣布集成。
 
-由于 Home Assistant 已经可以集成它，你可以用 Home Assistant 作为桥梁连接这些系统。对于 Homekit，可以使用 [Homebridge] 搭配 [Home Assistant 插件][hb-hass]。若要与 Google Home 和 Amazon Echo 集成，可以使用 [Emulated Hue 组件][emulated_hue]。对于 Google Home，你还可以使用 [API.ai 集成][apiai]，而 Amazon Echo 也可以通过 [Haaska] 来实现联动。
+由于 Home Assistant 已经与它集成，你可以使用 Home Assistant 来桥接这些系统。对于 Homekit，可以使用 [Homebridge] 配合 [Home Assistant 插件][hb-hass]。要与 Google Home 和 Amazon Echo 集成，可以使用[模拟 Hue 组件][emulated_hue]。对于 Google Home，你还可以使用 [API.ai 集成][apiai]，而 Amazon Echo 也可以与 [Haaska] 配合使用。
 
-## 半个缺点：你无法远程控制灯光
+## 半缺点：无法远程控制灯光
 
-因为这套系统仅支持本地控制，所以你无法远程控制灯光。和前一个缺点一样，你可以通过 Home Assistant 让这套系统具备远程访问能力。
+由于该系统仅支持本地运行，你将无法远程控制灯光。与之前的缺点一样，你可以使用 Home Assistant 让你的系统可以远程访问。
 
-之所以把它归类为“半个缺点”，是因为除了拿来展示炫耀之外，真正需要远程控制灯光的场景其实并不多。尽管这确实是 [很好的营销素材]。
+之所以将其归类为半缺点，是因为除了炫耀之外，实际使用场景非常少见。不过它确实是[很好的营销素材][great marketing material]。
 
 ## 结论
 
-借助 Trådfri，IKEA 成功打造出了一套价格亲民且安全的家庭自动化系统，而且没有在功能和设计上做出妥协。它目前仍然存在一些缺点，但我预计这些问题会在未来逐步得到解决。
+凭借 Trådfri，IKEA 成功推出了一套价格实惠且安全的家居自动化系统，在功能或设计上都没有妥协。虽然还存在一些缺点，但我预计这些问题将来会得到解决。
 
-就目前来看，它将会是与 Home Assistant 搭配使用的理想硬件：本地化、价格亲民，而且安全。更锦上添花的是，本地推送功能会让我们第一时间感知到设备变化。
+就目前而言，这将是与 Home Assistant 配合使用的完美硬件：本地化、价格实惠、安全。而且锦上添花的是，本地推送能让我们立即了解变更。
 
 [tradfri]: http://www.ikea.com/us/en/catalog/categories/departments/lighting/36812/
 [mjg59]: http://mjg59.dreamwidth.org/47803.html
-[hue-support]: https://开发者.meethue.com/content/philips-hue-and-ikea-tr%C3%A5dfri#comment-2686
-[perfect]: /博客/2016/01/19/perfect-home-自动化/#you-should-not-have-to-adapt-to-technology
+[hue-support]: https://developers.meethue.com/content/philips-hue-and-ikea-tr%C3%A5dfri#comment-2686
+[perfect]: /blog/2016/01/19/perfect-home-automation/#you-should-not-have-to-adapt-to-technology
 [Patrik]: https://github.com/ggravlingen
-[forums]: https://community.home-assistant.io/t/ikea-tradfri-gateway-Zigbee/14788
+[forums]: https://community.home-assistant.io/t/ikea-tradfri-gateway-zigbee/14788
 [pytradfri]: https://github.com/ggravlingen/pytradfri
 [rumors]: https://github.com/bwssytems/ha-bridge/issues/570#issuecomment-293505087
 [Homebridge]: https://github.com/nfarina/homebridge
@@ -130,5 +130,5 @@ Home Assistant 会自动发现你网络中的网关，并引导你完成设置�
 [emulated_hue]: /integrations/emulated_hue/
 [apiai]: /integrations/dialogflow
 [Haaska]: https://github.com/auchter/haaska
-[great marketing material]: https://i2.wp.com/博客.smartthings.com/wp-content/uploads/2014/06/summer-vacay-683x405-博客.png?fit=683%2C405&ssl=1
-[classification]: /博客/2016/02/12/classifying-the-internet-of-things/
+[great marketing material]: https://i2.wp.com/blog.smartthings.com/wp-content/uploads/2014/06/summer-vacay-683x405-blog.png?fit=683%2C405&ssl=1
+[classification]: /blog/2016/02/12/classifying-the-internet-of-things/

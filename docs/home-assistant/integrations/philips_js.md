@@ -1,17 +1,14 @@
 ---
 title: Philips TV
-description: 'Philips TV 集成允许您控制支持 jointSPACE(http://jointspace.sourceforge.net/) JSON-API 的 Philips 电视。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Light
-  - Media player
-  - Remote
-ha_iot_class: Local Polling
 ha_release: 0.34
-ha_codeowners:
-  - '@elupus'
 ha_domain: philips_js
+ha_integration_type: device
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Polling
 ha_config_flow: true
+ha_codeowners:
+  - @elupus
 ha_platforms:
   - binary_sensor
   - diagnostics
@@ -19,68 +16,84 @@ ha_platforms:
   - media_player
   - remote
   - switch
-ha_integration_type: device
-ha_zeroconf: true
+description: 将 Philips 电视添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Philips TV
 
-**Philips TV** 集成允许您控制支持 [jointSPACE](http://jointspace.sourceforge.net/) JSON-API 的 Philips 电视。
-
+**Philips TV** 集成 集成允许您控制支持 [jointSPACE](http://jointspace.sourceforge.net/) JSON-API 的 Philips 电视。
 
 ## 前提条件
 
-在添加集成之前，值得检查此集成是否适用于您的电视。由于电视之间存在差异，您可能需要尝试不同的地址：
+在添加该集成之前，值得先检查一下此集成是否适用于您。由于电视之间存在差异，您可能需要尝试不同的地址：
 
-- 某些电视使用 `https://` 和端口 1926，其他电视使用 `http://` 和端口 1925。
+- 有些电视使用 `https://` 和端口 1926，其他电视则使用 `http://` 和端口 1925。
 
-### 检查此集成是否可用
+### 检查是否可以使用此集成
 
 1. 检查您的电视是否响应以下组合之一：
     - `http://IP_ADDRESS_OF_TV:1925/system`
     - `https://IP_ADDRESS_OF_TV:1926/system`
-2. 如果您收到响应，则此集成可用。
-   - 在响应中，您还应该能够看到电视使用的 API 版本（`"api_version":{"Major":6...`）。
-3. 对于较旧的电视，请按照[此处](http://jointspace.sourceforge.net/download.html)的说明激活 API 并查看您的型号是否受支持。
-   - 请注意，并非所有列出的启用 jointSPACE 的设备都会在端口 1925 上运行 JSON 接口。
-   - 这至少适用于 2011 年之前的某些型号。
-   - 此外，请注意 API 版本 6 需要通过电视上显示的 PIN 码进行身份验证。
+2. 如果您收到了响应，则可以使用此集成。
+   - 在响应中，您还应该能看到电视使用的 API 版本（`"api_version":{"Major":6...`）。
+3. 对于较旧的电视，请按照[此处](http://jointspace.sourceforge.net/download.html)的说明激活 API，并确认您的型号是否受支持。
+   - 请注意，并非所有列出的支持 jointSPACE 的设备都会在端口 1925 上运行 JSON 接口。
+   - 至少 2011 年之前的某些型号就是如此。
+   - 另外请注意，API 版本 6 需要使用电视上显示的 PIN 码进行身份验证。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Philips TV device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=philips_js)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=philips_js) 按钮。
+
+- 搜索 **Philips TV** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ### 功能
 
-| Feature            | 1                | 5   | 6 (Android)        | 6 (Saphi)        |
+| 功能               | 1                | 5   | 6 (Android)        | 6 (Saphi)        |
 | ------------------ | ---------------- | --- | ------------------ | ---------------- |
-| Power On           | WOL / IR Blaster | ?   | Yes (if always on) | WOL / IR Blaster |
-| Volume Detect      | Yes              | ?   | Yes (not over CEC) | Yes              |
-| Volume Up/Down     | Yes              | ?   | Yes                | Yes              |
-| Volume Set         | Yes              | ?   | Yes                | Yes              |
-| Source Select      | Yes              | ?   | Yes                | No               |
-| Source Detect      | Yes              | ?   | No                 | No               |
-| Channel Select     | Yes              | ?   | Yes                | Yes              |
-| Channel Detect     | Yes              | ?   | Yes                | No               |
-| Channel Favorites  | No               | ?   | Yes                | Yes              |
-| Application Select | No               | ?   | Yes                | No               |
-| Application Detect | No               | ?   | Yes                | No               |
-| Browse URL         | No               | No  | No                 | No               |
-| Send Key           | No               | No  | No                 | Yes              |
-| Ambilight Control  | Yes              | ?   | Yes                | ?                |
-| Ambilight Styles   | No               | ?   | Yes                | Yes              |
-| Ambilight Measure  | No               | No  | No                 | No               |
+| 开机               | WOL / IR 发射器  | ?   | 是（如果始终开启） | WOL / IR 发射器  |
+| 音量检测           | 是               | ?   | 是（不支持 CEC）   | 是               |
+| 音量增大/减小      | 是               | ?   | 是                 | 是               |
+| 设置音量           | 是               | ?   | 是                 | 是               |
+| 信号源选择         | 是               | ?   | 是                 | 否               |
+| 信号源检测         | 是               | ?   | 否                 | 否               |
+| 频道选择           | 是               | ?   | 是                 | 是               |
+| 频道检测           | 是               | ?   | 是                 | 否               |
+| 收藏频道           | 否               | ?   | 是                 | 是               |
+| 应用选择           | 否               | ?   | 是                 | 否               |
+| 应用检测           | 否               | ?   | 是                 | 否               |
+| 浏览 URL           | 否               | 否  | 否                 | 否               |
+| 发送按键           | 否               | 否  | 否                 | 是               |
+| Ambilight 控制     | 是               | ?   | 是                 | ?                |
+| Ambilight 样式     | 否               | ?   | 是                 | 是               |
+| Ambilight 测量     | 否               | 否  | 否                 | 否               |
 
+### 打开设备
 
-### 开启设备
-
-Philips 电视并不总是支持通过 API 开机。您可以通过红外发射器开机，或者在某些型号上使用局域网唤醒 (WOL)。为了从实体触发此命令，集成暴露了一个 `设备触发器`，可以设置为当 `media_player` 被要求开机时执行。
+Philips TV 并不总是支持通过 API 开机。您可以通过红外（IR）发射器开机，某些型号也可以使用 Wake On LAN（WOL）开机。为了从实体触发此命令，该集成提供了一个 `device trigger`（设备触发器），可以将其设置为在 `media_player` 被要求开机时执行。
 
 ### 遥控器
 
-集成提供了一个遥控器实体，用于直接向电视发送遥控按键。以下命令列表可用于 `remote.send_command` 动作。
+该集成提供了一个遥控器实体，用于直接向电视发送遥控按键。以下命令列表可用于 `remote.send_command` 动作。
 
-| Command          | Comment                                   |
+| 命令             | 备注                                      |
 | ---------------- | ----------------------------------------- |
 | Standby          |                                           |
 | CursorUp         |                                           |
@@ -102,7 +115,7 @@ Philips 电视并不总是支持通过 API 开机。您可以通过红外发射�
 | YellowColour     |                                           |
 | BlueColour       |                                           |
 | Play             |                                           |
-| PlayPause        | Mapped to same as Play on Android devices |
+| PlayPause        | 在 Android 设备上映射为与 Play 相同       |
 | Pause            |                                           |
 | FastForward      |                                           |
 | Stop             |                                           |
@@ -142,30 +155,29 @@ Philips 电视并不总是支持通过 API 开机。您可以通过红外发射�
 | Setup            |                                           |
 | WhiteColour      |                                           |
 | PowerOn          |                                           |
-| PowerOff         | Mapped to same as Standby on Android      |
+| PowerOff         | 在 Android 上映射为与 Standby 相同        |
 | Online           |                                           |
 | SmartTV          |                                           |
 | PhilipsMenu      |                                           |
 
 ### Ambilight
 
-集成暴露一个灯光实体来控制电视上 ambilight 的模式。它允许设置固定的背景颜色或将电视切换到电视支持的某种休闲模式。
+该集成提供了一个灯光实体，用于控制电视上 Ambilight 的模式。它允许设置固定的背景颜色，或将电视切换到电视支持的某种休闲模式之一。
 
-当灯光实体打开时，它正在控制 ambilight，当它关闭时，电视以其标准的基于视频的方式控制 ambilight。
+当灯光实体开启时，它控制 Ambilight；当它关闭时，电视以其标准的基于视频的方式控制 Ambilight。
 
 限制：
- - 集成不暴露当前 ambilight 测量值，因为这会使 Home Assistant 中的事件总线过载。
+ - 该集成不公开当前 Ambilight 的测量值，因为这会使 Home Assistant 的事件总线过载。
  - 不支持控制电视的标准（非专家）样式。
 
 #### Ambilight+Hue
 
-某些电视允许您将处理后的 ambilight 颜色数据同步到您的 Philips Hue 网桥。这将使您的 Hue 灯与电视 ambilight 同步，无需购买 Hue Play HDMI Sync Box。
-当您的电视支持此功能时，集成会暴露一个"Ambilight+Hue"开关实体，使您能够切换此功能。
+某些电视允许您将处理后的 Ambilight 颜色数据同步到您的 Philips Hue bridge。这可以让您的 Hue 灯光与电视的 Ambilight 同步，而无需购买 Hue Play HDMI Sync Box。
+当您的电视支持此功能时，该集成会公开一个“Ambilight+Hue”开关实体，使您能够切换此功能。
 
+## 二进制传感器
 
-## Binary sensor
-
-某些较新的操作系统版本通过 API 支持实时电视录制功能。
+一些较新的 OS 版本支持通过 API 进行直播电视录制功能。
 对于这些电视，此集成支持两个实体：
 
 - 有新录制可用

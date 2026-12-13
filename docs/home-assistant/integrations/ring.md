@@ -1,23 +1,17 @@
 ---
 title: Ring
-description: 'Ring 集成允许您在 Home Assistant 中控制 Ring.com(https://ring.com/) 门铃、Stick Up Cam、Chime 和对讲设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Camera
-  - Doorbell
-  - Event
-  - Light
-  - Number
-  - Sensor
-  - Switch
 ha_release: 0.42
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: ring
-ha_dhcp: true
+ha_integration_type: hub
+ha_category:
+  - Doorbells & intercoms
+  - Cameras
+ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @sdb9696
 ha_platforms:
-  - binary_sensor
   - button
   - camera
   - diagnostics
@@ -27,183 +21,195 @@ ha_platforms:
   - sensor
   - siren
   - switch
-ha_integration_type: hub
-ha_codeowners:
-  - '@sdb9696'
-ha_quality_scale: bronze
+description: 将 Ring.com 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Ring
 
-**Ring** 集成允许您在 Home Assistant 中控制 [Ring.com](https://ring.com/) 门铃、Stick Up Cam、Chime 和对讲设备。
+**Ring** 集成 集成允许您在 Home Assistant 中控制您的 [Ring.com](https://ring.com/) 门铃、摄像头、门铃提示器和可视对讲设备。
 
-## 集成用途
+## 您可以用这个集成做什么
 
-Ring 集成可以完成很多事情，例如根据日程或事件开关设备、查看摄像头实时画面，以及手动或通过自动化控制设备配置。
+Ring 集成让您可以做很多事情，例如根据日程或事件开关设备、查看实时摄像头画面，以及手动或通过自动化控制设备配置。
 
-## 先决条件
+## 前提条件
 
-您需要先通过 Ring 应用完成新购设备的初始化，这要求您在 [Ring.com](https://ring.com/) 或官方应用中创建 Ring 账户。
-之后，您将使用 Ring 账户凭据在 Home Assistant 中登录 Ring 云服务。
+您需要通过 Ring 应用程序配置您新购买的设备，这需要在 [Ring.com](https://ring.com/) 或通过官方应用程序创建一个 Ring 账户。
+之后，您将使用您的 Ring 账户凭据登录 Home Assistant 中的 Ring 云端。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Ring hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Username:
-  description: |
-    Your Ring account username.
-Password:
-  description: |
-    Your Ring account password.
-2fa:
-  description: |
-    Account verification code via the method selected in your Ring account settings.
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ring)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ring) 按钮。
+
+- 搜索 **Ring** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Username`**：您的 Ring 账户用户名。
+- **`Password`**：您的 Ring 账户密码。
+- **`2fa`**：通过您 Ring 账户设置中所选方式获取的账户验证码。
 
 ## 支持的设备
 
-目前在 Home Assistant 中支持以下设备类型：
+Home Assistant 目前支持以下设备类型：
 
-- **Doorbells**: Doorbell, Doorbell 2, Doorbell 3, Doorbell 3 Plus, Doorbell 4, Doorbell Pro, Doorbell Pro 2, Doorbell Elite, Doorbell Wired, Battery Doorbell, Doorbell (2nd Gen), Peephole Cam
-- **Stickup cams**: Floodlight Cam, Floodlight Cam Pro, Floodlight Cam Plus, Indoor Cam, Indoor Cam (2nd Gen), Spotlight Cam Battery, Spotlight Cam Wired, Spotlight Cam Plus, Spotlight Cam Pro, Stick Up Cam, Stick Up Battery, Stick Up Wired, Stick Up Cam (3rd Gen)
-- **Chimes**: Chime, Chime Pro
-- **Intercoms**: Intercom
-
+- **门铃**：Doorbell、Doorbell 2、Doorbell 3、Doorbell 3 Plus、Doorbell 4、Doorbell Pro、Doorbell Pro 2、Doorbell Elite、Doorbell Wired、Battery Doorbell、Doorbell (2nd Gen)、Peephole Cam
+- **摄像头**：Floodlight Cam、Floodlight Cam Pro、Floodlight Cam Plus、Indoor Cam、Indoor Cam (2nd Gen)、Spotlight Cam Battery、Spotlight Cam Wired、Spotlight Cam Plus、Spotlight Cam Pro、Stick Up Cam、Stick Up Battery、Stick Up Wired、Stick Up Cam (3rd Gen)
+- **门铃提示器**：Chime、Chime Pro
+- **可视对讲**：Intercom
 
 ## 支持的功能
 
 ### 二进制传感器
 
-当发生移动侦测、门铃响起或对讲解锁事件时，二进制传感器会在开和关之间切换。
+当发生移动、门铃响铃和可视对讲解锁事件时，二进制传感器会关闭和开启。
 
-二进制传感器正在被 event 实体替代，您应在 2025.4.0 版本前将相关自动化迁移到 event 实体。
+二进制传感器正在被事件实体取代，您应在 2025.4.0 版本之前将所有自动化迁移到事件实体。
 
 ### 按钮
 
-启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以使用按钮平台。目前支持通过对讲开门。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用按钮平台。目前，它支持通过可视对讲开门。
 
 ### 摄像头
 
-启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以使用摄像头平台。
-目前支持门铃和 Stick Up 摄像头。
-会提供两个摄像头实体：`live_view` 和 `last_recording`。
-`last_recording` 默认禁用。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用摄像头平台。
+目前，它支持门铃和摄像头。
+提供两个摄像头实体：`live_view` 和 `last_recording`。
+`last_recording` 默认处于禁用状态。
 
 :::important
-请注意，从 `last_recording` 摄像头下载和播放 Ring 视频需要 Ring Protect 套餐。
-
+从 `last_recording` 摄像头下载和播放 Ring 视频需要 Ring Protect 套餐。
 :::
+
+#### 双向音频
+
+如果您的 Ring 门铃或摄像头在 Ring 应用中支持双向通话，您可以在 Home Assistant 中通过实时查看摄像头实体进行通话。具体步骤请参阅[通过摄像头通话](/home-assistant/integrations/camera/#talking-through-a-camera)。
+
+双向音频有以下要求：
+
+- 在 [![Open **Settings** > **System** > **Labs** in your Home Assistant instance.](https://my.home-assistant.io/badges/labs.svg)](https://my.home-assistant.io/redirect/labs/) 中启用了**双向音频**预览功能。更多信息请参阅 [Home Assistant Labs](/home-assistant/integrations/labs/)。
+- 您使用的是 `live_view` 摄像头实体。`last_recording` 摄像头实体不支持双向音频。
+- Home Assistant 需通过 HTTPS 打开，因为浏览器只允许通过安全连接访问麦克风。iPhone 或 iPad 上的 Home Assistant 应用（2026.10.3 或更高版本）以及 Android 上的应用（2026.12.1 或更高版本）也支持通过 HTTP 进行双向音频。
+
 ### 事件
 
-event 实体会捕获门铃响铃、移动警报和对讲解锁等事件。
+事件实体捕获诸如门铃响铃、移动警报和可视对讲解锁等事件。
 
 ### 传感器
 
-启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以使用传感器平台。目前支持电池电量和 Wi-Fi 信号。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用传感器平台。目前，它支持已订阅视频设备的电池电量、Wi-Fi 信号和最近录制时间戳。
 
-音量传感器正在被 number 实体替代，后者允许直接设置音量。您应在 2025.4.0 版本前将使用音量传感器的自动化迁移到 number 实体。
+`last_recording` 时间戳传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。启用后，它会显示 Ring 创建最新可用录制的时间。在 Home Assistant 获取录制历史之前，其状态为 `unknown`。
 
-### 警笛
+音量传感器正在被数字实体取代，后者允许设置音量。您应在 2025.4.0 版本之前将所有使用音量传感器的自动化迁移到数字实体。
 
-- 为每个支持警笛的摄像头添加一个 siren 实体。请注意，警笛只会开启 30 秒，随后自动关闭。
-- 为 chime 添加一个 siren 实体以播放测试声音。
+### 警报器
+
+- 为每个支持警报器的摄像头添加一个警报器实体。注意，警报器只会开启 30 秒，然后自动关闭。
+- 为门铃提示器添加一个警报器实体，用于播放测试声音。
 
 ### 开关
 
-启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以使用开关平台。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用开关平台。
 
-- Motion detection - 为摄像头开启或关闭移动侦测。
-- In-home chime - 开关连接到 Ring 门铃的机械或数字门铃铃声。
+- 移动侦测 - 开启和关闭摄像头的移动侦测。
+- 家内门铃提示 - 开启和关闭连接到 Ring 门铃的机械或数字门铃提示器。
 
-### 灯光
+### 灯
 
-启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以使用灯光平台。对于每个支持灯光的摄像头（例如泛光灯摄像头），都会添加一个灯光实体。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用灯平台。这将为每个支持灯的摄像头（例如泛光灯）添加一个灯。
 
-### 数值实体
+### 数字
 
-启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以使用 number 平台。
-目前支持显示和设置门铃/chime 铃声音量、对讲语音音量和对讲麦克风音量。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用数字平台。
+目前，它支持显示和设置门铃/门铃提示器响铃音量、可视对讲语音音量和可视对讲麦克风音量。
 
 ## 数据更新
 
-Ring 云 API 每 60 秒会被 polled 一次以获取数据更新。当您通过 Home Assistant 做出更改时（例如开启移动侦测），设备状态会立即更新，而无需等待下一次 poll。
-Ring 集成不会在本地直接连接设备，所有通信都通过云端进行。
+Ring 云端 API 每 60 秒轮询一次以获取数据更新。当您通过 Home Assistant 进行更改（例如开启移动侦测）时，设备的状态会立即更新，而无需等待下一次轮询。
+Ring 集成不会本地连接设备，所有通信都通过云端进行。
 
 ## 已知限制
 
-### 双向音频
+### 最近录制
 
-目前不支持在摄像头实时画面中使用双向音频。
-
-### 最后录像
-
-要查看最后录像实体，您需要拥有 Ring 订阅。
+要查看最近录制实体，您需要 Ring 订阅。
 
 ### 多重警报
 
-某些设备型号会为一次门铃响铃事件发送两条警报。
-未来版本中，此集成将为此提供解决方案。
+某些设备型号会为单次门铃响铃事件发送两个警报。
+该集成将在未来版本中为此提供解决方案。
 
 ## 故障排除
 
 ### 实时事件稳定性
 
-Home Assistant 需要能够向外连接 TCP 5228 端口，才能接入 Ring 的实时事件服务。
-请确保您的防火墙和网络配置允许该连接。
+Home Assistant 需要出站 TCP 访问端口 5228 才能连接到 Ring 的实时事件服务。
+请确保您的防火墙和网络配置允许此连接。
 
-如果实时事件无法正常工作，请按以下步骤排查。
+如果实时事件无法正常工作，请按照以下步骤操作。
 
 #### 步骤 1
 
-Ring 警报问题可能是由于您的 Ring 账户中已认证设备过多导致的。在 2023.12.0 之前的版本中，Home Assistant 的 Ring 集成每次重启都会在 [ring.com](https://account.ring.com/account/control-center/authorized-devices) 的 `Control Center` 里 `Authorized Client Devices` 中注册一个新条目。
+Ring 警报的问题可能是由于您的 Ring 账户上经过身份验证的设备过多。在 2023.12.0 版本之前，Home Assistant Ring 集成在每次重启时都会在 [ring.com](https://account.ring.com/account/control-center/authorized-devices) 的 `Control Center` 中的 `Authorized Client Devices` 注册一个新条目。
 
 :::important
 清理设备时：
 
-1. 仅删除以 `ring-doorbell:HomeAssistant` 或 `Python` 开头的条目。
-2. 不要删除您的手机或其他 Ring 应用对应的条目。
-3. 如果设备太多无法逐个删除，可以使用 **Remove all devices** 选项，但之后您需要重新授权所有设备。
-
-
+1. 只删除以 `ring-doorbell:HomeAssistant` 或 `Python` 开头的条目。
+2. 请勿删除您的手机或其他 Ring 应用的条目。
+3. 如果设备太多而无法逐个删除，您可以使用**Remove all devices**选项，但之后您需要重新授权所有设备。
 :::
+
 #### 步骤 2
 
-如果完成步骤 1 后问题仍然存在，请尝试为 Home Assistant Ring 集成实例生成一个新的唯一 ID。
-为此，请在该集成条目上点击三点 `[mdi:dots-vertical]` 菜单，并选择 **Reconfigure**。
-在按照步骤 1 清理多余的 `Authorized Client Devices` 之前，不要执行此步骤，否则只会使重新配置后的条目失效。
+如果在步骤 1 之后您仍然遇到问题，请尝试为 Home Assistant Ring 集成实例生成一个新的唯一 ID。
+为此，请在集成条目上选择三个点 [mdi:dots-vertical] 菜单，然后选择**重新配置**选项。
+在按照步骤 1 清除所有多余的 `Authorized Client Devices` 之前，请不要尝试此步骤，否则它只会使重新配置的条目失效。
 
 #### 步骤 3
 
-如果完成步骤 1 和 2 后警报仍然无效，请尝试切换 Motion Warning 设置：
+如果在步骤 1 和 2 之后警报仍然无法正常工作，请尝试切换移动警告设置：
 
-1. 前往 [ring.com](https://ring.com) 并登录。
+1. 访问 [ring.com](https://ring.com) 并登录。
 2. 选择您的设备。
-3. 进入 **Device Settings**。
-4. 找到 **Motion Warning** 开关。
+3. 导航到**Device Settings**。
+4. 找到**Motion Warning**开关。
 5. 将其关闭并等待 30 秒。
-6. 再重新打开。
+6. 重新将其开启。
 
-这一方法已成功帮助许多用户恢复警报功能。
+这已成功为许多用户恢复了警报。
 
 ## 示例
 
-### 自动化思路
+### 自动化创意
 
-- 离家时（通过地理围栏）为室内摄像头开启移动侦测，回家时关闭。
-- 当门铃响起时，在某个设备上开始播放实时画面。
-- 当您在花园里时，提高数字 chime 的音量。
+- 当您离开家时（通过地理围栏）开启室内摄像头的移动侦测，回家时关闭。
+- 当门铃响铃时在设备上启动实时画面。
+- 当您在花园里时调高数字门铃提示器的音量。
 
-### 设置门铃提醒
+### 设置门铃警报
 
-您可以在 Home Assistant UI 中设置自动化。
+您可以在 Home Assistant 用户界面中设置自动化。
 
-1. 在 **Entity triggers** 下找到正确的 **event** 实体。
-2. 在 **From** 中选择 **Any state (ignoring attribute changes)**。
-3. 然后在 **Notifications** 下添加 **Send notification** 操作。
+1. 在**实体触发器**下找到正确的**事件**实体。
+2. 对于**从**，选择**任意状态（忽略属性变化）**设置。
+3. 然后在**通知**下添加一个**发送通知**动作。
 
-这样会生成类似如下的 YAML：
+这将产生类似于以下内容的 yaml：
 
 ```yaml
 alias: Doorbell alerts
@@ -223,18 +229,17 @@ actions:
 mode: single
 ```
 
-### 保存 Ring Door Bell 捕获的视频
+### 保存 Ring 门铃捕获的视频
 
-您可以结合使用 [downloader](/home-assistant/integrations/downloader) 与 [automation](/home-assistant/integrations/automation) 或 [python_script](/home-assistant/integrations/python_script)，将 Ring Door Bell 捕获的最新视频保存到本地。
-首先，在配置中启用 [downloader](/home-assistant/integrations/downloader) 集成，将以下内容添加到 `configuration.yaml`。
+您可以使用 [downloader](/home-assistant/integrations/downloader) 以及 [automation](/home-assistant/docs/automation) 或 [python_script](/home-assistant/integrations/python_script) 在本地保存 Ring 门铃捕获的最新视频。
+首先，通过将以下内容添加到您的 `configuration.yaml` 中，在您的配置中启用 [downloader](/home-assistant/integrations/downloader) 集成。
 
 ```yaml
 downloader:
   download_dir: downloads
 ```
 
-然后，您可以结合自己系统中的实体使用以下自动化，它会将视频文件保存到 `<config>/downloads/<camera_name>/<camera_name>.mp4`：
-
+然后，您可以使用以下自动化（使用您系统中的实体），它将视频文件保存在 `<config>/downloads/<camera_name>/<camera_name>.mp4` 下：
 
 ```yaml
 automation:
@@ -257,9 +262,7 @@ automation:
       filename: "{{state_attr('camera.front_door_last_recording', 'friendly_name')}}.mp4"
 ```
 
-
-您可以根据需要调整子目录和文件名。例如，可以为下载文件加入日期、时间和扩展名：
-
+您可以考虑对子目录和文件名进行一些修改以满足您的需求。例如，您可以为下载的文件添加日期、时间和扩展名：
 
 ```yaml
     data:
@@ -268,16 +271,15 @@ automation:
       filename: "{{ now().strftime('%Y-%m-%d-at-%H-%M-%S') }}.mp4"
 ```
 
+上述修改会将视频文件保存在 `<config>/downloads/<camera_name>/YYYY-MM/YYYY-MM-DD-at-HH-MM-SS.mp4` 下。您可以根据您的本地化格式更改日期。
 
-上述修改会将视频保存到 `<config>/downloads/<camera_name>/YYYY-MM/YYYY-MM-DD-at-HH-MM-SS.mp4`。您可以根据本地化格式调整日期格式。
-
-如果您想使用 `python_script`，请先在 "`configuration.yaml`" 文件中启用它：
+如果您想使用 `python_script`，请先在您的 `configuration.yaml` 文件中启用它：
 
 ```yaml
 python_script:
 ```
 
-之后，您可以使用以下 `python_script` 来保存视频文件：
+然后，您可以使用以下 `python_script` 保存视频文件：
 
 ```python
 # obtain ring doorbell camera object
@@ -297,12 +299,22 @@ data = {
 hass.services.call("downloader", "download_file", data)
 ```
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准删除流程，无需额外步骤。
+此集成遵循标准集成移除流程。无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

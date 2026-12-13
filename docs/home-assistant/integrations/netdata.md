@@ -1,39 +1,36 @@
 ---
 title: Netdata
-description: 'The Netdata integration allows you to display information collected by Netdata(https://www.netdata.cloud/). 本页属于 Home Assistant 中文文档。'
-
-ha_category:
-  - System monitor
 ha_release: 0.35
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@fabaff'
 ha_domain: netdata
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Monitoring
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_codeowners:
+  - @fabaff
+ha_platforms:
+  - sensor
+description: 将 Netdata 集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Netdata
 
-The **Netdata** integration allows you to display information collected by [Netdata](https://www.netdata.cloud/).
+**Netdata** 集成 集成允许您显示由 [Netdata](https://www.netdata.cloud/) 收集的信息。
 
-## Prerequisites
+## 前提条件
 
-正在运行的 Netdata 实例，可从 Home Assistant 实例访问。有关设置 Netdata 的更多信息，请[查看他们的文档](https://learn.netdata.cloud/docs/)。
+需要一个正在运行的 Netdata 实例，并且可以从您的 Home Assistant 实例访问它。有关设置 Netdata 的更多信息，请[查看其文档](https://learn.netdata.cloud/docs/)。
 
-## Setup
+## 设置
 
-获取配置传感器的详细信息有点棘手，因为 Netdata 对所需的“element:”值使用不同的名称。要获取“data_group:”的值，请使用 Netdata 的 Web 界面。 “1.”标记“data_group:”的名称。 “2.”是在 Home Assistant 中显示的元素的名称。显示的名称可能与可用指标的名称不同。
+获取配置传感器所需的详细信息有点棘手，因为 Netdata 对所需的 `element:` 值使用了不同的名称。要获取 `data_group:` 的值，请使用 Netdata 的网页界面。`1.` 标记的是 `data_group:` 的名称。`2.` 是要在 Home Assistant 中显示的元素名称。显示的名称可能与指标可用的名称不同。
 
-<p 类='img'>
+<p class='img'>
   <img src='/home-assistant/images/integrations/netdata/details.png' />
 </p>
 
-要检查“element:”名称是否与 Netdata 前端中的名称匹配，请将“curl”与 Netdata 实例的 IP 地址、其端口和“data_group”一起使用：
+要检查 `element:` 名称是否与 Netdata 前端中的名称匹配，请使用 `curl` 并带上您的 Netdata 实例的 IP 地址、端口以及 `data_group`：
 
 ```bash
 $ curl -X GET "http://[Netdata_Instance]:19999/api/v1/data?chart=[data_group]&points=2&options=jsonwrap"
@@ -47,10 +44,10 @@ $ curl -X GET "http://[Netdata_Instance]:19999/api/v1/data?chart=[data_group]&po
 [...]
 ```
 
-- `dimension_names`：前端显示的名称。
-- `dimension_ids`：用于`element`的名称。
+- `dimension_names`：前端中显示的名称。
+- `dimension_ids`：用于 `element` 的名称。
 
-或者，您可以在浏览器中浏览到内置的 Netdata API“http://[Netdata_Instance]:19999/api/v1/allmetrics?format=json”，然后搜索 Netdata 前端中标识的“data_group”。在下面的示例 JSON 中，数据组是“system.load”。
+或者，您也可以在浏览器中访问内置的 Netdata API `http://[Netdata_Instance]:19999/api/v1/allmetrics?format=json`，并搜索在 Netdata 前端中识别出的 `data_group`。在下面的 JSON 示例中，数据组是 "system.load"。
 
 ```json
 	"system.load": {
@@ -75,18 +72,18 @@ $ curl -X GET "http://[Netdata_Instance]:19999/api/v1/data?chart=[data_group]&po
 	},
 ```
 
-Once the `data_group` "system.load" and the `element` "load15" have been identified from the JSON it can be configured in your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. The integration is shown on the integrations page under [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/). Its entities are listed on the integration card itself and on the [**Entities**](https://my.home-assistant.io/redirect/entities/) tab.
+一旦从 JSON 中识别出 `data_group` "system.load" 和 `element` "load15"，就可以在您的 `configuration.yaml` 文件中进行配置了。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
-## Configuration
+## 配置
 
-Add the following to your `configuration.yaml`.
+将以下内容添加到您的 `configuration.yaml` 中。
 
 ```yaml
 # Example configuration.yaml entry
 sensor:
   - platform: netdata
-    resources:    
+    resources:
       load:
         data_group: system.load
         element: load15
@@ -94,51 +91,51 @@ sensor:
 
 ```yaml
 host:
-  description: The IP address or hostname of your Netdata instance.
+  description: Netdata 实例的 IP 地址或主机名。
   required: false
   type: string
   default: localhost
 port:
-  description: The port that the Netdata instance is running on.
+  description: Netdata 实例运行的端口。
   required: false
   type: integer
   default: 19999
 name:
-  description: Name of the monitored Netdata instance.
+  description: 被监控的 Netdata 实例的名称。
   required: false
   type: string
   default: Netdata
 resources:
-  description: List of details to monitor.
+  description: 要监控的详细信息列表。
   required: true
   type: map
   keys:
     name:
-      description: Name to use for the sensor in the frontend.
+      description: 在前端中用于该传感器的名称。
       required: true
       type: string
       keys:
         data_group:
-          description: "Name of the data group to monitor, e.g., `system.cpu`."
+          description: "要监控的数据组的名称，例如 `system.cpu`。"
           required: true
           type: string
         element:
-          description: The element of the group to monitor.
+          description: 要监控的组中的元素。
           required: true
           type: string
         icon:
-          description: Icon to use for the sensor.
+          description: 传感器使用的图标。
           required: false
           type: icon
           default: "mdi:desktop-classic"
         invert:
-          description: Invert the sensor values.
+          description: 反转传感器的值。
           required: false
           type: boolean
           default: false
 ```
 
-### Full example
+### 完整示例
 
 ```yaml
 # Example configuration.yaml entry
@@ -147,9 +144,9 @@ sensor:
     host: "192.168.1.2"
     port: "19999"
     name: SomeHostName
-    resources: 
+    resources:
       system_load:
-        data_group: system.load 
+        data_group: system.load
         element: load15
       core0_freq:
         data_group: "cpu.cpufreq"

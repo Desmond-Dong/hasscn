@@ -1,86 +1,166 @@
 ---
 title: Apple iCloud
-description: 'Apple iCloud 集成允许您使用 iCloud(https://www.icloud.com/) 服务检测存在。iCloud 允许用户在 iOS 设备上跟踪其位置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_release: 0.10
+ha_domain: icloud
+ha_integration_type: hub
 ha_category:
-  - Presence detection
-  - Sensor
+  - Phones & companion apps
+  - Calendars & to-dos
+  - Documents & photos
 ha_iot_class: Cloud Polling
-ha_release: '0.10'
 ha_config_flow: true
 ha_codeowners:
-  - '@Quentame'
-  - '@nzapponi'
-ha_domain: icloud
+  - @Quentame
+  - @nzapponi
+  - @timlaing
 ha_platforms:
+  - binary_sensor
+  - button
+  - calendar
   - device_tracker
+  - diagnostics
   - sensor
-ha_integration_type: hub
+  - todo
+description: 有关如何在 Home Assistant 中使用 iCloud 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Apple iCloud
 
-**Apple iCloud** 集成允许您使用 [iCloud](https://www.icloud.com/) 服务检测存在。iCloud 允许用户在 iOS 设备上跟踪其位置。
+**Apple iCloud** 集成 集成允许您通过 [iCloud](https://www.icloud.com/) 服务检测是否在家。iCloud 允许用户在 iOS 设备上追踪自己的位置。
 
 目前 Home Assistant 支持以下平台：
 
-- [设备跟踪器](#设备跟踪器)
-- [传感器](#传感器)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [日历](#calendar)
+- [设备追踪器](#device-tracker)
+- [传感器](#sensor)
+- [待办事项列表](#to-do-list)
 
-它要求您的设备已注册 [查找](https://www.apple.com/icloud/find-my/) 服务。
+它要求您的设备已在 [Find My](https://www.apple.com/icloud/find-my/) 服务中注册。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Apple iCloud hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=icloud)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=icloud) 按钮。
+
+- 搜索 **Apple iCloud** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::warning
-如果集成配置不当，您可能会收到来自 Apple 的重复电子邮件和通知，说明有人已登录您的账户。如果发生这种情况，请在 iOS 设备上选择 `不允许`，并在提示时重新配置集成凭据。
+如果集成配置不当，您可能会收到 Apple 反复发来的电子邮件和通知，提示有人登录了您的账户。如果发生这种情况，请在您的 iOS 设备上选择 `Don't Allow`，并在收到提示时重新配置集成凭据。
 
-对于通知，按"允许"，然后"确定"。
-
+对于通知，请按“允许”，然后按“好”。
 :::
-为了防止过度耗电，对每个设备使用动态间隔，而不是对链接到一个账户的所有设备使用固定间隔。动态间隔基于设备的当前区域、到家的距离和设备的电池电量。
+
+为防止电池过度消耗，系统会为每台设备使用动态间隔，而不是为同一账户关联的所有设备使用固定间隔。动态间隔基于设备当前所在的地理位置区域（zone）、与家的距离以及设备的电池电量。
+
+如果您从 Apple 账户中移除某台设备，或者 Apple 不再列出该设备，Home Assistant 会在账户下次更新时自动移除该设备及其所有实体。如果该设备之后再次被列出，它会以之前的区域、名称、标签和实体设置恢复。
 
 ## 双重认证
 
-:::important
-您需要使用[应用专用密码](https://support.apple.com/102654)来设置此集成。
+设置集成时请使用您的常规 Apple 账户密码。如果 Apple 要求双重认证（two-factor authentication），Home Assistant 会要求您输入在您某台受信任的 Apple 设备上显示的、或发送到您受信任电话号码的六位验证码。
 
-:::
-## 故障排除
+如果您没有收到验证码，请在验证步骤中选择**请求新的验证码**，让 Apple 再发送一个验证码。
 
-删除集成的配置（很可能在 `/config/.storage/icloud` 中），然后重试。
+## 故障排查
+
+删除集成的配置（最有可能位于 `/config/.storage/icloud`），然后重试。
+
+## 配置选项
+
+该集成提供以下配置选项：
+
+- **`Include completed reminders`**：同时获取已完成的提醒和未完成的提醒。默认为 `false`。
 
 ## 平台
 
-### 设备跟踪器
+### 二进制传感器
 
-iCloud 集成将跟踪您的 iCloud 账户上的可用设备。
+iCloud 集成为您 Apple 账户上的每台设备添加以下二进制传感器。某些二进制传感器只有在设备支持时才会添加。
+
+- **在线**：设备当前是否可以联系到。
+- **丢失模式**：丢失模式是否已开启。
+- **低电量模式**：低电量模式是否已开启。
+- **激活锁**：激活锁是否已开启。
+- **定位服务**：定位服务是否已开启。
+- **位置当前**：当 Apple 将最后已知位置标记为过时时显示**问题**，否则显示**正常**。仅为报告位置的设备添加。
+- **位置精确**：当 Apple 将最后已知位置标记为不精确时显示**问题**，否则显示**正常**。仅为报告位置的设备添加。
+- **正在抹除**：设备当前是否正在执行抹除操作。
+- **远程锁定**：Apple 是否已接受尚未应用到设备上的远程锁定请求。
+- **正在定位**：设备当前是否正在被定位。该集成在每次更新时都会向 Apple 请求位置，因此该实体大部分时间处于开启状态，并且[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+
+### 按钮
+
+iCloud 集成为每台可以播放声音的设备添加一个按钮。
+
+- **播放声音**：在设备上播放“查找设备”的声音，有助于找到放错位置的设备。即使设备被设置为**静音**或**勿扰模式**，设备也会响铃。
+
+### 日历
+
+iCloud 集成为您的每个 iCloud 日历添加一个日历实体，显示正在进行的事件或下一个即将开始的事件。日历为只读，因此无法从 Home Assistant 创建或编辑事件。
+
+### 设备追踪器
+
+iCloud 集成将追踪您 iCloud 账户上的可用设备。
 
 ### 传感器
 
-iCloud 集成将为您的 iCloud 账户上可用的每个 iCloud 设备添加电池传感器。
+iCloud 集成为您 Apple 账户上的每台设备添加以下传感器。某些传感器只有在设备支持时才会添加。
 
-## 动作
+- **电池**：设备的电池电量。
+- **电池状态**：电池是正在充电、已充满还是未充电。
+- **状态**：Apple 报告的设备状态，例如在线、离线或待定。
+- **所有者**：设备所属的家庭成员，如果您未通过家庭共享设置集成，则为 Apple 账户的所有者。
+- **最后定位时间**：设备最后一次被定位的时间。
+- **位置类型**：位置的确定方式，例如 GPS、Wi-Fi 或蜂窝网络。
+- **位置精度**：位置的精确程度，单位为米。
+- **海拔**：位置的海拔高度，单位为米。
+- **楼层**：位置的楼层，仅当 Apple 报告时才有。
+- **最后锁定时间**：设备最后一次被锁定的时间。
+- **最后丢失时间**：设备最后一次被置于丢失模式的时间。
+- **最后抹除时间**：设备最后一次被抹除的时间。
 
-有 4 个可用动作：
+位置传感器仅为报告位置的设备添加，而锁定、丢失模式和抹除传感器仅为支持相应功能的设备添加。**楼层**、**最后锁定时间**、**最后丢失时间**和**最后抹除时间**实体默认禁用。
 
-### 动作：更新
+### 待办事项列表
 
-`icloud.update` 动作请求更新某个 iDevice 或链接到 iCloud 账户的所有设备。该请求将导致新的 Home Assistant [state_changed](/home-assistant/docs/configuration/events/#event-state_changed) 事件描述当前 iPhone 位置。它可以在需要手动位置更新时用于自动化中，例如，当门打开时检查是否有人在家。
+iCloud 集成为您的每个 Apple 提醒事项列表添加一个待办事项列表实体。您可以添加、编辑、完成和删除提醒，包括其截止日期和备注。更改会同步回您的 Apple 设备。默认情况下，仅获取未完成的提醒。要同时获取已完成的提醒，请在[配置选项](#configuration-options)中启用**Include completed reminders**。
 
-### 动作：播放声音
+提醒分组包含的是其他列表而非提醒，因此它们不会显示为待办事项列表。Home Assistant 的待办事项列表是扁平的，因此子任务会显示为普通项目，而不是嵌套在父任务之下。它们会直接列在所属提醒的下方，就像您在 Apple 设备上的“提醒事项”中看到的那样。
 
-`icloud.play_sound` 动作在您的 iDevice 上播放丢失的 iPhone 声音。即使您处于"静音"或"勿扰"模式，它仍会响铃。
+:::note
+如果您开启了[高级数据保护](https://support.apple.com/en-us/102651)，您的提醒事项将进行端到端加密，Home Assistant 暂时无法读取它们。这些提醒事项不会包含在待办事项列表中，因此列表在 Home Assistant 中可能看起来比在您的 Apple 设备上要短。
+:::
 
-| 数据属性    | 可选 | 描述                                             |
-|---------------------------|----------|---------------------------------------------------------|
-| `account`                 |       否 | iCloud 账户的电子邮件地址                    |
-| `device_name`             |       否 | 友好的设备名称，如 Bob 的 iPhone            |
+## 动作列表
 
-### 动作：显示消息
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-`icloud.display_message` 动作在您的 iDevice 上显示消息。它也可以让您的设备响铃。
+## 媒体源
 
-### 动作：丢失设备
+iCloud 相册和共享相簿流会显示在媒体浏览器中的“媒体” > “iCloud”下。这里会显示已配置的 iCloud 账户列表，选择账户后可以选择“相册”或“共享相簿流”。选择后会显示可用的照片相册列表，再选择相册即可显示该相册的当前内容。
 
-`icloud.lost_device` 动作将您的 iDevice 置于"丢失"模式（仅限兼容设备）。您必须提供带有后缀[国家代码](https://en.wikipedia.org/wiki/List_of_country_calling_codes)的电话号码和一条消息。
+## 诊断
+
+该集成提供[诊断](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)功能以帮助排查问题。有两种下载：
+
+- 集成下载包含账户信息以及 Apple 为每台设备报告的数据。
+- 每个设备页面都有自己的下载，包含 Apple 为该设备报告的数据。对于 Apple 不再报告的设备，下载内容会回退为账户信息。
+
+您的用户名和密码、设备和个人标识符、位置坐标、家庭成员姓名，以及丢失模式的联系电话和消息都会被脱敏。设备名称会保留，以便您区分不同的下载内容。

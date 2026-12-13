@@ -20,16 +20,8 @@
     "link": "/docs/automation/action"
   },
   {
-    "label": "服务",
-    "link": "/docs/automation/services"
-  },
-  {
     "label": "模式",
     "link": "/docs/automation/modes"
-  },
-  {
-    "label": "模板",
-    "link": "/docs/automation/templating"
   },
   {
     "label": "使用蓝图",

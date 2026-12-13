@@ -1,26 +1,72 @@
 ---
-title: "MQTT 设备触发器"
-description: 'MQTT 设备触发器 集成使用 MQTT 消息负载来生成设备触发器事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Device automation
+title: MQTT 设备触发器
 ha_release: 0.106
-ha_iot_class: Configurable
+ha_iot_class: Local Push
 ha_domain: mqtt
+ha_integration_type: service
+ha_category:
+  - DIY & makers
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @emontnemery
+  - @jbouwh
+  - @bdraco
+ha_platforms:
+  - alarm_control_panel
+  - binary_sensor
+  - button
+  - camera
+  - climate
+  - cover
+  - date
+  - datetime
+  - device_tracker
+  - diagnostics
+  - event
+  - fan
+  - humidifier
+  - image
+  - infrared
+  - lawn_mower
+  - light
+  - lock
+  - notify
+  - number
+  - scene
+  - select
+  - sensor
+  - siren
+  - switch
+  - text
+  - time
+  - update
+  - vacuum
+  - valve
+  - water_heater
+description: 关于如何在 Home Assistant 中集成 MQTT 设备触发器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # MQTT 设备触发器
 
-**MQTT 设备触发器** 集成使用 MQTT 消息负载来生成设备触发器事件。
+**MQTT 设备触发器** 集成 使用 MQTT 消息负载来生成设备触发器事件。
 
-对于按钮、遥控器等设备，MQTT 设备触发器比 [binary sensor](/home-assistant/integrations/binary_sensor.mqtt/) 是更好的选择。
+对于按钮和遥控器而言，MQTT 设备触发器是比[二进制传感器](/home-assistant/integrations/binary_sensor.mqtt/)更好的选择。
 
 ## 配置
 
-MQTT 设备触发器仅支持通过 [MQTT discovery](/home-assistant/integrations/mqtt/#mqtt-discovery) 进行配置，不支持通过 `configuration.yaml` 手动设置。
-发现主题必须为：`<discovery_prefix>/device_automation/[<node_id>/]<object_id>/config`。请注意，每个唯一的发现主题只能定义一个触发器。同时还要注意，对于同一设备，`type` 和 `subtype` 的组合应保持唯一。
+MQTT device trigger 可以通过以下方式设置：
+
+- 通过[设备发现](/home-assistant/integrations/mqtt/#device-discovery-payload)，作为在设备的发现有效载荷中包含 `"platform": "{{ include.platform }}"`(`p`)的组件。
+- 通过[单个组件发现](/home-assistant/integrations/mqtt/#single-component-discovery-payload)，在发现主题 `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config` 上。
+
+以下配置变量适用于发现。设备信息的设置方式取决于配置方法。请参阅 [MQTT 设备配置](/home-assistant/integrations/mqtt/#mqtt-device-configuration)。
+
+不支持通过 `configuration.yaml` 手动设置。请注意，每个唯一的发现主题只能定义一个触发器。另请注意，`type` 和 `subtype` 的组合对于设备来说应当是唯一的。
 
 ```yaml
 automation_type:
-  description: 自动化类型，必须为 `trigger`。
+  description: 自动化类型，必须为 'trigger'。
   required: true
   type: string
 payload:
@@ -28,88 +74,40 @@ payload:
   required: false
   type: string
 platform:
-  description: 必须为 `device_automation`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload) 中允许且必填。
+  description: 必须为 `device_automation`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: 接收和发布消息时要使用的最大 QoS 级别。
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 topic:
-  description: 用于接收触发器事件的 MQTT 订阅主题。
+  description: 订阅以接收触发器事件的 MQTT 主题。
   required: true
   type: string
 type:
-  description: "触发器类型，例如 `button_short_press`。前端支持的条目包括：`button_short_press`、`button_short_release`、`button_long_press`、`button_long_release`、`button_double_press`、`button_triple_press`、`button_quadruple_press`、`button_quintuple_press`。如果设置为不受支持的值，将显示为 `subtype type`，例如当 `type` 为 `spammed` 且 `subtype` 为 `button_1` 时，会显示为 `button_1 spammed`"
+  description: "触发器的类型，例如 `button_short_press`。前端支持的条目：`button_short_press`、`button_short_release`、`button_long_press`、`button_long_release`、`button_double_press`、`button_triple_press`、`button_quadruple_press`、`button_quintuple_press`。如果设置为不支持的值，将渲染为 `subtype type`，例如当 `type` 设置为 `spammed`、`subtype` 设置为 `button_1` 时，渲染为 `button_1 spammed`"
   required: true
   type: string
 subtype:
-  description: "触发器的子类型，例如 `button_1`。前端支持的条目包括：`turn_on`、`turn_off`、`button_1`、`button_2`、`button_3`、`button_4`、`button_5`、`button_6`。如果设置为不受支持的值，将显示为 `subtype type`，例如当 `type` 为 `button_short_press` 且 `subtype` 为 `left_button` 时，会显示为 `left_button pressed`"
+  description: "触发器的子类型，例如 `button_1`。前端支持的条目：`turn_on`、`turn_off`、`button_1`、`button_2`、`button_3`、`button_4`、`button_5`、`button_6`。如果设置为不支持的值，将渲染为 `subtype type`，例如当 `type` 设置为 `button_short_press`、`subtype` 设置为 `left_button` 时，渲染为 `left_button pressed`"
   required: true
   type: string
-device:
-  description: "此设备触发器所属设备的信息，用于将其关联到[设备注册表](https://developers.home-assistant.io/docs/en/device_registry_index.html)。必须至少提供 `identifiers` 或 `connections` 之一来标识设备。"
-  required: true
-  type: map
-  keys:
-    configuration_url:
-      description: '指向可管理该设备配置的网页链接。可以是 `http://`、`https://`，或内部 `homeassistant://` URL。'
-      required: false
-      type: string
-    connections:
-      description: '设备与外部世界连接方式的列表，格式为元组列表 `[connection_type, connection_identifier]`。例如网络接口的 MAC 地址：`"connections": [["mac", "02:5b:26:a8:dc:12"]]`。'
-      required: false
-      type: list
-    identifiers:
-      description: 唯一标识设备的 ID 列表，例如序列号。
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: 设备制造商。
-      required: false
-      type: string
-    model:
-      description: 设备型号。
-      required: false
-      type: string
-    model_id:
-      description: 设备的型号标识符。
-      required: false
-      type: string
-    name:
-      description: 设备名称。
-      required: false
-      type: string
-    serial_number:
-      description: "设备的序列号。"
-      required: false
-      type: string
-    suggested_area:
-      description: '如果设备尚未分配区域，则建议一个区域。'
-      required: false
-      type: string
-    sw_version:
-      description: 设备固件版本。
-      required: false
-      type: string
-    via_device:
-      description: '在该设备与 Home Assistant 之间转发消息的设备标识符。这类设备的示例包括 hub，或子设备的父设备。此项用于在 Home Assistant 中显示设备拓扑。'
-      required: false
-      type: string
+{% include integrations/mqtt_device.md item="device trigger" required=true unique_id=false %}
 value_template:
-  description: "定义一个[模板](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt)来提取值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)来提取值。"
   required: false
   type: template
 ```
 
 ### 示例
 
-下面展示了一个完整示例：定义一个遥控器类型设备，并包含两个触发器：“left arrow click”和“right arrow click”。
+以下展示了定义具有两个触发器的遥控器类型设备的完整示例：“左箭头单击”和“右箭头单击”。
 
-请注意，不需要在每条消息中都提供完整的设备信息，但用于标识设备的信息（本示例中的 `identifier`）必须保持一致。
+请注意，不必在每条消息中提供完整的设备信息，但用于标识的信息（示例中的 `identifier`）必须相同。
 
-#### Left arrow click 配置
+#### 左箭头单击配置
 
 - 发现主题：`homeassistant/device_automation/0x90fd9ffffedf1266/action_arrow_left_click/config`
 - 发现负载：
@@ -133,10 +131,10 @@ value_template:
   }
   ```
 
-- 触发主题：`zigbee2mqtt/0x90fd9ffffedf1266/action`
-- 触发负载：`arrow_left_click`
+- 触发器主题：`zigbee2mqtt/0x90fd9ffffedf1266/action`
+- 触发器负载：`arrow_left_click`
 
-#### Right arrow click 配置
+#### 右箭头单击配置
 
 - 发现主题：`homeassistant/device_automation/0x90fd9ffffedf1266/action_arrow_right_click/config`
 - 发现负载：
@@ -153,8 +151,8 @@ value_template:
               "zigbee2mqtt_0x90fd9ffffedf1266"
           ]
       }
-  }   
+  }
   ```
 
-- 触发主题：`zigbee2mqtt/0x90fd9ffffedf1266/action`
-- 触发负载：`arrow_right_click`
+- 触发器主题：`zigbee2mqtt/0x90fd9ffffedf1266/action`
+- 触发器负载：`arrow_right_click`

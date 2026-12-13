@@ -1,37 +1,38 @@
 ---
 title: 重复的 Home Assistant OS 安装
-description: '检测到多个 Home Assistant OS 安装，这可能导致系统无法启动，特别是在更新后。当您在连接到同一设备的不同存储设备（如 SD 卡、USB 驱动器或内部存储）上多次安装 Home Assistant OS 时，通常会出现此问题。这种不匹配可能导致：。'
+description: 如何解决同一系统上存在多个 Home Assistant OS 安装所导致的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # 重复的 Home Assistant OS 安装
 
 ## 问题
 
-检测到多个 Home Assistant OS 安装，这可能导致系统无法启动，特别是在更新后。当您在连接到同一设备的不同存储设备（如 SD 卡、USB 驱动器或内部存储）上多次安装 Home Assistant OS 时，通常会出现此问题。这种不匹配可能导致：
+检测到多个 Home Assistant OS 安装，这可能导致系统无法启动，尤其是在更新之后。此问题通常发生在您将 Home Assistant OS 多次安装到连接在同一设备上的不同存储设备（如 SD 卡、USB 驱动器或内部存储）时。这种不一致可能导致：
 
-- 即使更新后，您的系统仍启动到旧版本的 Home Assistant OS。
-- 完全启动失败，导致系统无法启动。
+- 即使更新后，系统仍启动到旧版本的 Home Assistant OS。
+- 完全无法启动，导致系统无法开机。
 - 其他形式的不可预测行为。
 
 ## 解决方案
 
-确保您的系统上只有一个 Home Assistant OS 安装。为此，请按照以下步骤操作：
+请确保您的系统上只有一个 Home Assistant OS 安装。为此，请按照以下步骤操作：
 
-1. 创建系统的[完整备份][备份]。
-2. 将备份安全地存储在另一个设备上。
+1. 创建系统的[完整备份][backup]。
+2. 将备份安全地存储到另一台设备上。
 3. 关闭您的 Home Assistant 系统并断开所有存储设备。
-4. 在您想要使用的存储设备上[安装 Home Assistant OS][安装]，擦除其他设备。
-5. 在[入门][onboarding]期间上传备份以恢复您之前的配置。
+4. 在您想使用的存储设备上[安装 Home Assistant OS][installation]，并擦除其他设备。
+5. 在[入门设置][onboarding]过程中上传备份，以恢复您之前的配置。
 
-按照这些步骤可确保 Home Assistant OS 仅安装在单个存储设备上。如果您使用的是[外部数据磁盘][data-disk]功能，在首次使用此存储设备启动之前，也要擦除该磁盘。
+按照这些步骤操作可确保 Home Assistant OS 仅安装在单个存储设备上。如果您正在使用[外部数据磁盘][data-disk]功能，请在首次连接此存储设备启动设备之前，也擦除此磁盘。
 
-### 关于不可移动存储设备的说明
+### 关于不可拆卸存储设备的说明
 
-如果您有 Home Assistant Yellow 或任何其他具有不可移动存储的设备，在进行安装之前可能也需要擦除此存储。此方法可能因您使用的设备而异。
+如果您使用的是 Home Assistant Yellow 或其他带有不可拆卸存储的设备，您可能需要在继续安装之前也擦除此存储。具体方法可能因您使用的设备而异。
 
-对于 Home Assistant Yellow，最简单的方法是按照[重新安装 Home Assistant OS 的步骤][yellow-rpiboot]操作，但在通常选择 Home Assistant OS 镜像的步骤中，改为选择 **擦除** 选项。或者，一旦使用 `rpiboot` 实用程序初始化设备，使用任何磁盘管理工具擦除 eMMC 存储。
+对于 Home Assistant Yellow，最简单的方法是按照[重新安装 Home Assistant OS 的步骤][yellow-rpiboot]操作，但在通常选择 Home Assistant OS 镜像的步骤中，改为选择 **Erase**（擦除）选项。或者，在使用 `rpiboot` 工具初始化设备后，使用任何磁盘管理工具擦除 eMMC 存储。
 
-[备份]: /common-tasks/general/#backups
-[安装]: /installation/
+[backup]: /common-tasks/general/backups/
+[installation]: /installation/
 [onboarding]: /getting-started/onboarding/
-[data-disk]: /common-tasks/general/#external-data-disk
+[data-disk]: /common-tasks/os/#using-external-data-disk
 [yellow-rpiboot]: https://support.nabucasa.com/hc/articles/25485061432093

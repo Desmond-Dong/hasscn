@@ -1,126 +1,138 @@
 ---
 title: System Nexa 2
-description: 'The System Nexa 2 integration allows you to integrate with the System Nexa 2 devices from Nexa(https://nexa.se/smarta-hem/system-nexa-2). 本页属于 Home。'
+ha_release: 2026.3
+ha_domain: systemnexa2
+ha_integration_type: device
 ha_category:
-  - Light
-  - Sensor
-  - Switch
+  - Plugs & switches
+ha_iot_class: Local Push
+ha_quality_scale: platinum
 ha_config_flow: true
+ha_codeowners:
+  - @konsulten
 ha_platforms:
   - diagnostics
   - light
   - sensor
   - switch
-ha_release: 2026.3
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@konsulten'
-  - '@slangstrom'
-ha_domain: systemnexa2
-ha_zeroconf: true
-ha_quality_scale: silver
-ha_integration_type: device
+description: 如何在 Home Assistant 中集成 System Nexa 2 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # System Nexa 2
 
-The **System Nexa 2** integration allows you to integrate with the **System Nexa 2** devices from [Nexa](https://nexa.se/smarta-hem/system-nexa-2).
+**System Nexa 2** 集成 允许您集成来自 [Nexa](https://nexa.se/smarta-hem/system-nexa-2) 的 **System Nexa 2** 设备。
 
-## Use cases
+## 使用场景
 
-The System Nexa 2 integration brings your lights, switches, and smart plugs into Home Assistant, enabling you to create a truly smart home. Here are some ways you can benefit from this integration:
+System Nexa 2 集成可将您的灯具、开关和智能插座接入 Home Assistant，帮助您打造真正的智能家居。以下是此集成的一些使用方式：
 
-- Automate your lighting and appliances
-   - Create automations to turn lights on at sunset, turn off devices when you leave home, or control your car heater based on outdoor temperature and your calendar to ensure a warm car before your morning commute.
-- Enhance privacy and security
-   - Disable cloud access to keep all communication local, ensuring your devices work without internet connectivity.
-- Reduce light pollution
-   - Turn off indicator LEDs on devices in your bedroom at night to create a better sleeping environment.
-- Child-proof your smart home
-   - Disable physical buttons on specific devices to prevent children from turning critical equipment on or off.
-- Integrate with existing remotes
-   - Enable 433 MHz communication to continue using your existing remote controls alongside Home Assistant automation.
+- 自动化您的照明和电器
+   - 创建自动化，在日落时开灯、离家时关闭设备，或根据室外温度和您的日历控制汽车加热器，确保早晨通勤前车内温暖。
+- 增强隐私与安全
+   - 禁用云端访问，使所有通信保持在本地，确保设备在没有互联网连接的情况下也能正常工作。
+- 减少光污染
+   - 在夜间关闭卧室设备的指示灯 LED，营造更好的睡眠环境。
+- 智能家居儿童防护
+   - 禁用特定设备上的物理按钮，防止儿童开启或关闭关键设备。
+- 与现有遥控器集成
+   - 启用 433 MHz 通信，在 Home Assistant 自动化的同时继续使用您现有的遥控器。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知受此集成支持：
 
-- WBD-01 In-Wall Dimmer
-- WBR-01 In-Wall Switch/Relay
-- WPO-01 Outdoor Smart Plug
-- WPR-01 Indoor Smart Plug
-- WPD-01 Indoor Dimmer Plug
+- WBD-01 嵌入式调光器
+- WBR-01 嵌入式开关/继电器
+- WPO-01 室外智能插座
+- WPR-01 室内智能插座
+- WPD-01 室内调光插座
 
-## Prerequisites
+## 前提条件
 
-1. Open the app store and install the **Nexa Hem** app.
-2. Create an account.
-3. Add the device by onboarding it to your Wi-Fi, making sure it's on a network reachable from Home Assistant.
+1. 打开应用商店并安装 **Nexa Hem** 应用。
+2. 创建一个账户。
+3. 通过将设备接入您的 Wi-Fi 来添加设备，确保其所在的网络可从 Home Assistant 访问。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 System Nexa 2 device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-    description: "The IP Address/hostname of your device. You can find it in your **Nexa Hem** app by selecting your device > **Network** > **IP**."
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=systemnexa2)
 
-## Supported functionality
+<details>
+<summary>手动配置步骤</summary>
 
-### Lights
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-- **Dimmer**
-  - **Description**: Control dimmable lights with adjustable brightness levels.
-  - **Available for devices**: WBD-01, WPD-01
-  - **Remarks**: Supports brightness control from 0-100%
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-### Sensors
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=systemnexa2) 按钮。
 
-- **Signal strength**
-  - **Description**: Wi-Fi signal strength (dBm).
-  - **Available for devices**: all
-  - **Remarks**: Disabled by default.
+- 搜索 **System Nexa 2** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### Switches
+</details>
 
-- **Relay**
-  - **Description**: Turn on or off switch relay.
-  - **Available for devices**: WBR-01, WPO-01, WPR-01
+- **`Host`**：设备的 IP 地址/主机名。您可以在 **Nexa Hem** 应用中找到它：选择您的设备 > **Network** > **IP**。
+
+## 支持的功能
+
+### 灯
+
+- **调光器**
+  - **描述**：控制可调光灯具，亮度可调节。
+  - **适用设备**：WBD-01、WPD-01
+  - **备注**：支持 0-100% 的亮度控制
+
+### 传感器
+
+- **信号强度**
+  - **描述**：Wi-Fi 信号强度（dBm）。
+  - **适用设备**：全部
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+
+### 开关
+
+- **继电器**
+  - **描述**：打开或关闭开关继电器。
+  - **适用设备**：WBR-01、WPO-01、WPR-01
 - **433 MHz**
-  - **Description**: Controls whether device should use 433 MHz communication.
-  - **Available for devices**: all
-- **Cloud Access**
-  - **Description**: Controls whether to allow cloud access for device.
-  - **Available for devices**: all
-- **Physical Button**
-  - **Description**: Controls whether the onboard button should have any effect on the device.
-  - **Available for devices**: all
+  - **描述**：控制设备是否使用 433 MHz 通信。
+  - **适用设备**：全部
+- **云端访问**
+  - **描述**：控制是否允许设备进行云端访问。
+  - **适用设备**：全部
+- **物理按钮**
+  - **描述**：控制设备上的内置按钮是否对设备产生作用。
+  - **适用设备**：全部
 - **LED**
-  - **Description**: Controls whether the onboard LED should be lit at any time.
-  - **Available for devices**: all
+  - **描述**：控制设备上的内置 LED 是否在任何时候都点亮。
+  - **适用设备**：全部
 
-## Known limitations
+## 已知限制
 
-Currently this integration does not support the following functionality:
+目前此集成不支持以下功能：
 
-- Dimming configuration (lowest/highest brightness level, dimming mode)
-- Device local scheduling/timers (can however be done via Home Assistant)
-- Adding remote control transmitters to control devices
-- Setting mode after power loss
-- Updating Wi-Fi settings
-- Firmware upgrade
-- Local authentication
+- 调光配置（最低/最高亮度级别、调光模式）
+- 设备本地定时/计时器（但可以通过 Home Assistant 实现）
+- 添加遥控发射器以控制设备
+- 断电后设置模式
+- 更新 Wi-Fi 设置
+- 固件升级
+- 本地身份验证
 
-## Data updates
+## 数据更新
 
-**System Nexa 2** devices push data directly to Home Assistant, enabling immediate updates for device state changes such as relay state and settings (433 MHz, cloud access, physical button, and LED).
+**System Nexa 2** 设备会直接向 Home Assistant 推送数据，使设备状态变化（如继电器状态和设置：433 MHz、云端访问、物理按钮和 LED）能够立即更新。
 
-## Examples
+## 示例
 
-### Turn off LEDs at night
+### 夜间关闭 LED
 
-Automatically turn off device indicator LEDs during nighttime to reduce light pollution in bedrooms.
+在夜间自动关闭设备指示灯 LED，以减少卧室的光污染。
 
 ```yaml
 automation:
@@ -147,9 +159,9 @@ automation:
             - switch.bedroom_dimmer_led
 ```
 
-### Car heater automation based on temperature
+### 基于温度的汽车加热器自动化
 
-Start the car heater automatically before your morning commute when outdoor temperature is low.
+在室外温度较低时，在早晨通勤前自动启动汽车加热器。
 
 ```yaml
 automation:
@@ -179,37 +191,57 @@ automation:
           entity_id: switch.garage_car_heater
 ```
 
-## Troubleshooting
+## 故障排除
 
-### Cannot add device
+### 无法添加设备
 
-#### Symptom: Device is not discovered
+#### 症状：设备未被发现
 
-When trying to set up the integration, the device is not automatically discovered.
+在尝试设置集成时，设备未被自动发现。
 
-##### Description
+##### 描述
 
-The device may not be discoverable due to network issues or because automatic discovery is not working properly on your network.
+设备可能由于网络问题而无法被发现，或者自动发现在您的网络上无法正常工作。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Open the **Nexa Hem** app and verify that your device is connected and working properly.
-2. If the device appears in the app:
-   - Open the device details in the **Nexa Hem** app.
-   - Go to **Network** > **IP** to find the IP address of your device.
-3. In Home Assistant, manually add the integration:
-   - Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-   - Select **Add integration** and search for **System Nexa 2**.
-   - Enter the IP address you found in the **Nexa Hem** app.
+1. 打开 **Nexa Hem** 应用，确认您的设备已连接且工作正常。
+2. 如果设备出现在应用中：
+   - 在 **Nexa Hem** 应用中打开设备详情。
+   - 前往 **Network** > **IP** 查看设备的 IP 地址。
+3. 在 Home Assistant 中手动添加集成：
+   - 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+   - 选择 **Add integration** 并搜索 **System Nexa 2**。
+   - 输入您在 **Nexa Hem** 应用中找到的 IP 地址。
 
-## Removing the integration
+## 重新配置
 
-This integration follows standard integration removal. No extra steps are required.
+设置完成后，可以通过重新配置集成来更改用于访问 **System Nexa 2** 设备的主机名或 IP 地址。
 
-### To remove an integration instance from Home Assistant
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择您要更新的 **System Nexa 2** 集成条目。
+3. 打开该条目旁边的三个点 [mdi:dots-vertical] 菜单，然后选择 **Reconfigure**。
+4. 输入新的主机名或 IP 地址。
+5. 选择 **Submit** 以完成重新配置。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

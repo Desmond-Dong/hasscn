@@ -1,0 +1,235 @@
+---
+title: Or（或）
+condition: or
+domain: homeassistant
+description: 测试其条件中是否至少有一个通过。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related_conditions:
+  - and
+  - not
+---
+
+# Or（或）
+
+**Or（或）** 条件将多个条件组合在一起，只要其中至少一个条件通过即通过。当自动化需要在多种情况下都继续执行时，可以使用它。例如，当太阳落山时，或者白天走廊昏暗时，自动化会打开走廊的灯。
+
+自动化中 **And if（并且如果）** 部分的所有条件都必须通过。你可以在它们旁边添加一个 **Or** 条件。这样，只有当所有其他条件都通过，并且 **Or** 条件内部至少有一个条件通过时，自动化才会继续执行。
+
+## 在用户界面中使用此条件
+
+如果您更喜欢以可视化方式构建自动化，Home Assistant 会逐步引导您完成此条件的设置。您只需选择要检查的内容，调整几个选项，然后保存即可。无需任何 YAML 知识。
+
+要在自动化中使用此条件：
+
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 选择 **Blocks**，然后选择 **Or**。
+   - 要在 **And** 或 **Not** 条件内部添加 **Or**，请在该条件内部选择 **Add condition**，然后选择 **Blocks** > **Or**。
+5. 在 **Or** 条件内部，选择 **Add condition**，并添加要检查的条件。
+   - 你可以添加任何条件，包括其他 **And**、**Or** 和 **Not** 条件。
+6. 选择 **Save**。
+
+### 界面中的选项
+
+**Or** 条件本身没有选项。它检查你在其中添加的条件。
+
+## 在 YAML 中使用此条件
+
+如果你直接使用 YAML，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必填项。关于如何在 YAML 中构建自动化，请参阅 [Automations in YAML](/home-assistant/docs/automation/yaml/)。
+
+在 YAML 中，使用 `condition: or`，并将条件放在 `conditions` 之下。一个基本示例如下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+condition: |
+  condition: or
+  conditions:
+    - condition: state
+      entity_id: person.alex
+      state: "home"
+    - condition: state
+      entity_id: person.sam
+      state: "home"
+```
+
+</details>
+
+如果 Alex 或 Sam 在家，或者两人都在家，则通过。
+
+还有一种更简短的形式，将条件放在 `or` 之下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+condition: |
+  or:
+    - condition: state
+      entity_id: person.alex
+      state: "home"
+    - condition: state
+      entity_id: person.sam
+      state: "home"
+```
+
+</details>
+
+### YAML 中的选项
+
+- **`condition`**（`string`，必需）：条件类型。对于此条件，使用 `or`。在简短形式中，省略 `condition`，并用 `or` 代替 `conditions`。
+- **`conditions`**（`list`，必需）：要检查的条件。其中至少有一个必须通过。
+
+## 了解更多
+
+- 条件会按顺序检查。一旦其中一个通过，其余的将不再检查。
+- 要将多个条件作为一个整体选项一起检查，请将它们放入 **Or** 条件内的 [**And**](/home-assistant/conditions/and/) 条件中。示例请参考 [自动化：当天气炎热，或温暖且潮湿时打开风扇](/home-assistant/conditions/and/#automation-turn-on-the-fan-when-its-hot-or-warm-and-humid)。
+- 要仅在所有条件都不通过时才通过，请使用 [**Not**](/home-assistant/conditions/not/)。
+- 对于单个实体，你并不总是需要 **Or**。例如，[**State**](/home-assistant/conditions/state/) 条件在实体具有你选择的多个状态之一时即通过。
+
+## 亲自尝试
+
+准备好测试了吗？前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，打开一个自动化，并添加这个条件。分别在满足条件和不满足条件的情况下触发自动化，观察它是继续执行还是停止。
+
+## 更多示例
+
+此条件用于控制自动化运行的真实场景。复制任意示例，并根据您的设置进行调整。在可视化编辑器中，选择示例中列出的 UI 选项，或粘贴 YAML 代码。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：在寒冷或下雨时提醒你带外套
+
+在 07:30，此自动化会发送带外套的提醒，但仅在 Alex 在家，并且正在下雨或室外温度低于 10 °C 时才会发送。**State** 条件和 **Or** 条件都位于 **And if** 部分，因此两者都必须通过。而在 **Or** 条件内部，两个条件中满足其一即可。
+
+- **触发器**：时间
+  - **At time**：`07:30`
+- **条件**：State
+  - **实体**：Alex (`person.alex`)
+  - **状态**：Home
+- **条件**：Or
+  - **条件**：State
+    - **实体**：Home (`weather.home`)
+    - **状态**：Rainy
+  - **条件**：Numeric state
+    - **实体**：Outdoor temperature (`sensor.outdoor_temperature`)
+    - **Below**：`10`
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：Take a jacket today.
+
+<details>
+<summary>外套提醒的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Remind me to take a jacket"
+  triggers:
+    - trigger: time
+      at: "07:30:00"
+  conditions:
+    - condition: state
+      entity_id: person.alex
+      state: "home"
+    - condition: or
+      conditions:
+        - condition: state
+          entity_id: weather.home
+          state: "rainy"
+        - condition: numeric_state
+          entity_id: sensor.outdoor_temperature
+          below: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Take a jacket today."
+```
+
+</details>
+
+</details>
+
+### 自动化：在昏暗时打开走廊灯
+
+当检测到走廊有移动时，如果太阳已落山，或者白天走廊照度低于 20 lx，此自动化会打开走廊灯。
+
+- **触发器**：状态改变
+  - **实体**：Hallway motion (`binary_sensor.hallway_motion`)
+  - **To**：Detected
+- **条件**：Or
+  - **条件**：State
+    - **实体**：Sun (`sun.sun`)
+    - **状态**：Below horizon
+  - **条件**：Numeric state
+    - **实体**：Hallway illuminance (`sensor.hallway_illuminance`)
+    - **Below**：`20`
+- **动作**：打开灯
+  - **目标**：Hallway light (`light.hallway`)
+
+<details>
+<summary>走廊灯光的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Turn on hallway light when it's dark"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.hallway_motion
+      to: "on"
+  conditions:
+    - condition: or
+      conditions:
+        - condition: state
+          entity_id: sun.sun
+          state: "below_horizon"
+        - condition: numeric_state
+          entity_id: sensor.hallway_illuminance
+          below: 20
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.hallway
+```
+
+</details>
+
+</details>
+
+## 仍然遇到问题？
+
+要找出条件未通过的原因，可以在自动化编辑器中实时检查该条件，并查看本次运行的跟踪信息。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/)。
+
+如果这些方法都没有帮助，Home Assistant 社区可以快速为你提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发帖并附上你正在使用的条件以及你期望的结果，或者在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant)上分享。
+
+:::tip
+当你用通俗的语言描述自己的需求时，像 ChatGPT 或 Claude 这样的 AI 助手也能解释条件，或为你推荐合适的条件。
+:::
+
+
+
+
+
+
+
+## 相关条件
+
+探索相关条件：
+
+
+
+- [与](/home-assistant/conditions/and/)：测试其所有条件是否都通过。
+
+
+
+
+- [Not](/home-assistant/conditions/not/)：测试其所有条件是否均不通过。

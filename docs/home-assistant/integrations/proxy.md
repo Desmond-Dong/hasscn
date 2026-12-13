@@ -1,32 +1,28 @@
 ---
 title: Camera Proxy
-description: 'The Camera Proxy integration allows you to pass another camera''s output through post-processing routines and generate a new camera with the post-processed。'
-ha_category:
-  - Camera
 ha_release: 0.65
 ha_domain: proxy
-ha_platforms:
-  - camera
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Cameras
 ha_quality_scale: legacy
+ha_platforms:
+  - camera
+description: 在 Home Assistant 中集成摄像头代理的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Camera Proxy
 
-The **Camera Proxy** integration allows you to pass another camera's output through post-processing routines and generate a new camera with the post-processed output.
+**Camera Proxy**（摄像头代理）集成 允许您将另一个摄像头的输出通过后处理例程，并生成一个带有后处理输出的新摄像头。
 
-The current post-processing supports resizing and/or cropping the image/MJPEG as well as limiting the maximum refresh rate.
+当前的后处理支持对图像/MJPEG 进行缩放和/或裁剪，以及限制最大刷新率。
 
-The current proxy capabilities are intended to reduce the camera bandwidth for slower internet connections.
+当前的代理功能旨在为较慢的网络连接减少摄像头带宽。
 
-## Configuration
+## 配置
 
-To enable this camera in your installation, you must first have an existing working camera configured in Home Assistant.  Next, add the following to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中启用此摄像头，您必须首先在 Home Assistant 中配置一个可正常工作的现有摄像头。接下来，将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -39,73 +35,73 @@ camera:
 
 ```yaml
 entity_id:
-  description: The ID of another Home Assistant camera to post-process.
+  description: 要进行后处理的另一个 Home Assistant 摄像头的 ID。
   required: true
   type: string
 name:
-  description: This parameter allows you to override the name of your camera.
+  description: 此参数允许您覆盖摄像头的名称。
   required: false
   type: string
 mode:
-  description: The operating mode, either `resize` or `crop`.
+  description: 运行模式，`resize` 或 `crop`。
   required: false
   type: string
   default: resize
 max_image_width:
-  description: The maximum width of single images taken from the camera (aspect ratio will be maintained on resize processing).
+  description: 从摄像头获取的单张图像的最大宽度（缩放处理时将保持宽高比）。
   required: false
   type: integer
 max_image_height:
-  description: The maximum height of single images taken from the camera, only used for crop operations. If not provided, the original height is assumed by default.
+  description: 从摄像头获取的单张图像的最大高度，仅用于裁剪操作。如果未提供，默认使用原始高度。
   required: false
   type: integer
 max_stream_width:
-  description: The maximum width of the MJPEG stream from the camera (aspect ratio will be maintained on resize processing).
+  description: 摄像头 MJPEG 流的最大宽度（缩放处理时将保持宽高比）。
   required: false
   type: integer
 max_stream_height:
-  description: The maximum height of the MJPEG stream from the camera, only used for crop operations. If not provided, the original height is assumed by default.
+  description: 摄像头 MJPEG 流的最大高度，仅用于裁剪操作。如果未提供，默认使用原始高度。
   required: false
   type: integer
 image_top:
-  description: The top (y) coordinate to be used as a starting point for crop operations.
+  description: 用作裁剪操作起点的顶部（y）坐标。
   required: false
   type: integer
   default: 0
 image_left:
-  description: The left (x) coordinate to be used as a starting point for crop operations.
+  description: 用作裁剪操作起点的左侧（x）坐标。
   required: false
   type: integer
   default: 0
 image_quality:
-  description: The quality level used for resulting JPEG for snapshots.
+  description: 用于快照结果 JPEG 的质量级别。
   required: false
   type: integer
   default: 75
 stream_quality:
-  description: The quality level used for resulting MJPEG streams.
+  description: 用于结果 MJPEG 流的质量级别。
   required: false
   type: integer
   default: 75
 image_refresh_rate:
-  description: The minimum time in seconds between generating successive image snapshots.
+  description: 生成连续图像快照之间的最短时间（秒）。
   required: false
   type: float
 force_resize:
-  description: Resize the image even if the resulting image would take up more bandwidth than the original.
+  description: 即使结果图像会占用比原始图像更多的带宽，也强制缩放图像。
   required: false
   type: boolean
   default: false
 cache_images:
-  description: Preserve the last image and re-send in the case the camera is not responding.
+  description: 保留最后一张图像，并在摄像头无响应时重新发送。
   required: false
   type: boolean
   default: false
 ```
 
-## Examples
+## 示例
 
-Example of using two Camera proxies along with a Foscam camera:
+将两个摄像头代理与一个 Foscam 摄像头一起使用的示例：
 
 ```yaml
 camera:

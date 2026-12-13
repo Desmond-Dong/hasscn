@@ -1,158 +1,112 @@
 ---
 title: LG webOS TV
-description: 'LG webOS TV 集成可让您控制 LG(https://www.lg.com/) webOS 电视。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media player
-  - Notifications
-ha_iot_class: Local Push
 ha_release: 0.18
-ha_codeowners:
-  - '@thecode'
 ha_domain: webostv
+ha_integration_type: device
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Push
+ha_quality_scale: platinum
 ha_config_flow: true
-ha_ssdp: true
+ha_codeowners:
+  - @thecode
 ha_platforms:
   - diagnostics
   - media_player
   - notify
-ha_integration_type: device
-ha_quality_scale: platinum
+  - switch
+description: 有关如何在 Home Assistant 中集成 LG webOS 电视的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# LG webOS TV
 
-**LG webOS TV** 集成可让您控制 [LG](https://www.lg.com/) webOS 电视。
+**LG webOS TV** 集成 集成允许您控制 [LG](https://www.lg.com/) webOS 电视。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Media player](/home-assistant/integrations/media_player/)
-- [Notifications](/home-assistant/integrations/notify/)
+- [媒体播放器](/home-assistant/integrations/media_player/)
+- [通知](/home-assistant/integrations/notify/)
+- [开关](/home-assistant/integrations/switch/)
 
-开始之前，请先在电视的 *Network* 设置中启用 *LG Connect Apps* 功能。
+首先，请在电视的 *网络* 设置中启用 *LG Connect Apps* 功能。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 LG webOS TV device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-    description: "电视的主机名或 IP 地址。您可以在路由器中找到它。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webostv)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webostv) 按钮。
+
+- 搜索 **LG webOS TV** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：电视的主机名或 IP 地址。您可以在路由器中找到它。
 
 ## 配置选项
 
-此集成提供以下配置选项：
+该集成提供以下配置选项：
 
-```yaml
-Sources:
-  description: 您可以选择哪些输入源会在媒体播放器中可用。打开电视后，在集成卡片中选择 **CONFIGURE** 按钮并选择要启用的输入源。如果您没有选择任何输入源，媒体播放器将提供电视的全部输入源。
-```
+- **`Sources`**：可以选择哪些信号源可供媒体播放器使用。当电视开机后，点击 集成 卡片中的 **CONFIGURE** 按钮，并选择要启用的信号源。如果您未选择任何信号源，媒体播放器将提供电视的所有信号源。
 
 ## 支持的设备
 
 运行 webOS 2.0 及以上版本的 LG webOS TV 设备。
 
-## 开机自动化触发器
+## 支持的功能
 
-要打开电视，您需要创建一个自动化。您可以直接在用户界面中创建自动化。在设备页面中创建新的自动化，并选择 **Device is requested to turn on** 触发器。
+**LG webOS TV** 集成提供以下实体。
 
-如果您想通过自动化来打开 LG webOS TV，请安装如 [HDMI-CEC](/home-assistant/integrations/hdmi_cec/) 或 [WakeOnLan](/home-assistant/integrations/wake_on_lan/) 等集成。它们提供了可用于开机的操作。
+### 媒体播放器
 
-对于 webOS 3.0 及以上版本，通常会使用 WakeOnLan 功能。要使用此功能，您的电视应通过以太网而不是无线网络连接到局域网，并且需要在电视的 *Network* 设置中启用 *LG Connect Apps* 功能（旧型号则可能是在 *General* 设置中的 *Mobile App*，具体因版本而异）。
+- **TV media player**
+  - **描述**：控制您的电视。使用它可以关闭电视、调节音量、切换信号源或频道，以及控制播放。
+  - **备注**：此实体使用您电视的名称。
+
+### 开关
+
+- **Screen**（默认禁用）
+  - **描述**：在电视保持运行的情况下关闭电视屏幕，这样您可以继续收听声音。重新打开该开关即可再次显示画面。您必须先[启用此实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用它。
+  - **备注**：当电视关闭时，此实体不可用，即使电视媒体播放器仍然可用（例如，因为您使用了 [**TV turn on requested**](/home-assistant/triggers/webostv.turn_on/) 触发器）。并非所有电视都支持打开或关闭屏幕。如果您的电视不支持，第一次使用该开关时会看到错误，此后该实体将变为不可用。
+
+## 触发器列表
+
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
+
+### 从 Home Assistant 打开电视
+
+要从 Home Assistant 打开电视，您需要使用 [TV turn on requested](/home-assistant/triggers/webostv.turn_on/) 触发器创建一个自动化。如果没有此自动化，电视在关闭时会显示为不可用。
+
+如果您想使用自动化来打开 LG webOS 电视，请安装一个 集成，例如 [HDMI-CEC](/home-assistant/integrations/hdmi_cec/) 或 [Wake-on-LAN](/home-assistant/integrations/wake_on_lan/)。它们提供了可以为电视开机的动作。
+
+对于 webOS 3.0 及更高版本，常见的设置是使用 Wake-on-LAN。为此，您的电视应通过以太网而非无线方式连接到网络，并且您应在电视网络设置中启用 **LG Connect Apps**，或在旧型号的常规设置中启用 **Mobile App**。确切的设置名称可能因型号和 webOS 版本而异。
 
 :::important
-这通常仅在电视连接到同一网络时有效。要将 WakeOnLan 数据包路由到其他子网，需要在路由器上进行特殊配置，或者可能根本无法实现。
-
+这通常仅在电视连接到同一网络时才有效。将 Wake-on-LAN 数据包路由到不同的子网需要在路由器上进行特殊配置，或者可能无法实现。
 :::
-您也可以使用 YAML 创建自动化：
 
-`webostv.turn_on` 设备触发器可用于在按下媒体播放器电源按钮时，通过自动化打开电视。
+## 动作列表
 
-| Data attribute | Optional | Description                                          |
-| ---------------------- | -------- | ---------------------------------------------------- |
-| `entity_id`            |       no | Entity requested to turn on. For example `media_player.lg_webos_tv`|
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-```yaml
-# Example configuration.yaml entry
-wake_on_lan: # enables `wake_on_lan` integration
+## 通知
 
-automation:
-  - alias: "Turn On Living Room TV with WakeOnLan"
-    triggers:
-      - trigger: webostv.turn_on
-        entity_id: media_player.lg_webos_tv
-    actions:
-      - action: wake_on_lan.send_magic_packet
-        data:
-          mac: aa:bb:cc:dd:ee:ff
-```
+`notify` 平台允许您向 LG webOS 电视发送通知。每台电视都有自己的动作，以电视命名，例如 `notify.livingroom_tv`。动作名称决定哪台电视接收通知，因此您无需指定实体。您可以通过提供替代图标图片的路径来覆盖单个通知的图标。
 
-您也可以配置其他用于开机的 [actions](/home-assistant/docs/automation/action/)。
+此通知动作接受以下选项：
 
-## 操作
-
-此集成提供以下操作。
-
-### 操作：选择声音输出
-
-`webostv.select_sound_output` 操作用于选择当前激活的声音输出。
-电视当前的声音输出可在状态属性中查看。
-
-| Data attribute | Optional | Description                             |
-| ---------------------- | -------- | --------------------------------------- |
-| `entity_id`            | no       | Target a specific webostv media player. |
-| `sound_output`         | no       | Name of the sound output to switch to.  |
-
-### 操作：按钮按下
-
-`webostv.button` 操作用于模拟按键按下。
-
-| Data attribute | Optional | Description                                                                                                                                                                                                                                                                            |
-| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | no       | Target a specific webostv media player.                                                                                                                                                                                                                                                |
-| `button`               | no       | Name of the button. Known possible values are `LEFT`, `RIGHT`, `DOWN`, `UP`, `HOME`, `MENU`, `BACK`, `ENTER`, `DASH`, `INFO`, `ASTERISK`, `CC`, `EXIT`, `MUTE`, `RED`, `GREEN`, `BLUE`, `YELLOW`, `VOLUMEUP`, `VOLUMEDOWN`, `CHANNELUP`, `CHANNELDOWN`, `PLAY`, `PAUSE`, `NETFLIX`, `GUIDE`, `AMAZON`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9` |
-
-### 操作：通用命令
-
-`webostv.command` 操作用于向电视发送通用命令。
-
-| Data attribute | Optional | Description                                                                                                                                                                          |
-| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `entity_id`            | no       | Target a specific webostv media player.                                                                                                                                              |
-| `command`              | no       | Endpoint for the command, e.g.,  `system.launcher/open`.  The full list of known endpoints is available at <https://github.com/home-assistant-libs/aiowebostv/blob/main/aiowebostv/endpoints.py> |
-| `payload`             | yes      | An optional payload to provide to the endpoint in the format of key value pair(s). |
-
-```yaml
-script:
-  home_button:
-    sequence:
-      - action: webostv.button
-        target:
-          entity_id:  media_player.lg_webos_tv
-        data:
-          button: "HOME"
-
-  open_google_command:
-    sequence:
-      - action: webostv.command
-        target:
-          entity_id:  media_player.lg_webos_tv
-        data:
-          command: "system.launcher/open"
-          payload:
-            target: https://www.google.com
-```
-
-### 操作：通知
-
-`notify` 平台允许您向 LG webOS TV 发送通知。
-您可以通过提供替代图标文件路径，为单条通知覆盖默认图标：
-
-| Data attribute | Optional | Description                             |
-| ---------------------- | -------- | --------------------------------------- |
-| `entity_id`            | no       | Target a specific webostv media player. |
-| `message`         | no       | Message to be displayed on the TV.  |
-| `icon`         | yes       | Optional icon to be shown with the notification.  |
+- `message`：要在电视上显示的消息。
+- `icon`：随通知一起显示的可选图标。在 YAML 中，将其传入嵌套的 `data:` 块中，如下例所示。
 
 ```yaml
 automation:
@@ -170,31 +124,31 @@ automation:
 ```
 
 :::important
-图标必须是 Home Assistant 可访问的本地文件，而不能是网页 URL。电视本身不需要直接访问该图标。此集成会将图标编码到通知消息中并发送到电视。
-
+图标必须是 Home Assistant 可以访问的本地文件，而不是网络 URL。图标不需要电视可以访问。集成会将图标编码在通知消息中发送给电视。
 :::
+
 ## 数据更新
 
 LG webOS TV 设备会自动向 Home Assistant 推送数据。
 
-## 通过自动化切换输入源
+## 通过自动化切换信号源
 
-假设您希望 LG 电视在开机后自动切换到某个特定输入源。下面是一个简单的自动化示例，它会在电视打开后启动 `YouTube`。
-它使用 [Media player](/home-assistant/integrations/media_player/) 集成中的 `select_source` 操作，来启动安装在 LG 电视上的特定应用。
+假设您希望 LG 电视在开机时自动切换到特定信号源。下面是一个简单的自动化示例，它在电视开机后启动 `YouTube`。
+它利用 [媒体播放器](/home-assistant/integrations/media_player/) 集成的 `select_source` 动作来启动安装在 LG 电视上的特定应用。
 
-要查找电视可用的输入源
+要查找电视可用的信号源
 
-1. Go to [**Settings** > **Developer tools** > **States**](https://my.home-assistant.io/redirect/developer_states/).
-2. Find your TV's media_player entity.
-3. Look for the `source_list` attribute which contains all available sources.
+1. 前往 [![Open **Settings** > **Tools** > **States** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_states.svg)](https://my.home-assistant.io/redirect/tools_states/)。
+2. 找到您电视的 media_player 实体。
+3. 查找包含所有可用信号源的 `source_list` 属性。
 
 :::tip
-Source list example: `source_list: ARD Mediathek, Apps, HDMI 1, Home Dashboard, JBL Bar 1300, Media Player, Netflix, Prime Video, Public Value, Spotify - Music and Podcasts, Timer, Web Browser, YouTube, ZDFmediathek`
-
+信号源列表示例：`source_list: ARD Mediathek, Apps, HDMI 1, Home Dashboard, JBL Bar 1300, Media Player, Netflix, Prime Video, Public Value, Spotify - Music and Podcasts, Timer, Web Browser, YouTube, ZDFmediathek`
 :::
-此自动化可以完全通过 Home Assistant UI 创建。设置时，您只需在操作配置中手动输入输入源名称（例如 `YouTube`）。下面是生成的 YAML 代码：
 
-```yaml
+自动化可以完全通过 Home Assistant 用户界面创建。在设置时，您只需在动作配置中手动输入信号源名称（例如 "YouTube"）。以下是生成的 YAML 代码：
+
+```yml
 alias: Switch TV source to YouTube by Default
 description: 'Regardless if started from TV remote or via wake-on-lan, the TV will switch to YouTube right after it is on'
 triggers:
@@ -214,13 +168,13 @@ actions:
 mode: single
 ```
 
-## 通过 play_media 操作切换频道
+## 通过 play_media 动作切换频道
 
-`play_media` 操作可在脚本中用于切换到指定电视频道。它会根据 `media_content_id` 参数选择最匹配的频道：
+`play_media` 动作可以在脚本中使用，以切换到指定的电视频道。它会根据 `media_content_id` 参数选择最匹配的频道：
 
- 1. Channel number *(i.e., '1' or '6')*
- 2. Exact channel name *(i.e., 'France 2' or 'CNN')*
- 3. Substring in channel name *(i.e., 'BFM' in 'BFM TV')*
+ 1. 频道号 *（例如 '1' 或 '6'）*
+ 2. 确切的频道名称 *（例如 'France 2' 或 'CNN'）*
+ 3. 频道名称中的子字符串 *（例如 'BFM TV' 中的 'BFM'）*
 
 ```yaml
 # Example action entry in script to switch to channel number 1
@@ -240,38 +194,50 @@ data:
   media_content_type: "channel"
 ```
 
-## 下一项/上一项按钮
+## 下一个/上一个按钮
 
-下一项和上一项按钮的行为会根据当前活动输入源而不同：
+下一个和上一个按钮的行为因当前活动的信号源而异：
 
-- 如果输入源是 `LiveTV`（电视）：下一项/上一项按钮会作为频道加减
-- 否则：下一项/上一项按钮会作为下一曲/上一曲
+- 如果信号源为 'LiveTV'（电视）：下一个/上一个按钮用作频道上/下切换
+- 否则：下一个/上一个按钮用作下一个/上一个曲目
 
 ## 故障排除
 
-### 设备未被自动发现
+### 设备未被自动检测到
 
-此集成依赖 [SSDP](/home-assistant/integrations/ssdp) 集成，必须启用后设备发现功能才能正常工作。
+此集成使用 [SSDP](/home-assistant/integrations/ssdp) 集成，必须启用它才能进行设备发现。
 
-### [WakeOnLan](/home-assistant/integrations/wake_on_lan/) 无法工作
+### [WakeOnLan](/home-assistant/integrations/wake_on_lan/) 不起作用
 
-对于较新的型号（2017 及以后），可能需要在电视设置中前往 **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi** 启用 WakeOnLan。[说明](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-)
+在较新型号（2025 年及以后）上，可能需要在电视设置中启用 WakeOnLan，路径为 **Settings** > **Support** > **IP control settings** > **Wake on LAN**。
+对于其他型号（2017 年及以后），相同的设置位于 **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**，请参阅[这些说明](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-)。
 
-### 添加电视时配对失败
+### 尝试添加电视时配对失败
 
-请确保已在电视的 *Network* 设置中启用 *LG Connect Apps* 功能。
+请确保在电视的 *网络* 设置中启用 *LG Connect Apps* 功能。
 
 ## 已知限制
 
-- 如果 Home Assistant 与电视不在同一网络中，您需要创建一条防火墙规则，允许 Home Assistant 使用 TCP 协议通过 3000 和 3001 端口连接到电视。
-- 大多数较新的电视固件不允许在 `notify` 命令中传递 `icon` 参数，电视会忽略图标，只显示消息内容。
+- 如果 Home Assistant 和您的电视不在同一网络中，您需要创建一条防火墙规则，允许使用 TCP 协议通过 3000 和 3001 端口从 Home Assistant 连接到您的电视。
+- 大多数较新的电视固件不允许向 `notify` 命令传递 `icon` 参数，电视将忽略图标，仅显示消息。
+- 在某些电视固件版本上，向 `notify` 命令传递 `icon` 参数可能会导致通知无法显示。
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准删除流程，无需额外步骤。
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

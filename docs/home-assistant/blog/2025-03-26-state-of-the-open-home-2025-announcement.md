@@ -1,17 +1,18 @@
 ---
-title: 宣布举办 2025 年 State of the Open Home
-description: '<lite-youtube videoid="o4Vctz1KYE" videotitle="状态 of the Open Home 2025"</lite-youtube。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: Announcing State of the Open Home 2025
+description: 4月12日将带来又一场大型直播，满满都是激动人心的更新与公告。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 宣布举办 2025 年 State of the Open Home
 
-<lite-youtube videoid="o4Vctz1_KYE" videotitle="状态 of the Open Home 2025"></lite-youtube>
+# Announcing State of the Open Home 2025
 
-**更新：活动已经结束，而且非常精彩！[点此阅读最大亮点](/home-assistant/blog/2025/04/16/状态-of-the-open-home-recap/)，或[观看完整回放](https://www.youtube.com/watch?v=o4Vctz1_KYE)。**
+<lite-youtube videoid="o4Vctz1_KYE" videotitle="State of the Open Home 2025"></lite-youtube>
 
-🚨 4 月 12 日，我们将直播今年的 State of the Open Home——这是我们每年一次回顾过去一年、展望未来一年的大型活动。和往年一样，这场直播会塞满精彩公告、最新进展，以及很酷的社区亮点。(*如果你有 11 个小时空闲，不妨看看我们过去 5 场 [State of 直播](https://www.youtube.com/playlist?list=PLKsVm4cWHDQBtg2CwzJVoCvx4Mc2yTy7C)！*)
+**更新：活动已圆满结束！[在此阅读最精彩的亮点](/home-assistant/blog/2025/04/16/state-of-the-open-home-recap/)，或[观看完整录像](https://www.youtube.com/watch?v=o4Vctz1_KYE)。**
 
-这也标志着 [Open Home Foundation](https://www.openhomefoundation.org/) 成立、以及 Home Assistant 成为基金会一部分整整一周年。我们会一起回顾这极其重要的一年，并借此机会带来一些重大更新。其中包括新的项目加入基金会 🚀、新的支持者 🎉，以及 Works with Home Assistant 计划的下一步动向 🤝。
+🚨4月12日，我们将直播今年的 State of the Open Home——这是我们回顾过去一年并展望未来的年度活动。与往年一样，本次直播将带来众多精彩公告、更新以及酷炫的社区亮点。（*有11个小时的空闲时间？欢迎观看我们过去5场 [State of 直播](https://www.youtube.com/playlist?list=PLKsVm4cWHDQBtg2CwzJVoCvx4Mc2yTy7C)！*）
 
-我们还会分享 [2024 年 Home Assistant 调查](/home-assistant/blog/2024/12/16/community-survey-2024/)中的一些重要发现，超过 8,500 位用户向我们讲述了他们自己、他们的家，以及他们如何使用 Home Assistant。我们还将发布 Home Assistant 2025 年的[路线图](/home-assistant/blog/categories/roadmap/)，并介绍你的反馈将如何塑造 Open Home 的未来。
+今年是[开放之家基金会（Open Home Foundation）](https://www.openhomefoundation.org/)成立一周年，Home Assistant 也随之成为基金会的一部分。我们将回顾这意义非凡的一年，并借此机会向大家发布一些重大更新。这些更新包括新项目加入基金会 🚀、新的支持者 🎉，以及 Works with Home Assistant 计划的新动向 🤝。
 
-🔔 一定要[点击设置提醒](https://www.youtube.com/watch?v=o4Vctz1_KYE)（北京时间请自行换算；原始时间为 4 月 12 日周六 18:00 GMT / 20:00 CEST / 14:00 EDT / 11:00 PDT），我们迫不及待想在评论区见到你！
+我们还将重点分享 [2024 年 Home Assistant 调查](/home-assistant/blog/2024/12/16/community-survey-2024/)中的一些重要发现，超过 8,500 位用户在调查中向我们介绍了自己、自己的家以及使用 Home Assistant 的方式。我们还将公布 Home Assistant 的 2025 年[路线图](https://www.home-assistant.io/blog/categories/roadmap/)，以及大家的反馈如何塑造开放之家的未来。
+
+🔔 请务必[点击以获取开播提醒](https://www.youtube.com/watch?v=o4Vctz1_KYE)（4月12日星期六 - 18:00 GMT / 20:00 CEST / 14:00 EDT / 11:00 PDT），我们期待在评论区与你相见！

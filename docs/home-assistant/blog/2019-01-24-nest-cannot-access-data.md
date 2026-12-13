@@ -1,20 +1,20 @@
 ---
-title: '[Update: we are wrong] Nest 门锁 用户 out of their own data'
-description: Nest is no longer accepting new developer accounts or certifications,
-  blocking you from accessing your data.
----
-# [Update: we are wrong] Nest 门锁 用户 out of their own data
-
-**更新 1 (Jan 24):** 我们收到一些反馈，表示用户仍然可以创建账号并生成所需密钥。我们刚刚也验证过，情况确实如此。所以目前你依然可以访问自己的数据，这算是个好消息。只是他们对我们那条推文的回复，依然让我们摸不着头脑。也感谢 Reddit 用户 /u/lefos123 [指出](https://www.reddit.com/r/homeassistant/comments/ajgiz2/nest_locks_users_out_of_their_own_data/eevh8on/)，Nest 其实早在 2018 年 11 月就 ~~宣布了这件事~~ [更新了相关链接](https://开发者.nest.com/)。
-
-虽然目前还能用，但我们依然对 Nest API 的未来感到担忧。
-
+title: 【更新：我们错了】Nest 将用户锁在自己的数据之外
+description: Nest 不再接受新的开发者账号或认证，使你无法访问自己的数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
 
-对于 Nest 产品用户来说，这是个令人难过的消息：Nest 不再接受新的开发者账号申请。这意味着如果你购买了 Nest 温控器，你将无法再访问属于你自己的数据。
+# 【更新：我们错了】Nest 将用户锁在自己的数据之外
 
-新的 Home Assistant 用户将无法再集成他们的 Nest 产品。已经把 Home Assistant 与 Nest 完成集成的现有用户则暂时不受影响。
+**更新 1（1 月 24 日）：** 我们收到一些用户反馈，称他们仍然可以创建账户并生成正确的密钥。我们刚刚进行了验证，情况确实如此。所以目前你仍然可以访问你的数据，这是件好事。我们仍然对我们那条推文所得到的回应感到困惑。同时感谢 Reddit 用户 /u/lefos123 [指出](https://www.reddit.com/r/homeassistant/comments/ajgiz2/nest_locks_users_out_of_their_own_data/eevh8on/)他们于 2018 年 11 月~~宣布了此事~~[更新了链接](https://developers.nest.com/)。
 
-我们希望 Nest 后续能推出新的开发者计划，或者增加对 Nest 温控器本地控制的支持；如果他们这么做了，我们会更新这篇文章。在那之前，我们已经无法继续推荐大家购买或使用任何 Nest 产品。
+尽管它目前仍然可用，但我们仍然对 Nest API 的未来感到担忧。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">We&#39;re currently restructuring our developer program and are no longer accepting new 开发者 to the program or performing client 集成 reviews for existing 开发者 until the new program is implemented. Stay tuned for further details and announcements.</p>&mdash; Nest (@nest) <a href="https://twitter.com/nest/status/1085385542538276866?ref_src=twsrc%5Etfw">January 16, 2019</a></blockquote>
+---
+
+对于拥有 Nest 产品的用户来说，有一个悲伤的消息：Nest 不再接受新的开发者账户。这意味着，如果你购买了 Nest 温控器，你将无法再访问你自己的数据。
+
+新的 Home Assistant 用户将无法集成他们的 Nest 产品。已经将 Home Assistant 与 Nest 集成的 Home Assistant 用户不受影响。
+
+我们希望 Nest 能够实施新的计划，或者增加对本地控制 Nest 温控器的支持；如果他们这样做了，我们将更新这篇文章。在此之前，我们不再推荐购买或使用任何 Nest 产品。
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">我们目前正在重组开发者计划，在新计划实施之前，不再接受新的开发者加入该计划，也不再为现有开发者执行客户端集成审查。敬请关注更多细节和公告。</p>&mdash; Nest (@nest) <a href="https://twitter.com/nest/status/1085385542538276866?ref_src=twsrc%5Etfw">2019 年 1 月 16 日</a></blockquote>

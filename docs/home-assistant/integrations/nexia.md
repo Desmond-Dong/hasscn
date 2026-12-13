@@ -1,20 +1,14 @@
 ---
 title: Nexia/American Standard/Trane
-description: 'The Nexia/American Standard/Trane integration allows you to integrate your Nexia(https://mynexia.com/) (Trane) thermostats or American。'
-
-ha_category:
-  - Binary sensor
-  - Climate
-  - Scene
-  - Sensor
-  - Switch
 ha_release: 0.108
+ha_domain: nexia
+ha_integration_type: hub
+ha_category:
+  - Thermostats & heating
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@bdraco'
-ha_domain: nexia
-ha_dhcp: true
+  - @bdraco
 ha_platforms:
   - binary_sensor
   - climate
@@ -23,119 +17,115 @@ ha_platforms:
   - scene
   - sensor
   - switch
-ha_integration_type: hub
+description: 将 Trane 和 American Standard 温控器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Nexia/American Standard/Trane
 
-The **Nexia/American Standard/Trane** integration allows you to integrate your [Nexia](https://mynexia.com/) (Trane) thermostats or [American Standard](https://asairhome.com/) thermostats into Home Assistant.
+**Nexia/American Standard/Trane** 集成 允许您将 [Nexia](https://mynexia.com/)（Trane）温控器或 [American Standard](https://asairhome.com/) 温控器集成到 Home Assistant 中。
 
-Home Assistant 目前支持以下设备类型：
+目前支持以下 Home Assistant 设备类型：
 
 - [二进制传感器](#binary-sensor)
 - [气候](#climate)
-- [传感器](#传感器)
-- [场景](#场景)
-- [开关](#开关)
+- [传感器](#sensor)
+- [场景](#scene)
+- [开关](#switch)
 
-## Configuration
+## 配置
 
-To add the **Nexia/American Standard/Trane** hub to your Home Assistant instance, use this My button:
+要将 Nexia/American Standard/Trane hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nexia)
 
-Nexia/American Standard/Trane can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=nexia).
-- From the list, select **Nexia/American Standard/Trane**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nexia) 按钮。
+
+- 搜索 **Nexia/American Standard/Trane** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-### Binary sensor
+### 二进制传感器
 
-为每个恒温器添加以下二进制传感器：
+每个温控器会添加以下二进制传感器：
 
-- Blower Active
+- 风机运行中（Blower Active）
 
-### Sensor
+### 传感器
 
-为每个恒温器添加以下传感器：
+每个温控器会添加以下传感器：
 
-- 空气净化器模式
-- 当前压缩机速度
-- 要求的压缩机速度
-- 室外温度
-- 相对湿度
-- 系统状态
+- 空气净化器模式（Air Cleaner Mode）
+- 当前压缩机转速（Current Compressor Speed）
+- 请求的压缩机转速（Requested Compressor Speed）
+- 室外温度（Outdoor Temperature）
+- 相对湿度（Relative Humidity）
+- 系统状态（System Status）
 
-为每个恒温器区域添加以下传感器：
+每个温控器区域会添加以下传感器：
 
-- 区域温度
-- 区域设定点状态
-- 区域状态
+- 区域温度（Zone Temperature）
+- 区域设定点状态（Zone Setpoint Status）
+- 区域状态（Zone Status）
 
-### Climate
+对于包含多个 RoomIQ 传感器的区域，每个 RoomIQ 传感器会添加以下传感器（如果您的设备支持 [RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)）。这些传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为启用它们还会在每次 Nexia 数据刷新时获取当前 RoomIQ 传感器状态，这可能会增加 5–40 秒的延迟和额外的网络流量。您可以[在实体设置中启用它们](/home-assistant/docs/configuration/customizing-entities/)。
 
-气候平台可让您控制恒温器。
+- 温度（Temperature）
+- 湿度（Humidity）
+- 电池电量（如果 RoomIQ 传感器由电池供电）
 
-支持以下特灵恒温器：`XL1050`、`XL850`、`XL824`
+### 气候
 
-据报告，以下美国标准恒温器可以工作：“AZONE1050”、“AZONE850”、“ACONT824”
+气候平台允许您控制温控器。
 
-不支持以下恒温器：`XL624`、`XL950`、`AZONE950`、`AZEMT500`、`AZEMT400B`
+支持以下 Trane 温控器：`XL1050`、`XL850`、`XL824`
 
-其他恒温器可能会工作，但尚未经过测试。
+以下 American Standard 温控器已被报告可以使用：`AZONE1050`、`AZONE850`、`ACONT824`
 
-### Number
+以下温控器不受支持：`XL624`、`XL950`、`AZONE950`、`AZEMT500`、`AZEMT400B`
 
-数字平台可让您在支持变速风扇的系统上调整风扇速度。
+其他温控器可能可以使用，但尚未经过测试。
 
-### Scene
+### 数字
 
-场景平台可让您激活 nexia 自动化。
+数字平台允许您在支持变速风机的系统上调节风机速度。
 
-### Switch
+### 场景
 
-为每个恒温器添加以下启用/禁用开关：
+场景平台允许您激活 nexia 自动化。
 
-- 紧急加热（如果设备支持）
+### 开关
 
-为每个恒温器区域添加以下启用/禁用开关：
+每个温控器会添加以下启用/禁用开关：
 
-- Hold mode
+- 紧急制热（如果设备支持）
 
-The following include/exclude switch is added for each RoomIQ sensor (if the device supports
-[RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)).
+每个温控器区域会添加以下启用/禁用开关：
 
-- 包含“YOUR_SENSOR_NAME”（带有您的传感器名称）
+- 保持模式（Hold mode）
 
-这些开关允许您选择将哪些 RoomIQ 传感器包含在区域的平均温度中。
-要更改您选择的传感器，请设置每个开关来代表您的选择。
-最后一次此类更改后几秒钟，选择将发送到制造商的 Web 服务。
-通常需要 10-15 秒才能完成，具体取决于 Web 服务。
+每个 RoomIQ 传感器会添加以下包含/排除 switch（如果设备支持
+[RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)）。
+
+- 包含 `YOUR_SENSOR_NAME`（使用您的传感器名称）
+
+这些开关允许您选择将哪些 RoomIQ 传感器包含在区域的平均温度计算中。
+要更改您选择的传感器，请将每个开关设置为您的选择。
+在最后一次此类更改的几秒钟后，该选择将被发送到制造商的 Web 服务。
+通常需要 10–15 秒才能完成，具体取决于 Web 服务。
 必须至少选择一个传感器。
-如果排除所有传感器，开关将恢复显示区域的设置。
+如果您排除了所有传感器，开关将恢复为显示该区域的设置。
 
-### 操作 `nexia.set_aircleaner_mode`
+## 动作列表
 
-设置空气净化器模式。选项包括“自动”、“快速”和 
-“过敏”。此设置将影响同一恒温器上的所有区域。
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | String or list of strings that point at `entity_id`'s of climate devices to control.
-| `aircleaner_mode` | no | 'auto', 'quick', or 'allergy'
-
-### 操作 `nexia.set_humidify_setpoint`
-
-设置加湿设定点。此设置将影响同一恒温器上的所有区域。
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | String or list of strings that point at `entity_id`'s of climate devices to control.
-| `humidity` | no | Humidify setpoint level, from 35 to 65.
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

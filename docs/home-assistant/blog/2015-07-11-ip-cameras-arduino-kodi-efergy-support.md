@@ -1,17 +1,16 @@
 ---
-title: 现已支持 IP 摄像头、Arduino、Kodi 和 Efergy 能耗监测器
-description: '又过了一个月，Home Assistant 迎来了一批很棒的新功能。本月发布由 balloob(https://github.com/balloob)、ettisan(https://github.com/ettisan)、fabaff(https://github.com/fabaff)、gyran(htt。'
+title: 现已支持 IP 摄像头、Arduino、Kodi 和 Efergy 能源监测器
+description: 新增对 IP 摄像头、Arduino、Kodi 和 Efergy 监测器的支持 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 现已支持 IP 摄像头、Arduino、Kodi 和 Efergy 能耗监测器
 
-又过了一个月，Home Assistant 迎来了一批很棒的新功能。本月发布由 [balloob](https://github.com/balloob)、[ettisan](https://github.com/ettisan)、[fabaff](https://github.com/fabaff)、[gyran](https://github.com/gyran)、[jamespcole](https://github.com/jamespcole)、[michaelarnauts](https://github.com/michaelarnauts)、[miniconfig](https://github.com/miniconfig) 和 [rmkraus](https://github.com/rmkraus) 共同实现。
+又一个月过去了，Home Assistant 中新增了一些很棒的新功能。本月的版本由 [balloob](https://github.com/balloob)、[ettisan](https://github.com/ettisan)、[fabaff](https://github.com/fabaff)、[gyran](https://github.com/gyran)、[jamespcole](https://github.com/jamespcole)、[michaelarnauts](https://github.com/michaelarnauts)、[miniconfig](https://github.com/miniconfig) 和 [rmkraus](https://github.com/rmkraus) 共同实现。
 
-这次发布还包含了我做的一些架构调整。首先，前端现在基于 [NuclearJS](http://optimizely.github.io/nuclear-js/) JavaScript 后端，这极大地改善了前端代码的组织和优化。另一个变化是，Home Assistant 现在会按需安装依赖，而不是一次性为所有受支持设备安装全部依赖。
+此版本包含了我做出的一些架构变更。首先是前端现在基于 [NuclearJS](http://optimizely.github.io/nuclear-js/) JavaScript 后端。这极大地帮助了前端代码的组织和优化。另一项变更是，Home Assistant 现在会按需安装依赖，而不是为所有支持的设备安装依赖。
 
 __IP 摄像头支持__
-James 付出了大量努力，为 Home Assistant 增加了 IP 摄像头支持，并已包含在本次发布中。首个版本聚焦于通用 IP 摄像头支持，这意味着只要摄像头能通过 URL 提供 JPEG 图像，就可以集成。
+James 非常努力地为 Home Assistant 添加了 IP 摄像头支持，并已包含在此版本中。初始版本侧重于提供通用 IP 摄像头支持。这意味着任何能通过 URL 提供 JPEG 图像的网络摄像头都可以集成。
 
-Home Assistant 会通过服务器转发到摄像头的请求，让你可以在 Home Assistant 应用中访问内网里的 IP 摄像头。
+Home Assistant 会通过服务器将请求路由到你的摄像头，让你可以通过 Home Assistant 应用将网络内部的 IP 摄像头暴露出来。
 
 ```yaml
 # Example configuration.yaml entry
@@ -24,13 +23,13 @@ camera:
 ```
 
 :::note
-要更新到最新版本，请运行 <code>script/update</code>。如遇到问题，请在 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 上反馈。
+要更新到最新版本，请运行 <code>scripts/update</code>。请在 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 上报告任何问题。
 :::
 
 <!--more-->
 
 __Arduino__
-<img src='/home-assistant/images/supported_brands/arduino.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabian 贡献了 Arduino 接口支持。你现在可以通过 USB 连接 Arduino，将引脚作为传感器数据暴露出来，并通过开关写入引脚状态。可查看[文档](/home-assistant/integrations/arduino/)了解详细入门指南。
+<img src='/home-assistant/images/supported_brands/arduino.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabian 贡献了与 Arduino 对接的支持。这样你就可以通过 USB 连接 Arduino，将引脚暴露为传感器数据，并通过开关写入引脚。请查看文档获取详尽的入门指南。
 
 ```yaml
 # Example configuration.yaml entry
@@ -56,7 +55,7 @@ sensor:
 ```
 
 __Kodi (XBMC)__
-<img src='/home-assistant/images/supported_brands/kodi.png' style='border:none; box-shadow: none; float: right;' height='50' /> Ettisan 为媒体播放器组件贡献了 Kodi（XBMC）平台。这让你可以跟踪正在播放的媒体并进行控制。
+<img src='/home-assistant/images/supported_brands/kodi.png' style='border:none; box-shadow: none; float: right;' height='50' /> Ettisan 为媒体播放器组件贡献了 Kodi (XBMC) 平台。这样你就可以跟踪正在播放的所有媒体，并对其进行控制。
 
 ```yaml
 # Example configuration.yaml entry
@@ -69,7 +68,7 @@ media_player:
 ```
 
 __TP-Link__
-<img src='/home-assistant/images/supported_brands/tp-link.png' style='border:none; box-shadow: none; float: right;' width='150' /> Michael 为设备追踪器添加了 TP-Link 支持。如果你使用 TP-Link 路由器，现在可以进行在家状态检测。
+<img src='/home-assistant/images/supported_brands/tp-link.png' style='border:none; box-shadow: none; float: right;' width='150' /> Michael 为设备追踪器添加了 TP-Link 支持。这样如果你有 TP-Link 路由器，现在就可以检测在家状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -80,8 +79,8 @@ device_tracker:
   password: YOUR_ADMIN_PASSWORD
 ```
 
-__Efergy 能耗监测器__
-<img src='/home-assistant/images/supported_brands/efergy.png' style='border:none; box-shadow: none; float: right;' height='50' /> Miniconfig 贡献了对 [Efergy 电表](https://efergy.com)的支持。要获取应用令牌，请登录 Efergy 账户，进入设置页面，选择 App tokens，然后点击“Add token”。
+__Efergy 能源监测器__
+<img src='/home-assistant/images/supported_brands/efergy.png' style='border:none; box-shadow: none; float: right;' height='50' /> Miniconfig 贡献了对 [Efergy 电能表](https://efergy.com)的支持。要获取应用令牌，请登录你的 Efergy 账户，前往设置页面，点击 App tokens，然后点击"Add token"。
 
 ```yaml
 # Example configuration.yaml entry
@@ -98,7 +97,7 @@ sensor:
 ```
 
 __Forecast.io__
-Fabian 增加了 [Forecast.io](https://forecast.io/) 支持，用于在 Home Assistant 中获取天气预报。你需要一个 API 密钥，免费但需要先[注册](https://developer.forecast.io/register)。要将 Forecast.io 添加到你的安装中，请在 `configuration.yaml` 中加入以下内容：
+Fabian 为 Home Assistant 添加了对 [Forecast.io](https://forecast.io/) 的支持，以获取天气预报。你需要一个 API 密钥，它是免费的，但需要[注册](https://developer.forecast.io/register)。要将 Forecast.io 添加到你的安装中，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry

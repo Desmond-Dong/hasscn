@@ -1,98 +1,129 @@
 ---
 title: uHoo
-description: 'The uHoo integration lets you integrate uHoo(https://getuhoo.com) devices into Home Assistant. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2026.2
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@getuhoo'
-  - '@joshsmonta'
 ha_domain: uhoo
 ha_integration_type: hub
-ha_category: []
-ha_quality_scale: bronze
+ha_category:
+  - Air quality
+ha_iot_class: Cloud Polling
+ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @getuhoo
+  - @joshsmonta
 ha_platforms:
   - sensor
-ha_config_flow: true
+description: 将 uHoo 与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # uHoo
 
-The **uHoo** integration lets you integrate [uHoo](https://getuhoo.com) devices into Home Assistant.
+**uHoo** 集成 可让你将 [uHoo](https://getuhoo.com) 设备集成到 Home Assistant 中。
 
-## About uHoo
+## 关于 uHoo
 
-uHoo delivers advanced, real-time indoor air quality monitoring designed to help you understand, manage, and improve the air in your home. By measuring 9 key environmental factors, uHoo provides accurate and science-backed insights that support healthier living and smarter home automation.
+uHoo 提供先进的实时室内空气质量监测，帮助你了解、管理和改善家中的空气。通过测量 9 项关键环境因素，uHoo 提供准确且有科学依据的洞察，支持更健康的生活方式和更智能的家居自动化。
 
-What sets uHoo apart is its suite of proprietary health and safety indices that go beyond raw data to show you exactly how your environment affects your well-being, helping you act before problems even start.
-- Virus index
-- Mold index
-- Influenza index
+uHoo 的独特之处在于其一系列专有的健康与安全指数，它们超越了原始数据，直观展示你的环境如何影响你的健康，帮助你在问题出现之前就采取行动。
+- 病毒指数
+- 霉菌指数
+- 流感指数
 
-Connecting uHoo with Home Assistant unlocks even more possibilities: create air-quality-based routines, receive instant alerts, track long-term trends, and maintain a safer, more energy-efficient home environment.
+将 uHoo 与 Home Assistant 连接可以解锁更多可能：创建基于空气质量的自动化例程、接收即时提醒、追踪长期趋势，并维持一个更安全、更节能的家居环境。
 
-With uHoo, you can confidently make better decisions about your indoor air and stay on top of your game every day.
+有了 uHoo，你可以自信地对室内空气做出更好的决策，每天保持最佳状态。
 
-## Supported devices
+## 支持的设备
 
 - [uHoo Smart Air Monitor](https://getuhoo.com/home/smart-air-monitor)
 - [uHoo Caeli Air Monitor](https://getuhoo.com/home/caeli)
 
-## Prerequisites
+## 前提条件
 
-1. Download the **uHoo** app from the [App Store](https://apps.apple.com/app/id1084953997) or [Google Play](https://play.google.com/store/apps/details?id=com.uhooair).
-2. Sign up for a uHoo account.
-3. Register at least one device to your account.
-4. Upgrade your account to uHoo Premium.
-5. Login the [uHoo web dashboard](https://premium.getuhoo.com/) and tap the **Account** icon in the bottom left corner.
-6. Navigate to the **API Key** section and enter your account password to create an API key.
+1. 从 [App Store](https://apps.apple.com/app/id1084953997) 或 [Google Play](https://play.google.com/store/apps/details?id=com.uhooair) 下载 **uHoo** 应用。
+2. 注册一个 uHoo 账户。
+3. 在你的账户中注册至少一台设备。
+4. 将你的账户升级为 uHoo Premium。
+5. 登录 [uHoo 网页仪表盘](https://premium.getuhoo.com/)，点击左下角的 **Account**（账户）图标。
+6. 前往 **API Key** 部分，输入你的账户密码以创建 API 密钥。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 uHoo hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Supported functionality
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=uhoo)
 
-### Sensors
+<details>
+<summary>手动配置步骤</summary>
 
-- Temperature
-- Relative humidity
-- PM2.5 (Particulate Matter)
-- Total volatile organic compounds (TVOC)
-- Carbon dioxide (CO2)
-- Carbon monoxide (CO)
-- Air pressure
-- Ozone
-- Nitrogen dioxide (NO2)
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### Indices
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-- Virus index
-- Mold index
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=uhoo) 按钮。
 
-### Data frequency
+- 搜索 **uHoo** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-- This integration polls data from the devices every 5 minutes.
+</details>
 
-## Troubleshooting
+## 支持的功能
 
-### I can't login the uHoo Premium web dashboard
+### 传感器
 
-Login your uHoo app and confirm your account is in uHoo Premium, or reach out to support@getuhoo.com for further assistance.
+- 温度
+- 相对湿度
+- PM2.5（细颗粒物）
+- 总挥发性有机化合物（TVOC）
+- 二氧化碳（CO2）
+- 一氧化碳（CO）
+- 气压
+- 臭氧
+- 二氧化氮（NO2）
 
-### I can't see my devices
+### 指数
 
-Make sure that your devices are visible in the uHoo app, and that you have used the same account to create the API key in the web dashboard.
+- 病毒指数
+- 霉菌指数
+- 流感指数
 
-### I can't see my data
+### 数据频率
 
-Check your API key and make sure it is up to date.
+- 此集成每 5 分钟轮询一次设备数据。
 
-## Removing the integration
+## 故障排除
 
-This integration follows standard integration removal. We suggest that you update your API key afterwards for security reasons.
+### 我无法登录 uHoo Premium 网页仪表盘
 
-### To remove an integration instance from Home Assistant
+登录你的 uHoo 应用并确认你的账户已升级为 uHoo Premium，或联系 support@getuhoo.com 获取进一步帮助。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+### 我看不到我的设备
+
+请确保你的设备在 uHoo 应用中可见，并且你在网页仪表盘中创建 API 密钥时使用的是同一个账户。
+
+### 我看不到我的数据
+
+请检查你的 API 密钥，确保它是最新的。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。出于安全考虑，建议你在移除后更新你的 API 密钥。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

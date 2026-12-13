@@ -1,41 +1,70 @@
 ---
-title: 远程访问
-description: '如果您希望在外出时登录 Home Assistant，则需要使您的实例能够远程访问。以下是几种实现方式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 远程访问 Home Assistant
+description: 有多种方式可以从家庭网络之外访问你的 Home Assistant。推荐的方式是 Home Assistant Link，它无需向互联网暴露任何内容即可工作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/configuration/securing/
+  - title: 保护你的实例
+  - url: https://www.nabucasa.com/config/remote/
+  - title: Home Assistant Link - 远程访问
 ---
-# 远程访问
 
-如果您希望在外出时登录 Home Assistant，则需要使您的实例能够远程访问。以下是几种实现方式。
+# 远程访问 Home Assistant
+
+默认情况下，你只能在本地网络中访问你的 Home Assistant，这保证了私密性和安全性。如果你想从家外访问它，例如在上班或度假时控制你的设备，你有几种选择。
+
+对大多数人来说，最简单、最安全的方式是 [Home Assistant Link](https://www.home-assistant.io/link/)。其他方式在下方列出，供喜欢自己动手设置的用户参考。
 
 :::tip
-请记住在执行此操作之前遵循[安全检查清单](/home-assistant/docs/configuration/securing/)。
+在将 Home Assistant 暴露到互联网之前，请先遵循[安全检查清单](/home-assistant/docs/configuration/securing/)。
 :::
 
-## Home Assistant Cloud
+## Home Assistant Link
 
-<a href="https://www.nabucasa.com">Home Assistant Cloud</a> 的用户可以使用 <a href="https://www.nabucasa.com/config/remote/">Home Assistant Cloud 远程访问</a>功能，无需任何配置。
+[Home Assistant Link](https://www.nabucasa.com) 让你随时随地远程访问你的 Home Assistant，无需在路由器上打开任何端口，也无需将家庭网络暴露到互联网。登录后，只需在用户界面中切换一个开关即可完成设置。
 
-系统将为您生成一个唯一的远程 URL，并提供证书，以便您与 Home Assistant 的所有流量都自动加密。
+系统会为你生成一个唯一的远程 URL，你的设备与家之间的所有流量都会自动加密。你的 Home Assistant Link 订阅还能为 Home Assistant 本身的开发提供资金支持。
 
 ## VPN
 
-远程访问 Home Assistant 的一种安全方式是使用虚拟专用网络 (VPN) 服务，例如 [Tailscale](https://tailscale.com/) 或 [ZeroTier One](https://www.zerotier.com/)。
+远程访问 Home Assistant 的一种安全方式是使用虚拟专用网络（VPN）服务，例如 [Tailscale](https://tailscale.com/) 或 [ZeroTier One](https://www.zerotier.com/)。
 
-在从本地网络外部连接到 Home Assistant 之前，需要先建立 VPN 连接。VPN 使此连接变得安全。当使用 Home Assistant Companion 应用程序（例如在移动设备上）时，如果没有此连接，您的传感器将不会在 Home Assistant 中更新。
+在从本地网络之外连接 Home Assistant 之前，需要先建立 VPN 连接。VPN 会保证此连接的安全。使用 Home Assistant Companion 应用（例如在移动设备上）时，如果没有此连接，你的传感器将不会在 Home Assistant 中更新。
+
+## 反向代理
+
+反向代理是位于 Home Assistant 前面的中间服务器。使用反向代理时，你必须将 Home Assistant 配置为信任它；否则，请求会被有意拦截。
+
+要信任你的反向代理，请前往 [![Open **Settings** > **System** > **Network** in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)。在 **HTTP server** 下，打开 **Trust X-Forwarded-For**，并将代理添加到 **Trusted proxies** 中。
+
+参见 [HTTP 集成文档中的反向代理](/home-assistant/integrations/http/#reverse-proxies)。
+
+如果你的反向代理或 CDN 会缓存响应，请参见[反向代理或 CDN 后面的缓存](/home-assistant/integrations/http/#caching-behind-a-reverse-proxy-or-cdn)。
 
 ## 端口转发
 
-在您的路由器上设置端口转发（任意端口）到运行 Home Assistant 的计算机的 8123 端口。有关如何执行此操作的一般说明，可以通过搜索 `<路由器型号> 端口转发说明` 找到。您可以使用路由器上的任何空闲端口并将其转发到端口 8123。
+设置从路由器到 Home Assistant 监听端口的端口转发。要找到此端口，请前往 [![Open **Settings** > **System** > **Network** in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)。在 **HTTP server** 下，查看 **Server port**。
 
-开放端口的一个问题是，一些互联网服务提供商只提供动态 IP。这可能导致您在外出时无法访问 Home Assistant。您可以使用免费的动态 DNS 服务（如 [DuckDNS](https://www.duckdns.org/)）来解决此问题。
+默认端口取决于你的安装方式：
 
-如果您无法远程访问您的 Home Assistant 安装，请记住检查您的 ISP 是否为您提供专用 IP，而不是通过 [CG-NAT](https://en.wikipedia.org/wiki/Carrier-grade_NAT) 与其他用户共享的 IP。由于 IPv4 地址短缺，这种情况如今相当普遍。一些（如果不是大多数）ISP 会要求您支付额外费用才能获得专用 IPv4 地址。
+- 新安装的 Home Assistant Operating System 使用端口 80。
+- 在 2026.8 之前设置的 Home Assistant OS 安装会保留其已使用的端口，通常是 8123。
+- 其他安装类型使用端口 8123。
 
-仅仅开放端口是不安全的。如果您要远程访问 Home Assistant 安装，绝对应该考虑加密您的流量。有关详细信息，请查看[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)博客文章或这篇关于在 Home Assistant 中使用 Let's Encrypt 的[详细指南](https://community.home-assistant.io/t/196970)。
+端口转发需要在路由器的设置中进行，通常通过其网页界面或应用。每个路由器的步骤都不同。要了解具体步骤，请查看路由器的说明书，或在网络上搜索你的路由器型号和"端口转发"。在路由器上，你可以使用任何空闲端口并将其转发到 Home Assistant 的端口。
+
+开放端口的一个问题是，某些互联网服务提供商只提供动态 IP。这可能导致你在外出时无法访问 Home Assistant。你可以通过使用免费的动态 DNS 服务（如 [DuckDNS](https://www.duckdns.org/)）来解决这个问题。
+
+如果你无法远程访问你的 Home Assistant 安装，请记得检查你的 ISP 是否为你提供了专用 IP，而不是通过 [CG-NAT](https://en.wikipedia.org/wiki/Carrier-grade_NAT) 与其他用户共享的 IP。由于 IPv4 地址短缺，这种情况如今已相当普遍。一些（甚至大多数）ISP 会要求你支付额外费用才能分配到专用的 IPv4 地址。
+
+:::caution
+仅仅开放一个端口并不安全。如果你要远程访问 Home Assistant 安装，你绝对应该考虑对流量进行加密。详情请查看[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)的博客文章，或这篇关于在 Home Assistant 中使用 Let's Encrypt 的[详细指南](https://community.home-assistant.io/t/196970)。
+:::
 
 ## 将远程 URL 添加到 Home Assistant
 
-要设置可以从本地网络外部访问您的 Home Assistant 的 URL，请按照以下步骤操作：
+要设置从本地网络之外访问你的 Home Assistant 所使用的 URL，请按照以下步骤操作：
 
-1. 在左下角，选择您的用户名以进入您的[**用户资料**](https://my.home-assistant.io/redirect/profile/)，并确保已启用**高级模式**。
-2. 转到[**设置** > **系统** > **网络**](https://my.home-assistant.io/redirect/network/)。
-3. 在 **Home Assistant URL** 下，输入您之前为您的实例设置的外部 URL。
+1. 前往 [![Open **Settings** > **System** > **Network** in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)。
+2. 在 **Home Assistant URL** 下，在 **Internet** 字段中输入你之前为实例设置的外部 URL。
+    - 如果你使用 Home Assistant Link，可以改为打开 **Use Home Assistant Link**，系统会自动使用你的 Nabu Casa URL。
+3. 选择 **Save**。

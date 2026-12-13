@@ -1,44 +1,38 @@
 ---
 title: Envisalink
-description: 关于如何使用 envisalink evl3/evl4 板将 DSC/Honeywell 报警面板与 Home Assistant 集成的说明。
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Sensor
 ha_release: 0.23
-ha_iot_class: Local Push
 ha_domain: envisalink
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Alarm systems
+ha_iot_class: Local Push
+ha_quality_scale: legacy
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
   - sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 关于如何使用 envisalink evl3/evl4 板将 DSC/Honeywell 报警面板与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Envisalink
 
-**Envisalink** 集成允许拥有 DSC 或 Honeywell 报警面板的 Home Assistant 用户，将报警系统及其传感器接入 Home Assistant，从而为家庭提供更丰富的信息。Home Assistant 与报警面板之间的连接是通过 Eyez On 生产的一种设备实现的，这个设备被称为 Envisalink。Envisalink evl3 和 evl4 板为报警面板提供 TCP/IP 接口，并模拟一个报警键盘。该板卡还公开了一个基于原始 TCP/IP 的 API，本集成正是构建在该 API 之上。目前最新型号是 Envisalink 4，本集成同时支持 evl3 和 evl4。
+**Envisalink** 集成 集成让拥有 DSC 或 Honeywell 报警面板的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供关于家庭的丰富信息。Home Assistant 与报警面板之间的连接通过 Eyez On 生产的一款名为 Envisalink 的设备实现。Envisalink evl3 和 evl4 板为报警面板提供 TCP/IP 接口，模拟报警键盘。该板还暴露了基于原始 TCP/IP 的 API，本集成正是基于此构建的。目前，Envisalink 版本 4 是最新型号。本集成同时支持 evl3 和 evl4。
 
-有关 evl3 和 evl4 板卡的更多信息，请访问 [eyezon 网站](https://www.eyezon.com/)。
+请访问 [eyezon 网站](https://www.eyezon.com/) 了解有关 evl3 和 evl4 板的更多信息。
 
-目前，Home Assistant 支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor：报告防区状态（可查看[类型/类别](/home-assistant/integrations/binary_sensor/#device-class)列表，以了解防区可能的可视化表示）
-- Sensor：模拟连接到报警面板的字母数字键盘
-- Alarm control panel：报告分区状态，并可用于布防或撤防系统
+- 二进制传感器：报告地理区域区域（zone）状态（查看 [type/class](/home-assistant/integrations/binary_sensor/#device-class) 列表，了解您的地理区域区域可能的可视化效果。）
+- 传感器：模拟连接到报警面板的字母数字键盘
+- 报警控制面板：报告分区状态，并可用于布防/撤防系统
 
-这是一个完全基于事件的集成。Envisalink 设备发送的任何事件都会立即反映到 Home Assistant 中。
+这是一个完全基于事件的集成。Envisalink 设备发送的任何事件都会立即反映在 Home Assistant 中。
 
-从 0.29 版本开始，支持 `alarm_trigger` 服务。您可以直接从 Home Assistant 触发基于 Envisalink 的报警。例如，现在可以通过 Home Assistant 自动化将较新的 Z-Wave/Zigbee 传感器整合进传统报警系统中。
+从 0.29 版本开始，支持 alarm_trigger 服务。可以直接从 Home Assistant 触发基于 envisalink 的报警。例如，现在可以通过 Home Assistant 自动化将较新的 Z-Wave/Zigbee 传感器集成到传统报警系统中。
 
-`configuration.yaml` 文件中必须存在 `envisalink` 部分，并至少包含以下必需选项。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+`configuration.yaml` 文件中必须存在 `envisalink` 部分，并根据需要包含以下选项。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -68,23 +62,23 @@ envisalink:
 
 ```yaml
 host:
-  description: 家庭网络中 Envisalink 设备的 IP 地址或主机名（host.fqdn.tld）。
+  description: Envisalink 设备在家庭网络中的 IP 地址或主机名（host.fqdn.tld）。
   required: true
   type: string
 panel_type:
-  description: "根据您的报警系统类型设置为 `HONEYWELL` 或 `DSC`。"
+  description: "`HONEYWELL` 或 `DSC`，取决于您拥有的报警系统。"
   required: true
   type: string
 user_name:
-  description: 连接设备时用于身份验证的用户名。必须是直接连接该设备的用户名，而不是 EyezOn 账户的用户名。在 Honeywell 报警面板上，用户名和密码相同。
+  description: 连接设备时用于身份验证的用户名。这必须是直接连接设备的用户名，而不是您的 EyezOn 账户的用户名。在 Honeywell 报警面板上，用户名/密码相同。
   required: true
   type: string
 password:
-  description: 连接设备时用于身份验证的密码。必须是直接连接该设备的密码，而不是 EyezOn 账户的密码。EVL3 最多只支持 6 个字符。
+  description: 连接设备时用于身份验证的密码。这必须是直接连接设备的密码，而不是您的 EyezOn 账户的密码。EVL3 最多只支持 6 个字符。
   required: true
   type: string
 code:
-  description: 您报警面板的代码，用于在布防或撤防时验证用户输入。如果未提供该值，集成会在运行时提示用户输入代码。
+  description: 您的报警面板的密码，用于在布防/撤防期间验证用户输入。如果不提供此值，集成将在运行时提示用户输入密码。
   required: false
   type: string
 port:
@@ -93,46 +87,46 @@ port:
   default: 4025
   type: integer
 evl_version:
-  description: evl3 填 3，evl4 填 4。
+  description: evl3 为 3，evl4 为 4。
   required: false
   default: 3
   type: integer
 keepalive_interval:
-  description: 这是一个定期发送到 Envisalink 板卡的心跳信号（单位为秒），用于防止设备重启。DSC 和 Honeywell 系统都需要此设置。
+  description: 这是发送到您的 Envisalink 板的周期性心跳信号（以秒为单位），以防止其重启。DSC 和 Honeywell 系统都需要此项。
   required: false
   default: 60
   type: integer
 zonedump_interval:
-  description: 这是 Envisalink 定期导出所有防区状态的时间间隔（单位为秒）。Honeywell 系统需要此设置，因为它们无法正确发送防区关闭事件。DSC 板卡从技术上来说不一定需要此项。
+  description: 这是 Envisalink 输出所有地理区域区域状态的间隔（以秒为单位）。Honeywell 系统需要此项，因为它们无法正确发送地理区域区域关闭事件。DSC 板在技术上不需要此项。
   required: false
   default: 30
   type: integer
 timeout:
-  description: 与 envisalink 通信时的网络连接超时时间。如果在此时间（秒）内无法建立连接，集成将停止继续尝试连接。
+  description: 与 envisalink 通信时的网络连接超时。如果在此时间（以秒为单位）内未建立连接，集成将停止尝试连接。
   required: false
   default: 10
   type: integer
 panic_type:
-  description: "DSC 和 Honeywell 板卡都支持紧急报警。该设置会在 Home Assistant 中调用 `alarm_trigger` 动作时使用，用于决定触发哪种类型的紧急报警。有效值为：Police、Fire、Ambulance。"
+  description: "DSC 和 Honeywell 板都支持紧急报警（panic alarm）。当在 Home Assistant 中调用 alarm_trigger 动作时会使用此项。它决定触发哪种类型的紧急报警。有效值为：Police、Fire、Ambulance。"
   required: false
   default: Police
   type: string
 zones:
-  description: "Envisalink 板卡无法告知我们哪些防区实际在用，因此每个防区都必须在 Home Assistant 中手动配置。防区编号应与您报警系统中的配置一致，范围必须在 1 到 64 之间。每个防区至少需要提供一个名称。有关防区可视化表示的更多信息，请参阅 [binary sensor](/home-assistant/integrations/binary_sensor/#device-class) 文档。*注意：如果未指定任何 zones，Home Assistant 将不会加载任何 binary_sensor 集成。*"
+  description: "Envisalink 板无法告诉我们哪些地理区域区域实际在使用中，因此每个地理区域区域都必须在 Home Assistant 中配置。地理区域区域编号对应于您报警系统上配置的地理区域区域编号，必须在 1 到 64 的范围内。对于每个地理区域区域，至少必须提供名称。有关地理区域区域可视化表示的更多信息，请查看[二进制传感器](/home-assistant/integrations/binary_sensor/#device-class)文档。*注意：如果未指定任何地理区域区域，Home Assistant 将不会加载任何 binary_sensor 集成。*"
   required: false
   type: integer
   keys:
     name:
-      description: 防区名称
+      description: 地理区域区域名称
       required: true
       type: string
     type:
-      description: 防区类型
+      description: 地理区域区域类型
       required: false
       default: opening
       type: string
 partitions:
-  description: 同样，Envisalink 板卡不会告诉我们哪些分区正在使用，因此每个分区都必须配置分区名称。如果未指定 partition 参数，则不会加载任何 alarm_panel 或 sensor 集成。
+  description: 同样，Envisalink 板不会告诉我们哪些在使用、哪些不在使用，因此每个分区都必须配置分区名称。如果未指定分区参数，则不会加载任何 alarm_panel 或传感器集成。
   required: false
   type: integer
   keys:
@@ -142,23 +136,18 @@ partitions:
       type: string
 ```
 
-## 动作
+## 动作列表
 
-Envisalink 支持以下动作，可用于为报警系统编写脚本或创建自动化。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-- **alarm_disarm**：使用提供的用户代码，或配置中指定的代码，对报警系统执行撤防
-- **alarm_arm_home**：以居家模式布防
-- **alarm_arm_away**：以离家模式布防
-- **alarm_arm_night**：以夜间模式布防
-- **alarm_trigger**：在连接到 Envisalink 的报警系统上触发报警。例如，现在可以通过 Home Assistant 自动化将较新的 Z-Wave/Zigbee 传感器整合进传统报警系统中
-- **alarm_keypress**：向报警系统发送最长 6 个字符的字符串。*适用于 DSC 面板，并已确认可用于 Honeywell Vista-20P（又名 First Alert FA-168）*
-- **invoke_custom_function**：调用自定义 PGM 功能。*仅适用于 DSC 报警系统*
+Envisalink 报警控制面板实体还支持标准的[报警控制面板动作](/home-assistant/integrations/alarm_control_panel/)，例如布防、撤防和触发报警。例如，您可以使用报警触发动作，通过 Home Assistant 自动化将较新的 Z-Wave 或 Zigbee 传感器集成到传统报警系统中。
 
 ## 属性
 
-防区状态二进制传感器会带有额外属性，用于表示每个防区的更多信息。
+地理区域区域状态二进制传感器具有表示每个地理区域区域附加信息的额外属性。
 
-| 名称 | 说明 |
-| ---- | ---- |
-| `last_tripped_time` | 该防区上次被触发的时间 |
-| `zone` | 防区编号。可与 `alarm_keypress` 动作结合使用，以发送与该防区相关的命令 |
+| 名称                | 描述                                                          |
+| ------------------- | -------------------------------------------------------------------- |
+| `last_tripped_time` | 此地理区域区域上次被触发的时间。                                     |
+| `zone`              | 地理区域区域编号。可与 `alarm_keypress` 动作结合使用
+以发出与此地理区域区域相关的命令。

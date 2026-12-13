@@ -1,22 +1,21 @@
 ---
 title: Linksys Smart Wi-Fi
-description: 'Linksys Smart Wi-Fi 集成通过查看连接到 Linksys Smart Wi-Fi 路由器的设备来提供存在检测功能。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Presence detection
-ha_iot_class: Local Polling
 ha_release: 0.48
 ha_domain: linksys_smart
-ha_platforms:
-  - device_tracker
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Network presence
+  - Routers & network
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - device_tracker
+description: 将 Linksys Smart Wi-Fi 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Linksys Smart Wi-Fi
 
-**Linksys Smart Wi-Fi** 集成通过查看连接到 Linksys Smart Wi-Fi 路由器的设备来提供存在检测功能。
+**Linksys Smart Wi-Fi** 集成 通过查看连接到基于 Linksys Smart Wi-Fi 的路由器上的设备来提供在线检测（presence detection）。
 
 已测试的路由器：
 
@@ -27,17 +26,15 @@ ha_quality_scale: legacy
 
 ## 设置
 
-要让此集成正常工作，必须在路由器管理页面的 Local Management Access 部分禁用 “Access via wireless” 功能。如果不禁用，便会产生连接冲突，因为 Home Assistant 集成会尝试传递 userid 和 password，而路由器只期望接收 password。
+要使此 集成 正常工作，必须在路由器管理页面的本地管理访问（Local Management Access）部分禁用“通过无线访问（Access via wireless）”功能。如果未禁用“通过无线访问”，则会出现连接冲突，因为 Home Assistant 集成尝试传递用户 ID 和密码，但路由器只接受密码。
 
 ## 配置
 
-要在 Home Assistant 安装中使用 Linksys Smart Wi-Fi 路由器，请将以下内容添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的 Home Assistant 安装中使用 Linksys Smart Wi-Fi 路由器，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 device_tracker:
   - platform: linksys_smart
     host: 192.168.1.1
@@ -50,4 +47,4 @@ host:
   type: string
 ```
 
-有关如何配置要跟踪的成员，请参阅 [device tracker 集成页面](/home-assistant/integrations/device_tracker/)。
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/home-assistant/integrations/device_tracker/)。

@@ -1,25 +1,26 @@
 ---
-title: 更新发布节奏
-description: '这个周末我们会稍微调整一下发布方式。今天我们不会直接发布新版本，而是先发布新版本的 beta：0.66.0.beta0。经过一周 beta 测试后，这个版本会晋升为新的稳定版发布。在 beta 期间，我们也会像往常一样继续在 dev 分支接收下一个版本的贡献。'
+title: 更新的发布计划
+description: 我们将在每个版本标记为正式版之前，增加为期一周的测试期。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 更新发布节奏
 
-这个周末我们会稍微调整一下发布方式。今天我们不会直接发布新版本，而是先发布新版本的 beta：`0.66.0.beta0`。经过一周 beta 测试后，这个版本会晋升为新的稳定版发布。在 beta 期间，我们也会像往常一样继续在 `dev` 分支接收下一个版本的贡献。
+# 更新的发布计划
+
+所以这个周末我们要稍微改变一下节奏。今天我们没有发布新版本，而是发布了新版本的测试版：0.66.0.beta0。经过一周的测试期后，该版本将被提升为新的稳定版。在测试版发布期间，我们仍会照常接受针对下一个版本的 dev 分支的贡献。
 
 <p class='img'>
 <img
     src='/home-assistant/images/blog/2018-03-release-schedule/release-schedule-diagram.png'
-    alt='Diagram showing the updates 发布 cycle containing a week extra time before 发布.'
+    alt='Diagram showing the updates release cycle containing a week extra time before release.'
 >
-新发布节奏示意图
+新发布计划的示意图
 </p>
 
-我们的目标是让首次正式发布更稳定，尽量减少紧急热修复的需要。所以如果你希望更快体验新功能，并且可以接受偶发 bug 的风险，现在就可以切换到 beta 通道：
+目标是让首次发布的版本更加稳定，无需随后紧急发布修复补丁。所以如果你想更快地体验新功能，并且不介意偶尔遇到一些 bug，今天就加入测试渠道吧：
 
- - Hass.io 用户可在系统设置里启用 `dev` 通道。
- - Docker 用户可以通过 `rc` 标签获取 beta 版本。
- - 我们也会把 beta 版本发布到 PyPI。由于它是 beta 发布，`pip` 默认不会安装，需在命令中显式指定：`pip3 install --pre --upgrade homeassistant`。
+ - Hass.io 用户可以在系统设置中启用 dev 渠道。
+ - 对于 Docker 用户，测试版将以 `rc` 标签发布。
+ - 测试版也会发布到 PyPi。由于是测试版，除非在安装命令中明确指定，否则 Pip 不会安装它：`pip3 install --pre --upgrade homeassistant`。
 
-beta 版本文档见 [https://rc.home-assistant.io/](https://rc.home-assistant.io/)。
+测试版的文档可以在 [https://rc.home-assistant.io/](https://rc.home-assistant.io/) 找到。
 
-如果你在预发布版本的代码或文档中发现问题，请在[对应位置](/home-assistant/help/#bugs-feature-requests-and-alike)提交 issue，或者更好的是直接提交 pull request 修复。
+如果你发现预发布版本的代码或文档有问题，请在[合适的地方](/home-assistant/help/#bugs-feature-requests-and-alike)提交 issue，或者更好的做法是，提交一个 pull request 来修复它。

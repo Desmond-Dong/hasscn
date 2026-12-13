@@ -1,296 +1,184 @@
 ---
 title: HTML5 Push Notifications
-description: 'HTML5 Push Notifications 集成可让你无论身在世界何处，都能在 Chrome 或 Firefox 中接收推送通知。html5 还支持 Android 上的 Chrome 和 Firefox，从而无需原生应用也能实现接近原生应用的集成体验。'
-ha_category:
-  - Notifications
 ha_release: 0.27
-ha_config_flow: true
-ha_iot_class: Cloud Push
 ha_domain: html5
-ha_platforms:
-  - notify
-ha_integration_type: integration
 related:
-  - docs: /docs/configuration/
-    title: Configuration file
+  - url: https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API
+  - title: MDN Notifications API 文档
+  - url: https://support.google.com/webmasters/answer/9008080#domain_name_verification
+  - title: 域名验证
+ha_integration_type: service
+ha_category:
+  - Push notifications
+ha_iot_class: Cloud Push
+ha_config_flow: true
 ha_codeowners:
-  - '@alexyao2015'
+  - @alexyao2015
+  - @tr4nt0r
+ha_platforms:
+  - event
+  - notify
+description: 关于如何在 Home Assistant 中使用 HTML5 推送通知平台的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # HTML5 Push Notifications
 
-**HTML5 Push Notifications** 集成可让你无论身在世界何处，都能在 Chrome 或 Firefox 中接收推送通知。`html5` 还支持 Android 上的 Chrome 和 Firefox，从而无需原生应用也能实现接近原生应用的集成体验。
+**HTML5 推送通知**集成集成（integration）让您可以在支持的浏览器中接收推送通知。
 
-:::important
-HTML5 推送通知在低于 16.4 的 iOS 版本上**无法**使用。
+## 支持的平台
 
-:::
-### 前提条件 {#requirements}
+以下平台已知支持 Web 推送通知：
 
-`html5` 平台只有在满足以下所有条件时才能正常工作：
+- 在桌面端（Windows/macOS/Linux）和 Android 上：Chrome/Chromium、Firefox、Edge、Brave、Opera、Vivaldi。
+- 自 iOS / iPadOS 16.4 起，适用于已安装的 Web 应用（PWA）。
 
-- 你正在任意桌面平台、ChromeOS 或 Android 上使用 Chrome 和/或 Firefox；或者你已在 iOS 16.4 及以上版本中将 Home Assistant 实例添加到主屏幕。
-- 如果你在桌面端使用 Brave，请在地址栏打开 `brave://settings/privacy` 或前往 **设置 > 隐私与安全**，并确保已开启 **Use Google services for push messaging** 选项。
-- 你的 Home Assistant 实例可通过 HTTPS 从外部网络访问，或者能够对 Home Assistant 所使用的域名执行其他[域名验证方法](https://support.google.com/webmasters/answer/9008080#domain_name_verification)。
-- 如果使用代理，则在注册或注销推送通知时必须禁用 HTTP Basic 认证；之后可以重新启用。
-- 你已为 Home Assistant 配置 SSL/TLS。不过不一定非要直接在 Home Assistant 中配置，例如你可以在 Home Assistant 前面运行 NGINX，这样同样可行。证书必须可信（也就是不能是自签名证书）。
-- 你愿意在浏览器中授予通知权限。
+## 前提条件
 
+- 在桌面版 Brave 中，打开 `brave://settings/privacy` 或前往 **设置 > 隐私和安全**，确保已启用 **使用 Google 服务进行推送消息**。
+- 您的 Home Assistant 实例必须能够通过 HTTPS 从本地网络外部访问，或者您必须能够为 Home Assistant 使用的域名完成替代的[域名验证方法](https://support.google.com/webmasters/answer/9008080#domain_name_verification)。
+- 如果使用反向代理，必须暂时禁用 HTTP 基本认证（HTTP Basic Authentication），以便注册或注销推送通知。之后可以重新启用。
+- 您的 Home Assistant 设置必须使用有效的 SSL/TLS 证书。这不需要直接在 Home Assistant 中配置（例如，可以由 Home Assistant 前面的 NGINX 处理）。请参阅[在带认证的 NGINX 反向代理后启用 HTML5 推送通知](#enabling-html5-push-notifications-behind-an-nginx-reverse-proxy-with-authentication)。
+- 您必须在浏览器中接受通知权限提示。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
 
-### 设置浏览器 {#setting-up-your-browser}
+要将 HTML5 Push Notifications service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-假设你已经配置好了该平台：
-
-[![Open **User profile** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile.svg)](https://my.home-assistant.io/redirect/profile/)
-
-1. 在[受支持的浏览器](#requirements)中打开 Home Assistant 的 [**用户资料**](https://my.home-assistant.io/redirect/profile/) 页面。
-   - 你可以点击上方链接，或在 Home Assistant 中点击侧边栏底部的用户头像缩写进入该页面。
-2. 如果你已经满足上方所有[前提条件](#requirements)，你应该会看到 **接收通知** 开关。
-   - 如果该开关是灰色的，请确认你当前是通过外部 HTTPS 地址访问 Home Assistant。
-   - 另外，也请确认你已经将 [**HTML5 Push Notifications**](https://my.home-assistant.io/redirect/integrations/?domain=html5) 集成添加到 Home Assistant。
-3. 打开该开关，并为设备命名。
-4. 几秒钟后，系统应会提示你允许来自 Home Assistant 的通知。
-5. 如果你同意，这样就设置完成了！
-
-**注意：** 如果你在启用通知时没有收到设备命名提示，请打开配置目录中的 `html5_push_registrations.conf` 文件。你会看到一个刚添加浏览器对应的新条目。将其从 `unnamed device` 改成你自定义的名称，以便后续识别。_不要修改此文件中的其他任何内容！_ 修改后需要重启 Home Assistant。
-
-### 通知实体 {#notifiers}
-
-**HTML5 Push Notifications** 集成会为你已配置的设备添加一个 notify 实体。要发送通知，你可以使用 `notify.send_message` 动作。关于如何在自动化中使用 **HTML5 Push Notifications**，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=html5)
 
 <details>
-<summary>YAML 配置示例</summary>
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-```yaml
-action: notify.send_message
-data:
-  title: "Reminder"
-  message: "Have you considered frogs?"
-  entity_id: notify.my-desktop
-```
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=html5) 按钮。
+
+- 搜索 **HTML5 Push Notifications** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-### 测试通知 {#testing}
+- **`Email`**：用于联系信息的电子邮件地址。此地址会包含在每条通知的元数据中。
+- **`VAPID private key`**：用于推送通知认证的私钥。如果省略，将自动生成一个密钥。
 
-如果前面的设置已成功完成，且你的浏览器已注册，你可以按以下步骤测试通知：
+### 设置您的浏览器
 
-[![Open **Settings** > **Developer tools** > **Actions** in your Home Assistant instance.](https://my.home-assistant.io/badges/developer_services.svg)](https://my.home-assistant.io/redirect/developer_services/)
+假设您已经配置好了该平台：
 
-1. 点击上方的 My 按钮。
-2. 在 **动作** 下拉菜单中搜索你的 HTML5 通知动作（`notify.html5`）并选择它。
-3. 在数据文本框中输入：`{"message":"hello world"}`，然后点击 **执行动作** 按钮。
-4. 如果一切正常，你应该会看到一个弹出通知。
+[![Open Browser ID in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_browser.svg)](https://my.home-assistant.io/redirect/profile_browser/)
 
-### 用法 {#usage}
+1. 在[受支持的浏览器](#supported-platforms)中，前往 [![Open **用户资料** > **此浏览器** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_browser.svg)](https://my.home-assistant.io/redirect/profile_browser/)。
+   - 要在 Home Assistant 中打开您的个人资料，请选择侧边栏底部的您的名字。然后选择 **此浏览器**。
+2. 假设您已满足上述所有[要求](#prerequisites)，您应该会看到一个 **接收通知** 开关。
+   - 如果开关呈灰色不可用，请确保您是通过其外部 HTTPS 地址访问 Home Assistant 的。
+   - 另外，请确保您已将 [![Open **HTML5 推送通知** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/?domain=html5) 集成添加到 Home Assistant。
+3. 打开该开关并为设备命名。
+4. 几秒钟内，系统应该会提示您允许来自 Home Assistant 的通知。
+5. 假设您接受了，就大功告成了！
 
-`html5` 平台支持标准的通知载荷。不过，它还内置了一些可通过载荷控制的特殊功能。
+**注意：** 如果在启用通知时没有提示您输入设备名称，请打开配置目录中的 `html5_push_registrations.conf` 文件。您会看到刚刚添加的浏览器对应的新条目。将其从 `unnamed device` 重命名为您选择的名称，以便日后更容易识别。_不要更改此文件中的任何其他内容！_ 对文件进行任何更改后，您需要重启 Home Assistant。
 
+## 支持的功能
 
-#### 操作按钮 {#actions}
+### 通知器
 
-Chrome 支持通知操作按钮，也就是随通知一起显示的可配置按钮，点击后可以触发 Home Assistant 中的动作。你最多可以发送 2 个操作按钮。
+**HTML5 推送通知**集成集成会为您配置的设备添加一个 notify 实体实体（entity）。要发送通知，您可以使用 **Notify: Send message**（`notify.send_message`）动作动作（action）。如需更可自定义的通知，您可以改用 [**HTML5 Push Notifications: Send message**（`html5.send_message`）](/home-assistant/actions/html5.send_message/)动作。有关在自动化（automation）中使用 **HTML5 推送通知** 的更多说明，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
-```yaml
-message: Anne has arrived home
-data:
-  actions:
-    - action: open
-      icon: "/static/icons/favicon-192x192.png"
-      title: Open Home Assistant
-    - action: open_door
-      title: Open door
-```
-
-#### 自定义数据 {#data}
-
-你在通知载荷中传入的任意参数，只要不是 HTML5 通知支持的字段（`actions`、`badge`、`body`、`dir`、`icon`、`image`、`lang`、`renotify`、`requireInteraction`、`tag`、`timestamp`、`vibrate`、`priority`、`ttl`、`silent`），都会在[回调事件](#automating-notification-events)中原样返回给你。
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-title: Front door
-message: The front door is open
-data:
-  my-custom-parameter: front-door-open
+action: |
+  action: html5.send_message
+  data:
+    title: "Reminder"
+    message: "Have you considered frogs?"
+  target:
+    entity_id: notify.my_desktop
 ```
 
-#### 标签 {#tag}
+</details>
 
-默认情况下，每条发送的通知都会带有一个随机生成的 UUID（v4）作为其 _tag_（唯一标识符）。这个 tag 针对的是通知本身，_不是_ 某个特定目标设备。如果你在通知载荷中自行传入 tag，就可以通过再次发送相同 tag 的通知来替换已有通知。你可以像这样提供 `tag`：
+### 事件
 
-```yaml
-title: Front door
-message: The front door is open
-data:
-  tag: front-door-notification
-```
+**HTML5 推送通知**集成集成为每个已配置的设备创建一个 **event**（事件）实体实体。每当通知发生以下情况时，Home Assistant 都会更新事件状态：
 
-这是一个为通知添加 tag 的示例。如果已存在相同 tag 的通知，则不会创建新通知。
+- `received`：通知到达设备。
+- `clicked`：接收者与通知进行了交互。
+- `closed`：通知在未交互的情况下被关闭。
 
+每个事件都包含提供额外上下文的 **状态属性**：
 
-```yaml
-  - alias: "Push/update notification of sensor state with tag"
-    triggers:
-      - trigger: state
-        entity_id: sensor.sensor
-    actions:
-      - action: notify.html5
-        data:
-          message: "Last known sensor state is {{ states('sensor.sensor') }}."
-          data:
-            tag: "notification-about-sensor"
-```
+- `tag`：通知的标识符。
+- `action`：动作的标识符（如果接收者在通知中选择了动作按钮）。
+- 通知负载中包含的任何额外数据。
 
+## 动作列表
 
-#### 目标设备 {#targets}
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-如果你在通知载荷中未提供 `target` 参数，通知会发送到 `html5_push_registrations.conf` 中列出的所有已注册目标。你可以像这样提供 `target` 参数：
+## 在带认证的 NGINX 反向代理后启用 HTML5 推送通知
 
-```yaml
-title: Front door
-message: The front door is open
-target: unnamed device
-```
+如果您的 Home Assistant 实例位于启用了认证的 NGINX 反向代理之后，设备事件可能无法到达 Home Assistant。这是因为 HTML5 推送通知集成使用的认证令牌可能无法正确通过代理。
 
-`target` 也可以是一个目标字符串数组，例如：
-
-```yaml
-title: Front door
-message: The front door is open
-target:
-  - unnamed device
-  - unnamed device 2
-```
-
-#### 参数覆盖 {#overrides}
-
-你可以在 `data` 字典中传入[这里](https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/showNotification#Parameters)列出的任意参数。请注意，Chrome 规定图标最大尺寸为 320px × 320px，`badge` 最大尺寸为 96px × 96px，操作按钮图标最大尺寸为 128px × 128px。
-
-#### 跳转 URL {#url}
-
-你可以在 `data` 字典中加入 `url`，以指定点击通知时要打开的链接，例如：
-
-```yaml
-title: Front door
-message: The front door is open
-data:
-  url: https://google.com
-```
-
-如果没有提供 URL 或操作按钮，与通知交互时会在浏览器中打开你的 Home Assistant。你也可以使用相对 URL 指向 Home Assistant，例如 `/map` 会变成 `https://192.168.1.2:8123/map`。
-
-#### TTL 与优先级 {#ttl-and-priority}
-
-较新的 Android 版本引入了更严格的电池优化，因此通知默认只有在手机处于唤醒状态时才会送达。
-`TTL` 和 `priority` 选项可以帮助缓解这个问题。`TTL` 默认值为 `86400s`，`priority` 默认值为 `normal`。
-你可以将 `priority` 设为 `normal` 或 `high`，而 `TTL` 可以是任意整数值。
-
-```yaml
-title: Front door
-message: The front door is open
-data:
-  ttl: 86400
-  priority: high
-```
-
-### 清除通知 {#dismiss}
-
-你可以像下面这样使用 `html5.dismiss` 动作来清除通知：
-
-```yaml
-target: ['my phone']
-data:
-  tag: notification_tag
-```
-
-如果未提供 target，则会对所有目标清除。
-如果未提供 tag，则会清除所有通知。
-
-### 通知事件自动化 {#automating-notification-events}
-
-在单条推送通知的生命周期内，Home Assistant 会向事件总线发出几种不同事件，你可以基于这些事件编写自动化。
-
-常见事件载荷参数如下：
-
-| 参数 | 说明 |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `action` | 发送通知时为操作按钮设置的 `action` 键。仅会出现在 `clicked` 事件中。 |
-| `data` | 你最初在通知载荷中传入的 `data` 字典，但不包含那些已被加入 HTML5 通知本身的参数（`actions`、`badge`、`body`、`dir`、`icon`、`image`、`lang`、`renotify`、`requireInteraction`、`tag`、`timestamp`、`vibrate`、`silent`）。 |
-| `tag` | 通知的唯一标识符。发送通知时可覆盖此值，从而替换已存在的通知。 |
-| `target` | 该通知回调对应的目标设备。 |
-| `type` | 收到的事件回调类型，可为 `received`、`clicked` 或 `closed`。 |
-
-你可以使用 `target` 参数为单个目标设备编写自动化。若需要更细粒度的控制，可结合 `action` 与 `target`，根据哪个目标点击了哪个操作来执行不同逻辑。
-
-#### `received` 事件 {#received-event}
-
-当设备收到通知时，你会收到名为 `html5_notification.received` 的事件。
-
-```yaml
-- alias: "HTML5 push notification received and displayed on device"
-  triggers:
-    - trigger: event
-      event_type: html5_notification.received
-```
-
-#### `clicked` 事件 {#clicked-event}
-
-当通知本身或通知操作按钮被点击时，你会收到名为 `html5_notification.clicked` 的事件。被点击的操作按钮会以 `action` 字段出现在 `event_data` 中。
-
-```yaml
-- alias: "HTML5 push notification clicked"
-  triggers:
-    - trigger: event
-      event_type: html5_notification.clicked
-```
-
-or
-
-```yaml
-- alias: "HTML5 push notification action button clicked"
-  triggers:
-    - trigger: event
-      event_type: html5_notification.clicked
-      event_data:
-        action: open_door
-```
-
-#### `closed` 事件 {#closed-event}
-
-当通知被关闭时，你会收到名为 `html5_notification.closed` 的事件。
-
-```yaml
-- alias: "HTML5 push notification clicked"
-  triggers:
-    - trigger: event
-      event_type: html5_notification.closed
-```
-
-### 让通知在 NGINX 代理下正常工作 {#making-notifications-work-with-nginx-proxy}
-
-如果你在 Home Assistant 前面使用带认证的 NGINX 代理，可能会遇到事件无法正确回传到 Home Assistant 的问题。这是因为认证令牌无法顺利通过代理传递。
-
-要解决这个问题，请在你的 NGINX 站点配置中添加以下 `location`：
+要允许来自设备的回调请求，请将以下 location 块添加到您的 NGINX 配置中：
 
 ```bash
 location /api/notify.html5/callback {
     if ($http_authorization = "") { return 403; }
+
     allow all;
     proxy_pass http://localhost:8123;
+
     proxy_set_header Host $host;
     proxy_redirect http:// https://;
 }
 ```
 
-这条规则会检查请求是否带有 `Authorization` HTTP 头，并绕过 `htpasswd` 认证（如果你有启用它）。
+此配置允许对回调端点的请求绕过 `htpasswd` 认证，同时仍要求存在 `Authorization` HTTP 头。
 
-如果即使加上上述规则后问题仍然存在，可以尝试继续添加以下配置：
+如果回调仍然无法工作，请通过添加以下内容将 Authorization 头显式转发给 Home Assistant：
 
 ```bash
     proxy_set_header Authorization $http_authorization;
     proxy_pass_header Authorization;
 ```
+
+## 数据更新
+
+**HTML5 推送通知**集成通过推送消息服务向目标设备发送通知，而来自设备的事件则直接推送到您的 Home Assistant 实例。
+
+## 已知限制
+
+支持的功能可能因您使用的浏览器和平台而异。有关各环境兼容性的详细概述，请参阅 [MDN Notifications API 文档](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API#browser_compatibility)。
+
+## 故障排除
+
+**HTML5 推送通知**集成依赖活动的互联网连接来发送通知和接收事件。如果遇到问题，请验证您的网络连接是否稳定，以及您的 Home Assistant 实例是否可以从互联网访问。
+
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（_调试日志文件将自动开始下载_）。如果您已收集了调试日志，请将其与问题报告一起提供。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

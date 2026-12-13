@@ -1,26 +1,19 @@
 ---
 title: YoLink
-description: 'Integrates YoLink(https://www.yosmart.com/) Devices into Home Assistant. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Light
-  - Lock
-  - Number
-  - Sensor
-  - Siren
-  - Switch
 ha_release: 2022.6
+ha_domain: yolink
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - '@matrixd2'
-ha_domain: yolink
+  - @matrixd2
 ha_platforms:
   - binary_sensor
   - climate
   - cover
+  - diagnostics
   - light
   - lock
   - number
@@ -29,28 +22,47 @@ ha_platforms:
   - siren
   - switch
   - valve
-ha_integration_type: hub
+description: 将 YoLink 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # YoLink
 
-Integrates [YoLink](https://www.yosmart.com/) Devices into Home Assistant.
+将 [YoLink](https://www.yosmart.com/) 设备集成到 Home Assistant。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 YoLink hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yolink)
 
 <details>
-<summary>Using custom application credentials</summary>
+<summary>手动配置步骤</summary>
 
-Home Assistant will use account linking provided by Nabu Casa for authenticating with YoLink, this service is provided for free and does not require a Nabu Casa subscription. The steps below are thus not required.
-If you want to use separate credentials, please contact <service@yosmart.com> to obtain a `client_id` and `client_secret`. Then you can add your credentials via application credentials. Settings > Devices & services > click the menu (three dots at the top right of the screen) and then **Application Credentials**. Enter your credentials in the pop-up window.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yolink) 按钮。
+
+- 搜索 **YoLink** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Supported device list
+<details>
+<summary>使用自定义应用凭据</summary>
 
-The integration is tested and verified for the following devices from YoLink:
+Home Assistant 将使用 Nabu Casa 提供的账号关联功能与 YoLink 进行身份验证，该服务免费提供，且不需要 Nabu Casa 订阅。因此不需要执行以下步骤。
+如果您想使用单独的凭据，请联系 <service@yosmart.com> 获取 `client_id` 和 `client_secret`。然后您可以通过应用凭据添加您的凭据。设置 > 设备与服务 > 点击菜单（屏幕右上角的三个点），然后选择**应用凭据**。在弹出的窗口中输入您的凭据。
+
+</details>
+
+## 支持的设备列表
+
+该集成已针对以下 YoLink 设备进行测试和验证：
 
 - YS1604-UC (SpeakerHub)
 - YS3604-UC (YoLink KeyFob)
@@ -114,22 +126,12 @@ The integration is tested and verified for the following devices from YoLink:
 - YS4103-UC (Sprinkler Timer)
 - YS7914-UC (Leak Sensor)
 
-## Actions
+## 动作列表
 
-### `Play on SpeakerHub`
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-With this action, you can convert text to speech for playback on SpeakerHub.
+## 社区说明
 
-| Data attribute  | Optional | Description                                                       |
-| --------------- | -------- | ----------------------------------------------------------------- |
-| `target_device` | no       | SpeakerHub device ID for audio playback.                          |
-| `message`       | no       | Text for speech conversion.                                       |
-| `tone`          | yes      | Tone before playing audio.                                        |
-| `volume`        | yes      | Override the speaker volume during playback of this message only. |
-| `repeat`        | yes      | The number of times the text will be repeated.                    |
-
-## Community notes
-
-1. This integration requires an MQTT connection to be established via port 8003. If you are using a firewall, please allow communication via port 8003 in the firewall settings.
-2. If you use a network proxy, such as a VPN, the integration may not be able to update the device status. Turn off the VPN.
-3. Please do not use UAC as credentials for the Home Assistant YoLink integration.
+1. 该集成通过 8003 端口连接到 YoLink 云端 MQTT 服务器以接收设备更新。这是一个出站连接，因此您无需打开或转发任何端口。如果您的防火墙阻止了来自 Home Assistant 的出站流量，请允许在 8003 端口上进行出站连接。
+2. 如果您使用网络代理（例如 VPN），该集成可能无法更新设备状态。请关闭 VPN。
+3. 请不要使用 UAC 作为 Home Assistant YoLink 集成的凭据。

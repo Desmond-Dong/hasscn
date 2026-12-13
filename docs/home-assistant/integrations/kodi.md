@@ -1,51 +1,70 @@
 ---
 title: Kodi
-description: 'Kodi 集成可让您在 Home Assistant 中控制 Kodi(https://kodi.tv/) 多媒体系统。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media player
-  - Media source
-  - Notifications
 ha_release: pre 0.7
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@OnFreund'
 ha_domain: kodi
+ha_integration_type: service
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Push
 ha_config_flow: true
-ha_zeroconf: true
+ha_codeowners:
+  - @OnFreund
 ha_platforms:
+  - diagnostics
   - media_player
   - notify
-ha_integration_type: service
+description: 将 Kodi 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Kodi
 
-**Kodi** 集成可让您在 Home Assistant 中控制 [Kodi](https://kodi.tv/) 多媒体系统。
+**Kodi** 集成 集成允许您从 Home Assistant 控制 [Kodi](https://kodi.tv/) 多媒体系统。
 
-设置 Kodi 平台的首选方式是通过自动发现，这要求您在 Kodi 安装中启用 [Web 界面](https://kodi.wiki/view/Web_interface)。
+设置 Kodi 平台的首选方式是通过发现功能，这需要在您的 Kodi 安装中启用[网络界面](https://kodi.wiki/view/Web_interface)。
 
-目前在 Home Assistant 中支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Media player](#configuration)
-- [Notifications](#notifications)
+- [媒体播放器](#configuration)
+- [通知](#notifications)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Kodi service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-如果您之前通过 `configuration.yaml` 配置过 Kodi，建议将其移除，并改为通过 UI 配置。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kodi)
 
-如果您不移除，配置将被导入，但会有以下限制：
+<details>
+<summary>手动配置步骤</summary>
 
-- 您的开机/关机操作不会被导入。该功能现已通过设备触发器提供。
-- 可能会出现重复实体。
-- 要成功导入配置，Home Assistant 首次加载时 Kodi 必须处于开机状态。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### 开机/关机
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-您可以通过自动化自定义开机和关机操作。只需使用相应的 Kodi 设备触发器，自动化就会执行 `turn_on` 或 `turn_off` 序列；可用脚本请参阅 [Kodi 开机/关机示例](#kodi-turn-onoff-samples) 部分。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kodi) 按钮。
 
-这些自动化可以通过 UI 配置（自动化中的相关说明请参阅 [device triggers](/home-assistant/docs/automation/trigger/#device-triggers)）。如果您更喜欢 YAML，则需要从 UI 自动化编辑器中获取设备 ID。自动化格式如下：
+- 搜索 **Kodi** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+如果您之前通过 `configuration.yaml` 配置了 Kodi，建议将其移除，并从用户界面进行配置。
+如果不移除，您的配置将被导入，但存在以下限制：
+- 您的打开/关闭动作将不会被导入。此功能现在可通过设备触发器使用。
+- 可能会出现重复的实体。
+- Home Assistant 首次加载时，Kodi 必须处于开启状态，配置才能被导入。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 自动化示例
+
+### 打开/关闭 Kodi（媒体播放器动作）
+
+您可以通过自动化自定义打开和关闭动作。只需使用相关的 Kodi 设备触发器，您的自动化就会被调用以执行 `turn_on` 或 `turn_off` 序列；请参阅 [Kodi 打开/关闭示例](#turning-kodi-onoff-examples)部分，了解可使用的脚本。
+
+这些自动化可以通过用户界面进行配置（参见[设备触发器](/home-assistant/triggers/device/)自动化）。如果您更喜欢 YAML，则需要从用户界面自动化编辑器中获取设备 ID。自动化的形式如下：
 
 ```yaml
 automation:
@@ -70,48 +89,13 @@ automation:
       - action: script.kodi_turn_off
 ```
 
-### 操作
+### 打开/关闭 Kodi 示例
 
-#### 操作 `kodi.add_to_playlist`
+以下脚本可在自动化中用于打开/关闭您的 Kodi 实例；请参阅[打开/关闭](#turning-onoff)。您也可以直接在自动化中使用这些序列，而无需创建脚本。
 
-将音乐添加到默认播放列表（也就是 `playlistid=0`）。
+#### 使用 Wake on LAN 打开 Kodi
 
-| 数据属性 | 可选 | 说明 |
-| -------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`    | no       | 要向其中添加媒体的 Kodi 实体名称。 |
-| `media_type`   | yes      | 媒体类型标识符。必须是 SONG 或 ALBUM 之一。 |
-| `media_id`     | no       | 要添加的媒体条目的唯一 ID（`songid` 或 `albumid`）。如果未定义，则需要 `media_name` 和 `artist_name` 来搜索 Kodi 音乐库。 |
-| `media_name`   | no       | 用于筛选媒体的可选媒体名称。当 `media_type` 为 `ALBUM` 且指定了 `artist_name` 时，可设为 `ALL`，以添加某位艺术家的全部歌曲。 |
-| `artist_name`  | no       | 用于筛选媒体的可选艺术家名称。 |
-
-#### 操作 `kodi.call_method`
-
-调用带可选参数的 [Kodi JSON-RPC API](https://kodi.wiki/?title=JSON-RPC_API) 方法。Kodi API 调用结果会通过 Home Assistant 事件 `kodi_call_method_result` 返回。
-
-| 数据属性 | 可选 | 说明 |
-| ------------------- | -------- | --------------------------------------------------------- |
-| `entity_id`         | no       | 要运行 API 方法的 Kodi 实体名称。 |
-| `method`            | yes      | 要调用的 Kodi JSON-RPC API 方法名称。 |
-| any other parameter | no       | Kodi API 调用的可选参数。 |
-
-### 事件触发
-
-调用 `kodi.call_method` 操作时，如果 Kodi JSON-RPC API 返回数据，Home Assistant 在接收到数据后会在事件总线上触发 `kodi_call_method_result` 事件，其 `event_data` 如下：
-
-```yaml
-entity_id: "<Kodi media_player entity_id>"
-result_ok: <boolean>
-input: <input parameters of the action>
-result: <data received from the Kodi API>
-```
-
-### Kodi 开机/关机示例
-
-以下脚本可用于自动化中控制 Kodi 实例开机和关机；请参阅 [开机/关机](#turning-onoff)。您也可以不创建脚本，而是直接在自动化中使用这些操作序列。
-
-#### 使用 Wake on LAN 启动 Kodi
-
-使用此配置时，对 Kodi 设备调用 `media_player/turn_on` 会向指定 MAC 地址发送一个 _magic packet_。要使用此操作，您需要先在 Home Assistant 中配置 [`wake_on_lan`](/home-assistant/integrations/wake_on_lan) 集成，也就是在 `configuration.yaml` 中添加 `wake_on_lan:`。
+使用此配置，当在 Kodi 设备上调用 `media_player/turn_on` 时，将向指定的 MAC 地址发送一个_魔术数据包_。要使用此动作，首先需要在 Home Assistant 中配置 [`wake_on_lan`](/home-assistant/integrations/wake_on_lan) 集成，只需在您的 `configuration.yaml` 中添加 `wake_on_lan:` 即可。
 
 ```yaml
 script:
@@ -123,9 +107,9 @@ script:
           broadcast_address: 192.168.255.255
 ```
 
-#### 使用 API 调用关闭 Kodi
+#### 通过 API 调用关闭 Kodi
 
-以下是使用旧选项关闭 Kodi（`quit`、`hibernate`、`suspend`、`reboot` 或 `shutdown`）的等效配置方式：
+以下是配置旧版关闭 Kodi 各选项（`quit`、`hibernate`、`suspend`、`reboot` 或 `shutdown`）的等效方法：
 
 - **Quit** 方法
 
@@ -192,9 +176,9 @@ script:
           method: System.Shutdown
 ```
 
-#### 使用 Kodi JSON-CEC 应用开关电视
+#### 使用 Kodi JSON-CEC 应用打开和关闭电视
 
-对于 24/7 持续运行、并连接到支持 CEC 的电视的 Kodi 设备（例如运行在 Raspberry Pi 上的 OSMC / OpenElec 及类似系统），此配置可让您在 Kodi 始终处于运行状态时，以较理想的方式通过 Home Assistant 控制所连接电视的开关机：
+对于连接到支持 CEC 的电视并全天候运行的 Kodi 设备（例如在 Raspberry Pi 上运行的 OSMC / OpenElec 及类似系统），此配置实现了从 Home Assistant 打开/关闭所连接电视的最佳方式，同时 Kodi 始终保持活动并就绪：
 
 ```yaml
 script:
@@ -225,13 +209,12 @@ script:
 ```
 
 :::important
-此示例及后续内容要求您已在 Kodi 播放器中安装 [script.json-cec](https://github.com/joshjowen/script.json-cec) 插件。它还会在 Kodi 播放器上暴露无需身份验证的 `standby`、`toggle` 和 `activate` 端点。请谨慎使用。
-
+此示例及以下示例需要在您的 Kodi 播放器上安装 [script.json-cec](https://github.com/joshjowen/script.json-cec) 插件。它还会在您的 Kodi 播放器上暴露 standby、toggle 和 activate 端点，且无需身份验证。请谨慎使用。
 :::
-### Kodi 操作示例
 
-#### 按时间播放某个 PVR 频道的简单脚本
+### Kodi 动作示例（媒体播放器动作）
 
+#### 作为时间函数在某个频道打开 PVR 的简单脚本
 
 ```yaml
 script:
@@ -264,9 +247,7 @@ script:
             {% endif %}
 ```
 
-
 #### 播放智能播放列表的简单脚本
-
 
 ```yaml
 script:
@@ -285,8 +266,7 @@ script:
           media_content_id: special://profile/playlists/video/feuerwehrmann_sam.xsp
 ```
 
-
-#### 触发 Kodi 视频库更新
+### 触发 Kodi 视频库更新（Kodi 动作）
 
 ```yaml
 script:
@@ -303,12 +283,12 @@ script:
 
 ## 通知
 
-`kodi` 通知平台可让您从 Home Assistant 向 [Kodi](https://kodi.tv/) 多媒体系统发送消息。
+`kodi` 通知平台允许您从 Home Assistant 向您的 [Kodi](https://kodi.tv/) 多媒体系统发送消息。
 
-要将 Kodi 添加到您的安装中，请将以下内容添加到 `configuration.yaml` 文件中：
+要将 Kodi 添加到您的安装中，请在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 notify:
   - platform: kodi
     name: NOTIFIER_NAME
@@ -317,11 +297,11 @@ notify:
 
 ```yaml
 name:
-  description: 在前端中显示的名称。该通知器会绑定到 `notify.NOTIFIER_NAME` 操作。
+  description: 在前端显示的名称。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   type: string
 host:
-  description: 运行 Kodi 的设备主机名或地址。
+  description: 运行 Kodi 的设备的主机名或地址。
   required: true
   type: string
 port:
@@ -330,7 +310,7 @@ port:
   default: 8080
   type: integer
 proxy_ssl:
-  description: 使用 HTTPS 连接到 Kodi。如果 Kodi 位于 SSL 代理之后，这会很有用。
+  description: 使用 HTTPS 连接 Kodi。当 Kodi 位于 SSL 代理之后时很有用。
   required: false
   default: "`false`"
   type: boolean
@@ -362,7 +342,7 @@ kodi_notification:
 
 ```yaml
 title:
-  description: 显示在消息中的标题。
+  description: 显示在消息上的标题。
   required: false
   type: string
 message:
@@ -370,31 +350,31 @@ message:
   required: true
   type: string
 data:
-  description: 配置消息属性。
+  description: 配置消息属性
   required: false
   type: map
   keys:
     icon:
-      description: "Kodi 自带 3 个默认图标：`info`、`warning` 和 `error`，也可以使用图像 URL。"
+      description: "Kodi 自带 3 个默认图标：`info`、`warning` 和 `error`，也可以使用指向图片的 URL。"
       required: false
       default: "`info`"
       type: string
     displaytime:
-      description: 消息在屏幕上停留的时长，单位为毫秒。
+      description: 消息在屏幕上停留的时长（毫秒）。
       required: false
       default: "`10000` ms"
       type: integer
 ```
 
-如需使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ## 按键事件
 
-您可以在 Kodi 中重写键盘/遥控器按键，并将其配置为向 Home Assistant 发送事件。随后这些事件可用于自动化，例如调高或调低电视/功放音量。
+键盘/遥控器的按键可以在 Kodi 中被覆盖，并配置为向 Home Assistant 发送事件，然后可在自动化中使用该事件，例如调高/调低电视/接收器的音量。
 
-可以通过 [Kodi keymap XML](https://kodi.wiki/view/Keymap) 在 Kodi 中重写按键，也可以在 Kodi 图形界面中使用 [Keymap Editor 插件](https://kodi.wiki/view/Add-on:Keymap_Editor) 完成。
+可以使用 [Kodi 按键映射 XML](https://kodi.wiki/view/Keymap) 或在 Kodi 图形界面中使用 [Keymap Editor 附加组件](https://kodi.wiki/view/Add-on:Keymap_Editor)来覆盖 Kodi 中的按键。
 
-以下是一个使用 XML 的 Kodi keymap 配置示例，它会重写 `volume_up` / `volume_down` 按键，并改为向 Home Assistant 发送事件：
+以下是一个使用 XML 的 Kodi 按键映射配置示例，它将覆盖 volume_up/volume_down 按钮，改为向 Home Assistant 发送事件：
 
 ```xml
 <keymap>
@@ -407,14 +387,14 @@ data:
 </keymap>
 ```
 
-`"KodiLivingroom"` 可设置为任意值，并会在事件数据中作为 `"sender"` 出现。
-`"OnKeyPress"` 用于在 Home Assistant 中识别该事件，请勿修改。
-`{"key":"volume_up"}` 可以包含任意 JSON，并会出现在事件数据的 `"data"` 键下，通常用来标识按下的是哪个按键。
+`"KodiLivingroom"` 可以设置为任意值，并将作为 `"sender"` 出现在事件数据中。
+`"OnKeyPress"` 用于在 Home Assistant 中识别事件，请勿更改。
+`{"key":"volume_up"}` 可以包含任意 JSON，它将出现在事件数据的 `"data"` 键下，通常用于识别按下了哪个键。
 
-可用的键盘按键名称请参阅：https://kodi.wiki/view/List_of_keynames
-其他操作请参阅：https://kodi.wiki/view/Keymap#Keynames
+有关可能的键盘按键名称，请参阅：https://kodi.wiki/view/List_of_keynames
+有关其他动作，请参阅：https://kodi.wiki/view/Keymap#Keynames
 
-以上例为例，当按下音量增大键时，Home Assistant 中会触发如下事件：
+对于上面的示例，当按下音量增大键时，Home Assistant 中将触发如下事件：
 ```yaml
 event_type: kodi_keypress
 data:
@@ -426,8 +406,7 @@ data:
     key: volume_up
 ```
 
-以下是一个使用该事件来调节功放音量的自动化示例：
-
+使用该事件调高/调低接收器音量的自动化示例：
 
 ```yaml
 alias: Kodi keypress
@@ -455,5 +434,3 @@ actions:
             target:
               entity_id: media_player.receiver
 ```
-
-

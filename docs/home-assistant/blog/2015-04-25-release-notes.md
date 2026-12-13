@@ -1,22 +1,21 @@
 ---
-title: 2015 年 4 月 25 日发布说明
-description: '距离上次更新已经过去一个月，这段时间又发生了很多变化。下面快速概述一下这次的新内容。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: 2015年4月25日发布说明
+description: 引入对折线图、日志簿、ISY994 集线器、Transmission 和 modbus 的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 2015 年 4 月 25 日发布说明
 
-距离上次更新已经过去一个月，这段时间又发生了很多变化。下面快速概述一下这次的新内容。
+距离上次更新已经过去一个月，期间又发生了许多变化。以下是新增内容的简要概览。
 
 __折线图__
-[James](https://github.com/jamespcole) 升级了前端中的历史视图，现已支持折线图。任何带有计量单位的实体都会显示折线图，实体的“更多信息”卡片中也会显示折线图。[查看在线演示示例。](/home-assistant/demo/)
+[James](https://github.com/jamespcole) 升级了前端的 history，使其支持折线图。任何带有计量单位的实体都会显示折线图。折线图也会显示在实体的更多信息卡片中。[查看演示以了解实时示例。](https://www.home-assistant.io/demo/)
 
 <p class='img'>
 <img src='/home-assistant/images/screenshots/history-line-graphs.png'>
 </p>
 
-__ISY994 hub 支持__
-<img src='/home-assistant/images/supported_brands/universal_devices.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Ryan](https://github.com/rmkraus) 贡献了 Universal Devices ISY994 hub 的集成支持。你可以借此接入 X10/Insteon 传感器、开关和灯光。
+__ISY994 集线器支持__
+<img src='/home-assistant/images/supported_brands/universal_devices.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Ryan](https://github.com/rmkraus) 贡献了对 Universal Devices 的 ISY994 集线器的集成支持。这使你可以集成你的 X10/Insteon 传感器、开关和灯光。
 
-他还编写了一份完整的入门指南，可在 [ISY994 组件页面](/home-assistant/integrations/isy994/) 查看。
+他编写了一份详尽的上手指南，可在 [ISY994 组件页面](/home-assistant/integrations/isy994/) 找到。
 
 ```yaml
 # Example configuration.yaml entry
@@ -24,7 +23,7 @@ isy994:
 ```
 
 __日志簿__
-<img src='/home-assistant/images/supported_brands/logbook.png' style='margin-left:10px; float: right;' height="100" /> 我（Paulus）新增了日志簿组件。日志簿会按时间顺序展示家中发生的所有变化，让你用另一种视角查看家庭历史。[查看在线演示示例。](/home-assistant/demo/)
+我（Paulus）添加了一个日志簿组件。日志簿组件通过按时间顺序显示你家发生的所有变化，为你家的历史提供了另一种视角。[查看演示以了解实时示例。](https://www.home-assistant.io/demo/)
 <span class='clearfix'></span>
 
 ```yaml
@@ -35,7 +34,7 @@ logbook:
 <!--more-->
 
 __Transmission 支持__
-<img src='/home-assistant/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> James 还贡献了 Transmission 集成支持。
+<img src='/home-assistant/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> James 还贡献了将 Transmission 集成到 Home Assistant 的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -53,7 +52,7 @@ sensor:
 ```
 
 __Modbus 支持__
-[Kixam](https://github.com/kixam) 贡献了 Modbus 支持。Modbus 是一种用于控制 PLC 的串行通信协议。目前它支持可通过串口、TCP 和 UDP 连接控制的传感器与开关。
+[Kixam](https://github.com/kixam) 贡献了对 modbus 的支持，这是一种用于控制 PLC 的串行通信协议。它目前支持可通过串行、TCP 和 UDP 连接控制的传感器和开关。
 
 ```yaml
 # Example configuration.yaml entry

@@ -1,157 +1,187 @@
 ---
 title: Victron Remote Monitoring
-description: 'Victron Remote Monitoring（VRM）集成会将 Victron Energy(https://www.victronenergy.com/) 的 <abbr title="Victron Remote Monitoring"VRM</abbr。'
-ha_category:
-  - Energy
-ha_release: '2025.10'
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@AndyTempel'
+ha_release: 2025.10
 ha_domain: victron_remote_monitoring
-ha_platforms:
-  - sensor
-ha_integration_type: service
 related:
   - url: https://vrm.victronenergy.com/
-    title: Victron VRM Portal
+  - title: Victron VRM Portal
   - url: https://vrm-api-docs.victronenergy.com/#/
-    title: VRM JSON API v2 documentation
+  - title: VRM JSON API v2 documentation
   - url: https://www.victronenergy.com/media/pg/VRM_Portal_manual/en/introduction.html
-    title: VRM Portal manual
+  - title: VRM Portal manual
+ha_integration_type: service
+ha_category:
+  - Solar & batteries
+ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @AndyTempel
+ha_platforms:
+  - sensor
+description: 将 Victron Remote Monitoring 平台接入 Home Assistant 的实现说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Victron Remote Monitoring
 
-**Victron Remote Monitoring**（VRM）集成会将 [Victron Energy](https://www.victronenergy.com/) 的 <abbr title="Victron Remote Monitoring">VRM</abbr> 门户中的站点统计数据、太阳能发电预测和用电预测导入 Home Assistant。它可提供次日、下一小时以及未来六天的发电和用电预测，也包含峰值时段预测。此集成需要至少 30 天的 VRM 历史数据后，预测功能才会可用。
+**Victron Remote Monitoring**（VRM）集成 集成可将 [Victron Energy](https://www.victronenergy.com/) 的 <abbr title="Victron Remote Monitoring">VRM</abbr> 门户中的站点统计数据、太阳能发电和用电预测拉取到 Home Assistant 中。它提供次日、下一小时以及未来六天的发电和用电预测，还包括峰值时段预测。该集成需要至少 30 天的 VRM 历史数据才能提供预测。
 
 ## 前提条件
 
-- <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌（请务必保密）。可在 VRM Portal 的 **Preferences** > **Integrations** > **Access tokens** 中创建，或使用[此链接](https://vrm.victronenergy.com/access-tokens)。
-- 使用创建该令牌的账户访问您的站点。
+- <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌（请妥善保密！）。可在 VRM Portal 中的 **Preferences** > **Integrations** > **Access tokens** 下创建，或使用[此链接](https://vrm.victronenergy.com/access-tokens)。
+- 使用创建令牌的账户访问你的站点。
 
 ### 预测要求
 
-- <abbr title="Victron Remote Monitoring">VRM</abbr> 安装中必须包含太阳能系统，并且所有用电数据都通过逆变器或电网电表进行计量。
-- VRM 中至少需要有 30 天数据后，预测才会出现。
+- <abbr title="Victron Remote Monitoring">VRM</abbr> 安装需配备太阳能系统，且所有用电均通过逆变器或电网电表计量。
+- 在预测出现之前，VRM 中需有至少 30 天的数据。
 
 :::important
-您的 <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌可完全访问 VRM 门户，包括系统控制和数据读取。请像对待密码一样对待它：
+你的 <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌可完全访问你的 VRM 门户，包括系统控制和数据检索。请像对待密码一样对待它：
 
 - 不要分享它。
-- 如果怀疑已泄露，请立即轮换令牌。
+- 如怀疑泄露，请立即更换。
+:::
 
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 Victron Remote Monitoring service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=victron_remote_monitoring)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=victron_remote_monitoring) 按钮。
+
+- 搜索 **Victron Remote Monitoring** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 设置说明
 
-1. 出现提示时，粘贴您的 <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌。
-2. 验证通过后，集成会自动获取该令牌可访问的站点列表。
-3. 从下拉列表中选择站点并完成设置。
+1. 出现提示时，粘贴你的 <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌。
+2. 验证通过后，该集成会自动获取该令牌可访问的站点列表。
+3. 从下拉菜单中选择你的站点并完成设置。
 
 ## 数据更新
 
-<abbr title="Victron Remote Monitoring">VRM</abbr> 集成每 60 分钟从 VRM API 获取一次最新数据。
+<abbr title="Victron Remote Monitoring">VRM</abbr> 集成每 60 分钟从 VRM API 获取一次新数据。
 
 ## 传感器实体
 
 ### 太阳能发电预测
 
-- Estimated energy production — Yesterday
-- Estimated energy production — Today
-- Remaining production — Today
-- Estimated energy production — Tomorrow
-- Production — Current hour
-- Production — Next hour
-- Peak production time — Yesterday
-- Peak production time — Today
-- Peak production time — Tomorrow
+- 预计发电量 — 昨天
+- 预计发电量 — 今天
+- 剩余发电量 — 今天
+- 预计发电量 — 明天
+- 发电量 — 当前小时
+- 发电量 — 下一小时
+- 峰值发电时间 — 昨天
+- 峰值发电时间 — 今天
+- 峰值发电时间 — 明天
 
 ### 用电预测
 
-- Estimated energy consumption — Yesterday
-- Estimated energy consumption — Today
-- Remaining consumption — Today
-- Estimated energy consumption — Tomorrow
-- Consumption — Current hour
-- Consumption — Next hour
-- Peak consumption time — Yesterday
-- Peak consumption time — Today
-- Peak consumption time — Tomorrow
+- 预计用电量 — 昨天
+- 预计用电量 — 今天
+- 剩余用电量 — 今天
+- 预计用电量 — 明天
+- 用电量 — 当前小时
+- 用电量 — 下一小时
+- 峰值用电时间 — 昨天
+- 峰值用电时间 — 今天
+- 峰值用电时间 — 明天
 
-## 将 Victron Remote Monitoring 添加到能源仪表板
+## 将 Victron Remote Monitoring 添加到能源仪表盘
 
-太阳能发电预测可以添加到内置的[能源仪表板](/home-assistant/docs/energy/)，以便将预期发电量与实际能耗数据一起可视化显示。
+太阳能发电预测可以添加到内置的[能源仪表盘](/home-assistant/docs/energy/)中，以便在查看实际能源数据的同时直观地了解预期的太阳能发电量。
 
 ### 前提条件
 
-- 您必须先将太阳能板添加到能源仪表板。
-   - 如果尚未添加，请按照[能源仪表板文档](/home-assistant/docs/energy/)中的说明完成设置。
+- 你必须先将太阳能电池板添加到能源仪表盘。
+   - 如果尚未添加，请按照[能源仪表盘文档](/home-assistant/docs/energy/)中的说明添加你的太阳能电池板。
 
-### 将 Victron Remote Monitoring 添加到能源仪表板
+### 将 Victron Remote Monitoring 添加到能源仪表盘
 
-1. Go to [**Settings** > **Dashboards** > **Energy**](https://my.home-assistant.io/redirect/energy/).
-2. In the **Solar panels** section, edit your solar panels and enable the **Forecast production** option.
-3. Select the desired Victron Remote Monitoring installation from the list of available forecast providers.
+1. 前往 [![Open **Settings** > **Dashboards** > **Energy** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)。
+2. 在 **Solar panels** 部分中，选择你的太阳能电池板。
+3. 在 **Solar production forecast** 下，选择你的 Victron Remote Monitoring 安装。
 4. 选择 **Save**。
-   - 无需额外参数。集成会从您的 VRM 数据中获取预测。
-   - **结果**：预测现在会显示在能源仪表板的太阳能发电图表中。
+   - 无需其他参数。该集成会从你的 VRM 数据中获取预测。
+   - **结果**：预测现在将显示在能源仪表盘的太阳能发电图表中。
 
 ## 故障排除
 
-### 无法设置身份验证
+### 无法完成身份验证
 
 #### 症状：“Invalid authentication”
 
-#### 说明
+#### 描述
 
-这通常表示所使用的令牌无效或已过期。
+这通常意味着所使用的令牌无效或已过期。
 
 #### 解决方法
 
-请确认您登录的是正确的 <abbr title="Victron Remote Monitoring">VRM</abbr> 账户，然后尝试以下步骤：
+确认你使用的是正确的 <abbr title="Victron Remote Monitoring">VRM</abbr> 账户登录，然后尝试以下步骤：
 
-1. Log in to the VRM portal and under **Preferences** > **Integrations** > **Access tokens** (or use [this link](https://vrm.victronenergy.com/access-tokens)), remove the current token if present.
-2. Generate a new token by selecting **Add** on the same page, enter the token name, leave the expiry date empty, and select **Create token**.
-3. Copy and paste the newly generated token into Home Assistant. Follow the setup instructions.
+1. 登录 VRM 门户，在 **Preferences** > **Integrations** > **Access tokens** 下（或使用[此链接](https://vrm.victronenergy.com/access-tokens)），删除当前令牌（如果存在）。
+2. 在同一页面选择 **Add** 生成新令牌，输入令牌名称，将过期日期留空，然后选择 **Create token**。
+3. 将新生成的令牌复制并粘贴到 Home Assistant 中，然后按照设置说明操作。
 
 ### 设置期间未列出任何站点
 
-#### 症状：下拉列表为空、“No sites found for this account” 或 “Site ID not found. Please check the ID and try again.”
+#### 症状：下拉菜单为空、“No sites found for this account” 或 “Site ID not found. Please check the ID and try again.”
 
-#### 说明
+#### 描述
 
-集成无法找到与您账户关联的任何站点或安装。
+该集成找不到与你的账户关联的任何站点或安装。
 
 #### 解决方法
 
-请确认您登录的是正确的 <abbr title="Victron Remote Monitoring">VRM</abbr> 账户，并且拥有访问目标站点或安装的权限。
+确认你使用的是正确的 <abbr title="Victron Remote Monitoring">VRM</abbr> 账户登录，并且你有权访问所需的站点或安装。
 
 ### 找不到传感器
 
 #### 症状：传感器不可用或缺失
 
-#### 说明
+#### 描述
 
-集成无法获取预测数据。
+该集成无法获取预测数据。
 
 #### 解决方法
 
-1. Check the logs and the **Settings** > **Devices & services** page for any errors.
-2. Check if you still have permission to access the desired site or installation.
-3. 如果您刚重置或刚设置 <abbr title="Victron Remote Monitoring">VRM</abbr> Forecasts，数据出现前可能会有最长 30 天的延迟。
+1. 检查日志以及 **Settings** > **Devices & services** 页面是否有任何错误。
+2. 检查你是否仍有权限访问所需的站点或安装。
+3. 如果你重置或刚刚设置了 <abbr title="Victron Remote Monitoring">VRM</abbr> Forecasts，数据可能需要长达 30 天才会出现。
 
 ## 移除集成
 
 此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-删除集成后，请前往 <abbr title="Victron Remote Monitoring">VRM</abbr> Portal 的 **Preferences** > **Integrations** > **Access tokens**，或使用[此链接](https://vrm.victronenergy.com/access-tokens)删除该令牌。
+删除集成后，前往 VRM Portal 中的 **Preferences** > **Integrations** > **Access tokens**，或使用[此链接](https://vrm.victronenergy.com/access-tokens)移除该令牌。

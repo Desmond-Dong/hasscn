@@ -1,188 +1,68 @@
 ---
 title: Radarr
-description: 'The Radarr integration pulls data from a given Radarr(https://radarr.video/) instance. Your API key can be found in Settings General in the Radarr Web UI.。'
-ha_category:
-  - Downloading
 ha_release: 0.47
-ha_config_flow: true
-ha_iot_class: Local Polling
 ha_domain: radarr
+ha_integration_type: service
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @tkdrob
 ha_platforms:
   - binary_sensor
   - calendar
   - sensor
-ha_codeowners:
-  - '@tkdrob'
-ha_integration_type: service
+description: 将 Radarr 传感器与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Radarr
 
-The **Radarr** integration pulls data from a given [Radarr](https://radarr.video/) instance.
-Your API key can be found in Settings > General in the Radarr Web UI.
+**Radarr** 集成 会从指定的 [Radarr](https://radarr.video/) 实例拉取数据。
+您的 API 密钥可以在 Radarr Web UI 的 Settings > General 中找到。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Radarr service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Integration entities
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=radarr)
 
-### Binary sensor
+<details>
+<summary>手动配置步骤</summary>
 
-- **Health**: Shows if the Radarr instance is healthy. This is determined to have a problem if Radarr cannot communicate with any enabled download clients or no indexers are available for RSS feeds or searches.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### Calendar
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-A calendar entity will also be created indicating the day of release and the type of release, such as Cinemas, Digital, or Physical.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=radarr) 按钮。
 
-A calendar entity will be created indicating the day of release and the type of release, such as Cinemas, Digital, or Physical.
+- 搜索 **Radarr** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### Sensors
+</details>
 
-- **Disk space**: Shows the disk space available to Radarr in gigabytes. A separate sensor is created for each storage path configured in Radarr (for example: `sensor.radarr_disk_space_movies`).
-- **Movies**: Shows the number of movies in the Radarr database. (disabled by default)
-- **Queue**: The number of movies in the download queue. (disabled by default)
-- **Start time**: The time when Radarr was last restarted. (disabled by default)
+## 集成实体
 
-## Actions
+### 二进制传感器（binary sensor）
 
-### Action `radarr.get_movies`
+- **Health**：显示 Radarr 实例是否健康。如果 Radarr 无法与任何已启用的下载客户端通信，或者没有可用于 RSS 订阅或搜索的索引器，则判定存在问题。
 
-Get the list of all movies in Radarr with their details and statistics.
+### 日历
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entry_id` | no | The Radarr config entry to use. |
+还会创建一个 日历 实体，用于指示发布日期和发布类型，例如影院（Cinemas）、数字（Digital）或实体（Physical）。
 
-#### Response data
+会创建一个日历实体，用于指示发布日期和发布类型，例如影院（Cinemas）、数字（Digital）或实体（Physical）。
 
-The response is a dictionary with a single key `movies` containing a dictionary of movie objects indexed by movie title.
+### 传感器
 
-| Return attribute | Description |
-| ---------------------- | ----------- |
-| `id` | Internal Radarr movie ID. |
-| `title` | Movie title. |
-| `year` | Release year. |
-| `tmdb_id` | The Movie Database (TMDB) ID. |
-| `imdb_id` | Internet Movie Database (IMDb) ID. |
-| `status` | Movie status (e.g., "released", "announced"). |
-| `monitored` | Whether the movie is monitored. |
-| `has_file` | Whether the movie file exists. |
-| `path` | Path where the movie is stored. |
-| `movie_file_count` | Number of movie files. |
-| `size_on_disk` | Size of movie files in bytes. |
-| `images` | Dictionary of image URLs by type (poster, fanart). |
+- **Disk space**：显示 Radarr 可用的磁盘空间（以 GB 为单位）。会为 Radarr 中配置的每个存储路径创建一个单独的传感器（例如：`sensor.radarr_disk_space_movies`）。
+- **Movies**：显示 Radarr 数据库中的电影数量。（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Queue**：下载队列中的电影数量。（默认禁用）
+- **Start time**：Radarr 上次重启的时间。（默认禁用）
 
-#### Example action
+## 动作列表
 
-```yaml
-action: radarr.get_movies
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-```
-
-#### Example response
-
-```yaml
-movies:
-  The Amateur:
-    id: 3
-    title: The Amateur
-    year: 2025
-    tmdb_id: 1087891
-    imdb_id: tt0899043
-    status: released
-    monitored: true
-    has_file: true
-    size_on_disk: 0
-    path: /data/media/movies/The Amateur (2025) {tmdb-1087891}
-    movie_file_count: 0
-    images:
-      poster: https://image.tmdb.org/t/p/original/SNEoUInCa5fAgwuEBMIMBGvkkh.jpg
-      fanart: https://image.tmdb.org/t/p/original/aD7FXrm2GErTmzrIFBntPyhAqS9.jpg
-  The Maze Runner:
-    id: 4
-    title: The Maze Runner
-    year: 2014
-    tmdb_id: 198663
-    imdb_id: tt1790864
-    status: released
-    monitored: true
-    has_file: true
-    size_on_disk: 0
-    path: /data/media/movies/The Maze Runner (2014) {tmdb-198663}
-    movie_file_count: 0
-    images:
-      poster: https://image.tmdb.org/t/p/original/ode14q7WtDugFDp78fo9lCsmay9.jpg
-      fanart: https://image.tmdb.org/t/p/original/eTlcNXGv32zkVI7ZDHhfeaKHXKQ.jpg
-```
-
-### Action `radarr.get_queue`
-
-Get all movies currently in the download queue with their progress and details.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entry_id` | no | The Radarr config entry to use. |
-
-#### Response data
-
-The response is a dictionary with a single key `movies` containing a dictionary of queue item objects indexed by download title.
-
-| Return attribute | Description |
-| ---------------------- | ----------- |
-| `id` | Internal queue item ID. |
-| `movie_id` | Internal Radarr movie ID. |
-| `title` | Movie title. |
-| `download_title` | Download release name. |
-| `progress` | Download progress percentage. |
-| `size` | Total download size in bytes. |
-| `size_left` | Remaining download size in bytes. |
-| `status` | Download status (e.g., "downloading", "queued"). |
-| `tracked_download_status` | Tracked download status. |
-| `tracked_download_state` | Tracked download state. |
-| `quality` | Quality profile name (e.g., "WEBDL-1080p"). |
-| `languages` | List of language names. |
-| `download_client` | Download client name. |
-| `download_id` | Download client's ID for this download. |
-| `indexer` | Indexer name. |
-| `protocol` | Download protocol (torrent/usenet). |
-| `estimated_completion_time` | Estimated completion timestamp. |
-| `time_left` | Time remaining. |
-| `custom_format_score` | Custom format score. |
-
-#### Example action
-
-```yaml
-action: radarr.get_queue
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-response_variable: queue_data
-```
-
-#### Example response
-
-```yaml
-movies:
-  "The.Matrix.1999.1080p.BluRay.x264":
-    id: 123456789
-    movie_id: 1
-    title: "The Matrix"
-    download_title: "The.Matrix.1999.1080p.BluRay.x264"
-    progress: "45.32%"
-    size: 8589934592
-    size_left: 4697620070
-    status: "downloading"
-    tracked_download_status: "ok"
-    tracked_download_state: "downloading"
-    quality: "Bluray-1080p"
-    languages:
-      - "English"
-    download_client: "qBittorrent"
-    download_id: "ABC123DEF456"
-    indexer: "My Indexer"
-    protocol: "torrent"
-    estimated_completion_time: "2024-01-15T18:30:00Z"
-    time_left: "01:23:45"
-    custom_format_score: 100
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

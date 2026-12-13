@@ -1,14 +1,15 @@
 ---
 title: LIFX
-description: 'LIFX 集成会在 Home Assistant 的网络配置(/home-assistant/integrations/network)中已启用的每个网络上，自动发现 LIFX(https://www.lifx.com) 灯具。如果某些 LIFX 灯没有被自动发现，您可以按照下面的配置步骤。'
-ha_category:
-  - Button
-  - Light
-ha_iot_class: Local Polling
 ha_release: 0.81
-ha_config_flow: true
 ha_domain: lifx
-ha_homekit: true
+ha_integration_type: device
+ha_category:
+  - Bulbs & lamps
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @Djelibeybi
 ha_platforms:
   - binary_sensor
   - button
@@ -16,311 +17,384 @@ ha_platforms:
   - light
   - select
   - sensor
-ha_integration_type: device
-ha_dhcp: true
-ha_codeowners:
-  - '@Djelibeybi'
+description: 将 LIFX 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # LIFX
 
-**LIFX** 集成会在 Home Assistant 的[网络配置](/home-assistant/integrations/network)中已启用的每个网络上，自动发现 [LIFX](https://www.lifx.com) 灯具。如果某些 LIFX 灯没有被自动发现，您可以按照下面的配置步骤，在用户界面中逐个手动添加。
+**LIFX** 集成 通过本地网络控制 [LIFX](https://www.lifx.com) 灯具，无需经过 LIFX 云。您可以用它来开关灯具、设置颜色和亮度，以及启动 LIFX 灯具支持的动画效果。
 
+## 使用场景
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+- 当互联网连接中断时，灯具仍能正常响应，因为 Home Assistant 通过本地网络直接与灯具通信，而不是通过 LIFX 云。
+- 将灯具用作通知。当门铃响起或洗衣机完成时，让客厅灯光闪烁，这能触及语音播报无法覆盖的人群。
+- 通过在任何支持 Sky 效果的 LIFX 灯具上定时运行该效果，在日出中醒来，或在日落中入眠。
+- 夜间仅使用 LIFX Ceiling 的上照灯或 LIFX Mirror 的背光灯柔和地照亮房间。需要更多光线时再打开另一个组件。
+- 将主题“涂绘”到一组灯具上，让每盏灯显示其中一种颜色。在具有多个分区的灯具（如 Beam 或 Tile）上，主题会跨越各个分区展开。
+- 在夜间（例如凌晨 2 点到 4 点）在 LIFX Clean 灯具上运行 HEV 循环，此时房间无人使用。
+
+## 支持的设备
+
+该集成支持所有 LIFX 灯具。您能获得哪些功能取决于灯具的能力：
+
+- **白色灯具**，如 LIFX White 和 Filament，支持亮度调节，部分型号还支持色温调节。
+- **彩色灯具**，如 LIFX Color、Mini、GU10、BR30、PAR38 和 Downlight，增加了完整的颜色控制。
+- **多分区灯具**（multizone）拥有一条可单独控制的分区。
+- **矩阵灯具**（matrix）拥有一块可单独控制的分区网格。
+- **LIFX Clean** 灯具增加了 HEV LED。HEV 代表[高能可见光](https://www.lifx.com/pages/an-informational-guide-to-hev-disinfection)。LIFX 已[测试](https://support.lifx.com/hc/en-us/articles/14509275849623-Using-antibacterial-HEV-on-your-LIFX-Clean)其可消除表面上超过 90% 的金黄色葡萄球菌和大肠杆菌，具体取决于距离和时间。让这些 LED 运行一段设定时间称为一次 HEV 循环，或 Clean 循环。
+- **LIFX Nightvision** 灯具增加了红外 LED。
+
+:::note
+有些灯具有多个版本在售。例如 Candle 和 Downlight 各有彩色版和仅色温版，而且只有部分版本的 Candle 拥有分区网格。Home Assistant 会询问灯具支持哪些功能，因此您只会看到它实际可用的控制项。
 :::
 
-## 设置状态
+多分区和矩阵灯具支持额外效果，并可将涂绘的主题在其分区上展开。灯具属于哪个类别并不总是显而易见，以下列出：
 
-LIFX 灯即使在关闭状态下，也允许修改颜色和亮度。这样一来，您就可以在白天预先控制灯光，使其在接收到开启事件时（例如来自运动传感器或外部按钮）立即以正确设置亮起。
+- **多分区**：Beam、Indoor/Outdoor Neon Flex、Lightstrip、Permanent Outdoor、String 和 Z。
+- **矩阵**：Candle Color、Ceiling、Luna、Mirror、Path、Spot、Tile 和 Tube。
 
-普通的 `light.turn_on` 调用无法做到这一点，因为它总会将电源打开。因此，LIFX 提供了专用的 `set_state` 操作，可在不影响当前电源状态的情况下更改颜色。
+运行固件 4 或更高版本的矩阵灯具还能运行 Sky 效果。这包括 LIFX Ceiling、Luna、Mirror、E26 Candle 和 E26 Tube，但不包括仍运行固件 3 的矩阵灯具，例如 E12 Candle。有关各类别功能的详细信息，请参阅[灯光效果](#light-effects)和[主题](#themes)。
 
-### 操作：设置状态
+## 不支持的设备
 
-`lifx.set_state` 操作用于将灯光切换到新状态。
+LIFX Switch 不受此集成支持，因为它不使用 LIFX LAN 协议。您可以改用 [Matter](/home-assistant/integrations/matter) 集成或 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成将其添加到 Home Assistant。详情请参阅 [LIFX Switch](#lifx-switch)。
 
-| 数据属性 | 说明 |
-| ---------------------- | ----------- |
-| `entity_id` | 指向灯光 `entity_id` 的字符串或字符串列表。使用 `entity_id: all` 可作用于全部。 |
-| `transition` | 灯光淡入到新状态所需的时长（秒）。 |
-| `zones` | 要影响的分区编号整数列表。详见下方 **Calculating zones to affect**。 |
-| `power` | 打开灯光（`True`）或关闭灯光（`False`）。留空则保持当前电源状态。 |
-| `...` | 使用 [`light.turn_on`](/home-assistant/integrations/light/#action-lightturn_on) 中的 `color_name`、`brightness` 等参数来指定新状态。 |
+## 配置
 
-#### 计算要影响的分区
+要将 LIFX device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-LIFX Z 和 LIFX Lightstrip 每个分段都有 8 个分区。单个控制器最多可连接 10 个分段，因此最大分区数为 80。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lifx)
 
-LIFX Beam 每个分段有 10 个分区，每个转角件有 1 个分区。单个控制器最多可连接 8 个分段和 2 个转角件，因此最大分区数为 82。
+<details>
+<summary>手动配置步骤</summary>
 
-所有设备的分区编号都从 0 开始。这意味着 `lifx.set_state` 操作中 `zones` 属性的取值范围，对于 LIFX Z 和 Lightstrip 是 0 到 79，对于 LIFX Beam 是 0 到 81。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## 设置 HEV 循环状态
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-您可以使用 `set_hev_cycle_state` 操作来控制 LIFX Clean 灯泡中的 HEV LED。该操作可以使用灯泡中配置的默认时长，或在执行时指定自定义时长，以启动或停止一个 HEV（或称 “Clean”）循环。如果执行该操作时指定了不兼容的灯泡，Home Assistant 会返回或记录错误。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lifx) 按钮。
 
-要判断当前是否正在运行 HEV 循环，Home Assistant 会为所有支持 HEV 的灯泡提供一个 Clean Cycle 二进制传感器。您可以用它在 HEV 循环开始或停止时触发自动化。为减少网络负载，HEV 循环状态仅每 10 秒检查一次，因此该传感器可能不会立即更新。
+- 搜索 **LIFX** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### 操作：设置 HEV 循环状态
+</details>
 
-`lifx.set_hev_cycle_state` 操作用于在 LIFX Clean 灯泡上启动或停止 HEV（或 “Clean”）循环。
+- **`Host`**：要添加的灯具的主机名或 IP 地址。仅填写此项时，Home Assistant 会询问该地址上应答的灯具它的身份。
+- **`Serial number`**：要添加的灯具的十二位序列号，印在灯具本身上，也显示在 LIFX 应用中。仅填写此项时，Home Assistant 会通过广播寻找应答该序列号的灯具，因此灯具必须位于 Home Assistant 可通过广播到达的网络中。
 
-| 数据属性 | 说明 |
-| ---------------------- | ----------- |
-| `entity_id` | 指向 LIFX Clean 灯泡 `entity_id` 的字符串或字符串列表。 |
-| `power` | 启动 HEV 循环（`True`）或停止循环（`False`）。 |
-| `duration` | HEV 循环时长（秒）。如果省略，则使用默认的两小时（7200 秒）。 |
+Home Assistant 会在[网络配置](/home-assistant/integrations/network)中启用的每个网络上自动发现 LIFX 灯具。如果某个灯具未被发现，您可以手动添加，输入其主机、序列号或两者。如果两者都留空，Home Assistant 会搜索您的网络，并让您从找到的灯具中选择。
 
-## 传感器
+同时提供两者是最直接的方式，因为 Home Assistant 会直接与该地址通信，无需先搜索灯具。只提供主机适用于您不知道序列号的情况；而当灯具位于 Home Assistant 无法通过广播到达的网络时，这两种方式之一是必需的，因为仅凭序列号只能通过广播来解析。
 
-以下传感器会根据 LIFX 型号提供：
+## 设备名称与区域
 
-| 传感器 | 说明 |
-| ------ | ----------- |
-| Clean cycle | 表示 LIFX Clean 灯泡上是否正在进行 HEV 循环 |
-| Infrared brightness | 控制 LIFX Nightvision 灯泡上的红外亮度强度 |
-| RSSI | 表示任意 LIFX 灯泡当前的 WiFi 信号强度（默认禁用） |
+添加 LIFX 设备时，它会以 LIFX 应用中的标签命名，并被放入以其分组命名的区域（area）中。如果尚无该名称的区域，Home Assistant 会创建它。
 
-请注意，这些传感器仅每 30 秒更新一次，因此如果状态是在 Home Assistant 外部发生变化，可能不会立即反映当前状态。
+## 更改灯具的地址
 
-## 主题
+如果灯具的 IP 地址发生变化，Home Assistant 通常会自行获取变更，因为 DHCP、Zeroconf/HomeKit 和广播发现都可以更新已添加灯具的地址。
 
-Home Assistant 为 LIFX 矩阵灯和多分区灯提供了一组预定义主题，每个主题都旨在模拟 LIFX 手机应用中同名主题的效果。
+要手动更改地址，例如对于位于 Home Assistant 无法通过广播到达的网络中的灯具，请前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 **LIFX**，打开灯具旁边的三个点 [mdi:dots-vertical] 菜单，然后选择 **Reconfigure**。输入新的主机。Home Assistant 会询问该地址上的灯具它的身份，如果它与您正在重新配置的灯具不同，则会拒绝更改。
 
-如果要交互式应用主题，请使用设备配置界面中的主题选择下拉框。
+## 支持的功能
 
-如果要在自动化中应用主题，请使用 `select.select_option` 操作。调用 `lifx.effect_move` 操作时也可以应用主题。更多细节请参阅下方 **Light effects** 部分，其中还包括如何为该效果设置自定义主题。
+**LIFX** 集成提供以下实体（entity）。
 
-The following themes are available: `autumn`, `blissful`, `bias_lighting`, `calaveras`, `cheerful`, `christmas`, `dream`, `energizing`, `epic`, `evening`, `exciting`, `fantasy`, `focusing`, `gentle`, `halloween`, `hanukkah`, `holly`, `hygge`, `independence`, `intense`, `love`, `kwanzaa`, `mellow`, `party`, `peaceful`, `powerful`, `proud`, `pumpkin`, `relaxing`, `romance`, `santa`, `serene`, `shamrock`, `soothing`, `spacey`, `sports`, `spring`, `stardust`, `thanksgiving`, `tranquil`, `warming`, `zombie`.
+### 灯光
 
-### 操作：绘制主题
+- **Light**
+  - **描述**：控制灯具的电源、亮度、颜色和效果。该实体使用设备名称。
+  - **适用于**：所有 LIFX 灯具
+  - **备注**：颜色、色温和过渡支持取决于型号。多分区或矩阵灯具显示单一颜色，即所有分区的平均值。Home Assistant 无法显示每个分区的颜色。
 
-`lifx.paint_theme` 操作可以绘制上面列出的某个预定义主题，或者您也可以指定自定义调色板来创建自己的主题。您的调色板必须至少包含两种颜色，每种颜色都要以一个包含四个整数值的列表表示，顺序依次为 hue、saturation、brightness 和 kelvin。每个值的允许范围见下文。
+- **Uplight** 和 **Downlight**
+  - **描述**：控制 LIFX Ceiling 的两个组件。上照灯照射天花板，下照灯照亮房间。
+  - **适用于**：LIFX Ceiling 灯具
+  - **备注**：默认禁用。请参阅 [Ceiling 和 Mirror 组件](#ceiling-and-mirror-components)。
 
-如果同时提供 `palette` 和 `theme`，则 `palette` 会覆盖 `theme`。如果两者都未提供，则默认使用 `exciting` 主题。
+- **Front** 和 **Back**
+  - **描述**：控制 LIFX Mirror 的两个组件。前灯是围绕镜面玻璃、朝向房间的光环。背光灯照亮镜子后面的墙壁。
+  - **适用于**：LIFX Mirror 灯具
+  - **备注**：默认禁用。请参阅 [Ceiling 和 Mirror 组件](#ceiling-and-mirror-components)。
 
-| 数据属性 | 说明 |
-| ---------------------- | ----------- |
-| `palette` | （可选，会覆盖 `theme`）由 2 到 16 种颜色组成的列表，每种颜色都是一个值列表，依次表示 hue（0-360）、saturation（0-100）、brightness（0-100）和 kelvin（1500-9000）。每种颜色都必须提供这四个值。 |
-| `theme` | （可选，会被 `palette` 覆盖）要绘制到目标灯光上的主题名称。可用主题列表见上文。 |
-| `transition` | （可选，默认：1 秒）将主题绘制到目标灯光上的过渡时长（秒）。 |
-| `power_on` | （可选，默认：True）设为 `False` 可防止在绘制主题前先打开灯光。 |
+#### Ceiling 和 Mirror 组件
 
+默认情况下，LIFX Ceiling 和 LIFX Mirror 各显示为一盏灯。它们各自还有两个可以单独启用和控制的组件。主灯实体始终控制整盏灯。启用或禁用一个组件的灯实体会对另一个组件产生相同效果。Home Assistant 在控制一个组件时需要知道另一个组件的状态，例如决定关闭其中一个时是否应关闭整盏灯的电源。禁用主灯实体也会禁用其组件，启用一个组件也会启用主灯实体。
 
-## 灯光效果
+- 关闭一个组件不会影响另一个。如果一个组件已关闭而另一个被关闭，主灯实体将改为断电。
+- Home Assistant 会尝试以组件关闭时的颜色和亮度将其重新打开，即使重启后也是如此。这并不总是可行。如果期间在 LIFX 应用中更改了颜色，组件将以新颜色打开。如果 Home Assistant 不知道亮度，它会使用另一个组件的亮度。如果这也无法实现，它会将组件设置为 80% 亮度。
+- 我们建议使用 Home Assistant 来开关组件，因为它在关闭组件时会保存组件的颜色和亮度。这使组件更有可能以原样重新打开。
+- 组件无法运行效果。请在主灯实体上启动效果，效果会作用于整盏灯。
 
-LIFX 平台支持多种软件控制的灯光效果以及若干硬件效果。您可以通过普通 [`light.turn_on`](/home-assistant/integrations/light/#action-lightturn_on) 操作中的 `effect` 属性，使用默认选项启动这些效果，例如：
+### 按钮
 
-```yaml
-automation:
-  - alias: "..."
-    triggers:
-      # ...
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.office, light.kitchen
-        data:
-          effect: lifx_effect_pulse
-```
+- **Identify**
+  - **描述**：让灯具以最大亮度闪烁三次，然后恢复到之前的状态。如果灯具处于关闭状态，会在闪烁期间打开，之后再次关闭。
+  - **适用于**：所有 LIFX 灯具
 
-不过，如果您想完全控制某个灯光效果，则需要使用其专用操作，例如：
+- **Restart**
+  - **描述**：以与物理断电重启相同的方式重启灯具。这是让灯具请求新 DHCP 租约的好方法。
+  - **适用于**：所有 LIFX 灯具
 
-```yaml
-script:
-  colorloop_start:
-    alias: "Start colorloop"
-    sequence:
-      - action: lifx.effect_colorloop
-        target:
-          entity_id: group.livingroom
-        data:
-          brightness: 255
-          period: 10
-          spread: 30
-          change: 35
-```
+两个按钮都是配置实体。
 
-### 硬件效果
+### 选择器
 
-Flame（`lifx.effect_flame`）、Morph（`lifx.effect_morph`）、Sky（`lifx.effect_sky`）和 Move（`lifx.effect_move`）效果属于硬件效果，仅适用于特定 LIFX 设备。Flame 和 Morph 可用于 LIFX Tile、Candle、Path、Spot 与 Ceiling，而 Sky 仅可用于 Ceiling。Move 效果则需要 LIFX Z、Lightstrip、Beam、Neon 或 String。
+- **Infrared brightness**
+  - **描述**：设置可见亮度较低时红外 LED 的运行亮度。
+  - **选项**：`Disabled`、`25%`、`50%` 或 `100%`
+  - **适用于**：LIFX Nightvision 灯具
+  - **备注**：配置实体。在自动化或脚本中，使用 [**Select option**](/home-assistant/actions/select.select_option/) 动作（action）来更改它。
 
-所有硬件效果都可以在不考虑设备当前电源状态的情况下停止或启动，但每个操作的默认行为都是在启动效果时先打开设备。将该操作的 `power_on` 属性设为 `false` 可覆盖此默认行为。
+- **Mood**
+  - **描述**：以 LIFX 应用的方式将应用中的某个 Mood 应用到灯具。
+  - **选项**：任何[可用主题](#themes)，以类别和名称显示
+  - **适用于**：多分区和矩阵灯具
+  - **备注**：配置实体。它会显示 Home Assistant 通过此选择器或 [**Set mood**](/home-assistant/actions/lifx.set_mood/) 动作应用的 Mood，只要灯具仍显示它。对灯具的任何更改（包括亮度）都会将其设为未知，启动或停止效果也是如此。在 Move 效果运行期间应用 Mood 时它也会保持未知，即使 Move 继续使用该 Mood。Home Assistant 重启后它也是未知的，并且不会跟随在 LIFX 应用中选择的 Mood。
 
-所有可用灯光效果及其选项如下。
+- **Theme**
+  - **描述**：将内置主题之一涂绘到灯具上。
+  - **选项**：任何[可用主题](#themes)，以类别和名称显示。列表还保留[已重命名的主题](#themes)，它们涂绘的是其对应的新主题。
+  - **适用于**：多分区和矩阵灯具
+  - **备注**：配置实体。它会显示 Home Assistant 通过此选择器、[**Paint theme**](/home-assistant/actions/lifx.paint_theme/) 动作或 Morph 效果涂绘的主题，只要灯具仍显示它。它在与 **Mood** 相同的情况下变为未知，在 Move 效果运行期间也是如此，即使 Move 是以主题启动的。应用 Mood 会将其设为未知，涂绘主题会将 **Mood** 设为未知。
 
-### 操作：Pulse 效果
+### 传感器
 
-`lifx.effect_pulse` 操作用于运行一种软件闪烁效果：先切换到某种颜色，再切换回来。
+- **RSSI**
+  - **描述**：报告灯具当前的 Wi-Fi 信号强度。
+  - **适用于**：所有 LIFX 灯具
+  - **备注**：诊断实体，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用它，请先启用该实体。Home Assistant 仅在实体启用时才向灯具询问信号强度，从而在每次更新时节省一次请求。单位取决于灯具的固件。
 
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of lights. Use `entity_id: all` to target all.
-| `color_name` | A color name such as `red` or `green`.
-| `rgb_color` | A list containing three integers representing the RGB color you want the light to be.
-| `brightness` | Integer between 1 and 255 for how bright the color should be.
-| `brightness_pct` | Alternative to `brightness`. Specify in percent between 1 and 100 for how bright the color should be.
-| `period` | The duration of a single pulse (in seconds).
-| `cycles` | The total number of pulses.
-| `mode` | The way to change between colors. Valid modes: `blink` (default - direct transition to new color for 'period' time with original color between cycles), `breathe` (color fade transition to new color and back to original), `ping` (short pulse of new color), `strobe` (light turns off between color changes), `solid`(light does not return to original color between cycles).
-| `power_on` | Set this to False to skip the effect on lights that are turned off (defaults to True).
+### 二元传感器
 
-### 操作：Colorloop 效果
+- **Clean cycle**
+  - **描述**：指示当前是否正在运行 HEV 循环。
+  - **适用于**：LIFX Clean 灯具
+  - **备注**：诊断实体。
 
-`lifx.effect_colorloop` 操作用于运行一种软件效果，使颜色沿色轮持续循环变化。所有参与的灯光会协同保持相近（但不完全相同）的颜色。
+### 灯光效果
 
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of lights. Use `entity_id: all` to target all.
-| `brightness` | Number between 1 and 255 indicating the brightness of the effect. Leave this out to maintain the current brightness of each participating light.
-| `brightness_pct` | Alternative to `brightness`. Specify in percent between 1 and 100 how bright each participating light should be.
-| `saturation_min` | Number between 1 and 100 indicating the minimum saturation of the colors in the loop. Leave this out to use the default of 80%.
-| `saturation_max` | Number between 1 and 100 indicating the maximum saturation of the colors in the loop. Leave this out to use the default of 100%.
-| `period` | Duration (in seconds) between starting a new color change.
-| `transition` | Duration (in seconds) where lights are actively changing color.
-| `change` | Hue movement per period, in degrees on a color wheel (ranges from 0 to 359).
-| `spread` | Maximum color difference between participating lights, in degrees on a color wheel (ranges from 0 to 359).
-| `power_on` | Set this to False to skip the effect on lights that are turned off (defaults to True).
+LIFX 灯具可以运行动画效果。有些效果由 Home Assistant 生成并发送到灯具，另一些则在灯具自身的固件上运行。
 
-### 操作：Flame 效果
+灯具提供哪些效果取决于其类型：
 
-`lifx.effect_flame` 操作用于在 LIFX 矩阵设备上运行硬件火焰效果。默认情况下会先打开设备，但可以通过将 `power_on` 设为 `false` 来覆盖。`speed` 属性用于控制火焰速度。
+- 白色灯具：Pulse 和 Stop。
+- 彩色灯具：Color loop、Pulse 和 Stop。
+- 多分区灯具，如 LIFX Z、Beam 和 Neon Flex：Color loop、Move、Pulse 和 Stop。
+- 矩阵灯具，如 LIFX Ceiling、Tile、Candle、Path 和 Tube：Color loop、Flame、Morph、Pulse 和 Stop，运行固件 4 或更高版本的灯具还支持 Sky。
+- LIFX Mirror：矩阵灯具提供的所有效果，外加 [Color sweep](/home-assistant/actions/lifx.effect_colorsweep/)。LIFX 应用将此效果作为 **Makeup Check** 提供，即 Mirror 的 **FX** 按钮的默认动作。
 
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of matrix lights.
-| `speed` | Duration in seconds for the effect to travel the length of the device (min: 1s, max: 25s)
-| `power_on` | Whether to turn the light on before starting the effect (optional, default: true)
+LIFX 手机应用将 Sky 效果拆分为三个独立效果：**Clouds**、**Sunrise** 和 **Sunset**。在 Home Assistant 中，它们是一个带有 **Sky type** 选项的动作。
 
-### 操作：Morph 效果
+要以默认设置启动效果，请使用 [**Turn on light**](/home-assistant/actions/light.turn_on/) 动作的 **Effect** 选项：
 
-`lifx.effect_morph` 操作用于在 LIFX 矩阵设备上运行硬件 Morph 效果，让彩色光斑在设备上流动。`speed` 属性用于控制运动速度。
-
-您必须为该效果提供 `palette` 或 `theme`，但不能同时提供两者。`palette` 属性允许您选择效果使用的颜色，而 `theme` 属性允许您选择与 LIFX 手机应用中一致的某个预配置主题。
-
-默认情况下，设备会先被打开，但可以通过将 `power_on` 设为 `false` 来覆盖。
-
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of matrix lights. |
-| `speed` | Duration in seconds for the effect to travel the length of the device (min: 1s, max: 25s) |
-| `palette` | A list of at least 2 and at most 16 HSBK values to use for this effect (optional, overrides theme). |
-| `theme` | The theme to use for the effect. See above for a list of available themes (optional, overridden by palette). |
-| `power_on` | Whether to turn the light on before starting the effect (optional, default: true) |
-
-### 操作：Sky 效果
-
-`lifx.effect_sky` 操作用于在 LIFX Ceiling 设备上运行硬件 Sky 效果，在设备上呈现动态天空场景。该效果可模拟三种不同类型的天空：Sunrise、Sunset 和 Clouds。
-
-每种天空类型使用的默认值和调色板，都与 LIFX 手机应用保持一致。
-
-| Data attribute | Description                                                                         |
-| ---------------------- | ----------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings containing the `entity_id` of one or more Ceiling devices |
-| `speed` | Duration in seconds for the effect to complete (optional, min: 1s, max: 86400s, default: 50s)      |
-| `palette` | A list of 6 colors to use for this effect (optional, see below for details)                      |
-| `power_on` | Whether to turn the light on before starting the effect (optional, default: true)               |
-| `sky_type` | Either "Sunrise", "Sunset" or "Clouds"                                                          |
-| `cloud_saturation_min` | The minimum cloud saturation for the Cloud sky type (optional, default: 50)         |
-| `cloud_saturation_max` | The maximum cloud saturation for the Cloud sky type (optional, default: 180)        |
-
-Sky 效果的调色板由三种天空类型共用。要使用自定义调色板，您必须按以下顺序指定全部六个颜色值，每个颜色都包含 hue（0-360）、saturation（0-100）、brightness（0-100）和 kelvin（1500-9000），以修改该效果：
-
-1. Sky：当使用 Clouds 天空类型时的背景天空颜色。灯上的所有像素都会被设置为该颜色，而“云朵”则通过对像素应用不同范围的饱和度值来形成。
-2. Night sky：在 Sunrise 或 Sunset 天空类型中，当太阳尚未可见时天空的起始（或结束）颜色。Sunrise 类型会先让整盏灯完全显示这种颜色，然后淡入更亮的颜色，再开始升起“太阳”；Sunset 则是其反向过程。
-3. Dawn sky：太阳刚开始出现时的天空颜色。灯光会从 “night sky” 颜色逐渐过渡到这个颜色。
-4. Dawn sun：太阳刚开始出现时的颜色。此时背景仍是上面的 “dawn sky”，但太阳已经开始以偏暖的颜色升起。
-5. Full sun：太阳覆盖整盏灯时的颜色。随着太阳升起，颜色会从 “dawn sun” 逐渐变化为这个 “full sun” 颜色。背景仍保持 “dawn sky”，但会被明亮的太阳颜色冲淡。
-6. Final sun：效果结束时完整太阳的颜色。当太阳已经上升并覆盖整盏灯后，还会经历一个逐渐淡入更冷、更明亮日光的阶段，这就是 “final sun” 颜色。
-
-例如，以下 YAML 会以 Sunrise 天空类型触发 Sky 效果，持续 5 分钟，并使用与 LIFX 手机应用相同的调色板：
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-action: lifx.effect_sky
-target:
-  entity_id: light.lifx_ceiling
-data:
-  power_on: true
-  speed: 600
-  sky_type: Sunrise
-  cloud_saturation_min: 50
-  cloud_saturation_max: 180
-  palette:
-    - [200, 100, 100, 3500]  # Sky: blue
-    - [241, 100, 1, 3500]  # Night sky: dark purple
-    - [189, 100, 8, 3500]  # Dawn sky: dark blue
-    - [40, 100, 100, 3500]  # Dawn sun: warm white
-    - [40, 50, 100, 3500]  # Full sun: medium white
-    - [40, 0, 100, 6500]  # Final sun: cool white
+automation: |
+  alias: "Start a LIFX pulse effect"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.office_motion
+      to: "on"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id:
+          - light.office
+          - light.kitchen
+      data:
+        effect: effect_pulse
 ```
 
-### 操作：Move 效果
+</details>
 
-`lifx.effect_move` 操作用于在 LIFX 多分区设备上运行硬件 Move 效果，使设备当前颜色沿某个方向移动。动画的方向和速度分别由 `direction` 和 `speed` 属性控制。您可以在效果运行期间使用 `lifx.set_state` 操作来更改效果颜色。
+要控制效果的外观，请改用其专用动作。每个动作都在[动作列表](#list-of-actions)中说明。
 
-如果设备上的所有 LED 都设置为相同颜色，则该效果不会可见；不支持的设备会忽略此效果。
+无论灯具处于开启还是关闭状态，固件效果都可以启动和停止。默认情况下，启动效果会打开灯具。将 **Power on** 设置为 false 可保持电源状态不变。
 
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of multizone lights. |
-| `speed` | Duration in seconds for the effect to travel the length of the device (min: 0.1s, max: 60s) |
-| `direction` | The direction in which the effect will travel, either "right" or "left" (default: right) |
-| `theme` | The theme to use for the effect. See above for a list of available themes (optional). |
-| `power_on` | Whether to turn the light on before starting the effect (optional, default: true) |
+### 主题
 
-### 操作：停止效果
+该集成包含 369 个预定义主题。除 Library 外的每个类别都与 LIFX 应用中的类别对应，并包含相同的主题。Library 主题是 LIFX 应用中没有的额外主题。
 
-`lifx.effect_stop` 操作用于执行一个“无效果”的效果，从而停止当前正在运行的任何软件或硬件效果。
+可以使用 [**Paint theme**](/home-assistant/actions/lifx.paint_theme/) 动作将主题涂绘到任何 LIFX 灯具上。多分区或矩阵灯具会将主题在其分区上展开，而单分区灯具会从主题中随机选取一种颜色。
 
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of lights. Use `entity_id: all` to target all.
+您也可以在启动 [**Move 效果**](/home-assistant/actions/lifx.effect_move/)或 [**Morph 效果**](/home-assistant/actions/lifx.effect_morph/)时设置主题。要从设备页面手动应用主题，请使用多分区和矩阵灯具具有的 **Theme** 选择实体。
 
-## 红外亮度
+这些主题同时兼作 LIFX 应用的 Moods。[**Set mood**](/home-assistant/actions/lifx.set_mood/) 动作和 **Mood** 选择器以 LIFX 应用的方式应用主题，而 **Paint theme** 则保持 Home Assistant 自己的安排。每个主题下拉菜单都以类别和名称显示每个主题，例如 **Moods > Dream**。
 
-Home Assistant 会为 LIFX Night Vision 灯泡自动创建一个 Infrared Brightness 配置实体。更改该实体的状态会改变灯泡上 LED 的红外亮度。
+以下主题可用：
 
-## 按钮
+| 类别 | 主题 |
+| --- | --- |
+| Moods | `blissful`, `cheerful`, `dream`, `energizing`, `focus`, `gentle`, `mellow`, `peaceful`, `powerful`, `pride`, `romance`, `sleepy`, `soothing`, `tranquil`, `warming` |
+| Nature | `aurora`, `beach`, `clouds`, `coral_reef`, `forrest`, `ocean`, `outback`, `storm_front`, `summer_dusk` |
+| Holidays | `calaveras`, `canada_day`, `christmas`, `diwali`, `festive`, `fireworks_finale`, `halloween`, `hanukkah`, `independence`, `kwanzaa`, `memorial_day`, `oktoberfest`, `ramadan`, `st_patricks_day`, `thanksgiving`, `valentines` |
+| Music | `classic_rock`, `classical`, `dance_pop`, `disco`, `funk`, `garage_rock`, `hip_hop_rap`, `indie_pop`, `jazz`, `lo_fi`, `pop`, `psychedelic_rock`, `punk`, `synthwave` |
+| Space | `earth`, `jupiter`, `mars`, `mercury`, `moon`, `neptune`, `pluto`, `saturn`, `sun`, `uranus`, `venus` |
+| Play | `exciting`, `fantasy`, `party`, `sci_fi`, `spacey`, `stardust`, `zombie` |
+| Art Series | `bijutsukai`, `gauguin`, `hokusai`, `kandinsky`, `klimt`, `marc`, `matisse`, `mondrian`, `monet`, `munch`, `rousseau`, `van_gogh`, `vermeer` |
+| Worldly | `afghanistan`, `albania`, `algeria`, `andorra`, `angola`, `antigua_and_barbuda`, `argentina`, `armenia`, `australia`, `austria`, `azerbaijan`, `bahamas`, `bahrain`, `bangladesh`, `barbados`, `belarus`, `belgium`, `belize`, `benin`, `bhutan`, `bolivia`, `bosnia_and_herzegovina`, `botswana`, `brazil`, `brunei`, `bulgaria`, `burkina_faso`, `burundi`, `cabo_verde`, `cambodia`, `cameroon`, `canada`, `central_african_republic`, `chad`, `chile`, `china`, `colombia`, `comoros`, `costa_rica`, `cote_divoire`, `croatia`, `cuba`, `curacao`, `cyprus`, `czechia`, `denmark`, `djibouti`, `dominica`, `dominican_republic`, `dr_congo`, `ecuador`, `egypt`, `el_salvador`, `england`, `equatorial_guinea`, `eritrea`, `estonia`, `eswatini`, `ethiopia`, `european_union`, `fiji`, `finland`, `france`, `gabon`, `gambia`, `georgia`, `germany`, `ghana`, `greece`, `grenada`, `guatemala`, `guinea`, `guinea_bissau`, `guyana`, `haiti`, `honduras`, `hong_kong`, `hungary`, `iceland`, `india`, `indonesia`, `iran`, `iraq`, `israel`, `italy`, `jamaica`, `japan`, `jordan`, `kazakhstan`, `kenya`, `kiribati`, `kosovo`, `kuwait`, `kyrgyzstan`, `laos`, `latvia`, `lebanon`, `lesotho`, `liberia`, `libya`, `liechtenstein`, `lithuania`, `luxembourg`, `madagascar`, `malawi`, `malaysia`, `maldives`, `mali`, `malta`, `marshall_islands`, `mauritania`, `mauritius`, `mexico`, `micronesia`, `moldova`, `monaco`, `mongolia`, `montenegro`, `morocco`, `mozambique`, `myanmar`, `namibia`, `nauru`, `nepal`, `netherlands`, `new_zealand`, `nicaragua`, `niger`, `nigeria`, `north_korea`, `north_macedonia`, `northern_ireland`, `norway`, `oman`, `pakistan`, `palau`, `palestine`, `panama`, `papua_new_guinea`, `paraguay`, `peru`, `philippines`, `poland`, `portugal`, `puerto_rico`, `qatar`, `republic_of_ireland`, `republic_of_the_congo`, `romania`, `russia`, `rwanda`, `saint_kitts_and_nevis`, `saint_lucia`, `saint_vincent_and_the_grenadines`, `samoa`, `san_marino`, `sao_tome_and_principe`, `saudi_arabia`, `scotland`, `senegal`, `serbia`, `seychelles`, `sierra_leone`, `singapore`, `slovakia`, `slovenia`, `solomon_islands`, `somalia`, `south_africa`, `south_korea`, `south_sudan`, `spain`, `sri_lanka`, `sudan`, `suriname`, `sweden`, `switzerland`, `syria`, `taiwan`, `tajikistan`, `tanzania`, `thailand`, `timor_leste`, `togo`, `tonga`, `trinidad_and_tobago`, `tunisia`, `turkiye`, `turkmenistan`, `tuvalu`, `uganda`, `ukraine`, `united_arab_emirates`, `united_kingdom`, `uruguay`, `usa`, `uzbekistan`, `vanuatu`, `vatican_city`, `venezuela`, `vietnam`, `wales`, `yemen`, `zambia`, `zimbabwe` |
+| Archives | `arlington`, `autumn_table`, `baubles`, `be_my_valentine`, `bedroom_glow_up`, `blood_moon`, `bloodlust`, `book_of_the_dead`, `candy_cane`, `candy_cane_twist`, `cranberry_harvest`, `crystal_twist`, `deck_the_halls`, `dinner_for_two`, `eternal`, `extraterrestrial`, `fall`, `fright_night`, `ghostly`, `gold_star`, `graveyard_chill`, `haunted_fog`, `leprechaun_treasure`, `lucky_shamrock`, `menorah`, `midnight_shadows`, `mistletoe`, `molly_malone`, `movie_night_romance`, `old_glory`, `parade`, `paranormal`, `pine_glow`, `poppy`, `pumpkin_glow`, `pumpkin_party`, `pumpkin_spice`, `redrum`, `sage_and_cedar`, `santas_candy`, `santas_workshop`, `scream_queen`, `self_care_sanctuary`, `slasher`, `snake_banisher`, `snowflake`, `spiders_lair`, `taps`, `the_tricolour`, `toxic_cauldron`, `turkey_dinner`, `vampires_den`, `warm_ember`, `whats_the_craic`, `wheat_glow`, `winter_night`, `winter_wonderland`, `witchs_ritual`, `witchy`, `zombie_apocalypse` |
+| Library | `arctic`, `autumn`, `bias_lighting`, `cherry_blossom`, `cyberpunk`, `deep_sea`, `desert`, `epic`, `evening`, `galaxy`, `hygge`, `neon`, `relaxing`, `serene`, `sports`, `spring`, `tropical`, `vaporwave`, `water` |
 
-LIFX 按钮平台会为每个 LIFX 设备创建两个按钮。
+为与 LIFX 应用保持一致，一些主题已被重命名或停用。旧名称仍然有效，因此现有自动化会继续运行，但新内容请使用替代名称：
 
-### 识别按钮
+| 主题 | 改用 |
+| --- | --- |
+| `aurora_borealis` | `aurora` |
+| `energising` | `energizing` |
+| `fire` | `warm_ember` |
+| `focusing` | `gentle` |
+| `forest` | `forrest` |
+| `holly` | `christmas` |
+| `intense` | `fantasy` |
+| `love` | `romance` |
+| `proud` | `pride` |
+| `pumpkin` | `pumpkin_spice` |
+| `santa` | `candy_cane` |
+| `shamrock` | `st_patricks_day` |
 
-识别按钮会让灯泡以最大亮度闪烁三次，然后恢复到之前的状态。要成功识别，灯泡必须已通电并已在 Home Assistant 中完成配置。
+## 动作列表
 
-### 重启按钮
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-重启按钮会让灯泡以与物理断电重启完全相同的方式重新启动，因此特别适合用于触发灯泡重新发起 DHCP 请求。
+## LIFX 自动化示例
+以下是一些使用 LIFX 集成所提供动作的自动化示例：
 
-## HomeKit Accessory Protocol
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-大多数 LIFX 设备都通过 HomeKit Accessory Protocol (HAP) 支持 Apple HomeKit。如果某个 LIFX 设备尚未通过 Apple iOS 或 macOS 设备原生添加到 HomeKit，则可以使用支持 HAP 的 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成，将其与 Home Assistant 配对。
+### 自动化：按门铃时闪烁灯光
 
-这使得那些不受 LIFX 集成支持的 LIFX 设备也能在 Home Assistant 中使用。关于如何控制 LIFX Switch，请参阅下文详细说明。
+让客厅灯光脉冲闪烁几次，这样即使把门铃声音调低，你也能注意到有人按门铃。
 
-目前，LIFX 集成必须每隔几秒轮询一次设备；相比之下，[HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成则提供推送更新、加密通信，以及显著更少的网络流量。
+- **触发器**：状态改变
+  - **实体**：门铃传感器
+  - **到**：On
+- **动作**：LIFX: Pulse effect
+  - **目标**：客厅（`light.living_room`）
+  - **模式**：Breathe
+  - **颜色名称**：`white`
+  - **循环次数**：`3`
 
-如果不希望使用某种控制协议的发现结果，可以在 UI 中将其忽略。对于支持 HAP 的 LIFX 设备，如果尚未通过 Apple iOS 或 macOS 设备添加到原生 HomeKit，则会同时被这两种方式发现。您也可以为同一设备同时配置 LIFX 集成和 HomeKit Controller 集成，从而在 Home Assistant 中通过两种协议同时控制它。
+使用蓝图即可选择传感器、灯光和闪烁颜色，无需编写任何 YAML。
 
-## LIFX 开关
+### 自动化：傍晚在天花板灯上显示天空场景
 
-LIFX 集成不支持 LIFX Switch。不过，对于运行 [3.90 固件](https://support.lifx.com/en_us/switch-3-90-update-rk4zYiXVq) 或更高版本的 LIFX Switch，可以改用 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成。
+在日落时，在 LIFX Ceiling 灯上启动 Sky 效果，使用缓慢的日落场景。之后若要让灯光恢复正常控制，请使用 [**停止效果**](/home-assistant/actions/lifx.effect_stop/) 动作。
 
-在将 Switch 接入 Home Assistant 之前，请先按照 LIFX 文档获取 HomeKit 代码，因为集成过程中会用到它。
+- **触发器**：日落
+- **动作**：LIFX: Sky effect
+  - **目标**：卧室天花板（`light.bedroom_ceiling`）
+  - **天空类型**：Sunset
+  - **速度**：`120` 秒
 
-使用 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成时，LIFX Switch 上的每个按钮都会被发现为一个[无状态开关](/home-assistant/integrations/homekit_controller#stateless-switches-and-sensors)，因此不会作为实体显示在 Home Assistant 中。
+使用蓝图可以选择灯光、天空类型、速度，以及日落之后多久启动效果。
 
-如果某个继电器被配置为连接到非 LIFX 设备，它则会作为普通开关显示在 Home Assistant 中。
+### 自动化：夜间运行 HEV 循环
 
-## 发现故障排除
+每天凌晨 2 点，在 LIFX Clean 灯上启动一个两小时的 HEV 循环。该示例的运行时间为凌晨 2 点到 4 点，此时房间最可能是空的。如果你的作息不同，请调整开始时间。我们强烈建议每个循环至少连续运行两小时。
 
-### 灯具
+- **触发器**：时间
+  - **在**：`02:00`
+- **动作**：LIFX: Set HEV cycle state
+  - **目标**：浴室（`light.bathroom`）
+  - **启用**：On
+  - **持续时间**：`7200` 秒
 
-基于 LIFX 和 HomeKit 的 LIFX 灯泡发现，依赖于 Home Assistant 拥有一个连接到与 LIFX 灯泡相同子网的[网络接口](/home-assistant/integrations/network)。如果您使用的是一个与 Home Assistant 不直接相连的隔离 IoT 网络，请使用上文所述的手动配置方法来绕过自动发现。
+使用蓝图可以选择开始时间、LIFX Clean 灯，以及循环运行的时长。
 
-如果您有多个网络接口，请确保与 LIFX 灯泡所在子网相连的接口已在 Home Assistant 的[网络配置](/home-assistant/integrations/network)中启用。
+## 数据更新
 
-### 开关
+**LIFX** 集成每 10 秒通过本地网络轮询每盏灯一次。在 Home Assistant 之外所做的更改（例如通过 LIFX 应用或墙壁开关）可能需要这么长时间才会显示出来。当 Home Assistant 更改灯光或启动效果后，它会立即重新读取灯光状态，并在过渡结束后再读取一次，而不是等待下一次轮询。
 
-如果您的开关没有被自动发现，或者在配置过程中收到 “_Cannot add pairing as device can no longer be found_” 错误，请[重启您的 LIFX Switch](https://support.lifx.com/troubleshooting-switch-Hk6RWujLd)，因为它们只会在 15 分钟内广播 HomeKit 兼容信息。
+未响应轮询的灯会继续显示其最后已知的状态。只有连续错过三次轮询后，它才会变为不可用，而任何一次响应都会重置计数。这样可以在繁忙的 Wi-Fi 或 Thread 网络上偶发丢包时，避免灯光闪烁为不可用状态。
+
+Home Assistant 还会每 15 分钟搜索一次 LIFX 灯，以发现新灯并更新已添加灯的地址。Zeroconf/HomeKit 和 DHCP 发现也能找到灯。
+
+## 已知限制
+
+### 从单个 LIFX 条目升级
+
+较旧版本的集成可能会将所有 LIFX 灯添加到一个共享的 **LIFX** 条目下。升级时该条目会被移除，因为它不保存任何灯的地址。随后每盏灯都会被重新发现，并作为各自的条目提供，请从 [![Open **设置** > **设备与服务** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 中添加它们。
+
+### Sky 效果
+
+Sky 效果需要运行固件 4 或更高版本的矩阵灯。对于仍运行固件 3 的矩阵灯（例如 E12 Candle），不会提供此效果。
+
+### Ceiling 和 Mirror 组件上的效果
+
+LIFX Ceiling 或 Mirror 的组件实体无法运行效果。请改为在主灯实体上启动效果，效果会作用于整盏灯。更多详情，请参阅 [Ceiling 和 Mirror 组件](#ceiling-and-mirror-components)。
+
+### 矩阵灯上的单个区域
+
+Home Assistant 无法设置矩阵灯（例如 Tile、Ceiling 或 Mirror）上单个区域的颜色。[**设置状态**](/home-assistant/actions/lifx.set_state/) 动作的 **Zones** 选项仅适用于多区域灯。要在矩阵灯上显示多种颜色，请使用 [**绘制主题**](/home-assistant/actions/lifx.paint_theme/) 动作或某种效果。
+
+### HomeKit Accessory Protocol
+
+大多数 LIFX 设备还通过 HomeKit Accessory Protocol（HAP）支持 Apple HomeKit。如果设备尚未通过 Apple 设备添加到 HomeKit，你可以改用 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成将其添加到 Home Assistant。
+
+与该集成相比，HomeKit Controller 提供推送更新、加密通信，并且网络流量明显更少。它还允许你使用该集成不支持的 LIFX 设备。
+
+支持 HAP 且尚未添加到原生 HomeKit 的设备会被两种方式同时发现。你可以为同一设备同时设置两个集成，也可以忽略不需要的发现。
+
+### LIFX Switch
+
+该集成不支持 LIFX Switch。你有另外两种方式将其添加到 Home Assistant。
+
+运行 [固件 4.100](https://support.lifx.com/hc/en-us/articles/34857864915095-Matter-Firmware-Updates-for-LIFX-Devices) 或更高版本的 LIFX Switch 支持通过 Wi-Fi 使用 Matter，因此你可以使用 [Matter](/home-assistant/integrations/matter) 集成添加它。如果该开关已与其他生态系统（例如 Apple Home 或 Google Home）配对，请先使用该应用生成新的配对码，然后再将其添加到 Home Assistant。
+
+你也可以将 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成用于运行 [固件 3.90](https://support.lifx.com/hc/en-us/articles/14509330704663-Switch-3-90-Update-Legacy-Non-Matter-Firmware) 或更高版本的 LIFX Switch。请先按照 LIFX 文档获取 HomeKit 配对码，因为设置过程中需要用到它。如果你不使用 Apple Home，此选项可以让开关完全保留在 Home Assistant 中。
+
+使用 HomeKit Controller 时，开关上的每个按钮都会被发现为[无状态开关](/home-assistant/integrations/homekit_controller#stateless-switches-and-sensors)，而不会作为实体出现在 Home Assistant 中。配置为连接非 LIFX 设备的继电器则会显示为普通开关。
+
+## 故障排除
+
+### 灯未被发现
+
+LIFX 灯通过 LIFX UDP 广播、Zeroconf、HomeKit 和 DHCP 被发现。广播、Zeroconf 和 HomeKit 发现都需要 Home Assistant 在与灯相同的子网上拥有[网络接口](/home-assistant/integrations/network)。
+
+要解决此问题，请尝试以下步骤：
+
+1. 如果你有多个网络接口，请确保在[网络配置](/home-assistant/integrations/network)中启用了与灯位于同一子网的那个接口。
+2. 如果你的灯位于 Home Assistant 无法直接访问的独立网络上，请改为按主机手动添加每盏灯。仅凭序列号在这里不起作用，因为 Home Assistant 必须通过广播才能解析序列号。
+
+### LIFX Switch 未被发现
+
+#### 症状："Cannot add pairing as device can no longer be found"
+
+在使用 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成添加 LIFX Switch 时，开关未被发现，或设置失败并显示此消息。
+
+#### 描述
+
+LIFX Switch 只在启动后的 15 分钟内广播其 HomeKit 支持。
+
+#### 解决方案
+
+[重启你的 LIFX Switch](https://support.lifx.com/hc/en-us/articles/14509114093335-Troubleshooting-Switch)，然后在 15 分钟内重新开始设置。
+
+## 移除集成
+
+该集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

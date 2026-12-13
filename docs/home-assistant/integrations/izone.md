@@ -1,161 +1,482 @@
 ---
 title: iZone
-description: 'The iZone integration allows access of control of a local iZone(https://izone.com.au/) ducted reverse-cycle climate control devices. These are largely。'
-ha_category:
-  - Climate
-ha_release: '0.100'
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@Swamp-Ig'
+ha_release: 0.100
 ha_domain: izone
-ha_homekit: true
-ha_platforms:
-  - climate
-ha_integration_type: hub
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_integration_type: hub
+ha_category:
+  - Heat pumps & air conditioning
+ha_iot_class: Local Polling
+ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @Swamp-Ig
+ha_platforms:
+  - binary_sensor
+  - climate
+  - diagnostics
+  - number
+  - sensor
+description: 如何将 iZone 气候控制设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # iZone
 
-The **iZone** integration allows access of control of a local [iZone](https://izone.com.au/) ducted reverse-cycle climate control devices. These are largely available in Australia.
+**iZone** 集成 集成可让您监控和控制本地的 [iZone](https://izone.com.au/) 管道式逆循环气候控制系统。iZone 是一个澳大利亚品牌，其系统在澳大利亚和新西兰销售。
 
-## Supported hardware
+使用它可以从 Home Assistant 控制您的空调及其每个区域。例如，您可以为每个房间按各自的日程设置目标温度和风量，在室外比室内更凉爽时切换到室外空气，或在区域传感器需要关注时收到通知。
 
-Any current iZone unit with ducted reverse cycle air-conditioning, and the CB wired or wireless bridge device installed should currently work. There is currently no support for the iZone lights, reticulation, or other devices.
+## 支持的设备
 
+任何配备管道式逆循环空调并安装了 iZone Smart Hub 的现有 iZone 机组都应该可以工作。Smart Hub 以前称为 CB bridge，有有线和无线两种版本。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 不支持的设备
 
-## Manual configuration
+以下 iZone 产品不受该集成支持：
 
-Alternatively, the iZone integration can be configured manually via the
-"`configuration.yaml`" file if there is more than one iZone system on the local
-network and one or more must be excluded use manual configuration.
+- iZone 灯光
+- iZone 灌溉
+- 不属于空调系统的其他 iZone 设备
+
+## 前提条件
+
+在设置集成之前，请确保：
+
+- 您的 iZone 系统已安装 Smart Hub（有线或无线），并且 Smart Hub 已与您的 iZone 系统配对。
+- Smart Hub 已连接到您的本地网络，并且 Home Assistant 可以访问它。要自动发现 Smart Hub，Home Assistant 和 Smart Hub 需要位于同一网段。详情请参阅[网络设置](#network-settings)。
+
+## 配置
+
+要将 iZone hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=izone)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=izone) 按钮。
+
+- 搜索 **iZone** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Setup method`**：选择 **Search for devices** 在本地网络上查找控制器，或选择 **Enter host** 输入 Smart Hub 的 IP 地址或主机名。
+- **`Host`**：您的 Smart Hub 的地址。当您选择 **Enter host** 时，或当 **Search for devices** 未找到控制器时显示。
+
+如果 **Search for devices** 未找到控制器，Home Assistant 会改为要求输入地址。当 Home Assistant 与 Smart Hub 之间的 UDP 发现流量被阻止时，请使用 **Enter host**。
+
 :::tip
-更改配置后需要重启 Home Assistant。
+Smart Hub 也会为 Apple HomeKit 进行自我广播。因此，Home Assistant 可能会为同一个 Smart Hub 显示单独的 [HomeKit Device](/home-assistant/integrations/homekit_controller/) 发现。请设置 **iZone** 发现（或手动添加 iZone），并忽略 HomeKit Device 发现。HomeKit Device 途径无法为这些 Smart Hub 提供可用的气候控制。
 :::
 
-```yaml
-# Full manual example configuration.yaml entry
-izone:
-  exclude:
-    - "000013170"
-```
+## 多个 iZone 系统
+
+如果您的本地网络上有多套 iZone 系统，iZone 集成会发现所有可用的控制器并在设置过程中显示它们。然后您可以选择要配置的控制器。
+
+搜索期间发现的其他控制器将作为已发现的控制器变为可用。
+
+若要将某个控制器排除在 Home Assistant 之外，请在其发现卡片上选择 **Ignore**。
+
+## 网络设置
+
+设置完成后，Home Assistant 通过 TCP 端口 `80` 上的 HTTP 控制 Smart Hub。您的 Home Assistant 主机必须能够通过 IP 地址或主机名在本地网络上访问 Smart Hub。
+
+Home Assistant 使用 UDP 广播发现来查找 Smart Hub，无论是 **Search for devices** 还是运行期间。关于发现功能在运行期间的作用，请参阅[数据更新](#data-updates)。为了使发现功能可靠工作，Home Assistant 和 Smart Hub 通常需要位于同一本地网段，例如同一 VLAN。如果它们位于不同网段，标准路由通常是不够的。您的网络必须支持 UDP 广播中继、定向广播或类似功能，以便在网段之间转发此流量。
+
+发现功能使用发往目标端口 `12107` 的出站 UDP 数据包，并在本地监听端口 `7005` 上的入站 UDP iZone 消息。该集成目前监听 `0.0.0.0` 并向本地 IPv4 广播地址发送发现请求，这不可配置。
+
+如果 UDP 发现流量被阻止，您仍然可以通过选择 **Enter host** 并提供 Smart Hub 的 IP 地址或主机名来设置控制器，只要端口 `80` 上的 HTTP 可用即可。没有可用的 UDP 发现，Home Assistant 将无法自动找到新控制器或跟踪 IP 地址变化。
+
+## 支持的功能
+
+该集成为每个 iZone 控制器创建一个设备，并为其每个区域创建一个设备。
+
+### 控制器
+
+控制器气候实体控制空调机组：
+
+- **模式**：**Off**、**Heat**、**Cool**、**Heat/Cool**、**Dry** 和 **Fan only**。**Heat/Cool** 是 iZone 的自动模式，机组会在制热和制冷之间进行选择。
+- **风扇模式**：**Low**、**Medium**、**High**、**Top** 和 **Auto**。仅提供您的机组支持的风扇速度。
+- **预设**：**Eco**，适用于配备 iSave 系统的机组，可将室外空气引入屋内。当 **Eco** 开启时，控制器显示 **Fan only**，且仅 **Off** 和 **Fan only** 可用。
+
+该实体暴露一个 `supply_temperature` 属性。请改用 **Supply temperature** 传感器实体（见下文）。
+
+#### 区域控制模式
+
+在区域控制模式下，由某个区域而不是机组的回风传感器来驱动空调。每个带有温度传感器的区域都有自己的目标温度。根据系统设置，iZone 要么选择距离其目标最远的区域（zones 模式），要么始终使用被选为控制区域的区域（master 模式）。
+
+Home Assistant 在控制器气候实体上镜像了这一点：
+
+- 控制器的当前温度跟随控制区域的房间传感器。
+- `control_zone_source` 属性包含控制区域的气候实体的实体 ID。
+- 控制器没有目标温度。请改为在区域气候实体上设置目标温度。
+
+当 iZone 选择不同的区域时，控制器的当前温度可能会跳变。
+
+#### 回风传感器模式
+
+在以下情况下，控制器使用机组的回风传感器，并且您在控制器上设置目标温度：
+
+- 系统设置为回风传感器（RAS）模式。
+- 系统处于 master 模式，且控制区域设置为机组本身。
+- 某个气候控制（自动）区域没有房间温度读数，例如其传感器停止报告。当传感器再次报告时，控制器会切换回区域控制。
+
+在此模式下，控制器的当前温度是回风温度，且 `control_zone_source` 属性不存在。
+
+当 **Eco** 预设开启时，在两种模式下控制器的当前温度都是送风温度。
+
+#### 旧版属性
+
+控制器气候实体还具有 `control_zone`、`control_zone_name` 和 `control_zone_setpoint` 属性。对于新的自动化和仪表盘，请改用 `control_zone_source`。要获取控制区域的目标温度，请读取其指定的气候实体的 `temperature` 属性。
+
+#### 传感器
+
+该集成为每个控制器创建以下 传感器 实体：
+
+- **Supply temperature**：（诊断）从室内机组送入管道的空气温度。
+- **Return temperature**：（诊断）返回室内机组的空气温度。
+
+这些传感器始终报告机组管道温度。当不同区域控制系统时，它们不会改变。
+
+### 区域
+
+每个区域都有一个气候实体。iZone 区域有三种模式：关闭、打开和自动。这些模式映射到 Home Assistant 的 **Off**、**Fan only** 和 **Heat/Cool** 模式。只有带有温度传感器的气候控制区域才有自动模式，并且只有在区域处于自动模式时才能设置目标温度。
+
+#### 区域风阀
+
+每个区域都有以下与其风阀相关的实体：
+
+- **Damper minimum**：（配置）风阀在最关闭时保持打开的程度，以百分比表示。您可以按 5% 的步长进行设置。
+- **Damper maximum**：（配置）风阀在最打开时打开的程度，以百分比表示。您可以按 5% 的步长进行设置。
+- **Damper position**：控制器正在将风阀驱动到的位置，以百分比表示。
+
+如果您的安装人员在 iZone 控制器上锁定了风量调节，则 **Damper minimum** 和 **Damper maximum** 将不可用。如果仅锁定了最小风量，则只有 **Damper minimum** 不可用。
+
+**Damper position** 仅为报告风阀位置的区域创建。有些系统不报告它并显示恒定的 50%，因此该实体默认禁用，除非至少有一个区域报告了不同的值。如果仍要使用它，请[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+
+风阀位置是尽力而为的，有些控制器不能正确报告它。该值可能与区域模式不同。例如，控制器可能会短暂打开一个用作恒定或旁路的已关闭区域，并且在系统关闭几分钟后位置会降至 0。安装人员的平衡设置也可能将风阀限制在此处设置的最小值和最大值之外。
+
+风阀位置不是风量的百分比，因为风量不会随风阀位置线性变化。
+
+#### 无线区域传感器
+
+带有无线温度传感器的区域具有以下 传感器 实体：
+
+- **RF signal**：（诊断）区域传感器的无线电信号强度，以百分比表示。该实体默认禁用。要使用它，请[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Battery**：（诊断）区域传感器的电池电量，以百分比表示。
+
+iZone 控制器仅以粗略的步长报告这些值。RF 信号为 100%、50%、25% 或 0%，电池为 100%、50% 或 0%。RF 信号和电池传感器仅为带有无线传感器的区域创建，并且仅在您的 Smart Hub 报告这些值时才会创建。
+
+#### 区域故障
+
+区域可以具有以下 二进制传感器 实体，这些实体仅在您的 Smart Hub 报告相应故障状态时才会创建。当 iZone 控制器报告故障时，它们显示 **Problem**，否则显示 **OK**：
+
+- **Damper fault**：（诊断）控制器报告区域风阀电机故障。
+- **Sensor fault**：（诊断）控制器报告区域温度传感器故障。
+
+**Sensor fault** 也仅为带有温度传感器的区域创建。较旧的 Smart Hub 不报告传感器故障。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## iZone 自动化示例
+
+每个区域都有自己的气候实体，因此您可以分别对每个房间进行自动化。以下是一些帮助您入门的想法。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：Eco 开启时打开所有区域
+
+当 **Eco** 预设开启时，iSave 系统会将室外空气引入屋内。为了让室外空气分布到每个房间，请在 **Eco** 开启时打开所有区域。
+
+- **触发器**：控制器预设更改为 **Eco**
+- **动作**：将所有区域设置为 **Fan only**，这会打开它们
+
+<details>
+<summary>Eco 开启时打开所有分区的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-exclude:
-  description: Exclude particular units from integration with Home Assistant.
-  required: false
-  type: list
+automation: |
+  alias: "Open all zones when Eco turns on"
+  triggers:
+    - trigger: state
+      entity_id: climate.izone_controller
+      attribute: preset_mode
+      to: eco
+  actions:
+    - action: climate.set_hvac_mode
+      target:
+        entity_id:
+          - climate.bedroom
+          - climate.living_room
+          - climate.office
+      data:
+        hvac_mode: fan_only
 ```
 
-## Network settings
+</details>
 
-The iZone system uses UDP broadcasts over the local network to find and communicate with iZone devices. For this to work properly, UDP port  12107 must be able to be broadcasted on, 7005 needs to be listened to for broadcasted messages, and TCP port 80 for HTTP data to the bridge. The integration currently listens on `0.0.0.0` and broadcasts to all broadcast IPv4 local addresses, which is not configurable.
+</details>
 
-## Master controller
+### 自动化：区域传感器需要关注时收到通知
 
-Unit modes off, heat, cool, dry, and fan only are supported. For units fitted with the 'iSave' system, which vents in external air into the house, this is available as 'eco' mode.
+当无线区域传感器的电量不足，或 iZone 控制器报告区域传感器故障时，收到通知。这样，您可以在区域停止报告温度之前更换电池或检查传感器。
 
-## Zones
+- **触发器**：
+  - 某个区域的 **Battery** 传感器降至 50% 或以下
+  - 某个区域的 **Sensor fault** 实体更改为 **Problem**
+- **动作**：创建一个包含该实体名称的通知
 
-Zones have three modes available, closed, open, and auto. These are mapped to Home Assistant modes off, fan only, and auto, respectively. Only the auto mode supports setting the temperature.
+<details>
+<summary>分区传感器需要关注时收到通知的 YAML 示例</summary>
 
-## Control zone (climate control mode)
-
-When your iZone system has multiple climate-controlled zones, the target temperature behavior depends on your system configuration:
-
-### When you can set the controller's target temperature
-
-You can set the target temperature directly on the controller in these situations:
-
-- Your system is in RAS mode (return air sensor mode, not master/slave mode)
-- Your system is in master mode, but the control zone is set to zone 13 (the master unit itself) or an invalid zone number
-- Any of your zones don't have a temperature sensor installed
-
-In these cases, you can set the target temperature on the controller entity just like any other climate entity.
-
-### When you set temperatures on individual zones
-
-When your system is in master mode with a valid control zone (and all zones have temperature sensors), you set the target temperature for each individual zone instead of the controller.
-
-The climate controller automatically selects the zone that is furthest from its target temperature and uses that zone's current and target temperatures to control the air conditioner unit, closing zones that have already reached their target.
-
-In this mode, the controller entity reports:
-
-- The current control zone that has been selected
-- The target temperature for that zone (read-only on the controller; set it via the individual zone entities)
-- The current temperature of the control zone
-
-You can configure sensors to read these values (in "`configuration.yaml`"), along with the supply temperature (use the ID of your unit):
-
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# Example configuration.yaml entry to create sensors
-# from the izone controller state attributes
-template:
-  - sensor:
-    - name: "Control zone"
-      state: "{{ state_attr('climate.izone_controller_0000XXXXX','control_zone_name') }}"
-    - name: "Target temperature"
-      state: "{{ state_attr('climate.izone_controller_0000XXXXX','control_zone_setpoint') }}"
-      unit_of_measurement: "°C"
-    - name : "Supply temperature"
-      state: "{{ state_attr('climate.izone_controller_0000XXXXX','supply_temperature') }}"
-      unit_of_measurement: "°C"
+automation: |
+  alias: "Notify when an iZone zone sensor needs attention"
+  triggers:
+    # The battery only reports 100%, 50%, or 0%, so warn at 50%
+    - trigger: numeric_state
+      entity_id:
+        - sensor.bedroom_battery
+        - sensor.office_battery
+      below: 51
+    - trigger: state
+      entity_id:
+        - binary_sensor.bedroom_sensor_fault
+        - binary_sensor.office_sensor_fault
+      to: "on"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "iZone zone sensor needs attention"
+        message: "Check {{ trigger.to_state.name }}."
 ```
 
+</details>
 
-And then graph them on a dashboard, along with the standard values such as the current temperature. Either add the sensor entities via the visual editor, or cut and paste this
-snippet into the code editor:
+</details>
+
+### 自动化：按日程运行区域
+
+使用[日程](/home-assistant/integrations/schedule/)辅助元素设置区域的使用时间，并从 UI 中更改时间而无需编辑自动化。当日程开启时，区域切换到气候控制并设置一个舒适的目标温度。当日程关闭时，区域关闭。
+
+- **触发器**：日程开启或关闭
+- **动作**：
+  - 当日程开启时：将卧室区域设置为 **Heat/Cool**，然后将目标温度设置为 20 °C
+  - 当日程关闭时：关闭卧室区域
+
+<details>
+<summary>按时间表运行分区的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# Example snippet for dashboard card configuration (code editor)
-entities:
-  - entity: sensor.control_zone_target
-  - entity: sensor.control_zone
-  - entity: sensor.temperature_supply
-  - entity: climate.izone_controller_0000XXXXX
-hours_to_show: 24
-refresh_interval: 0
-type: history-graph
+automation: |
+  alias: "Run the bedroom zone on a schedule"
+  triggers:
+    - trigger: state
+      entity_id: schedule.bedroom
+      to: "on"
+      id: "start"
+    - trigger: state
+      entity_id: schedule.bedroom
+      to: "off"
+      id: "stop"
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: "start"
+          sequence:
+            # Set the mode first, because a closed zone has no target temperature
+            - action: climate.set_hvac_mode
+              target:
+                entity_id: climate.bedroom
+              data:
+                hvac_mode: heat_cool
+            - action: climate.set_temperature
+              target:
+                entity_id: climate.bedroom
+              data:
+                temperature: 20
+        - conditions:
+            - condition: trigger
+              id: "stop"
+          sequence:
+            - action: climate.turn_off
+              target:
+                entity_id: climate.bedroom
 ```
 
-## Debugging
+</details>
 
-If you're trying to track down issues with the integration, set up logging for it:
+</details>
 
-```yaml
-# Example configuration.yaml with logging for iZone
-logger:
-  default: warning
-  logs:
-    homeassistant.components.izone: debug
-    pizone: debug
-```
+## 数据更新
 
-This will help you to find network connection issues etc.
+该集成每 25 秒 轮询 一次每个 iZone 控制器。当您从 Home Assistant 更改设置时，新状态会立即显示。使用 iZone 应用程序或在 iZone 触摸屏上所做的更改会在下次更新时显示。
 
-## Actions
+该集成监听 iZone UDP 发现消息。这些消息让 Home Assistant 能够找到新的 Smart Hub，并跟踪获得新 IP 地址的 Smart Hub。如果某个 Smart Hub 停止响应，Home Assistant 会发送发现请求以在新地址查找它。关于发现功能对您网络的要求，请参阅[网络设置](#network-settings)。
 
-### Action: Set minimum airflow
+如果您的 iZone 安装发生变化，例如安装人员添加或移除了区域，该集成会自动重新加载以获取更改。不再存在的区域的设备将被移除。
 
-The `izone.airflow_min` action sets the minimum airflow for a particular zone.
+## 已知限制
 
-| Data attribute | Optional | Description                                    |
-| -------------- | -------- | ---------------------------------------------- |
-| `entity_id`    | yes      | izone Zone entity. For example `climate.bed_2` |
-| `airflow`      | no       | Airflow percent in 5% increments               |
+iZone 系统硬件有以下限制：
 
-### Action: Set maximum airflow
+- iZone 系统接受以 0.5 °C 为步长的目标温度，以及以 5% 为步长的风阀最小值和最大值。
+- 风阀位置是尽力而为的，有些 iZone 控制器不能正确报告它。详情请参阅[区域风阀](#zone-dampers)。
+- iZone 控制器以粗略的步长报告无线传感器信号强度和电池电量。
+- iZone 发现使用 UDP 广播，没有广播中继就无法跨越网段。位于不同网段（例如另一个 VLAN）的 Smart Hub 不会被发现。您仍然可以通过 **Enter host** 添加它，但 Home Assistant 不会跟踪 IP 地址变化。
+- Smart Hub 也会为 Apple HomeKit 进行自我广播，因此它们也会显示为 HomeKit Device 发现。该途径无法提供可用的气候控制，因此请改用 iZone 集成。
 
-The `izone.airflow_max` action sets the maximum airflow for a particular zone.
+## 故障排除
 
-| Data attribute | Optional | Description                                    |
-| -------------- | -------- | ---------------------------------------------- |
-| `entity_id`    | yes      | izone Zone entity. For example `climate.bed_2` |
-| `airflow`      | no       | Airflow percent in 5% increments               |
+<details>
+<summary>搜索设备找不到控制器</summary>
+
+### 症状：“网络上未找到设备”
+
+当您选择 **Search for devices** 时，Home Assistant 未找到您的 iZone 控制器，而是要求输入 Smart Hub 地址。
+
+#### 描述
+
+Home Assistant 通过 UDP 广播查找 Smart Hub。广播没有到达 Smart Hub，或者其回复没有到达 Home Assistant。这通常发生在 Home Assistant 和 Smart Hub 位于不同网段（例如不同 VLAN）时，或者防火墙阻止了 UDP 端口时。
+
+#### 解决方法
+
+1. 确保 Smart Hub 已通电并连接到您的网络。
+2. 在 **Host** 字段中输入 Smart Hub 的 IP 地址或主机名。您可以在路由器的已连接设备列表中找到该地址。
+3. 要使用发现功能，请将 Home Assistant 和 Smart Hub 放在同一网段上，或设置 UDP 广播中继。关于发现功能使用的端口，请参阅[网络设置](#network-settings)。
+
+</details>
+
+<details>
+<summary>Home Assistant 无法连接到 Smart Hub 地址</summary>
+
+### 症状：“连接失败”
+
+当您在 **Host** 字段中输入 Smart Hub 地址时，表单显示“Failed to connect”消息。
+
+#### 描述
+
+Home Assistant 无法通过 TCP 端口 `80` 上的 HTTP 访问您输入的地址处的 Smart Hub。
+
+#### 解决方法
+
+1. 检查地址是否正确。如果您的路由器分配了新地址，Smart Hub 的地址可能会改变。
+2. 确保 Smart Hub 已通电并连接到您的网络。
+3. 确保没有防火墙阻止 Home Assistant 与 Smart Hub 之间的 TCP 端口 `80`。
+
+为防止地址变化，请在路由器中为 Smart Hub 保留一个 IP 地址。
+
+</details>
+
+<details>
+<summary>Smart Hub 未配对</summary>
+
+### 症状：“此 iZone Smart Hub 未与空调配对”
+
+当您设置集成时，表单显示“此 iZone Smart Hub 未与空调配对”消息，或集成条目显示错误“iZone Smart Hub 未与空调配对”。
+
+#### 描述
+
+Smart Hub 在您的网络上，但它未连接到 iZone 系统。
+
+#### 解决方法
+
+1. 将 Smart Hub 与您的 iZone 系统配对。有关说明，请参阅您的 iZone 系统手册、[iZone FAQ](https://izone.com.au/faqs/)，或咨询您的安装人员。
+2. 重新设置集成。如果集成条目显示错误，请从其三点 [mdi:dots-vertical] 菜单中重新加载它。
+
+</details>
+
+<details>
+<summary>实体不可用</summary>
+
+### 症状：iZone 实体不可用，或集成不断重试设置
+
+iZone 控制器的所有实体都不可用，或集成条目显示它正在重试设置。
+
+#### 描述
+
+Home Assistant 无法获取 iZone 系统的状态。要么 Smart Hub 没有响应，要么 Smart Hub 有响应但报告 iZone 系统处于离线状态。这可能在 Smart Hub 或空调机组断电时发生，或在 Smart Hub 失去网络连接时发生。
+
+#### 解决方法
+
+1. 确保 Smart Hub 已通电并连接到您的网络。
+2. 确保空调机组和 iZone 触摸屏有电。
+3. 等待下次更新。Home Assistant 会持续重试，当系统响应时实体会再次变为可用。
+
+如果 Smart Hub 获得了新的 IP 地址且 UDP 发现无法访问它，Home Assistant 将无法再次找到它。请确保发现功能正常工作，如[网络设置](#network-settings)中所述，或在路由器中为 Smart Hub 保留一个 IP 地址。
+
+</details>
+
+### 诊断
+
+iZone 集成 集成提供诊断信息以帮助排除故障。下载内容包括：
+
+- 已脱敏的配置条目数据
+- 发现服务的快照（当它正在运行时）
+- 控制器状态的快照
+
+主机名和 IP 地址在文件中已脱敏。
+
+要下载诊断信息：
+
+1. 转到 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择 **iZone** 集成。
+3. 打开集成条目上的三点 [mdi:dots-vertical] 菜单，然后选择 **Download diagnostics**。
+
+报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
+
+### 调试日志
+
+要收集有关问题的更多详细信息，请开启调试日志：
+
+1. 转到 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择 **iZone** 集成。
+3. 打开三点 [mdi:dots-vertical] 菜单，然后选择 **Enable debug logging**。
+4. 复现该问题。
+5. 再次打开三点 [mdi:dots-vertical] 菜单，然后选择 **Disable debug logging**。您的浏览器将下载日志文件。
+
+报告问题时请附上日志文件。更多信息，请参阅[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

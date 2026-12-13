@@ -1,26 +1,27 @@
 ---
 title: EnergyZero
-description: 'EnergyZero 集成可将 EnergyZero(https://www.energyzero.nl/) API 平台接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Energy
 ha_release: 2023.2
+ha_domain: energyzero
+ha_integration_type: service
+ha_category:
+  - Energy prices
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@klaasnicolaas'
-ha_domain: energyzero
+  - @klaasnicolaas
 ha_platforms:
   - diagnostics
   - sensor
-ha_integration_type: service
+description: 有关如何在 Home Assistant 中集成 EnergyZero 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # EnergyZero
 
-**EnergyZero** 集成可将 [EnergyZero](https://www.energyzero.nl/) API 平台接入 Home Assistant。
+**EnergyZero** 集成 集成将 [EnergyZero](https://www.energyzero.nl/) API 平台与 Home Assistant 集成在一起。
 
-该集成可从 EnergyZero 获取动态电价和燃气价格，帮助您了解当天的价格走势，并据此调整能源使用方式。
+该集成可以从 EnergyZero 获取动态电价/燃气价格，帮助您了解当天的价格走势，并据此调整您的用电量。
 
-EnergyZero 的转售合作伙伴：
+作为 EnergyZero 经销商的合作伙伴：
 
 - [ANWB Energie](https://www.anwb.nl/huis/energie/anwb-energie)
 - [Energie van Ons](https://www.energie.vanons.org)
@@ -29,13 +30,57 @@ EnergyZero 的转售合作伙伴：
 - [SamSam](https://www.samsam.nu)
 - [ZonderGas](https://www.zondergas.nu)
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 EnergyZero service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=energyzero)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=energyzero) 按钮。
+
+- 搜索 **EnergyZero** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 选项
+
+要为 EnergyZero 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 EnergyZero 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+- **`Electricity price interval`**：电价按小时显示请选择 **Hourly**（默认），按 15 分钟显示请选择 **Quarter-hourly**。
+
+所选的时间间隔适用于今天和明天的市场电价与全包电价及其传感器。更改此选项会自动重新加载集成。燃气价格和轮询间隔不受影响。
+
+[Get energy prices 动作](/home-assistant/actions/energyzero.get_energy_prices/) 有自己的 **Price type** 和 **Interval** 选项。无论此处选择的时间间隔如何，它默认返回每小时的市场价格。
 
 ## 使用场景
 
-在 [能源仪表板](/home-assistant/energy) 中，您可以使用 `current hour` 价格实体，根据 EnergyZero 的价格来计算每小时的用电或用气成本。您也可以将某个动作与[模板传感器](#prices-sensor-with-response-data)结合，在仪表板图表中显示未来 24 小时的价格。
+使用[能源仪表盘](https://www.home-assistant.io/energy)通过这些传感器跟踪费用：
+
+- **Current all-in price**：基于 EnergyZero 全包价格的电费
+- **Current market price**：仅电费中的市场成分
+- **Current hour**：基于燃气市场价格的燃气费用
+
+要在仪表盘图表中显示价格，请使用带有[模板传感器](#prices-sensor-with-response-data)的动作之一。
 
 ## 数据更新
 
@@ -43,113 +88,103 @@ EnergyZero 的转售合作伙伴：
 
 ## 已知限制
 
-通过 API 获取的价格是包含增值税的基础价格，但能源公司通常还会收取其他费用，例如**能源税**和**采购成本**。该集成没有提供将这些费用直接加入价格的配置选项，不过您可以为此创建一个[模板传感器](#all-in-price-sensor)。
+市场价格包含增值税（VAT），但不包含能源税和采购成本。燃气传感器仅提供市场价格。
+
+全包电价传感器使用 EnergyZero 的费率。如果您的合同使用不同的费率，可以使用[模板传感器](#all-in-price-sensor)自行计算价格。集成中没有配置合同费率的选项。
 
 ## 传感器
 
-EnergyZero 集成会为燃气价格和电价创建多个传感器实体。
+EnergyZero 集成为燃气和电价创建多个传感器实体。
 
 ### 电力市场价格
 
-每天大约在 **14:00 UTC**，会发布次日的新价格。
+每天 **UTC 时间 14:00** 左右，会发布次日的电力价格。
 
-- `current` 和 `next hour` 电力市场价格
-- 当日平均电价
-- 最低电价
-- 最高电价
-- 价格最高的时间点
-- 价格最低的时间点
-- 当前价格相对于最高价的百分比
+市场电价传感器提供：
+
+- **Current market price** 和 **Next market price**
+- 当天的 **Average market price**
+- 当天的 **Minimum market price**
+- 当天的 **Maximum market price**
+- **Highest market price time**
+- **Lowest market price time**
+- **Market percentage of maximum**
+- **Market periods priced equal or lower**
+
+**Current market price** 传感器显示当前电价时段的价格。**Next market price** 传感器显示一小时或 15 分钟后的价格，具体取决于所选的 **Electricity price interval**。
+
+**Market periods priced equal or lower** 传感器统计今天价格低于或等于当前市场价格的价格时段数量。它报告一个无单位的计数。
+
+现有的市场传感器保留其实体 ID，因此您的自动化和模板在传感器重命名后仍可继续使用。
+
+### 全包电价
+
+该集成还提供五个传感器，用于显示 EnergyZero 包含增值税的全包电价：
+
+- **Current all-in price**
+- **Next all-in price**
+- 当天的 **Average all-in price**
+- 当天的 **Minimum all-in price**
+- 当天的 **Maximum all-in price**
+
+当前和下一个价格与市场传感器遵循相同的时间间隔。这两组传感器都显示在 **Electricity price** 设备上。
 
 ### 燃气市场价格
 
-对于动态燃气价格，只会创建显示 `current` 和 `next hour` 价格的实体，因为燃气价格始终会固定 24 小时；新价格会在每天早上 **05:00 UTC** 发布。
+对于动态燃气价格，由于价格在 24 小时内始终固定，因此仅创建显示 `current` 和 `next hour` 价格的实体；新价格每天早上 **UTC 时间 05:00** 发布。
 
-## 动作
+## 动作列表
 
-电价和燃气价格通过[动作](/home-assistant/docs/scripts/perform-actions/)提供。这些动作会将价格数据填充到[响应数据](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)中。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-### 动作：获取燃气价格
+## 示例
 
-`energyzero.get_gas_prices` 动作可让您获取燃气价格。`config_entry` 的值可在 **Developer tools** 的 **Actions** 选项卡中找到：选择目标实体后切换到 YAML 即可查看。
+### 自动化：当电价较低时运行动作
 
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------- | ---- | ---- | ---- |
-| `config_entry` | 否 | 要使用的配置条目 ID | 1b4a46c6cba0677bbfb5a8c53e8618b0 |
-| `incl_vat` | 否 | 定义价格是否包含增值税 | false |
-| `start` | 是 | 获取价格的开始时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-| `end` | 是 | 获取价格的结束时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
+此示例在当前电价低于 €0.10/kWh 时运行动作。
 
-:::tip
-您可以在[开发者工具](/home-assistant/docs/tools/dev-tools/)中通过动作获取 `config_entry`：使用任一 EnergyZero 动作，然后查看 YAML。
-
-:::
-#### 响应数据
-
-响应数据是一个字典，其中包含以字符串和浮点数形式表示的燃气时间戳与价格。
-
-
-```json
-{
-  "prices": [
-    {
-      "timestamp": "2023-09-25 03:00:00+00:00",
-      "price": 1.1
-    },
-    {
-      "timestamp": "2023-09-25 04:00:00+00:00",
-      "price": 1.05
-    }
-  ]
-}
-
+```yaml
+alias: "EnergyZero low electricity price"
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.energyzero_today_energy_current_hour_price
+    below: 0.10
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: "The current electricity price is below €0.10/kWh."
 ```
 
+### 自动化：在最低价格时刻运行动作
 
-### 动作：获取电价
+此示例在到达今天的最低电价时刻时运行动作。
 
-`energyzero.get_energy_prices` 动作可让您获取电价。`config_entry` 的值可在 **Developer tools** 的 **Actions** 选项卡中找到：选择目标实体后切换到 YAML 即可查看。
-
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------- | ---- | ---- | ---- |
-| `config_entry` | 否 | 要使用的配置条目 ID | 1b4a46c6cba0677bbfb5a8c53e8618b0 |
-| `incl_vat` | 否 | 定义价格是否包含增值税 | false |
-| `start` | 是 | 获取价格的开始时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-| `end` | 是 | 获取价格的结束时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-
-:::tip
-您可以在[开发者工具](/home-assistant/docs/tools/dev-tools/)中通过动作获取 `config_entry`：使用任一 EnergyZero 动作，然后查看 YAML。
-
-:::
-#### 响应数据
-
-响应数据是一个字典，其中包含以字符串和浮点数形式表示的电力时间戳与价格。
-
-
-```json
-{
-  "prices": [
-    {
-      "timestamp": "2023-09-25 03:00:00+00:00",
-      "price": 0.05
-    },
-    {
-      "timestamp": "2023-09-25 04:00:00+00:00",
-      "price": 0.12
-    }
-  ]
-}
+```yaml
+alias: "EnergyZero lowest electricity price time"
+triggers:
+  - trigger: time
+    at: sensor.energyzero_today_energy_lowest_price_time
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: "The lowest electricity price time for today has started."
 ```
-
 
 ## 模板
 
-您可以创建模板传感器，在图表中显示价格，或计算包含所有费用的每小时价格。
+您可以选择创建模板传感器，以便在图表中显示价格，或使用自己的合同费率计算电价。
 
-### 使用响应数据的价格传感器
+### 带响应数据的价格传感器
 
-要使用动作返回的响应数据，您可以创建一个每小时更新一次的模板传感器。
+要使用动作的响应数据，您可以创建一个每小时更新的模板传感器。
 
+`energyzero.get_energy_prices` 动作为每个小时的电价时段返回一个条目。`energyzero.get_gas_prices` 动作为每个 24 小时的燃气价格时段返回一个条目。
+
+每个价格条目包含 `price`、`timestamp`、`start` 和 `end`。`start` 为包含边界，`end` 为不包含边界。为了向后兼容，`timestamp` 等于 `start`。
 
 ```yaml
 template:
@@ -170,11 +205,15 @@ template:
           prices: '{{ prices }}'
 ```
 
+### 全包价格传感器
 
-### 含全部费用的价格传感器
+对于 EnergyZero 的全包价格，请直接使用 **Current all-in price**。如果您的合同使用不同的费率，此可选模板会将您的能源税和采购成本加到 **Current market price** 上。
 
-要计算包含全部费用的每小时价格，您可以创建一个模板传感器，根据当前价格、能源税和采购成本进行计算。
+使用模板之前：
 
+- 将两个 `PUT_HERE_THE_PRICE` 值替换为您每千瓦时的费率（含增值税）。
+- 使用您的 **Current market price** 实体 ID 作为基础，以避免重复添加成本。
+- 选择一个尚未被其他模板传感器使用的 `unique_id`。
 
 ```yaml
 template:
@@ -191,13 +230,22 @@ template:
           {{ (current_price + energy_tax + purch_costs) | round(2) }}
 ```
 
-
 ## 移除集成
 
-该集成遵循标准的集成移除步骤。如果您还使用了模板传感器，则需要手动将其删除。
+此集成遵循标准的集成移除步骤。如果您还使用了模板传感器，则需要手动删除它们。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

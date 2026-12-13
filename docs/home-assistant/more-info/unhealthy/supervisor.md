@@ -1,20 +1,21 @@
 ---
-title: Supervisor 未能更新
-description: '当 Supervisor 启动期间出现网络问题时，可能会发生这种情况。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: Supervisor 无法更新
+description: 有关 Supervisor 更新失败导致系统被标记为不健康的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Supervisor 未能更新
 
-## 问题
+# Supervisor 无法更新
 
-当 Supervisor 启动期间出现网络问题时，可能会发生这种情况。
+## 问题所在
 
-## 解决方案
+这种情况可能发生在 Supervisor 启动期间出现网络问题时。
 
-如果有待处理的更新，手动更新 Supervisor。这可以从面板完成。
+## 解决方法
 
-这也可以通过 CLI 完成，运行以下命令：
+如果有待处理的更新，请手动更新 Supervisor。可以在 [![Open **Updates** in your Home Assistant instance.](https://my.home-assistant.io/badges/updates.svg)](https://my.home-assistant.io/redirect/updates/) 面板中完成。
+
+也可以通过 CLI 运行以下命令来完成：
 ```bash
 ha supervisor update
 ```
 
-如果这不起作用。检查日志，如果有无法解析主机的错误（例如：lookup ghcr.io: no such host），可能是您的网络设置有问题（例如：无法访问的 DNS 服务器）。
+如果这样不起作用，请检查日志。如果出现无法解析主机的错误（例如：lookup ghcr.io: no such host），则可能是您的网络设置有问题（例如：DNS 服务器无法访问）。

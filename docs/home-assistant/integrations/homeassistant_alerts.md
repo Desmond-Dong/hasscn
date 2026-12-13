@@ -1,27 +1,29 @@
 ---
 title: Home Assistant Alerts
-description: 'Home Assistant Alerts 集成会将 Home Assistant Alerts(https://alerts.home-assistant.io) 网站接入您的 Home Assistant 实例。 本页属于 Home Assistant 中文文档。'
 ha_release: 2022.8
-ha_category:
-  - Other
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: homeassistant_alerts
 ha_integration_type: system
 ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: Home Assistant Alerts 会通知您 Home Assistant 团队发布的、影响您系统的警报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Home Assistant Alerts
 
-**Home Assistant Alerts** 集成会将 [Home Assistant Alerts](https://alerts.home-assistant.io) 网站接入您的 Home Assistant 实例。
+**Home Assistant Alerts** 集成 集成将
+[Home Assistant Alerts](https://alerts.home-assistant.io) 网站集成到
+您的 Home Assistant 实例中。
 
-此集成会拉取 Home Assistant 团队发布的警报；如果发现会影响您系统的警报，它会在 [Home Assistant Repairs](/home-assistant/integrations/repairs/) 仪表板中显示。
+此集成会获取 Home Assistant 团队发布的警报，如果发现影响您系统的警报，
+会在 [Home Assistant 修复](/home-assistant/integrations/repairs/)
+仪表盘中显示。
 
-## Configuration
+## 配置
 
-除非您在 "`configuration.yaml`" 文件中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 这一行，否则此集成默认启用。
-如果您移除了它，可以参考以下示例手动启用此集成：
+此集成默认启用，除非您从 `configuration.yaml` 文件中禁用或移除了
+[`default_config:`](/home-assistant/integrations/default_config/) 行。
+如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 homeassistant_alerts:
 ```

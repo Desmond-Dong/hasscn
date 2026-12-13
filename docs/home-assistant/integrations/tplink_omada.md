@@ -1,127 +1,145 @@
 ---
 title: TP-Link Omada
-description: 'The TP-Link Omada integration allows you to control your TP-Link Omada SDN Devices(https://www.tp-link.com/omada-sdn/) such as network switches。'
-ha_category:
-  - Hub
-  - Update
 ha_release: 2023.3
+ha_domain: tplink_omada
+ha_integration_type: hub
+ha_category:
+  - Routers & network
 ha_iot_class: Local Polling
+ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - '@MarkGodwin'
-ha_domain: tplink_omada
+  - @MarkGodwin
 ha_platforms:
   - binary_sensor
   - device_tracker
+  - diagnostics
   - sensor
   - switch
   - update
-ha_integration_type: hub
-ha_quality_scale: bronze
+description: 将 TP-Link Omada SDN 网络设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # TP-Link Omada
 
-The **TP-Link Omada** integration allows you to control your [TP-Link Omada SDN Devices](https://www.tp-link.com/omada-sdn/) such as network switches, access points, and internet gateways.
+**TP-Link Omada** 集成 允许您控制 [TP-Link Omada SDN 设备](https://www.tp-link.com/omada-sdn/)，例如网络交换机、接入点和互联网网关。
 
-The integration provides basic configuration and status of Omada devices controlled by the controller. All supported devices connected to the controller will be added to Home Assistant.
+该集成提供由控制器管理的 Omada 设备的基本配置和状态。所有连接到控制器的受支持设备都将被添加到 Home Assistant 中。
 
-## Prerequisites
+## 前提条件
 
-- You need a local TP-Link Omada SDN infrastructure
-- A local Omada controller
-  - The TP-Link Omada Cloud Management SaaS Platform is not supported
-- It is recommended to create a dedicated account for Home Assistant to use
-  - The user needs permissions to view and configure the site that you want to manage
+- 您需要一个本地 TP-Link Omada SDN 基础设施
+- 一个本地 Omada 控制器
+  - 不支持 TP-Link Omada 云管理 SaaS 平台
+- 建议为 Home Assistant 创建一个专用账户
+  - 该用户需要具有查看和配置您要管理的站点的权限
 
 :::note
-A local account must be used for login. Do not turn on two-factor authentication for local accounts, or the integration will not be able to log in.
-
+必须使用本地账户登录。请勿为本地账户开启双因素认证，否则集成将无法登录。
 :::
-### Supported Controllers
 
-TP-Link Omada Controller:
+### 支持的控制器
+
+TP-Link Omada 控制器：
 
 - OC200
 - OC220
 - OC300
-- Software Controller
+- 软件控制器
 
-Controller versions 5.1.0 and later are supported.
+支持 5.1.0 及更高版本的控制器。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 TP-Link Omada hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-    description: "Enter the URL of the Omada management interface. You can get this from your Omada web management interface."
-Verify SSL Certificates:
-    description: "Un-check this box if you are using an HTTPS URL and you have not installed a matching device certificate for the Omada controller."
-Username:
-    description: "Enter the username of the Omada controller user for Home Assistant to connect as. Make sure the user has sufficient privileges to manage the Omada network."
-Password:
-    description: "Enter the password for the user."
-Site:
-    description: "If your controller manages multiple sites, you will need to select which site to manage from the drop-down."
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tplink_omada)
 
-### Multiple Sites
+<details>
+<summary>手动配置步骤</summary>
 
-The integration manages all of the devices in an Omada site. If you have multiple sites managed by your controller, you can set up an instance of the integration to manage each site, if needed.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## Supported Omada devices
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-All adopted Omada devices expose:
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tplink_omada) 按钮。
 
-- Device status sensors
-- CPU and Memory percentage sensors
-- Firmware updates
+- 搜索 **TP-Link Omada** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### Network switches
+</details>
 
-- Support for enabling/disabling Power over Ethernet on a per-port basis
+- **`Host`**：输入 Omada 管理界面的 URL，例如 `https://192.168.1.10` 或 `https://omada.example.com`。如果您的控制器使用自定义端口，请在地址后加上端口，例如 `https://192.168.1.10:8043`。仅使用地址，不要包含页面路径，例如 `/login`。如果省略 `http://` 或 `https://`，Home Assistant 将使用 `https://`。您可以从 Omada Web 管理界面获取此地址。
+- **`Verify SSL Certificates`**：如果您使用 HTTPS URL 且尚未为 Omada 控制器安装匹配的设备证书，请取消勾选此框。
+- **`Username`**：输入供 Home Assistant 连接的 Omada 控制器用户的用户名。请确保该用户具有管理 Omada 网络的足够权限。
+- **`Password`**：输入该用户的密码。
+- **`Site`**：如果您的控制器管理多个站点，您需要从下拉菜单中选择要管理的站点。
 
-### Internet gateways
+### 多站点
 
-- WAN/LAN Port connectivity sensors
-- WAN Port Online detection sensors
-- WAN Port Connect/Disconnect switches
-- LAN Port PoE activity sensor
+该集成管理一个 Omada 站点中的所有设备。如果您的控制器管理多个站点，您可以根据需要为每个站点设置一个集成实例。
 
-## Device trackers
+## 支持的 Omada 设备
 
-The integration can track Wi-Fi devices connected to access points managed by the TP-Link Omada controller. All known Wi-Fi clients will be initially created in a disabled state. You then need to enable the entities that you want to track.
+所有被采用的 Omada 设备都会提供：
 
-### Data updates
+- 设备状态传感器
+- CPU 和内存百分比传感器
+- 固件更新
 
-The TP-Link Omada integration fetches data from the Omada Controller every 5 minutes by default. If you want to increase the polling frequency of client updates, follow [these instructions](https://www.home-assistant.io/common-tasks/general/#defining-a-custom-polling-interval). You only need to request a refresh from one of the tracked devices, all of the tracked devices will be refreshed at the same time.
+### 网络交换机
 
-Note: The TP-Link Omada controller takes a few minutes to detect when a client disconnects from the Wi-Fi network, even with more regular polling updates.
+- 支持按端口启用/禁用以太网供电（Power over Ethernet）
 
-## Actions
+### 互联网网关
 
-The integration provides the following actions.
+- WAN/LAN 端口连接传感器
+- WAN 端口在线检测传感器
+- WAN 端口连接/断开开关
+- LAN 端口 PoE 活动传感器
+- VPN 策略开关
 
-### Action: Reconnect client
+### VPN 策略开关
 
-The `tplink_omada.reconnect_client` action is used to force a Wi-Fi client to reconnect to the network. This is useful if you have a troublesome client network connection that needs to be reset.
+如果您的站点有 Omada 网关，则在控制器上配置的每个 VPN 策略都会作为开关 实体 添加到网关设备上。这包括 VPN 服务器、VPN 客户端和站点到站点策略。打开或关闭开关会在控制器上启用或禁用该 VPN 策略。
 
-- **Data attribute**: `config_entry_id`
-  - **Description**: The instance of the Omada integration that the Wi-Fi client is connected to.
-  - **Optional**: Yes
-- **Data attribute**: `mac`
-  - **Description**: The MAC address of the Wi-Fi client to reconnect.
-  - **Optional**: No
+VPN 策略每 5 分钟轮询一次。在控制器上添加的新策略会被自动获取，已删除策略的开关将变为不可用。
 
-## Removing the integration
+## 设备追踪器
 
-This integration follows standard integration removal. No extra steps are required.
+该集成可以追踪连接到由 TP-Link Omada 控制器管理的接入点的 Wi-Fi 设备。所有已知的 Wi-Fi 客户端最初都会以禁用状态创建。然后您需要启用要追踪的实体。
 
-### To remove an integration instance from Home Assistant
+### 数据更新
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+TP-Link Omada 集成默认每 5 分钟从 Omada 控制器获取一次数据。如果您想提高客户端更新的轮询频率，请按照[这些说明](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)操作。您只需要请求刷新其中一个被追踪的设备，所有被追踪的设备都会同时刷新。
 
-If you created a user account on your Omada controller for the integration to use, you could remove this.
+注意：即使有更频繁的轮询更新，TP-Link Omada 控制器也需要几分钟才能检测到客户端从 Wi-Fi 网络断开。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+如果您在 Omada 控制器上为该集成创建了用户账户，可以将其删除。

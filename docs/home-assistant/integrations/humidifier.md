@@ -1,134 +1,74 @@
 ---
 title: Humidifier
-description: 'Humidifier 集成用于控制和监控加湿器、除湿机和湿度控制设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Humidifier
-ha_release: '0.112'
+ha_release: 0.112
 ha_domain: humidifier
+related:
+  - docs: /docs/configuration/customizing-entities/
+  - title: 自定义设备
+  - docs: /dashboards/
+  - title: 仪表盘
+ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - '@home-assistant/core'
-  - '@Shulyaka'
-ha_integration_type: entity
-related:
-  - docs: /docs/configuration/customizing-devices/
-    title: Customizing devices
-  - docs: /dashboards/
-    title: Dashboard
+  - @home-assistant/core
+  - @Shulyaka
+description: 在 Home Assistant 中设置湿度控制设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Humidifier
 
-**Humidifier** 集成用于控制和监控加湿器、除湿机和湿度控制设备。
+**加湿器（Humidifier）**集成用于控制和监测加湿器、除湿器和恒湿器（hygrostat）设备。
 
-:::note Building block integration
-This humidifier is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this humidifier building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the humidifier building block offers.
+:::note
+**构建块集成**
+
+此 humidifier 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 humidifier 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 humidifier 构建块所提供的功能。
 :::
 
-## The state of a humidifier entity
+## 加湿器状态
 
-加湿器实体的状态可以是 **On** 或 **Off**。
+加湿器实体可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-此外，实体还可能具有以下状态：
+- **开启**（`on`）：加湿器已打开。
+- **关闭**（`off`）：加湿器已关闭。
 
-- **Unavailable**：实体当前不可用。
-- **Unknown**：当前状态未知。
+此外，实体还可以具有以下状态：
 
-## Device class
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-A device class is a measurement categorization in Home Assistant. It influences how the entity is represented in the [dashboard](/home-assistant/dashboards/). This can be modified in the [customize section](/home-assistant/docs/configuration/customizing-devices/). For example, different states may be represented by different icons, colors, or text.
+## 设备类别
 
-下图展示了不同加湿器设备类别在文本和 UI 上的差异：
+设备类别（device class）告诉 Home Assistant 设备是向空气中增加湿度还是移除湿度。Google Home 和 Apple Home 使用设备类别将设备显示为加湿器或除湿器。
 
-<p class='img'>
-<img src='/home-assistant/images/screenshots/humidifier_device_class.png' />
-加湿器设备类别。
-</p>
+提供加湿器的集成会设置设备类别。
 
-加湿器支持以下设备类别：
+### 自动化和模板中的设备类别
 
-- **Humidifier**：增加周围空气湿度。
-- **Dehumidifier**：降低周围空气湿度。
+- 自动化：设备类别不会改变加湿器在自动化中的工作方式。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `dehumidifier`。例如，您可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
-## Actions
+### 可用设备类别列表
 
-### Humidifier actions
+如果没有设备类别，Home Assistant 会将该设备视为加湿器。
 
-可用动作：`humidifier.set_mode`、`humidifier.set_humidity`、`humidifier.turn_on`、`humidifier.turn_off`、`humidifier.toggle`
+每一项都显示了您在 Home Assistant 界面中看到的名称，其后是 Home Assistant 存储的设备类别。
 
-:::tip
-并非所有加湿器动作都在您的平台可用。请在 [Developer tools](/home-assistant/docs/tools/dev-tools/) 的 **Actions** 页面确认 Home Assistant 已启用的可用动作。
+- **加湿器**（`humidifier`）：向周围空气中增加湿度。
+- **除湿器**（`dehumidifier`）：从周围空气中移除湿度。
 
-:::
-### Action: Set mode
+## 触发器列表
 
-`humidifier.set_mode` 动作用于设置加湿器设备模式。仅当设备支持多种工作模式时，此动作才可用。可用模式列表和各模式下功能取决于具体设备。
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | 指向要控制的加湿器设备 `entity_id` 的字符串或字符串列表。
-| `mode` | no  | 新模式。
+## 条件列表
 
-#### Automation example
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: humidifier.set_mode
-      target:
-        entity_id: humidifier.bedroom
-      data:
-        mode: "eco"
-```
+## 动作列表
 
-### Action: Set humidity
-
-`humidifier.set_humidity` 动作用于设置加湿器设备的目标湿度。
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | 指向要控制的加湿器设备 `entity_id` 的字符串或字符串列表。
-| `humidity` | no  | 加湿器设备的新目标湿度
-
-#### Automation example
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: humidifier.set_humidity
-      target:
-        entity_id: humidifier.bedroom
-      data:
-        humidity: 60
-```
-
-### Action: Turn on
-
-`humidifier.turn_on` 动作用于开启加湿器设备。
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | 指向要控制的加湿器设备 `entity_id` 的字符串或字符串列表。
-
-### Action: Turn off
-
-`humidifier.turn_off` 动作用于关闭加湿器设备。
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | 指向要控制的加湿器设备 `entity_id` 的字符串或字符串列表。
-
-### Action: Toggle
-
-`humidifier.toggle` 动作用于切换加湿器设备开/关状态。
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | yes | 指向要控制的加湿器设备 `entity_id` 的字符串或字符串列表。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

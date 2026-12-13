@@ -1,25 +1,25 @@
 ---
 title: Heatmiser
-description: 'Heatmiser 集成可让您控制 Heatmiser DT/DT-E/PRT/PRT-E(https://www.heatmisershop.co.uk/room-thermostats/) 恒温器。该模块目前通过 RS232 - RS485 转换器工作，因此使用 IP 连接。'
-ha_category:
-  - Climate
-ha_release: '0.10'
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@andylockran'
+ha_release: 0.10
 ha_domain: heatmiser
+ha_category:
+  - Thermostats & heating
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @andylockran
 ha_platforms:
   - climate
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 如何在 Home Assistant 中集成 Heatmiser 温控器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Heatmiser
 
-**Heatmiser** 集成可让您控制 [Heatmiser DT/DT-E/PRT/PRT-E](https://www.heatmisershop.co.uk/room-thermostats/) 恒温器。该模块目前通过 RS232 -> RS485 转换器工作，因此使用 IP 连接。
+**Heatmiser** 集成 让您可以控制来自 Heatmiser 的 [Heatmiser DT/DT-E/PRT/PRT-E](https://www.heatmisershop.co.uk/room-thermostats/) 温控器。该模块目前设置为通过 RS232 -> RS485 转换器工作，因此通过 IP 连接。
 
-若要通过 Wi-Fi 连接，还需要额外开发；不过当前使用的 HeatmiserV3 Python 模块已完整实现 V3 协议。
+若要让此设置通过 Wi-Fi 连接，还需要进一步的工作，但所使用的 HeatmiserV3 Python 模块是 V3 协议的完整实现。
 
-如需进行设置，请将以下内容添加到 "`configuration.yaml`" 文件中：
+要进行设置，请将以下信息添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 climate:
@@ -31,28 +31,28 @@ climate:
         name: THERMOSTAT_NAME
 ```
 
-单个接口最多可处理 32 个已连接设备。
+单个接口最多可以处理 32 个已连接的设备。
 
 ```yaml
 host:
-  description: 接口的 IP 地址。
+  description: 您接口的 IP 地址。
   required: true
   type: string
 port:
-  description: 接口监听的端口。
+  description: 接口正在监听的端口。
   required: true
   type: string
 tstats:
-  description: 网关上已启用的恒温器列表。
+  description: 在网关上激活的温控器列表。
   required: true
   type: list
   keys:
     id:
-      description: 在设备本身配置的恒温器 ID。
+      description: 温控器的 ID，与设备本身上配置的一致。
       required: true
       type: string
     name:
-      description: 恒温器的友好名称。
+      description: 温控器的友好名称。
       required: true
       type: string
 ```

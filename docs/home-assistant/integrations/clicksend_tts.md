@@ -1,23 +1,23 @@
 ---
 title: ClickSend TTS
-description: 'ClickSend TTS 集成使用 ClickSend(https://clicksend.com) 从 Home Assistant 发送文字转语音 (TTS) 通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Notifications
-ha_iot_class: Cloud Push
 ha_release: 0.55
 ha_domain: clicksend_tts
+ha_category:
+  - Email, SMS & calls
+ha_iot_class: Cloud Push
+ha_quality_scale: legacy
 ha_platforms:
   - notify
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 关于如何将 ClickSend 文本转语音（TTS）通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # ClickSend TTS
 
-**ClickSend TTS** 集成使用 [ClickSend](https://clicksend.com) 从 Home Assistant 发送文字转语音 (TTS) 通知。
+**ClickSend TTS** 集成 使用 [ClickSend](https://clicksend.com) 从 Home Assistant 发送文本转语音（TTS）通知。
 
-创建账户后，您应该可以从[这里](https://dashboard.clicksend.com/account/subaccounts)获取 `username` 和 `api_key`。
+创建账户后，你现在应该能够[在此处](https://dashboard.clicksend.com/account/subaccounts)获取你的 `username` 和 `api_key`。
 
-要将 ClickSend 添加到您的安装中，请将以下内容添加到 Home Assistant 的 `configuration.yaml` 文件中：
+要将 ClickSend 添加到你的安装中，请在你的 Home Assistant `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 notify:
@@ -29,24 +29,24 @@ notify:
 
 ```yaml
 name:
-  description: "设置可选参数 name 允许创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
+  description: "设置可选参数 name 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   default: clicksend_tts
   type: string
 username:
-  description: 您的用户名（可能是您的电子邮件地址）。
+  description: 你的用户名（可能是你的电子邮箱地址）。
   required: true
   type: string
 api_key:
-  description: 您的 API 密钥。
+  description: 你的 API 密钥。
   required: true
   type: string
 recipient:
-  description: [E.164](https://en.wikipedia.org/wiki/E.164) 格式的电话号码，如 `+14151234567`。这是您要通过 TTS 拨打并通知的电话号码，更多信息请参阅 [ClickSend 文档](https://developers.clicksend.com/docs/messaging/voice-messaging/other/send-voice-message)。
+  description: 符合 [E.164](https://en.wikipedia.org/wiki/E.164) 格式的电话号码，例如 `+14151234567`。这是你希望通过 TTS 呼叫并通知的电话号码，更多信息请参阅 [ClickSend 文档](https://developers.clicksend.com/docs/messaging/voice-messaging/other/send-voice-message)。
   required: true
   type: string
 language:
-  description: 您希望用于将消息转换为音频的语言。可接受的值请参阅 [ClickSend 文档](https://developers.clicksend.com/docs/messaging/voice-messaging/other/send-voice-message)。
+  description: 用于将消息转换为音频的语言。可接受的值请参见 [ClickSend 文档](https://developers.clicksend.com/docs/messaging/voice-messaging/other/send-voice-message)。
   required: false
   default: en-us
   type: string
@@ -59,15 +59,14 @@ voice:
 
 ### 用法
 
-ClickSend 是一个通知平台，因此可以像[通知集成文档](/home-assistant/integrations/notify/)中所述那样通过调用通知操作来使用。它会向您配置在 **recipient** 中的 E.164 电话号码发送通知。
+ClickSend 是一个通知平台，因此可以通过调用通知动作来控制它，[具体方法见此处](/home-assistant/integrations/notify/)。它会向你配置为 **recipient** 的 E.164 电话号码发送通知。
 
 ```yaml
-alias: "太阳已落山"
+alias: "The sun has set"
 triggers:
-  - trigger: sun
-    event: sunset
+  - trigger: sun.sunset
 actions:
   - action: notify.clicksend_tts
     data:
-      message: "太阳已落山"
+      message: "The sun has set"
 ```

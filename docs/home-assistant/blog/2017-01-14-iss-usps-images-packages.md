@@ -1,17 +1,17 @@
 ---
-title: '0.36: ISS, USPS, 图像 processing, Insteon'
-description: Track packages, space stations, TrackR 设备, Xiaomi, and UPC connect
-  boxes
+title: 0.36：ISS、USPS、图像处理、Insteon
+description: 追踪包裹、空间站、TrackR 设备、小米和 UPC connect 盒子 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.36: ISS, USPS, 图像 processing, Insteon
 
-欢迎来到 2017，也欢迎来到 0.36。我们很高兴宣布今年的首个版本发布。虽然我们仍在继续将部分内容迁移到 async，但 0.36 主要聚焦于新功能和大量错误修复。
+# 0.36：ISS、USPS、图像处理、Insteon
 
-### Packages
-[Packages][packages] 提供了一种全新的方式，用来将不同组件的配置部分组织在一起。通过 packages，你可以使用任意 `!include` 指令来引入不同组件，或者配置中的不同部分。
+欢迎来到 2017 年和 0.36 版本。我们很自豪地宣布今年的第一个版本。虽然我们仍在将部分代码迁移到异步（async），但 0.36 主要聚焦于新功能和大量错误修复。
 
-### InfluxDB export
-[InfluxDB][influx] 组件此前在很多不同的使用场景下都会引发问题。[@titilambert] 改进了我们的 InfluxDB 导出功能。你可能需要运行这个[迁移脚本](/home-assistant/integrations/influxdb/#migration-脚本)，来更新你的 InfluxDB 数据库。
+### 包（Packages）
+[包（Packages）][packages]提供了一种将不同组件的配置部分组织在一起的新方式。通过包，我们可以使用任意 `!include` 指令来包含不同的组件或配置的一部分。
+
+### InfluxDB 导出
+[InfluxDB][influx] 组件在许多使用场景中都会引发问题。[@titilambert] 改进了我们的 InfluxDB 导出功能。您可能需要运行[迁移脚本](/home-assistant/integrations/influxdb/#migration-script)来更新您的 InfluxDB 数据库。
 
 ```bash
 $ hass --script influxdb_migrator \
@@ -19,84 +19,84 @@ $ hass --script influxdb_migrator \
     -d INFLUXDB_DB_NAME
 ```
 
-### International Space Station (ISS)
-不，很遗憾，我们这次还不会飞向太空。`iss` 传感器可以追踪国际空间站的位置，并提供一些相关详情。
+### 国际空间站（ISS）
+不，很遗憾我们不会去太空。`iss` 传感器可以追踪国际空间站的位置，并为您提供一些详细信息。
 
-### Insteon local
-由于一些问题，Insteon 支持曾在一段时间前被移除。现在，借助 `insteon_local` 组件，对 [Insteon][insteon] 的支持又回来了，并且可以让你在本地控制 Insteon 设置。
+### Insteon 本地
+由于一些问题，对 Insteon 的支持在不久前被移除了。随着 `insteon_local` 组件的推出，对 [Insteon][insteon] 的支持回归了，让您可以在本地操作 Insteon 设置。
 
-### 图像 processing
-新的[图像处理组件][图像]目前已经可以配合[车牌识别][plates]使用。不过，这也为后续集成人脸识别、运动检测或手势控制等功能铺平了道路。
+### 图像处理
+新的[图像处理组件][image]目前适用于[车牌识别][plates]。但这为集成人脸识别、运动检测或手势控制等功能铺平了道路。
 
-## All changes
+## 所有变更
 
-- 传感器: Support for HydroQuebec ([@titilambert])
-- 传感器: Tracking the [ISS][iss] ([@HydrelioxGitHub])
-- 传感器: USPS deliveries tracking ([@happyleavesaoc])
-- 设备 tracker: New [ping-based][ping] tracker ([@michaelarnauts])
-- TTS: Support for [Pico][pico] ([@doudz])
-- 开关: [BeagleBone Black][beaglebone] GPIO are supported now ([@MatoKafkac])
-- 灯光: New support for [Tikteck][tik] 蓝牙 bulbs ([@mjg59])
-- 开关: Support for customised [Kankun SP3 WiFi][kankun] 开关 ([@webworxshop])
-- Insteon local: Local [insteon][insteon] support([@craigjmidwinter])
-- `rest_command`: Support for using [REST][rest] ([@pvizeli])
-- 传感器: Show details of the [Dublin RTPI][dublin] information ([@ttroy50])
-- 灯光: [Zengge 蓝牙][zengge] bulbs ([@mjg59])
-- 风扇: Wink support for [风扇][wink-风扇] ([@w1ll1am23])
-- 设备 tracker: New [TrackR][trackr] 设备 tracker support ([@w1ll1am23])
-- 设备 tracker: Support for [Xiaomi router][xiaomi] ([@RiRomain])
-- 传感器: New [SMA Solar Webconnect][sma] 传感器 ([@kellerza])
-- 通知: [Lannouncer][lannouncer] TTS support ([@michaelarnauts])
-- 图像 processing: Support for [图像 processing][图像] ([@pvizeli])
-- 设备 tracker: [UPC][upc] Connect box platform support ([@pvizeli])
-- 天气: Australian BOM (Bureau of Meteorology) support ([@Zac-HD])
-- 通知: Support for [MySensors][mysensors] 通知 ([@MartinHjelmare])
-- TTS: New [Yandex SpeechKit TTS][yandex] 集成 ([@lupin-de-mid])
-- 通知: [Facebook Messenger][facebook] support ([@gopalkildoliya])
+- 传感器：支持 HydroQuebec（[@titilambert]）
+- 传感器：追踪 [ISS][iss]（[@HydrelioxGitHub]）
+- 传感器：USPS 包裹投递追踪（[@happyleavesaoc]）
+- 设备追踪器：新的[基于 ping][ping] 的追踪器（[@michaelarnauts]）
+- TTS：支持 [Pico][pico]（[@doudz]）
+- 开关：现已支持 [BeagleBone Black][beaglebone] GPIO（[@MatoKafkac]）
+- 灯：新增对 [Tikteck][tik] 蓝牙灯泡的支持（[@mjg59]）
+- 开关：支持自定义的 [Kankun SP3 Wifi][kankun] 开关（[@webworxshop]）
+- Insteon 本地：本地 [insteon][insteon] 支持（[@craigjmidwinter]）
+- `rest_command`：支持使用 [REST][rest]（[@pvizeli]）
+- 传感器：显示 [Dublin RTPI][dublin] 信息的详细信息（[@ttroy50]）
+- 灯：[Zengge 蓝牙][zengge]灯泡（[@mjg59]）
+- 风扇：Wink 对[风扇][wink-fan]的支持（[@w1ll1am23]）
+- 设备追踪器：新的 [TrackR][trackr] 设备追踪器支持（[@w1ll1am23]）
+- 设备追踪器：支持[小米路由器][xiaomi]（[@RiRomain]）
+- 传感器：新的 [SMA Solar Webconnect][sma] 传感器（[@kellerza]）
+- 通知：[Lannouncer][lannouncer] TTS 支持（[@michaelarnauts]）
+- 图像处理：支持[图像处理][image]（[@pvizeli]）
+- 设备追踪器：[UPC][upc] Connect box 平台支持（[@pvizeli]）
+- 天气：支持澳大利亚 BOM（气象局）（[@Zac-HD]）
+- 通知：支持 [MySensors][mysensors] 通知（[@MartinHjelmare]）
+- TTS：新的 [Yandex SpeechKit TTS][yandex] 集成（[@lupin-de-mid]）
+- 通知：[Facebook Messenger][facebook] 支持（[@gopalkildoliya]）
 
-- 传感器 - sonarr: Add `urlbase` to [Sonarr][] ([@quadportnick])
-- 开关 - broadlink: Support for [SP][bl-开关] 设备 ([@Danielhiversen])
-- Homematic: Support for HMIP-PSM or HMWIOSwitch ([@danielperna84], [@pvizeli])
-- 灯光 - flux: Ledenet protocol support by Flux LED ([@bah2830])
-- 设备 tracker: Support for longer intervals ([@partofthething])
-- ISY994: 天气 传感器 added ([@rmkraus])
-- InfluxDB: Improvements to avoid issues with storing details ([@titilambert])
-- 灯光 - Yeelight: Auto discovery support and color temperature feature for [Yeelight][yeelight] ([@jjensn])
-- Media player - SqueezeBox: 开关 to JSON-RPC ([@dasos])
-- 脚本: Support for `last_triggered` ([@Danielhiversen])
-- Media player: Support for `SUPPORT_PLAY` flag ([@armills])
-- Docker: `ffmpeg` is now included by default ([@colinodell])
-- Minor and not so minor features and bug fixes by [@balloob], [@pvizeli], [@fabaff], [@mezz64], [@andrey-git], [@aequitas], [@abmantis], [@turbokongen], [@jabesq], [@michaelarnauts], [@kellerza], [@titilambert], [@btorresgil], [@henworth], [@armills], [@mjg59], [@Giannie], [@n8henrie], [@magicus], [@florianholzapfel], [@MrMep], [@bah2830], [@happyleavesaoc], [@lwis], [@glance-], [@markferry], and [@nikdoof].
+- 传感器 - sonarr：为 [Sonarr][] 添加 `urlbase`（[@quadportnick]）
+- 开关 - broadlink：支持 [SP][bl-switch] 设备（[@Danielhiversen]）
+- Homematic：支持 HMIP-PSM 或 HMWIOSwitch（[@danielperna84]、[@pvizeli]）
+- 灯 - flux：Flux LED 的 Ledenet 协议支持（[@bah2830]）
+- 设备追踪器：支持更长的时间间隔（[@partofthething]）
+- ISY994：添加天气传感器（[@rmkraus]）
+- InfluxDB：改进以避免存储详细信息时出现问题（[@titilambert]）
+- 灯 - Yeelight：[Yeelight][yeelight] 的自动发现支持和色温功能（[@jjensn]）
+- 媒体播放器 - SqueezeBox：切换到 JSON-RPC（[@dasos]）
+- 脚本：支持 `last_triggered`（[@Danielhiversen]）
+- 媒体播放器：支持 `SUPPORT_PLAY` 标志（[@armills]）
+- Docker：`ffmpeg` 现已默认包含（[@colinodell]）
+- 由 [@balloob]、[@pvizeli]、[@fabaff]、[@mezz64]、[@andrey-git]、[@aequitas]、[@abmantis]、[@turbokongen]、[@jabesq]、[@michaelarnauts]、[@kellerza]、[@titilambert]、[@btorresgil]、[@henworth]、[@armills]、[@mjg59]、[@Giannie]、[@n8henrie]、[@magicus]、[@florianholzapfel]、[@MrMep]、[@bah2830]、[@happyleavesaoc]、[@lwis]、[@glance-]、[@markferry] 和 [@nikdoof] 贡献的或大或小的功能和错误修复。
 
-### 发布 0.36.1 - January 17
+### 0.36.1 版本 - 1 月 17 日
 
- - Fix load_yaml default value ([@balloob])
- - Fix discovery of flux_led ([@Danielhiversen])
- - Fix Python Nest dependency re-安装 ([@Danielhiversen])
- - Make USPS to use absolute path to save cookie ([@tchellomello])
- - Fix UPC_connect cookies ([@pvizeli])
- - Fix Eq3bt import issues ([@rytilahti])
- - Fix 蓝牙 and Volvo trackers ([@pvizeli])
- - Fix lannouncer 通知 platform ([@mKeRix])
+ - 修复 load_yaml 默认值（[@balloob]）
+ - 修复 flux_led 的发现（[@Danielhiversen]）
+ - 修复 Python Nest 依赖的重新安装（[@Danielhiversen]）
+ - 让 USPS 使用绝对路径保存 cookie（[@tchellomello]）
+ - 修复 UPC_connect cookie（[@pvizeli]）
+ - 修复 Eq3bt 导入问题（[@rytilahti]）
+ - 修复蓝牙和 Volvo 追踪器（[@pvizeli]）
+ - 修复 lannouncer 通知平台（[@mKeRix]）
 
-### Backward-incompatible changes
+### 不向后兼容的变更
 
-- [APNS][apns] 服务 was moved to the `notify` domain. Use `notify.apns_NOTIFIER_NAME` instead of `apns.NOTIFIER_NAME`.
-- [InfluxDB][influx] component has a new [schema](/home-assistant/integrations/influxdb/#data-migration) to store values in the InfluxDB database. You may require to run the [`influxdb_migrator`](/home-assistant/integrations/influxdb/#migration-脚本) 脚本.
-  You have to note:
-  - There will not be any tags/fields named time anymore.
-  - All numeric fields (int/float/bool) will be stored as float inside influx db.
-  - All string fields corresponding to 状态 属性 will be renamed as FIELDNAME_str, where FIELDNAME is the 状态 属性, to avoid type conflicts.
-  - All string fields corresponding to a 状态 will be renamed as 状态 (former value).
-  - Fields named value will always be stored as float.
-  - Fields named 状态 will always be stored as string.
-- TTS cache files use now the language abbreviation as part of the name. If you want to use the cache, it need to be renamed or cleared, new 创建. E. g. `HASH_PLATFORM.xxx` -> `HASH_LANG_PLATFORM.xxx`.
+- [APNS][apns] 服务已移至 `notify` 域。请使用 `notify.apns_NOTIFIER_NAME` 而不是 `apns.NOTIFIER_NAME`。
+- [InfluxDB][influx] 组件使用新的[模式（schema）](/home-assistant/integrations/influxdb/#data-migration)在 InfluxDB 数据库中存储值。您可能需要运行 [`influxdb_migrator`](/home-assistant/integrations/influxdb/#migration-script) 脚本。
+  您需要注意：
+  - 不再有任何名为 time 的标签/字段。
+  - 所有数字字段（int/float/bool）在 influx db 中都将存储为 float。
+  - 所有对应状态属性（state attribute）的字符串字段将重命名为 FIELDNAME_str，其中 FIELDNAME 是状态属性，以避免类型冲突。
+  - 所有对应状态（state）的字符串字段将重命名为 state（原值）。
+  - 名为 value 的字段将始终存储为 float。
+  - 名为 state 的字段将始终存储为 string。
+- TTS 缓存文件现在使用语言缩写作为文件名的一部分。如果您想使用缓存，需要将其重命名或清除后重新创建。例如 `HASH_PLATFORM.xxx` -> `HASH_LANG_PLATFORM.xxx`。
 
-### If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/c5DvZ4e). The 发布 notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+### 如果您需要帮助...
+...请随时使用我们的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议您使用上述沟通渠道。谢谢。
 
-### Reporting Issues
-Experiencing issues introduced by this 发布? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue 模板.
+### 报告问题
+遇到了此版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 [@tchellomello]: https://github.com/tchellomello
 [@rytilahti]: https://github.com/rytilahti
@@ -158,28 +158,28 @@ Experiencing issues introduced by this 发布? Please report them in our [issue 
 
 [apns]: /integrations/apns
 [beaglebone]: /integrations/bbb_gpio/
-[bl-开关]: /integrations/broadlink#开关
+[bl-switch]: /integrations/broadlink#switch
 [dublin]: /integrations/dublin_bus_transport/
 [facebook]: /integrations/facebook
-[图像]: /integrations/image_processing/
+[image]: /integrations/image_processing/
 [influx]: /integrations/influxdb/
 [insteon]: /integrations/insteon/
 [iss]: /integrations/iss
 [kankun]: /integrations/kankun
 [lannouncer]: /integrations/lannouncer
-[mysensors]: /integrations/通知.mysensors/
+[mysensors]: /integrations/notify.mysensors/
 [packages]: /topics/packages/
 [pico]: /integrations/picotts
 [ping]: /integrations/ping
 [plates]: /integrations/openalpr_local/
 [rest]: /integrations/rest_command/
-[sma]: /integrations/sma#传感器
+[sma]: /integrations/sma#sensors
 [sonarr]: /integrations/sonarr
 [tik]: /integrations/tikteck
 [trackr]: /integrations/trackr
 [upc]: /integrations/upc_connect
-[usps]: /integrations/usps#传感器
-[wink-风扇]: /integrations/wink#风扇
+[usps]: /integrations/usps#sensor
+[wink-fan]: /integrations/wink#fan
 [xiaomi]: /integrations/device_tracker.xiaomi/
 [yandex]: /integrations/yandextts
 [yeelight]: /integrations/yeelight

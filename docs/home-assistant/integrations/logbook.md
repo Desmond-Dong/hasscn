@@ -1,27 +1,43 @@
 ---
 title: Activity
-description: '<img src=''/home-assistant/images/screenshots/activity-panel.png'' style=''margin-left:10px; float: right;'' height="100" /。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - History
 ha_release: 0.7
 ha_domain: logbook
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: system
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 有关如何为 Home Assistant 启用 Activity 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Activity
 
-<img src='/home-assistant/images/screenshots/activity-panel.png' style='margin-left:10px; float: right;' height="100" />
+**Activity**（活动）集成 通过按时间倒序显示家中发生的所有变化，为您提供了了解房屋历史的另一种视角。它依赖于 [Recorder](/home-assistant/integrations/recorder/) 集成来存储数据。这意味着如果 Recorder 集成被配置为使用 MySQL 或 PostgreSQL 等数据库，Activity 集成将使用该数据库而不是默认的 SQLite 数据库。
 
-**Activity** 集成会以不同的视角呈现您家庭的历史记录：它会按时间倒序显示家中发生的所有变化。
+**Activity** 集成还在 [![Open **设置** > **工具** > **动作历史** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_action_history.svg)](https://my.home-assistant.io/redirect/tools_action_history/) 下提供了 [**动作历史**](/home-assistant/docs/tools/dev-tools/#action-history-tab) 标签页，其中列出了已执行的动作以及执行这些动作的对象。
 
-它依赖 [`recorder`](/home-assistant/integrations/recorder/) 集成来存储数据。这意味着如果 [`recorder`](/home-assistant/integrations/recorder/) 集成已配置为使用 MySQL 或 PostgreSQL 等数据存储，那么 `activity` 集成也不会使用默认的 SQLite 数据库存储数据。
+## 在 Activity 面板中查看活动
 
-此集成默认启用，除非您在 `configuration.yaml` 文件中禁用了或删除了 [`default_config:`](/home-assistant/integrations/default_config/) 这一行。如果是这种情况，您可以像下面这样手动启用此集成：
+**Activity** 面板显示您家中记录的变化和事件，最新的事件排在最前面。您可以将其缩小到您感兴趣的特定区域、设备或实体。
+
+1. 在侧边栏中，选择 **Activity**。
+   - 在宽屏幕上，**来源** 面板会在左侧打开。
+   - 在窄屏幕（如手机）上，选择工具栏中的 **来源** [mdi:tune-variant] 以打开它。
+2. 可选：要仅查看部分活动，请在 **来源** 面板中选择 **添加目标**，然后选择您想要查看的楼层、区域、设备、实体或标签。
+3. 可选：要进一步缩小活动范围，请使用目标下方的筛选器。即使没有目标，筛选器也能正常工作。
+   - **类型**：仅显示所选类型实体的活动。例如，在 **二进制传感器** 下选择 **运动** 类型，以仅查看运动活动。
+   - **集成**：仅显示由所选集成提供的实体的活动。
+   - **触发来源**：仅显示具有所选原因的活动，例如某个人、**自动化**、**脚本** 或 **集成**（如 HomeKit 或 Google Home）。如果某个更改是通过未与人员关联的用户账户进行的，它将被列在 **集成** 下。没有已知原因的活动会被列在 **其他** 下。
+   - Home Assistant 会记住您的目标和筛选器，以便下次打开面板时使用。要移除所有这些内容，请选择面板顶部的 **清除筛选** [mdi:filter-variant-remove]。
+4. 要更改时间段，请选择工具栏中的日期范围。
+   - 要移动到上一个或下一个时间段，请选择日期范围旁边的箭头。
+5. 可选：在右上角，选择 **菜单** [mdi:dots-vertical] 以获取更多选项：
+   - **下载数据**：以 CSV 格式导出当前显示的活动。
+   - **重置**：移除您的目标和筛选器，并返回默认时间段。
+
+## 配置
+
+此集成默认处于启用状态，除非您已从 `configuration.yaml` 文件中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何通过将其添加到您的 `configuration.yaml` 文件中来手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry
@@ -30,47 +46,49 @@ logbook:
 
 ```yaml
 exclude:
-   description: "配置哪些集成**不应**跟踪活动。([配置过滤器](#configure-filter))"
+  description: "要从 **Activity** 面板中隐藏的实体和域。([配置筛选器](#configure-filter))"
   required: false
   type: map
   keys:
     entities:
-       description: 要从活动跟踪中排除的实体 ID 列表。
+      description: 要从 **Activity** 面板中隐藏的实体 ID 列表。
       required: false
       type: list
     entity_globs:
-       description: 从活动跟踪中排除匹配所列模式的所有实体（例如 `sensor.weather_*`）。
+      description: 匹配所列模式以从 **Activity** 面板中隐藏的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     domains:
-       description: 要从活动跟踪中排除的域列表。
+      description: 要从 **Activity** 面板中隐藏的域列表。
       required: false
       type: list
 include:
-   description: 配置哪些集成应跟踪活动。([配置过滤器](#configure-filter))
+  description: "要在 **Activity** 面板中显示的实体和域。([配置筛选器](#configure-filter))"
   required: false
   type: map
   keys:
     entities:
-       description: 在活动跟踪中要包含的实体 ID 列表。
+      description: 要在 **Activity** 面板中显示的实体 ID 列表。
       required: false
       type: list
     entity_globs:
-       description: 在活动跟踪中包含匹配所列模式的所有实体（例如 `sensor.weather_*`）。
+      description: 匹配所列模式以在 **Activity** 面板中显示的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     domains:
-       description: 在活动跟踪中要包含的域列表。
+      description: 要在 **Activity** 面板中显示的域列表。
       required: false
       type: list
 ```
 
-## 配置过滤器
+## 配置筛选器
 
-默认情况下，Activity 会使用与 recorder 相同的过滤器。要限制哪些实体会显示到 `Logbook` 中，您可以使用 `include` 和 `exclude` 参数。
+要缩小 **Activity** 面板中显示的内容范围，请使用 **来源** 面板，如 [在 Activity 面板中查看活动](#viewing-activity-in-the-activity-panel) 中所述。如果您想对所有用户、在所有时间都隐藏某些实体的活动，您可以在 `configuration.yaml` 文件中设置筛选器。
+
+默认情况下，**Activity** 面板使用与 [Recorder](/home-assistant/integrations/recorder/) 集成相同的筛选器。要限制 **Activity** 面板中显示哪些实体，请使用 `include` 和 `exclude` 参数。
 
 ```yaml
-# 包含指定域并排除指定实体的过滤器示例
+# Example filter to include specified domains and exclude specified entities
 logbook:
   include:
     domains:
@@ -83,48 +101,48 @@ logbook:
       - light.kitchen_light
 ```
 
-Filters are applied as follows:
+过滤器按以下方式应用：
 
-1. No filter
-    - All entities included
-2. Only includes
-    - Entity listed in entities include: include
-    - Otherwise, entity matches domain include: include
-    - Otherwise, entity matches glob include: include
-    - Otherwise: exclude
-3. Only excludes
-    - Entity listed in exclude: exclude
-    - Otherwise, entity matches domain exclude: exclude
-    - Otherwise, entity matches glob exclude: exclude
-    - Otherwise: include
-4. Domain and/or glob includes (may also have excludes)
-    - Entity listed in entities include: include
-    - Otherwise, entity listed in entities exclude: exclude
-    - Otherwise, entity matches glob include: include
-    - Otherwise, entity matches glob exclude: exclude
-    - Otherwise, entity matches domain include: include
-    - Otherwise: exclude
-5. Domain and/or glob excludes (no domain and/or glob includes)
-    - Entity listed in entities include: include
-    - Otherwise, entity listed in exclude: exclude
-    - Otherwise, entity matches glob exclude: exclude
-    - Otherwise, entity matches domain exclude: exclude
-    - Otherwise: include
-6. No Domain and/or glob includes or excludes
-    - Entity listed in entities include: include
-    - Otherwise: exclude
+1. 无过滤器
+    - 包含所有实体
+2. 仅包含
+    - 实体列在 entities include 中：包含
+    - 否则，实体匹配 domain include：包含
+    - 否则，实体匹配 glob include：包含
+    - 否则：排除
+3. 仅排除
+    - 实体列在 exclude 中：排除
+    - 否则，实体匹配 domain exclude：排除
+    - 否则，实体匹配 glob exclude：排除
+    - 否则：包含
+4. domain 和/或 glob 包含（可能也有排除）
+    - 实体列在 entities include 中：包含
+    - 否则，实体列在 entities exclude 中：排除
+    - 否则，实体匹配 glob include：包含
+    - 否则，实体匹配 glob exclude：排除
+    - 否则，实体匹配 domain include：包含
+    - 否则：排除
+5. domain 和/或 glob 排除（无 domain 和/或 glob 包含）
+    - 实体列在 entities include 中：包含
+    - 否则，实体列在 exclude 中：排除
+    - 否则，实体匹配 glob exclude：排除
+    - 否则，实体匹配 domain exclude：排除
+    - 否则：包含
+6. 无 domain 和/或 glob 包含或排除
+    - 实体列在 entities include 中：包含
+    - 否则：排除
 
-The following characters can be used in entity globs:
+实体 glob 中可以使用以下字符：
 
-`*` - The asterisk represents zero, one, or multiple characters
-`?` - The question mark represents zero or one character
+`*` - 星号代表零个、一个或多个字符
+`?` - 问号代表零个或一个字符
 
-### 常见过滤示例
+### 常见筛选示例
 
-如果您想从活动跟踪中排除某些实体或域的消息，只需像下面这样添加 `exclude` 参数：
+要隐藏某些实体或域的活动，请添加 `exclude` 参数：
 
 ```yaml
-# 从活动跟踪中排除域和实体的示例（以前称为 logbook）
+# Example of excluding domains and entities from activity tracking (formerly called logbook)
 logbook:
   exclude:
     entities:
@@ -136,10 +154,10 @@ logbook:
       - sun
 ```
 
-如果您只想查看某些特定实体或域的消息，请使用 `include` 配置：
+要仅查看特定实体或域的活动，请使用 `include` 参数：
 
 ```yaml
-# 仅跟踪所列域和实体活动的示例
+# Example to show how to only track the activity of the listed domains and entities
 logbook:
   include:
     domains:
@@ -148,10 +166,10 @@ logbook:
       - media_player
 ```
 
-您也可以使用 `include` 列表，再通过 `exclude` 列表过滤掉某些实体或域。通常，这种做法适合在 `include` 侧按域进行定义，再排除其中某些特定实体。
+您还可以使用 `include` 列表，并通过 `exclude` 列表过滤掉某些实体或域。通常，如果您在 include 一侧定义了域，并希望过滤掉其中一些特定实体，这种方式才有意义。
 
 ```yaml
-# 组合使用 include 和 exclude 配置活动跟踪的示例
+# Example of combining include and exclude configurations for activity tracking
 logbook:
   include:
     domains:
@@ -166,41 +184,29 @@ logbook:
       - sensor.weather_*
 ```
 
-### 排除事件
+### 隐藏实体和域
 
-如果您使用 `sensor.date` 在 UI 中显示当前日期，但不希望每天都为该传感器记录活动，则可以将其排除。
+如果您使用 `sensor.date` 在 UI 中显示当前日期，但不希望每天在 **Activity** 面板中看到它的变化，您可以将其隐藏。要隐藏实体，请将它们添加到 `exclude` > `entities` 列表中。
 
-要排除这些实体，只需将它们添加到活动跟踪配置中的 `exclude` > `entities` 列表中。
+要隐藏整个域的所有活动，请将其添加到 `exclude` > `domains` 列表中。例如，如果您仅在自动化中使用 `sun` 域，您可能不希望在 **Activity** 面板中看到每次日出和日落。
 
-要排除整个域中的所有事件，请将其添加到 `exclude` > `domain` 列表中。例如，如果您使用 `sun` 域只是为了根据 `azimuth` 属性触发自动化，那么您可能并不关心日出和日落的活动记录。
-
-被排除的实体仍会占用数据库空间，因此也许更适合直接在 `recorder` 中将其排除。
+被隐藏的实体仍会占用数据库空间。为了节省空间，请在 [Recorder](/home-assistant/integrations/recorder/) 集成中将它们排除。
 
 ### 自定义条目
 
-您可以通过脚本集成触发事件，从而向活动跟踪中添加自定义条目。
-
-```yaml
-# configuration.yaml 示例条目
-script:
-  add_logbook_entry:
-    alias: "Add activity"
-    sequence:
-      - action: logbook.log
-        data:
-          name: Kitchen
-          message: is being used
-          # Optional
-          entity_id: light.kitchen
-          domain: light
-```
-
+要在 **Activity** 面板中添加您自己的条目，请在自动化或脚本中使用 [**记录活动**](/home-assistant/actions/logbook.log/) 动作。
 
 :::important
-调用 `logbook.log` 操作时，如果未提供 `domain` 或 `entity_id`，条目会以 `logbook` 域添加。如果您希望这些条目显示在 **Activity** 面板中，请确保 `logbook` 域未被过滤掉。
-
+在不带 `domain` 或 `entity_id` 的情况下调用 `logbook.log` 动作时，条目将以 `logbook` 域添加。如果您希望这些条目显示在您的 **Activity** 面板中，请确保 `logbook` 域未被筛选掉。
 :::
+
 :::note
-已分配单位的传感器实体（例如带有 `unit_of_measurement` 属性）会被视为频繁变化，因此这些传感器会自动从活动跟踪中排除。
+有些实体的变化非常频繁，以至于会填满 **Activity** 面板。Home Assistant 不会显示这些实体的活动：
 
+- 具有测量单位、状态类（state class）或数值型设备类（device class）的传感器，例如温度或功率。
+- 计数器（counter）、图像（image）和接近（proximity）实体。
 :::
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

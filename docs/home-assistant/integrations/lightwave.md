@@ -1,33 +1,30 @@
 ---
 title: Lightwave
-description: 'The Lightwave integration links Home Assistant with your Lightwave Connect Series WiFi link for controlling Lightwave lights, switches and TRVs. 本页属于 Home。'
-ha_category:
-  - Hub
-  - Light
-  - Switch
 ha_release: 0.84
-ha_iot_class: Assumed State
 ha_domain: lightwave
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Smart home hubs
+  - Plugs & switches
+  - Thermostats & heating
+ha_iot_class: Assumed State
+ha_quality_scale: legacy
 ha_platforms:
   - climate
   - light
   - sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 将 Lightwave 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-The **Lightwave** integration links Home Assistant with your Lightwave Connect Series WiFi link for controlling Lightwave lights, switches and TRVs.
 
-This integration is for Connect Series WiFi links and does not support Smart Series devices, for more information see [Smart and Connect Series](https://support.lightwaverf.com/knowledge/about-smart-and-connect-series).  
+**Lightwave** 集成 将 Home Assistant 与您的 Lightwave Connect 系列 WiFi 链接相连，用于控制 Lightwave 的灯具、开关和 TRV（温控阀）。
 
+此 集成 仅适用于 Connect 系列 WiFi 链接，不支持 Smart 系列设备，更多信息请参阅 [Smart 和 Connect 系列](https://support.lightwaverf.com/knowledge/about-smart-and-connect-series)。
 
-To add your Lightwave devices into your Home Assistant installation, add the following to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将您的 Lightwave 设备添加到 Home Assistant 安装中，请在您的 `configuration.yaml` 文件中添加以下内容。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -53,71 +50,70 @@ lightwave:
 
 ```yaml
 host:
-  description: IP address of your Lightwave hub
+  description: 您的 Lightwave 集线器的 IP 地址
   required: true
   type: string
 lights:
-  description: List of lights you wish to configure
+  description: 您希望配置的灯具列表
   required: false
   type: map
   keys:
     name:
-      description: Name of the Light
+      description: 灯具的名称
       required: true
       type: string
 switches:
-  description: List of switches you wish to configure
+  description: 您希望配置的开关列表
   required: false
   type: map
   keys:
     name:
-      description: Name of the Switch
+      description: 开关的名称
       required: true
       type: string
 trv:
-  description: TRV configuration
+  description: TRV 配置
   required: false
   type: map
   keys:
     proxy_ip:
-      description: IP address of a proxy for TRV integration. 
+      description: 用于 TRV 集成的代理的 IP 地址。
       required: false
       type: string
       default: "127.0.0.1"
     proxy_port:
-      description: IP port address of a proxy for TRV integration.
+      description: 用于 TRV 集成的代理的 IP 端口地址。
       required: false
       type: integer
       default: 7878
     trvs:
-      description: List of TRVs you wish to configure
+      description: 您希望配置的 TRV 列表
       required: false
       type: map
-      keys: 
-        name: 
-          description: Name of the TRV
+      keys:
+        name:
+          description: TRV 的名称
           required: true
           type: string
-        serial: 
-          description: Serial Number of the TRV
+        serial:
+          description: TRV 的序列号
           required: true
           type: string
 ```
 
+其中 IP_ADDRESS 是您的 Lightwave 集线器的 IP 地址。
+每个 `switch` 或 `light` 都需要一个 `id` 和一个 `name`。`id` 的格式为 `R#D#`，其中 `R#` 是房间编号，`D#` 是设备编号。
 
-Where IP_ADDRESS is the IP address of your Lightwave hub.
-Each `switch` or `light` requires an `id` and a `name`. The `id` takes the form `R#D#` where `R#` is the room number and `D#` is the device number.
+`lights` 和 `switches` 是可选的，但必须提供其中之一。
 
-`lights` and `switches` are optional but one of these must be present.
+首次使用灯具或开关时，会尝试向您的 Lightwave WiFi Link 集线器注册。如果该集线器尚未注册，集线器上会显示一条消息，要求您配对设备。您有 12 秒的时间按下集线器上的按钮以接受配对。完成后，您就可以通过 Home Assistant 控制您的灯具和开关了。只有在集线器尚未注册时才需要执行此操作。
 
-The first use of a light or switch will try to register with your Lightwave WiFi Link hub. If the hub has not been registered a message on your hub will be displayed asking you to pair the device. You have 12 seconds to push the button on your hub to accept this. Once done, you should be able to control your lights and switches via Home Assistant. This only needs to be done if the hub has not been registered.
+# TRV
 
-# TRVs
+支持 Lightwave 恒温散热器阀（Thermostatic Radiator Valve，TRV）。
 
-Lightwave Thermostatic Radiator Values (TRV) are supported.
-
-Earlier integrations required a proxy - See [LWProxy](https://github.com/ColinRobbins/Homeassistant-Lightwave-TRV).
-This capability is still supported, but no longer required.
+早期的集成需要一个代理 - 参见 [LWProxy](https://github.com/ColinRobbins/Homeassistant-Lightwave-TRV)。
+此功能仍然受支持，但已不再必需。
 
 ```yaml
 # Example TRV configuration.yaml for TRVs
@@ -130,5 +126,5 @@ lightwave:
       trvs:
         R1Dh:                       # The ID of the TRV.
           name: Bedroom TRV
-          serial: E84902            # Serial number of the TRV - found in the Lightwave App, or web site
+          serial: E84902            # Serial number of the TRV - found in the Lightwave App, or website
 ```

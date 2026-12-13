@@ -1,47 +1,47 @@
 ---
-title: '0.7.6: Amazon FireTV, Radiotherm thermostats'
-description: Home Assistant 0.7.6 has been released with lots of squashed bugs and
-  support for Amazon FireTV and Radiotherm thermostats.
+title: 0.7.6：Amazon FireTV、Radiotherm 恒温器
+description: Home Assistant 0.7.6 已发布，修复了大量缺陷，并新增对 Amazon FireTV 和 Radiotherm 恒温器的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.7.6: Amazon FireTV, Radiotherm thermostats
 
-经过两周的努力，我很高兴宣布 Home Assistant v0.7.6 正式发布。本次发布主要聚焦于 bug、测试覆盖率和文档，而且这三方面都超出预期。我们修复了大量问题，[测试覆盖率提升到 85%](https://coveralls.io/builds/3946399)，同时也感谢 [@fabaff](https://github.com/fabaff) 和我一起完成了网站[组件版块](/home-assistant/integrations/)的全面改版。
+# 0.7.6：Amazon FireTV、Radiotherm 恒温器
 
-#### Changes
+经过两周的辛勤工作，我很自豪地宣布 Home Assistant v0.7.6 正式发布。本次发布的主要重点是缺陷、测试覆盖率和文档。我们在这三个方面都超出了预期。缺陷已被修复，[测试覆盖率提升至 85%](https://coveralls.io/builds/3946399)，并且得益于 [@fabaff](https://github.com/fabaff) 和我本人的辛勤工作，网站上的[组件部分](/home-assistant/integrations/)已全面改版。
+
+#### 变更
 
 <img src='/home-assistant/images/supported_brands/radiotherm.png' style='border:none; box-shadow: none; float: right; margin-bottom: 16px;' height='50' /><img src='/home-assistant/images/supported_brands/firetv.png' style='border:none; box-shadow: none; float: right; margin-bottom: 16px; clear: right;' height='50' /><img src='/home-assistant/images/supported_brands/locative.png' style='border:none; box-shadow: none; float: right; margin-bottom: 16px; clear: right;' height='50' />
 
- - 设备 tracker: Newer [TP-Link routers](/home-assistant/integrations/tplink) now supported ([@mKeRix](https://github.com/mKeRix))
- - 报警 Control 面板: [Manual 报警](/home-assistant/integrations/manual) added ([@sfam](https://github.com/sfam))
- - Thermostat: [Radiotherm](/home-assistant/integrations/radiotherm/) now supported ([@toddeye](https://github.com/toddeye))
- - Media Player: [Amazon FireTV](/home-assistant/integrations/androidtv) now supported ([@happyleavesaoc](https://github.com/happyleavesaoc))
- - 设备 Tracker: [Geofancy](/home-assistant/integrations/locative) now supported (@wind-rider)
- - New component [Shell Command](/home-assistant/integrations/shell_command/) can expose shell commands as 服务 ([@balloob](https://github.com/balloob))
- - [脚本](/home-assistant/integrations/script/) can now be customized using `customize` key in `configuration.yaml` ([@balloob](https://github.com/balloob))
- - 灯光: [Hyperion](/home-assistant/integrations/hyperion) now supported (@MakeMeASandwich)
- - 传感器: [aRest](/home-assistant/integrations/arest#sensor) can now also read out pins ([@balloob](https://github.com/balloob))
- - 传感器: [Forecast.io](/home-assistant/integrations/darksky) now supports specifying units in `configuration.yaml` ([@balloob](https://github.com/balloob))
- - Thermostat: Heat Control has been completely rewritten ([@balloob](https://github.com/balloob))
- - 开关: [Rest](/home-assistant/integrations/switch.rest/) now supported ([@bachp](https://github.com/bachp))
- - Media Player: [Plex](/home-assistant/integrations/plex#media-player) can now be auto discovered and 配置 itself ([@tomduijf](https://github.com/tomduijf))
- - [Downloader](/home-assistant/integrations/downloader/) will now treat relative paths based on config dir ([@tomduijf](https://github.com/tomduijf))
- - Line Charts will use interpolation for 传感器 data and show current and target temperature for thermostats ([@balloob](https://github.com/balloob))
- - 设备 Tracker: [OpenWRT via ubus](/home-assistant/integrations/ubus) now supported ([@krzynio](https://github.com/krzynio))
+ - 设备追踪器：现已支持较新的 [TP-Link 路由器](/home-assistant/integrations/tplink)（[@mKeRix](https://github.com/mKeRix)）
+ - 警报控制面板：新增[手动警报](/home-assistant/integrations/manual)（[@sfam](https://github.com/sfam)）
+ - 恒温器：现已支持 [Radiotherm](/home-assistant/integrations/radiotherm/)（[@toddeye](https://github.com/toddeye)）
+ - 媒体播放器：现已支持 [Amazon FireTV](/home-assistant/integrations/androidtv)（[@happyleavesaoc](https://github.com/happyleavesaoc)）
+ - 设备追踪器：现已支持 [Geofancy](/home-assistant/integrations/locative)（@wind-rider）
+ - 新组件 [Shell Command](/home-assistant/integrations/shell_command/) 可以将 shell 命令暴露为服务（[@balloob](https://github.com/balloob)）
+ - [脚本](/home-assistant/integrations/script/) 现在可以使用 `configuration.yaml` 中的 `customize` 键进行自定义（[@balloob](https://github.com/balloob)）
+ - 灯光：现已支持 [Hyperion](/home-assistant/integrations/hyperion)（@MakeMeASandwich）
+ - 传感器：[aRest](/home-assistant/integrations/arest#sensor) 现在也可以读取引脚（[@balloob](https://github.com/balloob)）
+ - 传感器：Forecast.io 现在支持在 `configuration.yaml` 中指定单位（[@balloob](https://github.com/balloob)）
+ - 恒温器：Heat Control 已完全重写（[@balloob](https://github.com/balloob)）
+ - 开关：现已支持 [Rest](/home-assistant/integrations/switch.rest/)（[@bachp](https://github.com/bachp)）
+ - 媒体播放器：[Plex](/home-assistant/integrations/plex#media-player) 现在可以被自动发现并自行配置（[@tomduijf](https://github.com/tomduijf)）
+ - [Downloader](/home-assistant/integrations/downloader/) 现在会基于配置目录处理相对路径（[@tomduijf](https://github.com/tomduijf)）
+ - 折线图将对传感器数据使用插值，并显示恒温器的当前温度和目标温度（[@balloob](https://github.com/balloob)）
+ - 设备追踪器：现已支持[通过 ubus 的 OpenWRT](/home-assistant/integrations/ubus)（[@krzynio](https://github.com/krzynio)）
 
 <!--more-->
 
-#### Backward-incompatible changes
+#### 向后不兼容的变更
 
-As part of this 发布 we did some cleanup which introduced backwards incompatible changes:
+作为本次发布的一部分，我们进行了一些清理，这引入了向后不兼容的变更：
 
-**Heat Control thermostat no longer includes scheduling features.**
-This feature has been removed completely. Use the [automation component](/home-assistant/getting-started/automation/) instead to control target temperature.
+**Heat Control 恒温器不再包含调度功能。**
+此功能已被完全移除。请改用[自动化组件](/home-assistant/getting-started/automation/)来控制目标温度。
 
-**Config changed for calling a 服务 from a 脚本.**
-`execute_service:` has been replaced with `service:`. See [component page](/home-assistant/integrations/script/) for example. The old method will continue working for some time.
+**从脚本调用服务的配置已变更。**
+`execute_service:` 已替换为 `service:`。示例请参阅[组件页面](/home-assistant/integrations/script/)。旧方法在一段时间内仍可继续使用。
 
-**场景 can no longer be turned off.**
-It is no longer possible to turn a 场景 off after it has been activated. The way it worked was unpredictable and causes a lot of confusion.
+**场景不再能被关闭。**
+场景激活后，不再可以将其关闭。其工作方式不可预测，并会造成大量困惑。
 
-**Downloader treats relative paths now relative to the config dir instead of the current working dir.**
-This makes more sense as most people run Home Assistant as a daemon
+**Downloader 现在将相对路径视为相对于配置目录，而不是当前工作目录。**
+这更合理，因为大多数人将 Home Assistant 作为守护进程运行

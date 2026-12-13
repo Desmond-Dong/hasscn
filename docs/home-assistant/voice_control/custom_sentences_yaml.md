@@ -1,10 +1,20 @@
 ---
-title: 在 configuration.yaml 中设置自定义语句
-description: '你可以在 configuration.yaml 文件中的 conversation(/home-assistant/integrations/conversation/) 配置里添加意图和语句：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 在 configuration.yaml 中设置自定义句子
+related:
+  - docs: /voice_control/aliases/
+  - title: 创建别名
+  - docs: /actions/set_conversation_response/
+  - title: 设置对话响应动作
+  - docs: /triggers/conversation/
+  - title: 句子触发器
+  - docs: /triggers/conversation/#sentence-wildcards
+  - title: 句子通配符
+  - url: https://contributors.home-assistant.io/core/internals/built-in-intents/
+  - title: 查看现有意图
+description: '可以在 `configuration.yaml` 文件的 [`conversation`](/home-assistant/integrations/conversation/) 配置中添加意图（intent）和句子： 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ---
-# 在 configuration.yaml 中设置自定义语句
 
-你可以在 `configuration.yaml` 文件中的 [`conversation`](/home-assistant/integrations/conversation/) 配置里添加意图和语句：
+可以在 `configuration.yaml` 文件的 [`conversation`](/home-assistant/integrations/conversation/) 配置中添加意图（intent）和句子：
 
 ```yaml
 # Example configuration.yaml
@@ -14,9 +24,9 @@ conversation:
       - "activate [the] {name}"
 ```
 
-这会扩展 `HassTurnOn` 意图的默认英文语句。除了可以说“turn on the kitchen light”，你也可以说“activate the kitchen light”。
+这扩展了 `HassTurnOn` 意图的默认英语句子，使您除了可以说“打开厨房的灯”之外，还可以说“激活厨房的灯”。
 
-你也可以添加新的意图，并通过 [`intent_script`](/home-assistant/integrations/intent_script/) 集成为它们定义响应和动作：
+也可以添加新的意图，并使用 [`intent_script`](/home-assistant/integrations/intent_script/) 集成来定义其响应和动作：
 
 ```yaml
 # Example configuration.yaml
@@ -31,13 +41,13 @@ intent_script:
       text: "Great! We're at over 40 languages and counting."
 ```
 
-除了文本响应之外，`intent_script` 还可以触发 Home Assistant 中任何可用的 `action`，例如调用服务或触发事件。
+除了文本响应之外，`intent_script` 还可以触发 Home Assistant 中可用的任何 `action`（动作），例如调用服务或触发事件。
 
-## 在配置目录中设置语句
+## 在配置目录中设置句子
 
-更高级的自定义可以在 Home Assistant 的 `config` 目录中完成。例如，放在 `config/custom_sentences/en` 中的 YAML 文件，会在请求英文语句（语言代码 `en`）时被加载。
+还可以在 Home Assistant 的 `config` 目录中进行更多自定义。例如，`config/custom_sentences/en` 中的 YAML 文件将在请求英语句子（语言代码 `en`）时被加载。
 
-以下示例创建了一个新的 `SetVolume` 意图，用于修改两个媒体播放器之一的音量：
+以下示例创建了一个新的 `SetVolume` 意图，用于更改两个媒体播放器之一的音量：
 
 ```yaml
 # Example config/custom_sentences/en/media.yaml
@@ -61,7 +71,7 @@ lists:
       to: 100
 ```
 
-如上所述，你随后可以使用 `intent_script` 集成为 `SetVolume` 实现动作并提供响应：
+如上所述，您随后可以使用 `intent_script` 集成为 `SetVolume` 实现动作并提供响应：
 
 ```yaml
 # Example configuration.yaml
@@ -70,15 +80,15 @@ intent_script:
     action:
       service: "media_player.volume_set"
       data:
-        entity_id: "{{ slots.media_player }}"
-        volume_level: "{{ slots.volume / 100 }}"
+        entity_id: "{{ media_player }}"
+        volume_level: "{{ volume / 100.0 }}"
     speech:
-      text: "Volume changed to {{ slots.volume }}"
+      text: "Volume changed to {{ volume }}"
 ```
 
 ## 自定义响应
 
-你也可以在 `config/custom_sentences/<language>` 中自定义现有意图的响应：
+现有意图的响应也可以在 `config/custom_sentences/<language>` 中进行自定义：
 
 ```yaml
 # Example config/custom_sentences/en/responses.yaml
@@ -91,6 +101,6 @@ responses:
 
 ## 相关设备和安装教程
 
-- [自定义语句主页](/home-assistant/voice_control/custom_sentences)
-- [$13 的 Home Assistant 语音助手](/home-assistant/voice_control/thirteen-usd-voice-remote/)
+- [自定义句子主页面](/home-assistant/voice_control/custom_sentences)
+- [13 美元的 Home Assistant 语音助手](/home-assistant/voice_control/thirteen-usd-voice-remote/)
 - [S3-BOX-3 语音助手](/home-assistant/voice_control/s3_box_voice_assistant/)

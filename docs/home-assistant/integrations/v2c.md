@@ -1,74 +1,110 @@
 ---
 title: V2C
-description: 'V2C 集成允许您在 Home Assistant 中监控和控制本地的 V2C(https://v2charge.com/trydan/) Trydan 电动车供电设备（EVSE）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_release: 2023.12
+ha_domain: v2c
+ha_integration_type: device
 ha_category:
-  - Car
-ha_release: '2023.12'
+  - EV charging
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@dgomes'
-ha_domain: v2c
+  - @dgomes
 ha_platforms:
   - binary_sensor
   - diagnostics
+  - light
   - number
+  - select
   - sensor
   - switch
-ha_integration_type: device
+description: 将 V2C Trydan EVSE 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # V2C
 
-**V2C** 集成允许您在 Home Assistant 中监控和控制本地的 [V2C](https://v2charge.com/trydan/) Trydan 电动车供电设备（EVSE）。
+**V2C** 集成 允许在 Home Assistant 中监控和控制本地的 [V2C](https://v2charge.com/trydan/) Trydan EVSE。
 
 Home Assistant 目前支持以下平台：
 
-- [Sensor](#sensor)
-- [Binary sensor](#binary-sensor)
-- [Number](#number)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
+- [数字](#number)
+- [选择](#select)
+- [灯](#light)
+- [开关](#switch)
 
 ## 前提条件
 
-配置 V2C 集成时，您需要输入 Trydan EVSE 的 IP 地址。
+要配置 V2C 集成，您需要输入 Trydan EVSE 的 IP 地址。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 V2C device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=v2c)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=v2c) 按钮。
+
+- 搜索 **V2C** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 二进制传感器
 
-V2C 集成目前会提供以下二进制传感器：
+V2C 集成目前提供以下二进制传感器：
 
-- `connected`：表示 EVSE 是否已连接到车辆。
-- `charging`：表示是否正在进行充电会话。
-- `ready`：表示您现在可以断开车辆连接。
+- connected：指示 EVSE 是否已连接到车辆
+- charging：指示正在进行的充电会话
+- ready：指示您可以断开与车辆的连接
 
 ## 传感器
 
-V2C 集成目前会提供以下传感器：
+V2C 集成目前提供以下传感器：
 
-- `charge_power`：为车辆充电时的当前功率。
-- `charge_energy`：当前充电会话期间传输到车辆的电量。
-- `charge_time`：当前充电会话已持续的时间。
-- `meter_error`：EVSE 提供的与动态功率控制模式相关的错误信息；如果未使用该模式，可以忽略此项。
-- `house_power`：家庭当前耗电功率。如果您已在 V2C 应用中为随 <abbr title="electric vehicle supply equipment">EVSE</abbr> 附带的 <abbr title="current transformer">CT</abbr> 电流互感器完成安装和配置，则可获得此数据。
-- `fv_power`：光伏系统当前发电功率。如果您已在 V2C 应用中为随 <abbr title="electric vehicle supply equipment">EVSE</abbr> 附带的 <abbr title="current transformer">CT</abbr> 电流互感器完成安装和配置，则可获得此数据。
-- `battery_power`：流向家庭电池的功率。如果您已在 V2C 应用中为随 <abbr title="electric vehicle supply equipment">EVSE</abbr> 附带的 <abbr title="current transformer">CT</abbr> 电流互感器完成安装和配置，则可获得此数据。
+- charge_power：当前为车辆充电的功率。
+- charge_energy：当前充电会话中传输到车辆的电能。
+- charge_time：当前充电会话所花费的时间。
+- meter_error：来自 EVSE 的关于动态功率控制模式相关错误的信息。在不使用该模式时可以忽略。
+- house_power：您家庭消耗的功率。如果您安装并配置了 V2C 应用中随您的 <abbr title="electric vehicle supply equipment">EVSE</abbr>（电动汽车供电设备）附带的 <abbr title="current transformer">CT</abbr>（电流互感器）钳形表的设置，则此数据可用。
+- fv_power：您的光伏系统产生的功率。如果您安装并配置了 V2C 应用中随您的 <abbr title="electric vehicle supply equipment">EVSE</abbr>（电动汽车供电设备）附带的 <abbr title="current transformer">CT</abbr>（电流互感器）钳形表的设置，则此数据可用。
+- battery_power：输送至家用电池的功率。如果您安装并配置了 V2C 应用中随您的 <abbr title="electric vehicle supply equipment">EVSE</abbr>（电动汽车供电设备）附带的 <abbr title="current transformer">CT</abbr>（电流互感器）钳形表的设置，则此数据可用。
 
-## 数值
+## 数字
 
-V2C 集成目前会提供以下数值实体：
+V2C 集成目前提供以下数字实体（entity）：
 
-- `intensity`：用于为车辆充电的电流。
+- intensity：用于为车辆充电的电流
+- voltage_installation：安装电压
+
+## 选择
+
+V2C 集成目前提供以下选择实体：
+
+- charge_mode：将充电模式设置为单相或三相。
+## 灯
+
+V2C 集成目前提供以下灯：
+
+- Logo LED：指示 V2C 标志背后的灯。
+- Light LED：指示充电器的灯。
 
 ## 开关
 
-V2C 集成目前会提供以下开关：
+V2C 集成目前提供以下开关：
 
-- `pause session`：暂停当前充电会话。
-- `lock EVSE`：禁用 EVSE。
-- `charge point timer`：仅允许在预定义时段内充电（在移动应用中设置）。
-- `dynamic intensity modulation`：启用动态电流调节。
-- `pause dynamic control modulation`：暂停动态控制调节。
+- pause session：暂停充电会话
+- lock EVSE：禁用 EVSE
+- charge point timer：仅允许在预定义时间段内充电（在移动应用中设置）
+- dynamic intensity modulation：启用动态电流调制
+- pause dynamic control modulation：暂停动态控制调制

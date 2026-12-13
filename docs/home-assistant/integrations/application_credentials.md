@@ -1,54 +1,54 @@
 ---
 title: Application credentials
-description: 'Application credentials 集成用于支持 OAuth2 的集成，以便将您的账号关联到 Home Assistant。最常见且推荐的方式是通过 Home Assistant Cloud 完成账号关联，但并非所有云服务提供商都支持这种方式。'
 ha_release: 2022.6
 ha_domain: application_credentials
-ha_quality_scale: internal
-ha_category: []
-ha_codeowners:
-  - '@home-assistant/core'
 ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 允许用户通过支持 OAuth2 的集成关联账户 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Application credentials
 
-**Application credentials** 集成用于支持 OAuth2 的集成，以便将您的账号关联到 Home Assistant。最常见且推荐的方式是通过 Home Assistant Cloud 完成账号关联，但并非所有云服务提供商都支持这种方式，因此有些集成会使用 Application Credentials。您也可以自行选择使用 Application Credentials，而不是 Home Assistant Cloud 账号关联。
+**Application credentials**（应用凭据）集成 供使用 OAuth2 将您的账户关联到 Home Assistant 的集成使用。最常见且首选的方式是使用 Home Assistant Link 进行账户关联，但并非所有云服务提供商都支持该方式，因此集成可以改用 Application Credentials。此外，如果用户愿意，也可以使用 Application Credentials 代替 Home Assistant Link 的账户关联。
 
 ## 自动设置
 
-某些集成（如 [Google Calendar](/home-assistant/integrations/google/)）会在您添加集成时自动创建应用凭据。
+一些集成（例如 [Google Calendar](/home-assistant/integrations/google/)）会在添加集成的过程中自动创建应用凭据。
 
-## 查看已保存的应用凭据
+## 查看已存储的应用凭据
 
-1. 前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/)。
-2. 在右上角，选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **Application credentials**。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 在右上角，选择三个点的 [mdi:dots-vertical] 菜单，然后选择 **Application credentials**。
 
-    ![设备与服务溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
+    ![设备和服务的溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
 
     ![应用凭据列表](/home-assistant/images/integrations/application_credentials/application-credentials.png)
 
 ## 手动设置
 
-某些集成不支持云端关联。它们会在首次设置时提示您配置 Application Credentials。您也可以按以下步骤手动输入凭据：
+一些集成不支持云关联。它们会在首次设置时提示您设置 Application Credentials。您也可以按照以下步骤手动输入凭据：
 
-1. 从云服务提供商处获取 OAuth *Client ID* 和 *Client Secret*。对应集成通常会提供具体说明。
-2. 在 Home Assistant 中，前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/)。
-3. 在右上角，选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **Application credentials**。
-4. 选择对应的集成，输入 *Name*、OAuth *Client ID* 和 *Client Secret*。
+1. 从云服务提供商处获取 OAuth *Client ID*（客户端 ID）和 *Client Secret*（客户端密钥）。相关集成应该有针对此步骤的具体说明。
+2. 在 Home Assistant 中，前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+3. 在右上角，选择三个点的 [mdi:dots-vertical] 菜单，然后选择 **Application credentials**。
+4. 选择该集成，输入一个 *Name*（名称）以及您的 OAuth *Client ID* 和 *Client Secret*。
 5. 保存凭据。
 
     ![手动设置](/home-assistant/images/integrations/application_credentials/application-credential-setup.png)
 
-6. 然后，您可以前往 **Integrations** 并设置该集成。
+6. 然后您可以前往 **Integrations**（集成）页面并设置该集成。
 
 ## 删除应用凭据
 
-如果您想删除某个应用凭据（例如您已创建了新的凭据），请按以下步骤操作：
+要删除某个应用凭据（例如因为您创建了新的凭据），请按照以下步骤操作：
 
-1. 前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/)。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-    ![设备与服务溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
+    ![设备和服务的溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
 
-2. 在右上角，选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **Application credentials**。
-3. 在列表中选择该凭据，打开三点 `[mdi:dots-vertical]` 菜单，然后选择 **Delete**。
+2. 在右上角，选择三个点的 [mdi:dots-vertical] 菜单，然后选择 **Application credentials**。
+3. 从列表中选择该凭据，选择三个点的 [mdi:dots-vertical] 菜单，然后选择 **Delete**（删除）。
 
     ![应用凭据列表](/home-assistant/images/integrations/application_credentials/application-credential_delete.png)

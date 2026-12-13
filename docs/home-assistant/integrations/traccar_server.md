@@ -1,61 +1,71 @@
 ---
 title: Traccar Server
-description: 'Traccar 使用 GPS 进行追踪，并支持 1500 多种不同类型的设备。你可以使用 Traccar Server 集成与自己的 Traccar Server(https://www.traccar.org/server/) 通信，它也提供为 Home Assistant。'
 ha_release: 2024.2
+ha_domain: traccar_server
 ha_category:
-  - Car
-  - Presence detection
+  - Trackers
 ha_iot_class: Local Push
 ha_config_flow: true
-ha_domain: traccar_server
 ha_platforms:
   - binary_sensor
   - device_tracker
   - diagnostics
   - sensor
-ha_integration_type: integration
+description: Traccar Server 集成的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Traccar Server
 
-Traccar 使用 GPS 进行追踪，并支持 1500 多种不同类型的设备。你可以使用 Traccar Server 集成与自己的 [Traccar Server](https://www.traccar.org/server/) 通信，它也提供为 [Home Assistant 插件](https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_traccar)。
+Traccar 使用 GPS 进行追踪，支持超过 1500 种不同类型的设备。您可以使用 Traccar Server 集成与您自己的 [Traccar Server](https://www.traccar.org/server/) 通信，该服务器也可以作为 [Home Assistant 附加组件](https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_traccar)使用。
 
 :::tip
-如果你想查看如何在 Home Assistant 中使用 webhook 设置 Traccar Client，请参阅 [Traccar Client](/home-assistant/integrations/traccar/) 集成文档。
+正在寻找如何在 Home Assistant 中通过 webhook 设置 Traccar Client 的文档？请参阅 [Traccar Client](/home-assistant/integrations/traccar/) 集成文档。
+:::
 
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 Traccar Server integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=traccar_server)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=traccar_server) 按钮。
+
+- 搜索 **Traccar Server** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 事件
 
-Traccar Server 集成的选项允许你定义想要监听的事件列表。这些事件会作为 [events](/home-assistant/docs/configuration/events/) 发送到 Home Assistant。
+Traccar Server 集成的选项允许您定义想要监听的事件列表。这些事件将作为[事件](/home-assistant/docs/configuration/events/)发送到 Home Assistant。
 
-所有事件都会以 `traccar_` 作为前缀，后面跟上事件名称的 snake_case 形式。
+所有事件都会以 `traccar_` 为前缀，后跟事件名称的 snake_case 形式。
 例如：
 
-- `deviceMoving` 会在 Home Assistant 中触发为 `traccar_device_moving`。
-- `geofenceExit` 会在 Home Assistant 中触发为 `traccar_geofence_exit`。
-- `alarm` 会在 Home Assistant 中触发为 `traccar_alarm`。
+- `deviceMoving` 在 Home Assistant 中将作为 `traccar_device_moving` 触发。
+- `geofenceExit` 在 Home Assistant 中将作为 `traccar_geofence_exit` 触发。
+- `alarm` 在 Home Assistant 中将作为 `traccar_alarm` 触发。
 
-所有事件还会包含以下数据：
+所有事件还将包含以下数据：
 
-```yaml
-Device ID:
-  description: (`device_traccar_id`) This will be the device ID that the event is related to.
-Device name:
-  description: (`device_name`) This will be the name of the device that the event is related to.
-Type:
-  description: (`type`) This will be the type of the event.
-Server time:
-  description: (`serverTime`) This will be the time the event was received by the Traccar Server.
-Attributes:
-  description: (`attributes`) This will be a dictionary of attributes related to the event.
-```
+- **`Device ID`**：（`device_traccar_id`）这是事件所关联的设备 ID。
+- **`Device name`**：（`device_name`）这是事件所关联的设备名称。
+- **`Type`**：（`type`）这是事件的类型。
+- **`Server time`**：（`serverTime`）这是 Traccar Server 接收到事件的时间。
+- **`Attributes`**：（`attributes`）这是与事件相关的属性字典。
 
 <details>
-<summary>示例</summary>
-
+<summary>Example</summary>
 
 ```json
 {
@@ -69,252 +79,147 @@ Attributes:
 }
 ```
 
-
 </details>
 
 ## 设备
 
-Traccar Server 集成会为 Traccar Server 中已注册且至少有一次位置更新的每台设备创建对应设备。
+Traccar Server 集成会为 Traccar Server 中注册的每个至少有过一次位置更新的设备创建设备。
 
-这些设备在 Home Assistant 中会关联相应的[实体](#entities)，你可以在[自动化](/home-assistant/docs/automation)、[脚本](/home-assistant/docs/scripts)中使用它们，也可以将其显示在[仪表板](/home-assistant/dashboards)上。
+这些设备在 Home Assistant 中的表示将关联[实体（entity）](#entities)，您可以在[自动化](/home-assistant/docs/automation)、[脚本](/home-assistant/docs/script/)中使用它们，并在您的[仪表盘](/home-assistant/dashboards)上显示。
 
 ## 实体
 
-Traccar Server 集成会创建以下域中的实体：
+Traccar Server 集成将创建以下域的实体：
 
 - [Binary Sensor](/home-assistant/integrations/binary_sensor)
 - [Device Tracker](/home-assistant/integrations/device_tracker)
 - [Sensor](/home-assistant/integrations/sensor)
 
-更多细节请参阅下方各节。
+有关每个实体的更多详细信息，请参阅以下章节。
 
-### 二进制传感器 - 移动状态
+### Binary Sensor - Motion
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) 实体，用于显示 Traccar Server 上报的运动状态。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) 实体，以显示 Traccar Server 报告的运动状态。
 
-该实体默认处于禁用状态。
+此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server, followed by the term "Motion". If your device is named "Millennium Falcon", this will be "Millennium Falcon Motion".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `position_attributes_motion`.
-State:
-  description: This will be `Moving` if the Traccar Server reports that the device is moving, if not this will be `Stopped`.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟“Motion”。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Motion”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `position_attributes_motion`。
+- **`State`**：如果 Traccar Server 报告设备正在移动，则此状态为 `Moving`，否则为 `Stopped`。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
-### 二进制传感器 - 在线状态
+### Binary Sensor - Status
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) 实体，用于显示 Traccar Server 上报的在线状态。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) 实体，以显示 Traccar Server 报告的状态。
 
-该实体默认处于禁用状态。
+此实体默认禁用。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server followed by the term "Status". If your device is named "Millennium Falcon", this will be "Millennium Falcon Status".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `device_status`.
-State:
-  description: This will be `Online` if the Traccar Server reports that the device is online. This will be `Offline` if it reports it being offline, or `Unknown` if it is not sure.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟“Status”。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Status”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `device_status`。
+- **`State`**：如果 Traccar Server 报告设备在线，则此状态为 `Online`；如果报告设备离线，则为 `Offline`；如果不确定，则为 `Unknown`。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
-### 设备追踪器
+### Device Tracker
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [device tracker](/home-assistant/integrations/device_tracker) 实体。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [device tracker](/home-assistant/integrations/device_tracker) 实体。
 
-```yaml
-Name:
-  description: The name of the device tracker will be set to what you have named it in Traccar Server.
-Entity ID:
-  description: This will be a slugified version of the name of the device tracker.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server.
-State:
-  description: As a device tracker, the state will be `home` or `not_home`.
-```
+- **`Name`**：设备追踪器的名称将设置为您在 Traccar Server 中为其命名的名称。
+- **`Entity ID`**：这将是设备追踪器名称的 slug 化版本。
+- **`Unique ID`**：这将是设备追踪器在 Traccar Server 中的唯一 ID。
+- **`State`**：作为设备追踪器，其状态将为 `home` 或 `not_home`。
 
 <details>
-<summary>属性</summary>
+<summary>Attributes</summary>
 
+除了您可以在 Traccar Server 集成选项中定义的自定义属性之外，设备追踪器实体还将具有以下属性：
 
-除了你在 Traccar Server 集成选项中定义的自定义属性外，device tracker 实体还会包含以下属性：
-
-```yaml
-Category:
-  description: The category of the device in Traccar if defined.
-Traccar ID:
-  description: The ID of the device in Traccar.
-Tracker:
-  description: Just a string that says `traccar_server`.
-```
-
+- **`Category`**：设备在 Traccar 中的类别（如果已定义）。
+- **`Traccar ID`**：设备在 Traccar 中的 ID。
+- **`Tracker`**：只是一个值为 `traccar_server` 的字符串。
 
 </details>
 
-### 传感器 - 地址
+### Sensor - Address
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，用于显示 Traccar Server 上报的地址。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的地址。
 
-该实体默认处于禁用状态。
+此实体默认禁用。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server followed by Address. If your device is named "Millennium Falcon", this will be "Millennium Falcon Address".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `position_address`.
-State:
-  description: This will be the address reported by the Traccar Server, if geo detection is not configured this will be unknown`.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟 Address。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Address”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `position_address`。
+- **`State`**：这将是 Traccar Server 报告的地址，如果未配置地理检测，则此状态为 unknown`。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
-### 传感器 - 海拔
+### Sensor - Altitude
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，用于显示 Traccar Server 上报的海拔。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的海拔高度。
 
-该实体默认处于禁用状态。
+此实体默认禁用。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server followed by Altitude. If your device is named "Millennium Falcon", this will be "Millennium Falcon Altitude".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `position_altitude`.
-State:
-  description: This will be the altitude in meters. You can select a different unit in the entity options if you want.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟 Altitude。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Altitude”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `position_altitude`。
+- **`State`**：这将是以米为单位的海拔高度。如果需要，您可以在实体选项中选择其他单位。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
-### 传感器 - 电池
+### Sensor - Battery
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，用于显示 Traccar Server 上报的剩余电池百分比。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的剩余电池电量百分比。
 
-该实体默认处于禁用状态。
+此实体默认禁用。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server followed by Battery. If your device is named "Millennium Falcon", this will be "Millennium Falcon Battery".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `position_attributes.batteryLevel`.
-State:
-  description: This will be the battery percentage (level) as reported by the tracked device, if the device does not have a battery this will be unknown.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟 Battery。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Battery”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `position_attributes.batteryLevel`。
+- **`State`**：这将是被追踪设备报告的电池电量百分比（电量），如果设备没有电池，则此状态为 unknown。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
-### 传感器 - 地理围栏
+### Sensor - Geofence
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，用于显示 Traccar Server 上报的地理围栏。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的地理围栏。
 
-该实体默认处于禁用状态。
+此实体默认禁用。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server followed by Geofence. If your device is named "Millennium Falcon", this will be "Millennium Falcon Geofence".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `geofence_geofence`.
-State:
-  description: This will be geofence that the device is in, if you have overlapping geofences it will show the first one as reported by the Traccar Server.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟 Geofence。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Geofence”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `geofence_geofence`。
+- **`State`**：这将是设备所在的地理围栏，如果您有重叠的地理围栏，它将显示 Traccar Server 报告的第一个地理围栏。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
-### 传感器 - 速度
+### Sensor - Speed
 
-Traccar Server 集成会为 Traccar Server 中注册的每台设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，用于显示 Traccar Server 上报的速度。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的速度。
 
-该实体默认处于禁用状态。
+此实体默认禁用。
 
-```yaml
-Name:
-  description: The name of the sensor will be set to what you have named it in Traccar Server followed by Speed. If your device is named "Millennium Falcon", this will be "Millennium Falcon Speed".
-Entity ID:
-  description: This will be a slugified version of the name.
-Unique ID:
-  description: This will be the unique ID of the device tracker in Traccar Server followed by `position_speed`.
-State:
-  description: This will be the speed of the device in knots. You can select a different unit in the entity options if you want.
-```
+- **`Name`**：传感器的名称将设置为您在 Traccar Server 中为其命名的名称，后跟 Speed。如果您的设备名为“Millennium Falcon”，则此实体将命名为“Millennium Falcon Speed”。
+- **`Entity ID`**：这将是名称的 slug 化版本。
+- **`Unique ID`**：这将是设备在 Traccar Server 中的唯一 ID，后跟 `position_speed`。
+- **`State`**：这将是设备的速度，单位为节。如果需要，您可以在实体选项中选择其他单位。
 
-该实体没有任何属性。
+此实体没有任何属性。
 
 ## 示例
 
-所以，你已经设置好了集成，并且所有设备也都已同步进来。接下来能做什么？下面给出一些示例，展示如何利用 Traccar Server 集成提供的数据。
+您已经设置了集成，并且它已导入您的所有设备。接下来该做什么？以下是一些示例，展示了您可以使用 Traccar Server 集成提供的数据做些什么。
 
-### 自动化示例
+### 自动化
 
-本节提供一些自动化示例，帮助你快速开始使用 Traccar Server 集成。
+在本节中，您将找到一些示例自动化，帮助您开始使用 Traccar Server 集成。
 
-#### 设备进入地理围栏时执行操作
+#### 当设备进入地理围栏时执行某些操作
 
-这个示例可让你在设备“Millennium Falcon”进入指定地理围栏时执行某些操作。
+此自动化允许您在设备“Millennium Falcon”进入定义的地理围栏时执行某些操作。
 
-[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.home-assistant.io%2Fblueprints%2Fintegrations%2Ftraccar_server_device_enter_geofence.yaml)
+#### 当设备超速时执行某些操作
 
-<details>
-<summary>查看 YAML</summary>
-
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id: sensor.millennium_falcon_geofence
-    to: 'Tatooine'
-actions:
-  ...
-```
-
-
-</details>
-
-#### 设备超速时执行操作
-
-这个示例可让你在设备“Millennium Falcon”超过设定速度时执行某些操作。
-
-[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.home-assistant.io%2Fblueprints%2Fintegrations%2Ftraccar_server_device_speed_limit.yaml)
-
-<details>
-<summary>查看 YAML</summary>
-
-
-```yaml
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.millennium_falcon_speed
-    above: 1337
-actions:
-  ...
-```
-
-如果你想在通知中包含速度，可以使用 `{{ trigger.to_state.state }}` 模板。
-
-部分示例：
-
-```yaml
-triggers:
-  ...
-actions:
-  - action: notify.notify
-    data:
-      message: "The current speed of the Millennium falcon is {{ trigger.to_state.state }}!"
-```
-
-
-</details>
+此自动化允许您在设备“Millennium Falcon”超过定义的速度时执行某些操作。

@@ -1,51 +1,86 @@
 ---
+type: card
 title: 图片元素卡片
-description: '图片元素卡片是最通用的卡片类型之一。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+sidebar_label: 图片元素
+description: 图片元素卡片是最通用的卡片类型之一。此类卡片允许你基于坐标在图片上放置图标、文本甚至按钮！ 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /dashboards/actions/
+  - title: 卡片动作
+  - docs: /integrations/frontend/
+  - title: 主题
+  - docs: /dashboards/cards/
+  - title: 仪表盘卡片
 ---
+
 # 图片元素卡片
 
 图片元素卡片是最通用的卡片类型之一。
 
 <p class='img'>
-  <img src='/home-assistant/images/dashboards/picture_elements.gif' alt='由图片元素驱动的功能性地板图'>
-  由图片元素驱动的功能性地板图。
+  <img src='/home-assistant/images/dashboards/picture_elements.gif' alt='一个由图片元素驱动的可交互平面图'>
+  一个由图片元素驱动的可交互平面图。
 </p>
 
-该卡片允许您根据坐标在图片上定位图标、文本甚至按钮。可以把它理解为一个几乎不受限制的 [picture-glance](/home-assistant/dashboards/picture-glance/) 卡片，非常适合做平面图。
+此类卡片允许你基于坐标在图片上放置图标、文本甚至按钮。想象一下平面图，想象一下没有限制的[图片概览](/home-assistant/dashboards/picture-glance/)！
 
-要将卡片添加到您的用户界面：
+## 将 图片元素卡片 添加到仪表盘
 
-1. 在屏幕右上角，选择编辑按钮 `[mdi:edit]`。
-   - 如果这是您第一次编辑仪表盘，会出现 **编辑仪表盘** 对话框。
-     - 通过编辑仪表盘，您将接管该仪表盘的控制权。
+1. 在屏幕右上角，选择编辑 [mdi:edit] 按钮。
+   - 如果这是您第一次编辑仪表盘，将会出现 **编辑仪表盘** 对话框。
+     - 通过编辑仪表盘，您将接管此仪表盘的控制权。
      - 这意味着当新的仪表盘元素可用时，它将不再自动更新。
-     - 一旦您接管了控制权，您无法让这个特定的仪表盘恢复自动更新。但是，您可以创建一个新的默认仪表盘。
-     - 要继续，在对话框中选择三个点 `[mdi:dots-vertical]` 菜单，然后选择 **接管控制**。
-2. [添加卡片并自定义动作和功能](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。
+     - 一旦您接管了控制权，就无法让此特定仪表盘恢复自动更新。不过，您可以创建一个新的默认仪表盘。
+     - 要继续，请在对话框中选择三个点 [mdi:dots-vertical] 菜单，然后选择 **接管控制**。
+2. 在您的仪表盘中[添加卡片并自定义动作和功能](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。
+
+## 在卡片编辑器中定位元素
+
+在卡片配置对话框的预览中，你可以直接在图片上移动元素，而无需输入它们的位置：
+
+- 要打开某个元素的设置，请选中它。选中的元素会显示轮廓。
+- 要移动元素，请拖动它。覆盖图片一半以上面积的元素（例如平面图叠加层）只能先选中才能拖动。这样可以避免意外移动它们。
+- 要将选中的元素移动到特定位置，请在图片上点选该位置。
+
+移动时，元素的中心点会保持在图片上。**样式**中的位置会以百分比更新，并四舍五入到一位小数：
+
+- 如果元素使用 `right` 或 `bottom` 从图片的右侧或底部边缘定位，则会更新这些值。这在从右到左书写的语言的仪表盘中很常见。
+- 否则，会更新 `left` 和 `top` 值。新元素也使用 `left` 和 `top`。
+
+如果元素的样式符合以下情况，则无法在预览中移动它：
+
+- 同时设置了 `left` 和 `right`，或同时设置了 `top` 和 `bottom`
+- 使用了 `inset`
+- 其 `left`、`right`、`top` 或 `bottom` 值不是百分比，例如 `20px` 或 `calc()` 值
+- 使用了 `absolute` 以外的 `position`
+
+其他样式属性，例如 `font-size: 20px` 或 `color`，不会影响你移动元素。
+
+你同样无法在预览中移动[条件元素](#conditional-element)。要移动其中的元素，请在 YAML 中修改它们的样式。
 
 ## YAML 配置
 
-当您使用 YAML 模式或只是偏好使用 UI 代码编辑器中的 YAML 时，可以使用以下 YAML 选项。
+当你使用 YAML 模式，或只是喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
+```yaml
 type:
   required: true
   description: "`picture-elements`"
   type: string
 image:
   required: true
-  description: 图片的 URL。<br/>要使用本地托管的图片，请参阅 [托管](/home-assistant/integrations/http#hosting-files)，或使用 Media 内容的 `media-source://` URL。
+  description: 图片的 URL。<br/>要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
   type: string
 image_entity:
   required: false
-  description: 要显示的图片或人物实体。
+  description: 要显示的图像或人员实体。
   type: string
 camera_image:
   required: false
-  description: 摄像头实体。
+  description: 一个摄像头实体。
   type: string
 camera_view:
   required: false
-  description: '如果启用了 `stream`，`live` 将显示实时视图。'
+  description: '"live" 将在启用 `stream` 时显示实时视图。'
   default: auto
   type: string
 elements:
@@ -58,40 +93,42 @@ title:
   type: string
 state_filter:
   required: false
-  description: '[基于状态的 CSS 过滤器](#how-to-use-state_filter)'
+  description: '[基于状态的 CSS 滤镜](#how-to-use-state_filter)'
   type: map
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。关于主题的更多信息，请参阅 [前端文档](/home-assistant/integrations/frontend/)。
+  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 dark_mode_image:
   required: false
-  description: 当深色模式激活且未设置状态图片时使用此图片。<br/>要使用本地托管的图片，请参阅 [托管](/home-assistant/integrations/http#hosting-files)，或使用 Media 内容的 `media-source://` URL。
+  description: 当深色模式启用且未设置状态图像时使用此图片。<br/>要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
   type: string
 dark_mode_filter:
   required: false
-  description: "当深色模式激活时使用此 CSS 过滤器。"
+  description: "当深色模式启用时使用此 CSS 滤镜。"
   type: string
+```
 
 ## 元素
 
-元素是覆盖在图片上的活动组件（图标、徽章、按钮、文本等）。
+元素是叠加在图片上的活动组件（图标、徽章、按钮、文本等）。
 
-有几种不同的元素类型可以添加到图片元素卡片中：
+可以向图片元素卡片添加多种不同的元素类型：
 
-- [状态徽章](#状态徽章)
-- [状态图标](#状态图标)
-- [状态标签](#状态标签)
-- [执行动作按钮](#perform-actions-button)
+- [状态徽章](#state-badge)
+- [状态图标](#state-icon)
+- [状态标签](#state-label)
+- [执行操作按钮](#perform-action-button)
 - [图标](#icon-element)
-- [图片](#image-element)
+- [图像](#image-element)
 - [条件](#conditional-element)
 - [自定义](#custom-elements)
 
 ### 状态徽章
 
-此元素创建一个代表实体状态的徽章。
+此元素会创建一个表示实体状态的徽章。
 
+```yaml
 type:
   required: true
   description: "`state-badge`"
@@ -102,34 +139,36 @@ entity:
   type: string
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: map
   default: "position: absolute, transform: translate(-50%, -50%)"
 name:
   required: false
-  description: 显示在状态徽章下方的可选替代名称。如果未提供，默认为实体名称。设置为 null 以隐藏。
+  description: 显示在状态徽章下方的可选替代名称。如果未提供，则默认为实体名称。设置为 null 可隐藏。
   type: string
 title:
   required: false
-  description: 状态徽章的提示文本。如果未提供，默认为实体名称。设置为 null 以隐藏。
+  description: 状态徽章的工具提示。如果未提供，则默认为实体名称。设置为 null 可隐藏。
   type: string
 tap_action:
   required: false
-  description: 卡片点击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#tap-actions)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 卡片长按时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#hold-actions)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 卡片双击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#double-tap-actions)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
+```
 
 ### 状态图标
 
-此元素使用图标表示实体状态。
+此元素使用图标来表示实体状态。
 
+```yaml
 type:
   required: true
   description: "`state-icon`"
@@ -144,7 +183,7 @@ icon:
   type: string
 title:
   required: false
-  description: 图标提示文本。设置为 null 以隐藏。
+  description: 图标的工具提示。设置为 null 可隐藏。
   type: string
 state_color:
   required: false
@@ -153,26 +192,28 @@ state_color:
   default: true
 tap_action:
   required: false
-  description: 卡片点击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#tap-actions)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 卡片长按时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#hold-actions)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 卡片双击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#double-tap-actions)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: string
   default: "position: absolute, transform: translate(-50%, -50%)"
+```
 
 ### 状态标签
 
-此元素通过文本表示实体状态。
+此元素通过文本表示实体的状态。
 
+```yaml
 type:
   required: true
   description: "`state-label`"
@@ -183,42 +224,44 @@ entity:
   type: string
 attribute:
   required: false
-  description: 如果存在，将显示相应的属性，而不是实体的状态。
+  description: 如果指定，将显示对应的属性，而不是实体的状态。
   type: string
 prefix:
   required: false
-  description: 实体状态前的文本。
+  description: 实体状态之前的文本。
   type: string
 suffix:
   required: false
-  description: 实体状态后的文本。
+  description: 实体状态之后的文本。
   type: string
 title:
   required: false
-  description: 标签提示文本。设置为 null 以隐藏。
+  description: 标签的工具提示。设置为 null 可隐藏。
   type: string
 tap_action:
   required: false
-  description: 卡片点击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#tap-actions)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 卡片长按时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#hold-actions)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 卡片双击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#double-tap-actions)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: string
   default: "position: absolute, transform: translate(-50%, -50%)"
+```
 
-### 执行动作按钮
+### 执行操作按钮
 
-此元素创建一个按钮（带有任意文本），可用于执行动作。
+此元素会创建一个按钮（可包含任意文本），可用于执行操作。
 
+```yaml
 type:
   required: true
   description: "`action-button`"
@@ -233,33 +276,35 @@ action:
   type: string
 target:
   required: false
-  description: 动作的目标。
+  description: 用于该操作的目标。
   type: map
 data:
   required: false
-  description: 动作的数据。
+  description: 用于该操作的数据。
   type: map
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: string
   default: "position: absolute, transform: translate(-50%, -50%)"
+```
 
 ### 图标元素
 
-此元素创建一个不与实体状态关联的静态图标。
+此元素会创建一个静态图标，它不与任何实体的状态关联。
 
+```yaml
 type:
   required: true
   description: "`icon`"
   type: string
 icon:
   required: true
-  description: "要显示的图标（例如，`mdi:home`）。"
+  description: "要显示的图标，例如 `mdi:home`。"
   type: string
 title:
   required: false
-  description: 图标提示文本。设置为 null 以隐藏。
+  description: 图标的工具提示。设置为 null 可隐藏。
   type: string
 entity:
   required: false
@@ -267,97 +312,101 @@ entity:
   type: string
 tap_action:
   required: false
-  description: 卡片点击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#tap-actions)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 卡片长按时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#hold-actions)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 卡片双击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#double-tap-actions)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: string
   default: "position: absolute, transform: translate(-50%, -50%)"
+```
 
-### 图片元素
+### 图像元素
 
-这会创建一个覆盖在背景图片上的图片元素。
+此元素会创建一个叠加在背景图片之上的图像元素。
 
+```yaml
 type:
   required: true
   description: "`image`"
   type: string
 entity:
   required: false
-  description: "用于 `state_image` 和 `state_filter` 以及动作目标的实体。"
+  description: "用于 `state_image` 和 `state_filter` 的实体，同时也是动作的目标。"
   type: string
 title:
   required: false
-  description: 图片提示文本。设置为 null 以隐藏。
+  description: 图像的工具提示。设置为 null 可隐藏。
   type: string
 tap_action:
   required: false
-  description: 卡片点击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#tap-actions)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 卡片长按时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#hold-actions)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 卡片双击时执行的动作。请参阅 [动作文档](/home-assistant/dashboards/actions/#double-tap-actions)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 image:
   required: false
-  description: 要显示的图片。<br/>要使用本地托管的图片，请参阅 [托管](/home-assistant/integrations/http#hosting-files)，或使用 Media 内容的 `media-source://` URL。
+  description: 要显示的图像。<br/>要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
   type: string
 camera_image:
   required: false
-  description: 摄像头实体。
+  description: 一个摄像头实体。
   type: string
 camera_view:
   required: false
-  description: '如果启用了 `stream`，`live` 将显示实时视图。'
+  description: '"live" 将在启用 `stream` 时显示实时视图。'
   default: auto
   type: string
 state_image:
   required: false
-  description: '[基于状态的图片](#how-to-use-state_image)'
+  description: '[基于状态的图像](#how-to-use-state_image)'
   type: map
 filter:
   required: false
-  description: "默认：当实体状态为 `off` 时为 `grayscale(100%)`。设置为 `none` 以移除此设置。"
+  description: "默认值：当实体状态为 `off` 时为 `grayscale(100%)`。设置为 `none` 可移除此效果。"
   type: string
 state_filter:
   required: false
-  description: '[基于状态的 CSS 过滤器](#how-to-use-state_filter)'
+  description: '[基于状态的 CSS 滤镜](#how-to-use-state_filter)'
   type: map
 aspect_ratio:
   required: false
-  description: '强制图片高度为宽度的比例。有效格式：高度百分比值（`23%`）或用冒号或"x"分隔符表示的比例（`16:9` 或 `16x9`）。对于比例，可以省略第二个元素，默认为"1"（`1.78` 等于 `1.78:1`）。'
+  description: '强制图像的高度为宽度的一个比例。有效格式：高度百分比值（`23%`）或用冒号或"x"分隔的比例（`16:9` 或 `16x9`）。对于比例，第二个元素可以省略，默认为"1"（`1.78` 等于 `1.78:1`）。'
   type: string
   default: "50%"
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: string
   default: "position: absolute, transform: translate(-50%, -50%)"
+```
 
 ### 条件元素
 
-与条件卡片类似，此元素允许您根据实体状态显示其子元素。
+与条件卡片非常相似，此元素允许你根据实体状态显示其子元素。
 
+```yaml
 type:
   required: true
   description: "`conditional`"
   type: string
 conditions:
   required: true
-  description: 实体 ID 和匹配状态的列表。
+  description: 实体 ID 及其匹配状态的列表。
   type: list
   keys:
     entity:
@@ -374,39 +423,44 @@ conditions:
       type: string
 elements:
   required: true
-  description: 当条件满足时显示的一个或多个 [列出的类型](#elements) 元素。请参阅下面的示例。
+  description: 当条件满足时要显示的一个或多个[所列类型](#elements)的元素。示例见下文。
   type: list
+```
 
 ### 自定义元素
 
-创建和引用自定义元素的过程与自定义卡片相同。请参阅[开发者文档](https://developers.home-assistant.io/docs/frontend/custom-ui/custom-cards)了解更多信息。
+创建和引用自定义元素的过程与自定义卡片相同。
+更多信息请参阅[开发者文档](https://contributors.home-assistant.io/frontend/custom-ui/card/)。
 
+```yaml
 type:
   required: true
-  description: '带有 `custom:` 前缀的卡片名称（例如，`custom:my-custom-card`）。'
+  description: '带有 `custom:` 前缀的卡片名称，例如 `custom:my-custom-card`。'
   type: string
 style:
   required: true
-  description: '[使用 CSS 定位和样式化元素](#how-to-use-the-style-object)。'
+  description: '[使用 CSS 定位和设置元素样式](#how-to-use-the-style-object)。'
   type: string
   default: "position: absolute, transform: translate(-50%, -50%)"
+```
 
-## 元素属性说明
+## 关于元素属性的说明
 
-### 如何使用样式对象
+### 如何使用 style 对象
 
-使用 [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) 定位和样式化您的元素。也可以使用更多/其他键。请注意，大多数元素的默认样式包括 [translate](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/translate)(-50%, -50%)，这意味着您提供的坐标将设置元素中心的位置。使用 `transform: none` 禁用此行为。
+使用 [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) 定位和设置元素样式。也可以使用更多/其他键。
+请注意，大多数元素的默认样式包含 [translate](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/translate)(-50%, -50%)，这意味着你提供的坐标将设置元素中心点的位置。使用 `transform: none` 可禁用此行为。
 
 ```yaml
 style:
-  # 元素的定位
+  # Positioning of the element
   left: 50%
   top: 50%
 ```
 
 ### 如何使用 state_image
 
-根据实体的状态指定要显示的不同图片（支持本地、网页或 `media-source://` URL）：
+根据实体的状态指定要显示的不同图像（支持本地、Web 或 `media-source://` URL）：
 
 ```yaml
 state_image:
@@ -417,7 +471,7 @@ state_image:
 
 ### 如何使用 state_filter
 
-指定不同的 [CSS 过滤器](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)。
+指定不同的 [CSS 滤镜](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
 
 ```yaml
 state_filter:
@@ -427,7 +481,7 @@ state_filter:
 
 ### 如何使用点击并按住
 
-如果指定了 `hold_action` 选项，当实体被点击并按住半秒或更长时间时，将执行该动作。
+如果指定了 `hold_action` 选项，则在点击并按住实体半秒或更长时间时执行该动作。
 
 ```yaml
 tap_action:
@@ -481,7 +535,7 @@ elements:
       left: 60%
     action: homeassistant.turn_off
     target:
-      entity_id: group.all_lights
+      entity_id: light.home_lights
   - type: icon
     icon: mdi:home
     tap_action:
@@ -492,13 +546,13 @@ elements:
       left: 10%
 ```
 
-### 图片示例
+### 图像示例
 
 ```yaml
 type: picture-elements
 image: /local/floorplan.png
 elements:
-  # state_image & state_filter - 点击切换
+  # state_image & state_filter - toggle on click
   - type: image
     entity: light.living_room
     tap_action:
@@ -513,7 +567,7 @@ elements:
       top: 25%
       left: 75%
       width: 15%
-  # 摄像头，红色边框，圆角矩形 - 点击显示更多信息
+  # Camera, red border, rounded-rectangle - show more-info on click
   - type: image
     entity: camera.driveway_camera
     camera_image: camera.driveway_camera
@@ -523,7 +577,7 @@ elements:
       width: 10%
       border: 2px solid red
       border-radius: 10%
-  # 单张图片，state_filter - 点击执行动作
+  # Single image, state_filter - perform action on click
   - type: image
     entity: media_player.living_room
     tap_action:
@@ -547,7 +601,7 @@ elements:
 type: picture-elements
 image: /local/House.png
 elements:
-  # 当爸爸不在家而女儿在家时，有条件地显示电视关闭按钮快捷方式
+  # conditionally show TV off button shortcut when dad's away and daughter is home
   - type: conditional
     conditions:
       - entity: sensor.presence_daughter

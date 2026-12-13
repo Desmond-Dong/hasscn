@@ -1,85 +1,97 @@
 ---
 title: eGauge
-description: 'eGauge 集成用于与 eGauge 能源监测器(https://www.egauge.net)集成。eGauge 为住宅和商业应用提供能源监测器。它们通常与太阳能装置一起使用。eGauge 集成可以将 eGauge 设备的传感器读数公开到 Home Assistant 中。'
 ha_release: 2026.1
-ha_category:
-  - Energy
-ha_quality_scale: bronze
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@neggert'
 ha_domain: egauge
-ha_integration_type: device
 related:
   - url: https://www.egauge.net/
-    title: eGauge Home
+  - title: eGauge 主页
+ha_integration_type: device
+ha_category:
+  - Meters & monitoring
+ha_iot_class: Local Polling
+ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @neggert
 ha_platforms:
   - sensor
-ha_config_flow: true
+description: eGauge 能源监测器 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # eGauge
 
-**eGauge** 集成用于与 [eGauge 能源监测器](https://www.egauge.net)集成。eGauge 为住宅和商业应用提供能源监测器。它们通常与太阳能装置一起使用。eGauge 集成可以将 eGauge 设备的传感器读数公开到 Home Assistant 中，包括与能源仪表板配合使用的电能表。
+**eGauge** 集成 集成用于与 [eGauge 能源监测器](https://www.egauge.net) 集成。eGauge 为住宅和商业应用提供能源监测器，通常与太阳能装置配合使用。eGauge 集成可以将 eGauge 设备的传感器读数接入 Home Assistant，包括可与能源仪表盘配合使用的电表。
 
 ## 支持的设备
 
-此集成支持所有运行固件版本 4.2 或更高版本的 eGauge 能源监测器。有关如何检查和升级 eGauge 设备固件的说明，请参阅 [eGauge 知识库](https://kb.egauge.net/configuration/how-to-check-and-upgrade-firmware)。
+此集成支持所有运行 4.2 或更新固件版本的 eGauge 能源监测器。有关如何检查和升级 eGauge 设备固件的说明，请参阅 [eGauge 知识库](https://kb.egauge.net/configuration/how-to-check-and-upgrade-firmware)。
 
 ## 前提条件
 
 ### 为 Home Assistant 创建只读用户账户
 
-此设置是可选的，但建议作为安全最佳实践。
+此设置是可选的，但作为安全最佳实践推荐执行。
 
-1. 转到您的 eGauge 网络仪表板。
-2. 选择 **设置**，然后选择 **访问控制**。
-3. 添加一个新用户，权限设置为 **允许查看所有数据和设置**。
-4. 选择 **保存**。
-5. 选择 **更改密码** 为新账户创建密码。
+1. 进入 eGauge 的网页仪表盘。
+2. 选择 **Settings**（设置），然后选择 **Access Control**（访问控制）。
+3. 添加一个新用户，权限设置为 **Allowed to view all data and settings**（允许查看所有数据和设置）。
+4. 选择 **Save**（保存）。
+5. 选择 **Change Password**（更改密码）为新账户创建密码。
 
 ### 配置 eGauge 寄存器
 
-此设置是可选的，但与能源仪表板集成时需要。
+此设置是可选的，但若要与能源仪表盘集成则必须执行。
 
-虽然 eGauge 电表通常配置为测量净用量，但 Home Assistant 需要单独的传感器来计算消耗和发电。本节描述如何配置您的 eGauge 以便为常见装置生成这些测量值。
+虽然 eGauge 电表通常配置为测量净用电量，但 Home Assistant 需要单独的传感器来分别测量消耗和产生的电能。本节介绍如何针对常见安装方式配置 eGauge 以产生这些测量数据。
 
-请查阅 [eGauge 配置指南](https://www.egauge.net/media/support/docs/config-guide.pdf) 或询问您的安装商以确定您的装置类型。首先，按照指南中的基本配置说明操作。然后，您需要创建 `grid_in` 和 `grid_out` 寄存器以供 Home Assistant 使用。请注意，您可以随意命名这些寄存器；您将在能源仪表板配置屏幕中选择它们。
+请查阅 [eGauge 配置指南](https://www.egauge.net/media/support/docs/config-guide.pdf) 或咨询您的安装人员，以确定您使用的是哪种安装类型。首先，按照指南中的基本配置说明操作。然后，您需要创建 `grid_in` 和 `grid_out` 寄存器供 Home Assistant 使用。请注意，您可以随意命名这些寄存器；您将在能源仪表盘的配置界面中选择它们。
 
-#### 分相回馈
+#### 分相反向馈电（Split-phase back-fed）
 
-在此装置中，太阳能逆变器连接到您的配电盘。
+在这种安装方式中，太阳能逆变器接入您的配电盘。
 
 - `grid_in  = [= ] [Power (W)] max(0, $"grid")`
 - `grid_out = [= ] [Power (W)] max(0, -$"grid")`
 
-#### 直馈
+#### 直接馈电（Direct-feed）
 
-在此装置中，太阳能逆变器直接馈入电网。
+在这种安装方式中，太阳能逆变器直接馈入电网。
 
 - `grid_in = [= ] [Power (W)] max(0, $"grid"-$"solar")`
 - `grid_out = [= ] [Power (W)] max(0, $"solar"-$"grid")`
 
-#### 其他装置
+#### 其他安装方式
 
-有关其他装置类型的前提条件，请查阅 [eGauge 配置指南](https://www.egauge.net/media/support/docs/config-guide.pdf)。
+有关其他安装类型的前提条件，请查阅 [eGauge 配置指南](https://www.egauge.net/media/support/docs/config-guide.pdf)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 eGauge device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-    description: "您 eGauge 设备的主机名或 IP 地址。"
-Username:
-    description: "Home Assistant 用于访问您的 eGauge 设备的用户名。此用户必须有查看数据和设置的权限。"
-Password:
-    description: "配置用户的密码。"
-Uses an SSL certificate:
-    description: "使用 SSL 与 eGauge 设备建立安全连接。如果您不确定，请保持开启。"
-Verify SSL certificate:
-    description: "验证 eGauge 设备的 SSL 证书是否由受信任的证书颁发机构签名。默认情况下，eGauge 设备使用自签名证书，因此除非您已将自定义证书上传到您的 eGauge，否则请保持关闭。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=egauge)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=egauge) 按钮。
+
+- 搜索 **eGauge** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：eGauge 设备的主机名或 IP 地址。
+- **`Username`**：Home Assistant 用于访问 eGauge 设备的用户名。该用户必须具有查看数据和设置的权限。
+- **`Password`**：所配置用户的密码。
+- **`Uses an SSL certificate`**：使用 SSL 与 eGauge 设备建立安全连接。如果不确定，请保持开启。
+- **`Verify SSL certificate`**：验证 eGauge 设备的 SSL 证书是否由受信任的证书颁发机构签名。默认情况下，eGauge 设备使用自签名证书，因此除非您已向 eGauge 上传了自定义证书，否则请保持关闭。
 
 ## 支持的功能
 
@@ -87,9 +99,9 @@ Verify SSL certificate:
 
 ### 传感器
 
-- **功率和能量**：eGauge 上的每个功率寄存器将显示为两个 Home Assistant 传感器：一个报告当前功率，另一个报告累计总能量使用量。
-- **电压**：eGauge 上的每个电压寄存器将显示为报告电压（伏特 V）的 Home Assistant 传感器。
-**电流**：eGauge 上的每个电流寄存器将显示为报告电流（安培 A）的 Home Assistant 传感器。
+- **功率和电能**：eGauge 上的每个功率寄存器都会显示为两个 Home Assistant 传感器：一个报告当前功率，另一个报告累计总用电量。
+- **电压**：eGauge 上的每个电压寄存器都会显示为一个 Home Assistant 传感器，以伏特（V）为单位报告电压。
+**电流**：eGauge 上的每个电流寄存器都会显示为一个 Home Assistant 传感器，以安培（A）为单位报告电流。
 
 ### 数据更新
 
@@ -97,39 +109,49 @@ Verify SSL certificate:
 
 ## 已知限制
 
-- 该集成目前仅支持一部分寄存器类型。有关支持的类型列表，请参阅[传感器](#sensors)。
-- 该集成目前是只读的，无法修改 eGauge 设备上的设置。
+- 此集成目前仅支持部分寄存器类型。支持的类型列表请参阅[传感器](#sensors)。
+- 此集成目前为只读，无法修改 eGauge 设备上的设置。
 
 ## 故障排除
 
 ### 无法设置设备
 
-#### 症状："无法连接"
+#### 症状："Failed to connect"（连接失败）
 
-尝试设置集成时，表单显示消息"无法连接"。
+尝试设置集成时，表单显示 "Failed to connect" 消息。
 
-##### 解决方案
+##### 解决方法
 
-这意味着 Home Assistant 无法在配置的主机上找到 eGauge 设备。仔细检查主机名或 IP 地址，并确保可以从您的 Home Assistant 服务器访问它。您还可以检查确保验证 SSL 证书已关闭，或者 eGauge 已配置为由 Home Assistant 服务器信任的证书颁发机构签名的自定义证书。
+这意味着 Home Assistant 无法在所配置的主机上找到 eGauge 设备。请仔细检查主机名或 IP 地址，并确保可以从您的 Home Assistant 服务器访问它。您还可以检查“Verify SSL certificate”（验证 SSL 证书）是否已关闭，或者 eGauge 是否已配置为由 Home Assistant 服务器信任的证书颁发机构签名的自定义证书。
 
-#### 症状："身份验证无效"
+#### 症状："Invalid authentication"（身份验证无效）
 
-尝试设置集成时，表单显示消息"身份验证无效"。
+尝试设置集成时，表单显示 "Invalid authentication" 消息。
 
-##### 解决方案
+##### 解决方法
 
-这意味着 Home Assistant 使用提供的用户名和密码进行身份验证失败。仔细检查提供的凭据是否正确，以及配置的用户是否有查看数据和设置的权限。
+这意味着 Home Assistant 使用提供的用户名和密码进行身份验证失败。请仔细检查所提供的凭据是否正确，以及所配置的用户是否具有查看数据和设置的权限。
 
-### 传感器值异常
+### 传感器数值异常
 
-检查您的 eGauge 寄存器是否为您的装置正确配置。
+请检查您的 eGauge 寄存器是否已针对您的安装方式正确配置。
 
 ## 移除集成
 
-此集成遵循标准集成移除流程。
+此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

@@ -1,33 +1,28 @@
 ---
 title: Joaoapps Join
-description: 'Joaoapps Join 集成公开了来自 Join(https://joaoapps.com/join) 的操作。在 Home Assistant 中，Joaoapps Join 的功能分为两个部分：Join 集成，以及 Joaoapps Join 通知平台。'
-ha_category:
-  - Hub
-  - Notifications
-ha_iot_class: Cloud Push
 ha_release: 0.24
 ha_domain: joaoapps_join
-ha_platforms:
-  - notify
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Push notifications
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+ha_platforms:
+  - notify
+description: 关于如何在 Home Assistant 中集成 Joaoapps Join 服务的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Joaoapps Join
 
-**Joaoapps Join** 集成公开了来自 [Join](https://joaoapps.com/join) 的操作。在 Home Assistant 中，Joaoapps Join 的功能分为两个部分：Join 集成，以及 Joaoapps Join 通知平台。通知平台允许您向 Joaoapps Join 设备发送消息，而集成则让您访问 Joaoapps Join 提供的其他特殊功能。如有疑问，可以参考其所基于的 [API 文档](https://joaoapps.com/join/api/)。
+**Joaoapps Join** 集成 集成提供了 [Join](https://joaoapps.com/join) 的动作。在 Home Assistant 中，Joaoapps Join 的功能分为两个部分：Join 集成和 Joaoapps Join 通知平台。通知平台用于向 Joaoapps Join 设备发送消息，而集成则用于访问 Joaoapps Join 提供的其他特殊功能。如有疑问，可以参考其基于的 [API 文档](https://joaoapps.com/join/api/)。
 
-在 "`configuration.yaml`" 文件中，您需要提供 API 密钥，以及目标设备的设备 ID 或名称。您可以在[这里](https://joinjoaomgcd.appspot.com/)找到您的设备 ID 和 API 密钥。
+在 `configuration.yaml` 文件中，您需要提供目标设备的 API 密钥和设备 ID 或名称。您可以在[这里](https://joinjoaomgcd.appspot.com/)找到您的设备 ID 和 API 密钥。
 
-要进行设置，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要进行设置，请将以下信息添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 notify:
   - platform: joaoapps_join
     api_key: YOUR_API_KEY
@@ -47,11 +42,11 @@ api_key:
   required: true
   type: string
 device_id:
-  description: 您的设备或组的 ID。
+  description: 您的设备或分组的 ID。
   required: false
   type: string
 device_ids:
-  description: 以逗号分隔的设备 ID 或组列表。
+  description: 以逗号分隔的设备 ID 或分组列表。
   required: false
   type: string
 device_names:
@@ -59,15 +54,15 @@ device_names:
   required: false
   type: string
 name:
-  description: name 参数是可选的，但如果您想使用多个通知平台，则需要提供。该平台将公开为 `notify.<name>` 操作。如果未提供，名称默认为 `notify`。更多信息请参阅 [Notifications 集成](/home-assistant/integrations/notify)。
+  description: name 参数是可选的，但如果您想使用多个通知平台，则需要提供它。该平台将作为 `notify.<name>` 动作呈现。如果未提供，名称将默认为 `notify`。详情请参阅[通知集成](/home-assistant/integrations/notify)。
   required: false
   type: string
 ```
 
-只使用 `device_id`、`device_ids` 或 `device_names` 其中之一，它将决定通知接收者。
+只能使用 `device_id`、`device_ids` 或 `device_names` 中的一个，这将决定通知的接收者。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 notify:
   - platform: joaoapps_join
     api_key: YOUR_API_KEY
@@ -79,7 +74,7 @@ notify:
     name: NAME2
 ```
 
-通知操作有多个可选参数：`icon`、`smallicon`、`image`、`sound`、`url`、`notification_id`、`category`、`tts`、`tts_language` 和 `vibration`。
+通知动作有多个可选参数：`icon`、`smallicon`、`image`、`sound`、`url`、`notification_id`、`category`、`tts`、`tts_language` 和 `vibration`。
 您可以像这样使用它们：
 
 ```yaml
@@ -103,9 +98,9 @@ data:
     Sleep:
 ```
 
-`joaoapps_join` 集成公开的操作可与下述操作数据一起使用：
+`joaoapps_join` 集成中提供的动作可以与下述动作数据一起使用：
 
-| Action                       | Data                                                               |
+| 动作                         | 数据                                                               |
 | ---------------------------- | ------------------------------------------------------------------ |
 | joaoapps_join/ring           |                                                                    |
 | joaoapps_join/send_sms       | `{"number":"5553334444", "message":"Hello!"}`                      |

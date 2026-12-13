@@ -1,18 +1,17 @@
 ---
-title: 实体集成平台选项
-description: '这些选项正在逐步淘汰，仅适用于单平台集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 实体（entity）集成平台选项
+description: 通过 configuration.yaml 为任何集成配置共享的实体选项，例如轮询间隔。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 实体集成平台选项
 
 :::important
-这些选项正在逐步淘汰，仅适用于单平台集成。
+这些选项正在被逐步淘汰，仅适用于单一平台的集成。
 :::
 
-某些集成或平台（那些基于[实体](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/helpers/entities.py)类的）允许设置各种额外选项。
+一些集成或平台（基于 [entity](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/helpers/entity.py) 类的那些）允许设置各种额外的选项。
 
 ## 实体命名空间
 
-通过设置实体命名空间，所有实体都将带有该命名空间前缀。这样，`light.bathroom` 可以变为 `light.holiday_house_bathroom`。
+通过设置实体命名空间（entity namespace），所有实体都会以该命名空间作为前缀。这样，`light.bathroom` 可以变成 `light.holiday_house_bathroom`。
 
 ```yaml
 # Example configuration.yaml entry
@@ -23,7 +22,7 @@ light:
 
 ## 扫描间隔
 
-需要轮询的平台将按照主集成指定的间隔进行轮询。例如，灯光将每 30 秒检查一次状态变化。可以通过指定 `scan_interval` 配置键来覆盖任何被轮询平台的扫描间隔。在下面的示例中，我们设置了 `your_lights` 平台，但告诉 Home Assistant 每 10 秒轮询一次设备，而不是默认的 30 秒。
+需要轮询的平台将按照主集成指定的间隔进行轮询。例如，灯会每 30 秒检查一次状态是否发生变化。对于任何被轮询的平台，都可以通过指定 `scan_interval` 配置键来覆盖此扫描间隔。在下面的示例中，我们设置了 `your_lights` 平台，但告诉 Home Assistant 每 10 秒轮询一次设备，而不是默认的 30 秒。
 
 ```yaml
 # Example configuration.yaml entry to poll your_lights every 10 seconds.

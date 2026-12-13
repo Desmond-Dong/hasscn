@@ -1,174 +1,330 @@
 ---
 title: JVC Projector
-description: 'The JVC Projector integration allows for the automation of JVC Projectors(https://www.jvc.com/usa/projectors/). 本页属于 Home Assistant 中文文档。'
+ha_release: 2023.6
+ha_domain: jvc_projector
+ha_integration_type: device
 ha_category:
-  - Remote
-ha_release: '2023.6'
+  - TV & streaming
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@SteveEasley'
-  - '@msavazzi'
-ha_domain: jvc_projector
+  - @SteveEasley
 ha_platforms:
   - binary_sensor
   - remote
   - select
   - sensor
   - switch
-ha_integration_type: device
+description: 从 Home Assistant 控制 JVC 投影仪，并在自动化中使用其电源状态、信号信息和画面设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # JVC Projector
 
-The **JVC Projector** integration allows for the automation of [JVC Projectors](https://www.jvc.com/usa/projectors/).
+**JVC Projector** 集成 集成让您可以从 Home Assistant 控制并自动化 [JVC 投影仪](https://www.jvc.com/usa/projectors/)。您可以打开和关闭投影仪、发送遥控命令、更改输入和画面模式等设置，并在自动化中使用电源状态和信号信息。
 
-## Supported models
+## 支持的设备
 
-This integration is intended for the automation of any modern JVC Projector with a network port.
+该集成支持带有 LAN 端口的 JVC D-ILA 投影仪，包括以下型号及其地区版本：
 
-## Prerequisites
+- DLA-NZ900 和 NZ800（DLA-RS4200 和 RS3200）
+- DLA-NZ700 和 NZ500（DLA-RS2200 和 RS1200）
+- DLA-NZ9、NZ8、NZ7 和 NP5（DLA-RS4100、RS3100、RS2100 和 RS1100）
+- DLA-NX9、NX7 和 NX5（DLA-RS3000、RS2000 和 RS1000）
+- DLA-Z1（DLA-RS4500）
+- DLA-X990R、X970R、X790R、X770R、X590R 和 X570R（DLA-RS640、RS620、RS540、RS520、RS440 和 RS420）
+- DLA-X950R、X750R 和 X550R（DLA-RS600、RS500 和 RS400）
+- DLA-X900R、X700R 和 X500R（DLA-RS67、RS57 和 RS49）
+- DLA-X95R、X75R、X55R 和 X35（DLA-RS66、RS56、RS48 和 RS46）
+- DLA-X90R、X70R 和 X30（DLA-RS65、RS55 和 RS45）
 
-JVC is requiring newer 2024+ models to use a user-generated password to access the network port for security reasons.
+集成无法识别的投影仪仅获得基础支持：**Power** 二进制传感器、**Status** 和 **Light Time** 传感器、**Input** 选择器以及遥控器。
 
-To set up these models:
+## 前提条件
 
-1. Set a password on the projector's network setup page.
-2. Use this password when adding the JVC Projector integration in Home Assistant.
+1. 将投影仪的 LAN 端口连接到与 Home Assistant 相同的网络，并记下投影仪的 IP 地址。
+2. 某些 JVC 投影仪在接受网络控制之前需要网络密码。如果您的投影仪使用密码，请提前准备好。密码在投影仪的网络设置中设置。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 JVC Projector device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Remote
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=jvc_projector)
 
-The JVC Projector remote platform will create a [Remote](/home-assistant/integrations/remote/) entity for the device. This entity allows you to send the following commands via the [remote.send_command](/home-assistant/integrations/remote/) action.
+<details>
+<summary>手动配置步骤</summary>
 
-- menu
-- up
-- down
-- left
-- right
-- ok
-- back
-- info
-- input
-- hide
-- mpc
-- cmd
-- advanced-menu
-- anamorphic
-- cinema
-- color-profile
-- color-temp
-- gamma-settings
-- gamma
-- hdmi1
-- hdmi2
-- lens-aperture
-- lens-control
-- mode-1
-- mode-2
-- mode-3
-- mode-4
-- mode-5
-- mode-6
-- mode-7
-- mode-8
-- mode-9
-- mode-10
-- natural
-- picture-adjust
-- picture-mode
-- setting-memory
-- 3d-format
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## Binary sensor
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-The JVC Projector binary sensor platform will create the following [Binary Sensor](/home-assistant/integrations/binary_sensor/) entity:
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=jvc_projector) 按钮。
+
+- 搜索 **JVC Projector** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：投影仪的 IP 地址或主机名。
+- **`Port`**：投影仪的网络控制端口。默认值为 `20554`。仅当您更改了投影仪上的通信端口时才需要修改。
+- **`Password`**：投影仪的网络密码。如果投影仪不使用网络密码，请留空。
+
+如果投影仪上的密码发生更改，Home Assistant 会要求您输入新密码。
+
+## 支持的功能
+
+**JVC Projector** 集成为投影仪创建一个设备。设备信息显示投影仪的型号代码、固件版本和 MAC 地址。型号代码是 JVC 内部使用的型号代码，例如 DLA-NZ8 的代码为 `B5A2`。
+
+该集成提供以下实体。您的型号不支持的功能不会创建对应实体。
+
+### 遥控器
+
+该集成为投影仪创建一个[遥控器（remote）](/home-assistant/integrations/remote/)实体。它可以打开和关闭投影仪，您还可以通过[**发送遥控命令**](/home-assistant/actions/remote.send_command/)动作发送以下命令。
+
+导航：
+
+- `menu`、`advanced-menu`
+- `up`、`down`、`left`、`right`
+- `ok`、`back`
+- `info`、`hide`
+
+输入：
+
+- `input`
+- `hdmi1`、`hdmi2`
+
+画面：
+
+- `picture-mode`、`picture-adjust`
+- `natural`、`cinema`
+- `mode-1` 至 `mode-10`
+- `color-profile`、`color-temp`
+- `gamma`、`gamma-settings`
+- `mpc`、`cmd`
+
+镜头与安装：
+
+- `lens-control`、`lens-aperture`
+- `anamorphic`
+- `setting-memory`
+
+3D：
+
+- `3d-format`
+
+例如，以下动作可打开投影仪菜单：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  action: remote.send_command
+  target:
+    entity_id: remote.jvc_projector
+  data:
+    command: menu
+```
+
+</details>
+
+### 二进制传感器
 
 - **Power**
-  - **Description**: Indicates whether the projector is powered on. Returns true when the projector has a status of "on" or "warming", and false when the status is "cooling" or "standby".
-  - **Available for models**: all
+  - **描述**：投影仪是否已开启。当 **Status** 传感器显示 **On** 或 **Warming** 时为开启，否则为关闭。
+  - **可用型号**：全部
 
-## Sensor
-
-The JVC Projector sensor platform will create the following [Sensors](/home-assistant/integrations/sensor/) entities. Some of these sensors are disabled by default and may not be available for your model.
-
-- **Model name**
-  - **Description**: The model series of the JVC Projector. Note this value will be different than your projector model name since the JVC communication protocol only identifies the model series by an internal code. In parentheses is the library's own identifier for the communication protocol version being used.
-  - **Available for models**: all
+### 传感器
 
 - **Status**
-  - **Description**: The power status of the projector.
-  - **Available for models**: all
-
-- **Light time**
-  - **Description**: The number of hours on the light source (lamp/laser).
-  - **Available for models**: all
-
-- **Color depth**
-  - **Description**: The signal color depth.
-  - **Available for models**: all
-
-- **Color space**
-  - **Description**: The signal color space.
-  - **Available for models**: all
-
+  - **描述**：投影仪的电源状态：**On**、**Warming**、**Cooling**、**Standby** 或 **Error**。
+  - **可用型号**：全部
+- **Light Time**
+  - **描述**：光源（灯泡或激光）已使用的时长。
+  - **单位**：h
+  - **可用型号**：全部
+- **Color Depth**
+  - **描述**：输入信号的颜色深度。
+  - **可用型号**：全部
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Color Space**
+  - **描述**：输入信号的颜色空间。
+  - **可用型号**：DLA-X500R、X700R、X900R 及更新型号
+  - **备注**：默认禁用。
 - **HDR**
-  - **Description**: The signal HDR mode.
-  - **Available for models**: 2017-present
+  - **描述**：输入信号的 HDR 格式。
+  - **可用型号**：DLA-Z1 以及 DLA-NX、NP 和 NZ 系列
+  - **备注**：默认禁用。
+- **Resolution**
+  - **描述**：输入信号的分辨率。
+  - **可用型号**：全部
+  - **备注**：默认禁用。
+- **Colorimetry**
+  - **描述**：输入信号的色度，例如 BT.709 或 BT.2020。
+  - **可用型号**：DLA-Z1 以及 DLA-NX、NP 和 NZ 系列
+  - **备注**：默认禁用。
+- **Link Rate**
+  - **描述**：输入信号的 HDMI 链路速率和通道配置。
+  - **可用型号**：DLA-NP 和 NZ 系列
+  - **备注**：默认禁用。
 
-- **HDR processing**
-  - **Description**: The signal HDR processing mode.
-  - **Available for models**: 2017-present
+### 选择器
 
-- **Picture mode**
-  - **Description**: The signal picture mode.
-  - **Available for models**: all
-
-## Select
-
-The JVC Projector select platform will create the following [Select](/home-assistant/integrations/select/) entities. Some of these selects are disabled by default and may not be available for your model.
+某些选择器的选项取决于具体型号。
 
 - **Input**
-  - **Description**: The HDMI input source.
-  - **Options**: hdmi1, hdmi2
-  - **Available for models**: all
-
-- **Installation mode**
-  - **Description**: The installation mode.
-  - **Options**: Dependent on your detected model.
-  - **Available for models**: all
-
-- **Light power**
-  - **Description**: The light power setting.
-  - **Options**: Dependent on your detected model.
-  - **Available for models**: all
-
-- **Dynamic control**
-  - **Description**: The dynamic control setting.
-  - **Options**: Dependent on your detected model.
-  - **Available for models**: all
-
-- **Clear motion drive**
-  - **Description**: The clear motion drive setting.
-  - **Options**: Dependent on your detected model.
-  - **Available for models**: all
-
+  - **描述**：HDMI 输入。
+  - **选项**：HDMI 1、HDMI 2
+  - **可用型号**：全部
+- **Installation Mode**
+  - **描述**：安装模式。
+  - **可用型号**：全部
+  - **备注**：默认禁用。
+- **Light Power**
+  - **描述**：光源的功率级别。
+  - **可用型号**：全部
+  - **备注**：默认禁用。
+- **Dynamic Control**
+  - **描述**：动态控制设置。
+  - **可用型号**：DLA-Z1 和 DLA-NZ 系列
+  - **备注**：默认禁用。
+- **Clear Motion Drive**
+  - **描述**：Clear Motion Drive 设置。
+  - **可用型号**：全部
+  - **备注**：默认禁用。
+- **Motion Enhance**
+  - **描述**：Motion Enhance 设置。
+  - **选项**：High、Low、Off
+  - **可用型号**：DLA-X550R、X750R、X950R 及更新型号，但不包括 DLA-NZ500 和 NZ700
+  - **备注**：默认禁用。
 - **Anamorphic**
-  - **Description**: The anamorphic setting.
-  - **Options**: Dependent on your detected model.
-  - **Available for models**: all
+  - **描述**：变形镜头（anamorphic）设置。
+  - **可用型号**：全部
+  - **备注**：默认禁用。
+- **HDR Processing**
+  - **描述**：HDR 处理设置。
+  - **可用型号**：DLA-NX、NP 和 NZ 系列
+  - **备注**：默认禁用。
+- **Picture Mode**
+  - **描述**：画面模式。
+  - **可用型号**：全部
+  - **备注**：默认禁用。
 
-## Switch
-
-The JVC Projector switch platform will create the following Switch entities. Some of these switches are disabled by default and may not be available for your model.
+### 开关
 
 - **E-Shift**
-  - **Description**: The E-Shift mode setting.
-  - **Available for models**: 2014-present
+  - **描述**：打开或关闭 E-Shift。
+  - **可用型号**：DLA-X500R、X700R、X900R 及更新型号，但不包括 DLA-NX5、NX7、NP5、NZ500 和 NZ700
+  - **备注**：默认禁用。
+- **Low latency mode**
+  - **描述**：打开或关闭低延迟模式。
+  - **可用型号**：DLA-X570R、X770R、X970R 及更新型号，但不包括 DLA-NZ500 和 NZ700
+  - **备注**：默认禁用。
 
-- **Low Latency Mode**
-  - **Description**: The low latency mode setting.
-  - **Available for models**: 2017-present
+## JVC Projector 自动化示例
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：投影仪开启时调暗灯光
+
+当 **Power** 二进制传感器变为开启时，此自动化会激活一个灯光场景。
+
+- **触发器**：实体：状态
+  - **目标**：JVC Projector Power（`binary_sensor.jvc_projector_power`）
+  - **到**：On
+- **动作**：激活场景
+  - **目标**：Theater lights（`scene.theater_lights`）
+
+<details>
+<summary>投影仪开启时调暗灯光的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Dim the lights when the projector turns on"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.jvc_projector_power
+      to: "on"
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.theater_lights
+```
+
+</details>
+
+</details>
+
+## 数据更新
+
+当投影仪处于开启、预热或冷却状态时，该集成每 5 秒轮询一次投影仪；处于待机状态时每 10 秒轮询一次。**Input** 选择器和 **Light Time** 传感器仅在投影仪开启时更新。其他设置和信号信息仅在投影仪开启并接收到信号时更新。当信号丢失时，这些信息会被清除，直到信号恢复。
+
+## 已知限制
+
+- 投影仪一次只接受一个网络控制连接。其他保持连接打开的控制器（例如控制系统或校准软件）可能导致连接错误。
+
+## 故障排除
+
+<details>
+<summary>连接失败</summary>
+
+### 症状：“连接失败”
+
+设置集成时，表单显示“连接失败”消息。
+
+#### 描述
+
+Home Assistant 无法通过您输入的主机和端口访问投影仪。
+
+#### 解决方法
+
+1. 确保投影仪已接通电源，并且其 LAN 端口已连接到与 Home Assistant 相同的网络。
+2. 检查您输入的 **Host** 和 **Port**。
+3. 确保没有其他控制器连接到投影仪。请参阅[已知限制](#known-limitations)。
+
+</details>
+
+<details>
+<summary>身份验证无效</summary>
+
+### 症状：“身份验证无效”
+
+设置集成时，表单显示“身份验证无效”消息。
+
+#### 描述
+
+您输入的密码与投影仪上设置的网络密码不匹配。
+
+#### 解决方法
+
+1. 在投影仪的网络设置中检查网络密码。
+2. 在 **Password** 字段中输入相同的密码。
+
+</details>
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

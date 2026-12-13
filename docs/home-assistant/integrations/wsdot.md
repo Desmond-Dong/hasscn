@@ -1,60 +1,70 @@
 ---
 title: Washington State Department of Transportation (WSDOT)
-description: 'The Washington State Department of Transportation (WSDOT) integration will give you travel time information from the Washington State Department of。'
-ha_category:
-  - Transport
-ha_iot_class: Cloud Polling
 ha_release: 0.37
 ha_domain: wsdot
-ha_platforms:
-  - sensor
-ha_integration_type: service
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs
+  - title: 调试日志
+ha_integration_type: service
+ha_category:
+  - Vehicles & transport
+  - Local services
+ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@ucodery'
+  - @ucodery
+ha_platforms:
+  - sensor
+description: 将 WSDOT 数据集成到您家中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Washington State Department of Transportation (WSDOT)
 
-The **Washington State Department of Transportation (WSDOT)** integration will give you travel time information from the [Washington State Department of Transportation (WSDOT)](https://wsdot.com/).
+**华盛顿州交通部（Washington State Department of Transportation，WSDOT）**集成将为您提供来自[华盛顿州交通部（WSDOT）](https://wsdot.com/)的出行时间信息。
 
-## Prerequisites
+## 前提条件
 
-First, you need to get a free Traveler Information `api_key` from the [WSDOT API webpage](https://wsdot.com/traffic/api/). Just enter your email address to instantly get the key.
+首先，您需要从 [WSDOT API 网页](https://wsdot.com/traffic/api/)获取一个免费的出行者信息 `api_key`。只需输入您的电子邮件地址即可立即获取密钥。
 
-Once you have the key, you are ready to configure your **WSDOT** sensors.
+获得密钥后，您就可以配置 **WSDOT** 传感器了。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Washington State Department of Transportation (WSDOT) service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-api_key:
-  description: Your API key from WSDOT.
-travel_time:
-  description: List of routes.
-  keys:
-    id:
-      description: ID of the route.
-    name:
-      description: Name of the route.
-      default: Just uses `id`
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wsdot)
 
-## Supported functionality
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wsdot) 按钮。
+
+- 搜索 **Washington State Department of Transportation (WSDOT)** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`api_key`**：您从 WSDOT 获取的 API 密钥。
+- **`travel_time`**（默认 `仅使用 `id``）：路线的名称。
+
+## 支持的功能
 
 :::note
-**WSDOT** does provide information about ferry schedules, mountain passes, tolls, etc. but so far only Travel Time data is available on this platform.
-
+**WSDOT** 确实提供渡轮时刻表、山口和收费信息，但到目前为止，此平台仅提供出行时间（Travel Time）数据。
 :::
-## Examples
 
-Here's an example of the sensor in use:
+## 示例
+
+以下是使用中的传感器示例：
 
 <p class='img'>
     <img
@@ -63,76 +73,84 @@ Here's an example of the sensor in use:
     />
 </p>
 
-## Data updates
+## 数据更新
 
-**WSDOT** retrieves travel time updates every 2 minutes. This is not currently configurable.
+**WSDOT** 每 3 分钟检索一次出行时间更新。目前无法配置此间隔。
 
-## Advanced configuration
+## 高级配置
 
-If you would like to manually curate the sensors provided by **WSDOT**, you can edit your "`configuration.yaml`" file to remove, rename, or re-add routes.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+如果您想手动整理 **WSDOT** 提供的传感器，可以编辑您的 `configuration.yaml` 文件，以移除、重命名或重新添加路线。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
-Figuring out which Travel Time ID (`id`) is associated with your routes is a bit of a challenge. If you visit
+弄清楚哪条路线对应哪个出行时间 ID（`id`）有点难度。如果您访问
 <https://wsdot.com/Traffic/api/TravelTimes/TravelTimesREST.svc/GetTravelTimesAsJson?AccessCode=[your_api_key_here]>
-substituting your `api_key`, you will get a list of all available routes.
-Search through it and then find the key `TravelTimeID`.
-That tells you the number you need.
+并替换为您自己的 `api_key`，您将获得所有可用路线的列表。
+在其中搜索并找到键 `TravelTimeID`。
+它就是您需要的编号。
 
-## Troubleshooting
+## 故障排除
 
-If no tips here help resolve your issue, feel free to
-[open a bug](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=wsdot&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fwsdot)
-and make sure to include the
-[debug logs](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) and
-[diagnostics data](/home-assistant/integrations/diagnostics) whenever possible.
+如果这里的提示都无法解决您的问题，欢迎
+[提交错误报告](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=wsdot&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fwsdot)
+并尽可能附上
+[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)和
+[诊断数据](/home-assistant/integrations/diagnostics)。
 
-### Can't set up the device
+### 无法设置设备
 
-#### Symptom: "Invalid API Key"
+#### 症状：“Invalid API Key”（无效的 API 密钥）
 
-When trying to set up the integration, the form shows the message "Invalid API Key".
+在尝试设置集成时，表单显示“Invalid API Key”消息。
 
-##### Description
+##### 描述
 
-This means that the API key entered in the configuration was denied access to <https://wsdot.wa.gov>.
+这意味着配置中输入的 API 密钥被 <https://wsdot.wa.gov> 拒绝访问。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Double-check that you input your API key correctly.
-   - A correct API Key is a series of eight, four, four, four, twelve hexadecimal (`0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f`) components.
-   - Example: `0123456a-789b-012c-345d-6789012345ef`.
-   - Make sure that you included the dashes, and no extra spaces or newlines.
-2. Test your API key.
-   - Test your API key directly against WSDOT by entering it into the following URL in your browser:<https://wsdot.wa.gov/Traffic/api/TravelTimes/TravelTimesREST.svc/GetTravelTimesAsJson?AccessCode=[your-api-key-here]>.
-   - If this returns a "Request Error" page saying "Invalid Access Code", you will need to check your key, or obtain a new one.
-   - If this returns a page of raw JSON data, your API key is valid.
-3. Obtain a new API key.
-   - If you have not yet obtained an API key, or you lost or mistyped an earlier API key, you can get a new one.
-   - Navigate to <https://wsdot.wa.gov/traffic/api/>, enter your email and hit the <kbd>Submit</kbd> button. The new API key will immediately be displayed below the input box.
+1. 仔细检查您输入的 API 密钥是否正确。
+   - 正确的 API 密钥是由八、四、四、四、十二个十六进制字符（`0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f`）组成的序列。
+   - 示例：`0123456a-789b-012c-345d-6789012345ef`。
+   - 请确保包含连字符，且没有多余的空格或换行符。
+2. 测试您的 API 密钥。
+   - 通过在浏览器中将其输入到以下 URL，直接对 WSDOT 测试您的 API 密钥：<https://wsdot.wa.gov/Traffic/api/TravelTimes/TravelTimesREST.svc/GetTravelTimesAsJson?AccessCode=[your-api-key-here]>。
+   - 如果返回一个显示“Invalid Access Code”的“Request Error”页面，您需要检查您的密钥或获取新密钥。
+   - 如果返回一个原始 JSON 数据页面，则说明您的 API 密钥有效。
+3. 获取新的 API 密钥。
+   - 如果您尚未获取 API 密钥，或者丢失或输错了之前的 API 密钥，您可以获取一个新的。
+   - 前往 <https://wsdot.wa.gov/traffic/api/>，输入您的电子邮件并点击 <kbd>Submit</kbd> 按钮。新的 API 密钥将立即显示在输入框下方。
 
-### No data displayed
+### 未显示数据
 
-#### Symptom: "Unknown" time shown
+#### 症状：显示“Unknown”（未知）时间
 
-##### Description
+##### 描述
 
-One or more **WSDOT** element content diaplays `unknown`.
+一个或多个 **WSDOT** 元素内容显示 `unknown`。
 
-##### Resolution
+##### 解决方法
 
-The **WSDOT** travel sensors poll for new travel times every 2 minutes.
-You may have to wait up to 4 minutes for initial durations to populate.
+**WSDOT** 出行传感器每 3 分钟轮询一次新的出行时间。
+您可能需要等待最多 4 分钟才能填充初始时长。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

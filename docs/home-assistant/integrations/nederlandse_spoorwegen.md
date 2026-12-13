@@ -1,99 +1,115 @@
 ---
 title: Nederlandse Spoorwegen (NS)
-description: 'The Nederlandse Spoorwegen (NS) integration provides real-time information about Dutch train schedules using the NS API(https://apiportal.ns.nl/). This。'
-
-ha_category:
-  - Transport
-ha_iot_class: Cloud Polling
 ha_release: 0.57
-ha_codeowners:
-  - '@YarmoM'
-  - '@heindrichpaul'
 ha_domain: nederlandse_spoorwegen
+ha_integration_type: service
+ha_category:
+  - Public transport
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @YarmoM
+  - @heindrichpaul
 ha_platforms:
   - binary_sensor
   - diagnostics
   - sensor
-ha_integration_type: service
-ha_config_flow: true
+description: 关于如何在 Home Assistant 中集成荷兰火车出行的时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Nederlandse Spoorwegen (NS)
 
-The **Nederlandse Spoorwegen (NS)** integration provides real-time information about Dutch train schedules using the [NS API](https://apiportal.ns.nl/). This integration allows you to monitor departure times, delays, and travel information for your regular routes.
+**Nederlandse Spoorwegen (NS)** 集成 集成通过 [NS API](https://apiportal.ns.nl/) 提供荷兰火车时刻表的实时信息。此集成允许您监控常用路线的发车时间、延误和出行信息。
 
-## Prerequisites
+## 前提条件
 
-要使用此集成，您需要来自 NS API 门户的 API 密钥。
+要使用此集成，您需要一个来自 NS API Portal 的 API 密钥。
 
-### Obtaining an API Key
+### 获取 API 密钥
 
-1. 在[NS API Portal](https://apiportal.ns.nl/)上创建一个帐户。
-2. 请求“Reisinformatie” API 的 API 密钥，该 API 是“Ns-App”产品的一部分。
+1. 在 [NS API Portal](https://apiportal.ns.nl/) 上创建一个账户。
+2. 为 `Reisinformatie` API 申请一个 API 密钥，该 API 属于 `Ns-App` 产品。
 
-## Configuration
+## 配置
 
-To add the **Nederlandse Spoorwegen (NS)** service to your Home Assistant instance, use this My button:
+要将 Nederlandse Spoorwegen (NS) service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nederlandse_spoorwegen)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=nederlandse_spoorwegen).
-- From the list, select **Nederlandse Spoorwegen (NS)**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nederlandse_spoorwegen) 按钮。
+
+- 搜索 **Nederlandse Spoorwegen (NS)** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-### Managing routes
+### 管理路线
 
-添加集成后，您可以管理您的旅行路线：
+添加集成后，您可以管理您的出行路线：
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. Find the **Nederlandse Spoorwegen** integration.
-3. Click **Configure**.
-4. Add or remove routes as needed.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 找到 **Nederlandse Spoorwegen** 集成。
+3. 点击 **Configure**。
+4. 根据需要添加或删除路线。
 
-该集成在 UI 中提供了电台选择器，因此您无需手动查找电台代码。只需在路线配置期间从下拉菜单中搜索并选择您的出发站和到达站即可。
+该集成在用户界面中提供了车站选择器，因此您无需手动查找车站代码。在配置路线时，只需从下拉菜单中搜索并选择您的出发站和到达站即可。
 
-## 搜索特定列车与下一趟列车
+## 搜索特定火车与下一班火车
 
-默认行为（不指定时间）为您提供符合您的路线标准（从、到、途经车站）的下一趟可用火车的信息。
+默认行为（不指定时间）会为您提供符合您路线条件（出发站、到达站、途经站）的下一班可用火车的信息。
 
-当您在路线配置期间指定出发时间时，集成会过滤行程以仅显示在指定时间或之后出发的行程。此基于时间的过滤器仅比较时间部分（例如 17:00），忽略日期，因此它全天连续工作。
+当您在路线配置中指定出发时间时，该集成会筛选行程，仅显示在您指定时间或之后出发的行程。此基于时间的筛选器仅比较时间部分（例如 17:00），而忽略日期，因此它在全天持续有效。
 
-当您想要专注于日常日程中的特定部分时，这非常有用。例如：
+当您想关注日常日程的特定部分时，这非常有用。例如：
 
-- 将早上通勤列车的时间设置为“08:00”
-- 将时间设置为“17:00”，仅看到晚上回家的火车
-- 当您对定期发车感兴趣时，避免乘坐很早的火车
+- 将时间设置为 "08:00" 以查看早高峰通勤火车
+- 将时间设置为 "17:00" 以仅查看傍晚回家的火车
+- 当您只关心常规出发时间时，避免看到清晨很早的火车
 
-传感器自动处理日间转换。如果当前时间超过了您配置的时间，它将显示明天该时间或之后的第一次行程。这可确保您始终看到与您的日程安排相符的相关即将到来的行程，而传感器不会变得不可用。
+传感器会自动处理日期切换。如果当前时间已超过您配置的时间，它将显示明天在该时间或之后的第一班行程。这确保您始终能看到符合您日程的相关即将出发的行程，而传感器不会变为不可用。
 
-## Data source
+## 数据来源
 
-这些数据由 Nederlandse Spoorwegen 通过其官方 API 提供，确保提供有关列车时刻表、延误和服务中断的高质量和最新信息。
+数据由 Nederlandse Spoorwegen 通过其官方 API 提供，确保了关于火车时刻表、延误和服务中断的高质量且最新的信息。
 
-## Troubleshooting
+## 故障排除
 
-### Authentication errors
+### 身份验证错误
 
-如果遇到身份验证错误：
+如果您遇到身份验证错误：
 
 - 验证您的 API 密钥是否正确。
-- 确保您的 NS API 订阅处于活动状态。
-- 检查您是否使用了正确的 API (Reisinformatie API)。
+- 确保您的 NS API 订阅处于有效状态。
+- 检查您使用的是否为正确的 API（Reisinformatie API）。
 
-### Removing the integration
+### 移除集成
 
-此集成遵循标准集成删除。
+此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-与集成相关的所有实体和数据都将被删除。
+与该集成关联的所有实体和数据都将被移除。

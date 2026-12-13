@@ -1,16 +1,20 @@
 ---
-title: 检查配置
-description: '在启动 Home Assistant 之前测试您的 configuration.yaml 文件所做的任何更改。此脚本允许您测试更改而无需重启 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: check_config
+description: 用于检查当前配置的脚本 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/configuration/#validating-the-configuration
+  - title: 验证配置
 ---
-# 检查配置
 
-在启动 Home Assistant 之前测试您的 **`configuration.yaml`** 文件所做的任何更改。此脚本允许您测试更改而无需重启 Home Assistant。
+# check_config
+
+在启动 Home Assistant 之前，测试对 `configuration.yaml` 文件的任何更改。此脚本允许你在无需重启 Home Assistant 的情况下测试更改。
 
 ```bash
 hass --script check_config
 ```
 
-该脚本还有更多选项，例如检查不在默认目录中的配置文件，或显示您的密钥信息以进行调试。
+该脚本还有更多选项，例如检查不在默认目录中的配置文件，或显示你的密钥（secrets）以便调试。
 
 ```bash
 $ hass --script check_config -h

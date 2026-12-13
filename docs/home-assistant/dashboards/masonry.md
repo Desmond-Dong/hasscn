@@ -1,26 +1,36 @@
 ---
+type: view
 title: 瀑布流视图
-description: '瀑布流视图会根据卡片大小，将卡片排列到不同列中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+sidebar_label: 瀑布流
+description: 默认的面板布局使用瀑布流算法。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /dashboards/panel/
+  - title: 面板视图
+  - docs: /dashboards/sidebar/
+  - title: 侧边栏视图
 ---
+
 # 瀑布流视图
 
-瀑布流视图会根据卡片大小，将卡片排列到不同列中。
+瀑布流视图根据卡片大小将卡片按列排序。
 
 <p class='img'>
-<img src='/home-assistant/images/getting-started/lovelace.png' alt='瀑布流视图截图'>
-瀑布流视图截图。
+<img src='/home-assistant/images/getting-started/lovelace.png' alt='瀑布流视图的截图'>
+瀑布流视图的截图。
 </p>
 
-瀑布流会按大小对卡片进行分列，并将下一张卡片放在仪表盘中当前高度最小的那张卡片下方。
+瀑布流根据大小将卡片按列排序，并将下一张卡片放在仪表盘上最小的卡片下方。
 
 <p class='img'>
-<img src='/home-assistant/images/dashboards/masonry.png' alt='展示瀑布流如何按大小排列卡片的图片。'>
-瀑布流会根据大小排列卡片。
+<img src='/home-assistant/images/dashboards/masonry.png' alt='展示瀑布流如何根据大小排列卡片的图片。'>
+瀑布流根据大小排列卡片。
 </p>
 
-如果要对卡片分组，您需要使用[水平堆叠](/home-assistant/dashboards/horizontal-stack/)、[垂直堆叠](/home-assistant/dashboards/vertical-stack/)或[网格](/home-assistant/dashboards/grid/)卡片。
+要对卡片进行分组，您必须使用[水平堆叠](/home-assistant/dashboards/horizontal-stack/)、[垂直堆叠](/home-assistant/dashboards/vertical-stack/)或[网格](/home-assistant/dashboards/grid/)卡片。
 
+```yaml
 type:
   required: false
   description: "`masonry`"
   type: string
+```

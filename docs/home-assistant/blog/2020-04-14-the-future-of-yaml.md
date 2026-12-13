@@ -1,158 +1,132 @@
 ---
-title: The future of YAML
-description: '最近，社区里出现了不少评论和提问，讨论的是：越来越多集成开始支持通过前端配置，同时其中一些集成也移除了 YAML 支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: YAML 的未来
+description: 一篇回答"YAML 会消失吗？"这一问题的博客文章。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# The future of YAML
 
-最近，社区里出现了不少评论和提问，讨论的是：越来越多集成开始支持通过前端配置，同时其中一些集成也移除了 YAML 支持。
+# YAML 的未来
 
-这引发了很多疑问和观点，而这些都值得被正面回应。归根结底，大家最关心的是一个问题：
+最近，社区中出现了关于"集成将通过前端提供"以及"部分集成移除 YAML 支持"这一公告的评论和提问。
 
-> _“Is YAML going away?”_
+这引发了一些需要回应的疑问和观点。归根结底，主要是这一个问题：
 
-这个问题的答案是：_“**不会！**，但是……”_
+> _"YAML 要被取消了吗？"_
 
-我知道你可能不会喜欢这样带转折的回答，也许你更希望看到一个直接、明确、简单的“不会”。但现实情况确实要复杂一些。
+这个问题的答案是：_"**不！**，但是……"_
 
-这篇博文的目的，就是把这个问题讲得更清楚一些，让大家理解为什么事情会发展成现在这样，以及未来 Home Assistant 的配置方式会走向哪里。
+意识到你可能不喜欢这个含糊的回答，也许你正在寻找一个干脆简单的"不"。然而，事情要更复杂一些。
+
+这篇博文旨在让这个问题更加清晰，让每个人都知道为什么现在的情况是这样，以及未来配置 Home Assistant 的方向。
 
 ## 通过 UI 启用配置
 
-在讨论 YAML 之前，我们先来解释一下，为什么要引入这些 UI 配置功能。
+在谈论 YAML 之前，先解释一下引入所有这些 UI 功能背后的原因。
 
-过去几年里，Home Assistant 项目以惊人的速度增长。作为少数几个既能提供本地化家庭自动化平台、又把隐私放在优先位置的方案之一，它吸引了世界各地各种背景的用户关注。
+Home Assistant 项目在过去几年里以惊人的速度增长。作为少数几个提供本地家庭自动化平台、并将隐私放在首位的解决方案之一，它吸引了地球上各种各样的人。
 
-在最初，Home Assistant 只是一个面向开发者和技术用户的小项目。随着大家对隐私的关注不断提升，以及家中 IoT 设备越来越普及，这个项目逐渐获得更广泛的关注，也吸引了大量并非技术型背景的新社区成员。
+起初，Home Assistant 是一个小项目；面向开发者和精通技术的人。随着隐私关注度的增长，以及家庭中 IoT 设备普及程度的提高，这个项目获得了关注；吸引了大量并不总是精通技术的新社区成员。
 
-这当然是件好事，但也意味着我们必须做出调整，让它真正变得人人可用。我们希望每个人都能享受到我们一直以来所享受的乐趣，而不受经验水平限制。
+这很棒，但这也意味着我们需要做出调整，让每个人都能方便地使用。我们希望每个人都能享受我们一直在享受的东西。无论你的经验水平如何。
 
-基于这一点，让用户能够通过界面来管理自己的 Home Assistant 实例，就变得非常必要。这不仅是为了照顾技术经验较少的用户，因为这种方式本身也更方便，就连很多技术能力较强的用户也同样喜欢并偏好这种体验。
+考虑到这一点，通过用户界面启用并赋能用户管理他们的 Home Assistant 实例是必要的。这不仅是为了技术能力较弱的人，因为它还带来了便利，许多技术能力强的用户也喜欢并偏好这种方式。
 
-目标：_**让一切更简单。**_
+目标：_**让事情变得更简单。**_
 
-而“让事情更简单”就是我们当前最重要的方向。
+让事情变得更简单是目前的主要焦点。
 
 ## 不向后兼容的变更
 
-我们都不喜欢它们：每次新版本发布时那些不向后兼容的变更。每个人在看发布说明时，几乎都会先确认自己有没有被这些改动波及。
+我们都不喜欢它们，那些新版本发布时的不向后兼容变更。我们都会浏览发布说明，希望自己不受该版本中任何变更的影响。
 
-而通过 UI 配置的一个巨大优势就在于：这部分配置由 Home Assistant 替你管理，并负责处理升级与迁移。这样就几乎消除了踩到破坏性变更的可能，而这恰恰是大家都最讨厌的事情之一。
+使用 UI 配置有一个很大的好处：Home Assistant 会为你管理那部分配置，并处理升级和迁移。这几乎消除了遇到破坏性变更的可能性，而我们同样讨厌这种变更。
 
 ## 可分享性与安全性
 
-This is a screenshot of one of the slides,
-[showed during the 状态 of the Union 2019][yt]:
+这是 [2019 年 State of the Union 期间展示的][yt] 一张幻灯片的截图：
 
 <p class='img'>
 <img
   src='/home-assistant/images/blog/2020-04-14-the-future-of-yaml/sharing.png'
-  alt='Presentation slide showed during the 状态 of the Union 2019'>
-  Presentation slide showed during the 状态 of the Union 2019.
+  alt='Presentation slide showed during the State of the Union 2019'>
+  2019 年 State of the Union 期间展示的演示幻灯片。
 </p>
 
-我们都喜欢分享自己的使用经验，也因此会分享部分配置。GitHub 上有[大量仓库][gh]，里面公开着人们家中的 Home Assistant 配置。
+我们都喜欢分享自己的经验，因此也会分享配置的一部分。GitHub 上[满是][gh]分享人们家庭配置的仓库。
 
-这很好！大家可以彼此交流思路，互相启发。
+这很棒！分享想法，为我们所有人提供灵感！
 
-但这件事也有明显的另一面，那就是隐私与安全。很多内容其实并不适合公开分享，比如密码、敏感的个人信息，或者历史数据。
+但这有一个很大的缺点，那就是隐私和安全。有很多东西我们不想分享。例如，我们的密码、敏感的（个人）信息或（历史）数据。
 
-再举一个稍微技术一点的例子：有些集成使用 OAuth2 作为认证方式来接入像 Somfy 这样的服务，这种情况下甚至不需要存储用户名和密码。
+再稍微技术一点：使用 OAuth2 作为身份验证方式与例如 Somfy 这样的服务集成的集成，根本不需要存储用户名/密码。
 
 ## YAML 与 UI 并存
 
-Home Assistant 正在朝着“YAML 配置”和“UI 配置”更清晰分离的方向前进。这一点已经在区域、Lovelace，以及最近引入的“助手”（也就是 YAML 中的 `input_*` 集成）上有所体现。
+Home Assistant 正在朝着更好地分离 YAML 配置与 UI 配置的方向发展。这已经部分体现在地理位置区域、Lovelace 以及最近引入的"辅助元素"（在 YAML 中也称为 `input_*` 集成）等功能中。
 
-区域既可以通过 UI 配置，也可以通过 YAML 配置（甚至可以同时使用！）。Home Assistant 会同时加载这两种来源中的区域配置，而且两边的内容都可以在不重启 Home Assistant 的情况下动态修改。
+地理位置区域可以通过 UI 和 YAML 进行配置（甚至可以同时使用！）。在考虑已配置的地理位置区域时，Home Assistant 会加载这两种配置来源，并且两者都可以在不重启 Home Assistant 的情况下即时更改。
 
-未来，Home Assistant 会越来越多地采用这种模式。这样每个人都可以选择自己更喜欢的配置方式。
+未来，Home Assistant 将越来越多地朝着这个概念发展。这让每个人都可以使用自己偏好的方式。
 
-在这些场景下，YAML 支持其实是被扩展和增强了，比如加入了重新加载等能力，同时也移除了那些会干扰你 YAML 文件的部分。
+在这些情况下，YAML 支持通过添加重新加载等功能得到了扩展和改进，并移除了会干扰你 YAML 文件的部分。
 
 ## 我们仍然是一个开源项目
 
-Home Assistant 是一个开源项目。它依赖贡献者不断加入精彩的集成、维护这些集成，并持续扩展它们的能力，让系统变得更强大。
+Home Assistant 是一个开源项目，依赖于贡献者添加那些出色的集成、维护它们并扩展其功能，使其更加强大。
 
-这些贡献者都是利用自己的业余时间在做这些事情，我们所有人都应该对此心怀感激。正是他们的工作，才让 Home Assistant 能拥有今天的能力，也正是这些能力在帮你实现家庭自动化。
+这些贡献者在他们的空闲时间做这些事，我们所有人都对此永远心怀感激。正是他们的工作让 Home Assistant 能够做到今天所能做到的一切。正是它自动化了你的家。
 
-那么，那些移除了 YAML 支持的集成又该怎么看？
+那么，那些移除 YAML 支持的集成怎么办呢？
 
-有些贡献者决定移除 YAML 支持，以减少自己的维护和支持负担。要同时维护两套能力，所需投入的精力可能会非常高，而且复杂度也不低。对此我们必须理解并接受，否则贡献者完全可能选择停止维护。
+一些贡献者决定移除 YAML 支持，以减轻他们的维护和支持负担。投入（以同时维护两种能力）的精力可能太多且复杂。我们必须理解并接受这一点。如果我们不这样做，贡献者可能干脆停止贡献。
 
-不幸的是，这类变动会带来不向后兼容的问题，也常常引来一些非常打击人的评论，不仅指向具体贡献者，也指向整个项目。这对所有人都没有好处，因为它会让贡献者失去动力，甚至更糟——不再愿意实现新功能，或者不敢再推动必要的破坏性调整。
+不幸的是，这样的改动会造成不向后兼容的变更，并且常常导致一些非常打击积极性的评论，针对贡献者和整个项目。这对每个人都有害，因为贡献者会失去动力，甚至更糟的是，不想实现新功能或做出破坏性变更。
 
-这会阻碍项目目标推进，拖慢创新速度，也会增加失去贡献者和维护者的风险。最终，受损的会是所有人。
+这会阻碍我们的项目目标，减缓创新，并带来失去贡献者和维护者的风险。最终，会给每个人带来更大的损失。
 
 ## YAML 的未来
 
-在有了上面的背景之后，我们再回到核心问题：YAML 的未来到底是什么？
+那么，在上述所有背景之下：YAML 的未来是什么？
 
-As of today, [ADR-0010][adr] (Architectural Decision Record) has been approved
-that 状态:
+截至今天，[ADR-0010][adr]（架构决策记录）已获批准，其中规定：
 
-- Any new 集成 that communicates with 设备 and/or 服务, must use
-  配置 via the UI. 配置 via YAML is only allowed in very rare
-  cases, which will be determined on a case by case basis.
-- Existing 集成 that communicate with 设备 and/or 服务, are
-  allowed and encouraged to implement 配置 via the UI
-  and remove YAML support.
-- We will no longer accept any changes to the YAML 配置 for existing
-  集成 that communicate with 设备 and/or 服务.
+- 任何与设备和/或服务通信的新集成，必须使用通过 UI 的配置。仅在极少数情况下才允许通过 YAML 进行配置，具体情况将逐案确定。
+- 与设备和/或服务通信的现有集成，允许并鼓励实现通过 UI 的配置，并移除 YAML 支持。
+- 我们将不再接受对与设备和/或服务通信的现有集成的 YAML 配置的任何更改。
 
-那么，最终还有哪些内容会继续保留 YAML 支持？
+那么最终，YAML 中还保留哪些内容呢？
 
-All other 集成 that do not communicate with a 设备 and/or 服务,
-are configured via YAML or via Storage Collections (these enable both YAML and
-UI capabilities used by, e.g., Lovelace and 区域).
-Examples of these other 集成:
+所有其他不与设备和/或服务通信的集成，都通过 YAML 或存储集合（Storage Collections，它们同时支持 YAML 和 UI 能力，例如 Lovelace 和地理位置区域所使用的）进行配置。这些其他集成的示例：
 
-- 集成 that integrate transports. These 集成 allow 用户 to
-  define their own protocol, e.g., MQTT, serial, GPIO.
-- 集成 that process Home Assistant data and make this available to
-  other 集成, e.g., 模板, stats, derivative, utility meter.
-- 集成 that provide 自动化, e.g., 自动化,
-  device_sun_light_trigger, alert.
-- 集成 that help controlling 设备 and 服务, e.g., 脚本, 场景.
-- 集成 that expose Home Assistant data to other 服务, e.g.,
-  Google Assistant, HomeKit.
+- 集成传输方式的集成。这些集成允许用户定义自己的协议，例如 MQTT、串口、GPIO。
+- 处理 Home Assistant 数据并将其提供给其他集成的集成，例如 template、stats、derivative、utility meter。
+- 提供自动化的集成，例如 automation、device_sun_light_trigger、alert。
+- 帮助控制设备和服务的集成，例如 script、scene。
+- 将 Home Assistant 数据暴露给其他服务的集成，例如 Google Assistant、HomeKit。
 
-这个 ADR 的目的，就是消除大家的困惑和疑问。它建立在我们已经提出的目标之上（也就是在 State of the Union 中讲过的方向），同时也为贡献者提供了明确的工作准则。它让整件事变得更清晰了。
+这个 ADR 旨在为每个人消除困惑和疑问，建立在既定目标之上（如 State of the Union 期间所展示的），并为我们的贡献者设定了工作准则。这个 ADR 为我们所有人带来了清晰的方向。
 
-## 常见误解澄清
+## 破除迷思
 
-In the raised concerns and comments across the community, some comments have
-been found multiple times. Please note, these are not exact quotes, as we don’t
-want to address anybody personally.
+在社区中提出的担忧和评论中，有些评论被多次发现。请注意，这些并非确切的引述，因为我们不想针对任何个人。
 
-- _“Making 备份 became harder!”_
+- _"备份变得更难了！"_
 
-  Using the Home Assistant snapshot feature, this is not an issue. However,
-  if you do manual 备份 on a system that runs just 核心, you need to make
-  sure to back up the `.storage` folder as well
-  (which hopefully you're already doing). Otherwise, there is no difference.
+  使用 Home Assistant 的快照功能，这不是问题。但是，如果你在仅运行 Core 的系统上手动备份，你需要确保也备份 `.storage` 文件夹（希望你已经在这样做了）。否则，没有任何区别。
 
-- _“It is harder to test my 配置 if 集成 does not support YAML”._
+- _"如果集成不支持 YAML，测试我的配置就更难了。"_
 
-  YAML 配置 testing is often done to see if a specific YAML
-  配置 is still valid against (newer versions of) Home Assistant.
-  With 集成 set up via the UI, this is not a concern,
-  since Home Assistant ensures the data structure is compatible between
-  versions and migrates it for you.
+  YAML 配置测试通常用于查看特定的 YAML 配置对（更新版本的）Home Assistant 是否仍然有效。对于通过 UI 设置的集成，这不是问题，因为 Home Assistant 会确保数据结构在版本之间兼容，并为你进行迁移。
 
-- _“I like to use a private git repository where I store all my data in,
-  including my sensitive data, since it is not public.
-  Without YAML this is not possible.”_
+- _"我喜欢使用一个私有 git 仓库来存储我所有的数据，包括我的敏感数据，因为它不是公开的。没有 YAML 这就不可能了。"_
 
-  This is actually not true, the `.storage` folder contains all Home Assistant
-  managed 配置 files in JSON format, which in those cases,
-  can be stored and versioned in a git repository.
+  这实际上并不正确，`.storage` 文件夹以 JSON 格式包含所有 Home Assistant 管理的配置文件，在这些情况下，可以将其存储在 git 仓库中并进行版本管理。
 
-## YAML 会消失吗？
+## YAML 要被取消了吗？
 
-**No**!
+**不**！
 
-不会。至少对于那些适合公开分享的内容，它不会消失；对于当前仍无法通过 UI 提供的高级功能，它也依然会保留。我们的目标并不是淘汰 YAML，而是打造出世界上最好、同时又人人都能轻松使用的家庭自动化平台。让不同经验层次的用户都能享受这项共同热爱的爱好，并把精力放在最重要的事情上：自动化我们的家。
+对于我们喜欢公开分享的东西，它不会被取消。对于我们目前无法提供 UI 的高级功能，它也将继续可用。目标不是逐步淘汰 YAML，目标是打造世界上最好、人人易用的家庭自动化平台。让所有经验水平的用户都能享受我们共同热爱的这个美妙爱好，并让每个人都能专注于最重要的事情：自动化我们的家。
 
-最后附上 State of the Union 2019 的 YouTube 录播，已从相关讨论的时间点开始：
+最后附上 2019 年 State of the Union 的 YouTube 录制视频，从讨论这一话题的部分开始。
 
 <div class='videoWrapper'>
   <iframe
@@ -164,15 +138,13 @@ want to address anybody personally.
     ></iframe>
 </div>
 
-## Home Assistant Podcast 特别节目
+## Home Assistant 播客特别节目
 
-Home Assistant Podcast 也推出了一期特别节目。
-在这一期中，[Phil][phil] 和 [Rohan][rohan] 与 [Paulus][balloob]
-一起聊了这篇博文中公布的这些变化。
+Home Assistant 播客发布了一期特别节目。在这一期中，[Phil][phil] 和 [Rohan][rohan] 与 [Paulus][balloob] 讨论了这篇博文中宣布的变更。
 
-[点击这里收听 Podcast][podcast]
+[点击这里收听播客][podcast]
 
-[adr]: https://github.com/home-assistant/architecture/blob/master/adr/0010-integrations-configuration.md
+[adr]: https://github.com/home-assistant/architecture/blob/master/adr/0010-integration-configuration.md
 [balloob]: https://twitter.com/balloob
 [gh]: https://github.com/topics/home-assistant-config
 [phil]: https://twitter.com/philhawthorne

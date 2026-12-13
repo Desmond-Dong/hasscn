@@ -1,123 +1,119 @@
 ---
 title: InfluxDB
-description: 'InfluxDB 集成可将所有状态变更传输到外部 InfluxDB(https://influxdata.com/) 数据库。该集成支持：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - History
-  - Sensor
 ha_release: 0.9
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@mdegat01'
-  - '@Robbie1221'
 ha_domain: influxdb
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+  - title: Configuration file
+ha_category:
+  - Web & data connectors
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @mdegat01
+  - @Robbie1221
+ha_platforms:
+  - diagnostics
+  - sensor
+description: 在 InfluxDB 中记录事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# InfluxDB
 
-**InfluxDB** 集成可将所有状态变更传输到外部 [InfluxDB](https://influxdata.com/) 数据库。该集成支持：
+**InfluxDB** 集成 允许你将所有状态变更传输到外部 [InfluxDB](https://influxdata.com/) 数据库。此集成支持：
 
-- [InfluxDB 3 Core](https://docs.influxdata.com/influxdb3/core/) 和 [InfluxDB 3 Enterprise](https://docs.influxdata.com/influxdb3/enterprise/) - 最新版 InfluxDB，兼容 v1 和 v2 写入 API。传感器查询使用 InfluxQL。SQL 请使用外部工具查询。
-- [InfluxDB 2.x](https://docs.influxdata.com/influxdb/v2/) - 包括 [InfluxDB Cloud](https://cloud2.influxdata.com/signup)。传感器查询使用 Flux。
-- [InfluxDB 1.x](https://docs.influxdata.com/influxdb/v1/) - 传感器查询使用 InfluxQL。
+- [InfluxDB 3 Core](https://docs.influxdata.com/influxdb3/core/) 和 [InfluxDB 3 Enterprise](https://docs.influxdata.com/influxdb3/enterprise/) – 最新的 InfluxDB，兼容 v1 和 v2 写入 API。传感器使用 InfluxQL 查询。使用外部工具进行 SQL 查询。
+- [InfluxDB 2.x](https://docs.influxdata.com/influxdb/v2/) – 包括 [InfluxDB Cloud](https://cloud2.influxdata.com/signup)。传感器使用 Flux 查询。
+- [InfluxDB 1.x](https://docs.influxdata.com/influxdb/v1/) – 传感器使用 InfluxQL 查询。
 
 有关 InfluxDB 配置的更多信息，请参阅下方的 [InfluxDB 配置](#influxdb-configuration) 部分。
 
-目前 Home Assistant 中支持以下设备类型：
-
-- [Sensor](#sensor)
+该集成可以将所有实体类型的状态变更导出到 InfluxDB，而不仅仅是传感器。此外，它还可以在 Home Assistant 中创建 [传感器](#sensor) 实体，从 InfluxDB 查询数据。
 
 :::note
-`influxdb` 数据库集成与 Home Assistant 数据库并行运行，并不会替代后者。
-
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+`influxdb` 集成与 Home Assistant 数据库并行运行。它不会取代 Home Assistant 数据库。
 :::
 
-如果你已有 YAML 配置，它会被自动导入为配置条目。实体过滤器、标签、measurement 属性等附加选项仍通过 YAML 配置。详情请参阅下方的[附加选项](#additional-options)部分。
+## 配置
+
+要将 InfluxDB integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=influxdb)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=influxdb) 按钮。
+
+- 搜索 **InfluxDB** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+如果你已有 YAML 配置，它将被自动导入为配置条目。实体过滤器、标签和测量属性等其他选项通过 YAML 配置。有关详细信息，请参阅下方的 [选项](#additional-options) 部分。
 
 ### InfluxDB 1.x 配置选项
 
-```yaml
-URL:
-    description: "你的 InfluxDB 主机 URL。"
-Username:
-    description: "具有读写权限的数据库用户名。"
-Password:
-    description: "数据库用户的密码。"
-Database:
-    description: "数据库名称。必须先创建该数据库，才能向其中写入数据。"
-Verify SSL:
-    description: "验证 HTTPS 请求使用的 SSL 证书。"
-SSL CA Certificate:
-    description: "可选上传一个用于 SSL 校验的 CA 证书。支持格式：`.pem`、`.crt`、`.cer`、`.der`。"
-```
+- **`URL`**：你的 InfluxDB 主机的 URL。
+- **`Username`**：具有读写权限的数据库用户名。
+- **`Password`**：数据库用户的密码。
+- **`Database`**：数据库名称。在写入之前必须先创建数据库。
+- **`Verify SSL`**：验证 HTTPS 请求的 SSL 证书。
+- **`SSL CA Certificate`**：上传可选的 CA 证书用于 SSL 验证。接受的格式：`.pem`、`.crt`、`.cer`、`.der`。
 
 ### InfluxDB 2.x 和 3.x 配置选项
 
-```yaml
-URL:
-    description: "你的 InfluxDB 主机 URL。"
-Organization:
-    description: "组织 ID。InfluxDB 2.x 可在安装 URL 的 `/orgs` 后找到；InfluxDB 3 中该值为必填，但不会校验，可填写任意值。"
-Bucket:
-    description: "InfluxDB 2.x 中为 bucket 名称；InfluxDB 3 中对应数据库名称。"
-Token:
-    description: "具有写入权限的认证令牌。"
-Verify SSL:
-    description: "验证 HTTPS 请求使用的 SSL 证书。"
-SSL CA Certificate:
-    description: "可选上传一个用于 SSL 校验的 CA 证书。支持格式：`.pem`、`.crt`、`.cer`、`.der`。"
-```
+- **`URL`**：你的 InfluxDB 主机的 URL。
+- **`Organization`**：组织 ID。对于 InfluxDB 2.x，可在安装 URL 中 `/orgs` 之后找到。对于 InfluxDB 3，此值为必填但不会进行验证——可使用任意值。
+- **`Bucket`**：对于 InfluxDB 2.x，为 bucket 名称。对于 InfluxDB 3，此值对应数据库名称。
+- **`Token`**：具有写入权限的身份验证令牌。
+- **`Verify SSL`**：验证 HTTPS 请求的 SSL 证书。
+- **`SSL CA Certificate`**：上传可选的 CA 证书用于 SSL 验证。接受的格式：`.pem`、`.crt`、`.cer`、`.der`。
 
-### 附加选项
+### 其他选项
 
-附加选项可通过 YAML 配置。
+其他选项可通过 YAML 配置。
 
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 max_retries:
   type: integer
-  description: 设置后，当传输数据时发生网络错误，集成会自动重试。
+  description: 设置此项可在传输数据时发生网络错误的情况下，允许集成重试。
   required: false
   default: 0
 precision:
   type: string
-  description: 设置发送到 InfluxDB 的时间精度。更粗的精度有助于 InfluxDB 更好地压缩数据。未设置时默认为 ns。
+  description: 设置此项可指定发送到 InfluxDB 的时间精度。设置较粗的精度可让 InfluxDB 更好地压缩数据。如果未设置，默认为 ns。
   required: false
   default: ns
 measurement_attr:
   type: string
-  description: "State object attribute(s) to use as measurement name. Possible values: `unit_of_measurement`, `domain__device_class` or `entity_id`."
+  description: "用作测量名称的状态对象属性。可能的值：`unit_of_measurement`、`domain__device_class` 或 `entity_id`。"
   required: false
   default: unit_of_measurement
 default_measurement:
   type: string
-  description: 当 `measurement_attr` 对应的状态属性不存在时使用的 measurement 名称，例如实体没有计量单位时。
+  description: 当 measurement_attr 状态属性不存在时（例如实体没有单位）使用的测量名称。
   required: false
-  default: uses the entity id of the entity
+  default: 使用实体的 entity id
 override_measurement:
   type: string
-  description: 用于替代 `measurement_attr` 或默认 measurement 的名称。这样会将所有数据点存储到同一个 measurement 中。
+  description: 代替 measurement_attr 或默认测量使用的测量名称。这会将所有数据点存储在单个测量中。
   required: false
 exclude:
   type: list
-  description: 配置哪些集成应排除，不记录到 InfluxDB 中。（[配置过滤器](#configure-filter)）
+  description: 配置哪些集成应被排除在记录到 InfluxDB 之外。（[配置过滤器](#configure-filter)）
   required: false
   keys:
     entities:
       type: [string, list]
-      description: 要排除、不记录到 InfluxDB 的实体 ID 列表。
+      description: 要从记录到 InfluxDB 中排除的实体 ID 列表。
       required: false
     entity_globs:
       type: [string, list]
@@ -125,16 +121,16 @@ exclude:
       required: false
     domains:
       type: [string, list]
-      description: 要排除、不记录到 InfluxDB 的域列表。
+      description: 要从记录到 InfluxDB 中排除的域列表。
       required: false
 include:
   type: list
-  description: 配置哪些集成应包含并记录到 InfluxDB 中。设置后，其余所有实体都不会记录到 InfluxDB。（[配置过滤器](#configure-filter)）
+  description: 配置哪些集成应被包含在记录到 InfluxDB 中。如果设置，所有其他实体将不会被记录到 InfluxDB。（[配置过滤器](#configure-filter)）
   required: false
   keys:
     entities:
       type: [string, list]
-      description: 要包含并记录到 InfluxDB 的实体 ID 列表。
+      description: 要包含在记录到 InfluxDB 中的实体 ID 列表。
       required: false
     entity_globs:
       type: [string, list]
@@ -142,65 +138,64 @@ include:
       required: false
     domains:
       type: [string, list]
-      description: 要包含并记录到 InfluxDB 的域列表。
+      description: 要包含在记录到 InfluxDB 中的域列表。
       required: false
 tags:
-  type: [string, list]
+  type: map
   description: 用于标记数据的标签。
-  default: 0
+  required: false
 tags_attributes:
   type: [string, list]
-  description: 应作为标签而非字段写入 InfluxDB 的属性名列表。例如，若设为 `friendly_name`，则除了按实体 ID 分组外，也可以按实体的友好名称分组。
+  description: 应作为标签而非字段报告到 InfluxDB 的属性名称列表。例如，如果设置为 `device_class`，你可以按设备类别（例如所有温度传感器）进行分组或筛选，此外还能按实体 ID 进行分组或筛选。
   required: false
-  default: 0
 ignore_attributes:
   type: [string, list]
-  description: 上报到 InfluxDB 时要忽略的属性名列表。可借此过滤那些不会变化或你并不关心的属性，以减少 InfluxDB 中存储的数据量。请注意 InfluxDB 底层会将非字符串属性转为字符串，并在属性名后追加 `_str` 后缀。因此，若你想忽略 InfluxDB 中显示的 `icon_str` 属性，需要在 `ignore_attributes` 中填写 `icon`。
+  description: 报告到 InfluxDB 时要忽略的属性名称列表。这可用于过滤掉不会变化或对你无关紧要的属性，从而减少存储在 InfluxDB 中的数据量。请注意，InfluxDB 的底层机制会将非字符串属性转换为字符串，并在属性名后添加 `_str` 后缀。这意味着，如果你想忽略例如在 InfluxDB 实例中显示的 `icon_str` 属性，则需要向 `ignore_attributes` 提供 `icon`。
   required: false
 component_config:
   type: string
   required: false
-  description: This attribute contains integration-specific override values. See [Customizing devices and services](/home-assistant/getting-started/customizing-devices/) for format.
+  description: 此属性包含集成特定的覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_measurement:
       type: string
-      description: Measurement name to use instead of a unit or default measurement. This will store all data points in a single measurement.
+      description: 代替单位或默认测量使用的测量名称。这会将所有数据点存储在单个测量中。
       required: false
     ignore_attributes:
       type: [string, list]
-      description: The list of attribute names to ignore when reporting to InfluxDB. Will be merged with the default `ignore_attributes` list when processing a state change event for a particular entity.
+      description: 报告到 InfluxDB 时要忽略的属性名称列表。在处理特定实体的状态变更事件时，将与默认的 `ignore_attributes` 列表合并。
       required: false
 component_config_domain:
   type: string
   required: false
-  description: This attribute contains domain-specific integration override values. See [Customizing devices and services](/home-assistant/getting-started/customizing-devices/) for format.
+  description: 此属性包含域特定的集成覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_measurement:
       type: string
-      description: Measurement name to use instead of a unit or default measurement. This will store all data points in a single measurement.
+      description: 代替单位或默认测量使用的测量名称。这会将所有数据点存储在单个测量中。
       required: false
     ignore_attributes:
       type: [string, list]
-      description: The list of attribute names to ignore when reporting to InfluxDB. Will be merged with the default `ignore_attributes` list when processing a state change event for a particular entity.
+      description: 报告到 InfluxDB 时要忽略的属性名称列表。在处理特定实体的状态变更事件时，将与默认的 `ignore_attributes` 列表合并。
       required: false
-component_config_glob: 
+component_config_glob:
   type: string
   required: false
-  description: This attribute contains integration-specific override values. See [Customizing devices and services](/home-assistant/getting-started/customizing-devices/) for format.
+  description: 此属性包含集成特定的覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_measurement:
       type: string
-      description: Measurement name to use instead of unit or default measurement. This will store all data points in a single measurement.
+      description: 代替单位或默认测量使用的测量名称。这会将所有数据点存储在单个测量中。
       required: false
     ignore_attributes:
       type: [string, list]
-      description: The list of attribute names to ignore when reporting to InfluxDB. Will be merged with the default `ignore_attributes` list when processing a state change event for a particular entity.
+      description: 报告到 InfluxDB 时要忽略的属性名称列表。在处理特定实体的状态变更事件时，将与默认的 `ignore_attributes` 列表合并。
       required: false
 ```
 
 ### 配置过滤器
 
-默认情况下，不会排除任何实体。若要限制哪些实体会暴露给 InfluxDB，可以使用 `include` 和 `exclude` 参数。
+默认情况下，不会排除任何实体。要限制哪些实体暴露给 InfluxDB，你可以使用 `include` 和 `exclude` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -216,41 +211,41 @@ influxdb:
       - light.kitchen_light
 ```
 
-过滤规则的应用顺序如下：
+过滤器按以下方式应用：
 
 1. 无过滤器
     - 包含所有实体
-2. 仅有 include
-    - 实体在 entities include 列表中：包含
+2. 仅包含
+    - 实体列在 entities include 中：包含
     - 否则，实体匹配 domain include：包含
     - 否则，实体匹配 glob include：包含
     - 否则：排除
-3. 仅有 exclude
-    - 实体在 exclude 列表中：排除
+3. 仅排除
+    - 实体列在 exclude 中：排除
     - 否则，实体匹配 domain exclude：排除
     - 否则，实体匹配 glob exclude：排除
     - 否则：包含
-4. 有 domain 和/或 glob 的 include（也可能同时有 exclude）
-    - 实体在 entities include 列表中：包含
-    - 否则，实体在 entities exclude 列表中：排除
+4. domain 和/或 glob 包含（可能也有排除）
+    - 实体列在 entities include 中：包含
+    - 否则，实体列在 entities exclude 中：排除
     - 否则，实体匹配 glob include：包含
     - 否则，实体匹配 glob exclude：排除
     - 否则，实体匹配 domain include：包含
     - 否则：排除
-5. 有 domain 和/或 glob 的 exclude（没有 domain 和/或 glob 的 include）
-    - 实体在 entities include 列表中：包含
-    - 否则，实体在 exclude 列表中：排除
+5. domain 和/或 glob 排除（无 domain 和/或 glob 包含）
+    - 实体列在 entities include 中：包含
+    - 否则，实体列在 exclude 中：排除
     - 否则，实体匹配 glob exclude：排除
     - 否则，实体匹配 domain exclude：排除
     - 否则：包含
-6. 没有 domain 和/或 glob 的 include 或 exclude
-    - 实体在 entities include 列表中：包含
+6. 无 domain 和/或 glob 包含或排除
+    - 实体列在 entities include 中：包含
     - 否则：排除
 
-实体通配模式中可使用以下字符：
+实体 glob 中可以使用以下字符：
 
-`*` - 星号表示零个、一个或多个字符
-`?` - 问号表示零个或一个字符
+`*` - 星号代表零个、一个或多个字符
+`?` - 问号代表零个或一个字符
 
 ### 示例
 
@@ -282,7 +277,7 @@ influxdb:
   tags:
     source: HA
   tags_attributes:
-    - friendly_name
+    - device_class
   default_measurement: units
   exclude:
     entities:
@@ -303,57 +298,56 @@ influxdb:
 
 #### 身份验证
 
-- **InfluxDB 3**：身份验证可选（默认启用）。可通过 InfluxDB 生成令牌。
-- **InfluxDB 2.x**：需要身份验证。可通过 InfluxDB 生成令牌。
-- **InfluxDB 1.x**：身份验证可选（默认关闭）。如果与 Home Assistant 在同一主机上使用默认设置运行，可将用户名和密码留空。
+- **InfluxDB 3**：身份验证为可选（默认启用）。令牌可通过 InfluxDB 生成。
+- **InfluxDB 2.x**：需要身份验证。令牌可通过 InfluxDB 生成。
+- **InfluxDB 1.x**：身份验证为可选（默认禁用）。如果在同一主机上使用默认设置运行，请将用户名和密码留空。
 
-对于 InfluxDB 1.x，你必须先[创建一个名为](https://docs.influxdata.com/influxdb/v1/introduction/get-started/#creating-a-database) `home_assistant` 的数据库。InfluxDB 2.x 和 3.x 会自动创建 bucket/数据库。
+对于 InfluxDB 1.x，你必须先[创建数据库](https://docs.influxdata.com/influxdb/v1/introduction/get-started/#creating-a-database)，名称为 `home_assistant`。InfluxDB 2.x 和 3.x 会自动创建 bucket/数据库。
 
-#### InfluxDB 3（Core 和 Enterprise）
+#### InfluxDB 3 (Core and Enterprise)
 
-请参阅以下内容开始使用 InfluxDB 3：
+了解如何使用 InfluxDB 3：
 
 - **[InfluxDB 3 Core](https://docs.influxdata.com/influxdb3/core/get-started/)**：免费、开源，针对近期数据查询进行了优化。
-- **[InfluxDB 3 Enterprise](https://docs.influxdata.com/influxdb3/enterprise/get-started/)**：增加了面向历史查询的压缩功能。包含适用于非商业用途的免费 [At-Home license](https://docs.influxdata.com/influxdb3/enterprise/admin/license/)。
+- **[InfluxDB 3 Enterprise](https://docs.influxdata.com/influxdb3/enterprise/get-started/)**：增加了用于历史查询的压缩功能。包含用于非商业用途的免费 [At-Home 许可证](https://docs.influxdata.com/influxdb3/enterprise/admin/license/)。
 
 ##### 写入 API 兼容性
 
-InfluxDB 3 Core 和 Enterprise 提供 [InfluxDB v1 与 v2 写入 API 兼容性](https://docs.influxdata.com/influxdb3/core/write-data/http-api/compatibility-apis/)，因此你可以使用 `api_version: 2` 写入数据。
+InfluxDB 3 Core 和 Enterprise 提供 [InfluxDB v1 和 v2 写入 API 兼容性](https://docs.influxdata.com/influxdb3/core/write-data/http-api/compatibility-apis/)，允许你使用 `api_version: 2` 写入数据。
 
 ##### 查询 API 兼容性
 
-InfluxDB 3 支持 [v1 查询 API](https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v1-api/)（InfluxQL）和 [v3 查询 API](https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v3-api/)（SQL 与 InfluxQL）。不支持 v2 查询 API（Flux）。
+InfluxDB 3 支持 [v1 查询 API](https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v1-api/)（InfluxQL）和 [v3 查询 API](https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v3-api/)（SQL 和 InfluxQL）。不支持 v2 查询 API（Flux）。
 
 :::note
-**查询工具：** 可使用 [InfluxDB 3 Explorer](https://docs.influxdata.com/influxdb3/explorer/get-started/) 或 [Grafana](https://docs.influxdata.com/influxdb3/core/visualize-data/grafana/) 等外部工具，通过 SQL 或 InfluxQL 查询 InfluxDB 3。
-
+**查询工具：** 使用外部工具（例如 [InfluxDB 3 Explorer](https://docs.influxdata.com/influxdb3/explorer/get-started/) 或 [Grafana](https://docs.influxdata.com/influxdb3/core/visualize-data/grafana/)）通过 SQL 或 InfluxQL 查询 InfluxDB 3。
 :::
-可使用 [`influxdb3` CLI](https://docs.influxdata.com/influxdb3/core/admin/tokens/create/) 或 [InfluxDB 3 Explorer](https://docs.influxdata.com/influxdb3/explorer/) 生成令牌。
+
+使用 [`influxdb3` CLI](https://docs.influxdata.com/influxdb3/core/admin/tokens/create/) 或 [InfluxDB 3 Explorer](https://docs.influxdata.com/influxdb3/explorer/) 生成令牌。
 
 ## 传感器
 
-`influxdb` 传感器允许你从 InfluxDB 数据库中查询数值，并将其填充为传感器状态。你可以用它把来自 `influxdb` 历史集成或外部数据源的统计数据呈现为 Home Assistant 传感器。
+`influxdb` 传感器允许你从 InfluxDB 数据库查询值来填充传感器状态。使用它可以将来自 `influxdb` 历史集成或外部数据源的统计数据呈现为 Home Assistant 传感器。
 
 :::note
-**InfluxDB 3 传感器支持：** InfluxDB 3 支持 [v1 查询 API](https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v1-api/)（InfluxQL），因此使用 `queries:` 的 1.x 传感器可能可用。不支持 v2 查询 API（Flux），因此 `queries_flux:` 传感器无法在 InfluxDB 3 中使用。
+**InfluxDB 3 传感器支持：** InfluxDB 3 支持 [v1 查询 API](https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v1-api/)（InfluxQL），因此使用 `queries:` 的 1.x 传感器可能可以工作。不支持 v2 查询 API（Flux）——`queries_flux:` 传感器无法与 InfluxDB 3 配合使用。
 
-**查询工具：** 可使用 [InfluxDB 3 Explorer](https://docs.influxdata.com/influxdb3/explorer/get-started/) 或 [Grafana](https://docs.influxdata.com/influxdb3/core/visualize-data/grafana/) 等外部工具，通过 SQL 或 InfluxQL 查询 InfluxDB 3。
-
+**查询工具：** 使用外部工具（例如 [InfluxDB 3 Explorer](https://docs.influxdata.com/influxdb3/explorer/get-started/) 或 [Grafana](https://docs.influxdata.com/influxdb3/core/visualize-data/grafana/)）通过 SQL 或 InfluxQL 查询 InfluxDB 3。
 :::
+
 :::important
-你必须先配置 `influxdb` 历史集成，才能创建 `influxdb` 传感器。如果你想为外部 InfluxDB 数据库创建传感器但不向其中写入数据，请排除所有实体：
+你必须配置 `influxdb` 历史集成才能创建 `influxdb` 传感器。要为外部 InfluxDB 数据库创建传感器而不向其写入数据，请排除所有实体：
 
 ```yaml
 influxdb:
   exclude:
     entity_globs: "*"
 ```
-
-
 :::
+
 ### 传感器配置
 
-在 `configuration.yaml` 文件中定义传感器连接变量和查询。每条查询都会创建一个传感器。
+在 `configuration.yaml` 文件中定义传感器连接变量和查询。每个查询都会创建一个传感器。
 
 #### InfluxDB 1.x 传感器（InfluxQL）
 
@@ -368,7 +362,7 @@ sensor:
 
 #### InfluxDB 2.x 传感器（Flux）
 
-InfluxDB 2.x 要求使用 [Flux](https://docs.influxdata.com/flux/v0/) 查询。可在 InfluxDB UI 中使用查询构建器生成查询：
+InfluxDB 2.x 需要以 [Flux](https://docs.influxdata.com/flux/v0/) 编写的查询。使用 InfluxDB UI 中的查询构建器来构建查询：
 
 ```yaml
 sensor:
@@ -392,161 +386,160 @@ sensor:
 ```yaml
 api_version:
   type: string
-  description: API version to use. Valid values are `1` or `2`.
+  description: 要使用的 API 版本。有效值为 `1` 或 `2`。
   default: "1"
 ssl:
   type: boolean
-  description: Use HTTPS instead of HTTP. Defaults to `true` for 2.x, `false` for 1.x.
+  description: 使用 HTTPS 而不是 HTTP。对于 2.x 默认为 `true`，对于 1.x 默认为 `false`。
   required: false
   default: false
 host:
   type: string
-  description: IP address or domain of your database host. For InfluxDB Cloud, defaults to `us-west-2-1.aws.cloud2.influxdata.com`.
+  description: 数据库主机的 IP 地址或域名。对于 InfluxDB Cloud，默认为 `us-west-2-1.aws.cloud2.influxdata.com`。
   required: false
   default: localhost
 port:
   type: integer
-  description: Port to use.
+  description: 要使用的端口。
   required: false
   default: 8086
 path:
   type: string
-  description: Path to use if InfluxDB is behind a reverse proxy.
+  description: 如果 InfluxDB 位于反向代理之后，则使用此路径。
   required: false
 username:
   type: string
-  description: 1.x only - Database username with read privileges.
+  description: 仅 1.x - 具有读取权限的数据库用户名。
   required: inclusive
 password:
   type: string
-  description: 1.x only - Password for the database user. Required with `username`.
+  description: 仅 1.x - 数据库用户的密码。需与 `username` 一起使用。
   required: inclusive
 database:
   type: string
-  description: 1.x only - Database name. Individual sensors can override this.
+  description: 仅 1.x - 数据库名称。单个传感器可以覆盖此设置。
   required: false
   default: home_assistant
 verify_ssl:
   type: boolean
-  description: 1.x only - Verify SSL certificate. For 2.x, SSL verification is always enabled.
+  description: 仅 1.x - 验证 SSL 证书。对于 2.x，SSL 验证始终启用。
   required: false
   default: true
 token:
   type: string
-  description: 2.x only - Auth token with read access to your Organization and Bucket.
+  description: 仅 2.x - 具有对组织和 Bucket 读取访问权限的身份验证令牌。
   required: inclusive
 organization:
   type: string
-  description: 2.x only - Organization ID. Find this in your InfluxDB URL after `/orgs`.
+  description: 仅 2.x - 组织 ID。可在 InfluxDB URL 中 `/orgs` 之后找到。
   required: inclusive
 bucket:
   type: string
-  description: 2.x only - Bucket name. Individual sensors can override this.
+  description: 仅 2.x - Bucket 名称。单个传感器可以覆盖此设置。
   required: false
   default: Home Assistant
 queries:
   type: list
-  description: 1.x only - List of sensors using InfluxQL queries.
+  description: 仅 1.x - 使用 InfluxQL 查询的传感器列表。
   required: true
   keys:
     name:
       type: string
-      description: The name of the sensor.
+      description: 传感器的名称。
       required: true
     unique_id:
       type: string
-      description: The unique ID for this query. This allows changing the name, icon and entity_id from the web interface.
+      description: 此查询的唯一 ID。这允许从 Web 界面更改名称、图标和 entity_id。
       required: false
     unit_of_measurement:
       type: string
-      description: Defines the units of measurement of the sensor, if any.
+      description: 定义传感器的测量单位（如果有）。
       required: false
     measurement:
       type: string
-      description: Defines the measurement name in InfluxDB (the FROM clause of the query).
+      description: 定义 InfluxDB 中的测量名称（查询的 FROM 子句）。
       required: true
     where:
       type: template
-      description: Defines the data selection clause (the where clause of the query). This supports [templates](/home-assistant/docs/configuration/templating/#building-templates).
+      description: 定义数据选择子句（查询的 where 子句）。这支持[模板](/home-assistant/docs/templating/syntax/)。
       required: true
     value_template:
       type: template
-      description: Defines a [template](/home-assistant/docs/configuration/templating/#processing-incoming-data) to extract a value from the payload.
+      description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)以从负载中提取值。
       required: false
     database:
       type: string
-      description: Name of the database to use.
+      description: 要使用的数据库名称。
       required: false
       default: home_assistant
     group_function:
       type: string
-      description: The group function to be used.
+      description: 要使用的分组函数。
       required: false
       default: mean
     field:
       type: string
-      description: The field name to select.
+      description: 要选择的字段名称。
       required: true
       default: value
 queries_flux:
   type: list
-  description: 2.x only - List of sensors using Flux queries.
+  description: 仅 2.x - 使用 Flux 查询的传感器列表。
   required: true
   keys:
     name:
       type: string
-      description: The name of the sensor.
+      description: 传感器的名称。
       required: true
     unique_id:
       type: string
-      description: The unique ID for this query. This allows changing the name, icon and entity_id from the web interface.
+      description: 此查询的唯一 ID。这允许从 Web 界面更改名称、图标和 entity_id。
       required: false
     unit_of_measurement:
       type: string
-      description: Defines the units of measurement of the sensor, if any.
+      description: 定义传感器的测量单位（如果有）。
       required: false
     range_start:
       type: string
-      description: "Duration or time value to start range from. All Flux queries require a `range` filter, one is automatically added to the beginning of your Flux query in the form of `range(start: {range_start}, stop: {range_stop})`."
+      description: "范围的起始持续时间或时间值。所有 Flux 查询都需要 `range` 过滤器，系统会自动以 `range(start: {range_start}, stop: {range_stop})` 的形式将其添加到 Flux 查询的开头。"
       required: false
       default: -15m
     range_stop:
       type: string
-      description: Duration or time value to stop range at. See `range_start` above for how this is used in query.
+      description: 范围的结束持续时间或时间值。有关它在查询中的使用方式，请参阅上文的 `range_start`。
       required: false
       default: now()
     query:
       type: template
-      description: "One or more flux filters used to get to the data you want. These should limit resultset to one table, or any beyond the first will be ignored. Your query should not begin or end with a pipe (`|>`). This supports [templates](/home-assistant/docs/configuration/templating/#building-templates)."
+      description: "用于获取所需数据的一个或多个 flux 过滤器。这些过滤器应将结果集限制为一个表，否则第一个表之后的任何表都将被忽略。你的查询不应以管道符（`|>`）开头或结尾。这支持[模板](/home-assistant/docs/templating/syntax/)。"
       required: true
     group_function:
       type: string
-      description: "The group function to be used. If provided, adds `{group_function}(column: \"_value\")` to your query. Unlike 1.x queries, this does not default to mean. If omitted, `limit(n: 1)` is added instead."
+      description: "要使用的分组函数。如果提供，会将 `{group_function}(column: \"_value\")` 添加到你的查询中。与 1.x 查询不同，这不会默认使用 mean。如果省略，则改为添加 `limit(n: 1)`。"
       required: false
     value_template:
       type: template
-      description: Defines a [template](/home-assistant/docs/configuration/templating/#processing-incoming-data) to extract a value from the payload. Note that `value` will be set to the value of the `_value` field in your query output.
+      description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)以从负载中提取值。请注意，`value` 将被设置为查询输出中 `_value` 字段的值。
       required: false
     bucket:
       type: string
-      description: Name of the bucket within your Organization to read from.
+      description: 组织内要读取的 bucket 名称。
       required: false
       default: Home Assistant
     imports:
       type: [string, list]
-      description: Libraries to import in order to execute your query. Ex. `strings`, `date`, `experimental/query`, etc.
+      description: 为执行查询而导入的库。例如 `strings`、`date` 或 `experimental/query`。
       required: false
 ```
 
 ## 示例
 
-### InfluxDB 1.x 完整配置
+### InfluxDB 1.x 的完整配置
 
-下面的示例配置会向本地 InfluxDB 实例发起两个请求，一个访问数据库 `db1`，另一个访问 `db2`：
+下面的示例配置条目会向你的本地 InfluxDB 实例创建两个请求，一个发往数据库 `db1`，另一个发往 `db2`：
 
 - `select last(value) as value from "°C" where "name" = "foo"`
 - `select min(tmp) as value from "%" where "entity_id" = ''salon'' and time > now() - 1h`
-
 
 ```yaml
 sensor:
@@ -573,9 +566,7 @@ sensor:
         database: db2
 ```
 
-
-### InfluxDB 2.x 完整配置
-
+### InfluxDB 2.x 的完整配置
 
 ```yaml
 sensor:
@@ -607,32 +598,50 @@ sensor:
         group_function: mean
 ```
 
+请注意，在使用 Flux 查询时，结果集会被拆分为多个表，你可以在 UI 的 Data Explorer 中查看其工作方式。如果你操作的是由 InfluxDB 历史集成创建的数据，这意味着默认情况下，每个实体的每个属性（除 `unit_of_measurement` 以及你提升为标签的其他属性之外）都会有一个表。
 
-请注意，使用 Flux 查询时，结果集会被拆分为多个表，你可以在 UI 的 Data Explorer 中看到其工作方式。如果你操作的是由 InfluxDB 历史集成生成的数据，这通常意味着默认情况下，每个实体以及每个实体的每个属性（除 `unit_of_measurement` 和你提升为 tag 的其他属性外）都会对应一张表。
-
-与 1.x 查询相比，这会产生更多表；在 1.x 中，所有实体会按 `unit_of_measurement` 汇总成表。你仍然可以跨多个传感器创建聚合指标。如上所示，可使用 [keep](https://docs.influxdata.com/flux/v0/stdlib/universe/keep/) 或 [drop](https://docs.influxdata.com/flux/v0/stdlib/universe/drop/) 过滤器。当你移除关键列后，InfluxDB 会将 `_value` 结构相同的表合并为一张表。
+与 1.x 查询相比，这里的表更多；在 1.x 中，所有实体按 `unit_of_measurement` 共用一个表。你仍然可以跨多个传感器创建聚合指标。如上所示，可使用 [keep](https://docs.influxdata.com/flux/v0/stdlib/universe/keep/) 或 [drop](https://docs.influxdata.com/flux/v0/stdlib/universe/drop/) 过滤器。当你移除键列时，InfluxDB 会将共享 `_value` 模式的表合并为一个。
 
 ## 在 Influx 中查询数据
 
-### 传感器
+Each data point is tagged with the `domain` and the `entity_id` of its entity.
+The `entity_id` tag holds the part of the entity ID after the dot, such as `multi_sensor_battery_level`.
+To find the data of an entity in InfluxDB or in tools like Grafana, filter on both the `domain` and `entity_id` tags instead of the `friendly_name` attribute.
+The `friendly_name` changes when you rename the entity or its device, while the entity ID stays the same.
 
-对于定义了计量单位的传感器，计量单位会被用作 measurement 名称，条目则会使用 `entity_id` 的后半部分作为 tag。因此你需要在查询中添加 WHERE 子句来筛选数值。
+If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
+For example:
 
-例如，对 `sensor.multi_sensor_battery_level` 这个 `%` 电池传感器的查询：
+```yaml
+homeassistant:
+  customize:
+    sensor.multi_sensor_temperature:
+      influx_name: "Outdoor temperature"
+
+influxdb:
+  tags_attributes:
+    - influx_name
+```
+
+### Sensors
+
+对于定义了测量单位的传感器，测量单位会用作测量名称，并且条目会以 `entity_id` 的第二部分作为标签。因此，你需要在查询中添加 WHERE 子句来筛选值。
+
+例如，查询 `sensor.multi_sensor_battery_level` 以 `%` 为单位的电池：
 
 ```sql
 SELECT * FROM "%" WHERE time > now() - 12h AND "entity_id" = 'multi_sensor_battery_level';
 ```
 
-或者，对于以 `°C` 表示的温度：
+或以 `°C` 表示的温度：
 
 ```sql
 SELECT * FROM "°C" WHERE time > now() - 1h;
 ```
 
-### 其他实体
+### 其他所有内容
 
-其他所有实体都可以使用其 `entity_id` 作为 measurement 名称进行查询。
+其他所有内容都可以使用 `entity_id` 作为测量名称进行查询。
 
 ```sql
 SELECT * FROM "binary_sensor.front_doorbell" WHERE time > now() - 24h;

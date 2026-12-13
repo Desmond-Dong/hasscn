@@ -1,41 +1,36 @@
 ---
 title: Yandex Transport
-description: 'Yandex Transport 集成使用 Yandex Maps(https://maps.yandex.ru/)，可为您提供某个公交站、电车站等地点距离下一班车发车的时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
-  - Transport
-ha_iot_class: Cloud Polling
-ha_release: '0.100'
-ha_codeowners:
-  - '@rishatik92'
-  - '@devbis'
+ha_release: 0.100
 ha_domain: yandex_transport
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Public transport
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_codeowners:
+  - @rishatik92
+  - @devbis
+ha_platforms:
+  - sensor
+description: 如何在 Home Assistant 中设置 Yandex Transport 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Yandex Transport
 
-**Yandex Transport** 集成使用 [Yandex Maps](https://maps.yandex.ru/)，可为您提供某个公交站、电车站等地点距离下一班车发车的时间。
+**Yandex Transport** 集成 集成使用 [Yandex Maps](https://maps.yandex.ru/)，它会为您提供距离公交车/有轨电车等站点下一班发车的时间。
 
-[Yandex Maps](https://maps.yandex.ru/) 网站可以帮助您确定公交站的 ID。您可以在地图上选择一个站点，并查看 URL：
+[Yandex Maps](https://maps.yandex.ru/) 网站可以帮助确定您公交站点的 ID。您可以通过点击地图选择一个公交站点，然后查看 URL：
 
 `https://yandex.ru/maps/213/moscow/?ll=37.722565%2C55.806662&masstransit%5BstopId%5D=stop__9642962&mode=masstransit&z=16.52`
 
-其中 stop ID 为：**stop__9642962**
+其中站点 ID 为：**stop__9642962**
 
-如果您只想跟踪特定线路，可以在 `routes` 部分中添加。
+如果您只想跟踪特定的路线，可以在 routes 部分中添加它们。
 
 ## 配置
 
-要启用 Yandex Transport，请将以下内容添加到您的 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用 Yandex Transport，请将以下行添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -46,11 +41,11 @@ sensor:
 
 ```yaml
 stop_id:
-  description: 要获取信息的交通站点 ID。
+  description: 要获取信息的交通站点的 ID。
   required: true
   type: string
 routes:
-  description: "站点中特定公交、电车等线路的列表。它与线路编号相同，例如 `83`。如果带字母的线路包含西里尔字符，请在 `configuration.yaml` 中使用西里尔字符填写。"
+  description: "该站点特定公交、有轨电车等路线的列表。这与公交车编号相同，例如 `83`。如果路线中包含西里尔字母，请将它们以西里尔字母写入 `configuration.yaml`。"
   required: false
   type: list
 name:
@@ -62,7 +57,7 @@ name:
 
 ## 完整配置示例
 
-下面的示例展示了配置项的写法：
+以下配置示例展示了条目的可能形式：
 
 ```yaml
 # Example configuration.yaml entry
@@ -81,8 +76,8 @@ sensor:
 
 ## 实体选项
 
-您可以使用仪表板卡片来配置下一班车的信息显示。
-要在 `default_view` 中显示相对时间，请添加以下内容：
+您可以使用仪表盘卡片配置下一班车的查看信息。
+要在您的 `default_view` 中启用相对时间的显示，请添加以下行：
 
 ```yaml
 # Example default_view entry

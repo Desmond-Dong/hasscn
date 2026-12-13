@@ -1,92 +1,90 @@
 ---
 title: Powerfox Cloud
-description: 'The Powerfox Cloud integration allows you to gather data from your Poweropti(https://shop.powerfox.energy/collections/frontpage) devices。'
-
-ha_category:
-  - Energy
-  - Sensor
 ha_release: 2025.1
+ha_domain: powerfox
+ha_integration_type: hub
+ha_category:
+  - Meters & monitoring
+  - Meters & leak detection
 ha_iot_class: Cloud Polling
+ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - '@klaasnicolaas'
-ha_domain: powerfox
+  - @klaasnicolaas
 ha_platforms:
   - diagnostics
   - sensor
-ha_integration_type: hub
-ha_quality_scale: silver
-ha_zeroconf: true
+description: 在 Home Assistant 中集成 Powerfox Cloud 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Powerfox Cloud
 
-The **Powerfox Cloud** integration allows you to gather data from your [Poweropti](https://shop.powerfox.energy/collections/frontpage) devices, by using their cloud API and fetching the data in Home Assistant.
+**Powerfox Cloud** 集成 集成允许您通过其云 API 获取数据，从而在 Home Assistant 中收集 [Poweropti](https://shop.powerfox.energy/collections/frontpage) 设备的数据。
 
-[Powerfox](https://www.powerfox.energy/) 是一家德国公司，提供用于读取电、水、燃气和热能的智能电表 (Poweropti)。他们拥有自己的云平台，您可以在其中监控设备的使用情况并深入了解能源消耗。
+[Powerfox](https://www.powerfox.energy/) 是一家德国公司，提供用于读取电、水、燃气和热量的智能电表（Poweropti）。他们拥有自己的云平台，您可以在该平台上监控设备的使用情况，并深入了解您的能源消耗。
 
-Powerfox FLOW 设备通过每日/每小时报告端点提供测量结果，而其他设备则提供实时数据。
+Powerfox FLOW 设备通过每日/每小时报告端点提供其测量数据，而其他设备则提供实时数据。
 
 :::note
-如果您拥有 **PA 201901**、**PA 201902** 或 **PB 202001**（poweropti+），并且希望在不依赖云端的情况下本地轮询设备，请参阅 [Powerfox Local](/home-assistant/integrations/powerfox_local) 集成。
-
+如果您拥有 **PA 201901**、**PA 201902** 或 **PB 202001**（poweropti+），并且希望在不依赖云端的情况下本地轮询您的设备，请参阅 [Powerfox Local](/home-assistant/integrations/powerfox_local) 集成。
 :::
+
 ## 配置
 
-要将 **Powerfox Cloud** 集线器添加到 Home Assistant 实例，请使用此 My 按钮：
+要将 Powerfox Cloud hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=powerfox)
-
-Home Assistant 可以自动发现 Powerfox Cloud。如果发现实例，它会显示为**已发现**，并可立即完成设置。
 
 <details>
 <summary>手动配置步骤</summary>
 
-- 打开您的 Home Assistant 实例。
-- 前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/)。
-- 在右下角选择 [**添加集成**](https://my.home-assistant.io/redirect/config_flow_start/?domain=powerfox)。
-- 在列表中选择 **Powerfox Cloud**。
-- 按照屏幕提示完成设置。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=powerfox) 按钮。
+
+- 搜索 **Powerfox Cloud** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
 ### 配置参数
 
-```yaml
-Email:
-  description: The email address of your Powerfox account.
-Password:
-  description: The password of your Powerfox account.
-```
+- **`Email`**：您的 Powerfox 账户的电子邮箱地址。
+- **`Password`**：您的 Powerfox 账户的密码。
 
 ## Poweropti 设备
 
-目前并非所有 Poweropti 设备都受支持。检查下面的列表，看看您的设备是否支持此集成。如果您的设备尚不受支持，请创建[功能请求](/home-assistant/help/)。
+目前并非所有 Poweropti 设备都受支持。请查看下面的列表，确认您的设备是否适用于此集成。如果您的设备尚不受支持，请创建[功能请求](/home-assistant/help/)。
 
-| Device                | Type        | Supported  |
+| 设备                  | 类型        | 是否支持   |
 | --------------------- | ----------- | ---------- |
-| PA 201901 / PA 201902 | Power meter | Yes        |
-| PB 202001             | Power meter | Yes        |
-| WA 201902             | Water meter | Yes        |
-| Powerfox FLOW         | Gas meter   | Yes (report) |
-| HA 201902             | Heat meter  | Yes        |
+| PA 201901 / PA 201902 | 电表        | 是         |
+| PB 202001             | 电表        | 是         |
+| WA 201902             | 水表        | 是         |
+| Powerfox FLOW         | 燃气表      | 是（报告） |
+| HA 201902             | 热量表      | 是         |
 
 ## 数据更新
 
-该集成每 10 秒轮询一次 Powerfox 云。电表、热量表和水表返回实时快照。 Powerfox FLOW 依赖于每小时/每日报告端点。协调器仍每 10 秒轮询一次，但每当 Powerfox 在报告中发布新块时，值就会刷新。
+该集成每 10 秒轮询一次 Powerfox 云端。电表、热量表和水表返回实时快照。Powerfox FLOW 依赖于每小时/每日报告端点。协调器仍然每 10 秒轮询一次，但数值会在 Powerfox 发布新的报告数据块时刷新。
 
-## 操作
+## 动作
 
-此集成不提供额外的操作。
+此集成不提供额外的动作。
 
 ## 示例
 
-### 当用电量激增时收到警报
+### 在用电量激增时收到提醒
 
-使用此自动化功能可以密切关注用电量的突然峰值。当 Powerfox 传感器报告功率超过 4 kW 并持续两分钟时，Home Assistant 会发送通知，以便您可以快速做出反应（例如关闭大负载）。
+使用此自动化来关注您的用电量突然出现的峰值。当 Powerfox 传感器报告的功率超过 4 kW 并持续两分钟时，Home Assistant 会发送通知，以便您快速做出反应（例如关闭大功率负载）。
 
 <details>
 <summary>YAML 自动化示例</summary>
-
 
 ```yaml
 alias: "Powerfox high usage alert"
@@ -98,86 +96,96 @@ triggers:
     for:
       minutes: 2
 actions:
-  - action: notify.mobile_app_phone
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
     data:
       title: "High consumption detected"
       message: "Powerfox currently reports {{ states('sensor.poweropti_power') }} W."
 ```
 
-
 </details>
 
-将阈值和“通知”目标替换为安装中存在的实体。
+请替换阈值数值，并将 `notify` 目标替换为您安装中实际存在的实体。
 
 ## 支持的功能
 
-Powerfox 平台主要提供可在[能源仪表板](/home-assistant/energy) 中使用的传感器。
+Powerfox 平台主要提供传感器，您可以在[能源仪表盘](https://www.home-assistant.io/energy)中使用它们。
 
 ### 电表
 
 它将创建以下传感器：
 
-- **功率 (W)**：测量的有功功率。
-- **能源使用量（kWh）**：自安装以来使用了多少能源。
-- **能源使用 - 低电价（kWh）**：低电价的能源使用。
-- **能源使用 - 高电价（kWh）**：高电价的能源使用。
-- **返回的能量（kWh）**：返回到电网的能量。
+- **Power (W)**：测得的有功功率。
+- **Energy usage (kWh)**：自安装以来使用的能量。
+- **Energy usage - low tariff (kWh)**：低费率下的能量使用量。
+- **Energy usage - high tariff (kWh)**：高费率下的能量使用量。
+- **Energy returned (kWh)**：回馈到电网的能量。
 
 :::note
-The energy tariff sensors are only available if your Poweropti device supports it.
-
+只有当您的 Poweropti 设备支持时，能量费率传感器才可用。
 :::
+
 ### 水表
 
 它将创建以下传感器：
 
-- **冷水（立方米）**：使用了多少冷水。
-- **温水（立方米）**：使用了多少温水。
+- **Cold water (m³)**：冷水使用量。
+- **Warm water (m³)**：热水使用量。
 
 ### 热量表
 
 它将创建以下传感器：
 
-- **总能量（kWh）**：使用了多少能量。
-- **Delta 能量 (kWh)**：自上次更新以来使用了多少能量。
-- **总体积（立方米）**：使用了多少水。
-- **Delta 体积（立方米）**：自上次更新以来使用了多少水。
+- **Total energy (kWh)**：已使用的能量。
+- **Delta energy (kWh)**：自上次更新以来使用的能量。
+- **Total volume (m³)**：已使用的水量。
+- **Delta volume (m³)**：自上次更新以来使用的水量。
 
 ### Powerfox FLOW 燃气表
 
-FLOW 数据通过 Powerfox 报告端点公开，并提供每日/每小时汇总。集成创建：
+FLOW 数据通过 Powerfox 报告端点公开，并提供每日/每小时汇总数据。该集成会创建：
 
-- **今日燃气消耗量（立方米）**：今天消耗了多少燃气。
-- **今日燃气消耗能量（kWh）**：今天消耗了多少燃气能量。
-- **当前燃气消耗量（立方米）**：当前燃气消耗率。
-- **当前燃气消耗能量（kWh）**：当前燃气消耗能量率。
-- **今日天然气成本（欧元）**：今日天然气总成本（需要 Powerfox 应用程序中的费率）。
-- **今日最低消耗量（立方米）**：今天迄今为止观察到的最低每小时消耗量。
-- **今日最大消耗量（立方米）**：今天迄今为止观察到的每小时最高消耗量。
-- **今日平均消耗量（立方米）**：今天迄今为止观察到的平均每小时消耗量。
-- **今日最低消耗能源（kWh）**：今天迄今为止观察到的最低每小时能源消耗。
-- **今日最大消耗能源（kWh）**：今天迄今为止观察到的最高每小时能源消耗。
-- **今日平均消耗能源（kWh）**：今天迄今为止观察到的平均每小时能源消耗。
-- **今日最高天然气成本（欧元）**：今天迄今为止观察到的最高每小时天然气成本。
+- **Gas consumption today (m³)**：今日消耗的燃气量。
+- **Gas consumption energy today (kWh)**：今日消耗的燃气能量。
+- **Current gas consumption (m³)**：当前燃气消耗速率。
+- **Current gas consumption energy (kWh)**：当前燃气能量消耗速率。
+- **Gas cost today (€)**：今日燃气总费用（需要在 Powerfox 应用中设置费率）。
+- **Minimum consumption today (m³)**：截至今日观察到的最低每小时消耗量。
+- **Maximum consumption today (m³)**：截至今日观察到的最高每小时消耗量。
+- **Average consumption today (m³)**：截至今日观察到的平均每小时消耗量。
+- **Minimum consumption energy today (kWh)**：截至今日观察到的最低每小时能量消耗量。
+- **Maximum consumption energy today (kWh)**：截至今日观察到的最高每小时能量消耗量。
+- **Average consumption energy today (kWh)**：截至今日观察到的平均每小时能量消耗量。
+- **Maximum gas cost today (€)**：截至今日观察到的最高每小时燃气费用。
 
-默认情况下，实体注册表中禁用基于能量的变体。如果您在 Powerfox 中配置了天然气到千瓦时的转换，请启用它们。
+基于能量的变体在实体注册表中[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您在 Powerfox 中配置了燃气到 kWh 的转换，请启用它们。
 
 ## 故障排除
 
 <details>
-<summary>费用传感器始终为 0</summary>
+<summary>费用传感器始终为零</summary>
 
-
-只有在 Powerfox 应用中配置了费率时，Powerfox 才会返回货币字段。请先在 Powerfox 应用中设置费率，然后等待下一份报告；一旦 API 提供这些字段，Home Assistant 中的传感器就会显示对应数据。
+只有在 Powerfox 应用中配置了费率时，Powerfox 才会发布货币字段。请在 Powerfox 应用中设置费率，然后等待下一次报告；一旦 API 公开这些字段，Home Assistant 传感器就会填充数据。
 
 </details>
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准集成删除。不需要额外的步骤。
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
-### 从 Home Assistant 中删除集成实例
+### 从 Home Assistant 中移除集成实例
 
-1. 前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/) 并选择该集成卡片。
-2. 在设备列表中，选择要删除的集成实例。
-3. 在该条目旁选择三点菜单 `[mdi:dots-vertical]`，然后选择 **删除**。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

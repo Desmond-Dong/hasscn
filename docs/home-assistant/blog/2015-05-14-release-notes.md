@@ -1,25 +1,24 @@
 ---
 title: 2015 年 5 月 14 日发布说明
-description: 介绍 MySensors、InstaPush、Notify My Android、OpenWeatherMap 和 Jabber 支持。
+description: 新增对 MySensors、InstaPush、Notify My Android、OpenWeatherMap 和 Jabber 的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 2015 年 5 月 14 日发布说明
 
-距离上次发布已经过去将近忙碌的三周。我们终于完成了内部日期时间格式统一为 UTC 的重构。过程中我们新增了大量测试覆盖，以确保迁移平稳完成。关于向后不兼容的变更，请查看[UTC 重构博文](/home-assistant/blog/2015/05/09/utc-time-zone-awareness/#backwards-incompatible-stuff)。
+距离上一个版本发布已经过去了忙碌的近三周。我们利用这段时间完成了内部日期时间格式改用 UTC 的重大改造。在此过程中，我们增加了大量测试覆盖，以确保过渡顺利进行。有关向后不兼容的变更，请参阅[关于 UTC 重构的博客文章](/home-assistant/blog/2015/05/09/utc-time-zone-awareness/#backwards-incompatible-stuff)。
 
-这次发布还包含前端启动速度的显著提升，并修复了 Wemo 在其最新固件升级后的发现问题。
+此版本显著提升了前端的启动速度，并修复了 Wemo 在其最新固件升级后的发现（discovery）问题。
 
-我还要特别感谢我们的新贡献者 [fabaff](https://github.com/fabaff)，他投入了很多时间改进文档。
+我要特别感谢我们最新的贡献者 [fabaff](https://github.com/fabaff)，感谢他抽出时间改进文档。
 
 :::note
-要更新到最新版本，请运行 <code>脚本/更新</code>。如果遇到问题，请在 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 提交反馈。
+要更新到最新版本，请运行 <code>scripts/update</code>。请在任何问题上通过 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 报告。
 :::
 
 <!--more-->
 
 __覆盖实体属性__
-在介绍新支持的设备和服务之前，我想先重点提一下 [rmkraus](https://github.com/rmkraus) 带来的一项很棒的配置增强：覆盖实体属性。
+在深入介绍新支持的设备和服务之前，我想强调一下由 [rmkraus](https://github.com/rmkraus) 带来的一个很棒的配置增强功能：覆盖实体属性。
 
-这些新的配置选项允许你覆盖实体的状态属性。其主要用途是覆盖那些会影响实体在界面中显示方式的属性。
+这些新的配置设置允许你覆盖实体的状态属性。其主要用途是能够覆盖那些影响实体在界面中显示方式的属性。
 
 ```yaml
 # Example configuration.yaml entry
@@ -34,7 +33,7 @@ homeassistant:
 ```
 
 __MySensors__
-<img src='https://brands.home-assistant.io/mysensors/logo.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Andythigpen](https://github.com/andythigpen) 和 [Theolind](https://github.com/theolind) 为 Home Assistant 增加了 [MySensors 平台](http://www.mysensors.org) 支持。
+<img src='https://brands.home-assistant.io/mysensors/logo.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Andythigpen](https://github.com/andythigpen) 和 [Theolind](https://github.com/theolind) 为 Home Assistant 添加了对 [MySensors 平台](http://www.mysensors.org)的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -44,7 +43,7 @@ sensor:
 ```
 
 __OpenWeatherMap__
-<img src='/home-assistant/images/supported_brands/openweathermap.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了 [OpenWeatherMap](http://openweathermap.org) 支持。这让你可以把本地天气数据集成到 Home Assistant 中。
+<img src='/home-assistant/images/supported_brands/openweathermap.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 [OpenWeatherMap](http://openweathermap.org) 的支持。这将使你能够将本地气象数据集成到 Home Assistant 中。
 
 ```yaml
 # Example configuration.yaml entry
@@ -63,7 +62,7 @@ sensor:
 ```
 
 __InstaPush__
-[Fabaff](https://github.com/fabaff) 贡献了 InstaPush 支持。你可以通过它把消息从 Home Assistant 发送到 iOS 和 Android 设备。
+[Fabaff](https://github.com/fabaff) 贡献了对 InstaPush 的支持。这将使你能够从 Home Assistant 向你的 iOS 和 Android 设备发送消息。
 
 ```yaml
 # Example configuration.yaml entry
@@ -77,7 +76,7 @@ notify:
 ```
 
 __XMPP__
-<img src='/home-assistant/images/supported_brands/xmpp.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了 Jabber/XMPP 支持。你可以通过 Home Assistant 向任何 Jabber/XMPP 用户发送消息。
+<img src='/home-assistant/images/supported_brands/xmpp.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 Jabber/XMPP 的支持。这将使你能够从 Home Assistant 向 Jabber/XMPP 上的任何人发送消息。
 
 ```yaml
 # Example configuration.yaml entry
@@ -89,7 +88,7 @@ notify:
 ```
 
 __Notify My Android__
-<img src='/home-assistant/images/supported_brands/nma.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了 [Notify My Android](http://www.notifymyandroid.com/) 支持。你可以借此通过 Home Assistant 向 Android 设备发送消息。
+<img src='/home-assistant/images/supported_brands/nma.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 [Notify My Android](http://www.notifymyandroid.com/) 的支持。这将使你能够从 Home Assistant 向你的 Android 设备发送消息。
 
 ```yaml
 # Example configuration.yaml entry
@@ -100,7 +99,7 @@ notify:
 ```
 
 __时间与日期传感器__
-[Fabaff](https://github.com/fabaff) 贡献了时间与日期传感器。你可以用它在仪表盘上显示当前时间和日期。
+[Fabaff](https://github.com/fabaff) 贡献了一个时间与日期传感器。这将使你能够在仪表盘上显示当前时间/日期。
 
 ```yaml
 # Example configuration.yaml entry

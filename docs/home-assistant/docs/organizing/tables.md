@@ -1,67 +1,114 @@
 ---
 title: 使用表格
-description: '在使用表格时，您可以选择多个项目来应用动作。如果您通过将项目分配到楼层、区域、标签或分类来进行分组(/home-assistant/docs/organizing/)，您也可以相应地筛选数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 筛选表格中的项目。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/organizing/floors/
+  - title: 楼层
+  - docs: /docs/organizing/labels/
+  - title: 标签
+  - docs: /docs/organizing/areas/
+  - title: 区域
+  - docs: /docs/organizing/categories/
+  - title: 类别
+  - docs: /docs/organizing/
+  - title: 对资产进行分组
+  - docs: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
+  - title: 禁用或启用实体
 ---
+
 # 使用表格
 
-在使用表格时，您可以选择多个项目来应用动作。如果您通过将项目分配到楼层、区域、标签或分类来进行[分组](/home-assistant/docs/organizing/)，您也可以相应地筛选数据。
+**设置**下的许多页面都以表格形式显示其项目，例如您的设备、实体、自动化和辅助元素。根据表格的不同，您可以搜索、筛选、分组、排序、一次选择多个项目，以及选择要显示哪些列。
+
+如果您已将项目[整理](/home-assistant/docs/organizing/)到楼层、区域、标签或类别中，您可以使用它们来筛选和分组表格。
 
 ## 在表格中选择多个项目
 
-1. 在表格中，选择 `[mdi:order-checkbox-ascending]` 按钮。
+选择多个项目可以让您同时更改它们，而不是逐个更改。
 
-   ![截图指出 Home Assistant 表格工具栏中的启用选择模式按钮](/home-assistant/images/blog/2024-04/enable-selection-mode.png)
+1. 在表格上方，选择 [mdi:format-list-checks] **进入选择模式**按钮。
 
-2. 在列表中，选择感兴趣的项目。
+   ![截图指出 Home Assistant 中表格工具栏的启用选择模式按钮](/home-assistant/images/blog/2024-04/enable-selection-mode.png)
+
+2. 选择您想要更改的项目。要一次选择所有内容，请打开选择菜单并选择**全选**。
 
    ![在列表中选择多个元素](/home-assistant/images/organizing/multiselect_01.png)
 
-3. 您现在可以对所有选中的元素应用更改，例如[应用标签](/home-assistant/docs/organizing/labels/)或[启用或禁用实体和自动化](/home-assistant/common-tasks/general/)。
+3. 将您的更改应用到所有选中的项目，例如[添加标签](/home-assistant/docs/organizing/labels/)或[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-## 在表格中筛选项目
+## 筛选表格中的项目
 
-您可以筛选表格，以便只显示符合特定条件的项目。
+筛选器可以缩小表格范围，让您只看到匹配的项目。
 
-要筛选表格中的项目，请按照以下步骤操作：
+1. 在表格上方，选择**筛选器**。
 
-1. 在表格左上角，选择**筛选**按钮。
+   ![选择筛选按钮](/home-assistant/images/organizing/filters_01.png)
 
-    ![选择筛选按钮](/home-assistant/images/organizing/filters_01.png)
+2. 在筛选面板中，选择您想要查看的内容。
+   - 可用的筛选器取决于表格。例如，一旦您创建了[楼层](/home-assistant/docs/organizing/floors/)、[区域](/home-assistant/docs/organizing/areas/)、[标签](/home-assistant/docs/organizing/labels/)和[类别](/home-assistant/docs/organizing/categories/)，就可以按它们进行筛选。
+   - 要查找还没有区域的项目，请在区域筛选器中选择**无区域**。
+   - 要移除筛选器，请选择**清除筛选**。
 
-2. 在筛选面板中，选择您的筛选条件。
-   - 如果您之前定义了[楼层](/home-assistant/docs/organizing/floors/)、[区域](/home-assistant/docs/organizing/areas/)、[标签](/home-assistant/docs/organizing/labels/)和[类别](/home-assistant/docs/organizing/categories/)，可以按这些进行筛选。
-   - 可用的条件列表取决于表格的类型。
+   ![截图显示表格可以拥有的筛选面板，让您轻松找到所需内容](/home-assistant/images/organizing/filter-panel.png)
 
-    ![截图显示表格中的筛选面板，方便您快速找到所需内容](/home-assistant/images/organizing/filter-panel.png)
+### 按楼层和区域筛选
 
-## 在表格中分组和排序项目
+在**区域**筛选器中，区域列在它们所属的[楼层](/home-assistant/docs/organizing/floors/)之下：
 
-您可以根据特定条件对表格中的项目进行分组。显示的项目数量保持不变。不会隐藏任何项目。
+- 选择一个楼层会选择其所有区域。在自动化和脚本页面上，这还会显示以该楼层本身为目标的项目。
+- 如果您取消选择已选楼层中的一个区域，其其他区域保持选中状态，该楼层显示为部分选中。
+- 如果您选择了一个楼层的所有区域，该楼层会再次被选中。
 
-要对表格中的项目进行分组，请按照以下步骤操作：
+### 按状态筛选实体
 
-1. 在表格右上角，选择**分组依据**按钮。
-2. 项目将根据您选择的条件进行分组。
-   - 可用的条件列表取决于表格的类型。
-     - 示例显示了一个设备列表，按制造商分组。
-     - 相比之下，实体表格不允许按制造商分组，但可以按实体域分组。
+在实体页面上，**状态**筛选器将相反的状态成对分组：
 
-    ![选择分组依据按钮](/home-assistant/images/organizing/table_group_01.png)
+- **可用性**：**可用**和**不可用**
+- **激活**：**已启用**和**已禁用**
+- **可见性**：**可见**和**隐藏**
 
-3. 要对项目进行排序，选择**排序依据**按钮。
-4. 要获得更好的概览，您可以折叠列表中的分组。
+选择一对的名称会同时选中它的两个状态。已禁用的实体会被视为**不可用**，因为它在禁用期间没有状态。
 
-    ![折叠分组](/home-assistant/images/organizing/table_group_collapse.png)
+### 按设备类型筛选实体
+
+在实体页面上，**设备类型**筛选器只显示您所选[设备类型](/home-assistant/integrations/homeassistant/#device-class)的实体，例如**温度**或**运动**。您可以选择多个设备类型。
+
+设备类型来自实体的状态。已禁用的实体没有状态，因此不匹配任何设备类型。
+
+您还可以在表格上方的搜索框中输入设备类型的名称，以查找该设备类型的实体。
+
+## 对表格中的项目进行分组和排序
+
+分组将相关项目放在同一个标题下。与筛选不同，它不会隐藏任何内容：所有项目都保留在表格中。
+
+1. 在表格上方，选择**分组依据**并选择如何对项目进行分组。
+   - 可用的选项取决于表格。例如，您可以按制造商对设备进行分组，按域名对实体进行分组。
+   - 要恢复为平铺列表，请选择**不分组**。
+
+   ![选择分组依据按钮](/home-assistant/images/organizing/table_group_01.png)
+
+2. 要折叠或展开分组，请选择一个分组标题。要一次对所有分组执行此操作，请使用**分组依据**菜单中的**全部折叠**或**全部展开**。
+
+   ![折叠分组](/home-assistant/images/organizing/table_group_collapse.png)
+
+3. 要对项目排序，请选择**排序依据**并选择一列。您也可以选择一个列标题按该列排序。再次选择它可以反转顺序。
 
 ## 自定义列
 
-您可以显示或隐藏列并更改顺序。您自定义的列存储在浏览器中，因此您只需设置一次，下次访问页面时会记住您的设置。
+您可以选择表格显示哪些列，以及它们的顺序。
 
-要自定义列，请按照以下步骤操作：
+1. 在表格上方，选择 [mdi:table-cog] **自定义表格**按钮。
+2. 要隐藏或显示某一列，请选择其旁边的 [mdi:eye] 或 [mdi:eye-off] 图标。
+3. 要更改顺序，请通过 [mdi:drag-horizontal-variant] 手柄将某一列拖动到新位置。
+4. 要恢复原始布局，请选择**恢复默认设置**。
 
-1. 在表格右上角，选择齿轮图标。
-2. 要隐藏列，取消选择它。
-3. 要重新排列顺序，拖动列并将其移动到新位置。
-4. 要排序，选择感兴趣的列标题。
+   ![屏幕录制演示如何显示、隐藏和重新排列列](/home-assistant/images/organizing/customize_columns.webp)
 
-   ![屏幕录像显示如何显示、隐藏和重新排列列](/home-assistant/images/organizing/customize_columns.webp)
+有些列默认是隐藏的。例如：
+
+- 在实体表格中，**设备类型**列显示每个实体的设备类型。
+- 在设备表格中，**序列号**列显示每个设备的序列号（如果集成提供了序列号）。
+
+与其他列一样，您可以按这些列对表格排序，搜索框也能在其中查找文本。
+
+Home Assistant 会记住您对每个表格的设置，包括排序、分组和列。这些设置存储在您的浏览器中，因此在其他设备或浏览器上，您将从默认布局开始。

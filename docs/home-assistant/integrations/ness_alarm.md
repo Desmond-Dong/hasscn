@@ -1,106 +1,104 @@
 ---
 title: Ness Alarm
-description: 'The Ness Alarm integration allows Home Assistant users who own a Ness D8x/D16x alarm system to leverage their alarm system and its sensors to provide Home。'
-
-ha_category:
-  - Alarm
-  - Binary sensor
 ha_release: 0.85
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@nickw444'
-  - '@poshy163'
 ha_domain: ness_alarm
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Alarm systems
+ha_iot_class: Local Push
+ha_config_flow: true
+ha_codeowners:
+  - @nickw444
+  - @poshy163
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
-ha_config_flow: true
+description: 将 Ness D8x/D16x 报警系统与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Ness Alarm
 
-The **Ness Alarm** integration allows Home Assistant users who own a Ness D8x/D16x alarm system to leverage their alarm system and its sensors to provide Home Assistant with information about their homes. Connectivity between Home Assistant and the alarm is accomplished through an IP232 module that must be connected to the alarm.
+**Ness Alarm** 集成 集成让拥有 Ness D8x/D16x 报警系统的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供有关家庭的信息。Home Assistant 与报警系统之间的连接通过一个必须连接到报警系统的 IP232 模块来实现。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- 二进制传感器：报告区域状态
+- 二进制传感器（binary sensor）：报告区域（zone）状态
 - 报警控制面板：报告报警状态，并可用于布防/撤防系统
 
-该模块通过 [Ness D8x/D16x ASCII 协议](https://ia802202.us.archive.org/16/items/ness-d-8x-d-16x-serial-interface.-ascii-protocol/Ness%20D8x%20D16x%20Serial%20Interface.%20ASCII%20Protocol.pdf) 进行通信。
+该模块通过 [Ness D8x/D16x ASCII 协议](https://ia802202.us.archive.org/16/items/ness-d-8x-d-16x-serial-interface.-ascii-protocol/Ness%20D8x%20D16x%20Serial%20Interface.%20ASCII%20Protocol.pdf)进行通信。
 
-## Prerequisites
+## 前提条件
 
-作为 IP232 模块安装过程的一部分，需要使用正确的设置来配置设备。从 [iComms 手册](https://ness.zendesk.com/hc/en-us/articles/360021989074-iComms-Manual) 中，有 3 个基本步骤：
+在安装 IP232 模块的过程中，需要为设备配置正确的设置。根据 [iComms Manual](https://ness.zendesk.com/hc/en-us/articles/360021989074-iComms-Manual)，有 3 个关键步骤：
 
-1. 将 IP232 模块设置为正确的波特率 (9600)。
-2. 确保设备在 DHCP 分配的或静态 IP 地址上的连接。
-3. 设置报警面板以允许串行控制。在 D8x/D16x 面板上，可通过将“P 199 E”、“1E”至“6E”设置为“ON”（6E 仅在 v6 面板及更高版本上可用）来启用。
+1. 为 IP232 模块设置正确的波特率（9600）。
+2. 确保设备通过 DHCP 分配的 IP 地址或静态 IP 地址保持连接。
+3. 设置报警面板以允许串口控制。在 D8x/D16x 面板上，需要将 `P 199 E` `1E` 设置为 `6E` 并设为 `ON`（仅 v6 及更新版本的面板支持 6E）。
 
-如果步骤 1 和 2 中的设置不正确，集成将无法与设备正常通信。如果步骤 3 中的“P 199 E”配置不正确，则事件发生时数据将不会发送到集成。
+如果步骤 1 和 2 中的设置不正确，该集成将无法与设备正常通信。如果步骤 3 中的 `P 199 E` 配置不当，事件发生时数据将不会发送到该集成。
 
 :::important
-Incorrect configuration of these settings will prevent the integration from functioning properly.
-
+这些设置配置错误将导致该集成无法正常运行。
 :::
-## Configuration
 
-To add the **Ness Alarm** integration to your Home Assistant instance, use this My button:
+## 配置
+
+要将 Ness Alarm integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ness_alarm)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=ness_alarm).
-- From the list, select **Ness Alarm**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ness_alarm) 按钮。
+
+- 搜索 **Ness Alarm** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-```yaml
-Host:
-  description: "The hostname or IP address of the IP232 module on your home network."
-Port:
-  description: "The port on which the IP232 module listens for clients."
-Infer arming state:
-  description: "Infer the disarmed arming state only via system status events. This works around a bug with some panels (`<v5.8`) which emit `update.status = []` when they are armed."
-```
+- **`Host`**：IP232 模块在您家庭网络中的主机名或 IP 地址。
+- **`Port`**：IP232 模块监听客户端的端口。
+- **`Infer arming state`**：仅通过系统状态事件推断撤防状态。这可以解决某些面板（`<v5.8`）在布防时会发出 `update.status = []` 的缺陷。
 
-### Managing zones
+### 管理区域
 
-添加区域可让您监控家中的各个区域，例如门、窗和运动传感器。每个区域在 Home Assistant 中显示为二进制传感器。
+添加区域（zone）可以让您监控家中的各个独立区域，例如门、窗和移动传感器。每个区域在 Home Assistant 中都会显示为一个二进制传感器。
 
-After setting up the integration, you can add zones through the UI:
+设置好集成后，您可以通过 UI 添加区域：
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. Find the **Ness Alarm** integration and select **Configure**.
-3. Select **Add zone** to add a new zone.
-4. Enter the zone number (1-32) and select the zone type (device class).
-5. The zone will appear as a separate device in Home Assistant.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 找到 **Ness Alarm** 集成并选择 **Configure**。
+3. 选择 **Add zone** 以添加新区域。
+4. 输入区域编号（1-32）并选择区域类型（设备类别）。
+5. 该区域将作为独立设备显示在 Home Assistant 中。
 
-You can reconfigure a zone's device class at any time by selecting the zone's configure button.
+您随时可以通过选择区域的配置按钮来重新配置区域的设备类别。
 
-## Actions
+## 选项
 
-### Action `aux`
+要为 Ness Alarm 定义选项，请按照以下步骤操作：
 
-Trigger an aux output.  This requires PCB version 7.8 or higher.
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Ness Alarm 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-| Data attribute | Optional | Description                                                                                                                                                         |
-| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `output_id`            | No       | The aux output you wish to change.  A number from 1-8.                                                                                                              |
-| `state`                | Yes      | The On/Off State, represented as true/false. Default is true.  If P14xE 8E is enabled then a value of true will pulse output x for the time specified in P14(x+4)E. |
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
-### Action `panic`
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-Trigger a panic
+- **`Show arm home mode`**：在报警面板上显示 **Arm home** 选项。默认开启。
 
-| Data attribute | Optional | Description                                |
-| ---------------------- | -------- | ------------------------------------------ |
-| `code`                 | No       | The user code to use to trigger the panic. |
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

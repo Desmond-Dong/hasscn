@@ -1,41 +1,86 @@
 ---
-title: "MQTT Valve"
-description: 'The MQTT Valve integration allows you to control an MQTT valve (such a gas or water valve). 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Valve
-ha_iot_class: Configurable
+title: MQTT 阀门
+ha_iot_class: Local Push
 ha_release: 2024.1
 ha_domain: mqtt
+ha_integration_type: service
+ha_category:
+  - DIY & makers
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @emontnemery
+  - @jbouwh
+  - @bdraco
+ha_platforms:
+  - alarm_control_panel
+  - binary_sensor
+  - button
+  - camera
+  - climate
+  - cover
+  - date
+  - datetime
+  - device_tracker
+  - diagnostics
+  - event
+  - fan
+  - humidifier
+  - image
+  - infrared
+  - lawn_mower
+  - light
+  - lock
+  - notify
+  - number
+  - scene
+  - select
+  - sensor
+  - siren
+  - switch
+  - text
+  - time
+  - update
+  - vacuum
+  - valve
+  - water_heater
+description: 将 MQTT 阀门集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# MQTT Valve
 
-The **MQTT Valve** integration allows you to control an MQTT valve (such a gas or water valve).
+**MQTT 阀门** 集成 允许您控制 MQTT 阀门（例如燃气或水阀）。
 
-## Configuration
+## 配置
 
-阀门实体可以具有以下状态：“打开”、“打开”、“关闭”或“关闭”。
+阀门实体可以具有以下状态：`open`、`opening`、`closed` 或 `closing`。
 
-### 阀门由状态控制
+### 由状态控制的阀门
 
-如果配置了“state_topic”，则只有在“state_topic”上收到与“state_open”、“state_opening”、“state_close”或“state_looking”匹配的 MQTT 消息后，才会更新实体的状态。通过“payload_open”、“payload_close”和“payload_stop”配置的命令将发布到“command_topic”来控制阀门。
+如果配置了 `state_topic`，则只有在 `state_topic` 上收到与 `state_open`、`state_opening`、`state_closed` 或 `state_closing` 匹配的 MQTT 消息后，实体的状态才会更新。通过 `payload_open`、`payload_closed` 和 `payload_stop` 配置的命令将被发布到 `command_topic` 以控制阀门。
 
-To use an MQTT valve in your installation, [add an MQTT device as a subentry](/home-assistant/integrations/mqtt/#configuration), or add the following to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes.
+MQTT valve 可以通过以下方式设置：
+
+- 通过在 UI 中[将 MQTT 设备添加为子条目](/home-assistant/integrations/mqtt/#configuration-via-subentries)。
+
+- 通过[设备发现](/home-assistant/integrations/mqtt/#device-discovery-payload)，作为在设备的发现有效载荷中包含 `"platform": "{{ include.platform }}"`(`p`)的组件。
+- 通过[单个组件发现](/home-assistant/integrations/mqtt/#single-component-discovery-payload)，在发现主题 `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config` 上。
+
+- [在 YAML 中手动配置](/home-assistant/integrations/mqtt/#manual-configured-mqtt-items)，将配置添加到您的 `configuration.yaml` 文件中，如下例所示。
+
+以下配置变量适用于发现和 YAML。设备信息的设置方式取决于配置方法。请参阅 [MQTT 设备配置](/home-assistant/integrations/mqtt/#mqtt-device-configuration)。
+
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# Example configuration.yaml entry for a value that is set by open or close command
+# Example configuration.yaml entry for a valve that is set by open or close commands
 mqtt:
   - valve:
       command_topic: "heater/valve/set"
       state_topic: "heater/valve/state"
 ```
 
-或者，更高级的方法是通过 [MQTT discovery](/home-assistant/integrations/mqtt/#mqtt-discovery) 进行设置。
+### 由位置控制的阀门
 
-### 阀门由位置控制
-
-如果阀门支持报告其位置（“reports_position”配置选项设置为“true”），则“state_topic”上预计会出现数字状态，但仍允许“state_opening”和“state_fitting”进行状态更新。此外，还支持 JSON 格式。它允许同时报告“状态”和“位置”。
+如果阀门支持报告其位置（`reports_position` 配置选项设置为 `true`），则 `state_topic` 上应收到数字状态，但仍允许 `state_opening` 和 `state_closing` 的状态更新。此外，还支持 JSON 格式，它允许同时报告 `state` 和 `position`。
 
 JSON 状态更新示例：
 
@@ -43,9 +88,9 @@ JSON 状态更新示例：
 {"state": "opening", "position": 10}
 ```
 
-当调用“valve.open”、“value.close”或“value.set_position”操作时，所需的位置值或“payload_stop”将发布到“command_topic”以控制阀门。
+当调用 `valve.open_valve`、`valve.close_valve` 或 `valve.set_valve_position` 动作时，所需的位置值或有效载荷将被发布到 `command_topic` 以控制阀门。
 
-To use your MQTT valve in your installation, add the following to your `configuration.yaml` file:
+要在您的安装中使用 MQTT 阀门，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry for a valve that reports position
@@ -56,257 +101,234 @@ mqtt:
       reports_position: true
 ```
 
-###乐观操作
+### 乐观模式
 
-如果未定义“state_topic”，阀门将以乐观模式工作。在此模式下，家庭助理发送每个命令后，阀门将立即改变状态（“打开”或“关闭”）。它不会等待设备的更新。即使定义了“state_topic”，也可以通过将“optimistic”设置为“true”来强制使用乐观模式。如果您遇到阀门操作不正确的情况，请尝试启用它。
+如果未定义 `state_topic`，阀门将以乐观模式工作。在此模式下，阀门会在 Home Assistant 发送每条命令后立即改变状态（`open` 或 `closed`），而不会等待设备的更新。即使定义了 `state_topic`，也可以通过将 `optimistic` 设置为 `true` 来强制启用乐观模式。如果您遇到阀门操作不正确的情况，可以尝试启用它。
 
 ```yaml
 availability:
-  description: "A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`."
+  description: "订阅以接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。"
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的有效载荷。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的有效载荷。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 订阅以接收可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the device's availability from the `topic`. To determine the devices's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the device's availability from the `availability_topic`. To determine the devices's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: "The MQTT topic subscribed to receive birth and LWT messages from the MQTT valve device. If an `availability` topic is not defined, the valve availability state will always be `available`. If an `availability` topic is defined, the valve availability state will be `unavailable` by default. Must not be used together with `availability`."
+  description: "订阅以接收来自 MQTT 阀门设备的 birth 和 LWT 消息的 MQTT 主题。如果未定义 `availability` 主题，阀门的可用性状态将始终为 `available`。如果定义了 `availability` 主题，阀门的可用性状态默认为 `unavailable`。不得与 `availability` 一起使用。"
   required: false
   type: string
 command_template:
-  description: Defines a [template](/home-assistant/docs/configuration/templating/#using-command-templates-with-mqtt) to generate the payload to send to `command_topic`.
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的有效载荷。
   required: false
   type: template
 command_topic:
-  description: The MQTT topic to publish commands to control the valve. The value sent can be a value defined by `payload_open`, `payload_close` or `payload_stop`. If `reports_position` is set to `true`, a numeric value will be published instead.
+  description: 用于发布控制阀门命令的 MQTT 主题。发送的值可以是 `payload_open`、`payload_close` 或 `payload_stop` 定义的值。如果 `reports_position` 设置为 `true`，则将发布数字值。
   required: false
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `valve.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available.  If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 代替名称自动生成实体 ID。例如，`valve.foobar`。在不带 `unique_id` 使用时，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果实体 ID 已存在，则会在末尾加上数字创建实体 ID。与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。
   required: false
   type: string
-device:
-  description: "Information about the device this valve is a part of to tie it into the [device registry](https://developers.home-assistant.io/docs/en/device_registry_index.html). Only works when [`unique_id`](#unique_id) is set. At least one of the identifiers or connections must be present to identify the device."
-  required: false
-  type: map
-  keys:
-    configuration_url:
-      description: "A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://` or an internal `homeassistant://` URL."
-      required: false
-      type: string
-    connections:
-      description: 'A list of connections of the device to the outside world as a list of tuples `[connection_type, connection_identifier]`. For example, the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
-      required: false
-      type: list
-    hw_version:
-      description: The hardware version of the device.
-      required: false
-      type: string
-    identifiers:
-      description: A list of IDs that uniquely identify the device. For example, a serial number.
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: The manufacturer of the device.
-      required: false
-      type: string
-    model:
-      description: The model of the device.
-      required: false
-      type: string
-    model_id:
-      description: The model identifier of the device.
-      required: false
-      type: string
-    name:
-      description: The name of the device.
-      required: false
-      type: string
-    serial_number:
-      description: "The serial number of the device."
-      required: false
-      type: string
-    suggested_area:
-      description: Suggest an area if the device isn’t in one yet.
-      required: false
-      type: string
-    sw_version:
-      description: The firmware version of the device.
-      required: false
-      type: string
-    via_device:
-      description: Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.
-      required: false
-      type: string
+{% include integrations/mqtt_device.md %}
 device_class:
-  description: Sets the [class of the device](/home-assistant/integrations/valve/#device_class), changing the device state and icon that is displayed on the frontend. The `device_class` can be `null`.
+  description: 设置[设备类别](/home-assistant/integrations/valve/#device-class)，用于标识流经阀门的介质类型，并控制 UI 中显示的图标。`device_class` 可以为 `null`。
   required: false
   type: string
 enabled_by_default:
-  description: Flag which defines if the entity should be enabled when first added.
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的有效载荷的编码。设置为 `""` 可禁用对接收有效载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: "The [category](https://developers.home-assistant.io/docs/core/entity#generic-properties) of the entity."
+  description: "实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。"
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
+group:
+  description: 成员数值实体的唯一 ID 列表。如果该数值实体表示一个阀门组，则设置此项。
+  required: false
+  type: list
 icon:
-  description: "[Icon](/home-assistant/docs/configuration/customizing-devices/#icon) for the entity."
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. A usage example can be found in the [MQTT sensor](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. A usage example can be found in [MQTT sensor](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 订阅以接收 JSON 字典有效载荷并将其设置为传感器属性的 MQTT 主题。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
+message_expiry_interval:
+  description: "控制 Home Assistant 发送的排队或保留消息在代理服务器上为离线订阅者保留的时间。此选项可防止代理服务器保留过期消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
+  required: false
+  type: map
+  keys:
+    days:
+      description: "为离线订阅者排队或保留已发布消息的天数。"
+      required: false
+      type: integer
+    hours:
+      description: "为离线订阅者排队或保留已发布消息的小时数。"
+      required: false
+      type: integer
+    minutes:
+      description: "为离线订阅者排队或保留已发布消息的分钟数。"
+      required: false
+      type: integer
+    seconds:
+      description: "为离线订阅者排队或保留已发布消息的秒数。"
+      required: false
+      type: integer
 name:
-  description: The name of the valve. Can be set to `null` if only the device name is relevant.
+  description: 阀门的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT valve
 optimistic:
-  description: Flag that defines if a switch works in optimistic mode.
+  description: 定义开关是否以乐观模式工作的标志。
   required: false
   type: boolean
   default: "`false` if the state or position topic is defined; `true` otherwise."
 payload_available:
-  description: The payload that represents the online state.
+  description: 表示在线状态的有效载荷。
   required: false
   type: string
   default: online
 payload_close:
-  description: The command payload that closes the valve. Is only used when `reports_position` is set to `false` (default). The `payload_close` is not allowed if `reports_position` is set to `true`. Can be set to `null` to disable the valve's close option.
+  description: 关闭阀门的命令有效载荷。仅在 `reports_position` 设置为 `false`（默认）时使用。如果 `reports_position` 设置为 `true`，则不允许使用 `payload_close`。可以设置为 `null` 以禁用阀门的关闭选项。
   required: false
   type: string
   default: CLOSE
 payload_not_available:
-  description: The payload that represents the offline state.
+  description: 表示离线状态的有效载荷。
   required: false
   type: string
   default: offline
 payload_open:
-  description: The command payload that opens the valve. Is only used when `reports_position` is set to `false` (default). The `payload_open` is not allowed if `reports_position` is set to `true`. Can be set to `null` to disable the valve's open option.
+  description: 打开阀门的命令有效载荷。仅在 `reports_position` 设置为 `false`（默认）时使用。如果 `reports_position` 设置为 `true`，则不允许使用 `payload_open`。可以设置为 `null` 以禁用阀门的打开选项。
   required: false
   type: string
   default: OPEN
 payload_stop:
-  description: The command payload that stops the valve. When not configured, the valve will not support the `valve.stop` action.
+  description: 停止阀门的命令有效载荷。未配置时，阀门将不支持 `valve.stop` 动作。
   required: false
   type: string
 platform:
-  description: Must be `valve`. Only allowed and required in [MQTT auto discovery device messages](/home-assistant/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `valve`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 position_closed:
-  description: Number which represents closed position. The valve's position will be scaled to the(`position_closed`...`position_open`) range when an action is performed and scaled back when a value is received.
+  description: 表示关闭位置的数字。执行动作时，阀门的位置将被缩放到（`position_closed`...`position_open`）范围，收到值时再缩放回来。
   required: false
   type: integer
   default: 0
 position_open:
-  description: Number which represents open position. The valve's position will be scaled to (`position_closed`...`position_open`) range when an is performed and scaled back when a value is received.
+  description: 表示打开位置的数字。执行动作时，阀门的位置将被缩放到（`position_closed`...`position_open`）范围，收到值时再缩放回来。
   required: false
   type: integer
   default: 100
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 reports_position:
-  description: "Set to `true` if the value reports the position or supports setting the position. Enabling the `reports_position` option will cause the position to be published instead of a payload defined by `payload_open`, `payload_close` or `payload_stop`. When receiving messages, `state_topic` will accept numeric payloads or one of the following state messages: `open`, `opening`, `closed`, or `closing`."
+  description: "如果数值实体报告位置或支持设置位置，则设置为 `true`。启用 `reports_position` 选项将导致发布位置，而不是 `payload_open`、`payload_close` 或 `payload_stop` 定义的有效载荷。接收消息时，`state_topic` 将接受数字有效载荷或以下状态消息之一：`open`、`opening`、`closed` 或 `closing`。"
   required: false
   type: boolean
   default: false
 retain:
-  description: Defines if published messages should have the retain flag set.
+  description: 定义发布的消息是否应设置保留标志。
   required: false
   type: boolean
   default: false
 state_closed:
-  description: The payload that represents the closed state. Is only allowed when `reports_position` is set to `False` (default).
+  description: 表示关闭状态的有效载荷。仅在 `reports_position` 设置为 `False`（默认）时允许。
   required: false
   type: string
   default: closed
 state_closing:
-  description: The payload that represents the closing state.
+  description: 表示正在关闭状态的有效载荷。
   required: false
   type: string
   default: closing
 state_open:
-  description: The payload that represents the open state. Is only allowed when `reports_position` is set to `False` (default).
+  description: 表示打开状态的有效载荷。仅在 `reports_position` 设置为 `False`（默认）时允许。
   required: false
   type: string
   default: open
 state_opening:
-  description: The payload that represents the opening state.
+  description: 表示正在打开状态的有效载荷。
   required: false
   type: string
   default: opening
 state_topic:
-  description: The MQTT topic subscribed to receive valve state messages. State topic accepts a state payload (`open`, `opening`, `closed`, or `closing`) or, if `reports_position` is supported, a numeric value representing the position. In a JSON format with variables `state` and `position` both values can received together. A "None" state value resets to an `unknown` state. An empty string is ignored.
+  description: 订阅以接收阀门状态消息的 MQTT 主题。状态主题接受状态有效载荷（`open`、`opening`、`closed` 或 `closing`），或者如果支持 `reports_position`，则接受表示位置的数字值。在带有变量 `state` 和 `position` 的 JSON 格式中，可以同时接收两个值。"None" 状态值会重置为 `unknown` 状态。空字符串将被忽略。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies this valve. If two valves have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+  description: 唯一标识此阀门的 ID。如果两个阀门具有相同的唯一 ID，Home Assistant 将引发异常。基于设备的发现中必需。
   required: false
   type: string
 value_template:
-  description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) that can be used to extract the payload for the `state_topic` topic. The rendered value should be a defined state payload or, if reporting a `position` is supported and `reports_position` is set to `true`, a numeric value is expected representing the position. See also `state_topic`."
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，可用于从 `state_topic` 主题中提取有效载荷。渲染后的值应为已定义的状态有效载荷，或者如果支持报告 `position` 且 `reports_position` 设置为 `true`，则应为表示位置的数字值。另请参见 `state_topic`。"
   required: false
   type: template
+visible_by_default:
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，在您手动在其设置中将其设为可见之前，不会出现在仪表盘上。
+  required: false
+  type: boolean
+  default: true
 ```
 
 :::note
-MQTT valve expects position values to be in the range of 0 to 100, where 0 indicates a closed position and 100 indicates a fully open position.
-If `position_open` or `position_closed` are set to a different range (for example, 40 to 140), when sending a command to the device, the range will be adjusted to the device range. For example, position 0 will send a value of 40 to device. When the device receives a position payload, it will be adjusted back to the 0 to 100 range. In our example, the device value of 40 will report valve position 0.
-`position_open` and `position_closed` can also be used to reverse the direction of the device: If `position_closed` is set to 100 and `position_open` is set to `0`, the device operation will be inverted. For example, when setting the position to 40, a value of 60 will be sent to the device.
-
+MQTT 阀门期望位置值在 0 到 100 的范围内，其中 0 表示关闭位置，100 表示完全打开位置。
+如果 `position_open` 或 `position_closed` 设置为不同的范围（例如 40 到 140），则在向设备发送命令时，范围将调整为设备范围。例如，位置 0 将向设备发送值 40。当设备收到位置有效载荷时，它将被调整回 0 到 100 的范围。在我们的示例中，设备值 40 将报告阀门位置 0。
+`position_open` 和 `position_closed` 也可用于反转设备的方向：如果 `position_closed` 设置为 100 且 `position_open` 设置为 0，则设备操作将被反转。例如，将位置设置为 40 时，将向设备发送值 60。
 :::
-## Examples
 
-本节提供一些示例，展示如何使用此平台。
+## 示例
 
-### 不报告位置的值的完整配置
+本节提供了一些示例，展示如何使用此平台。
 
-下面的示例显示了不报告位置的阀门的完整配置。
+### 不报告位置的阀门的完整配置
 
+下面的示例展示了一个不报告位置的阀门的完整配置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -334,11 +356,9 @@ mqtt:
       value_template: "{{ value_json.x }}"
 ```
 
+### 报告位置的阀门的示例配置
 
-### 报告位置的阀门配置示例
-
-下面的示例显示了使用 JSON 消息报告位置的阀门的示例配置。
-
+下面的示例展示了一个使用 JSON 消息报告位置的阀门的示例配置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -354,28 +374,25 @@ mqtt:
       value_template: "{{ value_json.x }}"
 ```
 
-
 ### 禁用阀门命令的配置
 
-下面的示例显示了没有关闭命令的阀门的配置。
-将“payload_close”设置为空或“null”会禁用关闭命令，并且不会显示关闭按钮。
-
+下面的示例展示了一个没有关闭命令的阀门的配置。
+将 `payload_close` 设置为空或 `null` 将禁用关闭命令，并且不会显示关闭按钮。
 
 ```yaml
 # Example configuration.yaml entry
 mqtt:
   - valve:
       payload_open: "on"
-      payload_close: 
+      payload_close:
       payload_stop: "on"
 ```
 
+如果设置了 `command_topic`，MQTT 阀门将支持 `open` 和 `close` 命令。如果设置了 `payload_stop`，MQTT 阀门将支持 `stop`。
 
-如果设置了“command_topic”，MQTT 阀门将支持“open”和“close”命令。如果设置了“payload_stop”，则 MQTT 阀门支持“stop”。
+### 测试您的配置
 
-### 测试你的配置
-
-为了进行测试，您可以使用“mosquitto”或“mosquitto-clients”包附带的命令行工具“mosquitto_pub”来发送 MQTT 消息。这允许您手动操作阀门：
+要进行测试，您可以使用 `mosquitto` 或 `mosquitto-clients` 软件包附带的命令行工具 `mosquitto_pub` 发送 MQTT 消息。这使您可以手动操作阀门：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -t home-assistant/valve/set -m "CLOSE"

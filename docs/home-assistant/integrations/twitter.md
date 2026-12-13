@@ -1,48 +1,46 @@
 ---
 title: X
-description: 'X 集成使用 X(https://twitter.com) 从 Home Assistant 发送通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Notifications
 ha_release: 0.12
 ha_domain: twitter
+ha_category:
+  - News & social media
 ha_iot_class: Cloud Push
+ha_quality_scale: legacy
 ha_platforms:
   - notify
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 关于如何将 X 通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# X
 
-**X** 集成使用 [X](https://twitter.com) 从 Home Assistant 发送通知。
+**X** 集成 使用 [X](https://twitter.com) 来发送来自 Home Assistant 的通知。
 
 ## 设置
 
-请确保你已注册 X 开发者账号，然后前往 [X Apps](https://developer.twitter.com/en/portal/dashboard) 创建一个应用。如果你还没有开发者账号，则需要先申请，审批可能需要一些时间。
+请确保您已注册 X 开发者账号，然后前往 [X Apps](https://developer.twitter.com/en/portal/dashboard) 并创建一个应用。如果您还没有开发者账号，则需要先申请，审批可能需要一些时间。
 
 ### 应用权限
 
-如果你不执行此步骤，你的应用将只获得读取权限，无法代表你的 X 账号发布推文。
+如果不执行此步骤，您的应用将只获得读取权限，无法代表您的账号在 X 上发布推文。
 
-1. 打开应用的 **Settings**。
-2. 在 **User authentication settings** 下选择 `Set up`。
-3. 勾选 `OAuth 1.0a`。
-4. 将应用权限设为 `Read and write`。
-5. 输入 `callback` 和 `website` URL，然后点击保存。
+1. 访问该应用的 **Settings**（设置）。
+2. 在 **User authentication settings**（用户身份验证设置）下选择 `Set up`。
+3. 勾选 `OAuth 1.0a` 复选框。
+4. 将应用权限设置为 `Read and write`（读写）。
+5. 输入 `callback`（回调）和 `website`（网站）URL，然后点击保存。
 
-对于此集成来说，`callback` 或 `website` URL 填什么并不重要。
+对于本集成来说，回调或网站 URL 填写什么内容并不重要。
 
 ### 生成令牌和密钥
 
-1. 打开应用的 **Keys and tokens**。
-2. 在 **Consumer keys** 下选择 `Regenerate`，获取你的 **Consumer Key** 和 **Consumer Secret**。
-3. 在 **Access Tokens and Secret** 下选择 `Regenerate`，获取你的 **Access Token** 和 **Access Token Secret**。
+1. 访问该应用的 **Keys and tokens**（密钥和令牌）。
+2. 在 **Consumer keys** 下选择 `Regenerate`，以获取您的 **Consumer Key** 和 **Consumer Secret**。
+3. 在 **Access Tokens and Secret** 下选择 `Regenerate`，以获取您的 **Access Token** 和 **Access Token Secret**。
 
 ## 配置
 
-要将 X 添加到你的安装中，请将以下内容添加到你的 `configuration.yaml` 文件中：
+要将 X 添加到您的安装中，请在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 notify:
   - name: NOTIFIER_NAME
     platform: twitter
@@ -54,7 +52,7 @@ notify:
 
 ```yaml
 name:
-  description: 设置可选参数 `name` 可创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 操作。
+  description: 设置可选参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: "`notify`"
   type: string
@@ -75,7 +73,7 @@ access_token_secret:
   required: true
   type: string
 username:
-  description: "用于私信时，可填写不带 `@` 的 X 用户名，或带 `@` 并加引号。"
+  description: "X 用户名，不带 `@` 或带 `@` 并加引号，用于私信。"
   required: false
   type: string
 ```

@@ -1,221 +1,317 @@
 ---
 title: Brother Printer
-description: 'Brother Printer 集成允许您读取本地 Brother 打印机的当前数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - System monitor
 ha_release: 0.104
+ha_domain: brother
+ha_integration_type: device
+ha_category:
+  - Printers
 ha_iot_class: Local Polling
+ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - '@bieniu'
-ha_domain: brother
-ha_zeroconf: true
+  - @bieniu
 ha_platforms:
+  - binary_sensor
   - diagnostics
   - sensor
-ha_integration_type: device
-ha_quality_scale: platinum
+description: 有关如何将 Brother 打印机集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Brother Printer
 
-**Brother Printer** 集成允许您读取本地 Brother 打印机的当前数据。
+**Brother Printer** 集成 允许您从本地 Brother 打印机读取当前数据。
 
-它通常提供有关设备状态、剩余墨水或碳粉量以及硒鼓或打印机其他部件剩余寿命的信息。
-集成监控每个受支持的部件。
+它提供有关打印机状态、剩余墨粉或墨水量，以及硒鼓和打印机其他部件剩余寿命的信息。该集成会监控每个受支持的部件。
 
-## 前提条件
+## 支持的设备
 
-- 要启用 SNMP，请导航到打印机的网页界面（例如：`http://192.168.5.6`）并在 **Network** > **Protocol** > **SNMP** 下将其开启。 
-- 对于某些型号，访问网页界面受密码保护。 
-   - 对于某些打印机，默认密码印在打印机背面的贴纸上，前面有 **Pwd**。
-   - 如果打印机贴纸上没有密码，默认密码为 `initpass`。
-
-- 对于某些 Brother 设备，**SNMPv3 read-write access and v1/v2c read-only access** 是必需的选项（在高级设置下）。
-
-![Brother Printer 网页界面上的 SNMP 设置](/home-assistant/images/integrations/brother/brother-printer-webui.png)
+该集成支持通过 <abbr title="Simple Network Management Protocol">SNMP</abbr> 公开其状态的 Brother 打印机。喷墨打印机和激光打印机均受支持。
 
 ## 不支持的设备
 
-以下设备不受集成支持：
+以下设备不受该集成支持：
 
 - MFC-8660DN
 - MFC-8860DN
 
+## 前提条件
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+该集成通过 SNMP 从打印机读取数据，因此必须在打印机上开启 SNMP。
 
-```yaml
-Host:
-    description: "要控制的 Brother 打印机的主机名或 IP 地址。"
-Port:
-    description: "Brother 打印机的 SNMP 端口。"
-SNMP Community:
-    description: "设备之间相互通信的简单密码。"
-Type of the printer:
-    description: "Brother 打印机类型：ink 或 laser。"
-```
+1. 在浏览器中打开打印机的 Web 界面，例如 `http://192.168.5.6`。
+2. 如果 Web 界面要求输入密码，请登录。对于某些打印机，默认密码印在打印机背面的贴纸上，前面标有 **Pwd**。如果贴纸上没有密码，则默认密码为 `initpass`。
+3. 前往 **Network** > **Protocol** 并开启 **SNMP**。
+4. 对于某些打印机，您还需要在 SNMP 设置中选择 **SNMPv3 read-write access and v1/v2c read-only access**。
+
+![Brother Printer Web 界面上的 SNMP 设置](/home-assistant/images/integrations/brother/brother-printer-webui.png)
+
+## 配置
+
+要将 Brother Printer device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=brother)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=brother) 按钮。
+
+- 搜索 **Brother Printer** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：Brother 打印机的主机名或 IP 地址，例如 `192.168.5.6`。
+- **`Printer type`**：Brother 打印机的类型：**Ink**（喷墨）或 **Laser**（激光）。
+- **`Port`**：Brother 打印机的 SNMP 端口。可在 **Additional settings** 下找到。默认为 `161`。
+- **`SNMP Community`**：用于设备之间通信的简单密码。可在 **Additional settings** 下找到。默认为 `public`。
 
 ## 支持的功能
 
-Brother 集成提供以下实体。
+**Brother Printer** 集成提供以下实体（entity）。
+
+### 二进制传感器
+
+- **Door open**
+  - **描述**：打印机舱门已打开
+- **Input tray empty**
+  - **描述**：进纸盒为空
+  - **备注**：此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+- **Input tray missing**
+  - **描述**：进纸盒缺失
+  - **备注**：此实体默认禁用
+- **Low ink**
+  - **描述**：墨水量不足（仅限喷墨打印机）
+- **Low paper**
+  - **描述**：纸张不足
+  - **备注**：此实体默认禁用
+- **Low toner**
+  - **描述**：墨粉量不足（仅限激光打印机）
+- **No ink**
+  - **描述**：墨水已用尽（仅限喷墨打印机）
+- **No paper**
+  - **描述**：纸张已用尽
+- **No toner**
+  - **描述**：墨粉已用尽（仅限激光打印机）
+- **Output tray full**
+  - **描述**：出纸盒已满
+  - **备注**：此实体默认禁用
+- **Output tray near full**
+  - **描述**：出纸盒即将满
+  - **备注**：此实体默认禁用
+- **Output tray missing**
+  - **描述**：出纸盒缺失
+  - **备注**：此实体默认禁用
+- **Paper jam**
+  - **描述**：纸张卡住
+- **Preventive maintenance overdue**
+  - **描述**：预防性维护已逾期
+  - **备注**：此实体默认禁用
+- **Service requested**
+  - **描述**：打印机请求维修
+  - **备注**：此实体默认禁用
 
 ### 传感器
 
 - **Belt unit remaining lifetime**
   - **描述**：传送带单元的剩余寿命百分比
 - **Black drum page counter**
-  - **描述**：使用黑色硒鼓打印的总页数
+  - **描述**：黑色硒鼓打印的总页数
 - **Black drum remaining lifetime**
   - **描述**：黑色硒鼓的剩余寿命百分比
 - **Black drum remaining pages**
-  - **描述**：黑色硒鼓的估计剩余页数
+  - **描述**：黑色硒鼓的预计剩余页数
 - **Black ink remaining**
   - **描述**：黑色墨水剩余百分比
 - **Black toner remaining**
-  - **描述**：黑色碳粉剩余百分比
+  - **描述**：黑色墨粉剩余百分比
 - **B/W pages**
-  - **描述**：打印的黑白总页数
+  - **描述**：已打印的黑白页面总数
 - **Color pages**
-  - **描述**：打印的彩色总页数
+  - **描述**：已打印的彩色页面总数
 - **Cyan drum page counter**
-  - **描述**：使用青色硒鼓打印的总页数
+  - **描述**：青色硒鼓打印的总页数
 - **Cyan drum remaining lifetime**
   - **描述**：青色硒鼓的剩余寿命百分比
 - **Cyan drum remaining pages**
-  - **描述**：青色硒鼓的估计剩余页数
+  - **描述**：青色硒鼓的预计剩余页数
 - **Cyan ink remaining**
   - **描述**：青色墨水剩余百分比
 - **Cyan toner remaining**
-  - **描述**：青色碳粉剩余百分比
+  - **描述**：青色墨粉剩余百分比
+- **Device status**
+  - **描述**：当前设备状态或状况
 - **Drum page counter**
   - **描述**：使用主硒鼓打印的总页数
 - **Drum remaining lifetime**
   - **描述**：主硒鼓的剩余寿命百分比
 - **Drum remaining pages**
-  - **描述**：主硒鼓的估计剩余页数
+  - **描述**：主硒鼓的预计剩余页数
 - **Duplex unit page counter**
   - **描述**：使用双面打印单元打印的总页数
 - **Fuser remaining lifetime**
-  - **描述**：定影器单元的剩余寿命百分比
+  - **描述**：定影单元的剩余寿命百分比
+- **Ink capture box remaining lifetime**
+  - **描述**：墨水收集盒的剩余寿命百分比
 - **Laser remaining lifetime**
   - **描述**：激光单元的剩余寿命百分比
-- **Last restart**
-  - **描述**：上次打印机重启的日期和时间
-  - **备注**：此实体默认禁用
 - **Magenta drum page counter**
-  - **描述**：使用品红硒鼓打印的总页数
+  - **描述**：品红色硒鼓打印的总页数
 - **Magenta drum remaining lifetime**
-  - **描述**：品红硒鼓的剩余寿命百分比
+  - **描述**：品红色硒鼓的剩余寿命百分比
 - **Magenta drum remaining pages**
-  - **描述**：品红硒鼓的估计剩余页数
+  - **描述**：品红色硒鼓的预计剩余页数
 - **Magenta ink remaining**
-  - **描述**：品红墨水剩余百分比
+  - **描述**：品红色墨水剩余百分比
 - **Magenta toner remaining**
-  - **描述**：品红碳粉剩余百分比
+  - **描述**：品红色墨粉剩余百分比
 - **Page counter**
   - **描述**：打印机打印的总页数
 - **PF Kit 1 remaining lifetime**
-  - **描述**：送纸组件 1 的剩余寿命百分比
+  - **描述**：进纸套件 1 的剩余寿命百分比
 - **PF Kit MP remaining lifetime**
-  - **描述**：多用途托盘送纸组件的剩余寿命百分比
+  - **描述**：多功能纸盒进纸套件的剩余寿命百分比
+- **Printer status**
+  - **描述**：当前打印机状态（标准化值：`idle`、`printing`、`warmup` 或 `other`）
 - **Status**
-  - **描述**：当前打印机状态或条件
+  - **描述**：设备报告的原始打印机状态文本
+  - **备注**：此实体默认禁用。已被 **Printer status** 取代，后者报告一组固定的状态
+- **Uptime**
+  - **描述**：打印机上次重启的日期和时间
+  - **备注**：此实体默认禁用
 - **Yellow drum page counter**
-  - **描述**：使用黄色硒鼓打印的总页数
+  - **描述**：黄色硒鼓打印的总页数
 - **Yellow drum remaining lifetime**
   - **描述**：黄色硒鼓的剩余寿命百分比
 - **Yellow drum remaining pages**
-  - **描述**：黄色硒鼓的估计剩余页数
+  - **描述**：黄色硒鼓的预计剩余页数
 - **Yellow ink remaining**
   - **描述**：黄色墨水剩余百分比
 - **Yellow toner remaining**
-  - **描述**：黄色碳粉剩余百分比
+  - **描述**：黄色墨粉剩余百分比
 
 :::note
-并非所有打印机型号都支持所有列出的实体，实体集是针对特定打印机型号定制的。
-
+并非所有打印机型号都支持列出的所有实体。实体集合取决于打印机型号。
 :::
+
+## Brother Printer 自动化示例
+
+该集成的二进制传感器让您能够在集成检测到打印机问题时做出响应，例如打印机卡纸或纸张用尽时。
+以下是一个帮助您入门的示例。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：打印机卡纸或纸张用尽时收到通知
+
+使用 **Paper jam** 和 **No paper** 二进制传感器，在打印机需要关注时向您的手机发送通知。请将示例中的实体 ID 替换为您打印机的二进制传感器实体 ID。
+
+- **触发器**：状态改变
+  - **目标**：您打印机的 **Paper jam** 和 **No paper** 二进制传感器
+  - **到**：Problem
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+
+<details>
+<summary>卡纸或纸盒为空时通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Notify when the printer jams or runs out of paper"
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.hl_l2340d_paper_jam
+        - binary_sensor.hl_l2340d_no_paper
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The printer needs attention: paper jam or out of paper."
+```
+
+</details>
+
+</details>
+
 ## 数据更新
 
-默认情况下，集成每 30 秒从设备polls数据。
-
-## 可能的用例
-
-- 监控打印机状态，当卡纸或其他意外事件发生时发送通知。
-
-## 示例
-
-您可以配置 Home Assistant 在打印机卡纸或缺纸时提醒您，如下所示。首先，在 `template:` 部分下将以下内容添加到 "`configuration.yaml`" 中。
-将 `sensor.hl_l2340d_status` 替换为您传感器的实际名称。
-
-
-```yaml
-template:
-  - binary_sensor:
-    - name: '激光打印机缺纸'
-      state: >
-        {{ is_state('sensor.hl_l2340d_status', 'no paper') }}
-
-  - binary_sensor:
-    - name: '激光打印机卡纸'
-      state: >
-        {{ is_state('sensor.hl_l2340d_status', 'paper jam') }}
-```
-
-
-然后，在 `alert:` 部分下添加：
-
-```yaml
-  laser_out_of_paper:
-    name: 激光打印机缺纸
-    done_message: 激光打印机有纸了
-    entity_id: binary_sensor.laser_printer_out_of_paper
-    can_acknowledge: true
-    notifiers:
-      - my_phone_notify
-
-  laser_paper_jam:
-    name: 激光打印机卡纸
-    done_message: 激光打印机卡纸已清除
-    entity_id: binary_sensor.laser_printer_paper_jam
-    can_acknowledge: true
-    notifiers:
-      - my_phone_notify
-```
-
-以上内容将在检测到条件时发送卡纸或缺纸提醒，假设您已在手机上配置了 Home Assistant 应用，以便可以直接向其发送提醒。如果您不使用 Home Assistant 应用，则需要设置其他通知器。
-
-将 `my_phone_notify` 更改为您使用的实际通知器。
+**Brother Printer** 集成默认每 30 秒从打印机轮询一次数据。
 
 ## 已知限制
 
-- 一些非常旧的 Brother 打印机使用不同的数据格式。这些型号不受支持。集成将在配置期间显示有关信息。
+一些非常老旧的 Brother 打印机使用不同的数据格式，不受支持。该集成在设置过程中会显示相关提示消息。
 
 ## 故障排除
 
-### 更改 SNMP community 后打印机不可用
+<details>
+<summary>更改 SNMP community 后打印机不可用</summary>
 
-在打印机配置中更改 SNMP community 后，您需要在 Home Assistant 中重新配置设备。为此：
+### 症状：更改 SNMP community 后打印机变为不可用
 
-1. 转到 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/)。
+在打印机的 Web 界面中更改 SNMP community 后，打印机的实体在 Home Assistant 中变为不可用。
+
+#### 描述
+
+该集成使用存储在其配置中的 SNMP community。当打印机上的 community 发生变化时，Home Assistant 将无法再从打印机读取数据，直到您更新配置。
+
+#### 解决方法
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 2. 选择 **Brother Printer**。
-3. 点击 `[mdi:dots-vertical]`。
-4. 选择 **重新配置**。
+3. 选择条目旁边的三个点 [mdi:dots-vertical] 菜单，然后选择 **Reconfigure**。
+4. 在 **Additional settings** 下输入新的 SNMP community 并提交表单。
 
-### 集成报告通信或数据更新问题
+</details>
 
-1. 检查打印机是否在线并在本地网络上可用。
-2. 在打印机的网页界面中检查 SNMP 是否已启用。
-3. 在打印机的网页界面中，如果可用，验证是否启用了 **SNMPv3 read/write access and v1/v2c read-only access**。
+<details>
+<summary>集成报告通信或数据更新问题</summary>
+
+### 症状：集成报告通信或数据更新问题
+
+打印机的实体变为不可用，或者 [![Open **Settings** > **System** > **Logs** in your Home Assistant instance.](https://my.home-assistant.io/badges/logs.svg)](https://my.home-assistant.io/redirect/logs/) 中包含有关连接打印机或从中检索数据的消息。
+
+#### 描述
+
+Home Assistant 无法通过 SNMP 访问打印机，或者打印机未响应 SNMP 请求。
+
+#### 解决方法
+
+1. 检查打印机是否已开启，并且在您的本地网络中可以访问。
+2. 在打印机的 Web 界面中，检查 SNMP 是否已开启。
+3. 在打印机的 Web 界面中，如果该选项可用，请检查是否已选择 **SNMPv3 read-write access and v1/v2c read-only access**。
+
+</details>
 
 ## 移除集成
 
-此集成遵循标准集成移除流程。无需额外步骤。
+此集成遵循标准的集成移除流程，无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

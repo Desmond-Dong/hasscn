@@ -1,19 +1,35 @@
 ---
 title: 关于蓝图
-description: '本节提供蓝图的高级介绍。要查看用于创建有效蓝图的 YAML 模式说明，请参阅蓝图模式(/home-assistant/docs/blueprint/schema/)章节。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 蓝图是现成的自动化、脚本和模板实体，只需点击几下即可安装，并可根据您的家庭进行自定义，无需编写代码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/blueprint/schema/
+  - title: 关于蓝图模式
+  - docs: /docs/blueprint/selectors/
+  - title: 关于蓝图选择器
+  - docs: /docs/automation/using_blueprints/
+  - title: 在自动化中使用蓝图
+  - docs: /docs/blueprint/tutorial/
+  - title: "教程：创建自动化蓝图"
+  - title: "蓝图社区论坛"
+  - url: /get-blueprints
 ---
+
 # 关于蓝图
 
-本节提供蓝图的高级介绍。要查看用于创建有效蓝图的 YAML 模式说明，请参阅[蓝图模式](/home-assistant/docs/blueprint/schema/)章节。
+蓝图是向 Home Assistant 添加自动化、脚本或模板实体（template entity）的最简单方式。社区中的某个人已经完成了编写配置的工作，而您只需填写与您家庭相关的部分，例如要监视哪个传感器、要控制哪盏灯。
+
+您可以在[社区蓝图论坛][blueprint-forums]中找到适用于几乎所有常见用例的蓝图：运动感应灯、低电量通知、节日灯饰、基于在家的供暖控制等等。
+
+本页面是一个概要介绍。如果您想创建自己的蓝图并分享，请参阅[关于蓝图模式](/home-assistant/docs/blueprint/schema/)。
 
 ## 什么是蓝图？
 
-蓝图是一种脚本、自动化或[模板实体](/home-assistant/integrations/template/)配置，其中某些部分被标记为可配置。这使您能够基于同一个蓝图创建不同的脚本、自动化或模板实体。
+蓝图是一种 脚本、自动化 或[模板实体](/home-assistant/integrations/template/)配置，其中某些部分被留空，等待您来填写。这样，同一个蓝图就可以使用不同的设备和设置反复重用。
 
-想象一下，您想根据运动来控制灯光。蓝图会提供通用框架，同时让您选择特定的运动传感器作为输入，以及要控制的灯光。这样，一个蓝图就可以用来创建两个自动化。每个自动化都有自己的配置，并且彼此独立运行，但它们共享同一套基础自动化配置，因此您不必每次都从头设置。
+假设您想在检测到运动时打开一盏灯。蓝图提供了通用的自动化，同时让您选择_哪个_运动传感器和_哪盏_灯。您可以两次使用同一个蓝图，一次用于走廊，一次用于浴室，最终得到两个完全独立的自动化，它们各自按照您配置的方式运行。
 
-自动化会继承蓝图，因此对蓝图所做的更改会在下次重新加载自动化时应用到所有基于该蓝图创建的自动化中。这会在 Home Assistant 启动时发生。要手动重新加载自动化，请前往 [**设置** > **开发者工具** > **YAML**](https://my.home-assistant.io/redirect/server_controls/) 并重新加载自动化。
+自动化会继承构建它们所用的蓝图，因此如果蓝图被更新，所有使用该蓝图的自动化都会在 Home Assistant 下次重新加载时应用更改。要手动重新加载，请前往 [![Open **Settings** > **Tools** > **YAML** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_yaml.svg)](https://my.home-assistant.io/redirect/tools_yaml/) 并重新加载自动化。
 
-蓝图由社区在[蓝图社区论坛][blueprint-forums]分享。
+蓝图由社区在[蓝图社区论坛][blueprint-forums]中分享。
 
 [blueprint-forums]: /get-blueprints

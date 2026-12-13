@@ -1,88 +1,100 @@
 ---
 title: Todoist
-description: 'This integration allows you to connect to your Todoist projects(https://todoist.com) as todo(/home-assistant/integrations/todo/) or。'
-ha_category:
-  - Calendar
-  - To-do list
-ha_iot_class: Cloud Polling
 ha_release: 0.54
-ha_codeowners:
-  - '@boralyl'
 ha_domain: todoist
+related:
+  - docs: /integrations/todo
+  - title: 待办事项列表集成文档
+  - docs: /integrations/#to-do-list
+  - title: 待办事项列表集成列表
+  - docs: /dashboards/todo-list/
+  - title: 待办事项列表卡片
+  - docs: /dashboards/dashboards/
+  - title: Managing dashboards
+  - docs: /integrations/calendar/
+  - title: 日历
+  - url: https://todoist.com
+  - title: Todoist 项目
+ha_integration_type: service
+ha_category:
+  - Calendars & to-dos
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @boralyl
 ha_platforms:
   - calendar
   - todo
-ha_integration_type: service
-ha_config_flow: true
-related:
-  - docs: /integrations/todo
-    title: To-do list integration documentation
-  - docs: /integrations/#to-do-list
-    title: List of to-do list integrations
-  - docs: /dashboards/todo-list/
-    title: To-do list card
-  - docs: /dashboards/dashboards/
-    title: Dashboards
-  - docs: /integrations/calendar/
-    title: Calendar
-  - url: https://todoist.com
-    title: Todoist projects
+description: 将 Todoist 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Todoist
 
-This integration allows you to connect to your [Todoist projects](https://todoist.com) as [todo](/home-assistant/integrations/todo/) or [calendar](/home-assistant/integrations/calendar/) entities. All tasks get updated roughly every minute.
+此 集成 允许您将 [Todoist 项目](https://todoist.com) 作为 [todo](/home-assistant/integrations/todo/) 或 [calendar](/home-assistant/integrations/calendar/) 实体进行连接。所有任务大约每分钟更新一次。
 
+如果您在该项目中有到期任务，则 日历 实体将处于 `on` 状态。如果项目中的所有任务都已完成，或者项目根本没有任何任务，则它将处于 `off` 状态。
 
-A calendar entity will be `on` if you have a task due in that project. It will be `off` if all the tasks in the project are completed or if the project doesn't have any tasks at all.
+## 前提条件
 
-## Prerequisites
+您需要确定您的 Todoist API 令牌。前往 [Todoist 设置页面的 **Integrations** > **Developer** 部分](https://todoist.com/app/settings/integrations/developer)，在页面底部找到标记为 **API token** 的部分。复制该令牌并在您的配置文件中使用它。
 
-You need to determine your Todoist API token. Go to the [**Integrations** > **Developer** section on your Todoist settings page](https://todoist.com/app/settings/integrations/developer) and find the section labeled **API token** at the bottom of the page. Copy that token and use it in your configuration file.
+## 配置
 
+要将 Todoist service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
-
-## Custom projects
-
-You can manually configure the Todoist calendar (only) integration using "`configuration.yaml`" which can specify "custom" projects which match against criteria you set. You should
-prefer the above instructions for configuring Todoist from the UI.
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=todoist)
 
 <details>
-<summary>Manual custom projects configuration</summary>
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=todoist) 按钮。
+
+- 搜索 **Todoist** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 自定义项目
+
+您可以使用 `configuration.yaml` 手动配置 Todoist 日历（仅限）集成，它可以指定与您设置的条件相匹配的"自定义"项目。您应该优先使用上述通过 UI 配置 Todoist 的说明。
+
+<details>
+<summary>手动自定义项目配置</summary>
 
 ```yaml
 token:
-  description: The API token used to authorize Home Assistant to access your projects. Above you have more info about it.
+  description: 用于授权 Home Assistant 访问您的项目的 API 令牌。上文中有关于它的更多信息。
   required: true
   type: string
 custom_projects:
-  description: Details on any "custom" binary sensor projects you want to create.
+  description: 您想要创建的任何"自定义"二进制传感器项目的详细信息。
   required: false
   type: list
   keys:
     name:
-      description: The name of your custom project. Only required if you specify that you want to create a custom project.
+      description: 您的自定义项目的名称。仅当您指定要创建自定义项目时才需要。
       required: true
       type: string
     due_date_days:
-      description: Only include tasks due within this many days. If you don't have any tasks with a due date set, this returns nothing.
+      description: 仅包含在此天数内到期的任务。如果您没有任何设置了到期日期的任务，则不会返回任何内容。
       required: false
       type: integer
     include_projects:
-      description: Only include tasks in these projects. Tasks in all other projects will be ignored.
+      description: 仅包含这些项目中的任务。所有其他项目中的任务将被忽略。
       required: false
       type: list
     labels:
-      description: Only include tasks with at least one of these labels (i.e., this works as an `or` statement).
+      description: 仅包含至少具有这些标签之一的任务（也就是说，这相当于一个 `or` 语句）。
       required: false
       type: list
 ```
 
-Here's an example of a more advanced "`configuration.yaml`":
-
+下面是一个更高级的 `configuration.yaml` 示例：
 ```yaml
 # Example configuration.yaml entry
 calendar:
@@ -101,120 +113,56 @@ calendar:
           - Mathematical Structures II
           - Calculus II
 ```
+如您所见，这里有 4 个自定义项目：
 
-As you can see, there are 4 custom projects here:
+- 一个包含此账户上*所有*任务的项目。
 
-- A project containing *all* of the tasks on this account.
+- 一个包含此账户上今天到期的*所有*任务的项目。
 
-- A project containing *all* the tasks on this account that are due today.
+- 一个包含此账户上未来一周内到期的*所有*任务的项目。
 
-- A project containing *all* the tasks on this account due within the next week.
+- 一个包含带有"Homework"标签的所有内容的项目，仅考虑 2 个项目。
 
-- A project containing everything with the label "Homework", taking only 2 projects into account.
+您可以混合搭配这些属性来创建各种自定义项目。您甚至可以使用 [IFTTT](https://ifttt.com/todoist) 创建带有特定标签的任务，然后让 Home Assistant 在带有该标签的任务到期时执行某种自动化。
 
-You can mix-and-match these attributes to create all sorts of custom projects. You can even use [IFTTT](https://ifttt.com/todoist) to create a task with a certain label, then have Home Assistant do some kind of automation when a task with that label comes due.
-
-Home Assistant does its best to [determine what task in each project is "most" important](https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/todoist/calendar.py), and it's that task which has its state reported. You can access the other tasks you have due soon via the `all_tasks` array (see below).
-
+Home Assistant 会尽力[确定每个项目中"最"重要的任务](https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/todoist/calendar.py)，而正是该任务的状态会被报告。您可以通过 `all_tasks` 数组访问其他即将到期的任务（见下文）。
 
 </details>
 
-## To-do list entity
+## 待办事项列表实体
 
-See the [todo](/home-assistant/integrations/todo/) integration for details on how to manage
-items on the Todoist to-do list, including actions for creating and
-deleting to-do items.
+有关如何管理 Todoist 待办事项列表中的项目（包括创建和删除待办事项的动作）的详细信息，请参阅 [todo](/home-assistant/integrations/todo/) 集成。
 
-Todoist completed to-do items are not visible in Home Assistant because they
-are not returned by the Todoist REST API. Marking a To-do item as completed is
-effectively deleting it from Home Assistant, though completed tasks are visible in
-the Todoist UI.
+Todoist 已完成的待办事项在 Home Assistant 中不可见，因为 Todoist REST API 不会返回它们。将待办事项标记为已完成实际上就是将其从 Home Assistant 中删除，不过已完成的任务在 Todoist UI 中仍然可见。
 
-## Calendar entity attributes
+## 日历实体属性
 
- - **offset_reached**: Not used.
+ - **offset_reached**: 未使用。
 
- - **all_day**: `True` if the reported task doesn't have a due date. `False` if there is a due date set.
+ - **all_day**: 如果报告的任务没有到期日期，则为 `True`。如果设置了到期日期，则为 `False`。
 
- - **message**: The title of the "most important" task coming up in this project.
+ - **message**: 此项目中即将到来的"最重要"任务的标题。
 
- - **description**: A URL pointing to the task on the Todoist website.
+ - **description**: 指向 Todoist 网站上该任务的 URL。
 
- - **location**: Not used.
+ - **location**: 未使用。
 
- - **start_time**: The last time the Todoist integration got updated. Usually within the last minute.
+ - **start_time**: Todoist 集成上次更新的时间。通常在最后一分钟内。
 
- - **end_time**: When the task is due.
+ - **end_time**: 任务到期的时间。
 
-- **all_tasks**: A list of all tasks in this project, sorted from most important to least important.
+- **all_tasks**: 此项目中所有任务的列表，按从最重要到最不重要的顺序排序。
 
-- **priority**: The priority Todoist reports this task as having. 1 means lowest priority, 4 means highest. Note that this is the **opposite** of how things are displayed in the Todoist app!
+- **priority**: Todoist 报告的此任务的优先级。1 表示最低优先级，4 表示最高优先级。请注意，这与 Todoist 应用中的显示方式**相反**！
 
-- **task_comments**: Any comments added to this task.
+- **task_comments**: 添加到此任务的任何评论。
 
-- **task_labels**: All labels associated with this task.
+- **task_labels**: 与此任务关联的所有标签。
 
-- **overdue**: Whether the reported task is past its due date.
+- **overdue**: 报告的任务是否已超过其到期日期。
 
-- **due_today**: Whether the reported task is due today.
+- **due_today**: 报告的任务是否今天到期。
 
-## Actions
+## 动作列表
 
-You may use the actions from the [todo](/home-assistant/integrations/todo/) integration for
-creating, updating, or deleting to-do items on the to-do list.
-
-Todoist also comes with an additional action, `todoist.new_task` that offers
-more advanced attributes when creating a Todoist task. You can specify labels
-and a project, or you can leave them blank, and the task will go to your
-**Inbox** project.
-
-Here are two example JSON payloads resulting in the same task:
-
-```json
-{
-    "content": "Pick up the mail",
-    "project": "Errands",
-    "labels":"Homework,School",
-    "priority":3,
-    "due_date":"2017-09-12 14:00"
-}
-```
-
-```json
-{
-    "content": "Pick up the mail",
-    "project": "Errands",
-    "labels":"Homework,School",
-    "priority":3,
-    "due_date_string":"tomorrow at 14:00",
-    "due_date_lang":"en"
-}
-```
-
-- **content** (*Required*): The name of the task you want to create.
-
-- **description** (*Optional*): A description of the task.
-
-- **project** (*Optional*): The project to put the task in.
-
-- **section** (*Optional*): The section within the project to add the task to.
-
-- **labels** (*Optional*): Any labels you want to add to the task, separated by commas.
-
-- **assignee** (*Optional*): A member's username of a shared project to assign this task to. You find the username formatted as bold text in the collaborator menu of a shared project. 
-
-- **priority** (*Optional*): The priority of the task, from 1-4. Again, 1 means least important, and 4 means most important.
-
-- **due_date_string** (*Optional*): When the task should be due, in [natural language](https://get.todoist.help/hc/articles/205325931-Dates-and-Times). Mutually exclusive with `due_date`
-
-- **due_date_lang** (*Optional*): When `due_date_string` is set, it is possible to set the language.
-  Valid languages are: `en`, `da`, `pl`, `zh`, `ko`, `de`, `pt`, `ja`, `it`, `fr`, `sv`, `ru`, `es`, `nl`
-
-- **due_date** (*Optional*): When the task should be due, in either YYYY-MM-DD format or YYYY-MM-DD HH:MM format  (in UTC timezone). Mutually exclusive with `due_date_string`.
-
-- **reminder_date_string** (*Optional*):  When should user be reminded of this task, in [natural language](https://get.todoist.help/hc/articles/205325931-Dates-and-Times). Mutually exclusive with `reminder_date`
-
-- **reminder_date_lang** (*Optional*): When `reminder_date_string` is set, it is possible to set the language.
-  Valid languages are: `en`, `da`, `pl`, `zh`, `ko`, `de`, `pt`, `ja`, `it`, `fr`, `sv`, `ru`, `es`, `nl`
-
-- **reminder_date** (*Optional*): When should the user be reminded of this task, in either YYYY-MM-DD format or YYYY-MM-DD HH:MM format (in UTC timezone). Mutually exclusive with `reminder_date_string`.
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

@@ -1,59 +1,54 @@
 ---
 title: Lutron Homeworks
-description: 'Lutron(https://www.lutron.com/) 是一家美国照明控制公司。Lutron Homeworks Series 4 和 8 系统相对较旧（约 2003 年），并使用 RS-232 与家庭自动化系统通信。Home Assistant 中的 homeworks。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Hub
-  - Light
 ha_release: 0.85
-ha_iot_class: Local Push
 ha_domain: homeworks
+ha_integration_type: hub
+ha_category:
+  - Lighting systems
+ha_iot_class: Local Push
+ha_config_flow: true
 ha_platforms:
   - binary_sensor
   - button
   - light
-ha_integration_type: hub
-ha_config_flow: true
+description: 如何在 Home Assistant 中使用 Lutron Homeworks Series 4 & 8。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Lutron Homeworks
 
-[Lutron](https://www.lutron.com/) 是一家美国照明控制公司。Lutron Homeworks Series 4 和 8 系统相对较旧（约 2003 年），并使用 RS-232 与家庭自动化系统通信。Home Assistant 中的 `homeworks` 集成负责与这些系统的主控制器通信，通信通过以太网转串口转换器（例如 NPort）进行。
+[Lutron](https://www.lutron.com/) 是一家美国的照明控制公司。Lutron Homeworks Series 4 & 8 系统相对较老（约 2003 年），使用 RS-232 连接与家庭自动化系统通信。Home Assistant 中的 `homeworks` 集成负责与这些系统的主控制器通信。通信通过以太网转串口转换器（例如 NPort）进行。
 
-目前仅支持 Homeworks 系统的一部分功能，即灯光和键盘。
+仅支持 Homeworks 系统的一部分——灯具和键盘面板。
 
-Lutron 多年来推出了许多系统，每种系统都有其独特的接口协议。Homeworks 系统有三种：QS、Series 4 和 8，以及 original。此平台仅适用于 Series 4 和 8。另有 [lutron](/home-assistant/integrations/lutron/) 集成用于处理 Lutron RadioRA 2 系统。
+Lutron 多年来创建了许多系统，每个系统都有自己独特的接口协议。Homeworks 系统有三种——QS、Series 4 & 8 和原始版本。此平台仅适用于 Series 4 & 8。还有另一个集成 [lutron](/home-assistant/integrations/lutron/) 用于处理 Lutron RadioRA 2 系统。
 
-Homeworks 键盘按钮是瞬时开关。按钮按下后即释放，因此没有持续的“状态”。按钮会产生 `homeworks_button_press` 和 `homeworks_button_release` 事件。这些事件包含被按下按钮的 "id"、"name" 和 "button"。"id" 从 "name" 派生，"button" 是键盘上的按钮编号（从 1 开始）。您还可以添加二元传感器实体来表示键盘 LED 是否点亮，并添加按钮实体来触发绑定到某个键盘按钮的动作。
+Homeworks 键盘面板的按钮是瞬时开关。按钮被按下然后释放，这意味着没有“状态”。按钮会生成 `homeworks_button_press` 和 `homeworks_button_release` 事件。这些事件包含被按下按钮的“id”、“name”和“button”。“id”由“name”派生而来，“button”是按钮在键盘面板上的编号（从 1 开始）。还可以添加二进制传感器实体来指示键盘面板的 LED 是否点亮，以及按钮实体，用于触发绑定到键盘面板按钮的动作。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Lutron Homeworks hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-用于从控制器自动提取设备信息的协议没有公开文档。因此灯光和键盘需要手动添加，这可以在添加集成后通过配置完成。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=homeworks)
 
-## Actions
+<details>
+<summary>手动配置步骤</summary>
 
-### Action: Send command
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-`homeworks.send_command` 动作用于向 Lutron Homeworks 控制器发送自定义命令。
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-| Data attribute | Optional | Example                 | Description                                         |
-| ---------------------- | -------- | ----------------------- | --------------------------------------------------- |
-| `controller_id`        | No       | `homeworks`             | 要将命令发送到的控制器。 |
-| `command`              | No       | `KBP, [02:08:02:01], 1` | 要发送的命令。可以是单条命令，也可以是命令列表。除[控制器支持的命令](https://assets.lutron.com/a/documents/hwi%20rs232%20protocol.pdf)外，还支持特殊命令 `DELAY <ms>`，其中 ms 为等待的毫秒数。 |
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=homeworks) 按钮。
 
-#### Sending a list of commands 
+- 搜索 **Lutron Homeworks** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-以下示例展示了如何先发送 `KBP`，等待 0.5 秒，再发送 `KBR`，以模拟持续半秒的键盘按键动作。
+</details>
 
-```yaml
-action: homeworks.send_command
-data:
-  controller_id: "homeworks"
-  command:
-    - "KBP, [02:08:02:01], 1"
-    - "DELAY 500"
-    - "KBR, [02:08:02:01], 1"
-```
+从控制器自动提取设备信息的协议没有文档说明。灯具和键盘面板需要手动添加。这需要在添加集成后对其进行配置来完成。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

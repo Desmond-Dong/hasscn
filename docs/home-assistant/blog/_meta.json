@@ -1,12 +1,46 @@
 [
-  { "label": "博客首页", "link": "/blog/" },
-  { "label": "2026.3: 大扫除", "link": "/blog/2026-03-04-release-20263" },
-  { "label": "Heiman 加入 WWHa", "link": "/blog/2026-02-24-heiman-joins-works-with-home-assistant" },
-  { "label": "2026.2: 家，甜蜜的概览", "link": "/blog/2026-02-04-release-20262" },
-  { "label": "2026.1: 家就是仪表盘所在", "link": "/blog/2026-01-07-release-20261" },
-  { "label": "Music Assistant 2.7", "link": "/blog/2025-12-17-music-assistant-2-7" },
-  { "label": "2025.12: 触发节日", "link": "/blog/2025-12-03-release-202512" },
-  { "label": "2025.11: 选择、自动化和派", "link": "/blog/2025-11-05-release-202511" },
-  { "label": "2025.10: 撤销、重做", "link": "/blog/2025-10-01-release-202510" },
-  { "label": "Home Assistant 12 岁", "link": "/blog/2025-09-17-home-assistant-turns-12" }
+  {
+    "label": "博客首页",
+    "link": "/blog/"
+  },
+  {
+    "label": "OpenDisplay 的新家",
+    "link": "/blog/2026-12-03-a-new-home-for-opendisplay"
+  },
+  {
+    "label": "2026.12：遮阳帘之下 🪟",
+    "link": "/blog/2026-12-02-release-202612"
+  },
+  {
+    "label": "Companion app：结束对 Android 6.0 的支持",
+    "link": "/blog/2026-12-01-companion-app-ending-support-for-android-6"
+  },
+  {
+    "label": "2026 社区日：你们的表现太出色了！",
+    "link": "/blog/2026-11-19-community-day-2026-you-knocked-it-out-of-the-park"
+  },
+  {
+    "label": "Aeotec 加入 Works with Home Assistant",
+    "link": "/blog/2026-11-18-aeotec-joins-works-with-home-assistant"
+  },
+  {
+    "label": "不让任何设备掉队：Home Assistant Connect AUX-2",
+    "link": "/blog/2026-11-11-no-device-left-behind-home-assistant-connect-aux-2"
+  },
+  {
+    "label": "2026.11: A lot in store!",
+    "link": "/blog/2026-11-04-release-202611"
+  },
+  {
+    "label": "由您的反馈塑造的 Home Assistant 命名方式",
+    "link": "/blog/2026-11-03-naming-things-in-home-assistant"
+  },
+  {
+    "label": "\"What the Heck?!\" 2026：家中人人都有发言权",
+    "link": "/blog/2026-10-29-what-the-heck-2026-everyone-at-home-gets-a-say"
+  },
+  {
+    "label": "Everything Smart Home 加入 Works with Home Assistant 计划",
+    "link": "/blog/2026-10-27-everything-smart-home-joins-works-with-home-assistant"
+  }
 ]

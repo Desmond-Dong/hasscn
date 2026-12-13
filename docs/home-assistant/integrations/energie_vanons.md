@@ -1,23 +1,47 @@
 ---
 title: Energie VanOns
-description: '此集成由 Motionblinds(/home-assistant/integrations/motionblinds/) 集成支持。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Energy
 ha_domain: energie_vanons
 ha_release: 2023.2
 ha_integration_type: virtual
 ha_supporting_domain: energyzero
 ha_supporting_integration: EnergyZero
-ha_codeowners:
-  - '@klaasnicolaas'
-ha_config_flow: true
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_iot_class: Cloud Polling
+description: 使用 EnergyZero 集成连接并控制您的 Energie VanOns 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Energie VanOns
 
-:::note
-此集成由 [Motionblinds](/home-assistant/integrations/motion_blinds/) 集成支持。
-:::
+Home Assistant 对 Energie VanOns 设备的支持由
+[EnergyZero](/home-assistant/integrations/energyzero)
+集成提供。
+
+Energie VanOns 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
+[EnergyZero](/home-assistant/integrations/energyzero)
+集成来使用它们。
+
+## 配置
+
+要将 Energie VanOns 集成 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=energyzero)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=energyzero) 按钮。
+
+- 搜索 **Energie VanOns** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 使用信息
+
+有关如何在 Home Assistant 中使用 Energie VanOns 的更多文档，请参阅
+[EnergyZero 集成文档页面](/home-assistant/integrations/energyzero)。

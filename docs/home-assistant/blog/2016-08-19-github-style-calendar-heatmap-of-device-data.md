@@ -1,10 +1,11 @@
 ---
-title: GitHub 风格的设备数据日历热力图
-description: '感谢 Anton Kireyeu(https://github.com/kireyeu)，我们要展示另一个精彩的 Jupyter notebook。我想大家都知道 GitHub 用来可视化您在时间线上每天提交次数的图表。这就是所谓的热力图heatmap。如果有更多的提交，它就会变得更热。'
+title: Github 风格的设备数据日历热力图
+description: 从你的设备数据生成 Github 风格的日历热力图。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# GitHub 风格的设备数据日历热力图
 
-感谢 [Anton Kireyeu](https://github.com/kireyeu)，我们要展示另一个精彩的 [Jupyter notebook]。我想大家都知道 GitHub 用来可视化您在时间线上每天提交次数的图表。这就是所谓的[热力图][heatmap]。如果有更多的提交，它就会变得更热。最新的 [notebook][nb-prev] 可以为您的设备做同样的事情。更准确地说，是针对您的设备在家的时间。
+# Github 风格的设备数据日历热力图
+
+感谢 [Anton Kireyeu](https://github.com/kireyeu)，我们得以呈现另一个精彩的 [Jupyter notebook]。我想大家都知道 Github 用来在时间线上可视化你每天提交次数的图表。它是一种所谓的[热力图]（heatmap）。提交越多，颜色就越热。最新的 [notebook][nb-prev] 能够为你的设备实现同样的功能。更准确地说，是针对你的设备在家的时段。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2016-08-data-exploration/heatmap.png'>

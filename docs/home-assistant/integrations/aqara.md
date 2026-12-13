@@ -1,13 +1,11 @@
 ---
 title: Aqara
-description: 'Aqara(https://www.aqara.com/) is a member of the Works with Home Assistant partner program for their Matter products. Aqara is committed to making sure。'
-ha_release: '2024.10'
+ha_release: 2024.10
 ha_iot_class: Local Push
-ha_category:
-  - Lock
-  - Sensor
-  - Binary sensor
-  - Light
+ha_categories:
+  - sensors
+  - security_safety.locks_access
+  - lighting
 ha_domain: aqara
 ha_integration_type: brand
 works_with:
@@ -19,27 +17,17 @@ ha_platforms:
   - light
 ha_iot_standard: matter
 ha_brand: true
+description: 使用 Matter 集成连接并控制您的 Aqara Matter 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Aqara
 
-[Aqara](https://www.aqara.com/) is a member of the Works with Home Assistant partner program for their Matter products. Aqara is committed to making sure their products are up-to-date and ready to use in Home Assistant.
+[Aqara](https://www.aqara.com/) 是 Works with Home Assistant 合作伙伴计划的成员，其 Matter 产品均属该计划。Aqara 致力于确保其产品保持最新状态，并可在 Home Assistant 中随时使用。
 
-Aqara Matter devices work locally and integrate seamlessly with the Matter integration in Home Assistant. As all connectivity happens locally, status updates and device control happen instantly in Home Assistant.
+  Aqara Matter 设备在本地运行，可与 Home Assistant 中的 Matter 集成无缝集成。由于所有连接均在本地进行，状态更新和设备控制都会在 Home Assistant 中即时完成。
 
-[![Open **Add device** in your Home Assistant instance.](https://my.home-assistant.io/badges/add_matter_device.svg)](https://my.home-assistant.io/redirect/add_matter_device/?domain=aqara)
+  [![Open **Add device** in your Home Assistant instance.](https://my.home-assistant.io/badges/add_matter_device.svg)](https://my.home-assistant.io/redirect/add_matter_device/?domain=aqara)
 
-[Learn more about Matter in Home Assistant.](/home-assistant/integrations/matter/)
+  [了解有关 Home Assistant 中 Matter 的更多信息。](/home-assistant/integrations/matter/)
 
-## 支持的设备
-
-- [Hub M3](https://www.aqara.com/en/product/hub-m3/)
-- [LED Bulb T2 (E26, CCT)](https://www.aqara.com/en/product/led-bulb-t2/)
-- [LED Bulb T2 (E26, RGB+CT)](https://www.aqara.com/en/product/led-bulb-t2/)
-- [Smart Lock U200](https://www.aqara.com/en/product/smart-lock-u200/)
-- [Smart Lock U300](https://www.aqara.com/en/product/smart-lock-u300/)
-- [Motion and Light Sensor P2](https://www.aqara.com/en/product/motion-and-light-sensor-p2/)
-- [Door and Window Sensor P2](https://www.aqara.com/en/product/door-and-window-sensor-p2/)
-- [Climate Sensor](https://www.aqara.com/en/product/climate-sensor-w100/)
-- [Light Switch H2 US](https://www.aqara.com/us/product/light-switch-h2-us/)
-- [Light Switch H2 EU](https://www.aqara.com/en/product/light-switch-h2-eu/)
-- [Presence Sensor FP300](https://www.aqara.com/en/product/presence-multi-sensor-fp300/)
+## Works with Home Assistant 认证设备

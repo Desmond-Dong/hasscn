@@ -1,29 +1,29 @@
 ---
 title: Input select
-description: 'Input select 集成允许您定义一个可通过前端选择的值列表，并可在自动化条件中使用。当您选择新项目时，会生成状态变化事件。该状态事件可用作 automation 触发器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Automation
-  - Helper
 ha_release: 0.13
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: input_select
 ha_integration_type: helper
+ha_category:
+  - Store a value
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 关于如何将 input select 集成接入 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Input select
 
-**Input select** 集成允许您定义一个可通过前端选择的值列表，并可在自动化条件中使用。当您选择新项目时，会生成状态变化事件。该状态事件可用作 `automation` 触发器。
+**Input select**（输入选择）集成 集成可让你创建一个下拉列表 辅助元素：一个存储从你定义的选项列表中所选值的实体（entity）。由于该值不与物理设备绑定，你可以将它作为自动化、脚本和仪表盘的可选设置使用。例如，你可以创建一个下拉列表辅助元素来选择今天谁做饭、选择恒温器模式，或选择一个家居场景。
 
-配置输入选择的首选方式是通过用户界面：前往 **[Settings > Devices & services > Helpers](https://my.home-assistant.io/redirect/helpers/)**。选择添加按钮，然后选择 **[Dropdown](https://my.home-assistant.io/redirect/config_flow_start/?domain=input_select)** 选项。
+在仪表盘上，下拉列表辅助元素会显示为一个可供选择的下拉菜单。每次你选择一个新选项时，Home Assistant 都会记录一个新的 状态，你可以将其用作自动化中的触发器（trigger）或条件（condition）。你的自动化和脚本也可以更改所选选项，这使得下拉列表辅助元素成为在 UI 和自动化之间共享设置的一种便捷方式。
 
-要通过用户界面添加 **Helpers**，您的 "`configuration.yaml`" 中应包含 `default_config:`。除非您手动删除，否则默认情况下它已经存在。
-如果您已从配置中移除了 `default_config:`，则必须先将 `input_select:` 添加到您的 `configuration.yaml` 中，然后才能使用 UI。
+## 创建下拉列表辅助元素
 
-输入选择也可以通过 "`configuration.yaml`" 配置：
+1. 前往 [![Open **设置** > **设备与服务** > **辅助元素** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)，然后选择 **创建辅助元素**。
+2. 选择 **[![Open 下拉列表 in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=input_select)**。
+
+输入选择也可以通过 `configuration.yaml` 进行配置：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 input_select:
   who_cooks:
     name: Who cooks today
@@ -40,7 +40,7 @@ input_select:
 ```
 
 ```yaml
-  input_select:
+input_select:
     description: 输入的别名。允许多个条目。
     required: true
     type: map
@@ -59,63 +59,35 @@ input_select:
         type: map
         default: options 的第一个元素
       icon:
-        description: 在前端输入元素前显示的图标。
+        description: 在前端中显示在输入元素前面的图标。
         required: false
         type: icon
 ```
 
 :::note
-由于 YAML 会将某些值视为等效的[布尔值](https://yaml.org/type/bool.html)，因此如果将 `On`、`Yes`、`Y`、`Off`、`No` 或 `N` 的任意大小写形式用作选项名称，除非用引号包裹，否则它们会被替换为 `True` 和 `False`。
-
+由于 YAML 将[布尔值](https://yaml.org/type/bool.html)定义为等价，任何用作选项名称的 'On'、'Yes'、'Y'、'Off'、'No' 或 'N' 的变体（不区分大小写）都将被替换为 True 和 False，除非它们用引号定义。
 :::
-### 恢复状态
 
-如果您为 `initial` 设置了有效值，此集成启动时会使用该值作为状态。否则，它会恢复 Home Assistant 停止前的状态。
+## 恢复状态
 
-### 操作
+如果你为 `initial` 设置了一个有效值，此集成将以该值作为状态启动。否则，它将恢复 Home Assistant 停止前的状态。
 
-此集成提供多个操作来修改 `input_select` 的状态。
+## 场景
 
-| Action          | Data                        | Description                                           |
-| --------------- | --------------------------- | ----------------------------------------------------- |
-| `select_option` | `option`                    | 可用于选择特定选项。                                  |
-| `set_options`   | `options`<br>`entity_id(s)` | 设置特定 `input_select` 实体的选项。                  |
-| `select_first`  |                             | 选择第一个选项。                                      |
-| `select_last`   |                             | 选择最后一个选项。                                    |
-| `reload`        |                             | 重新加载 `input_select` 配置                          |
-
-#### Action `input_select.select_next`
-
-选择下一个选项。
-
-| Data attribute | Optional | Description                                                         |
-| ---------------------- | -------- | ------------------------------------------------------------------- |
-| `cycle`                | yes      | 是否在最后一个值之后循环回到第一个值。默认值：`true`                |
-
-#### Action `input_select.select_previous`
-
-选择上一个选项。
-
-| Data attribute | Optional | Description                                                          |
-| ---------------------- | -------- | -------------------------------------------------------------------- |
-| `cycle`                | yes      | 是否在第一个值之前循环到最后一个值。默认值：`true`                  |
-
-### 场景
-
-在 [Scene](/home-assistant/integrations/scene/) 中指定目标选项很简单：
+在[场景（Scene）](/home-assistant/integrations/scene/)中指定目标选项非常简单：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 scene:
   - name: Example1
     entities:
       input_select.who_cooks: Paulus
 ```
 
-选项列表也可以在 [Scene](/home-assistant/integrations/scene) 中设置。此时，您还需要指定新的状态值。
+选项列表也可以在[场景（Scene）](/home-assistant/integrations/scene)中设置。在这种情况下，你还需要指定新的状态是什么。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 scene:
   - name: Example2
     entities:
@@ -127,13 +99,24 @@ scene:
         state: Bob
 ```
 
+## 触发器列表
+
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
+
+## 条件列表
+
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 自动化示例
 
-以下示例展示了如何在自动化中使用 `input_select.select_option` 操作：
+以下示例展示了在自动化中使用 `input_select.select_option` 动作：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 automation:
   - alias: "example automation"
     triggers:
@@ -147,10 +130,10 @@ automation:
           option: "Paulus"
 ```
 
-要动态设置 `input_select` 的选项，您可以在自动化中调用 `input_select.set_options`：
+要动态设置 `input_select` 的选项，你可以在自动化中调用 `input_select.set_options`：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 automation:
   - alias: "example automation"
     triggers:
@@ -164,13 +147,12 @@ automation:
           options: ["Item A", "Item B", "Item C"]
 ```
 
-下面展示了一个双向使用 `input_select` 的示例：它既可由 MQTT 自动化操作设置，也可反过来控制 MQTT。
-
+以双向方式使用 `input_select` 的示例，即在自动化中既被 MQTT 动作设置，又控制 MQTT 动作。
 
 ```yaml
-# 在自动化操作中使用 `input_select` 的 configuration.yaml 示例条目
-   
-# 定义 input_select
+# Example configuration.yaml entry using 'input_select' in an action in an automation
+
+# Define input_select
 input_select:
   thermostat_mode:
     name: Thermostat Mode
@@ -181,9 +163,9 @@ input_select:
       - "heat"
     icon: mdi:target
 
-# 自动化。
-# 当通过 MQTT 保留主题 `thermostatMode` 收到值时，此自动化脚本会运行
-# 它会设置界面中的值选择器。该选择器在值变化时也有自己的自动化。
+# Automation.
+ # This automation script runs when a value is received via MQTT on retained topic: thermostatMode
+ # It sets the value selector on the GUI. This selector also had its own automation when the value is changed.
 - alias: "Set Thermostat Mode Selector"
   triggers:
     - trigger: mqtt
@@ -196,8 +178,8 @@ input_select:
       data:
         option: "{{ trigger.payload }}"
 
-# 当温控器模式选择器发生变化时，此自动化脚本会运行。
-# 它会将自己的值发布到同一个已订阅的 MQTT 主题。
+ # This automation script runs when the thermostat mode selector is changed.
+ # It publishes its value to the same MQTT topic it is also subscribed to.
 - alias: "Set Thermostat Mode"
   triggers:
     - trigger: state
@@ -210,4 +192,20 @@ input_select:
         payload: "{{ states('input_select.thermostat_mode') }}"
 ```
 
+## 故障排除
 
+### 用户界面中缺少下拉列表辅助元素选项
+
+#### 症状
+
+当你前往 [![Open **设置** > **设备与服务** > **辅助元素** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/) 添加辅助元素时，列表中没有 **下拉列表** 选项。
+
+#### 说明
+
+下拉列表辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，它默认是你的 `configuration.yaml` 的一部分。如果你移除了 `default_config:`，该选项将不再可用。
+
+#### 解决方法
+
+1. 将 `input_select:` 添加到你的 `configuration.yaml` 中。
+2. 重启 Home Assistant。
+3. 重启后，从用户界面创建你的下拉列表辅助元素。

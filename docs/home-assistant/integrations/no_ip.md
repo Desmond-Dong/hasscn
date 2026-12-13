@@ -1,26 +1,23 @@
 ---
 title: No-IP.com
-description: 'With the No-IP.com integration you can keep your current IP address in sync with your NO-IP.com(https://www.noip.com) hostname or domain. 本页属于 Home。'
-
-ha_category:
-  - Network
-ha_iot_class: Cloud Polling
 ha_release: 0.57
 ha_domain: no_ip
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Routers & network
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+description: 让你的计算机在 NO-IP.com 动态 DNS 中保持注册。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# No-IP.com
 
-With the **No-IP.com** integration you can keep your current IP address in sync with your [NO-IP.com](https://www.noip.com)  hostname or domain.  
+通过 **No-IP.com** 集成，你可以将当前的 IP 地址与你的 [NO-IP.com](https://www.noip.com) 主机名或域名保持同步。
 
-请注意，它不会确认您的主机名（免费域名定期需要确认）；您仍然需要手动执行此操作。
+请注意，它不会确认你的主机名（免费域名需要定期确认）；你仍需手动完成此操作。
 
-To use the integration in your installation, add the following to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes.
+要在你的安装中使用该 集成，请将以下内容添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Example configuration.yaml entry
@@ -31,20 +28,20 @@ no_ip:
 ```
 
 ```yaml
-  domain:
-    description: Your fully qualified domain name (FQDN).
+domain:
+    description: 你的完全限定域名（FQDN）。
     required: true
     type: string
   username:
-    description: The generated username for this DDNS record.
+    description: 为此 DDNS 记录生成的用户名。
     required: true
     type: string
   password:
-    description: The generated password for this DDNS record.
+    description: 为此 DDNS 记录生成的密码。
     required: true
     type: string
   timeout:
-    description: Timeout (in seconds) for the API calls.
+    description: API 调用的超时时间（秒）。
     required: false
     type: integer
     default: 10

@@ -1,47 +1,50 @@
 ---
 title: Gitter
-description: 'Gitter 集成可让您监控 Gitter.im(https://gitter.im) 聊天室中的未读消息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
-ha_iot_class: Cloud Polling
-ha_release: 0.47
+ha_release: 0.69
 ha_domain: gitter
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+  - title: 配置文件
+ha_integration_type: virtual
+ha_supporting_domain: matrix
+ha_supporting_integration: Matrix
+description: 使用 Matrix 集成连接并控制您的 Gitter 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Gitter
 
-**Gitter** 集成可让您监控 [Gitter.im](https://gitter.im) 聊天室中的未读消息。
+Home Assistant 对 Gitter 设备的支持由
+[Matrix](/home-assistant/integrations/matrix)
+集成提供。
+
+Gitter 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
+[Matrix](/home-assistant/integrations/matrix)
+集成来使用它们。
 
 ## 配置
 
-访问 [Gitter Developer Apps](https://developer.gitter.im/apps) 获取您的“Personal Access Token”。
+要将 Gitter 集成 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-若要在您的安装中使用 Gitter 集成，请将以下内容添加到您的 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=matrix)
 
-```yaml
-# configuration.yaml 示例条目
-sensor:
-  - platform: gitter
-    api_key: YOUR_API_TOKEN
-```
+<details>
+<summary>手动配置步骤</summary>
 
-```yaml
-api_key:
-  description: 您的 Gitter.im API 令牌。
-  required: true
-  type: string
-room:
-  description: 要监控的 Gitter 房间。
-  required: false
-  type: string
-  default: "`home-assistant/home-assistant`"
-```
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=matrix) 按钮。
+
+- 搜索 **Gitter** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 使用信息
+
+有关如何在 Home Assistant 中使用 Gitter 的更多文档，请参阅
+[Matrix 集成文档页面](/home-assistant/integrations/matrix)。

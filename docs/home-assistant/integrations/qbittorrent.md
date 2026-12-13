@@ -1,33 +1,52 @@
 ---
 title: qBittorrent
-description: 'qBittorrent integration 允许您在 Home Assistant 中监控 qBittorrent(https://www.qbittorrent.org/) 的下载，并根据信息设置自动化。 您可以通过 Alternative speed 开关控制备用速度。'
-ha_category:
-  - Downloading
 ha_release: 0.84
-ha_config_flow: true
-ha_iot_class: Local Polling
 ha_domain: qbittorrent
+ha_integration_type: service
+ha_category:
+  - NAS & servers
+ha_iot_class: Local Polling
+ha_config_flow: true
 ha_codeowners:
-  - '@geoffreylagaisse'
-  - '@finder39'
+  - @geoffreylagaisse
+  - @finder39
 ha_platforms:
+  - diagnostics
   - sensor
   - switch
-ha_integration_type: service
+description: 有关如何在 Home Assistant 中集成 qBittorrent 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # qBittorrent
 
-**qBittorrent** integration 允许您在 Home Assistant 中监控 [qBittorrent](https://www.qbittorrent.org/) 的下载，并根据信息设置自动化。
-您可以通过 `Alternative speed` 开关控制备用速度。
+**qBittorrent** 集成 集成允许您在 Home Assistant 中通过 [qBittorrent](https://www.qbittorrent.org/) 监控下载，并根据相关信息设置自动化。您可以通过 `Alternative speed` 开关控制备用速度。
 
 ## 设置
 
-此传感器需要启用 qBittorrent Web UI。[官方参考](https://github.com/qbittorrent/qBittorrent/wiki#webui-related)描述了如何设置 Web UI。
+此传感器需要启用 qBittorrent Web UI。[官方参考文档](https://github.com/qbittorrent/qBittorrent/wiki#webui-related)介绍了如何设置 Web UI。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 qBittorrent service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=qbittorrent)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=qbittorrent) 按钮。
+
+- 搜索 **qBittorrent** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 传感器
 
@@ -35,58 +54,26 @@ qBittorrent 集成将添加以下传感器：
 
 - `sensor.qbittorrent_status`：qBittorrent 的状态 - `up_down`、`seeding`、`downloading` 或 `idle`。
 - `sensor.qbittorrent_connection_status`：qBittorrent 的连接状态 - `connected`、`firewalled` 或 `disconnected`。
-- `sensor.qbittorrent_upload_speed`：当前总上传速度（以 kB/s 为单位）。
-- `sensor.qbittorrent_download_speed`：当前总下载速度（以 kB/s 为单位）。
-- `sensor.qbittorrent_upload_speed_limit`：活动的 qBittorrent 上传速度限制（默认禁用）。
-- `sensor.qbittorrent_download_speed_limit`：活动的 qBittorrent 下载速度限制（默认禁用）。
-- `sensor.qbittorrent_alltime_upload`：上传数据的总量。
-- `sensor.qbittorrent_alltime_download`：下载数据的总量。
-- `sensor.qbittorrent_global_ratio`：全局分享率（默认禁用）。
+- `sensor.qbittorrent_upload_speed`：当前总上传速度（kB/s）。
+- `sensor.qbittorrent_download_speed`：当前总下载速度（kB/s）。
+- `sensor.qbittorrent_upload_speed_limit`：当前生效的 qBittorrent 上传速度限制（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- `sensor.qbittorrent_download_speed_limit`：当前生效的 qBittorrent 下载速度限制（默认禁用）。
+- `sensor.qbittorrent_alltime_upload`：累计上传的数据总量。
+- `sensor.qbittorrent_alltime_download`：累计下载的数据总量。
+- `sensor.qbittorrent_global_ratio`：全局分享比率（默认禁用）。
 - `sensor.qbittorrent_all_torrents`：qBittorrent 中当前的种子总数。
-- `sensor.qbittorrent_active_torrents`：qBittorrent 中当前活动的种子。
-- `sensor.qbittorrent_inactive_torrents`：qBittorrent 中当前不活动的种子。
-- `sensor.qbittorrent_paused_torrents`：qBittorrent 中当前暂停的种子。
-- `sensor.qbittorrent_errored_torrents`：qBittorrent 中当前出错的种子。
+- `sensor.qbittorrent_completed_torrents`：已完成下载的种子数量，包括正在做种、已停止、排队上传或正在校验的种子。
+- `sensor.qbittorrent_active_torrents`：qBittorrent 中当前活跃的种子数量。
+- `sensor.qbittorrent_inactive_torrents`：qBittorrent 中当前不活跃的种子数量。
+- `sensor.qbittorrent_paused_torrents`：qBittorrent 中当前已暂停的种子数量。
+- `sensor.qbittorrent_errored_torrents`：qBittorrent 中当前出错的种子数量。
 
 ## 开关
 
-qBittorrent 集成添加以下开关：
+qBittorrent 集成添加了以下开关：
 
 - `Alternative speed`：允许您启用或禁用 qBittorrent 的备用速度。
 
-## 动作
+## 动作列表
 
-### 动作：Get torrents
-
-`qbittorrent.get_torrents` 动作使用提供的过滤器填充[响应数据](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)中的种子字典。
-
-| 数据属性 | 可选 | 描述                                    | 示例                                             |
-| ---------------------- | -------- | ---------------------------------------------- | --------------------------------------------------- |
-| `device`               | 否       | 您要检查种子的设备 | all, active, inactive, paused, downloading, seeding |
-| `torrent_filter`       | 否       | 您想要在响应中返回的种子类型  | all, active, inactive, paused, errored, downloading, seeding |
-
-```yaml
-action: qbittorrent.get_torrents
-data:
-  filter: "all"
-response_variable: torrents
-```
-
-响应数据包含 `torrents` 字段，其中包含种子字典。种子的名称是键。
-
-### 动作：Get all torrents
-
-`qbittorrent.get_all_torrents` 动作使用提供的过滤器填充[响应数据](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)中的种子字典。
-
-| 数据属性 | 可选 | 描述                                   | 示例                                             |
-| ---------------------- | -------- | --------------------------------------------- | --------------------------------------------------- |
-| `torrent_filter`       | 否       | 您想要在响应中返回的种子类型 | all, active, inactive, paused, errored, downloading, seeding |
-
-```yaml
-action: qbittorrent.get_all_torrents
-data:
-  filter: "all"
-response_variable: all_torrents
-```
-
-响应数据包含 `all_torrents` 字段，其中包含集成字典，每个集成包含种子字典。种子的名称是键。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

@@ -1,58 +1,77 @@
 ---
 title: ekey bionyx
-description: 'ekey bionyx 集成允许 Home Assistant 接收来自您的 ekey 指纹读取器(https://www.ekey.net)的事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Event
-ha_release: '2025.10'
-ha_iot_class: Local Push
-ha_config_flow: true
+ha_release: 2025.10
 ha_domain: ekeybionyx
+ha_integration_type: hub
+ha_category:
+  - Locks & access
+ha_iot_class: Local Push
+ha_quality_scale: bronze
+ha_config_flow: true
 ha_codeowners:
-  - '@richardpolzer'
+  - @richardpolzer
 ha_platforms:
   - event
-ha_integration_type: hub
-ha_quality_scale: bronze
+description: 有关如何将 ekey bionyx 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # ekey bionyx
 
-**ekey bionyx** 集成允许 Home Assistant 接收来自您的 [ekey 指纹读取器](https://www.ekey.net)的事件。
+**ekey bionyx** 集成 允许 Home Assistant 接收来自你的 [ekey 指纹读取器](https://www.ekey.net) 的事件。
 
 ## 前提条件
 
-- **ekey bionyx** 应用程序。
-- ekey 设备需要在应用程序中设置为 **plus 模式**。
-- 需要在应用程序中启用 ekey bionyx 第三方 API。
+- **ekey bionyx** 应用。
+- 需要在应用中把 ekey 设备设置为 **plus 模式**。
+- 需要在应用中启用 ekey bionyx 第三方 API。
 
-![激活 ekey bionyx 第三方 API](/home-assistant/images/integrations/ekeybionyx/activate_third_party_api.png)
+![启用 ekey bionyx 第三方 API](/home-assistant/images/integrations/ekeybionyx/activate_third_party_api.png)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 ekey bionyx hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ekeybionyx)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ekeybionyx) 按钮。
+
+- 搜索 **ekey bionyx** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::tip
-设置集成时建议使用本地 IP 而不是域名，因为事件响应会更快。
-
+设置 集成 时，优先使用本地 IP 而不是域名，因为这样事件响应会更及时。
 :::
-添加集成后，打开 ekey 应用程序并将事件分配给您希望用作触发器的手指。
+
+添加 集成 后，打开 ekey 应用，并将事件分配给你想用作触发器的指纹。
 
 ## 支持的功能
 
-**ekey bionyx** 集成提供以下实体。
+**ekey bionyx** 集成 提供以下实体。
 
 ### 事件
 
-设置期间定义的功能在 Home Assistant 中以事件形式表示。您可以将这些事件用作自动化中的触发器。
+设置期间定义的功能在 Home Assistant 中表示为事件。你可以将这些事件用作自动化中的触发器。
 
 ## 限制
 
-- ekey 集成每个 ekey 系统只允许五个功能。
-- 您不能将多个 Home Assistant 实例链接到同一个 ekey 系统。
+- ekey 集成 每个 ekey 系统仅允许五个功能。
+- 你不能将多个 Home Assistant 实例关联到同一个 ekey 系统。
 
 ## 移除集成
 
-基于令牌的有限生命周期，您有两种选择来干净地重置与 Home Assistant 的连接：
+考虑到令牌的有效期有限，要干净地重置与 Home Assistant 的连接，你有两种选择：
 
-- 在 Home Assistant 中删除集成，重新设置（触发删除过程），并在命名功能的步骤中止。
-- 在 Home Assistant 中删除集成，然后在 ekey 应用程序中禁用并重新启用第三方 API（这将重置所有功能和 webhook，即使在 Home Assistant 之外）。
+- 在 Home Assistant 中删除 集成，再次设置它（触发删除流程），然后在命名功能的步骤中止。
+- 在 Home Assistant 中删除 集成，然后在 ekey 应用中禁用并重新启用第三方 API（这会重置所有功能和 webhooks，即使在 Home Assistant 之外也是如此）。

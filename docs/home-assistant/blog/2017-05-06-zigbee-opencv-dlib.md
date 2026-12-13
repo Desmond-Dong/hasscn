@@ -1,62 +1,61 @@
 ---
-title: 'Home Assistant 0.44：Zigbee、OpenCV 和 DLib'
-description: '<a href=''/home-assistant/integrations/version/0.44''<img src=''/home-assistant/images/blog/2017-05-0.44/components.png'' style=''border: 0;box-shadow:。'
+title: Home Assistant 0.44：Zigbee、OpenCV 和 DLib
+description: 以原生方式与 Zigbee 网络通信，使用 OpenCV 检测人脸：0.44 来了。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant 0.44：Zigbee、OpenCV 和 DLib
 
 <a href='/home-assistant/integrations/#version/0.44'><img src='/home-assistant/images/blog/2017-05-0.44/components.png' style='border: 0;box-shadow: none;'></a>
 
-这次发布带来了一些很棒的新集成。其中最大的一项，是由 [Russell Cloran][@rcloran] 带来的[原生 Zigbee 集成][zha docs]。这让 Home Assistant 可以原生控制 Philips Hue 灯光，而不再需要额外的网关！不过 IKEA Tradfri 灯光暂时还不支持，因为它实现的是不同的配置文件。
+本次发布带来了一些非常棒的新集成。其中最重要的是由 [Russell Cloran][@rcloran] 开发的 [原生 Zigbee 集成][zha docs]。这将使 Home Assistant 能够以原生方式控制 Philips Hue 灯光，而无需集线器！（IKEA Tradfri 灯光由于使用了不同的配置文件，暂不支持）
 
-另一个很棒的新功能是由 [Teagan Glenn][@teagan42] 带来的 [OpenCV][opencv docs]。现在，你可以直接在 Home Assistant 中使用 OpenCV 的强大能力。如果 OpenCV 不是你的菜，也可以试试本次发布中由 [Pascal Vizeli][@pvizeli] 新增的 [DLib 集成][image_processing.dlib_face_identify docs]。
+另一个很棒的新增功能是由 [Teagan Glenn][@teagan42] 带来的 [OpenCV][opencv docs]。现在你可以在 Home Assistant 中直接使用 OpenCV 的所有酷炫功能了。如果 OpenCV 不合你的口味，你还可以试试本次发布中由 [Pascal Vizeli][@pvizeli] 添加的全新 [DLib 集成][image_processing.dlib_face_identify docs]。
 
-本次发布还包含了一个[新集成][rss_feed_template docs]，可以基于模板动态生成 RSS feed。这意味着你手机、平板或电脑上的任何 RSS 小组件，现在都可以用来展示 Home Assistant 的数据！
+本次发布还包含一个 [新组件][rss_feed_template docs]，可以基于模板动态生成 RSS 订阅源。这意味着你手机、平板或电脑上的任何 RSS 小部件现在都可以用来显示 Home Assistant 的数据！
 
-最后，对于在界面中使用配置面板的用户，我们修复了分组编辑器的问题。
+最后，对于在 UI 中使用配置面板的用户，我们修复了分组编辑器的问题。
 
-祝你用得开心！
+祝使用愉快！
 
-## 如果你需要帮助
-欢迎使用我们非常活跃的 [论坛][forum]，或者加入聊天频道 [discord][discord]。发布说明虽然也开放评论，但我们更推荐你使用前面的沟通渠道。谢谢。
+## 如果你需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论功能，但更建议你使用上述沟通渠道。谢谢。
 
-## 反馈问题
-如果你遇到了这次发布引入的问题，请到我们的 [问题追踪器][issue] 提交反馈，并确保填写问题模板中的所有字段。
+## 报告问题
+遇到了本次发布引入的问题？请在我们的 [issue 跟踪器][issue] 中报告。请务必填写 issue 模板中的所有字段。
 
 ## 新集成
 
-- Pushbullet 通知 传感器 ([@jotunacorn] - [#7182]) ([传感器.pushbullet docs])
-- 新增 HTTPS 证书到期传感器 ([@fabfurnari] - [#7272]) ([传感器.cert_expiry docs])
-- RSS feed 模板 ([@micw] - [#7032]) ([rss_feed_template docs])
-- 新增 Zigbee Home Automation 支持 ([@rcloran] - [#6263]) ([zha docs]) ([binary_sensor.zha docs]) ([灯光.zha docs]) ([传感器.zha docs]) ([开关.zha docs])
-- 新增树莓派上的 Blinkt! 灯光支持 ([@imrehg] - [#7377]) ([灯光.blinkt docs])
-- Plant 自动化 ([@ChristianKuehnel] - [#7131]) ([plant docs])
-- 新增 Eight Sleep 组件 ([@mezz64] - [#7275]) ([eight_sleep docs]) ([binary_sensor.eight_sleep docs]) ([传感器.eight_sleep docs])
-- OpenGarage support ([@swbradshaw] - [#7338]) ([遮盖.opengarage docs])
-- Add Sensibo 温控 platform ([@andrey-git] - [#7379]) ([温控 docs])
-- Pilight 二元sensor components ([@zeltom] - [#6774]) ([binary_sensor.pilight docs])
-- Opencv ([@Teagan42] - [#7261]) ([opencv docs]) ([image_processing.opencv docs])
-- Enviro pHAT ([@imrehg] - [#7427]) ([传感器.envirophat docs])
-- 新增基于 dlib 的人脸识别支持 ([@pvizeli] - [#7421]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs])
+- Pushbullet 通知传感器（[@jotunacorn] - [#7182]）（[sensor.pushbullet docs]）
+- 添加 https 证书过期传感器（[@fabfurnari] - [#7272]）（[sensor.cert_expiry docs]）
+- RSS 订阅源模板（[@micw] - [#7032]）（[rss_feed_template docs]）
+- 添加对 Zigbee Home Automation 的支持（[@rcloran] - [#6263]）（[zha docs]）（[binary_sensor.zha docs]）（[light.zha docs]）（[sensor.zha docs]）（[switch.zha docs]）
+- 支持 Raspberry Pi 上的 Blinkt! 灯光（[@imrehg] - [#7377]）（[light.blinkt docs]）
+- 植物自动化（[@ChristianKuehnel] - [#7131]）（[plant docs]）
+- 添加 Eight sleep 组件（[@mezz64] - [#7275]）（[eight_sleep docs]）（[binary_sensor.eight_sleep docs]）（[sensor.eight_sleep docs]）
+- OpenGarage 支持（[@swbradshaw] - [#7338]）（[cover.opengarage docs]）
+- 添加 Sensibo 空调平台（[@andrey-git] - [#7379]）（[climate docs]）
+- Pilight 二进制传感器组件（[@zeltom] - [#6774]）（[binary_sensor.pilight docs]）
+- Opencv（[@Teagan42] - [#7261]）（[opencv docs]）（[image_processing.opencv docs]）
+- Enviro pHAT（[@imrehg] - [#7427]）（[sensor.envirophat docs]）
+- 添加基于 dlib 的人脸识别支持（[@pvizeli] - [#7421]）（[image_processing.dlib_face_detect docs]）（[image_processing.dlib_face_identify docs]）
 
-## 发布 0.44.2 - May 8
+## 0.44.2 版本 - 5 月 8 日
 
-- Fix opening 插件 in Hass.io store that are not 已安装 ([@balloob])
+- 修复在 Hass.io 商店中打开未安装的附加组件（add-on）的问题（[@balloob]）
 
-## 发布 0.44.1 - May 7
+## 0.44.1 版本 - 5 月 7 日
 
-- Fix opening 插件 in Hass.io store that are not 已安装 ([@balloob])
-- 传感器.envirophat: add missing requirement ([@imrehg] - [#7451]) ([传感器.envirophat docs])
-- Forecasts for 天气 underground ([@pezinek] - [#7062]) ([传感器.wunderground docs])
-- 升级 pymysensors to 0.10.0 ([@MartinHjelmare] - [#7469])
-- Fix plant MIN_TEMPERATURE, MAX_TEMPERATURE validation ([@frog32] - [#7476]) ([plant docs])
-- 更新 to pyunifi 2.12 ([@finish06] - [#7468]) ([device_tracker.unifi docs])
-- MQTT 遮盖: Fixed status reporting for range with non-zero base ([@cribbstechnologies])
+- 修复在 Hass.io 商店中打开未安装的附加组件（add-on）的问题（[@balloob]）
+- sensor.envirophat：添加缺失的依赖（[@imrehg] - [#7451]）（[sensor.envirophat docs]）
+- Weather Underground 的天气预报（[@pezinek] - [#7062]）（[sensor.wunderground docs]）
+- 将 pymysensors 升级到 0.10.0（[@MartinHjelmare] - [#7469]）
+- 修复 plant 的 MIN_TEMPERATURE、MAX_TEMPERATURE 校验（[@frog32] - [#7476]）（[plant docs]）
+- 更新到 pyunifi 2.12（[@finish06] - [#7468]）（[device_tracker.unifi docs]）
+- MQTT 窗帘：修复非零基准范围的状态报告（[@cribbstechnologies]）
 
 <!--more-->
-## 不向后兼容的变更
+## 向后不兼容的更改
 
-- Python Open Z-Wave 发布了一个修复字符串处理问题的新版本，但这项修复并不向后兼容。我们已经同步更新代码，因此你需要在使用本次发布时升级到最新版 Python Open Z-Wave。你也可以再等一个版本，因为下个版本我们将加入 Python Open Z-Wave 的自动安装功能。 ([@keatontaylor] - [#7266]) ([温控.zwave docs]) (breaking change)
-- InfluxDB 中用于屏蔽域的配置方式已更新，以支持更多功能。 ([@janLo] - [#7264]) (breaking change)
+- Python Open Z-Wave 发布了一个修复字符串处理的版本。这是一个向后不兼容的更改。我们已经更新了代码，因此你必须在本次发布中更新到最新版的 Python Open Z-Wave。你也可以再等一个版本，因为下个版本我们将引入 Python Open Z-Wave 的自动安装。（[@keatontaylor] - [#7266]）（[climate.zwave docs]）（破坏性更改）
+- InfluxDB 用于将域名加入黑名单的配置已更新，以支持更多功能。（[@janLo] - [#7264]）（破坏性更改）
 
 ```yaml
 # New format
@@ -73,147 +72,147 @@ influxdb:
        - entity.id4
 ```
 
-- Automatic 设备追踪器已从轮询改为 WebSocket 推送。这需要你在 Automatic 账户中进行调整，具体请参阅文档说明。 ([@armills] - [#7404]) (breaking change)
-- LimitlessLED 的色温范围已反转，以便与其他灯光平台保持一致。若要维持之前的颜色效果，你需要把 `light.turn_on` 调用中的 `color_temp` 改为 `654 - 原值`，例如 280 需要改为 374。 ([@amelchio] - [#7359]) (breaking change)
-- Joao apps 现在要求所有命令都必须设置 API 密钥。 ([@nkgilley] - [#7443]) ([joaoapps_join docs]) ([通知.joaoapps_join docs]) (breaking change)
+- Automatic 设备追踪器已从轮询转换为 websocket 推送。这需要你在 Automatic 账户中进行更改，具体操作请参阅我们的文档。（[@armills] - [#7404]）（破坏性更改）
+- LimitlessLED 的色温已被反转，以与其他灯光的工作方式保持一致。要保持之前的颜色，你必须将 light.turn_on 调用中的 color_temp 值调整为 654 减去你的旧值（例如，280 变为 374）。（[@amelchio] - [#7359]）（破坏性更改）
+- Joao 应用现在要求为所有命令设置 API 密钥。（[@nkgilley] - [#7443]）（[joaoapps_join docs]）（[notify.joaoapps_join docs]）（破坏性更改）
 
-## All changes
+## 全部更改
 
-- LIFX 灯光 effects ([@amelchio] - [#7145]) ([灯光.lifx docs])
-- HassIO API v2 ([@pvizeli] - [#7201])
-- Capture and 日志 pip 安装 错误 output ([@postlund] - [#7200])
-- Support xy_color with LIFX 灯光 ([@amelchio] - [#7208]) ([灯光.lifx docs])
-- 更新 ios.py ([@biacz] - [#7160])
-- Fix arwn platform to 更新 hass 状态 when events are received ([@sdague] - [#7202])
-- Issue 6749 updated pylgtv to 0.1.6 to fix Thread leak in asyncio loop ([@hmn] - [#7199]) ([媒体播放器.webostv docs]) ([通知.webostv docs])
-- tradfri: Improve color temp support detection ([@balloob] - [#7211])
-- Fix tradfri 灯光 ([@MartinHjelmare] - [#7212])
-- Bump 版本 to 0.44.0.dev0 ([@fabaff] - [#7217])
-- Pushbullet 通知 传感器 ([@jotunacorn] - [#7182]) ([传感器.pushbullet docs]) (new-platform)
-- Zwave 遮盖 workaround for graber shades. ([@turbokongen] - [#7204]) ([遮盖.zwave docs])
-- Fixed typo and clarified details for Lifx effects ([@arsaboo] - [#7226])
-- Remove superfluous comments and 更新 ordering ([@fabaff] - [#7227]) ([maxcube docs]) ([binary_sensor.maxcube docs]) ([温控.maxcube docs])
-- lyft 传感器: re-enable Prime Time rate 属性 ([@drkp] - [#6982]) ([传感器.lyft docs])
-- Bump a couple of dependencies ([@mjg59] - [#7231]) ([灯光.avion docs]) ([灯光.decora docs])
-- Refactor lyft 传感器 更新 ([@armills] - [#7233]) ([传感器.lyft docs])
-- LIFX: avoid "Unable to remove unknown listener" 警告 ([@amelchio] - [#7235]) ([灯光.lifx docs])
-- 升级 pygatt to 3.1.1 ([@fabaff] - [#7220])
-- 升级 mutagen to 1.37.0 ([@fabaff] - [#7216])
-- 升级 speedtest-cli to 1.0.5 ([@fabaff] - [#7215])
-- 升级 paho-MQTT to 1.2.3 ([@fabaff] - [#7214])
-- 升级 aiohttp_cors to 0.5.3 ([@fabaff] - [#7213])
-- Use consts and string formatting ([@fabaff] - [#7243]) (通知.instapush docs)
-- Pushed to 版本 0.4.0 of denonavr which also includes experimental support for Marantz receivers ([@scarface-4711] - [#7250])
-- Add notice regarding submission of analytics ([@craftyguy] - [#7263])
-- Iterating the dictionary directly ([@fabaff] - [#7251])
-- Don't use len(SEQUENCE) as 条件 value ([@fabaff] - [#7249])
-- Workround for wemo subscription bug. ([@pavoni] - [#7245]) ([wemo docs]) ([开关.wemo docs])
-- Fix telegram webhooks ([@MartinHjelmare] - [#7236]) ([telegram_bot docs]) ([telegram_bot.webhooks docs])
-- Work around bad content-type in Hook api response ([@KlaasH] - [#7267])
-- Rfxtrx 升级 lib 0.18 ([@danielhiversen] - [#7273]) ([rfxtrx docs])
-- WIP: HassIO allow to access to 容器 日志. ([@pvizeli] - [#7271])
-- 更新 aiolifx ([@amelchio] - [#7279]) ([灯光.lifx docs])
-- Refactor matrix 通知 服务 ([@Cadair] - [#7122]) ([通知.matrix docs])
-- Add support for Ukrainian Language in Google TTS ([@LvivEchoes] - [#7278])
-- Add https certificate expiry 传感器 ([@fabfurnari] - [#7272]) ([传感器.cert_expiry docs]) (new-platform)
-- Fix telegram_polling no first_name or last_name ([@darookee] - [#7281]) ([telegram_bot docs])
-- Add 脚本 to import 状态 events to InfluxDB ([@janLo] - [#7254])
-- Fix HassIO bug with supervisor 更新 & 日志 ([@pvizeli] - [#7282])
-- Updating ping 二元sensor with Windows support ([@patrickeasters] - [#7253]) ([binary_sensor.ping docs])
-- Fixes utf-8 encoding no longer required by python-openzwave0.3.3 ([@keatontaylor] - [#7266]) ([温控.zwave docs]) (breaking change)
-- Recorder: Check for ENTITY_ID key that contains None value ([@balloob] - [#7287]) ([recorder docs])
-- 升级 pytradfri to 1.1 ([@balloob] - [#7290])
-- Adding group control to tradfri 灯光 component ([@cyberjunky] - [#7248]) ([灯光.tradfri docs])
-- Feature/rss feed 模板 ([@micw] - [#7032]) ([rss_feed_template docs]) (new-platform)
-- Add support for Zigbee Home 自动化 ([@rcloran] - [#6263]) ([zha docs]) ([binary_sensor.zha docs]) ([灯光.zha docs]) ([传感器.zha docs]) ([开关.zha docs]) (new-platform)
-- Added 场景 controller support to the vera component, along with proper polling when a vera 设备 needs it ([@alanfischer] - [#7234]) ([vera docs]) ([传感器.vera docs])
-- Don't stack up 错误 messages, fix link, and ordering ([@fabaff] - [#7291]) ([传感器.cert_expiry docs])
-- Fix breaking SSL in test HTML5 ([@balloob] - [#7310]) ([通知.html5 docs])
-- 升级 pyhomematic, extend 设备 support ([@danielperna84] - [#7303])
-- Issue 7218 更新 pylgtv to 0.1.7 ([@hmn] - [#7302]) ([媒体播放器.webostv docs]) ([通知.webostv docs])
-- 版本 bump of aioautomatic ([@armills] - [#7300])
-- 升级 python-telegram-bot to 5.3.1 ([@fabaff] - [#7311]) ([通知.telegram docs]) ([telegram_bot.polling docs]) ([telegram_bot.webhooks docs])
-- Disable Open Z-Wave in Docker ([@balloob] - [#7315])
-- LIFX: use white 灯光 when setting a specific temperature ([@amelchio] - [#7256]) ([灯光.lifx docs])
-- Allow InfluxDB to blacklist domains ([@janLo] - [#7264]) (breaking change)
-- Hassio api v3 ([@balloob] - [#7323])
-- 更新 前端 ([@balloob] - [#7324])
-- Reduce color_xy_brightness_to_hsv to color_xy_to_hs ([@amelchio] - [#7320]) ([灯光.hue docs]) ([灯光.lifx docs])
-- Fix broken Docker build ([@turbokongen] - [#7316])
-- Re-enable Open Z-Wave in Dockerfile ([@balloob] - [#7325])
-- 版本 bump for automatic ([@armills] - [#7329])
-- Right fix for Python Open Z-Wave in Docker ([@balloob] - [#7337])
-- Use four-digits year ([@fabaff] - [#7336])
-- Allow multiple recipients for SMTP 通知 ([@amelchio] - [#7319]) ([通知.smtp docs])
-- Add auxheat to ecobee 温控 ([@titilambert] - [#6562]) ([温控.ecobee docs])
-- Properly return self._unit_of_measurement in the unit_of_measurement function ([@robbiet480] - [#7341]) ([传感器.ios docs])
-- Multiple changes (typo, ordering, docstrings, timeouts) ([@fabaff] - [#7343]) ([遮盖.garadget docs])
-- 升级 Flux led lb to 0.19 ([@danielhiversen] - [#7352]) ([灯光.flux_led docs])
-- Add 调试 logging to pyvera events. ([@pavoni] - [#7364]) ([vera docs])
-- 升级 xmltodict to 0.11.0 ([@fabaff] - [#7355])
-- 升级 speedtest-cli to 1.0.6 ([@fabaff] - [#7354]) ([传感器.speedtest docs])
-- Remove global limit on white 灯光 temperature ([@amelchio] - [#7206]) ([灯光 docs]) ([灯光.hue docs]) ([灯光.zwave docs]) ([开关.flux docs])
-- Remove 状态 property from alarmdecoder 二元sensor ([@balloob] - [#7370]) ([binary_sensor.alarmdecoder docs])
-- Remove 二元sensor platforms implementing 状态 property ([@balloob] - [#7371]) ([binary_sensor.octoprint docs]) ([binary_sensor.workday docs])
-- Feature/add mikrotik 设备 tracker ([@LvivEchoes] - [#7366])
-- Netdisco now returns a dictionary while it used to be a tuple, fixed ([@JasonCarter80] - [#7350])
-- Create knx.py ([@onsmam] - [#7356])
-- 灯光.sensehat: plugin to control the 8x8 LED matrix on a Sense hat ([@imrehg] - [#7365])
-- 更新 docstrings ([@fabaff] - [#7361]) ([ecobee docs]) ([enocean docs]) ([zha docs])
-- Flux 开关: avoid updates when off ([@amelchio] - [#7363]) ([开关.flux docs])
-- Zoneminder: Fixed undefined index 错误 ([@bah2830] - [#7340])
-- optimize 遥控器 calls and apps on webostv 媒体播放器 ([@hmn] - [#7191]) ([媒体播放器.webostv docs])
-- binary_sensor.workday: fix handling of 状态 vs provinces ([@drkp] - [#7162]) ([binary_sensor.workday docs])
-- 升级 voluptuous to 0.10.5 ([@fabaff] - [#7107])
-- Remove ordered_dict validator ([@balloob] - [#7375])
-- 灯光.blinkt: add support for Blinkt! 灯光 on 树莓派 ([@imrehg] - [#7377]) ([灯光.blinkt docs]) (new-platform)
-- improve handling of flux_led 灯光 in RGBW mode ([@wuub] - [#7221])
-- Plant (replacement for MiGardener) ([@ChristianKuehnel] - [#7131]) ([plant docs]) (new-platform)
-- Add support for shuffle toggling on Spotify component. ([@abmantis] - [#7339]) ([媒体播放器 docs]) ([媒体播放器.spotify docs])
-- 升级 Ring to 0.1.4 ([@tchellomello] - [#7386])
-- Updated docstrings ([@arsaboo] - [#7383]) ([摄像头.netatmo docs])
-- Fix impulse events, added 错误 event for Homegear ([@danielperna84] - [#7349]) ([homematic docs])
-- Fix YAML dump ([@balloob] - [#7388])
-- Migrate updater to aiohttp ([@balloob] - [#7387]) ([updater docs])
-- Remove path whitelisting for hassio ([@balloob] - [#7399])
-- Add Eight sleep component ([@mezz64] - [#7275]) ([eight_sleep docs]) ([binary_sensor.eight_sleep docs]) ([传感器.eight_sleep docs]) (new-platform)
-- OpenGarage support ([@swbradshaw] - [#7338]) ([遮盖.opengarage docs]) (new-platform)
-- Clean up requirements ([@andrey-git] - [#7391]) ([传感器.dht docs]) ([传感器.thinkingcleaner docs]) ([开关.thinkingcleaner docs])
-- correct MQTT subscription filter ([@amigian74] - [#7269]) ([MQTT docs])
-- 更新 docstrings ([@fabaff] - [#7374])
-- 灯光.blinkt: 更新 brightness control logic ([@imrehg] - [#7389])
-- 更新 docstrings ([@fabaff] - [#7405])
-- 更新 LIFX default color for breathe/pulse effects ([@amelchio] - [#7407])
-- LIFX: Add transition option to colorloop effect ([@amelchio] - [#7410])
-- 灯光.sensehat: brightness control logic 更新 ([@imrehg] - [#7409]) ([灯光.sensehat docs])
-- Add Sensibo 温控 platform ([@andrey-git] - [#7379]) ([温控 docs]) (new-platform)
-- Pilight 二元sensor components ([@zeltom] - [#6774]) ([binary_sensor.pilight docs]) (new-platform)
-- applx suggested fix from issue #6573 ([@wokar] - [#7390]) ([传感器.zamg docs])
-- remove charset if set in content type header ([@hmn] - [#7411]) ([媒体播放器 docs])
-- Convert automatic 设备 tracker to push updates ([@armills] - [#7404]) (breaking change)
-- 灯光.piglow 更新 ([@imrehg] - [#7408]) ([灯光.piglow docs])
-- Opencv ([@Teagan42] - [#7261]) ([opencv docs]) ([image_processing.opencv docs]) (new-platform)
-- Fixed extra R in variable name. ([@cyberplant] - [#7418])
-- 更新 docstrings ([@fabaff] - [#7420])
-- ps - fix opencv ([@balloob] - [#7419])
-- Comment out opencv-python that is not installable on arm ([@andrey-git] - [#7426])
-- Reverse limitlessled color_temp range ([@amelchio] - [#7359]) (breaking change)
-- Guard against no content type ([@balloob] - [#7432]) ([媒体播放器 docs])
-- wsock.send_json is a coroutine ([@balloob] - [#7433])
-- ps - fix websocket yielding pt2 ([@balloob] - [#7434])
-- 升级 temperusb to 1.5.3 ([@fabaff] - [#7428])
-- 更新 for pypi ([@nkgilley] - [#7430])
-- Add new 传感器: Enviro pHAT ([@imrehg] - [#7427]) ([传感器.envirophat docs]) (new-platform)
-- Added osramlightify groups. ([@deisi] - [#7376]) ([灯光.osramlightify docs])
-- Add support for face recognition with dlib ([@pvizeli] - [#7421]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs]) ([image_processing.microsoft_face_detect docs]) (new-platform)
-- Replace pymailgun with pymailgunner ([@pschmitt] - [#7436]) ([通知.mailgun docs])
-- Suppress 日志 when octorpint goes offline ([@w1ll1am23] - [#7441]) ([octoprint docs])
-- 更新 join ([@nkgilley] - [#7443]) ([joaoapps_join docs]) ([通知.joaoapps_join docs]) (breaking change)
-- Bump pyvera 版本 - handle malformed json replies in poll Thread. ([@pavoni] - [#7440]) ([vera docs])
-- Fix for broken virtual keys ([@danielperna84] - [#7439]) ([homematic docs])
-- Get new token to keep pubnub updates working ([@w1ll1am23] - [#7437]) ([wink docs])
-- Add hass to rfxtrx object ([@danielhiversen] - [#6844])
-- 传感器.envirophat: add missing requirement ([@imrehg] - [#7451]) ([传感器.envirophat docs])
+- LIFX 灯光效果（[@amelchio] - [#7145]）（[light.lifx docs]）
+- HassIO API v2（[@pvizeli] - [#7201]）
+- 捕获并记录 pip install 的错误输出（[@postlund] - [#7200]）
+- LIFX 灯光支持 xy_color（[@amelchio] - [#7208]）（[light.lifx docs]）
+- 更新 ios.py（[@biacz] - [#7160]）
+- 修复 arwn 平台在接收到事件时更新 hass 状态（[@sdague] - [#7202]）
+- Issue 6749 将 pylgtv 更新到 0.1.6 以修复 asyncio 循环中的线程泄漏（[@hmn] - [#7199]）（[media_player.webostv docs]）（[notify.webostv docs]）
+- tradfri：改进色温支持检测（[@balloob] - [#7211]）
+- 修复 tradfri 灯光（[@MartinHjelmare] - [#7212]）
+- 版本号提升到 0.44.0.dev0（[@fabaff] - [#7217]）
+- Pushbullet 通知传感器（[@jotunacorn] - [#7182]）（[sensor.pushbullet docs]）（新平台）
+- Zwave 窗帘针对 graber 窗帘的变通方案。（[@turbokongen] - [#7204]）（[cover.zwave docs]）
+- 修复拼写错误并澄清 Lifx 效果的细节（[@arsaboo] - [#7226]）
+- 移除多余的注释并更新排序（[@fabaff] - [#7227]）（[maxcube docs]）（[binary_sensor.maxcube docs]）（[climate.maxcube docs]）
+- lyft 传感器：重新启用 Prime Time 费率属性（[@drkp] - [#6982]）（[sensor.lyft docs]）
+- 升级几个依赖（[@mjg59] - [#7231]）（[light.avion docs]）（[light.decora docs]）
+- 重构 lyft 传感器更新（[@armills] - [#7233]）（[sensor.lyft docs]）
+- LIFX：避免"无法移除未知监听器"警告（[@amelchio] - [#7235]）（[light.lifx docs]）
+- 将 pygatt 升级到 3.1.1（[@fabaff] - [#7220]）
+- 将 mutagen 升级到 1.37.0（[@fabaff] - [#7216]）
+- 将 speedtest-cli 升级到 1.0.5（[@fabaff] - [#7215]）
+- 将 paho-mqtt 升级到 1.2.3（[@fabaff] - [#7214]）
+- 将 aiohttp_cors 升级到 0.5.3（[@fabaff] - [#7213]）
+- 使用常量和字符串格式化（[@fabaff] - [#7243]）（notify.instapaper docs）
+- 推送到 denonavr 0.4.0 版本，其中还包含对 Marantz 接收器的实验性支持（[@scarface-4711] - [#7250]）
+- 添加关于提交分析数据的说明（[@craftyguy] - [#7263]）
+- 直接迭代字典（[@fabaff] - [#7251]）
+- 不使用 len(SEQUENCE) 作为条件值（[@fabaff] - [#7249]）
+- 针对 wemo 订阅 bug 的变通方案。（[@pavoni] - [#7245]）（[wemo docs]）（[switch.wemo docs]）
+- 修复 telegram webhooks（[@MartinHjelmare] - [#7236]）（[telegram_bot docs]）（[telegram_bot.webhooks docs]）
+- 变通处理 Hook api 响应中错误的 content-type（[@KlaasH] - [#7267]）
+- Rfxtrx 升级库到 0.18（[@danielhiversen] - [#7273]）（[rfxtrx docs]）
+- WIP：HassIO 允许访问容器日志。（[@pvizeli] - [#7271]）
+- 更新 aiolifx（[@amelchio] - [#7279]）（[light.lifx docs]）
+- 重构 matrix 通知服务（[@Cadair] - [#7122]）（[notify.matrix docs]）
+- 在 Google TTS 中添加对乌克兰语的支持（[@LvivEchoes] - [#7278]）
+- 添加 https 证书过期传感器（[@fabfurnari] - [#7272]）（[sensor.cert_expiry docs]）（新平台）
+- 修复 telegram_polling 没有 first_name 或 last_name 的问题（[@darookee] - [#7281]）（[telegram_bot docs]）
+- 添加将状态事件导入 InfluxDB 的脚本（[@janLo] - [#7254]）
+- 修复 HassIO 中 supervisor 更新与日志的 bug（[@pvizeli] - [#7282]）
+- 为 ping 二进制传感器添加 Windows 支持（[@patrickeasters] - [#7253]）（[binary_sensor.ping docs]）
+- 修复 python-openzwave 0.3.3 不再需要 utf-8 编码的问题（[@keatontaylor] - [#7266]）（[climate.zwave docs]）（破坏性更改）
+- Recorder：检查包含 None 值的 ENTITY_ID 键（[@balloob] - [#7287]）（[recorder docs]）
+- 将 pytradfri 升级到 1.1（[@balloob] - [#7290]）
+- 为 tradfri 灯光组件添加分组控制（[@cyberjunky] - [#7248]）（[light.tradfri docs]）
+- 功能/RSS 订阅源模板（[@micw] - [#7032]）（[rss_feed_template docs]）（新平台）
+- 添加对 Zigbee Home Automation 的支持（[@rcloran] - [#6263]）（[zha docs]）（[binary_sensor.zha docs]）（[light.zha docs]）（[sensor.zha docs]）（[switch.zha docs]）（新平台）
+- 为 vera 组件添加场景控制器支持，并在 vera 设备需要时进行适当的轮询（[@alanfischer] - [#7234]）（[vera docs]）（[sensor.vera docs]）
+- 不堆叠错误消息，修复链接和排序（[@fabaff] - [#7291]）（[sensor.cert_expiry docs]）
+- 修复测试 HTML5 时破坏 SSL 的问题（[@balloob] - [#7310]）（[notify.html5 docs]）
+- 升级 pyhomematic，扩展设备支持（[@danielperna84] - [#7303]）
+- Issue 7218 将 pylgtv 更新到 0.1.7（[@hmn] - [#7302]）（[media_player.webostv docs]）（[notify.webostv docs]）
+- aioautomatic 版本提升（[@armills] - [#7300]）
+- 将 python-telegram-bot 升级到 5.3.1（[@fabaff] - [#7311]）（[notify.telegram docs]）（[telegram_bot.polling docs]）（[telegram_bot.webhooks docs]）
+- 在 Docker 中禁用 Open Z-Wave（[@balloob] - [#7315]）
+- LIFX：设置特定温度时使用白光（[@amelchio] - [#7256]）（[light.lifx docs]）
+- 允许 InfluxDB 将域名加入黑名单（[@janLo] - [#7264]）（破坏性更改）
+- Hassio api v3（[@balloob] - [#7323]）
+- 更新前端（[@balloob] - [#7324]）
+- 将 color_xy_brightness_to_hsv 简化为 color_xy_to_hs（[@amelchio] - [#7320]）（[light.hue docs]）（[light.lifx docs]）
+- 修复损坏的 docker 构建（[@turbokongen] - [#7316]）
+- 在 Dockerfile 中重新启用 Open Z-Wave（[@balloob] - [#7325]）
+- automatic 的版本提升（[@armills] - [#7329]）
+- Docker 中 Python Open Z-Wave 的正确修复（[@balloob] - [#7337]）
+- 使用四位数字年份（[@fabaff] - [#7336]）
+- 允许 SMTP 通知有多个收件人（[@amelchio] - [#7319]）（[notify.smtp docs]）
+- 为 ecobee 空调添加 auxheat（[@titilambert] - [#6562]）（[climate.ecobee docs]）
+- 在 unit_of_measurement 函数中正确返回 self._unit_of_measurement（[@robbiet480] - [#7341]）（[sensor.ios docs]）
+- 多项更改（拼写错误、排序、docstring、超时）（[@fabaff] - [#7343]）（[cover.garadget docs]）
+- 将 Flux led lb 升级到 0.19（[@danielhiversen] - [#7352]）（[light.flux_led docs]）
+- 为 pyvera 事件添加调试日志。（[@pavoni] - [#7364]）（[vera docs]）
+- 将 xmltodict 升级到 0.11.0（[@fabaff] - [#7355]）
+- 将 speedtest-cli 升级到 1.0.6（[@fabaff] - [#7354]）（[sensor.speedtest docs]）
+- 移除白光温度的全局限制（[@amelchio] - [#7206]）（[light docs]）（[light.hue docs]）（[light.zwave docs]）（[switch.flux docs]）
+- 从 alarmdecoder 二进制传感器中移除 state 属性（[@balloob] - [#7370]）（[binary_sensor.alarmdecoder docs]）
+- 移除实现了 state 属性的二进制传感器平台（[@balloob] - [#7371]）（[binary_sensor.octoprint docs]）（[binary_sensor.workday docs]）
+- 功能/添加 mikrotik 设备追踪器（[@LvivEchoes] - [#7366]）
+- Netdisco 现在返回字典而不是以前的元组，已修复（[@JasonCarter80] - [#7350]）
+- 创建 knx.py（[@onsmam] - [#7356]）
+- light.sensehat：控制 Sense hat 上 8x8 LED 矩阵的插件（[@imrehg] - [#7365]）
+- 更新 docstring（[@fabaff] - [#7361]）（[ecobee docs]）（[enocean docs]）（[zha docs]）
+- Flux 开关：关闭时避免更新（[@amelchio] - [#7363]）（[switch.flux docs]）
+- Zoneminder：修复未定义索引错误（[@bah2830] - [#7340]）
+- 优化 webostv 媒体播放器的远程调用和应用（[@hmn] - [#7191]）（[media_player.webostv docs]）
+- binary_sensor.workday：修复州与省的处理（[@drkp] - [#7162]）（[binary_sensor.workday docs]）
+- 将 voluptuous 升级到 0.10.5（[@fabaff] - [#7107]）
+- 移除 ordered_dict 校验器（[@balloob] - [#7375]）
+- light.blinkt：添加对 Raspberry Pi 上 Blinkt! 灯光的支持（[@imrehg] - [#7377]）（[light.blinkt docs]）（新平台）
+- 改进 RGBW 模式下 flux_led 灯光的处理（[@wuub] - [#7221]）
+- 植物（MiGardener 的替代品）（[@ChristianKuehnel] - [#7131]）（[plant docs]）（新平台）
+- 为 Spotify 组件添加随机播放切换支持。（[@abmantis] - [#7339]）（[media_player docs]）（[media_player.spotify docs]）
+- 将 Ring 升级到 0.1.4（[@tchellomello] - [#7386]）
+- 更新 docstring（[@arsaboo] - [#7383]）（[camera.netatmo docs]）
+- 修复脉冲事件，为 Homegear 添加错误事件（[@danielperna84] - [#7349]）（[homematic docs]）
+- 修复 YAML 转储（[@balloob] - [#7388]）
+- 将更新器迁移到 aiohttp（[@balloob] - [#7387]）（[updater docs]）
+- 移除 hassio 的路径白名单（[@balloob] - [#7399]）
+- 添加 Eight sleep 组件（[@mezz64] - [#7275]）（[eight_sleep docs]）（[binary_sensor.eight_sleep docs]）（[sensor.eight_sleep docs]）（新平台）
+- OpenGarage 支持（[@swbradshaw] - [#7338]）（[cover.opengarage docs]）（新平台）
+- 清理依赖要求（[@andrey-git] - [#7391]）（[sensor.dht docs]）（[sensor.thinkingcleaner docs]）（[switch.thinkingcleaner docs]）
+- 修正 MQTT 订阅过滤器（[@amigian74] - [#7269]）（[mqtt docs]）
+- 更新 docstring（[@fabaff] - [#7374]）
+- light.blinkt：更新亮度控制逻辑（[@imrehg] - [#7389]）
+- 更新 docstring（[@fabaff] - [#7405]）
+- 更新 LIFX 呼吸/脉冲效果的默认颜色（[@amelchio] - [#7407]）
+- LIFX：为 colorloop 效果添加过渡选项（[@amelchio] - [#7410]）
+- light.sensehat：亮度控制逻辑更新（[@imrehg] - [#7409]）（[light.sensehat docs]）
+- 添加 Sensibo 空调平台（[@andrey-git] - [#7379]）（[climate docs]）（新平台）
+- Pilight 二进制传感器组件（[@zeltom] - [#6774]）（[binary_sensor.pilight docs]）（新平台）
+- applx 针对 issue #6573 的建议修复（[@wokar] - [#7390]）（[sensor.zamg docs]）
+- 如果在 content type 头中设置了 charset 则移除（[@hmn] - [#7411]）（[media_player docs]）
+- 将 automatic 设备追踪器转换为推送更新（[@armills] - [#7404]）（破坏性更改）
+- light.piglow 更新（[@imrehg] - [#7408]）（[light.piglow docs]）
+- Opencv（[@Teagan42] - [#7261]）（[opencv docs]）（[image_processing.opencv docs]）（新平台）
+- 修复变量名中多余的 R。（[@cyberplant] - [#7418]）
+- 更新 docstring（[@fabaff] - [#7420]）
+- ps - 修复 opencv（[@balloob] - [#7419]）
+- 注释掉无法在 arm 上安装的 opencv-python（[@andrey-git] - [#7426]）
+- 反转 limitlessled 的 color_temp 范围（[@amelchio] - [#7359]）（破坏性更改）
+- 防范没有 content type 的情况（[@balloob] - [#7432]）（[media_player docs]）
+- wsock.send_json 是一个协程（[@balloob] - [#7433]）
+- ps - 修复 websocket 生成第 2 部分（[@balloob] - [#7434]）
+- 将 temperusb 升级到 1.5.3（[@fabaff] - [#7428]）
+- 针对 pypi 的更新（[@nkgilley] - [#7430]）
+- 添加新传感器：Enviro pHAT（[@imrehg] - [#7427]）（[sensor.envirophat docs]）（新平台）
+- 添加 osramlightify 分组。（[@deisi] - [#7376]）（[light.osramlightify docs]）
+- 添加基于 dlib 的人脸识别支持（[@pvizeli] - [#7421]）（[image_processing.dlib_face_detect docs]）（[image_processing.dlib_face_identify docs]）（[image_processing.microsoft_face_detect docs]）（新平台）
+- 用 pymailgunner 替换 pymailgun（[@pschmitt] - [#7436]）（[notify.mailgun docs]）
+- 在 octoprint 离线时抑制日志（[@w1ll1am23] - [#7441]）（[octoprint docs]）
+- 更新 join（[@nkgilley] - [#7443]）（[joaoapps_join docs]）（[notify.joaoapps_join docs]）（破坏性更改）
+- 提升 pyvera 版本 - 在轮询线程中处理格式错误的 json 回复。（[@pavoni] - [#7440]）（[vera docs]）
+- 修复损坏的虚拟按键（[@danielperna84] - [#7439]）（[homematic docs]）
+- 获取新 token 以保持 pubnub 更新正常工作（[@w1ll1am23] - [#7437]）（[wink docs]）
+- 将 hass 添加到 rfxtrx 对象（[@danielhiversen] - [#6844]）
+- sensor.envirophat：添加缺失的依赖（[@imrehg] - [#7451]）（[sensor.envirophat docs]）
 
 [#6263]: https://github.com/home-assistant/home-assistant/pull/6263
 [#6562]: https://github.com/home-assistant/home-assistant/pull/6562
@@ -409,19 +408,19 @@ influxdb:
 [binary_sensor.alarmdecoder docs]: /integrations/alarmdecoder
 [binary_sensor.eight_sleep docs]: /integrations/eight_sleep
 [binary_sensor.maxcube docs]: /integrations/maxcube
-[binary_sensor.octoprint docs]: /integrations/octoprint#binary-传感器
-[binary_sensor.pilight docs]: /integrations/pilight#binary-传感器
-[binary_sensor.ping docs]: /integrations/ping#binary-传感器
+[binary_sensor.octoprint docs]: /integrations/octoprint#binary-sensor
+[binary_sensor.pilight docs]: /integrations/pilight#binary-sensor
+[binary_sensor.ping docs]: /integrations/ping#binary-sensor
 [binary_sensor.workday docs]: /integrations/workday
 [binary_sensor.zha docs]: /integrations/zha
-[摄像头.netatmo docs]: /integrations/netatmo#摄像头
-[温控 docs]: /integrations/温控/
-[温控.ecobee docs]: /integrations/ecobee
-[温控.maxcube docs]: /integrations/maxcube
-[温控.zwave docs]: /integrations/zwave#温控
-[遮盖.garadget docs]: /integrations/garadget
-[遮盖.opengarage docs]: /integrations/opengarage
-[遮盖.zwave docs]: /integrations/zwave#遮盖
+[camera.netatmo docs]: /integrations/netatmo#camera
+[climate docs]: /integrations/climate/
+[climate.ecobee docs]: /integrations/ecobee
+[climate.maxcube docs]: /integrations/maxcube
+[climate.zwave docs]: /integrations/zwave#climate
+[cover.garadget docs]: /integrations/garadget
+[cover.opengarage docs]: /integrations/opengarage
+[cover.zwave docs]: /integrations/zwave#cover
 [device_tracker.zha docs]: /integrations/device_tracker.zha/
 [ecobee docs]: /integrations/ecobee/
 [eight_sleep docs]: /integrations/eight_sleep/
@@ -432,53 +431,53 @@ influxdb:
 [image_processing.microsoft_face_detect docs]: /integrations/microsoft_face_detect
 [image_processing.opencv docs]: /integrations/opencv
 [joaoapps_join docs]: /integrations/joaoapps_join/
-[灯光 docs]: /integrations/灯光/
-[灯光.avion docs]: /integrations/avion
-[灯光.blinkt docs]: /integrations/blinkt
-[灯光.decora docs]: /integrations/decora
-[灯光.flux_led docs]: /integrations/flux_led
-[灯光.hue docs]: /integrations/hue
-[灯光.lifx docs]: /integrations/lifx
-[灯光.osramlightify docs]: /integrations/osramlightify
-[灯光.piglow docs]: /integrations/piglow
-[灯光.sensehat docs]: /integrations/sensehat#灯光
-[灯光.tradfri docs]: /integrations/tradfri
-[灯光.zha docs]: /integrations/zha
-[灯光.zwave docs]: /integrations/zwave
+[light docs]: /integrations/light/
+[light.avion docs]: /integrations/avion
+[light.blinkt docs]: /integrations/blinkt
+[light.decora docs]: /integrations/decora
+[light.flux_led docs]: /integrations/flux_led
+[light.hue docs]: /integrations/hue
+[light.lifx docs]: /integrations/lifx
+[light.osramlightify docs]: /integrations/osramlightify
+[light.piglow docs]: /integrations/piglow
+[light.sensehat docs]: /integrations/sensehat#light
+[light.tradfri docs]: /integrations/tradfri
+[light.zha docs]: /integrations/zha
+[light.zwave docs]: /integrations/zwave
 [maxcube docs]: /integrations/maxcube/
-[媒体播放器 docs]: /integrations/媒体播放器/
-[媒体播放器.spotify docs]: /integrations/spotify
-[媒体播放器.webostv docs]: /integrations/webostv#media-player
-[MQTT docs]: /integrations/MQTT/
-[通知.html5 docs]: /integrations/html5
-[通知.joaoapps_join docs]: /integrations/joaoapps_join
-[通知.mailgun docs]: /integrations/mailgun
-[通知.matrix docs]: /integrations/matrix/#通知
-[通知.smtp docs]: /integrations/smtp
-[通知.telegram docs]: /integrations/telegram
-[通知.webostv docs]: /integrations/webostv
+[media_player docs]: /integrations/media_player/
+[media_player.spotify docs]: /integrations/spotify
+[media_player.webostv docs]: /integrations/webostv#media-player
+[mqtt docs]: /integrations/mqtt/
+[notify.html5 docs]: /integrations/html5
+[notify.joaoapps_join docs]: /integrations/joaoapps_join
+[notify.mailgun docs]: /integrations/mailgun
+[notify.matrix docs]: /integrations/matrix/#notifications
+[notify.smtp docs]: /integrations/smtp
+[notify.telegram docs]: /integrations/telegram
+[notify.webostv docs]: /integrations/webostv
 [octoprint docs]: /integrations/octoprint/
 [opencv docs]: /integrations/opencv/
 [plant docs]: /integrations/plant/
 [recorder docs]: /integrations/recorder/
 [rfxtrx docs]: /integrations/rfxtrx/
 [rss_feed_template docs]: /integrations/rss_feed_template/
-[传感器.cert_expiry docs]: /integrations/cert_expiry
-[传感器.dht docs]: /integrations/dht
-[传感器.eight_sleep docs]: /integrations/eight_sleep
-[传感器.envirophat docs]: /integrations/envirophat
-[传感器.ios docs]: /integrations/传感器.ios/
-[传感器.lyft docs]: /integrations/lyft
-[传感器.pushbullet docs]: /integrations/pushbullet#传感器
-[传感器.speedtest docs]: /integrations/speedtestdotnet
-[传感器.thinkingcleaner docs]: /integrations/thinkingcleaner#传感器
-[传感器.vera docs]: /integrations/vera#传感器
-[传感器.zamg docs]: /integrations/zamg#传感器
-[传感器.zha docs]: /integrations/zha
-[开关.flux docs]: /integrations/flux
-[开关.thinkingcleaner docs]: /integrations/thinkingcleaner#开关
-[开关.wemo docs]: /integrations/wemo
-[开关.zha docs]: /integrations/zha
+[sensor.cert_expiry docs]: /integrations/cert_expiry
+[sensor.dht docs]: /integrations/dht
+[sensor.eight_sleep docs]: /integrations/eight_sleep
+[sensor.envirophat docs]: /integrations/envirophat
+[sensor.ios docs]: /integrations/sensor.ios/
+[sensor.lyft docs]: /integrations/lyft
+[sensor.pushbullet docs]: /integrations/pushbullet#sensor
+[sensor.speedtest docs]: /integrations/speedtestdotnet
+[sensor.thinkingcleaner docs]: /integrations/thinkingcleaner#sensor
+[sensor.vera docs]: /integrations/vera#sensor
+[sensor.zamg docs]: /integrations/zamg#sensor
+[sensor.zha docs]: /integrations/zha
+[switch.flux docs]: /integrations/flux
+[switch.thinkingcleaner docs]: /integrations/thinkingcleaner#switch
+[switch.wemo docs]: /integrations/wemo
+[switch.zha docs]: /integrations/zha
 [telegram_bot docs]: /integrations/telegram_bot/
 [telegram_bot.polling docs]: /integrations/telegram_polling
 [telegram_bot.webhooks docs]: /integrations/telegram_webhooks
@@ -497,5 +496,5 @@ influxdb:
 [@frog32]: https://github.com/frog32
 [@pezinek]: https://github.com/pezinek
 [device_tracker.unifi docs]: /integrations/unifi
-[传感器.wunderground docs]: /integrations/wunderground
-[discord]: https://discord.gg/c5DvZ4e
+[sensor.wunderground docs]: /integrations/wunderground
+[discord]: https://discord.gg/home-assistant

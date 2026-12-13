@@ -1,114 +1,95 @@
 ---
 title: Android TV Remote
-description: 'Android TV Remote 集成允许您控制 Android TV 并启动应用程序。为此，Android TV 设备需要安装 Android TV Remote Service(https://play.google.com/store/apps/details?id=com.google.androi。'
-ha_category:
-  - Media player
-  - Remote
 ha_release: 2023.5
+ha_domain: androidtv_remote
+ha_integration_type: device
+ha_category:
+  - TV & streaming
 ha_iot_class: Local Push
+ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - '@tronikos'
-  - '@Drafteed'
-ha_domain: androidtv_remote
-ha_zeroconf: true
+  - @tronikos
+  - @Drafteed
 ha_platforms:
   - diagnostics
   - media_player
   - remote
-ha_integration_type: device
-ha_quality_scale: platinum
+description: 有关如何将 Android TV Remote 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Android TV Remote
 
-**Android TV Remote** 集成允许您控制 Android TV 并启动应用程序。为此，Android TV 设备需要安装 [Android TV Remote Service](https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service)，该服务在大多数设备上已预装（Fire TV 设备是一个明显的例外）。
+**Android TV Remote** 集成 允许你控制 Android TV 并启动应用。为此，Android TV 设备需要安装 [Android TV Remote Service](https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service)，该服务已预装在大多数设备上（Fire TV 设备是明显的例外）。
 
 有关如何开始使用 Android TV Remote 的快速介绍，请观看此视频：
 
 <lite-youtube videoid="htbnf5YxAuw" videotitle="Android TV Remote Integration with Home Assistant"></lite-youtube>
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Android TV Remote device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Options
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=androidtv_remote)
 
-To define options for Android TV Remote, follow these steps:
+<details>
+<summary>手动配置步骤</summary>
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Android TV Remote are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-4. Edit the options, then select **Submit** to save the changes.
-```yaml
-Configure Applications List:
-  description: 在这里您可以定义应用程序，其中键是应用程序 ID，值是将显示在 UI 中的应用程序名称和图标。
-Enable IME:
-  description: 启用此选项可以获取当前应用程序名称并以键盘输入方式发送文本。对于显示"使用移动设备屏幕上的键盘"而不是屏幕键盘的设备，请禁用此选项。
-```
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=androidtv_remote) 按钮。
+
+- 搜索 **Android TV Remote** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 选项
+
+要为 Android TV Remote 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Android TV Remote 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+- **`配置应用列表`**：在此处可以定义应用，其中键为应用 ID，值为将在 UI 中显示的应用名称和图标。
+- **`启用 IME`**：启用此选项后，可以获取当前应用名称并发送文本作为键盘输入。对于显示 'Use keyboard on mobile device screen' 而不是屏幕键盘的设备，请禁用此选项。
 
 ## 媒体播放器
 
-此集成添加了一个具有基本播放和音量控制功能的 `media_player`。媒体播放器提供音量信息和 Android TV 上当前活动应用程序的显示名称。由于 API 限制，集成不会显示播放状态。建议将此集成与 [Google Cast 集成](/home-assistant/integrations/cast/)一起使用。可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。有关更多详细信息，请参阅[与 Google Cast 配合使用](#using-with-google-cast)部分。
+此 集成 会添加一个具有基本播放和音量控制的 `media_player`。该媒体播放器提供音量信息以及 Android TV 上当前活动应用的显示名称。由于 API 限制，该集成不会显示播放状态。建议将此集成与 [Google Cast 集成](/home-assistant/integrations/cast/) 一起使用。可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。有关更多详细信息，请参阅[与 Google Cast 配合使用](#using-with-google-cast)部分。
 
-使用 `media_player.play_media` 动作，您可以通过 `Deep Links` 启动应用程序、切换频道和启动活动。仅支持 `app`、`url` 和 `channel` 媒体类型。
-
-### 启动应用程序
-
-如果 Android TV 设备安装了 Google Play Store，您可以直接通过应用程序 ID（包名）启动任何应用程序。
-该应用程序不需要存在于 Google Play Store 中。
-如果存在，您可以在应用程序的 Google Play Store 页面 URL 中找到应用程序 ID。
-例如，如果应用程序页面的 URL 是 `play.google.com/store/apps/details?id=com.example.app123`，则应用程序 ID 是 `com.example.app123`。
-当您在设备上启动应用程序时，应用程序 ID 也会显示在媒体播放器卡片中。
-
-热门应用程序的应用程序 ID 示例：
-
-| 应用程序 | 应用程序 ID |
-| --- | --- |
-| YouTube | `com.google.android.youtube.tv`
-| Netflix | `com.netflix.ninja`
-| Prime Video | `com.amazon.amazonvideo.livingroom`
-| Disney+ | `com.disney.disneyplus`
-| Plex | `com.plexapp.android`
-| Kodi | `org.xbmc.kodi`
-| Twitch | `tv.twitch.android.app`
-
-示例：
-
-```yaml
-# 启动 YouTube 应用程序
-action: media_player.play_media
-data:
-  media:
-    media_content_type: app
-    media_content_id: com.google.android.youtube.tv
-target:
-  entity_id: media_player.living_room_tv
-```
+使用 `media_player.play_media` 动作，你可以通过 `Deep Links` 启动应用、切换频道和启动活动。仅支持 `app`、`url` 和 `channel` 媒体类型。
 
 ### 启动活动
 
-或者，如果设备没有 Google Play Store，或者您想在应用程序中打开特定活动，您可以传递某些应用程序支持的深层链接。
+启动应用或打开应用内特定屏幕最可靠的方式，是使用该应用支持的深层链接。
 
-热门应用程序的深层链接示例：
+热门应用的深层链接示例：
 
-| 应用程序 | 深层链接 |
+| 应用 | 深层链接 |
 | --- | --- |
-| YouTube | `https://www.youtube.com` 或 `vnd.youtube://` 或 `vnd.youtube.launch://`
-| Netflix | `https://www.netflix.com/title` 或 `netflix://`
-| Prime Video | `https://app.primevideo.com`
-| Disney+ | `https://www.disneyplus.com`
-| Plex | `plex://`
-| Twitch | `twitch://home` `[home, stream, game, video, clip, search, browse, channel, user]`
+| YouTube | `https://www.youtube.com` 或 `vnd.youtube://` 或 `vnd.youtube.launch://` |
+| Netflix | `https://www.netflix.com/title/<title ID>?source=30` 或 `netflix://` |
+| Prime Video | `https://app.primevideo.com` |
+| Disney+ | `https://www.disneyplus.com` |
+| Plex | `plex://` |
+| Twitch | `twitch://home` `[home, stream, game, video, clip, search, browse, channel, user]` |
+
+Netflix 应用仅在链接以 `?source=30` 结尾时才会打开特定标题。如果没有它，应用会打开，但会显示或继续播放上次观看的标题。标题 ID 是 netflix.com 上该标题地址中的数字。
 
 示例：
 
 ```yaml
-# 打开特定的 YouTube 视频：
+# Open a specific YouTube video:
 action: media_player.play_media
 data:
   media:
@@ -118,14 +99,51 @@ target:
   entity_id: media_player.living_room_tv
 ```
 
-### 切换频道
+### 启动应用
 
-您可以传递频道号来切换频道。频道号必须是整数。
+如果应用没有深层链接，或者设备没有 Google Play Store，你可以尝试直接通过其应用 ID（包名）启动它。
+该应用不需要存在于 Google Play Store 中。
+如果它存在，你可以在该应用 Google Play Store 商品页面的 URL 中找到应用 ID。
+例如，如果应用页面的 URL 是 `play.google.com/store/apps/details?id=com.example.app123`，则应用 ID 是 `com.example.app123`。
+当你在设备上启动该应用时，应用 ID 也会显示在媒体播放器卡片中。
+
+:::note
+Google Play Store 的一项变更目前导致此方法对许多应用无法使用。如果通过应用 ID 启动不起作用，请改用[深层链接](#launching-activities)。
+:::
+
+热门应用的应用 ID 示例：
+
+| 应用 | 应用 ID |
+| --- | --- |
+| YouTube | `com.google.android.youtube.tv` |
+| Netflix | `com.netflix.ninja` |
+| Prime Video | `com.amazon.amazonvideo.livingroom` |
+| Disney+ | `com.disney.disneyplus` |
+| Plex | `com.plexapp.android` |
+| Kodi | `org.xbmc.kodi` |
+| Twitch | `tv.twitch.android.app` |
 
 示例：
 
 ```yaml
-# 切换到第 15 频道：
+# Launch the YouTube app
+action: media_player.play_media
+data:
+  media:
+    media_content_type: app
+    media_content_id: com.google.android.youtube.tv
+target:
+  entity_id: media_player.living_room_tv
+```
+
+### 切换频道
+
+你可以传入频道号来切换频道。频道号必须是整数。
+
+示例：
+
+```yaml
+# Change channel to number 15:
 action: media_player.play_media
 data:
   media:
@@ -137,14 +155,13 @@ target:
 
 ### 与 Google Cast 配合使用
 
-Android TV Remote 集成提供有关设备电源状态的信息，并使您能够控制播放。但是，它不提供有关当前播放内容的信息（媒体标题、持续时间、播放/暂停状态等）。相反，[Google Cast](/home-assistant/integrations/cast/) 集成不提供有关设备电源状态的可靠信息（例如在 Android TV 主屏幕上），也不允许在没有 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 支持的 Android 应用程序中控制播放。但是，它可以显示支持的应用程序中正在播放内容的完整信息。为方便起见，您可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。Universal Media Player 将自动选择适当的活动媒体播放器实体。
+Android TV Remote 集成 提供有关设备电源状态的信息，并让你能够控制播放。但是，它不提供有关当前正在播放内容的信息（媒体标题、时长、播放/暂停状态等）。反过来，[Google Cast](/home-assistant/integrations/cast/) 集成不提供有关设备电源状态的可靠信息（例如在 Android TV 主屏幕上），并且不允许你控制没有 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 支持的 Android 应用中的播放。但是，它可以显示受支持应用中正在播放内容的完整信息。为方便起见，你可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。Universal Media Player 会自动选择合适的活动媒体播放器实体。
 
 <details>
 <summary>YAML 配置示例</summary>
 
-
-将 `media_player.living_room_tv_remote` 替换为您的 Android TV Remote 媒体播放器实体 ID。
-将 `media_player.living_room_tv_cast` 替换为您的 Google Cast 媒体播放器实体 ID。
+将 `media_player.living_room_tv_remote` 替换为你的 Android TV Remote 媒体播放器实体 ID。
+将 `media_player.living_room_tv_cast` 替换为你的 Google Cast 媒体播放器实体 ID。
 
 ```yaml
 media_player:
@@ -175,18 +192,17 @@ media_player:
           entity_id: media_player.living_room_tv_remote
 ```
 
-
 </details>
 
-## 远程控制
+## 遥控器
 
-远程控制允许您使用 `remote.send_command` 动作向 Android TV 设备发送按键命令和文本作为输入。
-该实体具有 `current_activity` 属性，显示 Android TV 上当前的前景应用程序。
-您可以将此 `current_activity` 中显示的应用程序 ID 作为 `activity` 传递给 `remote.turn_on` 动作以启动该应用程序。
+遥控器允许你通过 `remote.send_command` 动作向 Android TV 设备发送按键命令和文本输入。
+该实体具有 `current_activity` 属性，用于显示 Android TV 上当前的前台应用。
+你可以将[深层链接](#launching-activities)，或此 `current_activity` 中显示的应用 ID，作为 `remote.turn_on` 动作中的 `activity` 传入，以启动该应用。
+由于 Google Play Store 的一项变更，目前通过应用 ID 启动对许多应用并不可靠，因此如果有深层链接，请使用深层链接。
 
 <details>
 <summary>最常用命令列表</summary>
-
 
 导航：
 - DPAD_UP
@@ -266,17 +282,16 @@ media_player:
 - ASSIST
 - POWER
 
-
 </details>
 
-要以键盘输入方式发送文本，请使用 `remote.send_command` 并在要发送的文本前加上 `text:` 前缀，例如 `command: text:hello world` 将在选定的输入字段中输入"hello world"。
+### 发送按键命令
 
-如果在 `remote.turn_on` 中指定了 `activity`，它将打开指定的 URL 或具有给定包名的应用程序。请参阅[启动应用程序部分](#launching-apps)。
+命令是否起作用取决于你的 Android TV 设备、其固件以及前台应用。某些设备会重新映射或忽略特定按键，因此像 `GUIDE` 或 `MENU` 这样的命令可能不起作用，或触发与你预期不同的动作。命令会按原样发送到你的设备，因此 Home Assistant 无法改变设备对命令的响应方式。
 
-示例动作：
+将上述列表中的任意常见命令作为 `command` 传入 `remote.send_command` 动作。
 
 ```yaml
-# 在 Android TV 上打开当前选定的项目
+# Open the currently selected item on the Android TV
 action: remote.send_command
 data:
   command: DPAD_CENTER
@@ -284,8 +299,10 @@ target:
   entity_id: remote.living_room_tv
 ```
 
+要触发按键的长按行为，请以秒为单位提供 `hold_secs`。支持小数秒，例如 `0.5` 表示半秒。该集成会按下按键，等待指定时长，然后将其作为单次原子调用释放。
+
 ```yaml
-# 在 Android TV 上长按当前选定的项目
+# Long press on the currently selected item on the Android TV
 action: remote.send_command
 data:
   command: DPAD_CENTER
@@ -294,8 +311,36 @@ target:
   entity_id: remote.living_room_tv
 ```
 
+### 将按下和松开作为单独事件发送
+
+当按钮、控制器或前端卡片已经发出单独的按下和松开事件时，你可以通过在命令前添加方向前缀，将每个事件作为单独的服务调用转发给电视。每次调用只发送一个事件，因此松开事件会在源事件触发时触发，而不是在固定的 `hold_secs` 计时器结束时触发。
+
+可接受的前缀为 `start_long:`（按下）、`end_long:`（松开）和 `short:`（默认）。前缀不区分大小写。不带前缀的普通命令仍会发送短按。当同时提供前缀和 `hold_secs` 时，`hold_secs` 优先。
+
 ```yaml
-# 将"Never Gonna Give You Up"作为键盘输入文本发送到选定的输入字段
+# Press down on DPAD_DOWN. Returns immediately, the key stays "held".
+action: remote.send_command
+data:
+  command: "start_long:DPAD_DOWN"
+target:
+  entity_id: remote.living_room_tv
+```
+
+```yaml
+# Release DPAD_DOWN. Sent later, when the user lets go.
+action: remote.send_command
+data:
+  command: "end_long:DPAD_DOWN"
+target:
+  entity_id: remote.living_room_tv
+```
+
+### 发送文本输入
+
+要将文本作为键盘输入发送，请在 `command` 的值前加上 `text:`。前缀之后的文本会发送到 Android TV 上当前聚焦的任意输入框。
+
+```yaml
+# Send "Never Gonna Give You Up" as keyboard input text to the selected input field
 action: remote.send_command
 data:
   command: text:Never Gonna Give You Up
@@ -303,8 +348,12 @@ target:
   entity_id: remote.living_room_tv
 ```
 
+### 启动应用和活动
+
+使用带有 `activity` 字段的 `remote.turn_on` 来启动应用或打开特定深层链接。该值可以是应用 ID（请参阅[启动应用](#launching-apps)部分）、URL 或目标应用支持的 scheme。
+
 ```yaml
-# 启动 YouTube
+# Launch YouTube
 action: remote.turn_on
 data:
   activity: https://www.youtube.com
@@ -313,7 +362,7 @@ target:
 ```
 
 ```yaml
-# 打开特定的 YouTube 视频：
+# Open a specific YouTube video
 action: remote.turn_on
 data:
   activity: https://www.youtube.com/watch?v=dQw4w9WgXcQ
@@ -321,21 +370,20 @@ target:
   entity_id: remote.living_room_tv
 ```
 
-### 仪表板示例
+### 仪表盘示例
 
-您必须在 Lovelace 中手动创建按钮以向 Android TV 设备发送命令或在其上启动应用程序。
+你必须在 Lovelace 中手动创建按钮，以向 Android TV 设备发送命令或在设备上启动应用。
 
-以下是一个示例供您开始使用。许多按钮支持长按。
+下面是一个可供入门的示例。许多按钮支持长按。
 
 ![Android TV Remote 示例截图](/home-assistant/images/integrations/androidtv_remote/lovelace_example.png)
 
 <details>
-<summary>YAML Lovelace 示例</summary>
+<summary>Lovelace 的 YAML 示例</summary>
 
-
-添加一个手动卡片，代码如下。
-将所有 `living_room_tv` 实例替换为您的实体 ID。
- - 要使用"全部替换"功能，请在代码编辑器中按 `ctrl+F`（或在 Mac 上按 `command+F`）。
+添加一个 Manual 卡片，并使用以下代码。
+将所有 `living_room_tv` 实例替换为你的实体 ID。
+ - 要使用 `replace all` 功能，请在代码编辑器中按 `ctrl+F`（或在 Mac 上按 `command+F`）。
 
 ```yaml
 type: vertical-stack
@@ -560,7 +608,7 @@ cards:
           action: perform-action
           perform_action: remote.turn_on
           data:
-            activity: com.netflix.ninja
+            activity: netflix://
           target:
             entity_id: remote.living_room_tv
         hold_action:
@@ -572,7 +620,7 @@ cards:
           action: perform-action
           perform_action: remote.turn_on
           data:
-            activity: com.amazon.amazonvideo.livingroom
+            activity: https://app.primevideo.com
           target:
             entity_id: remote.living_room_tv
         hold_action:
@@ -584,7 +632,7 @@ cards:
           action: perform-action
           perform_action: remote.turn_on
           data:
-            activity: com.disney.disneyplus
+            activity: https://www.disneyplus.com
           target:
             entity_id: remote.living_room_tv
         hold_action:
@@ -596,32 +644,39 @@ cards:
     entity: media_player.living_room_tv
 ```
 
-
 </details>
-
 
 ## 限制和已知问题
 
-- 该集成不适用于 Fire TV 设备，因为它们缺少 [Android TV Remote Service](https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service)。尝试侧载它并未成功。
-- 如果您无法使用 Google TV 移动应用或 Google Home 移动应用向设备发送命令，您也无法使用此集成发送命令。
-- 命令在 Netflix 上不起作用。它们在 Google TV 移动应用或 Google Home 移动应用上也不起作用。
-- 某些设备（如 Xiaomi）在关机后会变得不可用，无法使用此集成开机。
-- 某些设备（如 TCL）在关机后会变得不可用，除非您激活**无屏服务**。要激活它，请转到 **设置** > **系统** > **电源和能耗** > **无屏服务**，并将其激活。
-- 某些设备每 15 秒会断开连接一次。这通常可以通过在集成初始设置后重新启动 Android TV 设备来解决。
-- 如果您无法连接到 Android TV 设备，或者被要求一次又一次地配对，请尝试强制停止 Android TV Remote Service 并清除其存储。在 Android TV 设备上，转到 **设置** > **应用** > **显示系统应用**。然后，选择 **Android TV Remote Service** > **存储** > **清除存储**。您需要重新配对。
-- 电视制造商启用的某些屏幕键盘不支持同时使用虚拟键盘和屏幕键盘。每当选择文本字段时（例如"搜索"），会一直显示**使用移动设备上的键盘**，阻止您打开屏幕键盘进行输入。这可以通过禁用第三方键盘并使用默认的 Gboard 键盘，或在集成的**配置**页面中取消选择**启用 IME**来解决。
-- 如果您无法打开 Nvidia Shield 设备，请转到 **设置** > **遥控器和配件** > **简化唤醒按钮**，并禁用以下选项：**SHIELD 2019 遥控器：仅电源和 Netflix 按钮唤醒**和**控制器：仅 NVIDIA 或徽标按钮唤醒**。
-
+- 由于 Google Play Store 的一项变更，目前通过应用 ID（而不是深层链接）启动应用对许多应用不起作用。如果有可用的[深层链接](#launching-activities)，请改用它。
+- 该集成不适用于 Fire TV 设备，因为它们缺少 [Android TV Remote Service](https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service)。尝试侧载该服务尚未成功。
+- 如果你无法使用 Google TV 移动应用或 Google Home 移动应用向设备发送命令，那么你也无法使用此集成发送命令。
+- 命令在 Netflix 上不起作用。从 Google TV 移动应用或 Google Home 移动应用发送也不起作用。
+- 某些设备（例如 Xiaomi）在关闭后会变为不可用，并且无法通过此集成开启。
+- 某些设备（例如 TCL）在关闭后会变为不可用，除非你激活 **无屏幕服务**。要激活它，请转到 **设置** > **系统** > **电源和能源** > **无屏幕服务**，然后激活它。
+- 某些设备每 15 秒会出现一次断开连接。通常通过在集成初始设置后重启 Android TV 设备来解决。
+- 如果你无法连接到 Android TV 设备，或反复被要求重新配对，请尝试强制停止 Android TV Remote Service 并清除其存储。在 Android TV 设备上，转到 **设置** > **应用** > **显示系统应用**。然后选择 **Android TV Remote Service** > **存储** > **清除存储**。你将需要重启 Home Assistant，以重新开始与 Android TV 配对。
+- 电视制造商启用的某些屏幕键盘不支持虚拟键盘和屏幕键盘同时使用。每当选择文本字段时（例如“搜索”），都会出现这种情况：会持续显示 **在移动设备上使用键盘**，从而阻止你打开屏幕键盘进行输入。可以通过以下方式解决：禁用第三方键盘并使用默认的 Gboard 键盘，或在集成的 **配置** 页面中取消选择 **启用 IME**。
+- 如果你无法开启 Nvidia Shield 设备，请转到 **设置** > **遥控器与配件** > **简化唤醒按钮**，并禁用以下选项：**SHIELD 2019 Remote：仅通过电源和 Netflix 按钮唤醒** 和 **Controllers：仅通过 NVIDIA 或徽标按钮唤醒**。
 
 ## 数据更新
 
-Android TV 设备直接向 Home Assistant 推送数据，实现设备状态变化（如电源状态、音量和当前活动应用程序）的即时更新。但媒体播放器实体具有假设的播放状态，因为 Android TV Remote API 不提供播放状态。
-
+Android TV 设备会将数据直接推送到 Home Assistant，从而能够立即更新设备状态变化，例如电源状态、音量和当前活动应用。但由于 Android TV Remote API 不提供播放状态，媒体播放器实体的播放状态是假定的。
 
 ## 移除集成
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

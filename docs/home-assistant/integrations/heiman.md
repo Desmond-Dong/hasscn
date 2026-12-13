@@ -1,11 +1,11 @@
 ---
 title: Heiman
-description: 'Heiman(https://www.heimantech.com/) is a member of the Works with Home Assistant partner program for their Matter products. Heiman is committed to making。'
-ha_release: '2026.2'
+ha_release: 2026.2
 ha_iot_class: Local Push
-ha_category:
-  - Binary Sensor
-  - Sensor
+ha_categories:
+  - security_safety.smoke_co_alarms
+  - sensors
+  - water.meters_leak_detection
 ha_domain: heiman
 ha_integration_type: brand
 works_with:
@@ -15,23 +15,17 @@ ha_platforms:
   - sensor
 ha_iot_standard: matter
 ha_brand: true
+description: 使用 Matter 集成连接并控制您的 Heiman Matter 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Heiman
 
-[Heiman](https://www.heimantech.com/) is a member of the Works with Home Assistant partner program for their Matter products. Heiman is committed to making sure their products are up-to-date and ready to use in Home Assistant.
+[Heiman](https://www.heimantech.com/) 是 Works with Home Assistant 合作伙伴计划的成员，其 Matter 产品均属该计划。Heiman 致力于确保其产品保持最新状态，并可在 Home Assistant 中随时使用。
 
-Heiman Matter devices work locally and integrate seamlessly with the Matter integration in Home Assistant. As all connectivity happens locally, status updates and device control happen instantly in Home Assistant.
+  Heiman Matter 设备在本地运行，可与 Home Assistant 中的 Matter 集成无缝集成。由于所有连接均在本地进行，状态更新和设备控制都会在 Home Assistant 中即时完成。
 
-[![Open **Add device** in your Home Assistant instance.](https://my.home-assistant.io/badges/add_matter_device.svg)](https://my.home-assistant.io/redirect/add_matter_device/?domain=heiman)
+  [![Open **Add device** in your Home Assistant instance.](https://my.home-assistant.io/badges/add_matter_device.svg)](https://my.home-assistant.io/redirect/add_matter_device/?domain=heiman)
 
-[Learn more about Matter in Home Assistant.](/home-assistant/integrations/matter/)
+  [了解有关 Home Assistant 中 Matter 的更多信息。](/home-assistant/integrations/matter/)
 
-## Supported devices
-
-- [智能烟雾报警器（美国）](https://www.heimantech.com/product/?type=detail&id=127)
-- [智能烟雾报警器（欧盟和中国）](https://www.heimantech.com/product/?type=detail&id=3)
-- [智能一氧化碳报警器（美国）](https://www.heimantech.com/product/?type=detail&id=122)
-- [智能一氧化碳报警器（欧盟和中国）](https://www.heimantech.com/product/?type=detail&id=137)
-- [人体运动传感器](https://www.heimantech.com/product/smart-human-infrared-detector-m1-series)
-- [漏水传感器](https://www.heimantech.com/product/smart-water-leakage-detector-l1-series)
-- [温湿度传感器](https://www.heimantech.com/product/smart-temperature-and-humidity-detector-h1-series)
+## 经“与 Home Assistant 兼容”（Works with Home Assistant）认证的设备

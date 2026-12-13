@@ -1,163 +1,181 @@
 ---
 title: Assist 故障排除
-description: '本节列出了一些可帮助您排查 Assist 问题的步骤。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: '本页面帮助您找出 Assist 为什么没有按预期工作，以及如何修复。请从调试信息或句子测试开始。它们会显示 Assist 听到了什么、如何理解您的句子，以及它做了什么。然后查看[常见问题](#common-problems)。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ---
-# Assist 故障排除
 
-本节列出了一些可帮助您排查 Assist 问题的步骤。
+本页面帮助您找出 Assist 为什么没有按预期工作，以及如何修复。请从调试信息或句子测试开始。它们会显示 Assist 听到了什么、如何理解您的句子，以及它做了什么。然后查看[常见问题](#common-problems)。
 
 ## 查看调试信息
 
-1. 前往 [**设置** > **语音助手**](https://my.home-assistant.io/redirect/voice_assistants/)。
-2. 在助手列表中打开您的助手，并在对话框中选择 **调试**。
-![打开调试对话框](/home-assistant/images/assist/assistant-debug-03.png)
-3. 在页面顶部的下拉菜单中，选择您想查看的那次运行。
-![调试语音转文本](/home-assistant/images/assist/assistant-debug-02.png)
+调试信息显示某个 assistant（助手）的每次近期运行。对于每次运行，您可以看到助手听到了什么、如何理解该句子、它针对了哪些实体，以及它是如何响应的。
 
-## 按语言测试句子：不通过语音，也不执行命令
+1. 前往 [![Open **Settings** > **Voice assistants** in your Home Assistant instance.](https://my.home-assistant.io/badges/voice_assistants.svg)](https://my.home-assistant.io/redirect/voice_assistants/)。
+2. 在您的助手旁边，选择三个点 [mdi:dots-vertical]，然后选择 **Debug**。
+3. 在页面顶部，选择您感兴趣的运行。
+   - 列表显示每次运行的日期和时间。要逐个查看运行，请选择 **Older run** [mdi:ray-end-arrow] 或 **Newer run** [mdi:ray-start-arrow]。
+   - 结果：页面显示该运行的每个阶段，例如语音转文字、自然语言处理和文字转语音。
 
-如果您想测试某句话在特定语言下是否可用，但又不想真正执行命令，请使用 **开发者工具** 中的句子解析器。
+   ![Screenshot of a debug run with the speech-to-text stage](/home-assistant/images/assist/assistant-debug-02.png)
 
-1. 前往 [**设置** > **开发者工具** > **Assist**](https://my.home-assistant.io/redirect/developer_assist/)。
-2. 在句子解析器中选择语言，并输入您想测试的句子。
-3. 调试工具会显示以下内容：
-   - 触发的意图
-   - 被定位到的实体
-   - 这些目标实体中哪些成功匹配
-![打开 Assist 开发者工具句子解析器](/home-assistant/images/assist/assistant-debug-06.png)
+如果页面显示 **No runs found**，说明助手没有收到任何内容。请检查您的设备或 Assist 对话框是否使用了这个助手。
 
-## 按助手测试句子：不通过语音，但会执行命令
+## 不运行的情况下测试句子
 
-如果您想测试一句话在某个特定助手中是否可用，并且希望实际执行命令，请使用 **调试** 视图中的句子解析器。
+要了解 Assist 是否理解某个句子，请使用句子解析器。它显示内置对话代理（conversation agent）如何理解该句子，但不会运行该命令。您的设备不会发生变化。
 
-1. [打开调试视图](#查看调试信息)。
-2. 在右上角选择图标。
-![打开流水线调试对话框](/home-assistant/images/assist/assistant-debug-04.png)
+句子解析器只测试内置的 **Home Assistant** 对话代理。如果您的助手使用其他 对话代理，请改为[使用您的助手测试句子](#testing-a-sentence-with-an-assistant)。
+
+1. 前往 [![Open **Settings** > **Tools** > **Assist** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_assist.svg)](https://my.home-assistant.io/redirect/tools_assist/)。
+2. 在 **Language** 下，选择句子的语言。
+3. 在 **Sentences** 下，输入您要测试的句子。
+   - 要一次测试多个句子，请每个句子单独占一行。
+4. 选择 **Parse sentences**。
+   - 结果：对于每个句子，您会看到最匹配它的意图（intent）、它针对的实体，以及其中哪些匹配了。
+   - 如果结果显示 **No intent matched**，说明 Assist 不理解这个句子。
+   - 如果结果显示 `match: false`，说明 Assist 识别出了命令类型，但没有识别整个句子。`unmatched_slots` 显示它没有识别的部分。例如，一个不存在的区域名称。
+
+   ![Screenshot of the sentence parser with a result](/home-assistant/images/assist/assistant-debug-06.png)
+
+## 使用助手测试句子
+
+要使用特定助手及其对话代理测试句子，请从调试视图运行它。与句子解析器不同，这会运行该命令。例如，如果您测试“打开厨房的灯”，厨房的灯就会打开。
+
+1. [打开您的助手的调试信息](#viewing-debug-information)。
+2. 在右上角，选择 **Start debug run** [mdi:microphone-message]。
+
+   ![Screenshot of the debug page with the Start debug run button](/home-assistant/images/assist/assistant-debug-04.png)
+
 3. 选择您要测试的助手。
-4. 选择 **运行文本流水线**。
-![打开流水线调试对话框](/home-assistant/images/assist/assistant-debug-pipeline-01.png)
-5. 输入您想测试的短语，然后选择 **运行**。
-![打开流水线调试对话框](/home-assistant/images/assist/assistant-debug-pipeline-02.png)
-6. 检查是否成功。
-![打开流水线调试对话框](/home-assistant/images/assist/assistant-debug-pipeline-03.png)
-   - 如果短语无法工作，请尝试其他表达方式。例如，如果 *关闭厨房的灯* 不工作，可以试试：*关闭厨房里的灯*。
-   - 检查您的短语是否[受支持](/home-assistant/voice_control/builtin_sentences/)。
-   - 请确保您使用的是 Home Assistant 中定义的区域名称。如果您的房间名为 *bathroom*，那么 *打开 bath 的灯* 这类说法就不会生效。
+4. 选择 **Run text pipeline**。
 
-## 我看不到任何助手
+   ![Screenshot of the Run text pipeline button](/home-assistant/images/assist/assistant-debug-pipeline-01.png)
 
-如果您在 [**设置** > **语音助手**](https://my.home-assistant.io/redirect/voice_assistants/) 下看不到任何助手，说明您没有使用默认配置。下图展示了 **Assist** 部分应有的样子。
+5. 在 **Input text** 下，输入您要测试的句子，然后选择 **Run**。
+6. 检查结果。
+   - 结果：您会看到该运行的每个阶段，包括助手的响应。
+   - 要继续对话，请在 **Response** 下输入您的回复，然后选择 **Send**。
 
-![语音助手页面中的 Assist 部分](/home-assistant/images/assist/assist-assistants-page.png)
+   ![Screenshot of the result of a text pipeline run](/home-assistant/images/assist/assistant-debug-pipeline-03.png)
 
-如果完全没有 **Assist** 这一部分，您需要在 `configuration.yaml` 文件中添加以下内容：
+如果句子不起作用，请尝试以下方法：
 
-   ```yaml
-   # Example configuration.yaml entry
-   assist_pipeline:
-   ```
+- 尝试该句子的变体。例如，如果“关闭灯”不起作用，请尝试“关闭厨房的灯”。
+- 如果您的助手使用内置的 **Home Assistant** 对话代理，请检查该句子是否[受内置句子支持](/home-assistant/voice_control/builtin_sentences/)。
+- 使用与 Home Assistant 中定义完全一致的实体和区域名称。例如，如果您的区域名为“Bathroom”，那么句子“打开浴室的灯”就不会起作用。要使用其他名称，请[添加别名](/home-assistant/voice_control/aliases/)。
 
-## Assist 无法理解我关于天气预报的问题
+## 常见问题
 
-下面的示例展示了查询天气时常见的问题。虽然部分步骤与天气实体有关，但其基本原理同样适用于其他实体。
+<details>
+<summary>设置 > 语音助手 下没有助手</summary>
 
-1. 请确保您已安装[天气服务](/home-assistant/integrations/#weather)。
-   - 默认情况下会安装 [Met.no](/home-assistant/integrations/met/)。
-2. 请确保您已为要查询的位置创建对应的实体。
-   - 例如，如果您想查询柏林的天气，请添加一个柏林的天气实体。
-  
-      ![创建天气实体](/home-assistant/images/assist/metno_weather_entity.png)
-3. 请确保该实体已暴露给 Assist：
-   - 前往 [**设置** > **设备与服务** > **实体**](https://my.home-assistant.io/redirect/entities/)，选择该位置对应的天气实体。
-   - 在打开的详情视图中，选择齿轮 `[mdi:cog-outline]`，然后选择 **语音助手**。
-  
-      ![选择语音助手](/home-assistant/images/assist/weather_entity_voice_assistant.png)
+### 症状：Settings > Voice assistants 下没有助手
 
-    - 确保该实体已暴露给 Assist。
-  
-      ![将实体暴露给 Assist](/home-assistant/images/assist/expose_entity_dialog.png)
+在 [![Open **Settings** > **Voice assistants** in your Home Assistant instance.](https://my.home-assistant.io/badges/voice_assistants.svg)](https://my.home-assistant.io/redirect/voice_assistants/) 下，您看不到任何助手。或者整个 **Assist** 部分都不见了。
 
-4. 与 Assist 对话时，请确保使用精确的实体名称。
-   - 如需查看实体名称，请检查 [**设置** > **设备与服务** > **实体**](https://my.home-assistant.io/redirect/entities/) 下的列表。
-   - 例如，如果实体名叫 *Forecast Berlin*，您就必须说“forecast Berlin 的天气怎么样”。
-   - 如果您只说“Berlin 的天气怎么样”，Assist 就无法识别。
-   - 如果您想使用 Berlin 而不是 *Forecast Berlin*，可以为实体创建别名。
-     - 您可以根据需要创建任意数量的别名。
+#### 描述
 
-      ![为实体名称创建别名](/home-assistant/images/assist/assist_create_alias.png)
-5. 如果您有多个天气预报实体，却只问“今天天气怎么样”，Assist 总是会返回最先添加的那个地点的数据。目前还无法更改这一行为。
+助手来自 [Assist pipeline](/home-assistant/integrations/assist_pipeline/) 集成。它是 Home Assistant 默认配置的一部分。如果您从 `configuration.yaml` 文件中移除了 `default_config:`，Home Assistant 就不会加载它。
 
-## 我没有收到语音回复
+#### 解决方法
 
-我的语音助手能听懂并处理命令，但没有语音回复。
+将以下内容添加到您的 `configuration.yaml` 文件中，然后重启 Home Assistant：
 
-语音回复由 Home Assistant 中受支持的文本转语音引擎生成。
-随后，语音助手设备会从 Home Assistant 获取音频文件并播放出来。
+```yaml
+# Example configuration.yaml entry
+assist_pipeline:
+```
 
-### 本地网络设置
+</details>
 
-要让这个获取过程正常工作，Home Assistant 必须把自己的 URL 告诉设备。
-如果您的网络结构较复杂，或者您过去修改过这项设置，传递出去的 URL 可能会不正确。
+<details>
+<summary>助手设置中缺少文本转语音或语音转文本服务</summary>
 
-要修复这个 URL，请按以下步骤操作：
+### 症状：缺少文字转语音或语音转文字服务
 
-1. 在[您的用户资料](https://my.home-assistant.io/redirect/profile/)中启用 **高级模式**。
-2. 前往 [**设置** > **系统** > **网络**](https://my.home-assistant.io/redirect/network/)。
-3. 将本地网络 Home Assistant URL 改为一个本地可访问且指向 Home Assistant 的地址。
-   - 对大多数用户来说，推荐使用 **自动** 选项。
-   ![本地网络 URL 设置](/home-assistant/images/assist/local_url.png)
+在您的助手设置中，文字转语音或语音转文字服务不在选项列表中。例如，缺少 Home Assistant Link。
 
-### 缺少 Media Source
+#### 描述
 
-如果您使用 YAML 配置，并且没有启用 `default_config:`，请确保配置中包含 `media_source:`。
+Home Assistant 不会将已禁用的实体列为选项。每个服务都有一个 `tts` 或 `stt` 实体。例如，Home Assistant Link 拥有 `tts.home_assistant_link` 和 `stt.home_assistant_link`。如果您在它更名之前设置了 Home Assistant Link，则实体为 `tts.home_assistant_cloud` 和 `stt.home_assistant_cloud`。
 
-## 调整设备的 Assist 音频配置
+#### 解决方法
 
-如果您怀疑背景噪声或扬声器音量有问题，有时可以通过调整语音助手设备（例如 S32-S3-BOX-3）的降噪和增益等设置来改善效果。
+1. 前往 [![Open **Settings** > **Devices & services** > **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/)。
+2. 在 **Filters** 中，在 **Status** 下选择 **Disabled**。
+3. 查找该服务的 `tts` 或 `stt` 实体。如果它在那里，请[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### 调整设备的 Assist 音频配置
+</details>
 
-1. 请确保您已安装 ESPHome 应用（旧称加载项）：
-   - 前往 [**设置** > **应用** > **安装应用**](https://my.home-assistant.io/redirect/supervisor_store/)。
-   - 如果尚未安装 **ESPHome**，请先安装。
-2. 启动 ESPHome 应用，然后选择 **打开 Web UI**。
-3. 将您的设备接管到 ESPHome 应用中：
-   - ESPHome 应用启动后，您会看到设备显示为 **已发现**。
-   - 选择 **接管**。
-   - 出现提示后，输入本地 2.4 GHz Wi-Fi 网络的凭据，然后选择 **接管**。
+<details>
+<summary>Assist 不理解我关于天气的问题</summary>
 
-4. 如果您看到此设备有可用更新的通知，请选择 **更新**。
-5. 请确保您可以访问配置文件。
-   - 如果您不确定该使用哪种方式，可以[安装 File editor 应用](/home-assistant/common-tasks/os/#installing-and-using-the-file-editor-app)。
-   - 在 File Editor 配置中，请确保 **Enforce basepath** 选项已关闭。
-6. 编辑通用配置以启用调试模式：
-   - 打开 `config` 文件夹中的 `configuration.yaml` 文件。
-   - 输入以下内容：
+### 症状：Assist 不理解我关于天气的问题
 
-      ```yaml
-      assist_pipeline:
-         debug_recording_dir: /share/assist_pipeline
-      ```
+您向 Assist 询问天气，但它不理解您，或者回答了错误地点的天气。同样的检查也适用于其他实体。
 
-7. 保存更改并重启 Home Assistant。
-8. 前往 `/share/assist_pipeline`。
-   - 对于您发出的每条语音命令，这里都会生成一个子文件夹，其中包含 `.wav` 格式的音频文件。
-9. 收听您想分析的音频文件。
-10. 打开配置文件：
-    - 在 ESPHome 应用中，选择您的设备，然后选择 **编辑**。
-    - 这样您就可以编辑该设备的配置文件。
-11. 如果要添加用于调整降噪和音量的配置段，请加入以下内容：
+#### 描述
 
-      ```yaml
-      voice_assistant:
-         noise_suppression_level: 3
-         auto_gain: 31dBFS
-         volume_multiplier: 10.0
-      ```
+Assist 只能回答已暴露给它的天气实体。它通过实体的确切名称或别名来识别它们。
 
-12. 调整设置：
-    - 如果音频噪声过大，请提高 `noise_suppression_level`，最大值为 4。
-    - 如果音频过小，请提高 `auto_gain`（最大 31）或 `volume_multiplier`（没有上限，但过高最终会导致失真）。
-13. 请注意：收集调试录音会占用磁盘空间。
-    - 找到合适的配置后，请删除这些音频文件所在的文件夹。
-    - 然后在 `configuration.yaml` 中删除 `assist_pipeline` 条目，并重启 Home Assistant。
+#### 解决方法
+
+1. 确保您拥有一个[天气集成](/home-assistant/integrations/#weather)。
+   - 默认情况下，Home Assistant 会设置 [Met.no](/home-assistant/integrations/met/) 集成。
+2. 确保您拥有针对您所关注位置的天气实体。
+   - 例如，如果您关注柏林的天气，请为柏林添加一个实体。
+
+   ![Screenshot of the Met.no setup with a location](/home-assistant/images/assist/metno_weather_entity.png)
+
+3. 确保该天气实体已暴露给 Assist。
+   - 有关步骤，请参阅[向语音助手暴露实体](/home-assistant/voice_control/voice_remote_expose_devices/)。
+4. 与 Assist 对话时使用实体的确切名称。
+   - 要查看名称，请检查 [![Open **Settings** > **Devices & services** > **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 下的列表。
+   - 例如，如果实体名为“Forecast Berlin”，请说“What is the weather like in Forecast Berlin”。Assist 无法识别“What is the weather like in Berlin”。
+   - 要改用“Berlin”，请将其添加为实体的别名。有关步骤，请参阅[添加实体的别名](/home-assistant/voice_control/aliases/#adding-an-alias-of-an-entity)。
+
+如果您有多个天气实体，并且在询问“What is the weather”时没有指定名称，Assist 会用其中一个来回答。您无法选择是哪一个。
+
+</details>
+
+<details>
+<summary>Assist 经常听不懂我说的话</summary>
+
+### 症状：Assist 经常不理解我说的话
+
+当您与 voice satellite（语音卫星）对话时，Assist 经常听错您的话。在调试信息中，语音转文字下的文本不是您所说的内容。
+
+#### 描述
+
+语音转文字只能理解麦克风拾取到的内容。背景噪音或音量过低可能会使您的声音难以识别。
+
+#### 解决方法
+
+1. 检查语音转文字理解了什么。
+   - [打开助手的调试信息](#viewing-debug-information)，并选择该次运行。查看语音转文字下的文本。
+2. 收听 Home Assistant 从设备接收到的内容。
+   - 有关步骤，请参阅[录制语音命令以进行调试](/home-assistant/integrations/assist_pipeline/#recording-voice-commands-for-debugging)。
+   - 如果录音中您的声音很清晰，但语音转文字仍然识别错误，那么问题出在语音转文字，而不是设备。
+3. 完成后，请[关闭调试录音](/home-assistant/integrations/assist_pipeline/#turning-off-debug-recording)，并删除录音。
+
+</details>
+
+<details>
+<summary>Assist 理解了命令，但没有语音回复</summary>
+
+### 症状：没有语音响应
+
+您的语音卫星理解了您并运行了命令，但您听不到语音响应。
+
+#### 描述
+
+text-to-speech（文字转语音）集成在 Home Assistant 中创建语音响应。然后语音卫星从 Home Assistant 下载音频文件并播放。为此，Home Assistant 会将自己的 URL 告知设备。如果您的网络设置复杂，或者您过去更改过此设置，那么该 URL 可能是错误的。
+
+#### 解决方法
+
+1. 前往 [![Open **Settings** > **System** > **Network** in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)。
+2. 在 **Home Assistant URL** 下，检查 **Local network** URL。它必须指向 Home Assistant，并且设备必须能够在您的网络中访问它。
+   - 在大多数情况下，**Automatic** 即可正常工作。
+
+   ![Screenshot of the Local network URL setting](/home-assistant/images/assist/local_url.png)
+
+</details>

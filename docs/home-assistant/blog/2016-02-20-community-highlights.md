@@ -1,11 +1,11 @@
 ---
-title: Community Highlights
-description: Another round-up of the amazing things from our community including Alexa
-  Lightning skill and HomeKit 集成.
+title: 社区亮点
+description: 又一期社区精彩内容汇总，包括 Alexa Lightning 技能和 HomeKit 集成。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Community Highlights
 
-Home Assistant 社区最近非常活跃，很多人都做出了很棒的项目。
+# 社区亮点
+
+Home Assistant 世界一直很忙碌，许多人都在创造很棒的东西。
 
 ### Part of the Thing 的家庭自动化演示
 
@@ -13,21 +13,21 @@ Home Assistant 社区最近非常活跃，很多人都做出了很棒的项目�
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Mc_29EC3aZw" frameborder="0" allowfullscreen></iframe>
 </div>
 
-### Haaska - Home Assistant 的 Alexa Skill 适配器
+### Haaska - Home Assistant 的 Alexa 技能适配器
 
-Haaska 允许你通过 Amazon Echo 控制 Home Assistant 实例中暴露的灯光、开关和场景。这与我们自己的 [Alexa](/home-assistant/integrations/alexa/) 组件不同，因为它会直接让 Amazon Echo 识别这些设备，而不是让 Echo 经由 Home Assistant 转发。它不支持自定义句式，但你在发出命令时可以跳过“Ask Home Assistant”这一步：
+Haaska 允许你使用 Amazon Echo 控制由你的 Home Assistant 实例所公开的灯、开关和场景。这与我们自己的 [Alexa](/home-assistant/integrations/alexa/) 组件不同，因为它会直接让 Amazon Echo 了解这些设备，而不是教它去与 Home Assistant 对话。它不允许你使用自定义语句，但允许你在下达命令时跳过"Ask Home Assistant"这部分：
 
-- "Alexa，将 kitchen 调到百分之二十"
-- "Alexa，打开 evening 场景"
-- "Alexa，关闭 bedroom 灯光"
+ - "Alexa, set kitchen to twenty percent"
+ - "Alexa, turn on evening scene"
+ - "Alexa, turn off bedroom light"
 
-[Haaska GitHub 页面](https://github.com/auchter/haaska)
+[GitHub 上的 Haaska](https://github.com/auchter/haaska)
 
-### 将 Home Assistant 集成到 HomeKit
+### 将 Home Assistant 与 HomeKit 集成
 
-贡献者 Maddox 为 HomeBridge（一个开源 HomeKit 桥接项目）创建了一个插件。借助它，你可以在 Apple 设备上通过 Siri 控制你的家。由于 HomeBridge 最近进行了结构调整，你需要通过 `homebridge-homeassistant` 这个 npm 包单独安装该插件。
+贡献者 Maddox 为 HomeBridge（一个开源的 HomeKit 桥接器）创建了一个插件。这将允许你使用 Apple 设备上的 Siri 来控制你的家。HomeBridge 最近进行了重构，因此你需要通过 homebridge-homeassistant npm 包单独安装该插件。
 
-用于加载 Home Assistant 的 `config.json` 示例条目：
+用于加载 Home Assistant 的 config.json 条目示例：
 
 ```json
 "platforms": [
@@ -41,14 +41,14 @@ Haaska 允许你通过 Amazon Echo 控制 Home Assistant 实例中暴露的灯�
 ]
 ```
 
-[HomeBridge GitHub 页面](https://github.com/nfarina/homebridge)
+[GitHub 上的 HomeBridge](https://github.com/nfarina/homebridge)
 [HomeBridge Home Assistant 插件](https://github.com/maddox/homebridge-homeassistant)
 
-### 使用 Home Assistant 构建自定义报警系统
+### 使用 Home Assistant 的自定义警报系统
 
-用户 thaijames 在论坛帖子（[Home Assistant forums 讨论帖](https://community.home-assistant.io/t/controlling-house-报警-from-ha/67)）中介绍了他如何使用 Home Assistant、DIY 组件和加菲猫玩偶，搭建一个基于 NFC 的自定义报警系统。
+用户 thaijames [在 Home Assistant 论坛中描述](https://community.home-assistant.io/t/controlling-house-alarm-from-ha/67)了他如何使用 Home Assistant、DIY 组件和加菲猫玩偶创建自己的基于 NFC 的警报系统。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2016-02-community-highlights/garfield-nfc.png'>
-把你的 NFC 标签贴到加菲猫肚子上即可解除报警。
+将你的 NFC 标签贴在加菲猫的肚子上即可解除警报。
 </p>

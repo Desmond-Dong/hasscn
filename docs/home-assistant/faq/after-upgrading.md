@@ -1,11 +1,10 @@
 ---
-title: 升级后浏览器登录卡住
-description: '升级到新版本后，您可能会发现浏览器卡在"加载数据"登录界面。关闭窗口/标签页，进入浏览器设置，删除您 URL 的所有 Cookie。然后重新登录，应该就可以正常使用了。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 更新后，我的浏览器登录卡住了
+description: 在极少数情况下，旧的浏览器缓存会导致 Home Assistant 更新后登录页面无法加载。刷新或清除缓存即可解决。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 升级后浏览器登录卡住
 
-升级到新版本后，您可能会发现浏览器卡在"加载数据"登录界面。关闭窗口/标签页，进入浏览器设置，删除您 URL 的所有 Cookie。然后重新登录，应该就可以正常使用了。
+# 更新后，我的浏览器登录卡住了
 
-Android Chrome：
+在极少数情况下，旧的浏览器缓存会导致 Home Assistant 更新后登录页面无法加载。解决方法与其他任何缓存问题相同：刷新页面或清除 Home Assistant 的缓存。
 
-Chrome -> 设置 -> 网站设置 -> 存储 -> 搜索您的 Home Assistant URL -> "清除并重置"
+有关分步说明，请参阅 [Home Assistant 用户界面表现异常](/home-assistant/faq/#the-home-assistant-user-interface-is-acting-weird)。

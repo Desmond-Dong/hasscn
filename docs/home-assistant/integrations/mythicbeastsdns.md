@@ -1,27 +1,23 @@
 ---
 title: Mythic Beasts DNS
-description: '通过 Mythic Beasts DNS 集成，您可以自动更新 Mythic Beasts(https://www.mythic-beasts.com/) 上的动态 DNS 记录。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Network
 ha_release: 0.85
-ha_iot_class: Cloud Push
 ha_domain: mythicbeastsdns
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Routers & network
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+description: 保持您的 Mythic Beasts DNS 更新 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Mythic Beasts DNS
 
-通过 **Mythic Beasts DNS** 集成，您可以自动更新 [Mythic Beasts](https://www.mythic-beasts.com/) 上的动态 DNS 记录。
+通过 **Mythic Beasts DNS** 集成，您可以自动更新您在 [Mythic Beasts](https://www.mythic-beasts.com/) 上的动态 DNS 记录。
 
 ## 配置
 
-要在您的安装中使用此集成，请将以下内容添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中使用该 集成，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Example configuration.yaml entry
@@ -32,8 +28,8 @@ mythicbeastsdns:
 ```
 
 ```yaml
-  host:
-    description: 您希望设为动态更新的第一部分，也就是子域名。
+host:
+    description: 您想要设为动态的第一部分，即子域名。
     required: true
     type: string
   domain:
@@ -41,7 +37,7 @@ mythicbeastsdns:
     required: true
     type: string
   password:
-    description: 您域名的密码。您可以在域名页面点击 "DNS API" 进行设置。
+    description: 您域名的密码。您可以在域名页面上点击“DNS API”来设置。
     required: true
     type: string
 ```

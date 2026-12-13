@@ -1,18 +1,16 @@
 ---
-title: Using USB webcams with Home Assistant
-description: A how-to how to repurpose your old USB webcams and integrate them into
-  Home Assistant.
+title: 在 Home Assistant 中使用 USB 摄像头
+description: 一篇关于如何重新利用旧 USB 摄像头并将其集成到 Home Assistant 中的教程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Using USB webcams with Home Assistant
 
 <img src='/home-assistant/images/blog/2016-06-cranberry/motion.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-过去一个月里，我一直在思考如何再次把 USB 摄像头集成到 Home Assistant 中。主要原因是这能让这些设备重获新生，也能以很低的成本实现视频监控。虽然有一些可用方案，比如 [pygame](http://www.pygame.org/hifi.html) 或 [SimpleCV](http://www.simplecv.org/)，但我一直没有真正完成。现在借助 [Landrash](https://github.com/Landrash) 提供的 [Local File 摄像头平台](/home-assistant/integrations/local_file) 和 [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome)，只需几个简单步骤就能接入本地 USB 摄像头。
+在过去的一个月里，我一直在思考将 USB 摄像头集成到 Home Assistant 中的方法。主要原因是这能让这些设备获得第二次生命，并使人们能够以低成本享受视频监控。有一些可选方案，比如 [pygame](http://www.pygame.org/hifi.html) 或 [SimpleCV](http://www.simplecv.org/)，但我从未完成过。借助 [Landrash](https://github.com/Landrash) 开发的[本地文件摄像头平台（Local File camera platform）](/home-assistant/integrations/local_file)和 [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome)，你只需几个非常简单的步骤就能集成一个本地 USB 摄像头。
 
-在这篇博客中，我使用的是安装了 Home Assistant 0.22.1 的 Fedora 24（大概率也适用于其他发行版）环境，运行设备为 Foxconn nT-330i，连接了一台旧的 [Logitech QuickCam Orbit AF](http://support.logitech.com/en_us/product/quickcam-sphere-af) 和一台 [Logitech HD Webcam C270](http://support.logitech.com/en_us/product/hd-webcam-c270)。作为开始，我们先只使用 QuickCam，暂时不做多摄像头设置。
+在这篇博文中，我使用的是安装在 Foxconn nT-330i 上的 Fedora 24（很可能在其他发行版上也能运行）和 Home Assistant 0.22.1，摄像头是一个旧的 [Logitech QuickCam Orbit AF](http://support.logitech.com/en_us/product/quickcam-sphere-af) 和一个 [Logitech HD Webcam C270](http://support.logitech.com/en_us/product/hd-webcam-c270)。作为开始，只使用 QuickCam。暂时不设置多摄像头。
 
 <!--more-->
 
-先检查你的操作系统是否已经识别到摄像头。
+首先检查你的操作系统是否列出了你的摄像头。
 
 ```bash
 $ lsusb
@@ -21,7 +19,7 @@ Bus 002 Device 016: ID 046d:08cc Logitech, Inc. Mic (PTZ)
 [...]
 ```
 
-我们要用的摄像头位于 `/dev/video1`，而 C270 对应的是 `/dev/video0`。
+我们要使用的摄像头位于 `/dev/video1`。C270 则在 `/dev/video0` 上。
 
 ```bash
 $ ls -al /dev/video*
@@ -29,13 +27,13 @@ crw-rw----+ 1 root video 81, 0 Jun 23 08:05 /dev/video0
 crw-rw----+ 1 root video 81, 1 Jun 23 08:36 /dev/video1
 ```
 
-我们还需要一个额外的软件来处理摄像头。[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) 可以监控来自 USB 和网络摄像头的视频信号，进行运动检测，以及执行很多实用功能，比如保存图像、叠加文字，或做一些基础图像处理。请确保你已经启用了 [RPM Fusion 软件源](http://rpmfusion.org/)。
+我们需要一个额外的软件来处理摄像头。[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) 能够监控来自 USB 摄像头和网络摄像头的视频信号，进行移动侦测，以及其他一些实用功能，比如保存图片、添加文字或基本的图像处理。请确保你已启用 [RPM Fusion 软件仓库](http://rpmfusion.org/)。
 
 ```bash
 sudo dnf -y install motion
 ```
 
-针对我们的设置，需要修改 `/etc/motion/motion.conf` 文件。目前最关键的参数是 `videodevice`、`snapshot_interval` 和 `target_dir`。其他设置可以先保持默认。我们将使用 `/dev/video1` 这个设备，截图间隔设为 30 秒，路径设为 `/tmp`。
+对于我们的设置，需要修改文件 `/etc/motion/motion.conf`。目前最重要的参数是 `videodevice`、`snapshot_interval` 和 `target_dir`。其他设置可以保持默认值。我们将使用设备 `/dev/video1`，设置 30 秒的间隔，并将路径设置为 `/tmp`。
 
 ```bash
 [...]
@@ -77,7 +75,7 @@ target_dir /tmp
 [...]
 ```
 
-建议你至少调整 `width` 和 `height`，这样可以从摄像头获得更大的图像。设置完成后，启动 `motion`。
+建议你至少调整 `width` 和 `height`，以便从摄像头获得更大的图像。完成后，启动 `motion`。
 
 ```bash
 $ sudo motion
@@ -87,7 +85,7 @@ $ sudo motion
 [0] [NTC] [ALL] motion_startup: Logging to file (/var/log/motion.log)
 ```
 
-你的 `target_dir` 目录会开始不断出现摄像头生成的图像。`motion` 会创建一个名为 `lastsnap.jpg` 的符号链接，它始终指向最新快照。接下来我们会把 [Local File 摄像头平台](/home-assistant/integrations/local_file) 设置为读取这个文件。
+你的 `target_dir` 将开始充满来自摄像头的图像。`motion` 会创建一个名为 `lastsnap.jpg` 的符号链接，它始终指向最新的快照。我们将设置[本地文件摄像头平台（Local File camera platform）](/home-assistant/integrations/local_file)来使用这个文件。
 
 ```yaml
 camera:
@@ -98,12 +96,12 @@ camera:
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2016-06-cranberry/cam.png' />
-  "Cranberry cam" 运行中的画面
+  运行中的"Cranberry cam"
 </p>
 
-连接了 USB 摄像头的这台机器也会变成一个摄像头服务器，因为 `motion` 内置的 HTTP 服务器默认就是开启的。这意味着你可以把 USB 摄像头接到局域网中的另一台机器上，在那台机器运行 `motion`、调整防火墙规则，然后在 Home Assistant 中显示视频流。只要访问 `http://[IP of your webcam host]:8081/` 就能看到画面。当然，与快照模式相比，这需要更强的硬件性能。
+连接了 USB 摄像头的机器也将成为一个网络摄像头服务器，因为 `motion` 内置的 HTTP 服务器默认是启用的。这意味着你可以将 USB 摄像头连接到网络中的另一台机器，在那里运行 `motion`，调整防火墙规则，然后使用 Home Assistant 来显示视频。只需访问 `http://[IP of your webcam host]:8081/` 即可查看视频流。当然，这比使用快照需要更强大的硬件。
 
-在这种场景下，你需要在 `configuration.yaml` 里配置 [Generic MJPEG IP 摄像头](/home-assistant/integrations/mjpeg)。
+在这样的场景中，需要在你的 `configuration.yaml` 文件中配置一个[通用 MJPEG IP 摄像头（Generic MJPEG IP Camera）](/home-assistant/integrations/mjpeg)。
 
 ```yaml
 camera:
@@ -112,4 +110,4 @@ camera:
     name: Cranberry Live cam
 ```
 
-[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) 是一个功能强大的工具，而这篇博客只展示了两个非常基础的用法。可以查看 `motion` 的[文档](http://www.lavrsen.dk/foswiki/bin/view/Motion/MotionGuide)，进一步挖掘它的潜力。
+[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) 是一个强大的工具，而这篇博文只展示了两个非常简单的用例。请查看 `motion` 的[文档](http://www.lavrsen.dk/foswiki/bin/view/Motion/MotionGuide)以发掘它的潜力。

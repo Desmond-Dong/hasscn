@@ -1,47 +1,46 @@
 ---
-title: '0.22: Pandora, BT Home Hub 5 and local file 摄像头.'
-description: This new release of Home Assistant has been mainly about stabilizing
-  our last release which included a lot of core improvements. We're all stable now
-  and set for a bright future.
+title: 0.22：Pandora、BT Home Hub 5 和本地文件摄像头。
+description: Home Assistant 的这个新版本主要是为了稳定上一个包含大量核心改进的版本。现在一切都很稳定，未来一片光明。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.22: Pandora, BT Home Hub 5 and local file 摄像头.
 
-现在到了 0.22 发布的时间。这个发布周期相当艰难，我们不得不为核心改进连续推出两个热修复。不过现在看起来一切都稳定下来了，很多人反馈他们的安装体验比以往更快，偶发的小问题也不再出现。
+# 0.22：Pandora、BT Home Hub 5 和本地文件摄像头。
 
-我们知道新的 Web 栈在 ARM 平台上安装 Home Assistant 时带来了一些问题，很遗憾这包括树莓派和群晖 NAS 系统。我们正在努力提供更好的解决方案。对于树莓派，All-in-One 安装器会帮你处理好所有细节。我们也在更新[独立树莓派安装指南][standalone 树莓派 安装 guide]。
+0.22 版本发布的时间到了。这是一个相当艰难的发布周期，我们不得不为核心改进发布两个热修复。但现在看来一切正常，很多人反馈说他们的安装比以往更快，偶尔出现的小问题也不再发生了。
 
-这次发布里有两项很酷的内容值得特别提一下。第一项是对 Pandora 的支持，它基于名为 pianobar 的命令行播放器。这意味着运行 Home Assistant 的机器可以直接连接音箱，为你的家播放音乐。
+我们知道，新的 Web 技术栈导致在基于 ARM 的平台上安装 Home Assistant 时出现问题。遗憾的是，这包括 Raspberry Pi 和 Synology NAS 系统。我们正在努力寻找更好的解决方案。对于 Raspberry Pi，All-in-One 安装程序会为您搞定一切。我们正在更新我们的[独立的 Raspberry Pi 安装指南]。
+
+这个版本中有两个很酷的功能我想重点介绍。第一个是 Pandora 支持。它基于名为 pianobar 的 CLI 播放器。这意味着运行 Home Assistant 的机器可以连接到音箱，为您的家提供音乐。
 
 <p class='img'>
 <img src='/home-assistant/images/screenshots/pandora_player.png' />
 </p>
 
-另一项很棒的新增功能是本地文件摄像头。它看起来很基础，但可以让你用喜欢的第三方绘图工具生成图像，并直接显示在 Home Assistant 仪表盘中。我们很期待看到你用它做出什么！
+另一个很酷的新功能是本地文件摄像头。乍一看这似乎非常基础，但它允许您使用喜欢的第三方绘图工具生成图表，并将其显示在 Home Assistant 仪表盘上。我们期待看到您能用它做些什么！
 
 <img src='/home-assistant/images/supported_brands/pandora.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/bt.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
-- Media Player: [Pandora] media player now supported ([@partofthething])
-- 设备 Tracker: [BT Home Hub 5] now supported ([@lwis])
-- 摄像头: New [local file] platform shows any 图像 as 摄像头 ([@Landrash])
-- Add [Sonos] snapshot and 恢复 服务 ([@dansullivan86])
-- 设备 Tracker: [AsusWRT] in Access Point mode now supported ([@linjef])
-- 设备 Tracker: [AsusWRT] login using public key now supported ([@mtreinish])
-- 设备 Tracker: [AsusWRT] protocol to use is now auto detected ([@persandstrom])
-- 摄像头: [Netatmo] now supported ([@jabesq])
-- API 文档 added  in [Swagger.yaml format] ([@wind-rider])
-- Media Player: [Cast] 设备 can now be stopped ([@michaelarnauts])
-- MySensors: [IR 开关 设备] and 服务 now supported ([@MartinHjelmare])
-- Bloomsky: [Voltage 传感器] now supported ([@arsaboo])
-- 传感器: New [Plex 传感器] monitors friends streaming from your Plex server ([@nkgilley])
-- Component [shell command] can now use 模板 to render arguments ([@partofthething])
-- Rollershutter: [Wink] is now supported ([@philk])
-- Alexa: Updated [文档][alexa] to show how to call 脚本 and 场景 (@acockburn)
-- 传感器: [SNMP] is now supported ([@fabaff])
-- 传感器: Support for Swiss hydrological data ([@fabaff])
+- 媒体播放器：现已支持 [Pandora] 媒体播放器（[@partofthething]）
+- 设备追踪器：现已支持 [BT Home Hub 5]（[@lwis]）
+- 摄像头：新的 [local file] 平台可将任何图片显示为摄像头（[@Landrash]）
+- 添加 [Sonos] 快照和恢复服务（[@dansullivan86]）
+- 设备追踪器：现已支持接入点模式的 [AsusWRT]（[@linjef]）
+- 设备追踪器：[AsusWRT] 现已支持使用公钥登录（[@mtreinish]）
+- 设备追踪器：[AsusWRT] 现在会自动检测要使用的协议（[@persandstrom]）
+- 摄像头：现已支持 [Netatmo]（[@jabesq]）
+- 新增 [Swagger.yaml 格式]的 API 文档（[@wind-rider]）
+- 媒体播放器：[Cast] 设备现在可以停止（[@michaelarnauts]）
+- MySensors：现已支持 [IR 开关设备]及相关服务（[@MartinHjelmare]）
+- Bloomsky：现已支持[电压传感器]（[@arsaboo]）
+- 传感器：新的 [Plex 传感器]可监控好友从您的 Plex 服务器串流的内容（[@nkgilley]）
+- [shell command] 组件现在可以使用模板渲染参数（[@partofthething]）
+- 卷帘：现已支持 [Wink]（[@philk]）
+- Alexa：更新了[文档][alexa]，展示如何调用脚本和场景（@acockburn）
+- 传感器：现已支持 [SNMP]（[@fabaff]）
+- 传感器：支持瑞士水文数据（[@fabaff]）
 
-### Breaking change
+### 重大变更
 
-- The new Netatmo support caused us to change how Netatmo are configured. It's now done via its own component.
+- 新的 Netatmo 支持使我们更改了 Netatmo 的配置方式。现在通过其独立的组件进行配置。
 
 ```yaml
 netatmo:
@@ -51,9 +50,9 @@ netatmo:
     password: password
 ```
 
-### Hotfix 0.22.1 - June 20
+### 热修复 0.22.1 - 6 月 20 日
 
-- Insteon Hub 灯光 will load again
+- Insteon Hub 灯光将重新加载
 
 [@acockburn]: https://github.com/acockburn/
 [@arsaboo]: https://github.com/arsaboo/
@@ -74,16 +73,16 @@ netatmo:
 [AsusWRT]: /integrations/asuswrt
 [BT Home Hub 5]: /integrations/bt_home_hub_5
 [Cast]: /integrations/cast
-[IR 开关 设备]: /integrations/mysensors/
+[IR switch device]: /integrations/mysensors/
 [local file]: /integrations/local_file
 [Netatmo]: /integrations/netatmo/
 [Pandora]: /integrations/pandora
 [shell command]: /integrations/shell_command/
 [Sonos]: /integrations/sonos
-[Wink]: /integrations/wink/#遮盖
-[alexa]: /integrations/alexa/#working-with-场景
-[Plex 传感器]: /integrations/plex#传感器
+[Wink]: /integrations/wink/#cover
+[alexa]: /integrations/alexa/#working-with-scenes
+[Plex sensor]: /integrations/plex#sensor
 [Swagger.yaml format]: https://github.com/home-assistant/home-assistant/blob/dev/docs/swagger.yaml
-[standalone 树莓派 安装 guide]: /getting-started/安装-raspberry-pi/
-[Voltage 传感器]: /integrations/bloomsky/#传感器
-[SNMP]: /integrations/snmp#传感器
+[standalone Raspberry Pi installation guide]: /getting-started/installation-raspberry-pi/
+[Voltage sensor]: /integrations/bloomsky/#sensor
+[SNMP]: /integrations/snmp#sensor

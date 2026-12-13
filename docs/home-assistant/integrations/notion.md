@@ -1,41 +1,45 @@
 ---
 title: Notion
-description: 'The Notion integration retrieves data from Notion(https://getnotion.com) wireless home monitoring sensor kits. 本页属于 Home Assistant 中文文档。'
-
-ha_category:
-  - Binary sensor
-  - Hub
-  - Sensor
 ha_release: 0.96
+ha_domain: notion
+ha_integration_type: hub
+ha_category:
+  - Sensors
+  - Meters & leak detection
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@bachya'
-ha_domain: notion
+  - @bachya
 ha_platforms:
   - binary_sensor
   - diagnostics
   - sensor
-ha_integration_type: hub
+description: 如何在 Home Assistant 中集成 Notion 套件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Notion
 
-The **Notion** integration retrieves data from [Notion](https://getnotion.com) wireless
-home monitoring sensor kits.
+**Notion** 集成 集成可从 [Notion](https://getnotion.com) 无线家庭监控传感器套件中获取数据。
 
-## Configuration
+## 配置
 
-To add the **Notion** hub to your Home Assistant instance, use this My button:
+要将 Notion hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=notion)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=notion).
-- From the list, select **Notion**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=notion) 按钮。
+
+- 搜索 **Notion** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>

@@ -1,18 +1,15 @@
 ---
 title: La Marzocco
-description: '此集成通过调用 La Marzocco 云 API 与 La Marzocco(https://lamarzocco.com/it/en/) 咖啡机交互。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2024.2
-ha_category:
-  - Binary sensor
-  - Calendar
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Update
-ha_iot_class: Cloud Push
-ha_config_flow: true
 ha_domain: lamarzocco
+ha_integration_type: device
+ha_category:
+  - Cooking
+ha_iot_class: Cloud Push
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @zweckj
 ha_platforms:
   - binary_sensor
   - button
@@ -23,139 +20,146 @@ ha_platforms:
   - sensor
   - switch
   - update
-ha_bluetooth: true
-ha_dhcp: true
-ha_codeowners:
-  - '@zweckj'
-ha_integration_type: device
-ha_quality_scale: platinum
+description: 将您的 La Marzocco 咖啡机与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-此集成通过调用 La Marzocco 云 API 与 [La Marzocco](https://lamarzocco.com/it/en/) 咖啡机交互。
 
-如果您的 Home Assistant 主机支持 [DHCP 发现](https://www.home-assistant.io/integrations/dhcp/)，您的咖啡机会被自动发现。否则，只要咖啡机处于 Home Assistant 主机的蓝牙范围内，且 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已完整加载，也同样可以被发现。
+此集成通过调用 La Marzocco 云端 API 与 [La Marzocco](https://lamarzocco.com/it/en/) 咖啡机进行交互。
+
+如果您的 Home Assistant 主机可以执行 [DHCP 发现](/home-assistant/integrations/dhcp/)，您的咖啡机将被自动发现。否则，如果您的咖啡机在 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已完全加载，咖啡机也会被发现。
 
 ## 前提条件
 
-- 要在 Home Assistant 中配置您的咖啡机，必须先使用官方 La Marzocco 应用将其添加到您的账户中。
-- 仅支持使用用户名和密码登录。如果您当前使用的是社交账号登录，则需要创建新的 La Marzocco 账户，并将咖啡机转移到该账户下，才能使用此集成。
+- 要能够在 Home Assistant 中配置您的咖啡机，您需要先使用官方 La Marzocco 应用将咖啡机添加到您的账户中。
+- 仅支持使用用户名和密码登录。如果您目前使用的是社交账号登录，则需要创建一个新的 La Marzocco 账户并将您的咖啡机转移到该账户，才能使用此集成。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 La Marzocco device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Username:
-  description: "您用于登录 La Marzocco 应用的用户名。"
-Password:
-  description: "您用于登录 La Marzocco 应用的密码。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lamarzocco)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lamarzocco) 按钮。
+
+- 搜索 **La Marzocco** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Username`**：您用于登录 La Marzocco 应用的用户名。
+- **`Password`**：您用于登录 La Marzocco 应用的密码。
 
 ## 选项
 
-要为 La Marzocco 设置选项，请按以下步骤操作：
+要为 La Marzocco 定义选项，请按照以下步骤操作：
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of La Marzocco are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 La Marzocco 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
-4. Edit the options, then select **Submit** to save the changes.
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-```yaml
-Use Bluetooth:
-  description: Allows you to manually disable Bluetooth communication with the machine (if available). This can be used to avoid longer timeouts, e.g., when your machine is only sometimes in range.
-Offline mode:
-  description: Allows you to enable the offline mode manually. Requires use of Bluetooth. Also see [Data updates](#data-updates).
-```
+- **`Use Bluetooth`**：允许您手动禁用与咖啡机的蓝牙通信（如果可用）。这可用于避免较长的超时，例如当您的咖啡机只是偶尔在范围内时。
+- **`Offline mode`**：允许您手动启用离线模式。需要使用蓝牙。另请参阅[数据更新](#data-updates)。
 
 ## 数据更新
 
-默认情况下，此集成会从云端接收设备总体状态的推送更新。如果无法做到，它会每 15 秒向云端查询一次机器的一般信息更新，每 15 分钟查询一次新的统计数据，每 30 分钟查询一次更新后的日程安排，每 8 小时查询一次固件更新。
+默认情况下，此集成会从云端接收关于其总体状态的推送更新。如果无法实现，它将每 15 秒向云端查询一次咖啡机的一般信息，每 15 分钟查询一次新统计数据，每 30 分钟查询一次更新的日程安排，每 8 小时查询一次固件更新。
 
-如果你的主机可以访问蓝牙适配器，且咖啡机在范围内，集成还可以通过蓝牙请求更新。如果网络不可用，或者你启用了 **离线模式** 选项，这个蓝牙模式会自动启动。
-在 **离线模式** 下，大多数实体会变为不可用。只有下表（[可用平台与实体](#available-platforms--entities)）中标有 <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> 的实体仍然可用。在 **离线模式** 下，Home Assistant 会每 60 秒向你的咖啡机请求一次更新。
+如果您的主机拥有蓝牙适配器，并且您的咖啡机在范围内，集成可以通过蓝牙请求更新。集成将始终优先尝试通过蓝牙发送命令。如果咖啡机已开机，蓝牙连接将保持活跃，以便为**冲煮进行中**传感器启用实时更新。
 
-# 可用平台与实体 {#available-platforms--entities}
+还有一种“仅蓝牙”模式。当无法访问互联网时，或者当您启用**离线模式**选项时，此蓝牙模式会自动启动。
+在**离线模式**下，大多数实体将变为不可用。只有下表（[可用平台与实体](#available-platforms--entities)）中标记有 <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> 的实体才会保持可用。在**离线模式**下，Home Assistant 每 60 秒向您的咖啡机请求一次更新。
 
-<iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> = La Marzocco Cloud
-<iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> = Bluetooth
+# 可用平台与实体
+
+<iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> = La Marzocco 云端
+<iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> = 蓝牙
 
 ## 按钮
 
-| Button name | Description | Available for machines | Controllable through |
+| 按钮名称 | 描述 | 可用的机型 | 可通过以下方式控制 |
 |-------------|-------------| ---------------------- | -------------------- |
-| **Start backflush** | Starts the backflush process on your machine. You got 15 seconds to turn the paddle after activation. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | 
+| **开始反冲洗** | 在您的咖啡机上启动反冲洗过程。激活后您有 15 秒的时间来扳动冲煮杆。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
 
+## 数字
 
-## 数值
-
-| Number name | Description | Available for machines | Controllable through | Remarks |
+| 数字名称 | 描述 | 可用的机型 | 可通过以下方式控制 | 备注 |
 |-------------|-------------| ---------------------- |--------------------- | ------- |
-| **Coffee target temperature** | Temperature the coffee boiler is set to | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
-| **Steam target temperature** | Temperature the steam boiler is set to | `GS3 AV`, `GS3 MP` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
-| **Smart standby time** | Time until the machine will automatically stand by (if enabled) | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Preinfusion time** | Duration of preinfusion | `Linea Micra`, `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | only available when machine is in mode `Preinfusion` |
-| **Prebrew time on** | Duration which prebrew will be on | `Linea Micra`, `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | only available when machine is in mode `Prebrew` |
-| **Prebrew time off** | Duration which prebrew will wait | `Linea Micra`, `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | only available when machine is in mode `Prebrew` |
-| **Brew by weight Dose 1** | Weight when the machine will stop while being in *Dose 1* for Brew by weight | `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | only available when machine is paired with a scale |
-| **Brew by weight Dose 2** | Weight when the machine will stop while being in *Dose 2* for Brew by weight | `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | only available when machine is paired with a scale |
-
+| **咖啡目标温度** | 咖啡锅炉设置的温度 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
+| **蒸汽目标温度** | 蒸汽锅炉设置的温度 | `GS3 AV`, `GS3 MP` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
+| **智能待机时间** | 咖啡机自动进入待机状态的时间（如果已启用） | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **预浸泡时间** | 预浸泡的持续时间 | `Linea Micra`, `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | 仅当咖啡机处于 `Preinfusion` 模式时可用 |
+| **预冲煮开启时间** | 预冲煮开启的持续时间 | `Linea Micra`, `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | 仅当咖啡机处于 `Prebrew` 模式时可用 |
+| **预冲煮关闭时间** | 预冲煮等待的持续时间 | `Linea Micra`, `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | 仅当咖啡机处于 `Prebrew` 模式时可用 |
+| **按重量冲煮 剂量 1** | 按重量冲煮时，咖啡机在*剂量 1*下停止的重量 | `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | 仅当咖啡机与电子秤配对时可用 |
+| **按重量冲煮 剂量 2** | 按重量冲煮时，咖啡机在*剂量 2*下停止的重量 | `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | 仅当咖啡机与电子秤配对时可用 |
 
 ## 开关
 
-| Switch name | Description | Available for machines | Controllable through |
+| 开关名称 | 描述 | 可用的机型 | 可通过以下方式控制 |
 |-------------|-------------| ---------------------- | -------------------- |
-| **Main**      | Allows to turn machines on-/off | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
-| **Steam boiler** | Allows to enable/disable the steam boiler | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
-| **Smart standby enabled** | Whether smart standby is on (machine will automatically stand by after given time) | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
+| **主开关**      | 允许您开启/关闭咖啡机 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
+| **蒸汽锅炉** | 允许您启用/禁用蒸汽锅炉 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
+| **智能待机已启用** | 智能待机是否开启（咖啡机将在给定时间后自动进入待机状态） | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
 
-## 二进制传感器
+## 二元传感器
 
-| Binary sensor name | Description | Available for machines |  Retrievable from | Remarks |
+| 二元传感器名称 | 描述 | 可用的机型 |  可从以下位置获取 | 备注 |
 |------------------- |-------------| ---------------------- | ----------------- | ------- |
-| **Water tank empty** | Indicates whether the water tank needs a refill. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Brewing active** | Is on if you are in the process of making coffee. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Backflush enabled** | Is on if you started the backflushing process. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon>| - |
-| **WebSocket connected** | Track your connection to the cloud WebSocket for real time updates. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon>| Disabled by default. |
+| **水箱已空** | 指示水箱是否需要加水。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **冲煮进行中** | 当您正在制作咖啡时为开启状态。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
+| **反冲洗已启用** | 当您启动了反冲洗过程时为开启状态。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon>| - |
+| **WebSocket 已连接** | 跟踪您与云端 WebSocket 的连接以获取实时更新。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon>| [默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。 |
+| **蓝牙已连接** | 跟踪您通过蓝牙的连接以获取本地更新。 | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | [默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。 |
 
 ## 传感器
 
-| Sensor name | Description | Available for machines |  Retrievable from | Remarks |
+| 传感器名称 | 描述 | 可用的机型 |  可从以下位置获取 | 备注 |
 |------------------- |-------------| ---------------------- | ----------------- | ------- |
-| **Coffee boiler ready time** | Indicates when the coffee boiler will be ready for brewing. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Steam boiler ready time** | Indicates when the steam boiler will be ready for brewing. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Brew start time** | If a brew is running, tells the exact start time of that brew. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Total coffees made** | How many coffees have been made in total. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Total flushes done** | How often the machine has been flushed. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
-| **Last cleaning time** | Indicates when the machine was last cleaned with a **Backflush**. | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **咖啡锅炉就绪时间** | 指示咖啡锅炉何时可以开始冲煮。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **蒸汽锅炉就绪时间** | 指示蒸汽锅炉何时可以开始冲煮。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **冲煮开始时间** | 如果有冲煮正在进行，则显示该次冲煮的确切开始时间。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **制作咖啡总数** | 总共制作了多少杯咖啡。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **冲洗总次数** | 咖啡机冲洗了多少次。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
+| **上次清洁时间** | 指示咖啡机上次使用**反冲洗**进行清洁的时间。 | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> | - |
 
 ## 更新
 
-| Update name | Description | Available for machines | Retrievable from |
-|-------------|-------------| ---------------------- |---------------- | 
-| **Gateway firmware** | Firmware status of the gateway |  `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
-| **Machine firmware** | Firmware status of the machine |  `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
+| 更新名称 | 描述 | 可用的机型 | 可从以下位置获取 |
+|-------------|-------------| ---------------------- |---------------- |
+| **网关固件** | 网关的固件状态 |  `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
+| **咖啡机固件** | 咖啡机的固件状态 |  `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
 
-## 选择项
+## 选择
 
-| Select name | Description | Options | Available for machines | Controllable through |
+| 选择名称 | 描述 | 选项 | 可用的机型 | 可通过以下方式控制 |
 |-------------|-------------| --------| ---------------------- | -------------------- |
-| **Prebrew/-infusion mode** | Whether to use prebrew, preinfusion, or neither | `Disabled`, `Prebrew`, `Preinfusion` | `Linea Micra`, `Linea Mini`, `GS3 AV` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
-| **Steam level** | The level your steam boiler should run at | `1`,`2`,`3` | `Linea Micra`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
-| **Smart standby mode** | The smart standby mode, that decides from which events the timer to standby will run. | `Last brewing`, `Power on` | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon>  |
-| **Brew by weight dose mode** | Select the brew by weight mode of your machine | `Continuous`, `Dose 1`, `Dose 2` | `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
+| **预冲煮/预浸泡模式** | 是使用预冲煮、预浸泡，还是都不使用 | `Disabled`, `Prebrew`, `Preinfusion` | `Linea Micra`, `Linea Mini`, `GS3 AV` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
+| **蒸汽档位** | 蒸汽锅炉应运行的档位 | `1`,`2`,`3` | `Linea Micra`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
+| **智能待机模式** | 智能待机模式，决定从哪些事件开始计算待机计时器。 | `Last brewing`, `Power on` | `all` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon>  |
+| **按重量冲煮剂量模式** | 选择您的咖啡机的按重量冲煮模式 | `Continuous`, `Dose 1`, `Dose 2` | `Linea Mini`, `Linea Mini R` | <iconify-icon inline title="La Marzocco Cloud" icon="material-symbols:cloud-outline"></iconify-icon> |
 
 ## 日历
 
-此集成为咖啡机的自动开关机计划提供了一个日历实体。它只用于显示计划，不能直接通过日历修改计划。
-该计划会以循环事件形式显示：如果你将机器设置为每周一 8:00 开机、9:00 关机，那么日历中会为所有周一显示对应事件。在某一天关闭自动开关机功能时，该天不会在日历中显示事件。另外，如果你全局禁用了自动开关机功能（例如通过 “Auto on/off” 开关），日历中也不会显示任何事件。
+此集成为咖啡机的自动开/关日程安排公开了一个日历。它仅显示日程安排；您无法从日历中对日程安排进行更改。
+日程安排将以循环方式显示：如果您将咖啡机设置为每周一 8:00 开机并在 9:00 关机，您的日历中将出现所有周一的事件。在您禁用了自动开/关功能的日子里，日历中不会出现事件。此外，如果您全局禁用了自动开/关功能（例如，通过“自动开/关”开关），日历中将没有任何事件。
 
 ## 支持的设备
 
-目前仅支持 **“Home”** 系列设备：
+目前，仅支持 **“Home”** 系列的设备：
 
 - `Linea Mini`
 - `Linea Mini R`
@@ -165,21 +169,20 @@ Offline mode:
 
 ## 可能的使用场景
 
-- 通过语音控制咖啡机，无需打开应用即可快速调整锅炉温度。
-- 在开始萃取时控制智能咖啡秤（去皮/启动计时器）。
-- 在咖啡机萃取期间打开机器旁的灯光。
+- 通过语音控制您的咖啡机，让您无需打开应用即可快速更改锅炉温度。
+- 在冲煮开始时控制您的智能咖啡秤（去皮/计时器启动）。
+- 在冲煮进行时打开咖啡机旁边的灯。
 
 ## 自动化
 
-你可以从以下自动化示例开始。
+通过这些自动化示例开始使用。
 
-### 机器开启时打开蒸汽锅炉
+### 咖啡机开机时打开蒸汽锅炉
 
-我经常早上喝奶咖、下午喝意式浓缩，但总会忘记重新打开蒸汽锅炉，因此这个自动化可确保机器开机时蒸汽锅炉也会一并开启。
+我经常早上喝奶制品饮品，下午喝浓缩咖啡，但总是忘记重新打开蒸汽锅炉，因此这个自动化确保在咖啡机开机时蒸汽锅炉始终处于开启状态。
 
 <details>
 <summary>YAML 配置示例</summary>
-
 
 ```yaml
 alias: Turn steamboiler on when machine is turned on
@@ -203,30 +206,38 @@ mode: single
 
 ```
 
-
 </details>
-  
+
 ## 已知限制
 
-- 仅支持 La Marzocco 原生应用账户，不支持社交账号登录（Google、Apple 和 WeChat）。
-- 目前只能查看在 La Marzocco Home 应用中配置的计划，无法在 Home Assistant 中直接编辑这些计划。当然，你仍然可以在 Home Assistant 中创建原生自动化来实现相同功能。
+- 仅支持 La Marzocco 原生应用账户，不支持社交账号登录（Google、Apple 和微信）
+- 目前只能查看在 La Marzocco Home 应用中配置的日程安排，而无法从 Home Assistant 编辑日程安排。当然，您可以在 Home Assistant 中构建原生自动化来实现相同的功能。
 
 ## 故障排除
 
 <details>
-<summary>问题：无法连接到咖啡机</summary>
+<summary>问题：无法连接到机器</summary>
 
-
-请先检查 La Marzocco Home 应用中是否可以连接到你的咖啡机。如果也无法连接，请移除该咖啡机并重新添加（按照 La Marzocco 应用中的说明操作）。
+检查 La Marzocco Home 应用，看看您是否能在那里连接到您的咖啡机。如果不能，请移除咖啡机并重新添加（按照 La Marzocco 应用中的说明操作）。
 
 </details>
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准的集成删除流程，无需额外步骤。
+此集成遵循标准的集成移除流程。无需执行额外步骤。
 
 ### 从 Home Assistant 中移除集成实例
 
-1. 前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/) 并选择该集成卡片。
-2. 在设备列表中，选择你要删除的集成实例。
-3. 在该条目旁选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **删除**。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

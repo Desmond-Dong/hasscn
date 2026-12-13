@@ -1,21 +1,14 @@
 ---
 title: Freedompro
-description: 'Freedompro(https://freedompro.eu/) 是一家专门从事家庭自动化的公司，设计和制造产品，使每个人、安装人员和爱好者都能负担得起家庭自动化产品。 Freedompro Products(https://freedompro.eu/collections/easykon)。'
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Fan
-  - Light
-  - Lock
-  - Sensor
-  - Switch
 ha_release: 2021.7
+ha_domain: freedompro
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@stefano055415'
-ha_domain: freedompro
+  - @stefano055415
 ha_platforms:
   - binary_sensor
   - climate
@@ -25,28 +18,47 @@ ha_platforms:
   - lock
   - sensor
   - switch
-ha_integration_type: hub
+description: 关于如何在 Home Assistant 中集成 Freedompro 配件的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Freedompro
 
-[Freedompro](https://freedompro.eu/) 是一家专门从事家庭自动化的公司，设计和制造产品，使每个人、安装人员和爱好者都能负担得起家庭自动化产品。 [Freedompro Products](https://freedompro.eu/collections/easykon) 的设计易于使用、实用且安装快速。
+[Freedompro](https://freedompro.eu/) 是一家专注于家居自动化的公司，其设计和制造的产品旨在让家庭自动化（domotics）对每个人都触手可及，无论是安装人员还是爱好者。[Freedompro 产品](https://freedompro.eu/collections/easykon) 的设计易于使用，安装快捷方便。
 
-Freedompro 及其安装在电气系统上的产品使您可以控制家中已有的所有 KNX 和 MyHome SCS 设备。
+Freedompro 的产品安装在电气系统上后，可让您控制家中已有的所有 KNX 和 MyHome SCS 设备。
 
-通过这种集成，您可以控制所有 [Freedompro](https://freedompro.eu/) 配件。
+本集成可让您控制所有 [Freedompro](https://freedompro.eu/) 配件。
 
-## 初步步骤
+## 前期准备
 
-您需要从 Freedompro 的应用程序获取 API 密钥才能使用此集成。
+您需要从 Freedompro 的应用中获取 API 密钥才能使用本集成。
 
-1. 在手机上下载应用程序：([Android](https://play.google.com/store/apps/details?id=eu.freedompro.app) / [iOS](https://apps.apple.com/app/id1598082027))。
+1. 在手机上下载应用：([Android](https://play.google.com/store/apps/details?id=eu.freedompro.app) / [iOS](https://apps.apple.com/app/id1598082027))。
 2. 注册并创建您的第一个家。
-3. 在开始集成之前，请确保您至少有一个与 Freedompro Cloud 配对的配件。
-4. 切换到**个人资料**选项卡（右下角）。
-5. 向下滚动到**开发者工具**并点击**Api Key**。
-6. 生成 API 密钥。
+3. 在开始集成之前，请确保至少有一个配件已与 Freedompro Cloud 配对。
+4. 切换到 **Profile**（个人资料）标签页（右下角）。
+5. 向下滚动到 **Tools**（工具），点击 **Api Key**。
+6. 生成一个 API 密钥。
 
+## 配置
 
-:::注意配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Freedompro hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=freedompro)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=freedompro) 按钮。
+
+- 搜索 **Freedompro** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>

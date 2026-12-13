@@ -1,26 +1,15 @@
 ---
 title: Tesla Fleet
-description: 'Tesla Fleet 集成可通过 Tesla Fleet API(https://developer.tesla.com/) 让你控制 Tesla 车辆和能源站点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Car
-  - Climate
-  - Cover
-  - Device tracker
-  - Lock
-  - Media player
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Update
 ha_release: 2024.8
+ha_domain: tesla_fleet
+ha_integration_type: hub
+ha_category:
+  - Cars & EVs
+  - Solar & batteries
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@Bre77'
-ha_domain: tesla_fleet
+  - @Bre77
 ha_platforms:
   - binary_sensor
   - button
@@ -35,128 +24,152 @@ ha_platforms:
   - sensor
   - switch
   - update
-ha_integration_type: hub
+description: 在 Home Assistant 中集成 Tesla Fleet API 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Tesla Fleet
 
-**Tesla Fleet** 集成可通过 [Tesla Fleet API](https://developer.tesla.com/) 让你控制 Tesla 车辆和能源站点。
+**Tesla Fleet** 集成 集成允许您通过 [Tesla Fleet API](https://developer.tesla.com/) 控制 Tesla 车辆和能源站点。
 
-## 先决条件
+## 前提条件
 
-你需要配置开发者凭据并托管公钥文件，Home Assistant 才能与你的 Tesla 账户通信。
+您需要配置开发者凭据并托管一个公钥文件，以允许 Home Assistant 与您的 Tesla 账户通信。
 
 - 一个已验证邮箱的 [Tesla](https://tesla.com) 账户
 - 一个用于托管公钥文件的 Web 域名：
-  - [NGINX Home Assistant SSL proxy app](https://github.com/home-assistant/addons/blob/master/nginx_proxy/DOCS.md)（推荐）
-  - 外部托管服务（[FleetKey.net](https://fleetkey.net)、[MyTeslamate.com](https://app.myteslamate.com/fleet) 等）
+  - [NGINX Home Assistant SSL proxy 附加组件](https://github.com/home-assistant/addons/blob/master/nginx_proxy/DOCS.md)（推荐）
+  - 外部托管服务，例如 [FleetKey.net](https://fleetkey.net) 或 [MyTeslamate.com](https://app.myteslamate.com/fleet)
 
 :::warning
-此集成当前不支持中国区。
-
+中国区域目前不受此 集成 集成支持。
 :::
+
 ## Tesla 开发者应用
 
-创建 Tesla 开发者应用，将 Home Assistant 连接到 Tesla Fleet API。
+创建一个 Tesla 开发者应用，将 Home Assistant 与 Tesla Fleet API 连接起来。
 
 1. 创建开发者应用：
    - 前往 [developer.tesla.com/request](https://developer.tesla.com/request)
-   - 在下拉列表中选择你的 Tesla 账户
+   - 从下拉菜单中选择您的 Tesla 账户
 
-2. 填写应用信息：
-   - 应用名称：用于标识该应用
-   - 描述：简要说明你的集成用途
-   - Usage Purpose：说明 API 使用目的（例如 `Home Assistant`）
+2. 输入应用详情：
+   - 应用名称：用于标识该应用的名称
+   - 描述：输入您的集成的简要描述
+   - 使用目的：说明您将如何使用该 API（例如 "Home Assistant"）
 
-3. 配置客户端信息：
+3. 配置客户端详情：
    - OAuth Grant Type：选择 **Authorization Code and Machine-to-Machine**
-   - Allowed Origin URL(s)：填写你的域名 URL，例如 `https://yourdomain.com/`
-   - Allowed Redirect URI：填写 `https://my.home-assistant.io/redirect/oauth`
-   - Allowed Returned URL(s)：留空（非必填）
+   - Allowed Origin URL(s)：输入您域名的 URL，例如 `https://yourdomain.com/`
+   - Allowed Redirect URI：输入以下之一：
+     - 如果已启用 [`My Home Assistant`](/home-assistant/integrations/my/) 集成（默认启用），则输入字面字符串 `https://my.home-assistant.io/redirect/oauth`。
+       - Home Assistant 默认使用[此服务](https://my.home-assistant.io/)将请求重定向到您的实例。
+     - 如果未启用 [`My Home Assistant`](/home-assistant/integrations/my/) 集成，则输入 `<HOME_ASSISTANT_URL>/auth/external/callback`。
+   - Allowed Returned URL(s)：将此字段留空（非必填）
 
-4. 选择所需 API scope：
-   - Vehicle Information（车辆必需）
+4. 选择所需的 API 权限范围：
+   - Vehicle Information（车辆必选）
    - Vehicle Location（推荐）
    - Vehicle Commands（推荐）
-   - Energy Product Information（能源产品必需）
+   - Energy Product Information（能源产品必选）
    - Energy Product Settings（推荐）
 
 5. 设置计费（可选）：
-   - Tesla 为个人使用提供每月 10 美元额度
-   - 你可以稍后再补充计费信息
+   - Tesla 为个人使用提供每月 $10 的免费额度
+   - 如有需要，您可以稍后添加计费详情
 
-6. 保存凭据：
+6. 保存您的凭据：
    - 创建应用后，前往 **View Details** > **Credentials & APIs**
-   - 记录 **Client ID** 和 **Client Secret**，配置 Home Assistant 时会用到
+   - 记下您的 **Client ID** 和 **Client Secret** —— 配置 Home Assistant 时需要用到它们。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 Tesla Fleet hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tesla_fleet)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tesla_fleet) 按钮。
+
+- 搜索 **Tesla Fleet** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 1. 添加应用凭据
-   - 输入 Tesla 开发者应用中的 Client ID 和 Client Secret
-   - 如果你已配置且仅配置了一个 Tesla Fleet [application credential](/home-assistant/integrations/application_credentials/)，将跳过此步骤
+   - 输入您在 Tesla 开发者应用中的 Client ID 和 Client Secret。
+   - 如果您已经配置了恰好一个 Tesla Fleet [应用凭据（application credential）](/home-assistant/integrations/application_credentials/)，此步骤将被跳过。
 
-2. 使用 Tesla 账户认证：
-   - 你将被重定向到 Tesla 登录页
-   - 输入 Tesla 账户凭据
-   - 在授权页选择 **Select All**，然后选择 **Allow**，授予之前选择的所有 scope
+2. 与 Tesla 进行身份验证：
+   - 您将被重定向到 Tesla 的登录页面。
+   - 输入您的 Tesla 账户凭据。
+   - 在授权页面上，选择 **Select All**，然后选择 **Allow**，以允许您之前选择的所有权限范围。
 
-3. 跳回 Home Assistant：
-   - 确认你要 **Link account to Home Assistant**
+3. 重定向回 Home Assistant：
+   - 确认您要 **Link account to Home Assistant**。
 
-4. 输入域名
-   - 输入你计划托管公钥的域名
-   - 该域名应与 origin 域名相同或为其子域名，并且必须使用有效的 SSL 证书
+4. 选择区域：
+   - Home Assistant 会检测您的 Tesla 账户所在区域并自动为您选择，因此大多数人只需选择 **Submit** 即可。
+   - 如果您的车辆或能源站点注册在其他区域，请在继续之前从列表中选择正确的区域。
+5. 输入域名：
+   - 输入您打算用于托管公钥的域名。
+   - 该域名应与您的源域名相同或是其子域名，并且必须使用有效的 SSL 证书。
+6. 注册公钥：
+   - 将显示的公钥上传到您在第 5 步中输入的域名下的 `.well-known/appspecific/com.tesla.3p.public-key.pem`。
+7. 安装虚拟钥匙：
+   - 使用智能手机扫描二维码或输入地址，通过 Tesla 应用在您的车辆上安装您的公钥。
+   - 此过程需要对每辆车重复进行，2021 年之前制造的 Model S 和 Model X 车辆除外。
 
-5. 注册公钥
-   - 将显示出的公钥上传到你在步骤 4 输入的域名路径：`.well-known/appspecific/com.tesla.3p.public-key.pem`
-
-6. 安装虚拟钥匙
-   - 使用手机扫描二维码，或输入地址，在 Tesla App 中将公钥安装到你的车辆
-   - 该步骤需要对每辆车重复执行，2021 年前生产的 Model S 和 Model X 除外
-
-## 使用 NGINX app 托管（可选）
+## 使用 NGINX 附加组件托管（可选）
 
 1. 创建 NGINX 配置：
 
-   ```bash
+   ```shell
    echo 'location /.well-known/appspecific/com.tesla.3p.public-key.pem {
    root /share/tesla;
    }' > /share/nginx_proxy_default_tesla.conf
    ```
 
-2. 将设置流程中显示的公钥复制到 `/share/tesla`
+2. 将设置过程中显示的公钥复制到 `/share/tesla`
 
-3. 配置 NGINX app：
-   - 前往 **Settings** > **Apps** > **NGINX Home Assistant SSL proxy** > **Configuration**
-   - 将 `customize.active` 从 `false` 改为 `true`
-   - `config.default` 保持默认值 `nginx_proxy_default*.conf`
+3. 配置 NGINX 附加组件：
+    - 前往 **Settings** > **Apps** > **NGINX Home Assistant SSL proxy** > **Configuration**
+    - 将 `customize.active` 从 `false` 改为 `true`
+    - 将 `config.default` 保持为默认值：`nginx_proxy_default*.conf`
 
-4. 重启 NGINX app，并确认可通过以下地址访问公钥：
-   `https://yourdomain.com/.well-known/appspecific/com.tesla.3p.public-key.pem`
+4. 重启 NGINX 附加组件，并验证您的公钥可在以下地址访问：
+ `https://yourdomain.com/.well-known/appspecific/com.tesla.3p.public-key.pem`
 
 ## 数据更新
 
-当车辆处于唤醒状态时，此集成会每 10 分钟 polls 一次。这个频率可让多数用户保持在 Tesla 每月 10 美元额度内，你可以在 [Tesla Developer Dashboard](https://developer.tesla.com/en_US/dashboard) 监控用量。能源产品 API 免费。
+当车辆处于唤醒状态时，该 集成 集成会每 10 分钟 轮询 一次每辆车。这一设计旨在让大多数用户保持在 Tesla 每月 $10 的免费额度内，您可以在 [Tesla Developer Dashboard](https://developer.tesla.com/en_US/dashboard) 中监控使用情况。能源产品 API 可免费使用。
 
-如果你需要不同的轮询间隔，可以[定义自定义轮询间隔](https://www.home-assistant.io/common-tasks/general/#defining-a-custom-polling-interval)。
+如果您需要不同的轮询间隔，可以[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
-## 指令签名
+## 命令签名
 
-部分车辆（包括 2023 年末以来生产的所有车辆）要求使用私钥对车辆指令签名。如果需要签名但密钥未正确配置，所有车辆实体动作都会失败并报错。
+某些车辆（包括 2023 年底以来制造的所有车辆）要求车辆命令使用私钥进行签名。如果需要签名而密钥未正确设置，车辆 实体 实体上的所有 动作 动作都将失败并报错。
 
-你必须访问 `https://tesla.com/_ak/YOUR_DOMAIN` 并按 Tesla App 指引，将公钥添加到每辆需要签名的车辆上。
-如果你使用 iPhone，可能需要使用 Safari 打开该页面完成配置。
+您必须通过访问 `https://tesla.com/_ak/YOUR_DOMAIN` 并按照 Tesla 应用中的说明，将您的公钥添加到每辆此类车辆上。
+如果您使用的是 iPhone，可能需要使用 Safari 打开该网页并完成设置。
 
-更多信息请参阅 [Tesla Fleet API vehicle commands documentation](https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-commands#key-pairing)。
+更多详情请参阅 [Tesla Fleet API 车辆命令文档](https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-commands#key-pairing)。
 
-## 生成自己的密钥对
+## 生成您自己的密钥对
 
-此集成会自动在 `config/tesla_fleet.key` 生成私钥。你也可以在配置集成前替换为自己的密钥（例如来自另一个 Home Assistant 实例的密钥）。如需自行生成密钥对，请参考 [Tesla 文档](https://developer.tesla.com/docs/fleet-api/getting-started/what-is-fleet-api#step-3-generate-a-public-private-key-pair)。
+该 集成 集成会在 `config/tesla_fleet.key` 自动生成一个私钥。您可以在配置集成之前将其替换为您自己的密钥（例如来自另一个 Home Assistant 实例的密钥）。您可以按照 [Tesla 的文档](https://developer.tesla.com/docs/fleet-api/getting-started/what-is-fleet-api#step-3-generate-a-public-private-key-pair)生成您自己的密钥对。
 
 ## 实体
 
-以下是 Tesla Fleet 集成可提供的实体。并非所有实体默认启用，也并非所有数值始终可用。
+以下是 Tesla Fleet 集成中可用的实体。并非所有实体默认启用，也并非所有值始终可用。
 
 ### 车辆
 
@@ -222,6 +235,7 @@ ha_integration_type: hub
 | Sensor         | Charger power                              | Yes     |
 | Sensor         | Charger voltage                            | Yes     |
 | Sensor         | Charging                                   | Yes     |
+| Sensor         | Destination                                | No      |
 | Sensor         | Distance to arrival                        | Yes     |
 | Sensor         | Driver temperature setting                 | No      |
 | Sensor         | Estimate battery range                     | No      |
@@ -293,7 +307,7 @@ ha_integration_type: hub
 | Switch        | Allow charging from grid       | Yes     |
 | Switch        | Storm watch                    | Yes     |
 
-### 壁挂充电器
+### 壁挂式充电连接器
 
 | Domain | Name        | Enabled |
 | ------ | ----------- | ------- |
@@ -302,28 +316,133 @@ ha_integration_type: hub
 | Sensor | State       | Yes     |
 | Sensor | Vehicle     | Yes     |
 
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## Tesla Fleet 自动化示例
+
+您可以使用导航动作，在您上车之前让您的汽车为行程做好准备。
+
+对于有中途停靠点的行程，请使用 [Navigate to waypoints](/home-assistant/actions/tesla_fleet.navigate_to_waypoints/)，并按行程顺序提供 Google Place ID，最终目的地放在最后。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：导航到您的下一个约会
+
+在日历事件开始前半小时，将该事件的地点发送到汽车。
+
+- **触发器**：Calendar：事件开始前 30 分钟
+- **条件**：事件具有地点
+- **动作**：Navigate to destination
+
+<details>
+<summary>导航到下一个约会的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Navigate to next appointment"
+  triggers:
+    - trigger: calendar
+      entity_id: calendar.personal
+      event: start
+      offset: "-0:30:0"
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.calendar_event.location | default('', true) != '' }}"
+  actions:
+    - action: tesla_fleet.navigate_to_destination
+      data:
+        device_id: 0d462c0c4c0b064b1a91cdbd1ffcbd31
+        destination: "{{ trigger.calendar_event.location }}"
+```
+
+</details>
+
+</details>
+
+### 自动化：离开工作地点时导航回家
+
+当您离开工作地点区域时，将您的家庭位置发送到汽车。
+
+- **触发器**：Zone：您离开工作地点区域
+- **动作**：Navigate to coordinates
+
+<details>
+<summary>下班时导航回家的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Navigate home when leaving work"
+  triggers:
+    - trigger: zone
+      entity_id: person.alex
+      zone: zone.work
+      event: leave
+  actions:
+    - action: tesla_fleet.navigate_to_coordinates
+      data:
+        device_id: 0d462c0c4c0b064b1a91cdbd1ffcbd31
+        gps:
+          latitude: "{{ state_attr('zone.home', 'latitude') }}"
+          longitude: "{{ state_attr('zone.home', 'longitude') }}"
+```
+
+</details>
+
+</details>
+
 ## 车辆休眠
 
-持续 API 轮询会阻止多数 2021 年前生产的 Model S 和 Model X 进入休眠。此集成会在这些车辆无活动后自动停止轮询 15 分钟。你可以调用 `homeassistant.update_entity` 动作强制轮询，这会重置计时器。
+持续的 API 轮询 会阻止大多数 2021 年之前制造的 Model S 和 Model X 车辆进入休眠状态。该 集成 集成会在无活动后自动停止 轮询 这些车辆 15 分钟。您可以调用 `homeassistant.update_entity` 动作 动作来强制 轮询，这会重置计时器。
 
 :::note
-除上述车型外，其他车型通常不会出现无法休眠的问题。 
+上述范围之外制造的车辆不存在无法休眠的问题。
 :::
-## 删除集成
-
-### To remove an integration instance from Home Assistant
-
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
-
-- 删除集成不会删除你的 Tesla 开发者应用；如不再需要，可在 [Tesla Developer Dashboard](https://developer.tesla.com/dashboard) 手动删除。
 
 ## 故障排除
 
-- **设置报错**：确认你的公钥可通过正确 URL 访问，并已完成所有 Tesla 注册步骤
-- **命令失败**：确认 `tesla_fleet.key` 存在于 Home Assistant 配置目录，并通过 `https://tesla.com/_ak/YOUR_DOMAIN` 将公钥添加到车辆
-- **集成停止工作**：在 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) > **Tesla Fleet** 使用重新配置选项
-- **Access to this resource is not authorized**：检查 [Tesla Developer Dashboard](https://developer.tesla.com/dashboard) 用量是否超限，并在需要时补充计费信息。在部分国家，*Fart*（远程 boombox）命令因法律限制也会触发该错误
+### 在 Tesla Developer Dashboard 中选择 **Next** 后无法继续
 
-如果你的凭据有问题，可以在 [Application Credentials](https://my.home-assistant.io/redirect/application_credentials/) 界面删除这些凭据。
+#### 症状
+
+在 Tesla Developer Dashboard 中配置 **Client Details** 时，选择 **Next** 无法进入下一步，且未显示任何验证错误。
+
+#### 解决方法
+
+Tesla 可能会拒绝某些源域名而不显示验证错误。据观察，`ddns.net` 主机名会被拒绝。如果您的源 URL 使用 `ddns.net`，请使用不以 `ddns.net` 结尾的其他主机名，或使用外部托管服务，例如 [FleetKey](https://fleetkey.net)。
+
+- **设置错误**：验证您的公钥可在正确的 URL 访问，并且您已完成与 Tesla 的所有注册步骤
+- **命令失败**：确保 Home Assistant 配置目录中存在 `tesla_fleet.key`，并通过 `https://tesla.com/_ak/YOUR_DOMAIN` 将您的公钥添加到车辆
+- **集成 集成停止工作**：在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) > **Tesla Fleet** 中使用重新配置选项
+- **Access to this resource is not authorized**：检查您的 [Tesla Developer Dashboard](https://developer.tesla.com/dashboard)，确保您没有超出使用限额，并在需要时添加计费信息。在某些国家/地区，*Fart*（远程车载音箱）命令因其使用属于违法行为也会抛出此错误。
+
+如果您的凭据出现错误，您可以在 [![Open Application Credentials in your Home Assistant instance.](https://my.home-assistant.io/badges/application_credentials.svg)](https://my.home-assistant.io/redirect/application_credentials/) 用户界面中删除它们。
+
+## 移除集成
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+- 移除该 集成 集成不会删除您的 Tesla 开发者应用——如果不再需要，您可以从 [Tesla Developer Dashboard](https://developer.tesla.com/dashboard) 手动将其移除。

@@ -1,75 +1,47 @@
 ---
 title: Ogemray
-description: 'Support for devices by Ogemray in Home Assistant is provided by the Shelly(/home-assistant/integrations/shelly) integration. 本页属于 Home Assistant 中文文档。'
-
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Energy
-  - Event
-  - Light
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Text
-  - Update
-  - Valve
 ha_release: 0.115
 ha_domain: ogemray
 ha_integration_type: virtual
 ha_supporting_domain: shelly
 ha_supporting_integration: Shelly
-ha_codeowners:
-  - '@bieniu'
-  - '@thecode'
-  - '@chemelli74'
-  - '@bdraco'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - event
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-  - text
-  - update
-  - valve
-ha_iot_class: Local Push
-ha_zeroconf: true
+description: 使用 Shelly 集成连接并控制您的 Ogemray 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Ogemray
 
-Support for devices by Ogemray in Home Assistant is provided by the [Shelly](/home-assistant/integrations/shelly) integration.
+Home Assistant 对 Ogemray 设备的支持由
+[Shelly](/home-assistant/integrations/shelly)
+集成提供。
 
-Ogemray devices are either rebranded devices or devices that share a common communication protocol, making it possible to use them with the [Shelly](/home-assistant/integrations/shelly) integration.
+Ogemray 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
+[Shelly](/home-assistant/integrations/shelly)
+集成来使用它们。
 
-## Configuration
+## 配置
 
-To add the **Shelly** integration to your Home Assistant instance, use this My button:
+要将 Ogemray 集成 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly)
 
-Shelly can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly).
-- From the list, select **Shelly**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly) 按钮。
+
+- 搜索 **Ogemray** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Usage information
+## 使用信息
 
-For more documentation on how to use Ogemray in Home Assistant, refer to the [Shelly integration documentation page](/home-assistant/integrations/shelly).
+有关如何在 Home Assistant 中使用 Ogemray 的更多文档，请参阅
+[Shelly 集成文档页面](/home-assistant/integrations/shelly)。

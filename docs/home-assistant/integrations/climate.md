@@ -1,293 +1,85 @@
 ---
 title: Climate
-description: 'Climate 集成允许您控制和监控 HVAC（供暖、通风和空调）设备及恒温器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Climate
 ha_release: 0.19
-ha_quality_scale: internal
 ha_domain: climate
-ha_codeowners:
-  - '@home-assistant/core'
 ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 如何在 Home Assistant 中设置温控设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Climate
 
-**Climate** 集成允许您控制和监控 HVAC（供暖、通风和空调）设备及恒温器。
+**Climate（气候）** 集成 允许您控制和监控 HVAC（供暖、通风和空调）设备及恒温器。
 
-:::note Building block integration
-This climate is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this climate building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the climate building block offers.
+:::note
+**构建块集成**
+
+此 climate 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 climate 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 climate 构建块所提供的功能。
 :::
 
-## HVAC 实体的状态
+## 气候状态
 
-HVAC 实体可以有以下状态，具体取决于特定的气候设备及其功能。
+根据具体的气候设备及其功能，气候实体可以具有以下状态。每一项都会显示您在 Home Assistant 界面中看到的标签，后面是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Off**：设备已关闭。
-- **Heat**：设备设置为加热到目标温度。
-- **Cool**：设备设置为制冷到目标温度。
-- **Heat/Cool**：设备设置为加热/制冷到目标温度范围。
-- **Auto**：设备设置为计划、学习行为或 AI 模式。
-- **Dry**：设备设置为除湿/湿度模式。
-- **Fan only**：设备仅开启风扇。不进行加热或制冷。
-- **Unavailable**：实体当前不可用。
-- **Unknown**：状态尚不清楚。
-
-## 动作
-
-### 气候控制动作
-
-可用动作：`climate.set_aux_heat`、`climate.set_preset_mode`、`climate.set_temperature`、`climate.set_humidity`、`climate.set_fan_mode`、`climate.set_hvac_mode`、`climate.set_swing_mode`、`climate.set_swing_horizontal_mode`、`climate.turn_on`、`climate.turn_off`、`climate.toggle`
-
-:::tip
-并非所有气候动作都适用于您的平台。您可以在 [**设置** > **开发者工具** > **动作**](https://my.home-assistant.io/redirect/developer_call_service/) 下查看可用的气候动作。
-
-:::
-### 动作：设置辅助加热
-
-`climate.set_aux_heat` 动作允许您打开/关闭气候设备的辅助加热器。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `aux_heat` | 是 | 辅助加热器的新值。
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_aux_heat
-      target:
-        entity_id: climate.kitchen
-      data:
-        aux_heat: true
-```
-
-### 动作：设置预设模式
-
-`climate.set_preset_mode` 动作允许您设置气候设备的预设模式。离开模式将目标温度永久更改为反映气候设备设置为节能状态的温度。例如，这可用于模拟"度假模式"。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `preset_mode` | 是 | 预设模式的新值。
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_preset_mode
-      target:
-        entity_id: climate.kitchen
-      data:
-        preset_mode: "eco"
-```
-
-### 动作：设置温度
-
-`climate.set_temperature` 动作允许您设置气候设备的目标温度。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `temperature` | 否 | 气候设备的新目标温度（通常称为*设定点*）。如果 `hvac_mode` 是 `heat_cool` 则不要使用。
-| `target_temp_high` | 否 | 气候设备允许的最高温度。如果 `hvac_mode` 是 `heat_cool` 则必需。必须与 `target_temp_low` 一起使用。
-| `target_temp_low` | 否 | 气候设备允许的最低温度。如果 `hvac_mode` 是 `heat_cool` 则必需。必须与 `target_temp_high` 一起使用。
-| `hvac_mode` | 否 | 要将气候设备设置为的 HVAC 模式。如果未设置或设置错误，则默认为当前 HVAC 模式。
-
-#### 自动化示例
-
-```yaml
-### 在加热模式下将温度设置为 24
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_temperature
-      target:
-        entity_id: climate.kitchen
-      data:
-        temperature: 24
-        hvac_mode: heat
-```
-
-```yaml
-### 在 heat_cool 模式下将温度范围设置为 20 到 24
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_temperature
-      target:
-        entity_id: climate.kitchen
-      data:
-        target_temp_high: 24
-        target_temp_low: 20
-        hvac_mode: heat_cool
-```
-
-### 动作：设置湿度
-
-`climate.set_humidity` 动作允许您设置气候设备的目标湿度。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `humidity` | 是 | 气候设备的新目标湿度
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_humidity
-      target:
-        entity_id: climate.kitchen
-      data:
-        humidity: 60
-```
-
-### 动作：设置风扇模式
-
-`climate.set_fan_mode` 动作允许您设置气候设备的风扇操作。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `fan_mode` | 是 | 风扇模式的新值
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_fan_mode
-      target:
-        entity_id: climate.kitchen
-      data:
-        fan_mode: "low"
-```
-
-### 动作：设置 HVAC 模式
-
-`climate.set_hvac_mode` 动作允许您设置气候设备的 HVAC 模式。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `hvac_mode` | 是 | HVAC 模式的新值
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_hvac_mode
-      target:
-        entity_id: climate.kitchen
-      data:
-        hvac_mode: heat
-```
-
-### 动作：设置摆风模式
-
-`climate.set_swing_mode` 动作允许您设置气候设备的摆风操作模式。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-| `swing_mode` | 是 | 摆风模式的新值：`off`、`horizontal`、`vertical` 或 `both`。
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: climate.set_swing_mode
-      target:
-        entity_id: climate.kitchen
-      data:
-        swing_mode: both
-```
-
-### 动作：设置水平摆风模式
-
-`climate.set_swing_horizontal_mode` 动作允许您设置气候设备的水平摆风操作模式。
-
-| 数据属性          | 必需 | 描述                                                                                                                       |
-| ----------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`             | 否      | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。 |
-| `swing_horizontal_mode` | 是       | 水平摆风模式的新值。                                                                                               |
-
-#### 自动化示例
-
-```yaml
-automation:
-  trigger:
-    platform: time
-    at: "07:15:00"
-  action:
-    - action: climate.set_swing_horizontal_mode
-      target:
-        entity_id: climate.kitchen
-      data:
-        swing_horizontal_mode: on
-```
-
-### 动作：打开
-
-`climate.turn_on` 动作允许您打开气候设备。仅当气候设备支持关闭时才支持此功能。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-
-### 动作：关闭
-
-`climate.turn_off` 动作允许您关闭气候设备。仅当气候设备处于 HVAC 模式 `off` 时才支持此功能。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
-
-### 动作：切换
-
-`climate.toggle` 动作允许您切换气候设备。仅当气候设备支持打开和关闭时才支持此功能。
-
-| 数据属性 | 必需 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 定义要控制的气候设备实体 ID 的字符串或字符串列表。要针对所有气候设备，使用 `all`。
+- **关闭**（`off`）：设备已关闭。
+- **制热**（`heat`）：设备已设置为加热至目标温度。
+- **制冷**（`cool`）：设备已设置为冷却至目标温度。
+- **制热/制冷**（`heat_cool`）：设备已设置为在目标温度范围内制热/制冷。
+- **自动**（`auto`）：设备已设置为按计划、学习行为或 AI 运行。
+- **干燥**（`dry`）：设备已设置为干燥/除湿模式。
+- **仅送风**（`fan_only`）：设备仅开启风扇。未进行加热或制冷。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 ## 属性
 
-气候实体有额外的属性来表示恒温器的状态。
+气候实体具有以下属性。
+具体显示哪些属性取决于设备支持的功能。
+状态属性显示设备当前正在执行的操作。能力属性描述设备可以执行的操作。
 
-| 名称 | 描述 |
-| ---- | ----------- |
-| `hvac_action` | 当前状态：`heating` / `cooling` / `idle`。
-| `fan_mode` | 风扇当前是开还是关：`on` / `off`。
+### 状态属性
 
-可用的状态取决于您使用的恒温器。
+- `hvac_action`：设备当前正在执行的操作。取值为 `cooling`、`defrosting`、`drying`、`fan`、`heating`、`idle`、`off` 或 `preheating` 之一。仅在集成报告时显示。
+- `current_temperature`：实体报告的当前温度。它可能来自设备或单独的传感器。
+- `temperature`：目标温度。仅在设备支持单一目标温度时可用。
+- `target_temp_low`：目标温度下限。仅在设备支持目标温度范围时可用。
+- `target_temp_high`：目标温度上限。仅在设备支持目标温度范围时可用。
+- `current_humidity`：设备测得的当前湿度。仅在设备报告时显示。
+- `humidity`：目标湿度。仅在设备支持目标湿度时可用。
+- `fan_mode`：当前风扇设置。内置值为 `on`、`off`、`auto`、`low`、`medium`、`high`、`top`、`middle`、`focus` 和 `diffuse`，集成也可以添加自己的值。仅在设备支持风扇模式时可用。
+- `preset_mode`：当前激活的预设。内置值为 `none`、`eco`、`away`、`boost`、`comfort`、`home`、`sleep` 和 `activity`，集成也可以添加自己的值。仅在设备支持预设时可用。
+- `swing_mode`：当前摆风设置。仅在设备支持摆风时可用。
+- `swing_horizontal_mode`：当前水平摆风设置。仅在设备支持水平摆风时可用。
+
+### 能力属性
+
+- `temperature_unit`：所有温度属性使用的单位，由您的 Home Assistant 单位系统设置。
+- `min_temp`：您可以设置的最低目标温度。
+- `max_temp`：您可以设置的最高目标温度。
+- `target_temp_step`：目标温度的步长。仅在集成提供时显示。
+- `min_humidity`：您可以设置的最低目标湿度。仅在设备支持目标湿度时可用。
+- `max_humidity`：您可以设置的最高目标湿度。仅在设备支持目标湿度时可用。
+- `target_humidity_step`：目标湿度的步长。仅在设备支持目标湿度且集成提供时可用。
+- `hvac_modes`：设备支持的模式。这些是 [气候状态](#climate-states) 中列出的状态，但不包括 `unavailable` 和 `unknown`。
+- `fan_modes`：设备支持的风扇设置。仅在设备支持风扇模式时可用。
+- `preset_modes`：设备支持的预设。仅在设备支持预设时可用。
+- `swing_modes`：设备支持的摆风设置。仅在设备支持摆风时可用。
+- `swing_horizontal_modes`：设备支持的水平摆风设置。仅在设备支持水平摆风时可用。
+
+## 触发器列表
+
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
+
+## 条件列表
+
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

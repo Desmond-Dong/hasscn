@@ -1,115 +1,188 @@
 ---
 title: 场景
-description: '你可以创建场景，用来记录某些实体应处于的状态。例如，一个场景可以指定灯 A 打开、灯 B 呈亮红色。场景既可以通过独立的场景集成(/home-assistant/integrations/scene/)作为实体使用，也可以嵌入到自动化(/home-assistant/docs/automation/actio。'
+description: 场景可以一步将一组设备设置为保存的状态。了解场景的工作原理、何时使用场景，以及如何创建、激活、编辑和删除场景。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /integrations/scene/
+  - title: 场景集成
+  - docs: /docs/automation/which-tool-to-use/
+  - title: 该使用哪种工具
 ---
+
 # 场景
 
-你可以创建场景，用来记录某些实体应处于的状态。例如，一个场景可以指定灯 A 打开、灯 B 呈亮红色。场景既可以通过独立的[场景集成](/home-assistant/integrations/scene/)作为实体使用，也可以嵌入到[自动化](/home-assistant/docs/automation/action/)和[脚本](/home-assistant/docs/scripts/)中。
+场景 会存储您希望多个设备处于的状态，并在您激活它时一步将这些状态重新应用。例如，“电影之夜”场景可以调暗客厅灯光、关闭百叶窗并打开电视。
 
-```yaml
-# `configuration.yaml` 配置示例
-scene:
-  - name: Romantic
-    entities:
-      light.tv_back_light: "on"
-      light.ceiling:
-        state: "on"
-        xy_color: [0.33, 0.66]
-        brightness: 200
-  - name: Movies
-    entities:
-      light.tv_back_light:
-        state: "on"
-        brightness: 125
-      light.ceiling: off
-      media_player.sony_bravia_tv:
-        state: "on"
-        source: HDMI 1
-```
+## 何时使用场景
 
-## 如何配置场景
+当多个设备需要一起进入特定状态，并且您希望多次使用该状态时，可以使用场景。例如，您可以从仪表盘上的按钮、通过 Assist、或在晚上的自动化中激活同一个场景。
 
-在 `configuration.yaml` 文件中定义场景时，请确保使用下列所有必需参数。
+如果这些状态只需要在一个自动化中使用，则不需要保存的场景。[**应用场景**](/home-assistant/actions/scene.apply/)动作会直接设置这些状态。有关在场景、脚本和自动化之间如何选择的帮助，请参阅[该使用哪种工具](/home-assistant/docs/automation/which-tool-to-use/)。
 
-name:
-  description: 场景的友好名称。
-  required: true
-  type: string
-entities:
-  description: 要控制的实体及其目标状态。
-  required: true
-  type: list
+## 场景的工作原理
 
-如你所见，每个 `entity_id` 的状态有两种定义方式：
+场景只设置状态。它不运行步骤，也不记住之前发生了什么。激活场景意味着 Home Assistant 一次性应用其状态。场景之后不会保持激活状态，因此没有需要停用的东西。
 
-- 直接为实体定义 `state`。请注意，必须显式定义 `state`。
-- 使用属性来定义更复杂的状态。你可以在开发者工具的“状态”页面查看某个实体可用的全部属性。
+这就是为什么：
 
-场景可以通过 `scene.turn_on` 动作激活（不存在 `scene.turn_off` 动作）。
+- 场景会设置其所有状态，没有等待时间，也没有固定的顺序。如果您需要等待时间或固定顺序，请使用[脚本](/home-assistant/integrations/script/)。
+- 场景总是设置相同的状态。它不会先检查任何条件。如果状态应取决于某些条件，例如是否有人在家，请使用[自动化](/home-assistant/docs/automation/)。
+- 场景没有开或关的状态。要恢复到之前的状态，请激活另一个场景。或者先使用[**创建场景**](/home-assistant/actions/scene.create/)动作保存当前状态，之后再激活该场景。
 
-```yaml
-# 自动化示例
-automation:
-  triggers:
-    - trigger: state
-      entity_id: device_tracker.sweetheart
-      from: "not_home"
-      to: "home"
-  actions:
-    - action: scene.turn_on
-      target:
-        entity_id: scene.romantic
-```
+## 场景编辑器中的实时编辑和审阅模式
 
-## 不预先定义场景时直接应用
+您可以在场景编辑器中创建和编辑场景，位置在 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)。编辑器有两种模式：
 
-通过 `scene.apply` 动作，你可以不先在配置中定义场景，而是直接在数据中传入状态。数据格式与配置中的 `entities` 字段相同。
+- **实时编辑**
+  - 所有更改都会立即应用到您的设备上，因此您可以看到场景的效果。当您离开编辑器或切换到**审阅模式**时，您的设备会恢复到之前的状态。
+- **审阅模式**
+  - 您可以查看场景而不应用它。您可以更改其详细信息，并移除设备或实体。要添加设备或更改其状态，请切换到会应用场景的**实时编辑**。
 
-```yaml
-# 自动化示例
-automation:
-  triggers:
-    - trigger: state
-      entity_id: device_tracker.sweetheart
-      from: "not_home"
-      to: "home"
-  actions:
-    - action: scene.apply
-      data:
-        entities:
-          light.tv_back_light:
-            state: "on"
-            brightness: 100
-          light.ceiling: off
-          media_player.sony_bravia_tv:
-            state: "on"
-            source: "HDMI 1"
-```
+新场景以**实时编辑**模式打开。已保存的场景以**审阅模式**打开。
 
-## 使用场景过渡效果
+## 创建场景
 
-`scene.apply` 和 `scene.turn_on` 动作都支持设置过渡时间，从而让切换到场景的过程更平滑。
+您通常在场景编辑器中创建场景。您也可以从已有场景的副本开始、用 YAML 编写场景、使用来自其他集成的场景，或从自动化创建临时场景。
 
-下面是一个设置浪漫场景的自动化示例，其中灯光会在 2.5 秒内过渡到目标场景。
+### 在场景编辑器中创建场景
 
-```yaml
-# 自动化示例
-automation:
-  triggers:
-    - trigger: state
-      entity_id: device_tracker.sweetheart
-      from: "not_home"
-      to: "home"
-  actions:
-    - action: scene.turn_on
-      target:
-        entity_id: scene.romantic
-      data:
-        transition: 2.5
-```
+在场景编辑器中，您添加属于该场景的设备，并将它们设置为所需的状态。编辑器会立即将您的更改应用到设备上，因此您可以在操作过程中看到结果。
 
-目前只有灯光支持过渡效果，而且这些灯本身也必须支持该功能。不过，场景本身并不要求只包含灯光，仍然可以设置过渡时间。
+1. 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)，然后选择**创建场景**。
+   - 编辑器以**实时编辑**模式打开。
+2. 在**设备**下，选择**添加设备**，然后选择一个设备。
+   - 如果要添加单个实体，请在**实体**下选择**添加实体**。
+3. 将每个设备设置为场景所需的状态，例如，打开一盏灯并设置其亮度。
+   - 要更改实体，请在列表中选择它，并在打开的对话框中进行更改。您也可以通过其他任何方式更改它，例如在仪表盘上或设备本身上。
+4. 选择**保存**。
+5. 为场景输入**名称**。
+   - 可选：选择一个**图标**和**区域**，或选择**添加分类**或**添加标签**。
+6. 选择**保存**。
+   - 结果：场景会存储其设备和实体的当前状态。编辑器切换到**审阅模式**，您的设备恢复到之前的状态。
 
-## 重新加载场景
+### 复制场景
 
-每当你修改场景配置后，都可以调用 `scene.reload` 动作来重新加载场景。
+要创建一个与已有场景相似的场景，可以复制它，然后修改副本。
+
+副本会继承原始场景的设备和实体，但不包括其状态。保存副本时，它会存储设备当时的实际状态。这就是为什么要先应用原始场景。
+
+1. 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)。
+2. 在原始场景所在行，选择**菜单** [mdi:dots-vertical] > **应用**。
+   - 您的设备会变为原始场景的状态。
+3. 打开原始场景，选择**菜单** [mdi:dots-vertical] > **复制场景**。
+   - 一个副本会作为新场景在**实时编辑**模式下打开，名称为原始场景名称加上“(Duplicate)”后缀。
+4. 更改设备、实体或状态。
+5. 选择**保存**。
+6. 更改**名称**，然后选择**保存**。
+
+### 用 YAML 创建场景
+
+您也可以用 YAML 编写场景，例如在您的 `configuration.yaml` 文件中。有关选项和示例，请参阅[在 YAML 中定义场景](/home-assistant/integrations/scene/#defining-scenes-in-yaml)。
+
+### 从其他集成创建场景
+
+一些集成（例如 [Philips Hue](/home-assistant/integrations/hue/)）提供自己的场景。这些场景的设置位置取决于集成本身，例如 Hue 应用或 KNX 面板。它们在 Home Assistant 中显示为场景实体。有关详细信息，请参阅[来自其他集成的场景](/home-assistant/integrations/scene/#scenes-from-other-integrations)。
+
+### 从自动化创建临时场景
+
+自动化或脚本可以将某些设备的当前状态保存到临时场景中，更改设备状态，之后再恢复保存的状态。当您重新加载场景或重启 Home Assistant 时，该场景会被移除。
+
+1. 前往 [![Open **设置** > **自动化与场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，打开该自动化或脚本。
+2. 在**然后执行**部分，选择**添加动作**，搜索并选择**创建场景**。
+3. 为临时场景输入**场景实体 ID**，例如 `before`。
+4. 在**实体快照**下，选择要保存其当前状态的实体。
+5. 添加更改设备的动作。
+6. 要恢复保存的状态，为临时场景添加[**激活场景**](/home-assistant/actions/scene.turn_on/)动作。
+   - 临时场景只有在**创建场景**运行后才存在，因此通常无法在列表中选择它。请改为在该动作上选择**菜单** [mdi:dots-vertical] > **在 YAML 中编辑**，并输入场景的实体 ID：
+
+     ```yaml
+     action: scene.turn_on
+     target:
+       entity_id: scene.before
+     ```
+
+7. 选择**保存**。
+
+有关**创建场景**动作的所有选项，请参阅[创建场景](/home-assistant/actions/scene.create/)。
+
+## 激活场景的方式
+
+当您激活场景时，Home Assistant 会将其每个设备和实体设置为场景中存储的状态。您可以通过多种方式激活场景：
+
+- 从场景列表：
+  - 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)。在场景所在行，选择**菜单** [mdi:dots-vertical] > **应用**。
+- 从场景编辑器：
+  - 打开场景，选择**菜单** [mdi:dots-vertical] > **应用**。
+  - **应用**在**实时编辑**模式下或保存场景之前不可用。在**实时编辑**模式下，场景已经应用。
+- 从仪表盘：
+  - 将场景添加到卡片中，例如[实体卡片](/home-assistant/dashboards/entities/)，然后选择**激活**。
+- 通过 Assist：
+  - [将场景暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)，然后说，例如，“激活电影之夜场景”。
+- 从自动化或脚本：
+  - 使用[**激活场景**](/home-assistant/actions/scene.turn_on/)动作。
+
+要在场景被激活时启动自动化，请使用[**场景已激活**](/home-assistant/triggers/scene.activated/)触发器。
+
+## 编辑场景
+
+您在场景编辑器中编辑场景。场景编辑器可以编辑存储在您的 `scenes.yaml` 文件中且具有 `id` 的场景。这包括您在场景编辑器中创建的所有场景。
+
+### 在可视化编辑器中编辑场景
+
+要添加设备或更改场景存储的状态，请在**实时编辑**模式下编辑场景。编辑时，场景会应用到您的设备上。如果只是要移除设备或实体，则不需要**实时编辑**：您可以在**审阅模式**下移除它们，然后选择**保存**。
+
+1. 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)，打开该场景。
+   - 编辑器以**审阅模式**打开。
+2. 选择**实时编辑**。
+   - 场景会应用到您的设备上。如果您有未保存的更改，请选择**保存并实时编辑**。
+3. 添加设备和实体，或更改它们的状态。
+4. 选择**保存**。
+
+### 在 YAML 编辑器中编辑场景
+
+在 YAML 编辑器中，您可以直接查看和更改场景的 YAML，例如更改某个值，或从另一个场景粘贴实体。YAML 编辑器不会将场景应用到您的设备上。
+
+1. 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)，打开该场景。
+2. 选择**菜单** [mdi:dots-vertical] > **在 YAML 中编辑**。
+   - 如果编辑器之前处于**实时编辑**模式，您的设备会恢复到之前的状态。
+3. 更改 YAML，然后选择**保存**。
+4. 要返回可视化编辑器，选择**菜单** [mdi:dots-vertical] > **在可视化编辑器中编辑**。
+   - 编辑器切换到**审阅模式**。
+
+### 重命名场景
+
+您可以更改场景的名称及其图标、区域、分类和标签，而不会更改其设备及其状态。
+
+1. 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)，打开该场景。
+2. 选择**菜单** [mdi:dots-vertical] > **重命名**。
+3. 更改**名称**以及您想更改的其他详细信息。
+4. 选择**重命名**。
+5. 要保留更改，请选择**保存**。
+   - **重命名**只在编辑器中更改场景。如果您未保存就离开编辑器，它会询问您是否要离开，更改将会丢失。
+
+重命名场景不会更改其实体 ID，例如 `scene.movie_night`。要更改实体 ID，请参阅[更改实体的属性](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)。
+
+### 无法在场景编辑器中编辑的场景
+
+场景编辑器无法编辑不在 `scenes.yaml` 中或没有 `id` 的场景。根据此类场景的来源，按以下方式更改它：
+
+- 另一个 YAML 文件中的场景：将该场景移动到 `scenes.yaml`，并为其添加 `id`。有关步骤，请参阅[在场景编辑器中编辑 YAML 场景](/home-assistant/integrations/scene/#editing-a-yaml-scene-in-the-scene-editor)。
+- 来自其他集成的场景：在该集成管理其场景的地方更改场景。有关详细信息，请参阅[来自其他集成的场景](/home-assistant/integrations/scene/#scenes-from-other-integrations)。
+- 来自**创建场景**动作的临时场景：这些无法编辑。要更改其中一个，请使用相同的**场景实体 ID** 再次运行**创建场景**。
+
+## 删除场景
+
+如果您不再需要某个场景，可以删除它。使用该场景的自动化、脚本和仪表盘在此之后将无法激活它。
+
+要从场景列表中删除场景：
+
+1. 前往 [![Open **设置** > **自动化与场景** > **场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scenes.svg)](https://my.home-assistant.io/redirect/scenes/)。
+2. 在场景所在行，选择**菜单** [mdi:dots-vertical] > **删除**。
+3. 要确认，请选择**删除**。
+
+### 无法在场景编辑器中删除的场景
+
+您只能删除可以在场景编辑器中编辑的场景。关于哪些场景可以编辑，请参阅[无法在场景编辑器中编辑的场景](#scenes-you-cant-edit-in-the-scene-editor)。要删除其他场景，请使用与其来源相匹配的方法：
+
+- 另一个 YAML 文件中的场景，或 `scenes.yaml` 中没有 `id` 的场景：从其 YAML 文件中移除该场景，然后[重新加载场景](/home-assistant/integrations/scene/#reloading-scenes)。
+- 来自其他集成的场景：在该集成管理其场景的地方删除场景。有关详细信息，请参阅[来自其他集成的场景](/home-assistant/integrations/scene/#scenes-from-other-integrations)。
+- 来自**创建场景**动作的临时场景：使用[**删除场景**](/home-assistant/actions/scene.delete/)动作。

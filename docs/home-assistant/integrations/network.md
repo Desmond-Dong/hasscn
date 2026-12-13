@@ -1,36 +1,32 @@
 ---
 title: Network Configuration
-description: 'The Network configuration integration provides network configuration for integrations such as Zeroconf(/home-assistant/integrations/zeroconf/). It is。'
-
-ha_category:
-  - Other
 ha_release: 2021.6
 ha_domain: network
+ha_integration_type: system
 ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: system
+  - @home-assistant/core
+description: Home Assistant 的网络配置 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Network Configuration
 
-The **Network configuration** integration provides network configuration for integrations such as [Zeroconf](/home-assistant/integrations/zeroconf/). It is managed by going to **[Settings > System > Network](https://my.home-assistant.io/redirect/network/)** and is only available to users that have "Advanced Mode" enabled on their [user profile](https://my.home-assistant.io/redirect/profile/).
+**网络配置**（Network configuration）集成 为 [Zeroconf](/home-assistant/integrations/zeroconf/) 等集成提供网络配置。可以通过 **[![Open Settings > System > Network in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)** 进行管理。要在 Home Assistant Operating System 上更改主机名、IP 地址或 Wi-Fi 网络，请参阅 [Network](/home-assistant/docs/configuration/network/)。
 
 **[![Open **Settings** > **System** > **General** in your Home Assistant instance.](https://my.home-assistant.io/badges/general.svg)](https://my.home-assistant.io/redirect/general/)**
 
-## Auto detection
+## 自动检测
 
-自动检测基于 mDNS 广播地址 (`224.0.0.251`) 的系统路由下一跃。
+自动检测基于 mDNS 广播地址（`224.0.0.251`）的系统路由下一跳。
 
-如果下一跳具有非环回、非链路本地、非组播地址，自动检测将使用与下一跳对应的接口（通常称为默认接口）。
+如果下一跳具有非回环、非链路本地、非多播的地址，自动检测将使用与该下一跳对应的接口（通常称为默认接口）。
 
-如果无法检测到下一跳或者是环回地址，则自动检测将使用所有具有非环回、非链路本地、非组播地址的接口。
+如果无法检测到下一跳，或者下一跳是回环地址，自动检测将使用所有具有非回环、非链路本地、非多播地址的接口。
 
-## Configuration
+## 配置
 
-默认情况下启用此集成，除非您已从配置中禁用或删除 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例向您展示如何手动启用此集成：
+默认情况下，此集成处于启用状态，除非您已从配置中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
-Add the following section to your `configuration.yaml` file:
+将以下部分添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry

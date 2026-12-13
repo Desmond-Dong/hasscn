@@ -1,11 +1,11 @@
 ---
-title: '0.10: Amazon Echo, iCloud, Dweet.io, Twitch and templating support!'
-description: Home Assistant 0.10 has been released with a bunch of added components
-  and brand new templating support.
+title: 0.10：Amazon Echo、iCloud、Dweet.io、Twitch 以及模板支持！
+description: Home Assistant 0.10 已发布，新增了大量组件以及全新的模板支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.10: Amazon Echo, iCloud, Dweet.io, Twitch and templating support!
 
-好了，Home Assistant 0.10 来了。这次有很多令人兴奋的变化，不过遗憾的是，我们也引入了不少向后不兼容的改动。特别感谢 Philip Lundrigan ([@philipbl])，他在推动迁移、让更多平台转向使用模板方面投入了大量精力。
+# 0.10：Amazon Echo、iCloud、Dweet.io、Twitch 以及模板支持！
+
+好了，Home Assistant 0.10 登场了。许多了不起的东西发生了变化，遗憾的是我们也必须引入一批向后不兼容的变更。我要特别感谢 Philip Lundrigan（[@philipbl]），他投入了大量精力帮助完成向在各类平台上广泛使用模板的迁移。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/1Ke3mtWd_cQ" frameborder="0" allowfullscreen></iframe>
@@ -13,27 +13,27 @@ description: Home Assistant 0.10 has been released with a bunch of added compone
 
 <img src='/home-assistant/images/supported_brands/icloud.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/heatmiser.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/dweet.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/amazon-echo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/eliq.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - 设备 tracker: [iCloud] platform added ([@xorso], [@kevinpanaro])
- - 前端: Improved caching using 服务 workers if served over SSL ([@balloob])
- - 传感器: [Twitch] platform added ([@happyleavesaoc])
- - [模板] support ([@balloob], [@philipbl], [@fabaff])
- - Thermostat: [Heatmiser] platform added ([@andylockran])
- - 传感器: [Dweet.io] platform added ([@fabaff])
- - [Alexa/Amazon echo] component added ([@balloob])
- - 设备 Tracker: [FritzBox] platform added ([@deisi], [@caiuspb])
- - 传感器: [Wink] now supports the Egg minders ([@w1ll1am23])
- - 传感器: [ELIQ Online] platform added ([@molobrakos])
- - 二元sensor: [REST] platform added ([@fabaff])
- - 传感器: [Torque (OBD2)] platform added ([@happyleavesaoc])
+ - 设备追踪器：新增 [iCloud] 平台（[@xorso]、[@kevinpanaro]）
+ - 前端：若通过 SSL 提供服务，则使用 service worker 改进缓存（[@balloob]）
+ - 传感器：新增 [Twitch] 平台（[@happyleavesaoc]）
+ - [Template] 支持（[@balloob]、[@philipbl]、[@fabaff]）
+ - 温控器：新增 [Heatmiser] 平台（[@andylockran]）
+ - 传感器：新增 [Dweet.io] 平台（[@fabaff]）
+ - 新增 [Alexa/Amazon echo] 组件（[@balloob]）
+ - 设备追踪器：新增 [FritzBox] 平台（[@deisi]、[@caiuspb]）
+ - 传感器：[Wink] 现在支持 Egg minder（[@w1ll1am23]）
+ - 传感器：新增 [ELIQ Online] 平台（[@molobrakos]）
+ - 二元传感器：新增 [REST] 平台（[@fabaff]）
+ - 传感器：新增 [Torque (OBD2)] 平台（[@happyleavesaoc]）
 
 [iCloud]: /integrations/icloud
 [Twitch]: /integrations/twitch
-[模板]: /topics/templating/
+[Template]: /topics/templating/
 [Heatmiser]: /integrations/heatmiser/
-[Dweet.io]: /integrations/dweet#传感器
+[Dweet.io]: /integrations/dweet#sensor
 [Alexa/Amazon echo]: /integrations/alexa/
 [FritzBox]: /integrations/fritz
-[Wink]: /integrations/wink#传感器
+[Wink]: /integrations/wink#sensor
 [ELIQ Online]: /integrations/eliqonline
 [REST]: /integrations/binary_sensor.rest/
 [Torque (OBD2)]: /integrations/torque
@@ -53,35 +53,35 @@ description: Home Assistant 0.10 has been released with a bunch of added compone
 
 ### 模板
 
-这个发布引入了模板功能。你可以在数据被处理前先解析它，或者基于 Home Assistant 内部数据动态生成通知消息。通知组件和新的 Alexa/Amazon Echo 组件都使用了新的模板功能来渲染响应。我们还在应用的开发者工具区域新增了模板编辑器，这样你可以即时验证模板是否正常工作。
+本次发布引入了模板。这让你可以在数据处理之前先对其进行解析，或基于 Home Assistant 内的数据即时生成用于通知的消息。通知组件以及新的 Alexa/Amazon Echo 组件都使用了新的模板功能来渲染响应。应用中开发者工具区新增了模板编辑器，让你能即时看到模板是否正常工作。
 
 ```text
-The temperature at home is .
+The temperature at home is {{ states('sensor.temperature') }}.
 ```
 
-更多信息和示例可以在[模板文档][模板]中找到。
+更多信息和示例请参阅[模板文档][Template]。
 
-### Backward-incompatible changes
+### 向后不兼容的变更
 
-模板 will now be the only way to extract data from 'raw' sources like REST, CommandSensor or MQTT. This will replace any specific option that used to do this before. This means that `precision`, `factor`, `attribute` or `json_path` etc will no longer work.
+现在，模板将是唯一从 REST、CommandSensor 或 MQTT 等"原始"来源提取数据的方式。它将取代此前用于完成这一任务的所有专用选项。这意味着 `precision`、`factor`、`attribute` 或 `json_path` 等将不再起作用。
 
-Affected components and platforms:
+受影响的组件和平台：
 
- - 传感器: [arest][传感器.arest]
- - 传感器: [command_sensor][传感器.command]
- - 传感器: [rest][传感器.rest]
- - 传感器: [MQTT][传感器.MQTT]
- - 开关: [MQTT][开关.MQTT]
- - rollershutter: MQTT
- - 灯光: [MQTT][灯光.MQTT]
- - binary_sensor: [MQTT][binary_sensor.MQTT]
- - 自动化: [numeric_state][自动化-numeric-状态]
+ - 传感器：[arest][sensor.arest]
+ - 传感器：[command_sensor][sensor.command]
+ - 传感器：[rest][sensor.rest]
+ - 传感器：[MQTT][sensor.mqtt]
+ - 开关：[MQTT][switch.mqtt]
+ - 卷帘：MQTT
+ - 灯：[MQTT][light.mqtt]
+ - 二元传感器：[MQTT][binary_sensor.mqtt]
+ - 自动化：[numeric_state][automation-numeric-state]
 
-[传感器.arest]: /integrations/arest#传感器
-[传感器.command]: /integrations/传感器.command_line/
-[传感器.rest]: /integrations/rest
-[传感器.MQTT]: /integrations/传感器.MQTT/
-[开关.MQTT]: /integrations/开关.MQTT/
-[灯光.MQTT]: /integrations/灯光.MQTT/
-[binary_sensor.MQTT]: /integrations/binary_sensor.MQTT/
-[自动化-numeric-状态]: /getting-started/自动化-触发器/#numeric-状态-触发器
+[sensor.arest]: /integrations/arest#sensor
+[sensor.command]: /integrations/sensor.command_line/
+[sensor.rest]: /integrations/rest
+[sensor.mqtt]: /integrations/sensor.mqtt/
+[switch.mqtt]: /integrations/switch.mqtt/
+[light.mqtt]: /integrations/light.mqtt/
+[binary_sensor.mqtt]: /integrations/binary_sensor.mqtt/
+[automation-numeric-state]: /getting-started/automation-trigger/#numeric-state-trigger

@@ -1,119 +1,149 @@
 ---
 title: Remember The Milk
-description: 'Remember The Milk 集成允许您从 Home Assistant 在 Remember The Milk (RTM)(https://www.rememberthemilk.com) 中创建任务。如果您希望 Home Assistant 发送一些不该忘记的待办事项，例如给植物浇水。'
-ha_category:
-  - Calendar
-ha_iot_class: Cloud Push
 ha_release: 0.57
 ha_domain: remember_the_milk
-ha_integration_type: integration
 related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+  - docs: /integrations/todo
+  - title: 待办事项列表集成文档
+  - docs: /integrations/#to-do-list
+  - title: 待办事项列表集成列表
+  - docs: /dashboards/todo-list/
+  - title: 待办事项列表卡片
+ha_integration_type: service
+ha_category:
+  - Calendars & to-dos
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @MartinHjelmare
+ha_platforms:
+  - todo
+description: 在 Home Assistant 中使用 Remember The Milk 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Remember The Milk
 
-**Remember The Milk** 集成允许您从 Home Assistant 在 [Remember The Milk (RTM)](https://www.rememberthemilk.com) 中创建任务。如果您希望 Home Assistant 发送一些不该忘记的待办事项，例如给植物浇水，就可以使用此集成。该集成允许您同时使用多个 RTM 账户。
+**Remember The Milk** 集成 集成将您的 [Remember The Milk](https://www.rememberthemilk.com)（<abbr title="Remember The Milk">RTM</abbr>）账户连接到 Home Assistant。您的 RTM 列表会以[待办事项列表](/home-assistant/integrations/todo/)的形式显示在 Home Assistant 中，因此您可以从**待办事项列表**仪表盘或[**待办事项列表**卡片](/home-assistant/dashboards/todo-list/)管理列表项，并通过自动化添加任务。该集成支持连接多个 Remember The Milk 账户。
 
-## 设置
+## 前提条件
 
-设置分为两步：获取 API 密钥并注册账户。
+您需要一个 Remember The Milk 账户、一个 API 密钥和一个共享密钥。
 
-### 第 1 步：API 密钥
+1. 登录您的 [Remember The Milk 账户](https://www.rememberthemilk.com)。
+2. 申请 [API 密钥](https://www.rememberthemilk.com/services/api/keys.rtm)。密钥获批后，您还会收到一个共享密钥。
 
-要使用此集成，您需要拥有一个 Remember The Milk 账户，并申请自己的 [API 密钥](https://www.rememberthemilk.com/services/api/keys.rtm)。获得 API 密钥时，您还会收到个人 shared secret。这两项都需要存储在 Home Assistant 的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+## 配置
 
-```yaml
-# configuration.yaml 示例条目
+要将 Remember The Milk service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-remember_the_milk:
-  - name: your_rtm_account
-    api_key: YOUR_API_KEY
-    shared_secret: YOUR_SHARED_SECRET
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=remember_the_milk)
 
-```
+<details>
+<summary>手动配置步骤</summary>
 
-```yaml
-  name:
-    description: RTM 账户名称。由于您可以在 RTM 中使用多个账户，因此该名称必须唯一。
-    required: true
-    type: string
-  api_key:
-    description: 在此填写您收到的 API 密钥。
-    required: true
-    type: string
-  shared_secret:
-    description: 在此填写您收到的 shared secret。
-    required: true
-    type: string
-```
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### 第 2 步：注册账户
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-保存配置后，您需要重新启动 Home Assistant。首次启动时，您会在 Home Assistant 页面上看到一个新的“Configuration”面板。打开该配置页面后，点击“Remember The Milk login”链接。这样会跳转到登录页面，您需要使用常规的 Remember The Milk 账户凭据登录。这将授权 Home Assistant 访问您的 Remember The Milk 账户。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=remember_the_milk) 按钮。
 
-之后点击“login completed”按钮。这会通知 Home Assistant：您已经在 Remember The Milk 页面上完成登录流程，Home Assistant 可以尝试使用该账户完成注册。
+- 搜索 **Remember The Milk** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-如果注册成功，Configuration 面板将从 Home Assistant 界面中消失，并出现一个 Remember The Milk 面板。至此设置完成。
+</details>
 
-在后台，Home Assistant 会从 Remember The Milk 服务器下载一个“token”，并将其保存在本地的 `remember_the_milk.conf` 文件中。因此您只需要注册一次。之后会使用该 token 与服务器进行身份验证。
+- **`API key`**：您的 Remember The Milk API 应用的 API 密钥。
+- **`Shared secret`**：您的 Remember The Milk API 应用的共享密钥。
 
-## 使用 `create_task` 服务创建/更新任务
+输入 API 密钥和共享密钥后，Home Assistant 会显示一个**授权**链接。选择该链接，在 Remember The Milk 网站上允许 Home Assistant 访问您的 Remember The Milk 账户。完成授权后，返回 Home Assistant 并选择**提交**以完成设置。
 
-此集成提供了一个新的服务域 `remember_the_milk`，其中包含 `<account>_create_task` 服务。您可以使用参数 `name` 以及可选参数 `id` 调用该服务，在 Remember The Milk 账户中创建新任务。您可以在常规自动化中调用该服务。
+要连接多个账户，请为每个 Remember The Milk 账户再次添加该集成。
 
-如果您设置了 `id`，并且已经存在具有该 id 的任务，则会更新现有任务，而不是创建新任务。这样您就可以修改任务名称。如果不设置 `id`，则每次调用都会创建一个新任务。如果您是在自动化中使用该服务，可以把自动化名称或触发该任务创建的实体作为 id，这样之后就可以更新或完成该任务。
+## 待办事项列表
 
-任务创建支持“smart syntax”。例如，要创建一个标签为 `from_hass` 且今天到期的任务，您可以将任务名称写成 `test task created in Home Assistant ^today #from_hass`。关于 smart syntax 的更多信息，请参阅 [Remember The Milk 文档](https://www.rememberthemilk.com/help/answer/basics-smartadd-howdoiuse)。
+您的每个 Remember The Milk 列表都会在 Home Assistant 中显示为一个[待办事项列表](/home-assistant/integrations/todo/)实体。您可以从[**待办事项列表**仪表盘卡片](/home-assistant/dashboards/todo-list/)查看和管理您的列表。
 
-**注意：**
-目前，在更新任务时 *不支持* smart syntax。更新期间，所有 smart syntax 命令都会被忽略，并作为普通文本保留在任务名称中。
+您的列表会与 Remember The Milk 账户双向保持同步。在 Home Assistant 中创建、重命名或删除列表会反映到您的 RTM 账户中，反之亦然。智能列表、已归档列表、已锁定列表和已删除列表不会同步。
 
-| 数据属性 | 可选 | 说明 | 示例 |
-| ---------------------- | -------- | -------------------------------------------------------------------------------------------- | --------------------------- |
-| name                   | 否       | 新任务的名称，可在此使用 smart syntax。 | "do this ^today #from_hass" |
-| id                     | 是       | 正在创建的任务标识符，可用于后续更新或完成该任务。 | "myid"                      |
+每个待办事项列表项支持摘要、可选的截止日期或截止日期和时间，以及可选的描述。
 
-## 使用 `complete_task` 服务完成任务
+### 添加列表
 
-完成一个先前由 Home Assistant 创建的任务。您无法完成在 Home Assistant 之外创建的任务。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 **Remember The Milk** 集成。
+2. 选择**添加列表**。
+3. 输入列表名称。您的 Remember The Milk 账户中也会创建一个同名的新列表。
 
-如果您在创建任务时设置了 `id`，则可通过传入参数 `id` 调用 `<account>_complete_task` 来完成该任务。
+### 重命名列表
 
-| 数据属性 | 可选 | 说明 | 示例 |
-| ---------------------- | -------- | -------------------------------------------------- | ------- |
-| id                     | 否       | 创建任务时定义的标识符。 | "myid"  |
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 **Remember The Milk** 集成。
+2. 在要重命名的列表旁边，选择三个点 [mdi:dots-vertical] 菜单，然后选择**重新配置**。
+3. 输入新名称。该列表在您的 Remember The Milk 账户中也会被重命名。
+
+### 移除列表
+
+在 Home Assistant 中移除列表也会将其从您的 Remember The Milk 账户中删除。
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 **Remember The Milk** 集成。
+2. 在要移除的列表旁边，选择三个点 [mdi:dots-vertical] 菜单，然后选择**删除**。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 自动化示例
 
-下面是一个自动化示例：当 `sensor.mysensor` 为 `on` 时创建一个新任务，而当该传感器变为 `off` 时完成任务。这样就能提醒您将其关闭。通过将 `entity_id` 用作任务 ID，您也可以将同一条规则用于多个传感器。
+下面是一个自动化示例：当 `sensor.mysensor` 为 `on` 时创建一个新任务，并在传感器报告 `off` 时完成该任务。这样可以提醒您将其关闭。通过使用 `entity_id` 作为任务的 ID，您也可以将同一规则用于多个传感器。
 
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-- triggers:
-    - trigger: state
-      entity_id: sensor.mysensor
-      to: "on"
-  actions:
-    - action: remember_the_milk.myaccount_create_task
-      data:
-        name: "Please switch off {{trigger.entity_id}}"
-        id: "{{trigger.entity_id}}"
-- triggers:
-    - trigger: state
-      entity_id: sensor.mysensor
-      to: "off"
-  actions:
-    - action: remember_the_milk.myaccount_complete_task
-      data:
-        id: "{{trigger.entity_id}}"
+automation: |
+  alias: "Match fan to ceiling light"
+    - triggers:
+        - trigger: state
+          entity_id: sensor.mysensor
+          to: "on"
+      actions:
+        - action: remember_the_milk.my_rtm_username_create_task
+          data:
+            name: "Please switch off {{ trigger.entity_id }}"
+            id: "{{ trigger.entity_id }}"
+    - triggers:
+        - trigger: state
+          entity_id: sensor.mysensor
+          to: "off"
+      actions:
+        - action: remember_the_milk.my_rtm_username_complete_task
+          data:
+            id: "{{ trigger.entity_id }}"
 ```
 
+</details>
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
 ## 免责声明
 
-此集成使用 Remember The Milk API，但未获得 Remember The Milk 的认可或认证。
+此集成使用了 Remember The Milk API，但并未获得 Remember The Milk 的认可或认证。

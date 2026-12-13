@@ -1,26 +1,46 @@
 ---
 title: QNAP
-description: 'QNAP integration 允许从您的 QNAP NAS(https://www.qnap.com/en-us/) 获取各种统计数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - System monitor
 ha_release: 0.38
-ha_iot_class: Local Polling
 ha_domain: qnap
-ha_config_flow: true
-ha_platforms:
-  - sensor
 ha_integration_type: device
+ha_category:
+  - NAS & servers
+ha_iot_class: Local Polling
+ha_config_flow: true
 ha_codeowners:
-  - '@disforw'
+  - @disforw
+ha_platforms:
+  - diagnostics
+  - sensor
+description: 有关如何在 Home Assistant 中集成 QNAP 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # QNAP
 
-**QNAP** integration 允许从您的 [QNAP NAS](https://www.qnap.com/en-us/) 获取各种统计数据。
+**QNAP** 集成 允许从您的 [QNAP NAS](https://www.qnap.com/en-us/) 获取各种统计数据。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 QNAP device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=qnap)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=qnap) 按钮。
+
+- 搜索 **QNAP** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 集成实体
 
@@ -35,9 +55,10 @@ QNAP 集成将添加以下传感器：
 
 ### QNAP 设备支持
 
-此集成适用于大多数（但不是全部）QNAP 设备。完整、最新的[兼容设备列表可在此处找到](https://github.com/colinodell/python-qnapstats#device-support)。
+此集成适用于大多数（但并非全部）QNAP 设备。完整且最新的[兼容设备列表可在此处找到](https://github.com/colinodell/python-qnapstats#device-support)。
 
+Home Assistant 使用的 QNAP 账户不支持双因素认证。如果该账户启用了双因素认证，集成将无法进行身份验证。
 
-对于 QTS 5，Home Assistant 使用的 QNAP 账户需要以下权限：
-- 确保您登录设备的 Web 界面并完成所有协议、警告、向导或设置步骤，因为 QNAP API 可能会阻止请求直到这些完成。
-- QNAP 账户必须有权访问系统监控。这可以通过成为管理员或让管理员分配系统监控权限来实现（在 QTS 中：ControlPanel > Privilege > Delegated Administration > System Monitoring）。
+对于 QTS 5，Home Assistant 所使用的 QNAP 账户需要满足以下条件：
+- 请确保您已登录设备的网页界面并完成所有协议、警告、向导或设置步骤，因为 QNAP API 可能会阻止请求，直到这些步骤完成为止。
+- QNAP 账户必须拥有系统监控（System Monitoring）的访问权限。这可以通过管理员身份实现，或由管理员分配系统监控权限（在 QTS 中：ControlPanel > Privilege > Delegated Administration > System Monitoring）。

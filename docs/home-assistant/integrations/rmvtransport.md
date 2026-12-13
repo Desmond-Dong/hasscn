@@ -1,38 +1,34 @@
 ---
 title: RMV
-description: 'RMV 集成会为您提供 Rhein-Main 地区公共交通网络中下一个站点的下一班公交、有轨电车、地铁或火车的发车时间。线路编号和目的地等附加信息会显示在属性中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Transport
 ha_release: 0.76
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@cgtobi'
 ha_domain: rmvtransport
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Public transport
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_codeowners:
+  - @cgtobi
+ha_platforms:
+  - sensor
+description: 将莱茵-美因地区公共交通的发车时间集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# RMV
 
-**RMV** 集成会为您提供 Rhein-Main 地区公共交通网络中下一个站点的下一班公交、有轨电车、地铁或火车的发车时间。线路编号和目的地等附加信息会显示在属性中。
+**RMV** 集成 集成将为您提供莱茵-美因地区公共交通网络中，最近车站或站点下一班公交、有轨电车、地铁或火车的发车时间。线路号和目的地等更多详细信息会显示在属性中。
 
 ## 设置
 
-请访问 [RMV OpenData 网站](https://opendata.rmv.de) 查找有效站点 ID 列表。您需要使用其中的 `HAFAS_ID`。
+访问 [RMV OpenData 网站](https://opendata.rmv.de)以查找有效的车站 ID 列表。您需要使用 "HAFAS_ID"。
 
 ## 配置
 
-要启用此集成，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用此 集成 集成，请将以下几行添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 sensor:
   - platform: rmvtransport
     next_departure:
@@ -51,24 +47,24 @@ next_departure:
   type: list
   keys:
     name:
-      description: 在前端中使用的名称。
+      description: 在前端使用的名称。
       required: false
-      default: 默认值为站点名称。
+      default: 默认为车站名称。
       type: string
     station:
       description: "站点或车站的 ID，例如 `3000010`。"
       required: true
       type: string
     destinations:
-      description: "一个或多个终点站名称，例如 `Frankfurt (Main) Hauptbahnhof` 或 `['Frankfurt (Main) Hauptbahnhof','Frankfurt (Main) Stadion']`。可用于仅考虑特定方向的行程。"
+      description: "一个或多个终点站名称，例如 'Frankfurt (Main) Hauptbahnhof' 或 ['Frankfurt (Main) Hauptbahnhof','Frankfurt (Main) Stadion']。这可用于仅考虑特定的行驶方向。"
       required: false
       type: [string]
     direction:
-      description: "某个站点或车站的 ID，例如 `3000912`。可用于仅考虑特定方向的行程。"
+      description: "站点或车站的 ID，例如 `3000912`。这可用于仅考虑特定的行驶方向。"
       required: false
       type: [string]
     lines:
-      description: "一个或多个线路编号，例如 `'S8'` 或 `['S8', 'RB33', '41']`"
+      description: "一个或多个线路号，例如 `'S8'` 或 `['S8', 'RB33', '41']`"
       required: false
       type: [string, integer]
     products:
@@ -77,12 +73,12 @@ next_departure:
       default: ['U-Bahn', 'Tram', 'Bus', 'S', 'RB', 'RE', 'EC', 'IC', 'ICE']
       type: [string]
     time_offset:
-      description: 不显示在该分钟数之内即将发车的班次。如果您距离站点还有几分钟路程，这项配置会很有用。
+      description: 不显示在此分钟数内即将发车的班次。如果您距离站点有几分钟的路程，这会很有用。
       required: false
       default: 0
       type: integer
     max_journeys:
-      description: 指定返回的最大行程数量。
+      description: 指定行程的最大数量。
       required: false
       default: 5
       type: integer
@@ -92,10 +88,10 @@ next_departure:
 
 ### 完整配置
 
-下面的示例展示了一个完整配置，其中包含多个传感器，用于演示各种配置选项。
+下面的示例展示了包含三个传感器的完整配置，演示了各种配置选项。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 sensor:
   - platform: rmvtransport
     scan_interval: 120
@@ -124,10 +120,10 @@ sensor:
         direction: 3000010
 ```
 
-第一个传感器将返回从 Frankfurt Hauptbahnhof 发往 Frankfurt Airport 或 Stadium、且至少在 5 分钟后发车的 S-Bahn、公交、RB 和 RE 班次。
+第一个传感器将返回从法兰克福火车总站（Frankfurt Hauptbahnhof）到法兰克福机场或体育场、且至少 5 分钟后发车的 S-Bahn、公交、RB 和 RE 列车班次。
 
-第二个传感器返回从 Wiesbaden Hauptbahnhof 出发、前往 Dernsches Gelände 和 Mainz Hauptbahnhof 的公交班次。若要获取第二班车的时间，可以使用 `state_attr('sensor.ENTITY_NAME', 'departures')[1].time`。
+第二个传感器返回从威斯巴登火车总站（Wiesbaden Hauptbahnhof）开往 Dernsches Gelände 和美因茨火车总站（Mainz Hauptbahnhof）的公交班次。要获取第二班车的发车时间，您可以使用 [`state_attr`](/home-assistant/template-functions/state_attr/) 函数：`state_attr('sensor.ENTITY_NAME', 'departures')[1].time`。
 
-第三个传感器返回 Mainz Hauptbahnhof 的所有 S8 线路 S-Bahn 班次。
+第三个传感器返回美因茨火车总站所有 S8 线的 S-Bahn 列车。
 
-第四个传感器返回从 Niederrad Bahnhof 出发，前往或途经 Frankfurt Hauptbahnhof 的所有连接。
+第四个传感器返回从 Niederrad Bahnhof 开往或途经法兰克福火车总站的所有班次。

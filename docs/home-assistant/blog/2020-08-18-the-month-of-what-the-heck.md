@@ -1,68 +1,69 @@
 ---
-title: “What the Heck?!” 月（2020）
-description: 你是否也有过“Home Assistant 这是怎么回事？！”的时刻？这个月，我们想听听你的“what the heck?!”时刻。
+title: "什么鬼？！（2020）"月
+description: 你是否有过"Home Assistant 什么鬼？！"的时刻？这个月，我们想了解你的"什么鬼？！"瞬间…… 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# “What the Heck?!” 月（2020）
+
+# "什么鬼？！（2020）"月
 
 <a href='https://community.home-assistant.io/c/what-the-heck/52'><img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/social.png' style='border: 0;box-shadow: none;'></a>
 
-欢迎来到 “What the heck?!” 月！
+欢迎来到"什么鬼？！"之月
 
-Home Assistant 走到今天已经将近 7 年了！在这段时间里，它成长为一个备受大家喜爱的庞大项目。不过，随着项目不断发展，有些地方可能并没有变成理想的样子，有些功能可能缺失，或者有些细节已经开始让你感到烦躁。这正是这个活动月要关注的内容。
+Home Assistant 已经诞生近 7 年了！在这段时间里，它已经成长为一个深受大家喜爱的大型项目。然而，随着项目的成长，有些事情可能没有达到应有的效果，有所缺失，甚至可能开始让你感到烦恼。这正是这个月的主题。
 
-我们知道，在 [GitHub][github-issues] 上报告问题门槛并不低。你需要有 GitHub 账号、按 issue 模板用 Markdown 填写内容，还要把报告写成开发者可以直接处理的形式。另外，我们的 issue tracker 主要用于跟踪真正的缺陷和 Bug，而不是一些小功能诉求或使用中的“别扭点”。
+我们意识到，在我们的 [GitHub][github-issues] 上报告 bug 可能门槛颇高。你需要一个 GitHub 账号，按照 issue 模板使用 Markdown 提交 issue，而且报告本身还需要以开发人员能够处理的方式来撰写。此外，我们的 issue 跟踪器用于跟踪实际的问题和 bug；而不是小的功能请求或令人烦恼的小事。
 
-虽然这套流程在收集、跟踪和处理 Bug 方面很常见，也很合理，但它并不一定是收集“烦人小问题”或“小改进建议”的最佳方式。而这些细小改进，往往能让我们都更喜欢 Home Assistant。
+虽然这是收集、跟踪和处理 bug 的常见且合理的流程，但我们的 issue 跟踪流程可能并不是了解那些能让我们更加享受 Home Assistant 的烦恼或小调整、小改进的理想方式。
 
-今年 5 月，Ruby on Rails 项目办过一个[类似的活动月][rorwtf]，我们看得非常开心。现在，我们也准备来一次。
+今年 5 月，Ruby on Rails 项目举办了一个[类似的活动月][rorwtf]，我们很享受围观的过程。现在，我们也要做类似的事情。
 
-今天，我们已经开放了一个[社区论坛分类][forum]。这是一个更安全、门槛更低的地方，你可以在这里分享你使用 Home Assistant 时的 “What the heck?!” 时刻，更重要的是，你还可以参与讨论并为其他用户提出的话题投票。
+今天，我们开设了一个[社区论坛分类][forum]，作为一个安全、门槛更低的场所，让你分享你在使用 Home Assistant 时的"什么鬼？！"时刻，更重要的是，可以讨论其他用户提出的话题并为其投票。
 
-Frenck 最近也在 Twitter 上做过类似尝试，他问了这样一个问题：
+Frenck 最近在 Twitter 上为 Home Assistant 尝试了类似的事情，他问道：
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Enlighten me 💡<br><br>The whole community would celebrate and be shedding happy tears of joy, if this tiny little thing was added to <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a>...</p>&mdash; Franck Nijhof (@Frenck) <a href="https://twitter.com/Frenck/status/1285592609772244993?ref_src=twsrc%5Etfw">July 21, 2020</a>
 </blockquote>
 
-那条提问收到了非常精彩的回复！其中既有启发、也有很多我们自己也感同身受的痛点，还有不少非常、非常好的建议。而且这不只限于“很小的新功能”，例如：
+这个问题的回复令人惊叹！充满了灵感，也让我们看到了同样困扰我们的东西，还有一些非常非常好的建议。这不仅仅是关于新的小功能，例如可能包括：
 
-- 我希望 Home Assistant 能提供一些系统级传感器，比如：自动化总数、当前小时处理过的触发器数量、集成总数、实体总数、事件触发数量。
-- 我希望在首次安装时就能在前端上传备份。
-- 你是否也被某些日志困扰，总要手动刷新和滚动才能看到最新内容？
-- 你是否有很多做同类事情的模板实体，希望 Home Assistant 能自动处理这类场景？
-- 你是否总要靠变通方案才能实现想要的自动化，并希望 Home Assistant 能提供更好的触发器或条件？
+- 我希望看到一些 Home Assistant 传感器，显示诸如：自动化总数、本小时处理的触发器数量、集成总数、实体数量、触发的事件数量。
+- 我希望能够在首次安装时通过前端上传备份。
+- 也许你被某些日志困扰，需要刷新并滚动才能看到更新？
+- 你有很多做同样事情的模板实体，也许可以由 Home Assistant 自动处理。
+- 总是需要用变通方法才能按你喜欢的方式自动化某些事情，真心希望 Home Assistant 能为此提供更好的触发器/条件？
 
-这些就是我们希望在这个月收集和分享的内容。
+这些正是我们要寻找的东西，也是这个月我们应该分享的东西。
 
-我们非常期待大家会带来哪些想法！
-这一定会很有意思！
+我们非常期待大家提出的所有内容！
+这将会很有意思！
 
-**[来论坛一起聊吧！][forum]**
+**[来论坛加入我们吧！][forum]**
 
 <p class='img'>
-<img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='图像 of a person expressing a what the heck moment'></a>
-所以，Home Assistant 在什么场景下最容易让你冒出这句 “What the heck?!”？
+<img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
+那么，Home Assistant 什么时候会让你产生这种"什么鬼？！"的时刻呢？
 </p>
 
 ## 常见问题
 
-- **_“我有很多想提的点！需要都放到一个帖子里吗？”_**
+- **_"我有很多东西！我应该把所有内容都放在一个话题里吗？！"_**
 
-  不用，请创建多个更小、更聚焦的话题。每个话题都可以被投票、跟进和解决。把很多问题堆在同一个帖子里，会让讨论、投票和处理都变得更困难。这个月你可以提交的建议数量没有限制。
+  不，请创建多个较小的话题。每个话题都可以被投票、被采纳并得到解决。把多件事堆在同一个论坛话题里，会让解决、讨论和投票变得困难。这个月对每个人可以建议的数量没有限制。
 
-- **_“所有反馈都会被修复或处理吗？”_**
+- **_"所有报告的内容都会被修复/处理吗？"_**
 
-  这并不能保证。这个活动月的目标，是降低反馈门槛。Home Assistant 依然依赖贡献者来推进修复和改进。不过我们相信，这种方式收集反馈会对即将到来的 [Hacktoberfest][hacktoberfest] 有很大帮助。
+  无法保证一定会这样。这个活动的目标是在一个月内降低报告问题的门槛。Home Assistant 仍然依靠贡献者来处理或改进项目。不过，我们确实认为以这种方式收集反馈，对即将到来的 [Hacktoberfest][hacktoberfest] 会有极大帮助。
 
-- **_“我很希望新增某个集成，好让我能用我的设备。这里适合提吗？”_**
+- **_"我真的很想实现这个新集成，这样我就能使用我的设备了。这里是提这个请求的合适地方吗？"_**
 
-  不适合。这个活动不是用于请求新的设备或服务集成。请改用 [“Feature Requests”][feature-requests] 论坛分类。
+  不，这个活动不是用于请求新的设备或服务集成的。请改用["功能请求"][feature-requests]论坛分类。
 
-- **_“我发现了一个 Bug，而且我习惯用 GitHub。现在应该去哪里提？”_**
+- **_"我发现了一个 bug，而且我很熟悉 GitHub。现在我该在哪里报告我的问题？"_**
 
-  如果你熟悉 GitHub，请直接在 GitHub 上[提交 issue 报告][github-issues]。
+  如果你能熟练使用 GitHub，那么请尽管[在 GitHub 上提交 issue 报告][github-issues]。
 
 [rorwtf]: https://weblog.rubyonrails.org/2020/5/7/A-May-of-WTFs/
 [forum]: https://community.home-assistant.io/c/what-the-heck/52
-[github-issues]: https://github.com/home-assistant/核心/issues
+[github-issues]: https://github.com/home-assistant/core/issues
 [feature-requests]: https://community.home-assistant.io/c/feature-requests/13
 [hacktoberfest]: https://hacktoberfest.digitalocean.com

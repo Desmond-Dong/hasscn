@@ -1,159 +1,153 @@
 ---
 title: Tailscale
-description: 'The Tailscale integration connects to the Tailscale(https://www.tailscale.com) API to monitor devices in your Tailscale network (Tailnet). Use this。'
-ha_category:
-  - Binary sensor
-  - Network
-  - Sensor
 ha_release: 2021.12
+ha_domain: tailscale
+ha_integration_type: hub
+ha_category:
+  - Routers & network
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@frenck'
-ha_domain: tailscale
+  - @frenck
 ha_platforms:
   - binary_sensor
   - diagnostics
   - sensor
-ha_integration_type: hub
+description: 有关如何在 Home Assistant 中集成 Tailscale 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Tailscale
 
-The **Tailscale** integration connects to the [Tailscale](https://www.tailscale.com) API to monitor devices in your Tailscale network (Tailnet). Use this integration to create automations based on device connectivity, track usage patterns, or receive notifications when devices go online or offline.
+**Tailscale** 集成 集成可从 Home Assistant 监控您的 [Tailscale](https://www.tailscale.com) 网络（Tailnet）中的设备。Tailscale 是一项 VPN 服务，它使用 WireGuard 在您的设备之间创建安全连接。
 
-Tailscale is a VPN service that creates secure point-to-point connections between your devices using WireGuard technology. This integration monitors your Tailnet but doesn't provide VPN connectivity itself.
+对于 Tailnet 中的每台设备，该集成会显示诸如设备最后在线时间、其 Tailscale IP 地址、密钥到期时间以及是否有客户端更新可用等详细信息。您可以用它来关注您的网络状况，或在设备需要关注时（例如需要更新或密钥即将到期）收到通知。
 
 :::important
-This integration monitors your Tailscale network but **does not provide VPN access** to Home Assistant.
+此集成仅监控您的 Tailscale 网络。它不会使 Home Assistant 本身可以通过 Tailscale 访问。
 
-To access Home Assistant remotely via Tailscale:
-1. Install Tailscale directly on your Home Assistant device
-2. Follow the [Tailscale installation guide](https://tailscale.com/kb/)
-3. Configure port forwarding or use Tailscale's subnet routes if needed
-
-:::
-## Prerequisites
-
-**Required information:**
-
-1. **API Access Token**: Create one in the [Tailscale Admin Panel](https://login.tailscale.com/admin/settings/keys)
-   - Navigate to **Settings** > **Keys**
-   - Click **Generate access token**
-   - Select appropriate expiration and permissions
-
-2. **Tailnet Name**: Found in the top-left corner of the [Admin Panel](https://login.tailscale.com/admin/machines)
-   - Usually in the format: `user@domain.com` or `organization-name`
-   - Also visible in the URL when browsing your admin panel
-
-
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+要通过 Tailscale 远程访问 Home Assistant，请按照 [Tailscale 安装指南](https://tailscale.com/blog/remotely-access-home-assistant) 在您的 Home Assistant 设备上安装 Tailscale。
 :::
 
+## 前提条件
+
+要设置此集成，您需要 Tailnet 名称以及来自 [Tailscale 管理控制台](https://login.tailscale.com/admin) 的 OAuth 客户端：
+
+- **Tailnet 名称**：您的 Tailscale 网络的名称。您可以在管理控制台的左上角、Tailscale 标志旁边找到它。它通常是一个电子邮件地址或组织名称。
+- **OAuth 客户端**：在管理控制台中打开 [**Trust credentials** 页面](https://console.tailscale.com/admin/settings/trust-credentials)，然后选择 **Credential** > **OAuth**。为其授予 **Devices** > **Core** > **Read** 权限范围，选择 **Generate credential**，然后复制客户端 ID 和客户端密钥。客户端密钥只显示一次。OAuth 客户端不会过期，因此您无需定期更换它们。
+
+## 配置
+
+要将 Tailscale hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tailscale)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tailscale) 按钮。
+
+- 搜索 **Tailscale** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Tailnet`**：您的 Tailnet 的名称，例如电子邮件地址或组织名称。
+- **`OAuth client ID`**：您的 Tailscale OAuth 客户端的客户端 ID。
+- **`OAuth client secret`**：您的 Tailscale OAuth 客户端的客户端密钥。
+
+## 支持的功能
+
+该集成会为 Tailnet 中的每台设备在 Home Assistant 中创建一个设备，并带有以下实体。
+
+### 传感器
+
+- **Last seen**：设备最后在您的 Tailnet 上在线的日期和时间。
+- **IP address**：设备的 Tailscale IP 地址。
+- **Expires**：设备密钥到期的日期和时间。
+
+### 二进制传感器
+
+- **Client**：该设备是否有 Tailscale 客户端更新可用。
+- **Connected to control**：设备最近是否连接到 Tailscale 的协调服务器（控制平面）。
+- **Key expiry disabled**：该设备是否已关闭密钥到期功能，即其密钥不会过期。
+- **Supports IPv6**：设备的客户端是否支持 IPv6。
+- **Supports UDP**：设备的客户端是否支持 UDP。
+- **Supports UPnP**：设备的客户端是否支持 UPnP。
+- **Supports NAT-PMP**：设备的客户端是否支持 NAT-PMP。
+- **Supports PCP**：设备的客户端是否支持 PCP。
+
+## 示例
+
+### 当 Tailscale 客户端更新可用时发送通知
+
+当您的某台设备有更新可用时发送通知，以便您保持 Tailscale 客户端为最新版本：
+
 ```yaml
-API Key:
-  description: "Your Tailscale API access token from the Admin Panel."
-Tailnet:
-  description: "Your Tailnet name (organization name or email address)."
+alias: "Tailscale update available"
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.work_laptop_client
+    to: "on"
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      title: "Tailscale"
+      message: "A Tailscale client update is available for the work laptop."
 ```
 
-## Supported functionality
+## 数据更新
 
-### Sensors
+该集成每分钟通过 轮询 Tailscale API 获取最新的设备和网络信息。
 
-The integration provides sensors for monitoring your Tailscale network:
+## 已知限制
 
-#### Device information sensors
+- 该集成是只读的。您无法从 Home Assistant 更改设备或您的 Tailnet。
+- **Connected to control** 二进制传感器表示最近的控制平面连接情况，而 **Last seen** 传感器表示最近在线情况。两者都不能保证点对点的可达性或流量。
 
-- **Device count**: Total number of devices in your Tailnet
-- **Connected devices**: Number of currently online devices  
-- **Disconnected devices**: Number of currently offline devices
+## 故障排除
 
-#### Per-device sensors
+### 集成连接失败
 
-For each device in your Tailnet:
+如果设置因连接或身份验证错误而失败：
 
-- **Connection status**: Whether the device is online or offline
-- **Last seen**: Timestamp when the device was last active
-- **Operating system**: Device OS (Windows, macOS, Linux, iOS, Android)
-- **Tailscale version**: Version of Tailscale client running
-- **IP addresses**: Both Tailscale IP and external IP
-- **Location**: Approximate geographic location (if available)
+1. 确保正确复制了 OAuth 客户端 ID 和密钥，没有多余的空格。
+2. 检查 OAuth 客户端是否具有 **Devices** > **Core** > **Read** 权限范围。没有它，Tailscale 会拒绝该请求。
+3. 确认 Tailnet 名称与管理控制台左上角显示的名称一致。
+4. 确保您的 Home Assistant 实例可以访问互联网。
 
-### Binary sensors
+### 更新后 Home Assistant 要求您重新进行身份验证
 
-The integration creates binary sensors for:
+该集成使用 OAuth 客户端连接到 Tailscale。如果您是使用 Tailscale API 访问令牌设置的，Home Assistant 会要求您重新进行身份验证。
 
-#### Network status
+按照[前提条件](#prerequisites)中的说明创建一个 OAuth 客户端，并输入其客户端 ID 和客户端密钥。您只需执行一次此操作，因为 OAuth 客户端不会过期。
 
-- **Tailnet health**: Overall network connectivity status
-- **Device reachability**: Per-device online/offline status
+## 移除集成
 
-#### Security monitoring
+此集成遵循标准的集成移除流程，无需额外步骤。
 
-- **Key expiration warnings**: Alerts when auth keys are approaching expiration
-- **Unauthorized access**: Notifications for new device connections (if configured)
+### 从 Home Assistant 中移除集成实例
 
-## Examples
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-### Automated backups based on device availability
-
-Start backups when specific devices are online:
-
-```yaml
-automation:
-  - alias: "Start backup when work laptop connects"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.work_laptop_tailscale
-        from: "off"
-        to: "on"
-    conditions:
-      - condition: time
-        after: "18:00:00"  # Only after work hours
-        before: "23:00:00"
-    actions:
-      - action: script.start_network_backup
-      - action: notify.admin
-        data:
-          message: "Starting automated backup - work laptop detected"
-```
-
-
-## Data updates
-
-The Tailscale integration polls the Tailscale API every minute to check device status and network information.
-
-## Troubleshooting
-
-### Integration fails to connect
-
-#### Symptom: "Unable to connect to Tailscale API" error
-
-**Solutions:**
-
-1. **Verify API key**:
-  
-   - Ensure the key is copied correctly (no extra spaces)
-   - Check key hasn't expired in the Tailscale admin panel
-   - Verify key has appropriate permissions
-
-2. **Network connectivity**:
-   - Ensure Home Assistant can reach Tailscale's API servers
-   - Check firewall rules if running in restricted environments
-
-## Removing the integration
-
-This integration follows standard integration removal.
-
-### To remove an integration instance from Home Assistant
-
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
-
-After removal:
-
-1. Your Tailscale API key remains active
-2. Consider revoking the key in the Tailscale admin panel if no longer needed
-3. Your Tailscale network and devices continue operating normally
+移除集成不会撤销您的 Tailscale 凭据。如果您不再需要该 OAuth 客户端，请在 Tailscale 管理控制台中打开 [**Trust credentials** 页面](https://console.tailscale.com/admin/settings/trust-credentials)，并在其旁边选择 **Revoke**。如果您之前在此集成中使用了 API 访问令牌，并且不再需要它，请在 [**Keys** 页面](https://console.tailscale.com/admin/settings/keys) 的 **API access tokens** 部分中撤销该令牌。迁移到 OAuth 不会撤销旧版 API 访问令牌。

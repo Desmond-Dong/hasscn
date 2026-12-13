@@ -1,21 +1,19 @@
 ---
-title: Alarms, Sonos and iTunes now supported
-description: Home Assistant 0.7.3 has been released with support for Sonos, iTunes
-  and improved .
+title: 警报、Sonos 和 iTunes 现已支持
+description: Home Assistant 0.7.3 已发布，新增对 Sonos、iTunes 的支持以及改进的 。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Alarms, Sonos and iTunes now supported
 
-这次就像有人把一整罐硬核开发者倒进了我们的 [chat channel](https://discord.gg/c5DvZ4e)，于是讨论和贡献都迎来了大爆发。0.7.3 版本亮点包括：Sonos、iTunes、报警组件，以及自动化升级。
+就好像有人打开了一罐全是靠谱开发者的罐头，然后倒在了我们的[聊天频道](https://discord.gg/home-assistant)上，因为那里爆发了精彩的对话和扎实的贡献。0.7.3 版本的重点包括：Sonos、iTunes、警报（Alarm）组件以及自动化升级。
 
-更详细的发布说明请查看 [GitHub](https://github.com/home-assistant/home-assistant/releases/tag/0.7.3)。
+更详细的发布说明请见 [GitHub](https://github.com/home-assistant/home-assistant/releases/tag/0.7.3)。
 
-_迁移说明：`scheduler` 组件已移除，改为使用 `automation` 组件。_
+_迁移说明：`scheduler` 组件已被移除，由 `automation` 组件取代。_
 
-__Sonos 支持__
-<img src='/home-assistant/images/supported_brands/sonos.png' style='border:none; box-shadow: none; float: right;' height='50' /> Sonos 支持由 [@rhooper](https://github.com/rhooper) 和 [@SEJeff](https://github.com/SEJeff) 添加。Home Assistant 现在可以自动发现你网络中的 Sonos 设备并完成设置。你可以控制 Sonos 播放内容并调整音量。
+__Sonos__
+<img src='/home-assistant/images/supported_brands/sonos.png' style='border:none; box-shadow: none; float: right;' height='50' /> Sonos 支持由 [@rhooper](https://github.com/rhooper) 和 [@SEJeff](https://github.com/SEJeff) 添加。Home Assistant 现在能够自动检测你网络中的 Sonos 设备并为你完成设置。它允许你控制 Sonos 上正在播放的音乐并调节音量。
 
-__iTunes 与 AirPlay 音箱__
-<img src='/home-assistant/images/supported_brands/itunes.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@maddox](https://github.com/maddox) 贡献了对 iTunes 和 AirPlay 音箱的控制支持。要使用此功能，你需要在 Mac 上运行 [itunes-api](https://github.com/maddox/itunes-api) 作为中间层。
+__iTunes 和 AirPlay 扬声器__
+<img src='/home-assistant/images/supported_brands/itunes.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@maddox](https://github.com/maddox) 贡献了对控制 iTunes 和 AirPlay 扬声器的支持。要使其正常工作，你需要在你的 Mac 上运行 [itunes-api](https://github.com/maddox/itunes-api) 作为中间件。
 
 ```yaml
 # Example configuration.yaml entry
@@ -29,7 +27,7 @@ media_player:
 <!--more-->
 
 __自动化__
-自动化在这个版本里得到了大量改进。它现在支持条件、多个触发器，以及新的触发器类型。想快速上手，最好的方式是查看新的 [自动化入门](/home-assistant/getting-started/automation/) 页面。
+自动化功能得到了大量改进。它现在支持条件、多个触发器以及新类型的触发器。上手使用的最佳方式是前往新的[自动化入门](/home-assistant/getting-started/automation/)页面。
 
 ```yaml
 # Example of entry in configuration.yaml
@@ -55,5 +53,5 @@ automation:
       entity_id: group.living_room
 ```
 
-__Verisure 报警__
-<img src='/home-assistant/images/supported_brands/verisure.png' style='border:none; box-shadow: none; float: right;' height='50' /> 感谢 [@persandstrom](https://github.com/persandstrom) 的支持，我们现在可以在 Home Assistant 中对 Verisure 报警进行布防和撤防。
+__Verisure 警报__
+<img src='/home-assistant/images/supported_brands/verisure.png' style='border:none; box-shadow: none; float: right;' height='50' /> 得益于 [@persandstrom](https://github.com/persandstrom) 添加的支持，我们现在支持在 Home Assistant 中布防和撤防你的 Verisure 警报。

@@ -1,15 +1,16 @@
 ---
 title: 移除 Mazda Connected Services 集成
-description: '2023 年 10 月 11 日，我们获悉，一位开源贡献者收到了来自 Mazda North American Operations（Mazda）的一封停止并终止函，内容涉及他用于连接 Mazda 服务的库。Home Assistant 的 Mazda Connected Services 集成使用了这个库。'
+description: 该集成为何在 2023.10.2 版本中从 Home Assistant 移除。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
+
 # 移除 Mazda Connected Services 集成
 
-2023 年 10 月 11 日，我们获悉，一位开源贡献者收到了来自 Mazda North American Operations（Mazda）的一封停止并终止函，内容涉及他用于连接 Mazda 服务的库。Home Assistant 的 Mazda Connected Services 集成使用了这个库，而该集成同样由他维护。Mazda 还向 GitHub 发送了一份 [DMCA 通知](https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md)，要求删除所有代码及其派生仓库。
+2023 年 10 月 11 日，我们获悉一位开源贡献者收到来自马自达北美运营公司（Mazda）的停止侵权函，涉及他编写的用于连接马自达服务的程序库。该程序库被 Home Assistant 集成 Mazda Connected Services 所使用，该集成同样由他维护。一封 [DMCA 通知](https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md)已被发送至 GitHub，要求移除所有代码及分叉的仓库。
 
-这位贡献者已遵从停止并终止函的要求。该库现已不可用，而 Mazda Connected Services 集成也已在 2023 年 10 月 12 日发布的 Home Assistant 2023.10.2 补丁版本中被移除。
+该贡献者已遵守停止侵权函的要求。该程序库已不再可用，Mazda Connected Services 集成也已在 2023 年 10 月 12 日发布的 Home Assistant 2023.10.2 补丁版本中从 Home Assistant 移除。
 
-Home Assistant 对 Mazda 采取这样的立场感到失望。我们也很遗憾，Mazda 的第一反应不是联系我方和维护者，而是直接发送停止并终止函。
+Home Assistant 对马自达决定采取这一立场感到失望。同样令我们难过的是，马自达的第一反应不是联系我们和维护者，而是直接发送停止侵权函。
 
-我们邀请 Mazda 就此话题与我们交流。我们非常希望就 Home Assistant 集成能为他们及其客户带来的潜力，展开一次开放且建设性的讨论。我们真诚地相信，在让车主探索其自身数据潜力这件事上，我们与 Mazda 之间存在共同点。
+我们邀请马自达就此事与我们交流。我们非常乐意就 Home Assistant 集成为马自达及其客户带来的潜力展开开放且富有建设性的讨论。我们真诚地相信，在让马自达车主探索自己数据的可能性方面，我们与马自达之间存在共同点。
 
-毕竟，其他汽车制造商已经看到了这种潜力。例如，Tesla 最近发布了[官方 API 文档](https://developer.tesla.com/docs/fleet-api)，以支持第三方应用。大众集团旗下的 Audi 品牌也已[在其汽车中推出应用商店](https://cariad.technology/de/en/news/stories/launch-application-store-for-volkswagen-group.html)，其中就包含 Home Assistant 应用。我们也希望 Mazda 能看到这种潜力。
+毕竟，其他汽车制造商确实看到了这种潜力。例如，Tesla 最近发布了[官方 API 文档](https://developer.tesla.com/docs/fleet-api)以支持第三方应用。大众集团旗下的奥迪品牌已[在其车内推出了应用商店](https://cariad.technology/de/en/news/stories/launch-application-store-for-volkswagen-group.html)，其中包含 Home Assistant 应用。我们希望马自达也能看到这种潜力。

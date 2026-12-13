@@ -1,17 +1,51 @@
 ---
-title: Home Assistant 自动化
-description: 'Home Assistant 包含您家中设备和实体的各种信息。您可以在仪表盘中查看这些信息，也可以用它们来触发自动化。这正是自动化最有趣的地方。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 自动化 Home Assistant
+description: 让您的家通过自动化自动做出反应。在自动化编辑器中创建自动化，无需编写代码，并了解自动化的工作原理、如何测试以及如何修复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Home Assistant 自动化
 
-Home Assistant 包含您家中设备和实体的各种信息。您可以在仪表盘中查看这些信息，也可以用它们来触发自动化。这正是自动化最有趣的地方。
+# 自动化 Home Assistant
 
-Home Assistant 中的自动化可让您对发生的事情自动作出响应。您可以在日落时打开灯光，或者在接到电话时暂停音乐。
+自动化可以让您的家在发生某些事情时自动做出反应，例如在日落时开灯，或在您接到电话时暂停音乐。您可以在自动化编辑器中，通过选择您的设备和实体来创建自动化。无需编写代码。
 
-如果您刚开始接触自动化，我们建议先从自动化蓝图开始。它们是由社区制作的现成自动化，您只需完成配置即可使用。
+## 入门
 
-### [了解自动化蓝图 &raquo;](/home-assistant/docs/automation/using_blueprints/)
+- 要逐步创建您的第一个自动化，请按照教程[创建您的第一个自动化](/home-assistant/getting-started/automation/)操作。
+- 要了解自动化的组成部分，请参阅[理解自动化](/home-assistant/docs/automation/basics/)。
+- 要使用他人已经制作好的自动化，请参阅[使用自动化蓝图](/home-assistant/docs/automation/using_blueprints/)。
 
-当您已经熟悉蓝图并想继续深入时，就可以进入下一步了。不过，在开始创建自动化之前，建议先了解自动化基础知识。
+## 了解更多
 
-### [了解自动化基础知识 &raquo;](/home-assistant/docs/automation/basics/)
+- [自动化如何对变化做出反应](/home-assistant/docs/automation/how-automations-react-to-changes/)：为什么自动化是在某事发生时启动，而不是在某事为真时启动。
+- [使用哪种工具](/home-assistant/docs/automation/which-tool-to-use/)：何时使用自动化、脚本、场景、蓝图或辅助元素。
+
+## 自动化中可以使用的内容
+
+要查询自动化中可以使用的内容，请使用以下参考：
+
+- [所有触发器](/home-assistant/triggers/)：每个触发器，按集成分组。
+- [所有条件](/home-assistant/conditions/)：每个条件，按集成分组。
+- [所有动作](/home-assistant/actions/)：每个动作，按集成分组。
+- [所有构建块](/home-assistant/building-blocks/)：控制动作流程的步骤，例如等待、选择和重复。
+- [目标](/home-assistant/docs/automation/targets/)：当您选择区域、楼层、标签或设备时，触发器、条件或动作所涵盖的实体。
+- [模板中的触发器数据](/home-assistant/docs/automation/trigger-data/)：每个触发器传递给模板的数据。
+
+## 设置自动化
+
+要创建和调整您的自动化，请参阅以下页面：
+
+- [自动化编辑器](/home-assistant/docs/automation/editor/)：如何创建和编辑自动化。
+- [自动化模式](/home-assistant/docs/automation/modes/)：当自动化仍在运行时再次启动会发生什么。
+- [YAML 中的自动化](/home-assistant/docs/automation/yaml/)：完整的 YAML 结构，以及仅在 YAML 中可用的选项。
+
+## 脚本、场景和蓝图
+
+自动化通常与脚本、场景和蓝图配合使用：
+
+- [脚本](/home-assistant/docs/script/)：保存的步骤列表，在您启动时运行，例如从自动化或仪表盘启动。
+- [场景](/home-assistant/docs/scene/)：一步将一组设备设置为保存的状态。
+- [蓝图](/home-assistant/docs/blueprint/)：现成的自动化和脚本，您可以安装并根据自己的家庭进行调整。
+
+## 出现问题时
+
+- [测试自动化](/home-assistant/docs/automation/testing/)：运行自动化或单个步骤，并查看其追踪信息。
+- [自动化故障排除](/home-assistant/docs/automation/troubleshooting/)：按症状查找常见问题的原因。

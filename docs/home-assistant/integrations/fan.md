@@ -1,222 +1,105 @@
 ---
 title: Fan
-description: 'Fan 集成允许您控制和监控风扇设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Fan
 ha_release: 0.27
-ha_quality_scale: internal
 ha_domain: fan
-ha_codeowners:
-  - '@home-assistant/core'
 ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 在 Home Assistant 中设置风扇设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Fan
 
-**Fan** 集成允许您控制和监控风扇设备。
-
-:::note Building block integration
-This fan is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this fan building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the fan building block offers.
-:::
-
-## 风扇实体的状态
-
-风扇实体的状态可以是 **开** 或 **关**。
-
-此外，实体可以具有以下状态：
-
-- **不可用**：实体当前不可用。
-- **未知**：状态尚未知。
-
-## 操作
-
-### 风扇控制操作
-
-可用操作：
-`fan.set_percentage`、`fan.set_preset_mode`、`fan.set_direction`、`fan.oscillate`、`fan.turn_on`、`fan.turn_off`、`fan.toggle`、`fan.increase_speed`、`fan.decrease_speed`
+**风扇**（Fan）集成 允许您控制和监测风扇设备。
 
 :::note
-并非所有风扇操作都可能适用于您的平台。您可以在 [**设置** > **开发者工具** > **操作**](https://my.home-assistant.io/redirect/developer_services/) 下检查您的风扇有哪些可用操作。
+**构建块集成**
 
+此 fan 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
 
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 fan 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 fan 构建块所提供的功能。
 :::
-### 操作：设置百分比
 
-`fan.set_percentage` 操作允许您为风扇设备设置速度百分比。
+## 风扇状态
 
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `percentage` | 否 | 百分比速度设置
+风扇实体（entity）可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化（automation），请使用存储的状态。
 
-#### 自动化示例
+- **开启**（`on`）：风扇已打开。
+- **关闭**（`off`）：风扇已关闭。
+
+此外，该实体还可能具有以下状态：
+
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
+
+## 支持的功能
+
+**风扇**集成为风扇实体提供了以下常见功能：
+
+- 打开和关闭风扇。
+- 以百分比设置风速。
+- 设置预设模式。
+- 打开或关闭摆动。
+- 更改旋转方向。
+- 按档位增加或降低风速。
+
+并非每个风扇都支持所有操作。特定风扇可用的操作取决于该设备所暴露的功能。
+
+## 触发器列表
+
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
+
+## 条件列表
+
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 风扇自动化示例
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：就寝时打开卧室风扇
+
+在您通常就寝的时间自动打开卧室风扇。
 
 ```yaml
 automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: fan.set_percentage
-      target:
-        entity_id: fan.kitchen
-      data:
-        percentage: 33
+  - alias: "Turn on bedroom fan at bedtime"
+    triggers:
+      - trigger: time
+        at: "22:00:00"
+    actions:
+      - action: fan.turn_on
+        target:
+          entity_id: fan.bedroom
 ```
 
-### 操作：设置预设模式
+### 自动化：浴室风扇未关闭时通知
 
-`fan.set_preset_mode` 操作允许您为风扇设备设置预设模式。可用的预设模式由向 Home Assistant 提供风扇实体的集成定义。例如，ESPHome [Speed Fan](https://esphome.io/components/fan/speed/) 组件默认提供三种可用预设：`Low`、`Medium` 和 `High`。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `preset_mode` | 否 | 预设模式
-
-#### 自动化示例
+如果浴室风扇已运行一段时间，在房间无人后发送提醒以将其关闭。
 
 ```yaml
 automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: fan.set_preset_mode
-      target:
-        entity_id: fan.kitchen
-      data:
-        preset_mode: auto
-```
-
-### 操作：设置方向
-
-`fan.set_direction` 操作允许您设置风扇设备的旋转方向。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `direction` | 否 | 旋转方向。`forward` 或 `reverse`
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: fan.set_direction
-      target:
-        entity_id: fan.kitchen
-      data:
-        direction: forward
-```
-
-### 操作：摆动
-
-`fan.oscillate` 操作允许您设置风扇设备的摆动。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `oscillating` | 否 | 开启/关闭摆动的标志。`True` 或 `False`。
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: fan.oscillate
-      target:
-        entity_id: fan.kitchen
-      data:
-        oscillating: True
-```
-
-### 操作：打开
-
-`fan.turn_on` 操作允许您打开风扇设备。这仅在风扇设备支持关闭时才支持。请参阅 `fan.turn_off` 下的类似示例。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `percentage` | 是 | 百分比速度设置
-| `preset_mode` | 是 | 预设模式
-
-### 操作：关闭
-
-`fan.turn_off` 操作允许您关闭风扇设备。这仅在风扇设备支持打开时才支持。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "07:15:00"
-  actions:
-    - action: fan.turn_off
-      target:
-        entity_id: fan.kitchen
-      data:
-        speed: low
-```
-
-### 操作 `fan.increase_speed`
-
-增加风扇设备的速度。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `percentage_step` | 是 | 按百分比增加速度。应在 0..100 之间。
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-  - trigger: device
-    device_id: 097cd9f706a86e9163acb64ba7d630da
-    domain: lutron_caseta
-    type: press
-    subtype: raise
-  actions:
-  - action: fan.increase_speed
-    target:
-      entity_id: fan.dining_room_fan_by_front_door
-```
-
-### 操作 `fan.decrease_speed`
-
-降低风扇设备的速度。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 定义要控制的风扇设备实体 ID 的字符串或字符串列表。要定位所有风扇设备，请使用 `all`。
-| `percentage_step` | 是 | 按百分比降低速度。应在 0..100 之间。
-
-#### 自动化示例
-
-```yaml
-automation:
-  triggers:
-  - trigger: device
-    device_id: 097cd9f706a86e9163acb64ba7d630da
-    domain: lutron_caseta
-    type: press
-    subtype: lower
-  actions:
-  - action: fan.decrease_speed
-    target:
-      entity_id: fan.dining_room_fan_by_front_door
+  - alias: "Bathroom fan reminder"
+    triggers:
+      - trigger: fan.turned_on
+        target:
+          entity_id: fan.bathroom
+        options:
+          behavior: each
+          for: "00:20:00"
+    actions:
+      - action: notify.send_message
+        target:
+          entity_id: notify.my_device
+        data:
+          message: "The bathroom fan has been on for 20 minutes."
 ```

@@ -1,58 +1,63 @@
 ---
 title: Downloader
-description: 'Downloader 集成提供了一个用于下载文件的操作。如果下载目录不存在，集成会报错并停止设置。该目录必须对运行 Home Assistant 的用户可写。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Downloading
 ha_release: pre 0.7
-ha_quality_scale: internal
 ha_domain: downloader
-ha_codeowners:
-  - '@erwindouna'
 ha_integration_type: service
+ha_category:
+  - Web & data connectors
+ha_quality_scale: internal
 ha_config_flow: true
+ha_codeowners:
+  - @erwindouna
+description: 有关如何在 Home Assistant 中设置下载器集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Downloader
 
-**Downloader** 集成提供了一个用于下载文件的操作。如果下载目录不存在，集成会报错并停止设置。该目录必须对运行 Home Assistant 的用户可写。
+**Downloader** 集成 提供了一个用于下载文件的动作。当下载目录不存在时，它会报错并停止自身设置。该目录需要对运行 Home Assistant 的用户可写。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Downloader service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-如果路径不是绝对路径，则会假定它相对于 Home Assistant 配置目录，比如 `/config/downloads`。因此，如果您有一个名为 `/config/my_download_folder` 的文件夹，当系统提示您 **Select a location to get to store downloads** 时，请输入 `my_download_folder`。Home Assistant 会检查该目录是否存在。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=downloader)
 
-### 使用操作
+<details>
+<summary>手动配置步骤</summary>
 
-前往 **Developer tools**，然后进入 **Actions**，从可用操作列表中选择 `downloader.download_file`。按照以下示例填写 `data` 字段，然后选择 **Perform action**。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-```json
-{"url":"http://domain.tld/path/to/file"}
-```
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-这将从给定的 URL 下载文件。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=downloader) 按钮。
 
-| 数据属性 | 可选 | 说明 |
-| -------- | ---- | ---- |
-| `url` | 否 | 要下载文件的 URL。 |
-| `subdir` | 是 | 下载到 **download_dir** 的子目录中。 |
-| `filename` | 是 | 指定文件名。 |
-| `overwrite` | 是 | 是否覆盖文件，默认为 `false`。 |
-| `headers` | 是 | 要添加到请求中的自定义 HTTP 请求头字典。 |
+- 搜索 **Downloader** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+如果路径不是绝对路径，则假定其相对于 Home Assistant 配置目录（例如 `/config/downloads`）。因此，如果你有一个名为 `/config/my_download_folder` 的文件夹，当提示 **选择要存储下载内容的位置** 时，请输入 `my_download_folder`。Home Assistant 会检查该目录是否存在。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ### 下载状态事件
 
-当下载成功完成时，Home Assistant 会向事件总线发出 `downloader_download_completed` 事件，您可以基于它编写自动化。
-如果下载失败，则会发出 `downloader_download_failed` 事件，表示下载未成功完成。
+当下载成功完成时，Home Assistant 会向事件总线发出一个 `downloader_download_completed` 事件，你可以基于它编写自动化。
+如果下载失败，则会发出另一个事件 `downloader_download_failed`，以表示下载未能成功完成。
 
-事件还会附带以下有效负载参数：
+除了事件之外，还可以使用以下负载参数：
 
-| 参数 | 说明 |
-| --------- | ---- |
-| `url` | 发起请求的 `url`。 |
-| `filename` | 正在下载文件的 `name`。 |
+| 参数 | 描述                                                                                                                                                                                                                                                    |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `url`  | 所请求的 `url`。|
+| `filename`    | 正在下载的文件的 `name`。|
 
-#### 自动化示例：
+#### 示例自动化：
 
 ```yaml
 - alias: "Download Failed Notification"
@@ -62,6 +67,6 @@ ha_config_flow: true
   actions:
     - action: persistent_notification.create
       data:
-        message: "{{trigger.event.data.filename}} download failed"
+        message: "{{ trigger.event.data.filename }} download failed"
         title: "Download Failed"
  ```

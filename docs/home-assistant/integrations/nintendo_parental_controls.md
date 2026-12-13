@@ -1,140 +1,144 @@
 ---
 title: Nintendo Switch parental controls
-description: "Nintendo Switch 家长控制集成允许您通过 Nintendo Switch 家长控制服务监控和控制儿童的屏幕时间。"
-
 ha_release: 2025.11
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@pantherale0'
 ha_domain: nintendo_parental_controls
 ha_integration_type: service
+ha_category:
+  - Gaming
+ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @pantherale0
 ha_platforms:
   - number
   - select
   - sensor
   - switch
   - time
-ha_category: []
-ha_quality_scale: bronze
-ha_config_flow: true
+description: Nintendo Switch Parental Controls 集成允许您通过 Nintendo Switch Parental Controls 服务监控和控制孩子的屏幕使用时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Nintendo Switch parental controls
 
-The **Nintendo Switch Parental Controls** integration integrates with the Nintendo Switch Parental Controls service, allowing parents to monitor and control screentime for their children.
+**Nintendo Switch Parental Controls** 集成 与 Nintendo Switch Parental Controls 服务集成，让家长能够监控和控制孩子的屏幕使用时间。
 
-## Supported devices
+## 支持的设备
 
-此集成支持 Nintendo Switch 家长控制移动应用程序支持的设备。
+Nintendo Switch Parental Controls 移动应用支持的设备均受此集成支持。
 
-## Prerequisites
+## 前提条件
 
-要使用 Nintendo Switch 家长控制集成，您必须访问您的 Nintendo 帐户的身份验证令牌。此过程必须在**未**安装官方 Nintendo Switch 家长控制移动应用程序的设备上执行。集成需要拦截身份验证流程，该流程通常由应用程序自动处理。
+要使用 Nintendo Switch Parental Controls 集成，您必须获取 Nintendo 账户的身份验证令牌。此过程必须在**未安装**官方 Nintendo Switch Parental Controls 移动应用的设备上进行。该集成需要拦截身份验证流程，而这一流程通常由应用自动处理。
 
-您将需要：
-- 您的任天堂帐户凭据。
-- 未安装官方应用程序的电脑或移动设备。
+您需要：
+- 您的 Nintendo 账户凭据。
+- 一台未安装官方应用的电脑或移动设备。
 
-## Configuration
+## 配置
 
- 1. In the Home Assistant UI, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
+ 1. 在 Home Assistant 界面中，前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-2. 选择 **添加集成** 并搜索 **Nintendo Switch 家长控制**。
+ 2. 选择**添加集成**，然后搜索 **Nintendo Switch Parental Controls**。
 
-3. 系统将提示您提供**访问令牌**。选择对话框描述中提供的链接。此链接对于您的设置会话是唯一的。
+ 3. 系统将提示您提供**访问令牌（Access token）**。选择对话框描述中提供的链接。此链接对您的设置会话是唯一的。
 
-4. 将打开一个新的浏览器选项卡。使用您的凭据登录您的任天堂帐户。
+ 4. 将打开一个新的浏览器标签页。使用您的凭据登录 Nintendo 账户。
 
-5. 成功登录后，您将看到**链接外部帐户**屏幕。对于您想要链接的任天堂帐户，右键单击红色按钮**选择此人**，然后选择**复制链接**（或**复制链接地址**/**复制 URL**，具体取决于您的浏览器）。
+ 5. 登录成功后，您将看到**关联外部账户（Linking an External Account）**页面。对于您想要关联的 Nintendo 账户，右键点击红色的**选择此人（Select this person）**按钮，然后选择**复制链接（Copy Link）**（或**复制链接地址（Copy Link Address）** / **复制 URL（Copy URL）**，具体取决于您的浏览器）。
 
-- **重要**：不要直接选择该按钮，因为这可能会重定向您并阻止您获取必要的令牌。
+    - **重要提示**：不要直接点击该按钮，否则会导致页面跳转，使您无法获取所需的令牌。
 
-- 复制的链接的格式应类似于“npf54789befxxxxxxxx://auth#session_token_code={redacted}&state={redacted}&session_state={redacted}”。
+    - 复制的链接格式应类似于 `npf54789befxxxxxxxx://auth#session_token_code={redacted}&state={redacted}&session_state={redacted}`。
 
-6. 关闭任天堂帐户浏览器选项卡。
+ 6. 关闭 Nintendo 账户的浏览器标签页。
 
-7. 将复制的整个链接（完整字符串）粘贴到 Home Assistant 配置对话框中的 **访问令牌** 字段中。
+ 7. 将复制的完整链接（整个字符串）粘贴到 Home Assistant 配置对话框的**访问令牌（Access Token）**字段中。
 
- 8. Select **Submit**.
+ 8. 选择**提交**。
 
-9. 然后配置流程应显示附加选项。
+ 9. 配置流程随后会显示更多选项。
 
-10. 选择“**提交**”以完成设置。
+10. 选择**提交**以完成设置。
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-**Nintendo Switch 家长控制**集成提供以下实体。
+**Nintendo Switch Parental Controls** 集成提供以下实体。
 
-#### Number
+#### 数字（Number）
 
-- **今天的最大放映时间**
-  - **描述**：今天允许的最大屏幕时间，对于无限制的屏幕时间，设置为“-1”。通过将其设置为“0”并打开**挂起软件**开关，您可以“锁定”您的 Nintendo Switch。
+- **今日最长屏幕使用时间（Max screentime today）**
+  - **描述**：今天允许的最大屏幕使用时间，如需不限时，请设置为 `-1`。将其设置为 `0` 并打开**暂停软件（Suspend software）**开关，即可“锁定”您的 Nintendo Switch。
 
-#### 选择
-- **限制模式**
-  - **说明**：控制是否每天应用相同的屏幕时间限制，或者一周中的每一天是否都有自己单独的限制。
+#### 选择（Select）
+- **限制模式（Restriction mode）**
+  - **描述**：控制是每天应用相同的屏幕使用时间限制，还是一周中的每一天都有各自独立的限制。
 
-#### Sensors
+#### 传感器（Sensor）
 
-- **使用的屏幕时间**
-  - **描述**：给定设备当前使用的屏幕时间。
-  - **测量单位**：`分钟`
-  - **设备类别**：`持续时间`
-- **剩余时间**
-  - **描述**：设备剩余的总时间量。
-  - **测量单位**：`分钟`
-  - **设备类别**：`持续时间`
+- **已用屏幕使用时间（Used screen time）**
+  - **描述**：给定设备当前已使用的屏幕使用时间。
+  - **计量单位**：`minutes`
+  - **设备类别**：`duration`
+- **剩余时间（Time remaining）**
+  - **描述**：设备的剩余总时间。
+  - **计量单位**：`minutes`
+  - **设备类别**：`duration`
+- **上次同步（Last synced）**
+  - **描述**：Switch 上次从 Nintendo 应用家长控制设置的时间。在您更改限制、就寝时间或奖励时间后，一旦此传感器的时间超过更改时间，Switch 即已应用新设置。Switch 仅在联网时才会同步。这是一个诊断类传感器。
+  - **设备类别**：`timestamp`
 
-#### 开关
-- **暂停软件**
-  - **说明**：启用在达到就寝时间警报或超过最大屏幕时间时自动暂停正在运行的软件。关闭以允许软件继续运行超过这些限制。
+#### 开关（Switch）
 
-#### Time
+- **暂停软件（Suspend software）**
+  - **描述**：启用后，当到达就寝闹钟时间或超过最大屏幕使用时间时，将自动暂停正在运行的软件。关闭此开关可让软件在这些限制之后继续运行。
 
-- **就寝闹钟**
-  - **描述**：给定设备的设定就寝时间，此时，开关可以“锁定”或在左上角显示警报。
-- **就寝时间结束时间**
-  - **描述**：就寝时间应该结束的时间。设置为 00:00 以禁用。接受 05:00 到 09:00 之间的就寝时间结束时间值。
+#### 时间（Time）
 
-## Actions
+- **就寝闹钟（Bedtime alarm）**
+  - **描述**：为给定设备设置的就寝时间，到达此时间时，Switch 可以“锁定”或在左上角显示提醒。
+- **就寝结束时间（Bedtime end time）**
+  - **描述**：就寝限制应结束的时间。设置为 00:00 可禁用。就寝结束时间接受 05:00 至 09:00 之间的值。
 
-该集成提供以下操作。
+## 动作列表
 
-### Action: Add bonus time
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-`nintendo_parental_controls.add_bonus_time` 操作向指定设备添加额外的奖励屏幕时间，该奖励屏幕时间是在允许的最大屏幕时间之外授予的。
+## 数据更新
 
-- **数据属性**：`config_entry_id`
-  - **描述**：包含授予奖励时间的设备的配置条目的 ID。
-  - **可选**：否
-- **数据属性**：`device_id`
-  - **描述**：授予奖励时间的设备ID。
-  - **可选**：否
-- **数据属性**：`bonus_time`
-  - **描述**：授予的时间量（以分钟为单位）（最少 5 分钟，最多 30 分钟）。
-  - **可选**：否
+该集成每 60 秒轮询一次 Nintendo 的服务器。
 
-## Known limitations
+## 已知限制
 
-该集成目前不提供移动应用程序中的所有功能。未来的更新将对此进行扩展。
+- 该集成目前尚未提供移动应用中的全部功能，后续更新将会扩展。
+- 需要云连接，因为无法与您的 Switch 建立本地连接。
+- 奖励时间的取值范围由 Nintendo 设定，因此无法更改。
+- 更改 PIN 码时，Nintendo 会自动向您发送一封电子邮件。该集成无法禁用此邮件，但邮件中不包含 PIN 码本身。
 
-此外，这种集成依赖于云，无法与您的交换机建立本地连接。
-
-奖励时间的范围由任天堂设定，因此无法更改。
-
-## Troubleshooting
+## 故障排除
 
 ### Home Assistant 中的数据未更新
 
-确保 Switch 可以访问互联网，否则，使用数据将不会发送到任天堂。
+请确保 Switch 可以访问互联网，否则使用数据将不会发送到 Nintendo。
 
-## Removing the integration
+## 移除集成
 
-此集成遵循标准集成删除。
+此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

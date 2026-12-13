@@ -1,23 +1,23 @@
 ---
 title: IntesisHome
-description: 'IntesisHome 集成可让您控制 IntesisHome(https://www.intesishome.com)、Airconwithme(https://airconwithme.com) 和 anywAIR(https://www.fujitsugeneral.com.au/anywair)。'
-ha_category:
-  - Climate
 ha_release: 0.104
-ha_iot_class: Cloud Push
-ha_codeowners:
-  - '@jnimmo'
 ha_domain: intesishome
+ha_category:
+  - Heat pumps & air conditioning
+ha_iot_class: Cloud Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @jnimmo
 ha_platforms:
   - climate
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 如何将 IntesisHome 空调设备集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # IntesisHome
 
-**IntesisHome** 集成可让您控制 [IntesisHome](https://www.intesishome.com)、[Airconwithme](https://airconwithme.com) 和 [anywAIR](https://www.fujitsugeneral.com.au/anywair) 设备。IntesisHome 为包括 Panasonic、Daikin、Fujitsu、Toshiba、LG 等品牌在内的空调提供集成支持。
+**IntesisHome** 集成 可让您控制 [IntesisHome](https://www.intesishome.com)、[Airconwithme](https://airconwithme.com) 和 [anywAIR](https://www.fujitsugeneral.com.au/anywair) 设备。IntesisHome 提供与空调的集成，包括 Panasonic、Daikin、Fujitsu、Toshiba、LG 等。
 
-注意：IntesisHome 产品线与 IntesisBox 是分开的。此平台不支持 IntesisBox 设备（这类设备可通过 WMP 协议在本地控制）。
+注意：IntesisHome 产品是与 IntesisBox 相互独立的产品线。此平台不支持 IntesisBox 设备（这些设备可使用 WMP 协议在本地进行控制）。
 
 ## 配置
 
@@ -32,7 +32,7 @@ climate:
 
 ```yaml
 username:
-  description: "您在 [IntesisHome.com](https://accloud.intesis.com) / [Airconwithme](https://airconwithme.com) 上使用的用户名"
+  description: "您在 [IntesisHome.com](https://accloud.intesis.com) / [Airconwithme](https://airconwithme.com) 的用户名"
   required: true
   type: string
 password:
@@ -46,13 +46,13 @@ device:
   type: string
 ```
 
-此集成会与 IntesisHome API 建立 TCP 连接，以接收温度和状态更新，并发送命令。
-默认情况下，该集成会使用 IntesisHome 网站或应用中的设备友好名称作为名称。
-如果网络连接中断，设备会在 5 分钟后标记为不可用。
+此集成会与 IntesisHome API 建立 TCP 连接，以接收温度和状态更新，并下发命令。
+默认情况下，该集成将使用 IntesisHome 网站或应用程序中的友好设备名称进行命名。
+如果互联网连接中断，设备将在 5 分钟后被标记为不可用。
 
-### 支持的操作
+### 支持的动作
 
-可用操作：
+可用动作：
 
 - `climate.set_temperature`
 - `climate.set_fan_mode`

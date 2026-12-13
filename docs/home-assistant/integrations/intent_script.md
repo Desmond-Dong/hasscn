@@ -1,24 +1,21 @@
 ---
-title: 意图脚本
-description: '意图脚本集成允许你为意图配置操作和响应。任何支持意图的集成都可以触发这些意图，例如 Alexa(/home-assistant/integrations/alexa/)（Amazon Echo）、Dialogflow(/home-assistant/integrations/dialogflow/)（Goog。'
-ha_category:
-  - Intent
-ha_release: '0.50'
-ha_quality_scale: internal
+title: Intent Script
+ha_release: 0.50
 ha_domain: intent_script
-ha_integration_type: integration
+ha_category:
+  - Voice assistants
+ha_quality_scale: internal
 ha_codeowners:
-  - '@arturpragacz'
+  - @arturpragacz
+description: 关于如何设置脚本以响应意图（intent）的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 意图脚本
 
-**意图脚本**集成允许你为意图配置操作和响应。任何支持意图的集成都可以触发这些意图，例如 [Alexa](/home-assistant/integrations/alexa/)（Amazon Echo）、[Dialogflow](/home-assistant/integrations/dialogflow/)（Google Assistant）和 [Snips](/home-assistant/integrations/snips/)。在 Home Assistant 内部，也可以通过[自定义语句](https://www.home-assistant.io/voice_control/custom_sentences_yaml/)触发它们。
+**Intent Script** 集成允许用户配置针对意图的动作和响应。意图可以由任何支持该功能的集成触发。例如 [Alexa](/home-assistant/integrations/alexa/)（Amazon Echo）和 [Dialogflow](/home-assistant/integrations/dialogflow/)（Google Assistant）。在内部，它们也可以由[自定义句子](/home-assistant/voice_control/custom_sentences_yaml/)触发。
 
-如果你将意图脚本与 LLM 一起使用，并且包含参数，请确保在描述中写明这些参数及其类型。
-
+如果您在意图脚本中使用 LLM 并且带有参数，请确保在描述中提及这些参数及其类型。
 
 ```yaml
-# configuration.yaml 配置示例
+# Example configuration.yaml entry
 intent_script:
   GetTemperature:  # Intent type
     description: Return the temperature and notify the user
@@ -30,12 +27,11 @@ intent_script:
         message: Hello from an intent!
 ```
 
-
-在一个意图中，你可以定义以下变量：
+在一个意图中，我们可以定义以下变量：
 
 ```yaml
 intent:
-  description: 意图名称。可以有多个条目。
+  description: 意图的名称。可以有多个条目。
   required: true
   type: map
   keys:
@@ -44,20 +40,20 @@ intent:
       required: false
       type: string
     platforms:
-      description: 该实体支持的域列表。
+      description: 实体支持的域名列表。
       required: false
       type: list
     action:
-      description: 定义在意图触发时要运行的操作。
+      description: 定义要为意图运行的动作。
       required: false
       type: action
     async_action:
-      description: 设置为 True 后，Home Assistant 在返回意图响应前不会等待脚本执行完成。
+      description: 设置为 True 可让 Home Assistant 在返回意图响应之前不等待脚本完成。
       required: false
       default: false
       type: boolean
     mode:
-      description: 运行意图脚本时使用的[脚本模式](https://www.home-assistant.io/integrations/script/#script-modes)。用它来定义该意图是否可以并行运行多次。
+      description: 运行意图脚本所使用的[脚本模式](/home-assistant/docs/script/#script-modes)。使用此选项来定义意图是否可以多次并行运行。
       required: false
       default: single
       type: string
@@ -85,20 +81,19 @@ intent:
       type: map
       keys:
         type:
-          description: 语音类型。
+          description: 语音的类型。
           required: false
           default: plain
           type: string
         text:
-          description: 要说出的文本。
+          description: 要转为语音的文本。
           required: true
           type: template
 ```
 
-## 使用操作响应
+## 使用动作响应
 
-使用 `speech` 模板时，已执行操作返回的数据可通过 `action_response` 变量获取。
-
+当使用 `speech` 模板时，所执行动作返回的数据可以在 `action_response` 变量中使用。
 
 ```yaml
 conversation:
@@ -122,13 +117,6 @@ intent_script:
       text: "{{ action_response['calendar.my_calendar'].events | length }}"   # use the action's response
 ```
 
+## 动作列表
 
-## 操作
-
-可用操作：`reload`。
-
-### 操作：重新加载
-
-`intent_script.reload` 操作会从 YAML 配置中重新加载意图脚本，这是比重启 Home Assistant 更快的替代方案。
-
-此操作不接受任何数据属性。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

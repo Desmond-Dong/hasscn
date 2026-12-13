@@ -8,8 +8,7 @@ description: '脚本是可以在 Home Assistant 中执行的自动化动作序�
 
 ## 脚本组件
 
-- [条件](/home-assistant/docs/scripts/conditions) - 在脚本中使用条件判断
-- [执行动作](/home-assistant/docs/scripts/perform-actions) - 调用服务和执行动作
+- [脚本编写](/home-assistant/docs/script) - 脚本语法、条件与动作的完整说明
 
 ## 脚本功能
 

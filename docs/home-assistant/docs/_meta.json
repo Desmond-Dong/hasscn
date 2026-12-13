@@ -12,10 +12,6 @@
     "link": "/docs/authentication/"
   },
   {
-    "label": "后端",
-    "link": "/docs/backend/"
-  },
-  {
     "label": "蓝图",
     "link": "/docs/blueprint/"
   },
@@ -34,6 +30,10 @@
   {
     "label": "组织",
     "link": "/docs/organizing/"
+  },
+  {
+    "label": "模板",
+    "link": "/docs/templating"
   },
   {
     "label": "场景",

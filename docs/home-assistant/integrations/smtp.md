@@ -1,237 +1,213 @@
 ---
 title: SMTP
-description: 'SMTP 集成可让您将 Home Assistant 的通知发送给电子邮件收件人。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Notifications
-ha_iot_class: Cloud Push
 ha_release: pre 0.7
 ha_domain: smtp
+ha_integration_type: service
+ha_category:
+  - Email, SMS & calls
+ha_iot_class: Cloud Push
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @tr4nt0r
 ha_platforms:
+  - diagnostics
   - notify
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 有关如何向 Home Assistant 添加电子邮件通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # SMTP
 
-**SMTP** 集成可让您将 Home Assistant 的通知发送给电子邮件收件人。
+**SMTP** 集成 允许您将通知从 Home Assistant 发送到电子邮件收件人。
 
-要在您的安装中启用电子邮件通知，请将以下内容添加到 `configuration.yaml` 文件中：
+## 关于 SMTP
 
-```yaml
-# Example configuration.yaml entry
-notify:
-  - name: "NOTIFIER_NAME"
-    platform: smtp
-    sender: "YOUR_SENDER"
-    recipient: "YOUR_RECIPIENT"
-```
+<abbr title="Simple Mail Transfer Protocol">SMTP</abbr> 是一种标准协议，用于在邮件服务器和电子邮件客户端之间发送电子邮件。SMTP 服务器由您的电子邮件服务提供，负责处理外发电子邮件的投递。
 
-请查看您的电子邮件提供商配置或帮助页面，以获取正确的 SMTP 设置。要使配置更改生效，需要重新启动 Home Assistant。
+## 集成的用途
 
-```yaml
-name:
-  description: 设置可选参数 `name` 可创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 操作。
-  required: false
-  type: string
-  default: notify
-sender:
-  description: 发件人的电子邮件地址。
-  required: true
-  type: string
-recipient:
-  description: 通知收件人的默认电子邮件地址。可以是单个收件人地址，也可以是多个收件人的地址列表。<br>这是您默认发送电子邮件通知的目标地址（即未在操作中指定 `target` 时）。如果在操作的 `target` 字段中指定了任何电子邮件地址，将覆盖这里的收件人内容。
-  required: true
-  type: [list, string]
-server:
-  description: 用于发送通知的 SMTP 服务器。
-  required: false
-  type: string
-  default: localhost
-port:
-  description: SMTP 服务器使用的端口。
-  required: false
-  type: integer
-  default: 587
-timeout:
-  description: SMTP 服务器使用的超时时间（秒）。
-  required: false
-  type: integer
-  default: 5
-username:
-  description: SMTP 帐户的用户名。
-  required: false
-  type: string
-password:
-  description: 与给定用户名对应的 SMTP 服务器密码。请确保用双引号将其括起来，例如 `"MY_PASSWORD"`。
-  required: false
-  type: string
-encryption:
-  description: 设置加密模式，可选 `starttls`、`tls` 或 `none`。
-  required: false
-  type: string
-  default: starttls
-sender_name:
-  description: "在电子邮件头中设置自定义的‘发件人名称’（*From*: Custom name <example@mail.com>）。"
-  required: false
-  type: string
-debug:
-  description: 启用调试，例如 `true` 或 `false`。
-  required: false
-  type: boolean
-  default: false
-verify_ssl:
-  description: 是否需要验证服务器的 SSL 证书。
-  required: false
-  type: boolean
-  default: true
-```
+SMTP 集成允许 Home Assistant 通过 SMTP 服务器发送电子邮件通知。您可以在自动化和脚本中使用它，通过电子邮件发送信息、警报或其他通知。
 
-### 用法
+## 前提条件
 
-系统会使用不含空格的名称创建一个 notify 集成。在上面的示例中，它将名为 `notify.NOTIFIER_NAME`。要使用 SMTP 通知，请像下面这样在自动化或脚本中引用它：
+您需要一个支持 SMTP 访问的电子邮件帐户。您的电子邮件提供商必须允许您连接到其 SMTP 服务器并使用您的帐户进行身份验证。
 
-```yaml
-- alias: "Send E-Mail Every Morning"
-  triggers:
-    - platform: time
-      at: "08:00:00"
-  actions:
-    - action: notify.NOTIFIER_NAME
-      data:
-          title: "Good Morning"
-          message: "Rise and shine"
-          target:
-            - "morning@example.com"
-```
+在设置 SMTP 集成之前，请确保您已掌握电子邮件提供商提供的 SMTP 设置。大多数电子邮件提供商会在其帮助或支持页面上列出这些设置。
 
-可选的 `target` 字段用于为此特定操作指定收件人。当未使用 `target` 字段时，这条消息将发送给在 `configuration.yaml` 中 smtp 通知器的 `recipient` 部分指定的默认收件人。您可以在邮件正文中使用 `\r\n` 添加换行，例如 `message: "Rise and shine\r\n\r\nIt's a brand new day!"`
+## 配置
 
-下面是另一个在脚本中附加本地图像的示例：
+要将 SMTP service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-burglar:
-  alias: "Burglar Alarm"
-  sequence:
-    - action: shell_command.snapshot
-    - delay:
-          seconds: 1
-    - action: notify.NOTIFIER_NAME
-      data:
-          title: "Intruder alert"
-          message: "Intruder alert at apartment!!"
-          target:
-            - "my_intruder_alert@example.com"
-          data:
-              images:
-                  - /home/pi/snapshot1.jpg
-                  - /home/pi/snapshot2.jpg
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=smtp)
 
-可选的 `html` 字段可创建自定义的文本/HTML 多部分消息，您可以通过定义 HTML 内容，自由发送富文本 HTML 电子邮件。如果需要包含图片，可以同时传入这两个参数（`html` 和 `images`）。图片会以文件的基础名称作为附件名，因此可以在 HTML 页面中通过 `src="cid:image_name.ext"` 引用它们。
+<details>
+<summary>手动配置步骤</summary>
 
-可选的 `images` 字段会向电子邮件中添加图片附件。如果定义了 `html`，则需要像上面所述那样将图片以内联方式添加到消息中（如下例所示）。如果未定义 `html`，图片将作为单独附件添加。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-:::important
-添加图片时，请确保包含这些附件的文件夹已加入 `allowlist_external_dirs`。<br>请参阅：[基础设置文档](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-:::
-```yaml
-burglar:
-  alias: "Burglar Alarm"
-  sequence:
-    - action: shell_command.snapshot
-    - delay:
-          seconds: 1
-    - action: notify.NOTIFIER_NAME
-      data:
-          message: "Intruder alert at apartment!!"
-          data:
-            images:
-              - /home/pi/snapshot1.jpg
-              - /home/pi/snapshot2.jpg
-            html: >
-              <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-              <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-                  <head>
-                      <meta charset="UTF-8">
-                      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-                      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                      <title>Intruder alert</title>
-                      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.5/css/bootstrap.min.css">
-                      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-                      <style type="text/css">
-                          @font-face {
-                            font-family: 'Open Sans';
-                            font-style: normal;
-                            font-weight: 300;
-                            src: local('Open Sans Light'), local('OpenSans-Light'), url(http://fonts.gstatic.com/s/opensans/v13/DXI1ORHCpsQm3Vp6mXoaTZS3E-kSBmtLoNJPDtbj2Pk.ttf) format('truetype');
-                          }
-                          h1,h2,h3,h4,h5,h6 {
-                              font-family:'Open Sans',Arial,sans-serif;
-                              font-weight:400;
-                              margin:10px 0
-                          }
-                      </style>
-                  </head>
-                  <body>
-                    <div class="jumbotron jumbotron-fluid" style="background-color: #f00a2d; color: white;">
-                        <div class="container py-0">
-                            <h1>Intruder alert at apartment!!</h1>
-                        </div>
-                    </div>
-                    <div class="container-fluid">
-                      <div class="row">
-                        <div class="col-xs-12 col-md-6 px-0">
-                          <img class="rounded" style="width: 100%;"
-                              alt="snapshot1" src="cid:snapshot1.jpg" />
-                        </div>
-                        <div class="col-xs-12 col-md-6 px-0">
-                          <img class="rounded" style="width: 100%;"
-                              alt="snapshot2" src="cid:snapshot2.jpg" />
-                        </div>
-                      </div>
-                      <br>
-                    </div>
-                  </body>
-                  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js" integrity="sha384-6ePHh72Rl3hKio4HiJ841psfsRJveeS+aLoaEf3BWfS+gTF0XdAqku2ka8VddikM" crossorigin="anonymous"></script>
-                  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.5/js/bootstrap.min.js" integrity="sha384-BLiI7JTZm+JWlgKa0M0kGRpJbF2J8q+qreVrKBC47e3K6BW78kGLrCkeRX6I9RoK" crossorigin="anonymous"></script>
-              </html>
-```
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=smtp) 按钮。
 
-要进一步了解如何在自动化中使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
+- 搜索 **SMTP** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-## 特定电子邮件提供商配置
+</details>
 
-下面列出了一些针对特定电子邮件提供商的配置示例。
-如果您不确定所需的 SMTP 设置，请查看电子邮件提供商的配置或帮助页面，以获取有关其特定 SMTP 配置的更多信息。
+- **`发件人邮箱`**：将显示在发件人（From）字段中的电子邮件地址。
+- **`发件人名称`**：显示为电子邮件发件人的名称。
+- **`主机`**：您的 SMTP 服务器的主机名或 IP 地址。例如，`smtp.example.com`。
+- **`端口`**：您的 SMTP 服务器使用的端口号。常见值为 `587`（STARTTLS）和 `465`（TLS）。
+- **`连接安全性`**：SMTP 连接使用的加密方式。`starttls` 将普通连接升级为加密连接（推荐）。`tls` 从一开始就使用加密。`none` 不加密发送。
+- **`用户名`**：用于向 SMTP 服务器进行身份验证的用户名。
+- **`密码`**：SMTP 帐户的密码或应用专用密码。
+- **`验证 SSL 证书`**：为安全的 SSL/TLS 连接启用证书验证。
+
+## 配置选项
+
+该集成提供以下配置选项：
+
+- **`连接超时`**：在中止连接尝试之前，等待 SMTP 服务器响应的最长时间（以秒为单位）。默认为 60 秒。必须在 1 到 1800 秒（30 分钟）之间。
+- **`回复邮箱地址`**：用于收件人回复的电子邮件地址。如果未指定，则使用发件人的电子邮件地址。
+- **`回复名称`**：显示为回复（Reply-To）名称的名称。
+
+## 添加收件人
+
+您需要至少添加一个收件人电子邮件地址。在集成设置过程中，系统会要求您添加第一个收件人电子邮件地址。之后可以添加更多收件人。收件人可以单独管理，可以随时添加、编辑或删除。
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 **SMTP** 集成。
+2. 选择 **添加收件人**。
+3. 输入您要向其发送通知的电子邮件地址。
+4. 选择 **提交**。
+
+重复这些步骤以添加更多收件人。您添加的每个电子邮件地址都可以被选为相应集成的目标。
+
+## 特定电子邮件提供商的配置
+
+以下是一些特定电子邮件提供商的配置示例。
+如果您对所需的 SMTP 设置有疑问，请查看您的电子邮件提供商的配置或帮助页面，以了解其特定 SMTP 配置的更多信息。
 
 ### Google Mail
 
-Google Mail 的示例配置条目。
+Google Mail 的配置示例。
+
+| **参数** | 值 |
+| -------- | ------------- |
+| **主机** | `smtp.gmail.com` |
+| **端口** | `587` |
+| **发件人邮箱** | `example@gmail.com` |
+| **发件人名称** | _发件人名称_ |
+| **连接安全性** | `STARTTLS` |
+| **用户名** | `example@gmail.com` |
+| **密码** | _您的应用密码_ |
+
+Google 有一些需要特别注意的额外保护层。您必须在通知配置中使用[应用专用密码](https://support.google.com/mail/answer/185833)。
+
+要能够创建应用密码：
+
+- 您的帐户必须已启用两步验证，且使用的是安全密钥以外的其他身份验证机制。
+- 您的 Google 帐户不得注册加入 Google 的[高级保护计划](https://landing.google.com/advancedprotection/)。
+- 您的 Google 帐户不得属于已禁用此功能的 Google Workspace。由学校、企业或其他组织拥有的帐户就是 Google Workspace 帐户的例子。
+
+## 支持的功能
+
+### 通知器
+
+**SMTP** 集成 会为每个已配置的收件人添加一个 notify 实体。要发送通知，您可以使用 **发送通知消息**（`notify.send_message`）动作。如需更可自定义的通知，请改用 [**发送消息**](/home-assistant/actions/smtp.send_message/)（`smtp.send_message`）。
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# Example configuration.yaml entry for Google Mail.
-notify:
-  - name: "NOTIFIER_NAME"
-    platform: smtp
-    server: "smtp.gmail.com"
-    port: 587
-    timeout: 15
-    sender: "YOUR_USERNAME@gmail.com"
-    encryption: starttls
-    username: "YOUR_USERNAME@gmail.com"
-    password: "YOUR_APP_PASSWORD"
-    recipient:
-      - "RECIPIENT_1@example.com"
-      - "RECIPIENT_N@example.com"
-    sender_name: "SENDER_NAME"
+action: |
+  action: notify.send_message
+  data:
+    title: "Reminder Have you considered frogs?"
+    message: "Just checking in. Have you considered frogs today? If not, there's still time."
+  target:
+    entity_id: notify.my_email
 ```
 
-Google 提供了一些需要特别注意的额外保护层。您必须在通知配置中使用[应用专用密码](https://support.google.com/mail/answer/185833)。
+</details>
 
-如果满足以下任一条件，您将无法创建应用密码：
+## 动作列表
 
-- 您的帐户未启用两步验证。
-- 您已启用两步验证，但仅添加了安全密钥作为身份验证方式。
-- 您的 Google 帐户已加入 Google 的[高级保护计划](https://landing.google.com/advancedprotection/)。
-- 您的 Google 帐户属于已禁用此功能的 Google Workspace。学校、企业或其他组织拥有的帐户都属于 Google Workspace 帐户。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## SMTP 自动化示例
+
+您可以使用此集成创建自动化，在发生某些事情时向您的电子邮件地址发送通知。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：前门打开时发送电子邮件
+
+此自动化在前门打开时向电子邮件地址发送通知消息。
+
+- **触发器**：门已打开
+  - **实体**：前门二进制传感器
+  - **到**：开
+- **动作**：发送通知消息
+  - **目标**：我的电子邮件地址（`notify.my_email`）
+
+<details>
+<summary>门打开时发送邮件通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Notify by email: front door opened"
+  triggers:
+    - trigger: door.opened
+      target:
+        entity_id: binary_sensor.front_door
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_email
+      data:
+        title: "Alert: Front Door Opened"
+        message: >
+          The front door was opened at {{ now().strftime('%Y-%m-%d %H:%M:%S') }}.
+```
+
+</details>
+
+</details>
+
+## 已知限制
+
+- **SMTP** 集成目前不支持 OAuth 2.0 身份验证。
+
+## 故障排除
+
+ **SMTP** 集成需要与已配置的 SMTP 服务器建立网络连接。如果您使用互联网上的邮件服务器，请验证您的互联网连接是否稳定。您的电子邮件服务提供商也可能出现停机，包括计划内的维护。
+
+在报告问题时，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重新加载集成。一旦问题再次出现，请再次停止调试日志记录。调试日志文件将自动下载。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

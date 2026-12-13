@@ -1,55 +1,72 @@
 ---
 title: HERE Travel Time
-description: 'HERE Travel Time 集成通过 HERE Routing API(https://www.here.com/docs/bundle/routing-api-developer-guide-v8/page/README.html) 提供行程时间。'
+ha_release: 0.100
+ha_domain: here_travel_time
+ha_integration_type: service
 ha_category:
-  - Transport
+  - Vehicles & transport
 ha_iot_class: Cloud Polling
-ha_release: '0.100'
 ha_config_flow: true
 ha_codeowners:
-  - '@eifinger'
-ha_domain: here_travel_time
+  - @eifinger
 ha_platforms:
   - sensor
-ha_integration_type: service
+description: 有关如何将 HERE travel time 添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# HERE Travel Time
 
 **HERE Travel Time** 集成通过 [HERE Routing API](https://www.here.com/docs/bundle/routing-api-developer-guide-v8/page/README.html) 提供行程时间。
 
-## Setup
+## 设置
 
-您需要按照 [API 开发者指南](https://www.here.com/docs/bundle/routing-api-developer-guide-v8/page/topics/send-request.html)中的说明注册并获取 API 密钥。
+您需要按照 [API Developer Guide](https://www.here.com/docs/bundle/routing-api-developer-guide-v8/page/topics/send-request.html) 中的说明注册 API 密钥。
 
-HERE 提供 Base Plan，每月包含 5000 次免费调用。如果您不使用[按需更新传感器](#updating-sensors-on-demand-using-automation)，通常可以跟踪 1 条路线而不超出限制。
+HERE 提供的 Base Plan 每月包含 5000 次免费交易。如果您不[按需更新传感器](#updating-sensors-on-demand-using-automation)，则可以跟踪 1 条路线而不会超出限制。
 
 更多信息请参阅[定价页面](https://www.here.com/get-started/pricing)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 HERE Travel Time service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-说明：
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=here_travel_time)
 
-- Origin 和 Destination 可以是地址或 GPS 坐标。对于[动态配置](#dynamic-configuration)，您还可以填写：状态中包含此信息的实体 ID、带有经纬度属性的实体 ID，或区域友好名称（区分大小写）。
+<details>
+<summary>手动配置步骤</summary>
 
-## Options
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-To define options for HERE Travel Time, follow these steps:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of HERE Travel Time are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=here_travel_time) 按钮。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+- 搜索 **HERE Travel Time** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-4. Edit the options, then select **Submit** to save the changes.
+</details>
 
-## Dynamic configuration
+注意事项：
 
-跟踪可配置为跟踪 `device_tracker`、`zone`、`sensor`、`input_select`、`input_text` 和 `person` 类型的实体。如果在 origin 或 destination 中填写实体，每次平台更新时都会使用该实体的最新位置。这意味着系统会尽可能直接使用其位置，或持续解析实体值，直到找到有效坐标。您还可以将多个目的地放入 `input_select` 的选项中，并将其设为 destination。
+- 起点和目的地可以是地址，也可以是该位置的 GPS 坐标。对于[动态配置](#dynamic-configuration)，您还可以输入一个实体 ID（其状态中提供此信息）、一个带有纬度和经度属性的实体 ID，或者地理区域的友好名称（区分大小写）。
+
+## 选项
+
+要为 HERE Travel Time 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 HERE Travel Time 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+## 动态配置
+
+跟踪功能可以设置为跟踪 `device_tracker`、`zone`、`sensor`、`input_select`、`input_text` 和 `person` 类型的实体。如果将实体放在起点或目的地，那么每次平台更新时，都会使用该实体的最新位置。这意味着它会尽可能直接使用该实体的位置，或者尝试解析实体值，直到找到有效的坐标集。您可以将多个目的地作为 `input_select` 的选项，并将其定义为目的地。
 
 ```yaml
 # Example entry for configuration.yaml
@@ -62,26 +79,26 @@ input_select:
 ```
 
 - **device_tracker**
-  - 如果状态是某个 zone，则使用该 zone 的位置
-  - 如果状态不是 zone，则查找 longitude 和 latitude 属性
+  - 如果状态是一个地理区域（zone），则使用该地理区域的位置
+  - 如果状态不是地理区域，则会查找经度和纬度属性
 - **person**
-  - 如果状态是某个 zone，则使用该 zone 的位置
-  - 如果状态不是 zone，则查找 longitude 和 latitude 属性
+  - 如果状态是一个地理区域，则使用该地理区域的位置
+  - 如果状态不是地理区域，则会查找经度和纬度属性
 - **zone**
-  - 使用 longitude 和 latitude 属性
+  - 使用经度和纬度属性
 - **sensor**
-  - 如果状态是某个 zone，则使用该 zone 的位置
-  - 如果状态是另一个实体的名称，则会递归解析实体状态，直到找到有效坐标
+  - 如果状态是一个地理区域，则使用该地理区域的位置
+  - 如果状态是另一个实体的名称，则会递归解析实体状态，直到找到有效的坐标集
 - **input_select**
-  - 如果状态是某个 zone，则使用该 zone 的位置
-  - 如果状态是另一个实体的名称，则会递归解析实体状态，直到找到有效坐标
+  - 如果状态是一个地理区域，则使用该地理区域的位置
+  - 如果状态是另一个实体的名称，则会递归解析实体状态，直到找到有效的坐标集
 - **input_text**
-  - 如果状态是某个 zone，则使用该 zone 的位置
-  - 如果状态是另一个实体的名称，则会递归解析实体状态，直到找到有效坐标
+  - 如果状态是一个地理区域，则使用该地理区域的位置
+  - 如果状态是另一个实体的名称，则会递归解析实体状态，直到找到有效的坐标集
 
-## Updating sensors on-demand using Automation
+## 使用自动化按需更新传感器
 
-您也可以使用 `homeassistant.update_entity` 动作按需更新传感器。例如，如果您希望在工作日早晨每 2 分钟更新一次 `sensor.morning_commute`，可以使用以下自动化：
+您还可以使用 `homeassistant.update_entity` 动作按需更新传感器。例如，如果您想在工作日早晨每 2 分钟更新一次 `sensor.morning_commute`，可以使用以下自动化：
 
 ```yaml
 automation:
@@ -107,21 +124,24 @@ automation:
         entity_id: sensor.morning_commute
 ```
 
-如需更详细的自定义轮询间隔设置步骤，请按以下流程操作。
+有关如何定义自定义轮询间隔的更详细步骤，请按照以下流程操作。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
-If you want to define a specific interval at which your device is polled for data, you can disable the default polling interval and create your own polling automation.
+如果您想定义设备轮询数据的特定时间间隔，可以禁用默认的轮询间隔，并创建自己的轮询自动化。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/), and select your integration.
-2. On the integration entry, select `[mdi:dots-vertical]`.
-   - Then, select **System options** and toggle the button to disable polling.
-   ![Disable polling for updates](/home-assistant/images/screenshots/custom_polling_01.png)
-3. To define your custom polling interval, create an automation.
-   - Go to [**Settings** > **Automations & scenes**](https://my.home-assistant.io/redirect/automations/) and create a new automation.
-   - Define any trigger and condition you like.
-   - Select **Add action**, then select **Other actions**.
-   - Select **Perform action**, and from the list, select the [`homeassistant.update_entity` action](/home-assistant/integrations/homeassistant/#action-homeassistantupdate_entity).
-   - Choose your targets by selecting the **Choose area**, **Choose device**, **Choose entity**, or **Choose label** buttons.
-   ![Update entity](/home-assistant/images/screenshots/custom_polling_02.png)
-4. Save your new automation to poll for data.
+要关闭默认轮询并创建自己的轮询自动化，请按照以下步骤操作：
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，并选择您的集成。
+2. 在集成条目上，选择三个点 [mdi:dots-vertical] 菜单，然后选择**系统选项**。
+3. 关闭**启用变更轮询**，然后选择**更新**。
+   - 如果 Home Assistant 要求您重启，请重启它。
+4. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，并选择**创建自动化** > **创建新自动化**。
+5. 添加您希望轮询数据时的触发器和条件。
+6. 选择**添加动作**，选择**按类型**，选择**执行动作**，然后选择**执行动作**旁边的 **+**。
+7. 在**动作**下，搜索并选择[**更新实体**](/home-assistant/actions/homeassistant.update_entity/)动作。
+8. 在**要更新的实体**下，选择您想要轮询的实体。
+   - 您只能选择实体。不支持区域、设备和标签。
+9. 选择**保存**。
+
+许多集成最多每 10 秒更新一次数据。如果您更频繁地轮询，Home Assistant 会等到 10 秒过后才会再次更新数据。

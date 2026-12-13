@@ -1,60 +1,59 @@
 ---
-title: '[Update: fixed] A frank and serious warning about X'
-description: '更新 June 21: Senic has removed our name from their materials and have issued an apologyapology. We wish them best of luck with the launch of COVI. 本页属于。'
+title: '[更新：已解决] 关于 X 的坦诚而严肃的警告'
+description: 描绘的图景并不像看起来那么美好。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# [Update: fixed] A frank and serious warning about X
 
-**更新 June 21:** Senic has removed our name from their materials and have [issued an apology][apology]. We wish them best of luck with the launch of COVI.
+# [更新：已解决] 关于 X 的坦诚而严肃的警告
 
-**更新 June 28:** Removed the brand name from the title to reduce the search ranking.
+**6 月 21 日更新：** Senic 已从其材料中移除了我们的名称，并[发布了道歉声明][apology]。我们祝愿 COVI 发布顺利。
 
-*Original post:*
+**6 月 28 日更新：** 为降低搜索排名，已从标题中移除品牌名称。
+
+*原帖：*
 
 <!--more-->
 :::note
-
-TL;DR: We are not affiliated with Senic or their COVI product. We will not support their 用户 and you will get a subpar Home Assistant experience by using their product. **Furthermore, we cannot guarantee stability or security if you use Senic products.**
-
+TL;DR：我们与 Senic 及其 COVI 产品没有任何关联。我们不会为他们的用户提供支持，使用他们的产品您将获得不佳的 Home Assistant 体验。**此外，如果您使用 Senic 产品，我们无法保证其稳定性或安全性。**
 :::
 
-Recently Home Assistant has been made aware of a product by [Senic] that will be launching later today on [Kickstarter][kickstarter] ([screenshot][ks-备份]). Senic is not new in the IoT business, we have had support for their first product (Nuimo) since last September. Their new product, COVI, uses Home Assistant as its 核心 home 自动化 codebase. This is great, that is what 开源 is all about. However, they also use our name and logo in their Kickstarter, with the press and in their [developer 文档] ([screenshot][docs-备份]) to give the appearance of being affiliated with Home Assistant, against our wishes. Which is not great, at all.
+最近，Home Assistant 注意到 [Senic] 的一款产品，该产品将于今天晚些时候在 [Kickstarter][kickstarter] 上发布（[截图][ks-backup]）。Senic 在物联网领域并不陌生，自去年 9 月起我们就已支持他们的首款产品（Nuimo）。他们的新产品 COVI 使用 Home Assistant 作为其核心家庭自动化代码库。这很棒，这正是开源的意义所在。然而，他们还在 Kickstarter、媒体报道以及他们的[开发者文档]（[截图][docs-backup]）中使用了我们的名称和标志，以营造与 Home Assistant 有关联的假象，这违背了我们的意愿。这一点都不好。
 
-Take some of the following quotes from their Kickstarter campaign:
+以下是他们 Kickstarter 众筹活动中的一些引述：
 
-> COVI is built on an 开源 platform. The Senic team, along with outside 开发者, contributes to this platform to create the 集成 for COVI.
+> COVI 构建在一个开源平台之上。Senic 团队与外部开发者一起为该平台做贡献，为 COVI 创建集成（integration）。
 
-> With COVI, we have built upon an open platform called Home Assistant that anyone can contribute to alongside our engineers and the Home Assistant community.
+> 通过 COVI，我们构建在一个名为 Home Assistant 的开放平台之上，任何人都可以与我们的工程师以及 Home Assistant 社区一起为其做贡献。
 
-Although those quotes are technically correct, they are very misleading. The Senic team contributes only to their own platform, they have not contributed to Home Assistant, its 集成 or related projects. We did receive [1 contribution][netdisco-contrib] from them for [Netdisco], our network discovery package. It included a memory leak and required us to publish [a hotfix 发布][hotfix] for the 0.39 series. Their contribution has since been reverted. A third party contributor had contributed support for their Nuimo controller.
+尽管这些引述在技术上是正确的，但它们极具误导性。Senic 团队只为他们自己的平台做贡献，他们从未为 Home Assistant、其集成或相关项目做过贡献。我们确实收到过他们为我们的网络发现包 [Netdisco] 提交的[一次贡献][netdisco-contrib]。其中包含一个内存泄漏问题，迫使我们为 0.39 系列发布了[一个热修复版本][hotfix]。他们的贡献后来已被撤销。曾有一位第三方贡献者为他们的 Nuimo 控制器添加过支持。
 
-Here is a quote that their CEO Tobias Eichenwald gave [to Forbes]:
+以下是他们的 CEO Tobias Eichenwald 接受 [Forbes 采访][to Forbes]时的一段引述：
 
-> Unlike many larger companies who build closed 自动化 platforms, COVI is built on an 开源 platform called Home Assistant that includes 500+ contributors. This allows COVI to be integrated into any ecosystem or platform with an open API.
+> 与许多构建封闭自动化平台的大公司不同，COVI 构建在一个名为 Home Assistant 的开源平台之上，该平台拥有 500 多名贡献者。这使得 COVI 可以集成到任何具有开放 API 的生态系统或平台中。
 
-They reached out to us on April 7 ([screenshot][email-备份]). We replied on April 11 and told them they should not use our name as we do not want to be affiliated with them because we do not want to support their 用户. After that one e-mail we had never heard from them again until Forbes accidentally published an article about it before the Kickstarter launched. We did not get any chance to give feedback on their Kickstarter campaign content and they went ahead and used our name and logo without authorization or permission.
+他们曾在 4 月 7 日联系我们（[截图][email-backup]）。我们在 4 月 11 日回复，告诉他们不应使用我们的名称，因为我们不想与他们产生关联，因为我们不想为他们的用户提供支持。在那封邮件之后，我们再也没有收到他们的消息，直到 Forbes 在 Kickstarter 众筹上线前意外发布了一篇相关文章。我们没有任何机会对他们的 Kickstarter 众筹内容提供反馈，而他们径直在未经授权或许可的情况下使用了我们的名称和标志。
 
-If you want an 开源 and constantly evolving product, get yourself a $35 树莓派, 安装 our hub [Hass.io] for free and buy yourself some cheap and reliable [IKEA Trådfri 灯光][tradfri] to get yourself a basic home 自动化 设置. If you want a $250 talking lamp, go buy the COVI. Just know that we are not affiliated with Senic, we will not support their 用户 and you will get a subpar Home Assistant experience by using their product. **Furthermore, we cannot guarantee stability or security if you use Senic products.**
+如果您想要一个开源且不断演进的产品，请给自己买一台 35 美元的 Raspberry Pi，免费安装我们的集线器 [Hass.io]，再买一些便宜可靠的 [IKEA Trådfri 灯][tradfri]，即可搭建一套基础的家庭自动化系统。如果您想要一盏 250 美元的会说话的灯，那就去买 COVI 吧。但请记住，我们与 Senic 没有任何关联，我们不会为他们的用户提供支持，使用他们的产品您将获得不佳的 Home Assistant 体验。**此外，如果您使用 Senic 产品，我们无法保证其稳定性或安全性。**
 
-Senic, we know that this is probably not what you wanted to wake up to on the first day of your Kickstarter but you left us no choice. Please reach out to us to help make this right. **We will always do everything in our power to protect the best interests of the Home Assistant community, <span style='text-decoration: underline;'>our</span> 500+ contributors and 250,000+ 用户.** If we don't hear from you by Wednesday, June 21st, we will be forced to consider further 动作.
+Senic，我们知道这很可能不是你们在 Kickstarter 众筹首日醒来时想看到的，但你们没有给我们留下任何选择。请与我们联系，帮助弥补这一切。**我们将始终竭尽全力保护 Home Assistant 社区、<span style='text-decoration: underline;'>我们的</span> 500 多名贡献者和 25 万多名用户的最大利益。** 如果在 6 月 21 日星期三之前我们没有收到你们的消息，我们将被迫考虑采取进一步行动。
 
-Sincerely,
+谨启，
 
 **Paulus Schoutsen**<br>
-Founder, Home Assistant
+Home Assistant 创始人
 
 **Robbie Trencheny**<br>
-核心 Developer, Home Assistant
+Home Assistant 核心开发者
 
 [Senic]: https://www.senic.com/
 [kickstarter]: https://www.kickstarter.com/projects/802159142/1793705123?token=03dc08b4#
-[ks-备份]: /images/blog/2017-06-senic-covi/covi-kickstarter-screenshot.png
-[email-备份]: /images/blog/2017-06-senic-covi/email-senic.png
-[docs-备份]: /images/blog/2017-06-senic-covi/senic-docs-screenshot.png
+[ks-backup]: /images/blog/2017-06-senic-covi/covi-kickstarter-screenshot.png
+[email-backup]: /images/blog/2017-06-senic-covi/email-senic.png
+[docs-backup]: /images/blog/2017-06-senic-covi/senic-docs-screenshot.png
 [Netdisco]: https://github.com/home-assistant/netdisco
 [netdisco-contrib]: https://github.com/home-assistant/netdisco/pull/94
-[hotfix]: /博客/2017/02/25/config-面板-and-状态-restoration/#发布-0392---march-1
+[hotfix]: /blog/2017/02/25/config-panel-and-state-restoration/#release-0392---march-1
 [Hass.io]: /hassio/
 [to Forbes]: https://www.forbes.com/sites/paularmstrongtech/2017/06/20/covi-is-about-to-make-some-general-electric-execs-very-unhappy/
-[tradfri]: /博客/2017/04/17/ikea-tradfri-internet-of-things-done-right/
-[developer 文档]: http://博客.senic.com/posts/the-senic-hub-a-brief-software-概述
+[tradfri]: /blog/2017/04/17/ikea-tradfri-internet-of-things-done-right/
+[developer documentation]: http://blog.senic.com/posts/the-senic-hub-a-brief-software-overview
 [apology]: https://medium.com/@senic/an-open-letter-to-home-assistant-5ccb53ccf722

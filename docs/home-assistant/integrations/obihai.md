@@ -1,65 +1,63 @@
 ---
 title: Obihai
-description: 'The Obihai integration allows you to view the call status for your Obihai devices(https://www.obitalk.com/info/productshomesection). 本页属于 Home Assistant。'
-
-ha_iot_class: Local Polling
-ha_category:
-  - Sensor
-ha_config_flow: true
 ha_release: 0.99
-ha_codeowners:
-  - '@dshokouhi'
-  - '@ejpenney'
 ha_domain: obihai
+ha_integration_type: device
+ha_category:
+  - Email, SMS & calls
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @dshokouhi
+  - @ejpenney
 ha_platforms:
   - button
   - sensor
-ha_integration_type: device
-ha_dhcp: true
+description: 将您的 Obihai 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Obihai
 
-The **Obihai** integration allows you to view the call status for your [Obihai devices](https://www.obitalk.com/info/products#home_section).
+**Obihai** 集成 集成允许您查看 [Obihai 设备](https://www.obitalk.com/info/products#home_section) 的通话状态。
 
-## Configuration
+## 配置
 
-To add the **Obihai** device to your Home Assistant instance, use this My button:
+要将 Obihai device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=obihai)
 
-Obihai can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=obihai).
-- From the list, select **Obihai**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=obihai) 按钮。
+
+- 搜索 **Obihai** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-```yaml
-host:
-  description: IP Address of Obihai device
-username:
-  description: Username for the Obihai device.
-password:
-  description: Password for the Obihai device.
-```
+- **`host`**：Obihai 设备的 IP 地址
+- **`username`**：Obihai 设备的用户名。
+- **`password`**：Obihai 设备的密码。
 
-以下是使用“用户”帐户时预期传感器及其预期状态的列表：
+以下是使用 `user` 账户时预期会出现的传感器及其预期状态列表：
 
-- 传感器是否需要重新启动设备（“True”或“False”）
-- 每个配置服务的传感器（“0”表示无呼叫，“1”表示呼叫，“2”表示呼叫等待/3路呼叫）
-- 最后重启日期的传感器
-- 呼叫方向传感器（“无活动呼叫”、“入站呼叫”或“出站呼叫”）
+- 设备是否需要重启的传感器（`True` 或 `False`）
+- 每个已配置服务的传感器（`0` 表示无通话，`1` 表示有通话，`2` 表示呼叫等待/三方通话）
+- 上次重启日期的传感器
+- 通话方向的传感器（`No Active Calls`、`Inbound Call` 或 `Outbound Call`）
 
-除了上面的列表之外，“admin”帐户还可以看到以下传感器：
+除上述列表外，`admin` 账户还可以看到以下传感器：
 
-- Obihais 服务状态（Obihais 网络中的“正常”、“关闭”或其他状态）
-- 每个正在使用的电话端口的传感器（“挂机”、“摘机”和“响铃”）
-- 最后呼叫者姓名和号码的传感器（这也是当前来电，如果没有提供数据，也会显示“--”）
+- Obihai 服务状态（`Normal`、`Down` 或来自 Obihai 网络的其他状态）
+- 每个使用中的电话端口的传感器（`On Hook`、`Off Hook` 和 `Ringing`）
+- 最后来电者姓名和号码的传感器（这也是当前来电，如果没有提供数据则显示 `--`）
 
-您还将看到每个配置的 Obihai 的重新启动按钮，按下此按钮将重新启动 Obihai。
+您还会看到每个已配置 Obihai 的重启按钮，按下该按钮将重启 Obihai。

@@ -1,56 +1,57 @@
 ---
-title: 在 PocketCHIP 上运行 Home Assistant
-description: '<img src=''/home-assistant/images/blog/2016-07-pocketchip/pocketchip-logo.png'' style=''clear: right; border:none; box-shadow: none; float: right。'
+title: PocketCHIP 运行 Home Assistant
+description: 在 PocketCHIP 上体验 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 在 PocketCHIP 上运行 Home Assistant
+
+# PocketCHIP 运行 Home Assistant
 
 <img src='/home-assistant/images/blog/2016-07-pocketchip/pocketchip-logo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-一年多前，我参加了 [Next Thing Co.](https://www.nextthing.co/) 发起的 [Kickstarter 众筹](https://www.kickstarter.com/projects/1598272670/chip-the-worlds-first-9-computer/description)——“CHIP：世界上第一台 9 美元电脑”。我选择 PocketCHIP 正是因为它的设计理念：有显示屏、内置存储（因此不需要 SD 卡）、电池供电、还有键盘，这些特性都很吸引人。上周它终于到货了……
+一年多以前，我参与了 [Next Thing Co.](https://www.nextthing.co/) 的"CHIP - 世界上第一台九美元电脑"的 [kickstarter 众筹活动](https://www.kickstarter.com/projects/1598272670/chip-the-worlds-first-9-computer/description)。出于这个创意，我选择了 PocketCHIP。显示屏、内置存储（因此不需要 SD 卡）、电池供电以及键盘都是非常不错的特性。上周，一个包裹到了……
 
 <!--more-->
 
-多亏了 [Next Thing Co.](https://www.nextthing.co/) 和他们那块真的只要 9 美元的 CHIP，单板电脑的体积门槛又被拉低了。没有以太网和 HDMI 输出也有助于缩小体积。不过我猜下一个开发周期，我们可能就能把带有有线网络和 SATA 接口的板子塞进火柴盒里。
+得益于 [Next Thing Co.](https://www.nextthing.co/) 及其售价确实只有 9 美元的 CHIP，单板计算机所需的空间变小了。没有以太网和 HDMI 输出也帮助实现了这一点。不过我猜下一轮开发周期会让我们能够把这些板子连同有线网络和 SATA 接口一起塞进一个火柴盒里。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2016-07-pocketchip/size.png' />
-  Cubieboard、OrangePi One 和 CHIP 的体积对比。
+  Cubieboard、OrangePi One 和 CHIP 的大小对比。
 </p>
 
-如果你开始用 PocketCHIP，绝对会有种在用 Blackberry 或 Game Boy 的感觉。打字基本靠两只拇指 :-)
+如果你开始使用 PocketCHIP，你看起来肯定会像一个黑莓（Blackberry）或 Game Boy 用户。打字全靠两个拇指 :-)
 
-先做几项基础调整，比如配置 `sudo`、升级现有系统、修改密码、启用 ssh、删掉一些碍事的默认内容，然后再安装 Home Assistant。整体没太多可说的，非常直接。下面把我做过的步骤完整记一下。
+首先做一些调整，比如设置 `sudo`、升级现有安装、修改密码、启用 ssh，以及删除那些烦人的东西，然后安装 Home Assistant。没什么好说的……过程很直接。为了完整起见，下面是我所做操作的记录。
 
-系统默认提供 Debian 安装环境。这意味着 Home Assistant 的部分依赖并不齐全。我还没确认 PocketCHIP 的新镜像是否已经包含这些依赖。因此先执行 `$ sudo apt-get update`，再安装依赖，整个过程大概一两分钟。
+默认提供的是 Debian 安装。这意味着 Home Assistant 的一些依赖项是缺失的。我没有检查 PocketCHIP 的新版本构建是否会包含它们。所以，在执行 `$ sudo apt-get update` 之后，安装这些依赖项需要一两分钟。
 
 ```bash
 sudo apt-get install python3-dev python3-pip python3-venv
 ```
 
-和往常一样，我会在 [venv](https://docs.python.org/3/library/venv.html) 中运行 Python 应用。
+和往常一样，我在 [venv](https://docs.python.org/3/library/venv.html) 中运行 Python 应用程序。
 
 ```bash
 pvenv ha
 ```
 
-接下来激活刚创建的环境。
+让我们激活刚创建的环境。
 
 ```bash
 cd ha
 source bin/activate
 ```
 
-如果你还没见过接下来的两条命令，那你该去看看我们的[首页](/)。
+如果你还没见过接下来的两条命令，那你应该访问我们的[首页](/home-assistant/)。
 
 ```bash
 pip3 install homeassistant
 hass --open-ui
 ```
 
-在低分辨率屏幕上使用 `surf` 浏览网页，体验并不理想。现在大多数智能手机（哪怕很便宜的）都有更高分辨率的触摸屏。没关系，[`midori`](https://twitter.com/fabaff/status/748852317047418880) 也没好到哪去。
+在低分辨率屏幕上使用 `surf` 的浏览体验并不太好。大多数智能手机，即使是非常便宜的，其触摸屏分辨率也更高。不过没关系，[`midori`](https://twitter.com/fabaff/status/748852317047418880) 也不怎么样。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2016-07-pocketchip/pocketchip.png' />
   运行 Home Assistant 前端的 PocketCHIP
 </p>
 
-总之，借助 PocketCHIP 和 Home Assistant，你可以在一台 49 美元、带触摸屏、集成 USB 和键盘的设备上运行家庭自动化。显示屏上方还提供 GPIO 接口，甚至可以把 PocketCHIP 直接连接到传感器和执行器。
+有了 PocketCHIP 和 Home Assistant，你就可以在一台 49 美元、带触摸屏、内置 UPS 和键盘的设备上运行你的家庭自动化。借助显示屏上方提供的 GPIO，你甚至可以把 PocketCHIP 直接连接到传感器和执行器上。

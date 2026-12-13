@@ -1,251 +1,219 @@
 ---
 title: Google Gemini
-description: 'The Google Gemini integration adds a conversation agent, speech-to-text, and text-to-speech entities powered by Google Gemini(https://ai.google.dev/) to。'
-ha_category:
-  - AI
-  - Speech-to-text
-  - Text-to-speech
-  - Voice
 ha_release: 2023.6
+ha_domain: google_generative_ai_conversation
+related:
+  - docs: /voice_control/voice_remote_expose_devices/
+  - title: 向语音助手公开实体
+  - docs: /voice_control/assist_create_open_ai_personality/
+  - title: 创建 AI 个性
+  - url: https://aistudio.google.com/app/apikey
+  - title: Google Gemini API 密钥
+  - url: https://ai.google.dev/
+  - title: Google AI
+ha_integration_type: service
+ha_category:
+  - AI models
+  - Speech
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@tronikos'
-  - '@ivanlh'
-ha_domain: google_generative_ai_conversation
-ha_integration_type: service
+  - @tronikos
+  - @ivanlh
 ha_platforms:
+  - ai_task
   - conversation
   - diagnostics
   - stt
   - tts
-related:
-  - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to Assist
-  - docs: /voice_control/assist_create_open_ai_personality/
-    title: Create an AI personality
-  - url: https://aistudio.google.com/app/apikey
-    title: Google Gemini API key
-  - url: https://ai.google.dev/
-    title: Google AI
+description: 有关如何将 Google Gemini 集成为对话代理的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Google Gemini
 
-The **Google Gemini** integration adds a conversation agent, speech-to-text, and text-to-speech entities powered by [Google Gemini](https://ai.google.dev/) to Home Assistant. The conversation agent can optionally be allowed to control Home Assistant.
+**Google Gemini** 集成 集成为 Home Assistant 添加了由 [Google Gemini](https://ai.google.dev/) 驱动的对话代理、语音转文字和文字转语音实体。可以选择允许该对话代理控制 Home Assistant。
 
-Controlling Home Assistant is done by providing the AI access to the Assist API of Home Assistant. You can control what devices and entities it can access from the [exposed entities page](https://my.home-assistant.io/redirect/voice_assistants/). The AI is able to provide you information about your devices and control them.
+控制 Home Assistant 的方式是让 AI 访问**设备控制**这组工具。您可以在 [![Open 已公开实体页面 in your Home Assistant instance.](https://my.home-assistant.io/badges/voice_assistants.svg)](https://my.home-assistant.io/redirect/voice_assistants/) 中控制它可以访问哪些设备和实体。AI 可以为您提供有关设备的信息并控制它们。
 
-This integration does not integrate with [sentence triggers](/home-assistant/docs/automation/trigger/#sentence-trigger).
+当您通过 assistant 与 Google Gemini 对话代理交谈时，Home Assistant 会首先检查您的[句子触发器](/home-assistant/triggers/conversation/)。如果其中之一匹配，则由句子触发器进行回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，句子触发器也不会运行。
 
-This integration requires an API key to use, [which you can generate here](https://aistudio.google.com/app/apikey), and to be in one of the [available regions](https://ai.google.dev/gemini-api/docs/available-regions).
+此集成需要 API 密钥才能使用，[您可以在此处生成](https://aistudio.google.com/app/apikey)，并且您需要位于[可用区域](https://ai.google.dev/gemini-api/docs/available-regions)之一。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Google Gemini service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 生成 API 密钥
-
-The API key is used to authenticate requests to the Google Gemini API. To generate an API key take the following steps:
-
-- Visit the [API Keys page](https://aistudio.google.com/app/apikey) to retrieve the API key you'll use to configure the integration.
-
-On the same page, you can see your plan: *free of charge* if the associated Google Cloud project doesn't have billing, or *pay-as-you-go* if the associated Google Cloud project has billing enabled.
-Comparison of the plans is available [at this pricing page](https://ai.google.dev/pricing). The major differences include: the free of charge plan is rate limited, and free prompts/responses are used for product improvement.
-
-## 选项
-
-To define options for Google Gemini, follow these steps:
-
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Google Gemini are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
-
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
-
-4. Edit the options, then select **Submit** to save the changes.
-
-```yaml
-Instructions:
-  description: AI 如何响应您的请求的指令。它使用 [Home Assistant 模板](/home-assistant/docs/configuration/templating/)编写。
-Control Home Assistant:
-  description: If the model is allowed to interact with Home Assistant. It can only control or provide information about entities that are [exposed](/home-assistant/voice_control/voice_remote_expose_devices/) to it.
-Recommended settings:
-  description: If enabled, the recommended model and settings are chosen.
-```
-
-If you choose to not use the recommended settings, you can configure the following options:
-
-```yaml
-Model:
-  description: Model used to generate response.
-Temperature:
-  description: Creativity allowed in the responses. Higher values produce a more random and varied response. A temperature of zero will be deterministic.
-Top P:
-  description: Probability threshold for top-p sampling.
-Top K:
-  description: Number of top-scored tokens to consider during generation.
-Maximum Tokens to Return in Response:
-  description: The maximum number of words or "tokens" that the AI model should generate.
-Safety settings:
-  description: Thresholds for different [harmful categories](https://ai.google.dev/gemini-api/docs/safety-settings).
-Enable Google Search tool:
-  description: Enables the model to [query Google Search](https://ai.google.dev/gemini-api/docs/grounding). This can only be enabled when the "Control Home Assistant" setting is set to "No control". See below for a workaround using it with "Assist".
-```
-
-## Google 搜索
-
-Due to an API limitation we cannot have the [Google Search tool](https://ai.google.dev/gemini-api/docs/grounding) together with other tools. Request fails with `400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Tool use with function calling is unsupported', 'status': 'INVALID_ARGUMENT'}}`.
-But you can do the following workaround that exposes a script to voice assistants. The script calls a Google Gemini Conversation that only has the Google Search tool enabled.
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_generative_ai_conversation)
 
 <details>
-<summary>Google 搜索工具替代方案</summary>
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-1. Add a second Google Gemini conversation agent.
-2. Select **Configure**
-3. In the **Control Home Assistant** section, uncheck **Assist** and any other options.
-4. Uncheck **Recommended model settings**
-5. Select **Submit**
-6. Check **Enable Google Search tool**
-7. Increase **Maximum tokens to return in response**
-8. Select **Submit**
-9. Create a script (**Settings** > **Automations & scenes** > **Scripts** > **Create script**)
-10. Select 3 dots > **Edit in YAML** and enter the following (edit the `conversation.google_generative_ai_2` to match the entity created from the 1st step):
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_generative_ai_conversation) 按钮。
 
-```yaml
-sequence:
-  - action: conversation.process
-    metadata: {}
-    data:
-      agent_id: conversation.google_generative_ai_2
-      text: "{{ query }}"
-    response_variable: result
-  - variables:
-      result:
-        response: "{{ result.response.speech.plain.speech }}"
-  - stop: ""
-    response_variable: result
-alias: "Assist: Search Google"
-description: >-
-  Makes a Google search to answer questions that are completely unrelated with
-  the smart home and are exclusively about current events or information in
-  real-time like the current president, results of last night's game, release
-  dates, etc.
-fields:
-  query:
-    selector:
-      text: null
-    name: Query
-    description: The query to search Google for
-    required: true
-```
-
-
-11. Select **Save script**
-12. Select 3 dots > **Settings** > **Voice assistants**
-13. Check **Expose** **Assist**
-
+- 搜索 **Google Gemini** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## 与超级马里奥对话
+## 生成 API 密钥
 
-You can use this integration to [talk to Super Mario and, if you want, have him control devices in your home](/home-assistant/voice_control/assist_create_open_ai_personality/).
+API 密钥用于对 Google Gemini API 的请求进行身份验证。要生成 API 密钥，请执行以下步骤：
 
-The tutorial is using OpenAI, but this could also be done with the Google Gemini integration.
+- 访问 [API 密钥页面](https://aistudio.google.com/app/apikey)以获取用于配置集成的 API 密钥。
 
-## 操作 {#actions}
+在同一页面上，您可以看到您的方案：如果关联的 Google Cloud 项目未启用结算，则为*免费*；如果关联的 Google Cloud 项目已启用结算，则为*按量付费*。
+各方案的比较请参见[此定价页面](https://ai.google.dev/pricing)。主要区别包括：免费方案有速率限制，且免费的提示/回复会被用于产品改进。
 
-### 生成内容
+## 选项
 
-:::tip
-This action isn't tied to any integration entry, so it won't use the model, prompt, or any of the other settings in your options. If you only want to pass text, you should use the `conversation.process` action.
+要为 Google Gemini 定义选项，请按照以下步骤操作：
 
-:::
-Allows you to ask Gemini Pro or Gemini Pro Vision to generate content from a prompt consisting of text and optionally attachments (images, PDFs, etc.).
-This action populates [response data](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data) with the generated content.
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Google Gemini 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
 
-| Data attribute | Optional | Description                                          | Example             |
-| -------------- | -------- | ---------------------------------------------------- | ------------------- |
-| `prompt`       | no       | The prompt for generating the content.               | Describe this image |
-| `filenames`    | yes      | File names for attachments to include in the prompt. | /tmp/image.jpg      |
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
 
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-```yaml
-action: google_generative_ai_conversation.generate_content
-data:
-  prompt: >-
-    Very briefly describe what you see in this image from my doorbell camera.
-    Your message needs to be short to fit in a phone notification. Don't
-    describe stationary objects or buildings.
-  filenames: /tmp/doorbell_snapshot.jpg
-response_variable: generated_content
-```
+- **`Instructions`**：给 AI 的指令，说明它应如何响应您的请求。使用 [Home Assistant 模板](/home-assistant/docs/templating/)编写。
+- **`AI tools`**：**设备控制**仅访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，但仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。
+- **`Recommended settings`**：如果启用，将选择推荐的模型和设置。
 
+如果您选择不使用推荐设置，可以配置以下选项：
 
-The response data field `text` will contain the generated content.
+- **`Model`**：用于生成回复的模型。
+- **`Temperature`**：支持自定义采样的模型在回复中允许的创造性程度。值越高，回复越随机、越多样。
+- **`Top P`**：top-p 采样的概率阈值。此设置仅适用于支持自定义采样的模型。
+- **`Top K`**：生成期间要考虑的最高得分 token 数量。此设置仅适用于支持自定义采样的模型。
+- **`Maximum Tokens to Return in Response`**：AI 模型应生成的单词或“token”的最大数量。
+- **`Thinking budget`**：模型生成回复之前内部推理的 token 预算（仅限 Gemini 2.5 模型）。将其设置为 `-1` 可让模型自动决定，设置为 `0` 可禁用推理（不适用于 Gemini 2.5 Pro），或设置为正数以使用自定义预算。
+- **`Thinking level`**：Gemini 3 及更高版本文本模型（包括最新文本别名）的内部推理级别。您可以选择 **Minimal**、**Auto**、**Low**、**Medium** 或 **High**。**Minimal** 在 Pro 模型、最新文本别名以及 Gemini 3.6 及更高版本模型上不可用（Gemini 3.6 Flash 除外，Flash-Lite 也不支持）。如果您选择的级别不受支持，集成将使用模型默认值并保留您保存的选择。例如，当您选择 **Minimal** 时，Gemini 3.8 会使用模型默认值。Gemini 2.5 模型则改用思考预算。
+- **`Safety settings`**：不同[有害类别](https://ai.google.dev/gemini-api/docs/safety-settings)的阈值。
+- **`Enable Google Search tool`**：使模型能够[查询 Google 搜索](https://ai.google.dev/gemini-api/docs/grounding)。只有在 **AI 工具**中未选择任何内容时才能启用。请参阅下文了解与**设备控制**配合使用的变通方法。
 
-Another example with multiple images:
+Temperature、top-p 和 top-k 适用于版本号在 3.6 之前的数字版本 Gemini 模型，但 Gemini 3.5 Flash-Lite 和 Gemini 3.5 Transcribe 除外。它们也适用于 Gemini Robotics-ER 1.6 和非 Gemini 模型。对于其他 Gemini 模型（包括最新文本别名），集成会在请求中省略这些设置并使用模型默认值。当您切换回支持自定义采样的模型时，您保存的值仍然可用。无法识别的旧版 Gemini 模型可能会使用其默认值而不是您保存的值。
 
+对于文字转语音，相同的模型特定行为也适用于 temperature。思考设置适用于受支持的文本模型。切换模型会保留您保存的设置，而选择推荐设置会重置可配置选项。
 
-```yaml
-action: google_generative_ai_conversation.generate_content
-data:
-  prompt: >-
-    Briefly describe what happened in the following sequence of images
-    from my driveway camera.
-  filenames:
-    - /tmp/driveway_snapshot1.jpg
-    - /tmp/driveway_snapshot2.jpg
-    - /tmp/driveway_snapshot3.jpg
-    - /tmp/driveway_snapshot4.jpg
-response_variable: generated_content
-```
+## Google 搜索
 
+由于 API 的限制，我们无法将 [Google 搜索工具](https://ai.google.dev/gemini-api/docs/grounding)与其他工具一起使用。请求会失败并返回 `400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Tool use with function calling is unsupported', 'status': 'INVALID_ARGUMENT'}}`。
+但您可以采用以下变通方法，将一个脚本公开给语音助手。该脚本会调用一个仅启用了 Google 搜索工具的 Google Gemini 对话代理。
 
-### 播报
+<details>
+<summary>Google 搜索工具的变通方法</summary>
 
-The `tts.speak` action is the modern way to use TTS. Add the `speak` action, select the Google Gemini TTS entity, select the media player entity or group to send the TTS audio to, and enter the message to speak.
+1. 前往 [![Open **设置** > **设备与服务** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 **Google Gemini**。
+2. 选择 **添加对话代理**。
+3. 在 **AI 工具**下，清除**设备控制**以及任何其他已选择的 AI 工具集。
+4. 清除**推荐模型设置**。
+   - 结果：会出现更多选项。
+5. 选择 **启用 Google 搜索工具**。
+6. 增加**回复中返回的最大 token 数**。
+7. 选择 **提交**。
+8. 前往 [![Open **设置** > **自动化与场景** > **脚本** in your Home Assistant instance.](https://my.home-assistant.io/badges/scripts.svg)](https://my.home-assistant.io/redirect/scripts/)，选择 **创建脚本** > **创建新脚本**。
+9. 选择 **菜单** [mdi:dots-vertical] > **在 YAML 中编辑**，然后输入以下内容。将 `conversation.google_generative_ai_2` 更改为您在第 2 步中添加的对话代理的实体 ID：
 
-Text-to-speech (TTS) generation is controllable, meaning you can use natural language to structure interactions and guide the style, accent, pace, and tone of the audio. You can change the way the text is spoken directly in the message by, e.g. entering "Say cheerfully: Have a wonderful day" instead of just "Have a wonderful day".
+    ```yaml
+    sequence:
+      - action: conversation.process
+        metadata: {}
+        data:
+          agent_id: conversation.google_generative_ai_2
+          text: "{{ query }}"
+        response_variable: result
+      - variables:
+          result:
+            response: "{{ result.response.speech.plain.speech }}"
+      - stop: ""
+        response_variable: result
+    alias: "Assist: Search Google"
+    description: >-
+      Uses Google Search to answer questions that are completely unrelated to
+      the smart home, and focus on current events or information in real time,
+      such as the current president, last night's game results, or release
+      dates.
+    fields:
+      query:
+        selector:
+          text: null
+        name: Query
+        description: The query to search Google for
+        required: true
+    ```
 
-For more options about `speak`, see the Speak section on the main [TTS](/home-assistant/integrations/tts/#service-speak) building block page.
+10. 选择 **保存**。
+11. 选择 **菜单** [mdi:dots-vertical] > **设置** > **语音助手**。
+12. 在 **公开**下，打开 **Assist**。
 
-In YAML, your action will look like this:
+</details>
 
+## 在自动化中使用 Google Gemini 文字转语音
+
+**Google Gemini** 集成会添加一个文字转语音实体。要从自动化或脚本中播放语音消息，请使用 [**Speak**](/home-assistant/actions/tts.speak/) 动作，并选择您的 Google Gemini 文字转语音实体作为目标。
+
+要从自动化或脚本中播放语音消息：
+
+1. 前往 [![Open **设置** > **自动化与场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择 **添加动作**。
+5. 选择您要控制的对象。在**按目标**下，选择您的 Google Gemini 文字转语音实体。
+6. 从该目标显示的动作中，选择 **Speak**。要选择 Gemini 语音，请在**选项**中设置 `voice`。有关支持的选项，请参阅 [Google Gemini 文字转语音动作选项](#google-gemini-text-to-speech-action-options)。
+7. 选择要在其上播放消息的**媒体播放器实体**，设置**消息**，并设置您想使用的其他任何选项。
+8. 选择 **保存**。
+
+<details>
+<summary>YAML 配置示例</summary>
 
 ```yaml
 action: tts.speak
 target:
-  entity_id: tts.google_generative_ai_tts
+  entity_id: tts.google_ai_tts
 data:
-  media_player_entity_id: media_player.tv
-  message: Say cheerfully: Have a wonderful day!
+  media_player_entity_id: media_player.living_room
+  message: "Say cheerfully: Have a wonderful day!"
   options:
-    voice: <voice-name>
+    voice: achernar
 ```
 
+</details>
 
-You can configure the following options:
+### Google Gemini 文字转语音动作选项
 
-| Option attribute | Optional | Description                                                                                                                                                                    | Example                      |
-| ---------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
-| `voice`          | yes      | The [voice name](https://ai.google.dev/gemini-api/docs/speech-generation#voices) to be used for the generated speech. The default is `zephyr`.                                 | `achernar`                   |
+```yaml
+voice:
+  description: "用于生成语音的语音名称。默认为 `zephyr`。有关可用的语音，请参阅 [Google AI 语音生成文档](https://ai.google.dev/gemini-api/docs/speech-generation#voices)。"
+  required: false
+  type: string
+```
 
-The input language is detected automatically. Check the [Google AI documentation](https://ai.google.dev/gemini-api/docs/speech-generation#languages) for the supported languages.
+Google Gemini 会自动检测输入语言。有关支持的语言，请参阅 [Google AI 语音生成文档](https://ai.google.dev/gemini-api/docs/speech-generation#languages)。
+
+## 与超级马里奥交谈
+
+您可以使用 Google Gemini 按照[超级马里奥语音助手教程](/home-assistant/voice_control/assist_create_open_ai_personality/)操作，让他控制您家中的设备。
+
+该教程使用的是 OpenAI，但您可以使用 Google Gemini 集成采用相同的方法。
 
 ## 视频教程
 
-This video tutorial explains how Google Gemini can be set up, how you can send an AI-generated message to your smart speaker when you arrive home, and how you can analyze an image taken from your doorbell camera as soon as someone rings the doorbell.
+本视频教程讲解了如何设置 Google Gemini、如何在您到家时将 AI 生成的消息发送到您的智能音箱，以及如何在有人按门铃时立即分析门铃摄像头拍摄的图像。
 
 <lite-youtube videoid="ivoYNd2vMR0" videotitle="AI in Home Assistant - A Complete Guide!" posterquality="maxresdefault"></lite-youtube>
 
-## 故障排除 {#troubleshooting}
+## 故障排除
 
-- To aid in diagnosing issues it may help to turn up verbose logging by adding these to your "`configuration.yaml`":
+- 为了帮助诊断问题，在 `configuration.yaml` 中添加以下内容以开启详细日志记录可能会有所帮助：
 
 ```yaml
 logger:
@@ -259,6 +227,16 @@ logger:
 
 ### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

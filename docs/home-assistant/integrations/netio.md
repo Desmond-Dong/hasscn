@@ -1,26 +1,112 @@
 ---
 title: Netio
-description: 'The Netio integration allows you to control your Netio(https://www.netio-products.com/en/overview/) Netio4, Netio4 All, and Netio 230B. These are smart。'
-
-ha_category:
-  - Switch
-ha_iot_class: Local Polling
 ha_release: 0.24
 ha_domain: netio
-ha_platforms:
-  - switch
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+  - title: 配置文件
+ha_integration_type: device
+ha_category:
+  - Plugs & switches
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @agners
+ha_platforms:
+  - sensor
+  - switch
+description: 将 Netio 智能电源插座集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Netio
 
-The **Netio** integration allows you to control your [Netio](https://www.netio-products.com/en/overview/) Netio4, Netio4 All, and Netio 230B. These are smart outlets controllable through Ethernet and/or Wi-Fi that reports consumptions (Netio4all). This integration requires Telnet to be enabled on the Netio device.
+**Netio** 集成 集成允许你控制和监控 [NETIO](https://www.netio-products.com/en/) 智能电源插座、插排和电源分配单元（PDU）。设备输出在 Home Assistant 中以 switch 实体的形式呈现。带计量功能的输出还会提供 传感器 实体。
 
-To use Netio devices in your installation, add the following to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. The integration is shown on the integrations page under [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/). Its entities are listed on the integration card itself and on the [**Entities**](https://my.home-assistant.io/redirect/entities/) tab.
+该集成通过 NETIO 机器对机器（M2M）API 的 JSON 版本在本地与设备通信，该 API 在所有当前的 NETIO 设备（如 PowerCable、PowerBox、PowerPDU 和 PowerDIN）以及较旧的 Netio4 系列上均可用。
+
+## 前提条件
+
+在设置集成之前，必须在设备上启用 JSON M2M API：
+
+1. 打开 NETIO 设备的网页界面。
+2. 前往 **Settings** > **M2M API Protocols** > **JSON API**。
+3. 启用 JSON API 并创建一个具有**读写**权限的账户。
+4. 记下该账户的用户名和密码；设置集成时需要用到它们。请注意，这些凭据与登录网页界面所用的凭据是分开的。
+
+## 配置
+
+要将 Netio device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=netio)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=netio) 按钮。
+
+- 搜索 **Netio** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：你的 NETIO 设备的主机名或 IP 地址。
+- **`Port`**：设备上 JSON API 网络服务器的端口。
+- **`Username`**：对 JSON API 具有读写权限的设备账户的用户名。
+- **`Password`**：设备账户的密码。
+- **`Uses an SSL certificate`**：使用 HTTPS 连接到设备。
+- **`Verify SSL certificate`**：使用 HTTPS 时验证设备的 SSL 证书。
+
+## 提供的实体
+
+该集成为设备的每个输出提供一个开关实体，允许你打开和关闭输出。实体以设备上配置的输出名称命名。
+
+并非所有 NETIO 设备都提供计量功能：例如 PowerCable 2Px、PowerBOX 3Px 或 PowerPDU 4Px 等型号仅支持开关，不提供传感器实体，而且在某些设备上只有部分输出具有计量功能。
+
+对于具有计量功能的输出，该集成还会为瞬时负载、电流和功率因数以及电能计数器提供传感器实体。可用的测量项取决于设备型号和固件。例如，较旧的设备（如 PowerPDU 4C）仅提供可重置的 **energy** 计数器。
+
+**energy** 传感器是可重置的计数器，而 **total energy** 传感器是不可重置的计数器。两者都测量所连接设备消耗的电能。你可以在[**能源**仪表盘](/home-assistant/docs/energy/individual-devices/)中将其中任一用作单个设备的用电量。
+
+**reverse energy** 和 **total reverse energy** 传感器测量反向流动的电能。它们默认处于禁用状态。不要将它们用作单个设备的用电量。
+
+## 数据更新
+
+该集成每 30 秒轮询一次设备。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+之后可以在设备网页界面中删除该 JSON API 账户。
+
+## 旧版 YAML 配置（已弃用）
+
+此集成的先前版本使用基于 Telnet 的（KSHELL）M2M API，并通过 YAML 进行配置。此配置方法已被弃用，将在 Home Assistant 2027.3.0 中移除。请改为按照上述说明通过 UI 设置集成。
+
+请注意，较旧的 Koukaam NETIO-230x 设备不提供 JSON API，仅通过已弃用的 YAML 配置提供支持。
+
+<details>
+<summary>已弃用的 YAML 配置</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -37,48 +123,50 @@ switch:
 
 ```yaml
 host:
-  description: "The IP address of your Netio plug, e.g., `http://192.168.1.32`."
+  description: "你的 Netio 插座的 IP 地址，例如 `http://192.168.1.32`。"
   required: true
   type: string
 port:
-  description: The port to communicate with the switch.
+  description: 与开关通信的端口。
   required: true
   default: 1234
   type: integer
 username:
-  description: The username for your plug.
+  description: 你的插座的用户名。
   required: true
   default: admin
   type: string
 password:
-  description: The password for your plug.
+  description: 你的插座的密码。
   required: true
   type: string
 outlets:
-  description: "List of all outlets. Consisting of a number and a name [No.]: [Name]."
+  description: "所有插孔的列表。由编号和名称组成 [No.]: [Name]。"
   required: false
   type: list
 ```
 
-要从 Netio 设备获取推送更新，可以在设备界面中添加此 Lua 代码，作为“Netio”“系统变量更新”上触发的操作，并指定“始终”计划：
+要从 Netio 设备获取推送更新，可以在设备界面中添加以下 Lua 代码，作为由 "Netio" "System variables updated" 触发并使用 'Always' 计划的动作：
 
 ```lua
 -- this will send socket and consumption status updates via CGI
 -- to given address. Associate with 'System variables update' event
 -- to get consumption updates when they show up
 
-本地地址='ha:8123'
-本地路径 = '/api/netio/<主机>'
+local address='ha:8123'
+local path = '/api/netio/<host>'
 
-本地输出 = {}
-for i = 1, 4 for _, 成对执行什么({'state', 'consumation',
-                        '累积消费'，'消费开始'}) 做
-    local varname = string.format('输出%d_%s', i, 什么)
-    表.插入（输出，
+local output = {}
+for i = 1, 4 do for _, what in pairs({'state', 'consumption',
+                        'cumulatedConsumption', 'consumptionStart'}) do
+    local varname = string.format('output%d_%s', i, what)
+    table.insert(output,
         varname..'='..tostring(devices.system[varname]):gsub(" ","|"))
-结束结束
+end end
 
 local qs = table.concat(output, '&')
 local url = string.format('http://%s%s?%s', address, path, qs)
 devices.system.CustomCGI{url=url}
 ```
+
+</details>

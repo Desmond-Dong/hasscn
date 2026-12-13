@@ -1,132 +1,131 @@
 ---
-title: 自动化 YAML
-description: '自动化在 Home Assistant 中可以通过界面创建，但会以 YAML 格式存储。如果你想编辑某个自动化的 YAML，请选择该自动化，打开右上角菜单，然后选择 以 YAML 编辑。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: YAML 格式的自动化
+description: 面向高级用户的参考文档，介绍如何直接用 YAML 编写自动化，包括完整结构、附加选项，以及如何从 configuration.yaml 管理自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 自动化 YAML
 
-自动化在 Home Assistant 中可以通过界面创建，但会以 YAML 格式存储。如果你想编辑某个自动化的 YAML，请选择该自动化，打开右上角菜单，然后选择 **以 YAML 编辑**。
+自动化通常通过 Home Assistant 的用户界面创建，但以 YAML 格式存储。如果你想编辑某个自动化的 YAML，请选择该自动化，点击右上角的菜单按钮，然后选择 **Edit in YAML**（以 YAML 编辑）。
 
-界面会将你的自动化写入 `automations.yaml`。该文件由界面管理，不应手动编辑。
+用户界面会将你的自动化写入 `automations.yaml`。该文件由用户界面管理，不应手动编辑。
 
-你也可以直接在 **`configuration.yaml`** 或其他 YAML 文件中编写自动化。你可以通过在 `configuration.yaml` 中添加带标签的 `automation` 块来实现：
+你也可以直接在 `configuration.yaml` 或其他 YAML 文件中编写自动化。方法是在 `configuration.yaml` 中添加一个带标签的 `automation` 块：
 
 ```yaml
-# UI 工作所需的配置
+# The configuration required for the UI to work
 automation: !include automations.yaml
 
-# 带标签的自动化块
+# Labeled automation block
 automation kitchen:
   - triggers:
       - trigger: ...
 ```
 
-你可以添加任意数量的带标签 `automation` 块。
+你可以根据需要添加任意多个带标签的 `automation` 块。
 
+在 YAML 文件中更改自动化后，需要重新加载它们。具体步骤请参考[重新加载自动化](#reloading-automations)。
+
+```yaml
 alias:
-  description: 自动化的友好名称。
+  description: 自动化的名称。
   required: false
   type: string
 id:
-  description: 自定义唯一 ID，允许你在界面中更改名称和 `entity_id`，并启用调试跟踪。
+  description: >
+    自动化的唯一 ID。有了 ID，你就可以在用户界面中更改名称和实体（entity）ID，并且自动化会保存调试跟踪。ID 必须是文本。如果要使用数字，请将其放在引号中，例如 `id: "1700000000000"`。
   required: false
   type: string
 description:
-  description: 自定义的描述。
+  description: 自动化的描述。
   required: false
-  default: ''
   type: string
 initial_state:
-  description: 用于定义自动化启动时的状态。未设置时，状态将从上次运行中恢复。参见 [自动化初始状态](#自动化初始状态)。
+  description: 用于定义自动化在启动时的状态。未设置时，状态将从上次运行中恢复。如果没有可恢复的状态，自动化将被开启。参见[自动化初始状态](#automation-initial-state)。
   required: false
   type: boolean
-  default: 从上次运行恢复
+  default: 从上次运行恢复，否则为 `true`
 trace:
-  description: "配置存储的跟踪值，目前只能配置 `stored_traces`。"
+  description: "所存储跟踪的配置值，目前只能配置 `stored_traces`。"
   required: false
   default: {}
   type: map
   keys:
     stored_traces:
-      description: "存储的跟踪数量。参见 [调试跟踪存储数量](#调试跟踪存储数量)。"
+      description: "将存储的跟踪数量。参见[存储的调试跟踪数量](#number-of-debug-traces-stored)。"
       type: integer
       default: 5
       required: false
 variables:
-  description: "可在模板中使用的变量，包括 `conditions` 和 `actions` 中。"
+  description: "将在模板中可用的变量，包括在 `conditions` 和 `actions` 中。"
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: "变量的值。任何 YAML 都有效。也可以使用模板传递值给变量。"
+      description: "变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。"
       type: any
 trigger_variables:
-  description: "可在 [模板触发器](/home-assistant/docs/automation/trigger/#template-触发器) 中使用的变量。"
+  description: "可在所有触发器（trigger）的模板中使用的变量，例如在[模板触发器](/home-assistant/triggers/template/)中、在触发器的 `enabled` 选项中、在事件触发器的 `event_type` 中、在 webhook 触发器的 `webhook_id` 中，或在 MQTT 触发器的 `topic` 中。Home Assistant 在设置触发器时会设置这些变量，例如在加载自动化时或开启自动化时。"
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: "变量的值。任何 YAML 都有效。只能使用 [受限模板](/home-assistant/docs/configuration/templating/#受限模板)。"
+      description: "变量的值。任何 YAML 都是有效的。只能使用[受限模板](/home-assistant/docs/templating/limited-templates/)。"
       type: any
 mode:
-  description: "控制当自动化仍在执行之前的一次或多次调用时，新调用会发生什么。参见 [自动化模式](#自动化模式)。"
+  description: "控制当自动化仍在由一次或多次先前的调用运行时再次被调用会发生什么。参见[自动化模式](/home-assistant/docs/automation/modes/)。"
   required: false
   type: string
   default: single
 max:
-  description: "控制同时执行和/或排队等待执行的最大运行次数。仅适用于 `queued` 和 `parallel` 模式。"
+  description: "控制同时执行和/或排队等待运行的最大运行次数。仅对 `queued` 和 `parallel` 模式有效。最小值为 2。"
   required: false
   type: integer
   default: 10
 max_exceeded:
-  description: "当超过 `max` 时（对于 `single` 模式实际上是 1），将发出日志消息指示已发生此情况。此选项控制该日志消息的严重级别。有效选项列表请参见 [日志级别](/home-assistant/integrations/logger/#日志级别)。也可以指定 `silent` 来抑制消息输出。"
+  description: "当超过 `max`（对于 `single` 模式实际上为 1）时，会发出一条日志消息以表明发生了这种情况。此选项控制该日志消息的严重级别。有效选项列表参见[日志级别](/home-assistant/integrations/logger/#log-levels)。也可以指定 `silent` 来抑制该消息的发出。"
   required: false
   type: string
-  default: 警告
+  default: warning
 triggers:
-  description: "将启动自动化的触发器。可以添加多个触发器，当任一触发器触发时，自动化将启动。"
+  description: "将启动自动化的触发器。可以添加多个触发器，其中任何一个触发器触发时自动化都会启动。"
   required: true
   type: list
   keys:
-    id:
-      description: "一个 ID，可在自动化中用于确定哪个触发器导致自动化启动。"
+    alias:
+      description: "触发器的名称。它显示在自动化编辑器和跟踪中。"
       type: string
       required: false
+    id:
+      description: "一个 ID，可在自动化中用于确定是哪个触发器导致自动化启动。ID 必须是文本。如果要使用数字，请将其放在引号中。"
+      type: string
+      required: false
+    enabled:
+      description: "设置为 `false` 可禁用该触发器。你也可以使用[受限模板](/home-assistant/docs/templating/limited-templates/)。详情请参考[禁用触发器](/home-assistant/docs/automation/trigger/#disabling-a-trigger)。"
+      type: [boolean, template]
+      required: false
+      default: true
     variables:
-      description: "在条件和动作序列中可用的变量。"
+      description: "将在条件和动作（action）序列中可用的变量。"
       required: false
       default: {}
       type: map
       keys:
         PARAMETER_NAME:
-          description: "变量的值。任何 YAML 都有效。也可以使用模板传递值给变量。"
+          description: "变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。"
           type: any
 conditions:
-  description: 必须为 `true` 才能启动自动化的条件。默认情况下，所有列出的条件都必须为 `true`，你可以使用 [逻辑条件](/home-assistant/docs/scripts/conditions/#逻辑条件) 来更改此默认行为。
+  description: 自动化运行动作前必须为 `true` 的条件（condition）。当触发器启动自动化时，Home Assistant 会检查这些条件。如果不满足，自动化将停止。默认情况下，列出的所有条件都必须为 `true`。要改变这一点，请使用 [And](/home-assistant/conditions/and/)、[Or](/home-assistant/conditions/or/) 和 [Not](/home-assistant/conditions/not/) 条件。
   required: false
   type: list
 actions:
-  description: "脚本中要执行的动作序列。"
+  description: "自动化中要执行的动作序列。"
   required: true
   type: list
-
-### 自动化模式
-
-| 模式       | 描述                                                                                                     |
-| ---------- | --------------------------------------------------------------------------------------------------------------- |
-| `single`   | 不启动新运行。发出警告。                                                                        |
-| `restart`  | 先停止之前的运行，然后启动新运行。                                                              |
-| `queued`   | 在所有之前的运行完成后启动新运行。运行保证按排队顺序执行。 |
-| `parallel` | 与之前的运行并行启动新的独立运行。                                                    |
-
-<p class='img'>
-  <img src='/home-assistant/images/integrations/script/script_modes.jpg'>
-</p>
+```
 
 ## YAML 示例
 
-以下是一个基于 YAML 的自动化示例，你可以添加到 **`configuration.yaml`** 中。
+一个基于 YAML 的自动化示例，你可以将其添加到 `configuration.yaml` 中。
 
 ```yaml
 # Example of entry in configuration.yaml
@@ -141,13 +140,18 @@ automation my_lights:
         event: sunset
         offset: "-01:00:00"
       - trigger: state
-        entity_id: all
+        entity_id:
+          - person.paulus
+          - person.anne_therese
         to: "home"
     conditions:
       # Prefix the first line of each condition configuration
-      # with a '-'' to enter multiple
+      # with a '-' to enter multiple
       - condition: state
-        entity_id: all
+        entity_id:
+          - person.paulus
+          - person.anne_therese
+        match: any
         state: "home"
       - condition: time
         after: "16:00:00"
@@ -156,14 +160,14 @@ automation my_lights:
       # With a single action entry, we don't need a '-' before action - though you can if you want to
       - action: homeassistant.turn_on
         target:
-          entity_id: group.living_room
+          entity_id: light.living_room
 
   # Turn off lights when everybody leaves the house
   - alias: "Rule 2 - Away Mode"
     triggers:
       - trigger: state
-        entity_id: all
-        to: "not_home"
+        entity_id: zone.home
+        to: "0"
     actions:
       - action: light.turn_off
         target:
@@ -196,16 +200,33 @@ automation my_lights:
       - action: notify.pushover
         data:
           title: "Cube event detected"
-          message: "Cube has triggered this event: "
+          message: "Cube has triggered this event: {{ trigger.event }}"
 ```
 
-## 额外选项
+## 旧版 YAML 语法
 
-直接在 YAML 中编写自动化时，你可以使用 UI 中不可用的高级选项。
+较旧的示例（例如论坛帖子、指南或蓝图中的示例）可能使用已被重命名的键。Home Assistant 仍然接受旧键，因此这些示例可以继续使用。当你在编辑器中保存自动化时，Home Assistant 会将键更改为当前名称。
+
+被重命名的键包括：
+
+- 动作中的 `service:` 现在是 `action:`。
+  - 在 Home Assistant 2024.8 中重命名。
+- 触发器中的 `platform:` 现在是 `trigger:`。
+  - 在 Home Assistant 2024.10 中重命名。
+- 自动化的顶层 `trigger:`、`condition:` 和 `action:` 键现在是 `triggers:`、`conditions:` 和 `actions:`。
+  - 在 Home Assistant 2024.10 中重命名。
+
+在自动化级别，`triggers:`、`conditions:` 和 `actions:` 使用复数形式。而在这些列表中标识触发器或条件的键保持单数形式（`trigger:` 或 `condition:`），动作调用使用单数形式的 `action:`。
+
+要么使用旧键，要么使用新键，不要在同一位置同时使用两者。例如，一个自动化不能同时拥有 `trigger:` 和 `triggers:`。在将旧示例的一部分复制到你的自动化之前，请将其键更改为当前名称。
+
+## 附加选项
+
+某些选项只有在直接用 YAML 编写自动化时才可用，无法通过用户界面配置。
 
 ### 自动化初始状态
 
-启动时，自动化默认恢复上次 Home Assistant 运行时的状态。这可以通过 `initial_state` 选项控制。将其设置为 `false` 或 `true` 可强制初始状态为关闭或开启。
+启动时，自动化默认会恢复 Home Assistant 上次运行时的状态。这可以通过 `initial_state` 选项控制。将其设置为 `false` 或 `true` 可强制初始状态为关闭或开启。
 
 ```yaml
 automation:
@@ -215,9 +236,9 @@ automation:
       - trigger: ...
 ```
 
-### 调试跟踪存储数量
+### 存储的调试跟踪数量
 
-使用 YAML 时，你可以配置自动化存储的调试跟踪数量。这通过 `trace` 下的 `stored_traces` 选项控制。将 `stored_traces` 设置为你希望为该自动化存储的跟踪数量。如果未指定，将使用默认值 5。
+使用 YAML 时，你可以配置为自动化存储的调试跟踪数量。这通过 `trace` 下的 `stored_traces` 选项控制。将 `stored_traces` 设置为你希望为该特定自动化存储的跟踪数量。如果未指定，将使用默认值 5。
 
 ```yaml
 automation:
@@ -230,7 +251,7 @@ automation:
 
 ## 将 YAML 自动化迁移到 `automations.yaml`
 
-如果你想将手动编写的自动化迁移到编辑器中使用，需要将它们复制到 `automations.yaml`。确保 `automations.yaml` 仍然是一个列表！对于每个复制的自动化，你需要添加一个 `id`。这可以是任何字符串，只要它是唯一的。
+如果你想将手动编写的自动化迁移到编辑器中管理，则需要将它们复制到 `automations.yaml`。请确保 `automations.yaml` 保持为列表！对于复制的每个自动化，你都必须添加一个 `id`。它可以是任何字符串，只要唯一即可。
 
 ```yaml
 # Example automations.yaml entry. Note, automations.yaml is always a list!
@@ -246,15 +267,42 @@ automation:
       entity_id: sensor.temperature
       above: 17
       below: 25
-      value_template: ""
+      value_template: "{{ float(state.state) + 2 }}"
   actions:
     - action: light.turn_on
 ```
 
-### 删除自动化
+<a id="deleting-automations"></a>
 
-当自动化仍然显示在 Home Assistant 仪表盘中，即使在 YAML 文件中已删除，你需要在 UI 中删除它们。
+## 从 YAML 文件中移除自动化
 
-要完全删除它们，请前往 UI [**设置** > **设备与服务** > **实体**](https://my.home-assistant.io/redirect/entities/)，在搜索框中查找或滚动找到该自动化。
+要删除你在用户界面中管理的自动化，请使用自动化编辑器。具体步骤请参考[复制、关闭或删除自动化](/home-assistant/docs/automation/editor/#duplicating-turning-off-or-deleting-an-automation)。
 
-勾选你想删除的自动化旁边的复选框，然后从屏幕右上角选择"删除选中项"。
+在移除自动化之前，请检查是否有其他自动化、脚本或仪表盘在使用它。
+
+要移除你用 YAML 编写的自动化：
+
+1. 打开包含该自动化的 YAML 文件，例如 `configuration.yaml`。关于如何设置文件访问权限和编辑器，请参考[编辑 `configuration.yaml`](/home-assistant/docs/configuration/#editing-configurationyaml)。
+   - 如果该自动化位于 `automations.yaml` 中并且有 `id`，请改为在自动化编辑器中删除它。
+2. 删除整个自动化。它以一行以 `-` 开头的内容开始，例如 `- id:`、`- alias:` 或 `- triggers:`。它在下一个以相同缩进的 `-` 开头的行之前结束。
+   - 如果你使用 [`!include_dir_list`](/home-assistant/docs/configuration/splitting_configuration/#example-include_dir_list) 将自动化拆分为每个自动化一个文件，则该文件只包含此自动化，且开头没有 `-`。此时应删除整个文件。
+3. [检查配置](/home-assistant/docs/configuration/#validating-the-configuration)，然后[重新加载你的自动化](#reloading-automations)。
+   - 结果：该自动化被移除。如果它有 `id`，其实体将保留，直到你删除它。
+4. 如果该自动化有 `id`，请删除其实体：
+   1. 前往 [![Open **Settings** > **Devices & services** > **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/)。
+   2. 选择 **Enter selection mode**（进入选择模式），然后选择该自动化。
+   3. 选择三个点 [mdi:dots-vertical] 菜单，然后选择 **Delete selected**（删除所选）。确认删除。
+
+## 重新加载自动化
+
+在 YAML 文件中更改自动化后，请重新加载它们以应用更改。重新加载只影响你更改过的自动化：
+
+- 如果其中某个自动化正在运行，该运行将停止。
+- 如果其中某个自动化的 **For at least**（至少持续）时长正在进行中，该时长将丢失。
+
+详情请参考[当运行在完成前停止时](/home-assistant/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
+
+1. 前往 [![Open **Settings** > **Tools** > **YAML** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_yaml.svg)](https://my.home-assistant.io/redirect/tools_yaml/)。
+2. 在 **YAML configuration reloading**（YAML 配置重新加载）下，选择 **Automations**（自动化）。
+
+要从自动化或脚本中重新加载自动化，请使用[重新加载自动化](/home-assistant/actions/automation.reload/)动作。

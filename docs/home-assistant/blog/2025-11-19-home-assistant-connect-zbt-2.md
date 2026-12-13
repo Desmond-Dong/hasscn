@@ -1,18 +1,19 @@
 ---
-title: 更强者更进一步：Home Assistant Connect ZBT-2
-description: '<img src=''/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/art.webp'' style=''border: 0;box-shadow: none;'' alt="The best gets better - Home。'
+title: 精益求精：Home Assistant Connect ZBT-2
+description: 我们发布最新硬件，帮助将 Zigbee、Thread 或 Matter 设备连接到 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 更强者更进一步：Home Assistant Connect ZBT-2
+
+# 精益求精：Home Assistant Connect ZBT-2
 
 <img src='/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/art.webp' style='border: 0;box-shadow: none;' alt="The best gets better - Home Assistant Connect ZBT-2">
 
-开始使用 Zigbee 或 Thread 的最简单方式，现在变得更好了：Home Assistant Connect ZBT-2。这个 USB 适配器可直接插入你的 Home Assistant 系统，为你打开一个更广阔的智能设备世界。凭借精心调校的天线和新一代芯片，对于任何想把 Zigbee、Thread 或 Matter 设备直接接入 Home Assistant 的人来说，它都是一次显著升级。
+有了 Home Assistant Connect ZBT-2，入门 Zigbee 或 Thread 变得前所未有的简单。这款 USB 适配器只需插入你的 Home Assistant 系统，即可开启一个充满智能设备可能性的世界。凭借精心调校的天线和下一代芯片，对于任何希望将 Zigbee、Thread 或 Matter 设备直接连接到 Home Assistant 的人来说，这都是一次巨大的飞跃。
 
-对于所有 Zigbee 爱好者来说，这可能会是你今年最值得做的一次升级。我们几乎把这项技术的每一寸潜力都榨干了，让它在覆盖范围、速度和稳定性上都尽可能做到最好。对于 Thread 用户也是一样（*没错，这个昵称是我刚想出来的* 😎），不论是 Matter 还是 [ESPHome Thread](https://esphome.io/components/openthread/) 连接，都会更加稳固。你可以选择让 Connect ZBT-2 专门运行 Zigbee 网络或 Thread 网络，它都会为对应协议提供最佳体验（如果这些名字对你来说听起来像新出的流媒体服务，那下面我们也会有解释）。
+对于所有 Zigbee 爱好者来说，这可能是你今年能做出的最佳升级。我们榨干了这项技术的每一分潜力，让它拥有尽可能最佳的覆盖范围、速度和稳定性。对于 Thread 爱好者（*没错，这个酷炫的昵称是我刚想出来的* 😎）也是如此，它能让 Matter 或 [ESPHome Thread](https://esphome.io/components/openthread/) 连接坚如磐石。你可以选择让 Connect ZBT-2 专用于运行 Zigbee 或 Thread 网络，它会为该协议提供最佳体验（如果这些名字对你来说听起来像新的流媒体服务，请查看下方的说明）。
 
-如果你现在还在家里摆着三四个不同的中枢，那你还在等什么——等下一次大规模服务宕机把你的智能家居一锅端吗？是时候摆脱那些云端 Hub，把隐私重新拿回来了。额外的好处是，你的设备往往还能获得更多控制能力、更强覆盖和更高韧性。
+如果你还是那种同时使用三个不同集线器的人，你还在等什么……等又一次大型服务器宕机搞垮你的智能家居吗？今天就抛弃那些云端集线器，夺回你的隐私。额外的好处是，你的设备可能会获得更多控制选项、更好的覆盖范围和更强的韧性。
 
-产品今天起正式开售，建议零售价为 49 美元 / 45 欧元（具体零售价会因渠道不同而有所差异）。每一次购买，都在支持由 Nabu Casa 与 Open Home Foundation 设计和打造的硬件，也在为 Home Assistant 的持续开发提供资金。若想了解快速参数、详细信息和购买渠道，请访问我们*漂亮极了*的 [Home Assistant Connect ZBT-2 页面](/home-assistant/connect/zbt-2)。
+即日起发售，售价 49 美元和 45 欧元起（这是建议零售价，实际价格因零售商而异）。由 Nabu Casa 和 Open Home Foundation 设计和制造，每一次购买都有助于资助 Home Assistant 的开发。如需快速了解规格、详情和购买渠道，请访问我们*精美的* [Home Assistant Connect ZBT-2 页面](https://www.home-assistant.io/connect/zbt-2)。
 
 <a href="/home-assistant/connect/zbt-2#buy" style="display:block;text-align:center;">
     <img src='/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/buy.webp' style='border: 0;box-shadow: none;' alt="Buy the Home Assistant Connect ZBT-2">
@@ -21,86 +22,91 @@ description: '<img src=''/home-assistant/images/blog/2025-11-home-assistant-conn
 
 <br>
 
-简短来说，它们都是开放标准，让智能设备可以直接与你选择的智能中枢（比如 Home Assistant）通信。我们喜欢开放标准，因为它们不依赖云端，这意味着设备在你家里始终由你掌控，不会因为厂商哪天不想再付服务器费用就突然变成“电子垃圾”。而且，当它们与 Home Assistant 一起使用时，你的智能家居数据也无需离开家门，这对隐私总是更好的。
+<details>
+<summary>什么是 Zigbee、Thread 和 Matter？</summary>
 
-**Zigbee** 是一项无线标准，近二十年来一直是智能家居技术的重要基石，支持来自 Philips Hue、IKEA、Aqara、Sonoff、[frient](/home-assistant/blog/2025/09/02/frient-joins-works-with-home-assistant/) 和 [ThirdReality](/home-assistant/blog/2022/10/13/third-reality-partner/) 等品牌的数千款设备。很大概率你家里已经有其中一些设备，而且它们往往自带自己的 Hub。但说实话，这些额外 Hub 只是占地方，把所有东西直接接入 Home Assistant 会更好 😉。
+简而言之，它们都是开放标准，可以让智能设备直接与你选择的智能集线器（如 Home Assistant）通信。我们热爱开放标准，因为它们不依赖云端，这意味着你的设备在家中完全由你掌控，即使制造商厌倦了支付服务器费用，也不会有设备变成"砖头"的风险。此外，与 Home Assistant 一起使用时，你的智能家居数据永远无需离开你的家，这对隐私总是更有利的。
 
-**Matter** 是当前最热门的新标准——[它的技术非常前沿](/home-assistant/integrations/matter/#what-does-thread-have-to-do-with-matter)，发展速度也非常快。它可以通过 Wi-Fi 与设备通信，但如果设备是电池供电的，那大概率会改用 **Thread**。使用 Thread 的 Matter 设备已经越来越成熟，而且其中许多都已经通过 [Works with Home Assistant](https://works-with.home-assistant.io/) 认证，包括来自 [Nuki](/home-assistant/blog/2025/07/03/nuki-joins-works-with-home-assistant/)、[Eve](/home-assistant/blog/2025/04/29/eve-joins-works-with-home-assistant/)、[MotionBlinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/) 和 [Aqara](/home-assistant/blog/2024/09/03/aqara-joins-works-with-home-assistant/) 的产品。
+**Zigbee** 是一项无线标准，近二十年来一直是智能家居技术的基石，拥有来自 Philips Hue、IKEA、Aqara、Sonoff、[frient](/home-assistant/blog/2025/09/02/frient-joins-works-with-home-assistant/) 和 [ThirdReality](/home-assistant/blog/2022/10/13/third-reality-partner/) 等品牌的数千种设备。你家里很可能已经有一些这样的设备，它们配有各自的集线器，坦白说这些集线器只是在占用额外空间，因为一切都直接连接到 Home Assistant 会更好 😉。
 
-无论你把 Connect ZBT-2 配置成 Zigbee 还是 Thread，都很难选错，因为这两种标准都能覆盖几乎所有智能家居需求。它们都能为设备带来出色的电池续航、减轻 Wi-Fi 压力，而且还有点反直觉地是，[设备越多](/home-assistant/integrations/zha/#using-router-devices-to-add-more-devices)，网络覆盖和稳定性反而可能越好。
+**Matter** 是全新的重要标准——[其技术非常前沿](/home-assistant/connectivity/matter/#what-does-thread-have-to-do-with-matter)，而且发展迅速。它可以使用 Wi-Fi 与设备通信，但如果设备是电池供电的，它可能会改用 **Thread**。使用 Thread 的 Matter 设备正变得越来越好，其中许多已获得 [Works with Home Assistant](https://works-with.home-assistant.io/) 认证，包括来自 [Nuki](/home-assistant/blog/2025/07/03/nuki-joins-works-with-home-assistant/)、[Eve](/home-assistant/blog/2025/04/29/eve-joins-works-with-home-assistant/)、[MotionBlinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/) 和 [Aqara](/home-assistant/blog/2024/09/03/aqara-joins-works-with-home-assistant/) 的设备。
+
+无论你将 Connect ZBT-2 设置为使用 Zigbee 还是 Thread，都不会出错，因为这两种标准都拥有几乎能满足所有智能家居需求的设备。两者都能为设备提供出色的电池续航，减轻 Wi-Fi 的负担，而且与直觉相反的是，[设备越多](/home-assistant/connectivity/zigbee/#using-router-devices-to-add-more-devices)，覆盖范围和稳定性反而可能越好。
+
+</details>
 
 ## 站在巨人的肩膀上
 
-2022 年，我们发布了 [Home Assistant Connect ZBT-1](/home-assistant/connect/zbt-1/)（最初名为 [SkyConnect](/home-assistant/blog/2024/06/13/zbt1-annoucement/)），它是 Connect 系列的首款产品，也是我们的第一款 USB 适配器。Connect ZBT-1 从设计之初就是为了成为把 Zigbee 设备接入 Home Assistant 最简单、最稳定的方式。它还支持 Thread 连接，而这在当时是非常新的能力。几年过去了，它至今仍然获得软件支持，也是社区中广受喜爱的产品。
+2022 年，我们发布了 [Home Assistant Connect ZBT-1](https://www.home-assistant.io/connectzbt1/)（最初名为 [SkyConnect](/home-assistant/blog/2024/06/13/zbt1-annoucement/)），这是 Connect 产品线的首款产品，也是我们的首款 USB 适配器。Connect ZBT-1 的设计初衷是成为将 Zigbee 设备连接到 Home Assistant 的最简单、最稳定的方式。它还附带 Thread 连接支持，这在当时是非常新的技术。这么多年过去了，它仍在持续获得软件支持，并深受社区喜爱。
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/zbt-1-x-zbt-2.webp" alt="The Connect ZBT-1 next to the Connect ZBT-2" style="width:100%;max-width:700px;">
 </div>
 
-Connect ZBT-1 的销量帮助资助了 Home Assistant 的开发，而我们从中学到的大量经验，也直接影响了它的下一代产品。遗憾的是，尽管我们非常喜爱小巧的 Connect ZBT-1，但今天我们还是要和它说再见了。我们**现已停止生产 Connect ZBT-1**，不过软件支持仍将继续。如果你还在使用 Connect ZBT-1，请放心，它还会在未来很长时间里继续正常工作。
+Connect ZBT-1 的销售帮助资助了 Home Assistant 的开发，我们也从中学到了许多，这些经验影响了它的下一代产品。然而，尽管我们非常喜爱小小的 Connect ZBT-1，今天我们要说再见了。我们**现已停止生产 Connect ZBT-1**，但软件支持将继续。如果你仍在使用 Connect ZBT-1，预计它在未来很长一段时间内都会继续正常工作。
 
-如果你打算用 Connect ZBT-2 来升级 Zigbee 网络，也别忘了，你依然可以继续把 Connect ZBT-1 用作体验 Thread 的入口——[切换工作模式](https://support.nabucasa.com/hc/en-us/articles/26124710072861-Switching-from-Zigbee-to-Thread-support-on-Home-Assistant-Connect-ZBT-1) 非常简单。
+如果你想用 Connect ZBT-2 升级你的 Zigbee 网络，别忘了你可以继续使用 Connect ZBT-1 来初步体验 Thread 的世界——[切换运行模式](https://support.nabucasa.com/hc/en-us/articles/26124710072861-Switching-from-Zigbee-to-Thread-support-on-Home-Assistant-Connect-ZBT-1)非常简单。
 
 ## 全面升级
 
-与前代相比，这一代几乎所有方面都做了升级。首先，产品编号从 ZBT-1 变成了 ZBT-2……数字都翻倍了，那不是已经 2 倍更强了吗！但当然，升级远不止这些。
+与前代产品相比，这个版本升级了一切。首先，我们把产品编号从 ZBT-1 翻倍到了 ZBT-2……这已经好上 2 倍了！但肯定不止于此。
 
-### 从“棒子”升级到天线形态
+### 带天线的设计
 
-为了实现最佳性能，我们首先放弃了过去那种小小的“USB 棒”形态。小巧的 USB 设备确实方便，但 USB 端口周围以及附近电子设备往往会产生干扰，削弱信号。对于 Connect ZBT-1，我们一直建议搭配 USB 延长线使用，以便把适配器远离干扰源。
+首先，为了达到巅峰性能，我们摒弃了小巧的"棒状"外形。小型 USB 棒虽然方便，但 USB 接口和附近的电子元件会产生干扰，削弱信号。对于 Connect ZBT-1，我们建议使用 USB 延长线，让适配器远离噪声源。
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/antenna-upgrade.webp" alt="Diagram of the how the ZBT-1 antenna compares to the new antenna of the ZBT-2" style="width:100%;max-width:700px;">
-    天线尺寸从安全别针级别 🧷，进化成了汤匙级别 🥄
+    天线从别针大小 🧷 变成了汤匙大小 🥄
 </div>
 
-有了 Connect ZBT-2，这个问题在设计上就被解决了。它现在是一套独立底座加天线的结构，更容易摆放到理想位置，而且这套天线是专门为 Zigbee 和 Thread 精细调校的。更大的天线不仅更擅长把信号发到更远的设备，也更善于接收远处设备发来的微弱信号。我们甚至还优化了底座，底座本身相当于一个“接地平面”，能进一步提升天线性能。包装中还附带 1.5 米（4.9 英尺）USB 线缆，方便你把它摆在一个更理想、干扰更少的位置。
+有了 Connect ZBT-2，我们从根本上解决了这个问题。它现在是一个独立的天线和底座，针对 Zigbee 和 Thread 进行了完美调校，因此更容易正确摆放。更大的天线不仅擅长向更远的设备广播信号，也擅长监听来自远处设备的微弱信号。我们甚至优化了充当"接地平面"的底座，从而提升天线的性能。它附带一根 1.5 米（4.9 英尺）的 USB 线，让你可以将其放置在合适的位置以避免任何干扰。
 
-### 四倍速度
+### 四倍的速度
 
-Connect ZBT-2 内部采用的是 Silicon Labs MG24，这是一颗先进的 Zigbee / Thread SoC。与 Connect ZBT-1 所使用的 MG21 相比，它拥有更强的处理能力，以及对弱信号更好的接收灵敏度。
+Connect ZBT-2 内部搭载的是 Silicon Labs MG24，这是一款先进的 Zigbee/Thread 片上系统。与 Connect ZBT-1 中使用的 MG21 相比，它带来了更高的处理能力和对微弱信号更好的灵敏度。
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/4x-speed.webp" alt="Comparison of the speed (in terms of baud rate) between the ZBT-1 and ZBT-2" style="width:100%;max-width:700px;">
     波特率越高越好 😜
 </div>
 
-我们也借机把芯片内部通信速度提高了四倍——将波特率从 115,200 bps 提升到了 460,800 bps。在测试中，我们观察到设备响应速度有稳定提升。别期待灯会快 4 倍亮起来，但当你一次性打开多台设备时，你一定会感受到差异。
+我们还借此机会将芯片的内部通信速度提升了四倍——将波特率从 115,200 bps 提高到 460,800 bps。在我们的测试中，我们看到了设备响应速度的持续提升。不要指望你的设备开启速度快四倍，但在同时开启多个设备时，你会感受到差别。
 
 ### 为 Home Assistant 而生
 
-充分利用这些性能提升其实非常简单，因为我们一直致力于让 Home Assistant 硬件足够容易上手。你只要用附带线缆把设备插到 Home Assistant 主机的空闲 USB 接口上，设置向导就会带你完成后续所有流程。之所以这一切能如此顺畅，是因为把 Zigbee 和 Thread 集成到 Home Assistant 中的那群人，也同时参与了 Connect ZBT-2 的打造。
+充分利用这些性能非常简单，因为我们始终致力于让 Home Assistant 硬件极易上手。只需使用随附的线缆将设备插入 Home Assistant 系统上的空闲 USB 接口，设置向导就会引导你完成一切。这一切之所以如此顺畅，是因为将 Zigbee 和 Thread 构建到 Home Assistant 中的同一批人也参与了 Connect ZBT-2 的开发。
 
-你可以在几分钟内建立新的 Zigbee 或 Thread 网络，或者使用我们改进过的迁移工具，把已有网络迁移过来。这是一次非常轻松的升级，大多数适配器都只要点几下就能完成迁移。更棒的是，所有升级到新适配器的 Home Assistant 用户都会从这些新的迁移工具中受益。这又是一个典型例子：硬件销售反过来推动了软件开发的提升。
+你可以在几分钟内启动新的 Zigbee 或 Thread 网络，或者使用我们改进的迁移工具迁移现有网络。这是一次非常轻松的升级，大多数适配器只需点击几下即可完成迁移。最棒的是，每个升级到新适配器的 Home Assistant 用户都将受益于这些新的迁移工具。这只是硬件销售如何助力提升我们软件开发水平的又一个例子。
 
 ### 兼容性与灵活性
 
-Home Assistant Connect ZBT-2 支持 Zigbee 3.0（没错，我们也在关注 Zigbee 4.0 支持），并且会持续跟进 Thread 的快速演进。我们已经测试了它与 ZHA、zigpy-cli、[Zigbee2MQTT](https://www.zigbee2mqtt.io/guide/faq/#how-do-i-migrate-from-one-adapter-to-another)、Matter.js 和 OpenThread Border Router 的配合情况，表现都非常出色，让你能根据自己的偏好选择管理网络的方式。
+Home Assistant Connect ZBT-2 支持 Zigbee 3.0（是的，我们也在研究 Zigbee 4.0 支持），并紧跟 Thread 的快速发展。我们已测试它与 ZHA、zigpy-cli、[Zigbee2MQTT](https://www.zigbee2mqtt.io/guide/faq/#how-do-i-migrate-from-one-adapter-to-another)、matter.js 和 OpenThread Border Router 配合良好，让你可以灵活选择管理网络的方式。
 
-只要是经过 Zigbee 认证的设备，或是通过 Thread 工作的 Matter 认证设备，它基本都应该能开箱即用。Home Assistant 本就拥有全球范围内最广泛的兼容列表之一，而我们的社区也会在每次新版本发布后持续扩大这个范围。对于支持该能力的品牌，我们也同样支持设备的 OTA 固件更新。
+如果是 Zigbee 认证设备或使用 Thread 的 Matter 认证设备，它应该开箱即用。Home Assistant 已经拥有世界上最广泛的兼容性列表之一，我们的社区在每次新版本发布时都在不断扩展它。对于支持该功能的品牌，设备还支持无线（OTA）固件更新。
 
-*需要注意的是：* Connect ZBT-2 同一时间只能运行一种协议，也就是说你必须在 Zigbee 与 Thread 之间二选一。过去我们曾对[同时运行两者](/home-assistant/connectzbt1#:~:text=What%20is%20the%20current%20state%20of%20multiprotocol%20support%3F)做过大量测试，结论是由于各种原因，它并不能很好地工作。
+*请注意：* Connect ZBT-2 一次只能使用一种协议，也就是说你必须选择 Zigbee 或 Thread 之一。我们过去曾对[同时运行两者](https://www.home-assistant.io/connectzbt1#:~:text=What%20is%20the%20current%20state%20of%20multiprotocol%20support%3F)进行过大量测试，发现由于一系列原因，它就是无法良好运行。
 
-### 第二代平台的力量
+### 第二代的强大实力
 
-我们的第二代 Connect 系列产品强调开放与高性能，而其中一项最能体现这种承诺的设计，就是加入了 ESP32 芯片。Connect ZBT-2 内置了一颗 ESP32-S3 作为 USB 控制器，这对当前任务来说确实有点大材小用，但也因此打开了更多可能性。
+我们的第二代 Connect 产品线产品都以开放和高性能为核心，而实现这一承诺的一项新增功能就是我们加入了 ESP32 芯片。Connect ZBT-2 包含一颗 ESP32-S3 作为其 USB 控制器，这对这项工作来说有点大材小用，但却开启了无限可能。
 
-ESP32 设备对我们团队和社区来说都非常熟悉。这意味着任何人都可以更改这颗芯片上的固件，并尝试解锁新的有趣能力。比如，我们最近发布的 <a href="/home-assistant/connect/zwa-2">Connect ZWA-2</a> 就使用了同样的芯片，并支持加入新功能的[实验性固件](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/)。这并不是说我们一定会在 Connect ZBT-2 上做完全相同的事，而是想表达：对于第二代产品而言，未来的可能性几乎没有上限。它出厂时自带的固件只是开始，我们已经在酝酿下一步还能做些什么了。
+ESP32 设备不仅为我们的团队所熟知，也为社区所熟知。这意味着任何人都可以更改该芯片上的固件，并可能解锁酷炫的新功能。例如，我们最近发布的 <a href="/home-assistant/connect/zwa-2">Connect ZWA-2</a> 就使用同一款芯片来支持[实验性固件](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/)，从而增加新功能。这并不是说我们会对 Connect ZBT-2 做完全相同的事情；而是想说我们第二代产品的潜力是无限的。它出厂自带的固件只是一个开始，我们正在酝酿一些关于下一步可以做什么的酷炫想法。
 
-### 开放设计
+### 开放式设计
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/open-design.webp" alt="A look inside the ZBT-2 showing the illustrated PCB and components" style="width:100%;max-width:700px;">
-    看看这些裸露的引脚和焊盘 🤤
+    看看那些外露的引脚和焊盘 🤤
 </div>
 
-当我们说“开放”，那就是字面意义上的开放。就物理结构而言，Connect ZBT-2 很容易拆开，因为它没有卡扣也没有胶水，只有几颗标准十字螺丝。PCB 上还有非常漂亮的丝印，清晰标注了各种芯片、外露引脚和焊盘。
+当我们说开放时，我们是认真的。从物理层面来说，Connect ZBT-2 很容易打开，因为没有卡扣或胶水，只有一些可爱的标准十字螺丝。电路板上有精美的丝印，解释了所有芯片、外露引脚和焊盘。
 
-它的 bootloader 没有锁定，而我们构建的所有固件也都是开源的，任何人都可以修改。我们还[构建了一个新网站](https://toolbox.openhomefoundation.org/)，让你能够轻松刷写官方固件，并在未来尝试更多实验性固件。如果你想对 PCB 或外壳进行改造，我们也会提供相应文件。开放能让我们的产品变得更好……这可不是一句空话，因为社区确实会帮我们找到并修复 bug。
+引导加载程序是解锁的，我们构建的所有固件都是开源的，可以修改。我们还[建立了一个新网站](https://toolbox.openhomefoundation.org/)，可以轻松刷入官方固件，并在未来尝试新固件。如果你想折腾这些，我们还将提供 PCB 和外壳文件。开放让我们的产品变得更好……这是字面意义上的，因为我们的社区帮助我们发现并修复错误。
 
-### 为什么还是 USB？
+### 为什么选择 USB？
 
-在你进入评论区问我们为什么没有上 PoE 之前……我们完全承认 PoE 很酷，但这次它并不是我们选择的方向。没错，PoE 现在确实更容易使用了，而且只要实现得当，性能也能很好（我们在 Connect ZWA-2 上的测试显示，[速度损失其实很小](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/#performance)）。不过，Connect ZBT-2 的产品目标是极致易用与纯粹性能。话虽如此，基金会内部也有不少 PoE 爱好者，而产品销售又会反过来资助新开发，所以谁知道呢，也许未来我们还是会想办法让大家都满意。
+在你到评论区询问以太网供电（PoE）之前……我们完全同意它很酷，但这次我们并没有选择这个方向。是的，PoE 已经变得更容易使用，如果实现得当，其性能可以相当不错（我们对 Connect ZWA-2 的测试显示[速度损失相当小](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/#performance)）。Connect ZBT-2 专注于易用性和纯粹的性能。话虽如此，基金会里有很多 PoE 爱好者，而且产品销售有助于资助开发，所以谁知道呢，也许我们会找到一种让所有人都满意的方法。
 
 ### 别把它藏起来
 
@@ -108,17 +114,17 @@ ESP32 设备对我们团队和社区来说都非常熟悉。这意味着任何�
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/dont-hide-it.webp" alt="The Home Assistant Connect ZBT-2 device placed next to a stack of books on a black side table, next to a large green houseplant." style="width:100%;max-width:700px;">
 </div>
 
-大多数其他 USB 适配器都被设计成“适合藏起来”的样子，通常只是挂在服务器机柜后面。问题在于，天线朝向其实很重要，而且酷设备就应该摆出来！我们把 Connect ZBT-2 设计成值得被自豪展示的产品，顶部甚至还会像蜡烛一样发光——正好赶上假期季节 🕯️。
+大多数其他 USB 适配器都被设计成藏起来的样子，垂挂在服务器机柜后面。一方面，天线朝向非常重要，但另一方面，酷炫的科技应该展示出来！我们将 Connect ZBT-2 设计为可以自豪地展示的样子，顶部甚至会像蜡烛一样亮起——正好赶上节日 🕯️。
 
-## 积少成多
+## 一切相加
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/visual-map-before-after.webp" alt="A comparison between the ZBT-1 and ZBT-2 on the Zigbee network visual map" style="width:100%;max-width:700px;">
-    这不算严格科学测试，但在某个网络中的前后对比很有意思：直接连接增加了大约 60% 🤩
+    这不是科学，只是一个网络升级前后的有趣对比，直连数量增加了约 60% 🤩
 </div>
 
-[Nabu Casa](https://www.nabucasa.com/) 作为所有官方 Home Assistant 硬件的商业合作方，这次把这款设备做得非常出色。当你把 Connect ZBT-2 上所有这些细节改进加在一起时，就能得到相当明显的性能提升，同时依然保留前代那种坚如磐石的稳定性。更重要的是，每一次购买都在支持 Open Home Foundation，并为 Home Assistant 的开发提供资金。升级智能家居，从来没有这么让人感觉值回票价！
+[Nabu Casa](https://www.nabucasa.com/) 是制造所有官方 Home Assistant 硬件的商业合作伙伴，它将这款设备的制造做到了极致。当你把对 Connect ZBT-2 所做的每一项小改进加在一起时，就会带来可观的性能提升，同时保持了前代产品坚如磐石的稳定性口碑。更重要的是，每一次购买都有助于支持 Open Home Foundation 并资助 Home Assistant 的开发。升级你的智能家居从未如此美好！
 
-## 还在等什么？
+## 你还在等什么？
 
-如果你想让自己的智能家居发挥最大潜力，那就选一款以开源为核心、性能拉满、外观也在线的适配器吧。[Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2) 今天已经开售，一如既往，感谢你对 Home Assistant 的支持！
+用一款以开源为核心、性能最大化、而且颜值在线的适配器，充分发挥你智能家居的潜力。[Home Assistant Connect ZBT-2](https://www.home-assistant.io/connect/zbt-2) 即日起开售，一如既往，感谢你对 Home Assistant 的支持！

@@ -1,29 +1,23 @@
 ---
 title: Transports Metropolitans de Barcelona
-description: 'Transports Metropolitans de Barcelona 集成使用 iBus 服务(https://www.tmb.cat/en/barcelona/tmb-ibus)，为您提供特定站点下一班公交车的预计到站时间，单位为分钟。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Transport
 ha_release: 0.104
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@alemuro'
 ha_domain: tmb
+ha_category:
+  - Public transport
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @alemuro
 ha_platforms:
   - sensor
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 在 Home Assistant 中集成 TMB iBus 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Transports Metropolitans de Barcelona
 
-**Transports Metropolitans de Barcelona** 集成使用 [iBus 服务](https://www.tmb.cat/en/barcelona/tmb-ibus)，为您提供特定站点下一班公交车的预计到站时间，单位为分钟。
+此集成通过 [iBus 服务](https://www.tmb.cat/en/barcelona/tmb-ibus)为您提供特定站点下一班公交车的剩余时间（以分钟为单位）。
 
-## 前提条件
+您必须在 [developer.tmb.cat](https://developer.tmb.cat/account/applications/public/new) 上创建一个应用，以获取所需的 `app_id` 和 `app_key` 值。
 
-您必须在 [developer.tmb.cat](https://developer.tmb.cat/account/applications/public/new) 上创建一个应用，才能获取所需的 `app_id` 和 `app_key` 值。
-
-## 配置
-
-按如下示例将这些数据添加到 `configuration.yaml` 文件中：
+按照示例所示，将数据添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -46,7 +40,7 @@ app_key:
   required: true
   type: string
 stops:
-  description: 要跟踪的公交站列表。
+  description: 要跟踪的公交站点列表。
   required: false
   type: list
   keys:
@@ -59,10 +53,10 @@ stops:
       required: true
       type: integer
     name:
-      description: 您想用于标识该站点的名称。
+      description: 您希望用于标识该站点的名称。
       required: false
       type: string
       default: "LINE - STOP"
 ```
 
-此数据由 [TMB](https://tmb.cat/) 提供。
+数据由 [TMB](https://tmb.cat/) 提供。

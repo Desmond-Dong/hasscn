@@ -1,152 +1,178 @@
 ---
 title: Backup
-description: 'Backup integration 用于所有安装类型(/home-assistant/installation/about-installation-methods)创建和恢复备份。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Event
-  - Other
-  - Sensor
 ha_release: 2022.4
-ha_quality_scale: internal
 ha_domain: backup
+related:
+  - docs: /common-tasks/general/backups/
+  - title: 备份
+  - docs: /common-tasks/general/backups/#defining-backup-locations
+  - title: 备份位置
+  - docs: /getting-started/onboarding/
+  - title: 引导过程中从备份恢复
+  - docs: /more-info/backup-emergency-kit/
+  - title: 备份应急工具包
+ha_integration_type: service
+ha_category:
+  - Computers & network
+ha_iot_class: calculated
+ha_quality_scale: internal
 ha_codeowners:
-  - '@home-assistant/core'
-ha_iot_class: Calculated
+  - @home-assistant/core
 ha_platforms:
   - diagnostics
   - event
   - sensor
-ha_integration_type: service
-related:
-  - docs: /common-tasks/general/#backups
-    title: Backups
-  - docs: /common-tasks/general/#defining-backup-locations
-    title: Backup locations
-  - docs: /getting-started/onboarding/
-    title: Recover from backup during onboarding
-  - docs: /more-info/backup-emergency-kit/
-    title: backup emergency kit
+description: 创建和恢复 Home Assistant 安装的备份。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Backup
 
-**Backup** integration 用于所有[安装类型](/home-assistant/installation/#about-installation-methods)创建和恢复备份。
+**Backup** 集成 集成可在所有[安装类型](/home-assistant/installation/#about-installation-types)中创建和恢复备份。
 
-要了解如何创建和恢复备份，请参阅[常见任务](/home-assistant/common-tasks/general/#backups)下的备份部分。
+要了解如何创建和恢复备份，请参阅[常见任务](/home-assistant/common-tasks/general/backups/)下的备份部分。
 
-## 动作
+您不再需要自己创建自动化来执行备份。您可以改为[从 UI 设置自动备份](/home-assistant/common-tasks/general/backups/#setting-up-an-automatic-backup-process)。如果您确实想自己触发备份，该集成提供了相应的动作。
 
-**Backup** 集成公开了可用于自动化备份过程的 actions。
+## 动作列表
 
-但是，不再需要创建您自己的自动化。按照这些步骤[从 UI 设置自动备份](/home-assistant/common-tasks/general/#setting-up-an-automatic-backup-process)。
-
-### 动作：创建自动备份
-
-`backup.create_automatic` 动作允许您创建 Home Assistant 实例的备份。
-
-自动化编辑器不会显示 UI 编辑器，因为该动作使用您在 [**设置** > **系统** > **备份**](https://my.home-assistant.io/redirect/backup/) 的**备份设置**下定义的相同设置。有关更详细的描述，请参阅[自动备份](/home-assistant/common-tasks/general/#setting-up-an-automatic-backup-process)文档。
-
-可以调用此动作以比自动备份可配置的日程更灵活的预定义设置创建备份。
-
-该动作没有额外的选项或参数。
-
-示例动作：
-
-```yaml
-action: backup.create_automatic
-```
-
-### 动作：创建
-
-`backup.create` 动作允许您创建 Home Assistant 实例的备份。
-
-- 此动作仅在[核心和容器安装](/home-assistant/installation/#about-installation-methods)中可用。
-- 该动作没有额外的选项或参数。
-- 备份将仅保存在本地存储上。
-- 使用 `backup.create` 创建的备份始终包含数据库。
-- 备份将创建时不使用密码。
-
-示例动作：
-
-```yaml
-action: backup.create
-```
-
-### 示例：每晚凌晨 3 点备份
-
-这是一个 YAML 自动化示例，每晚凌晨 3 点启动备份：
-
-
-```yaml
-automation:
-  - alias: "每晚凌晨 3 点备份 Home Assistant"
-    triggers:
-      - trigger: time
-        at: "03:00:00"
-    actions:
-      - alias: "现在创建备份"
-        action: backup.create
-```
-
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 恢复备份
 
-要恢复备份，请按照[恢复备份](/home-assistant/common-tasks/general/#restoring-a-backup)中描述的步骤操作。
+要恢复备份，请按照[恢复备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup)中描述的步骤操作。
 
 ## 事件实体
 
-**Backup** integration 提供一个 Event entity，表示上次自动备份的状态（_已完成、进行中、失败_）。它还提供了几个可在自动化中使用的事件属性。
+**Backup** 集成 提供**自动备份** 事件实体（`event.backup_automatic_backup`）。它显示 Home Assistant 创建的上一次备份的状态。尽管名称如此，它也会报告手动备份以及 Home Assistant 在更新前创建的备份。您可以在自动化中使用其属性，例如在备份失败时收到通知。要对备份的结果做出反应，请使用[**事件已接收**](/home-assistant/triggers/event.received/)触发器，并选择事件类型。
 
-| 属性 | 描述 |
-| --- | --- |
-| `event_type` | 上次自动备份任务的翻译状态（_可能的状态：已完成、进行中、失败_） |
-| `backup_stage` | 当前自动备份阶段（_当 `event_type` 不是进行中时为 `None`_） |
-| `failed_reason` | 自动备份失败的原因（_当 `event_type` 为已完成或进行中时为 `None`_） |
+该事件实体具有以下属性：
 
-### 使用示例
+- **事件类型**（`event_type`）：上一次备份的状态。UI 显示以下值：
+  - **成功完成**（`completed`）
+  - **进行中**（`in_progress`）
+  - **失败**（`failed`）
+- **备份阶段**（`backup_stage`）：正在运行的备份所处的阶段，例如 `home_assistant`、`addons` 或 `upload_to_agents`。当没有备份正在运行时，它没有值。
+- **失败原因**（`failed_reason`）：上一次备份失败的原因。当备份没有失败时，它没有值。UI 显示以下值：
+  - **备份代理错误**（`backup_agent_error`）
+  - **备份代理不可达**（`backup_agent_unreachable`）
+  - **备份管理器错误**（`backup_manager_error`）
+  - **未找到备份**（`backup_not_found`）
+  - **备份读取器/写入器错误**（`backup_reader_writer_error`）
+  - **不支持下载时解密**（`decrypt_on_download_not_supported`）
+  - **备份文件名无效**（`invalid_backup_filename`）
+  - **多个错误**（`multiple_errors`）
+  - **密码不正确**（`password_incorrect`）
+  - **未知错误**（`unknown_error`）
+  - **上传失败**（`upload_failed`）
 
-当自动备份失败时向移动应用发送通知。
-
-
-```yaml
-alias: 备份失败
-triggers:
-  - trigger: state
-    entity_id:
-      - event.backup_automatic_backup
-conditions:
-  - condition: state
-    entity_id: event.backup_automatic_backup
-    attribute: event_type
-    state: failed
-actions:
-  - data:
-      title: 自动备份失败
-      message: 上次自动备份失败，原因为 {{ state_attr('event.backup_automatic_backup', 'failed_reason') }}
-    action: notify.mobile-app
-mode: single
-```
-
+**备份阶段**和**失败原因**属性不会保存在历史记录中。您只能使用它们的当前值，例如在响应备份失败的自动化中使用。
 
 ## 传感器
 
-**Backup** integration 提供多个传感器。
+**Backup** 集成 提供以下传感器。
 
-### 备份管理器状态
+### Backup Manager 状态
 
-备份系统的当前状态。可能的状态有：
+备份系统正在执行的操作。该传感器具有以下状态之一：
 
-- 空闲
-- 正在创建备份
-- 正在接收备份
-- 正在恢复备份
+- **空闲**：没有正在创建、接收或恢复的备份。
+- **正在创建备份**
+- **正在接收备份**：备份正在上传到 Home Assistant。
+- **正在恢复备份**
+- **已阻塞**：Home Assistant 仍在启动中。在它启动完成之前无法开始备份。
 
-### 下次计划自动备份
+### 下一次计划自动备份
 
-下次计划自动备份的时间戳。
+下一次计划自动备份的日期和时间。
 
-### 上次尝试自动备份
+### 上次尝试的自动备份
 
-上次尝试自动备份的时间戳。
+Home Assistant 上次尝试创建的自动备份的日期和时间，即使它失败了。
 
-### 上次成功自动备份
+### 上次成功的自动备份
 
-上次成功自动备份的时间戳。
+Home Assistant 上次成功创建的自动备份的日期和时间。
+
+### 上次成功的自动备份大小
+
+上次成功的自动备份在创建时的大小。您可以用它来跟踪备份大小随时间的变化，例如在更改备份包含的内容之后。
+
+## 备份自动化示例
+
+### 自动化：备份失败时收到通知
+
+当备份失败时，向您的手机发送包含原因的通知。
+
+- **触发器**：事件已接收
+  - **目标**：自动备份（`event.backup_automatic_backup`）
+  - **事件类型**：失败
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
+  - **消息**：`The last backup failed: {{ state_attr('event.backup_automatic_backup', 'failed_reason') }}`
+
+<details>
+<summary>备份失败时收到通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Notify when a backup fails"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.backup_automatic_backup
+      options:
+        event_type:
+          - failed
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Backup failed"
+        message: >-
+          The last backup failed:
+          {{ state_attr('event.backup_automatic_backup', 'failed_reason') }}
+```
+
+</details>
+
+</details>
+
+### 自动化：备份后关闭 NAS
+
+如果您的备份存储在仅为备份而开启的 NAS 上，请在备份完成后将其关闭。此示例使用 [Synology DSM](/home-assistant/integrations/synology_dsm/) 集成提供的**关闭**按钮。其他 NAS 集成也可以提供类似的按钮。
+
+- **触发器**：事件已接收
+  - **目标**：自动备份（`event.backup_automatic_backup`）
+  - **事件类型**：成功完成
+- **动作**：按下按钮
+  - **目标**：NAS 关闭（`button.nas_shut_down`）
+
+<details>
+<summary>备份后关闭 NAS 的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Shut down the NAS after a backup"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.backup_automatic_backup
+      options:
+        event_type:
+          - completed
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.nas_shut_down
+```
+
+</details>
+
+</details>

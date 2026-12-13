@@ -1,113 +1,86 @@
 ---
 title: Snooz
-description: '将 SNOOZ(https://getsnooz.com/) 设备集成到 Home Assistant 中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Fan
-ha_bluetooth: true
-ha_release: '2022.11'
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@AustinBrunkhorst'
+ha_release: 2022.11
 ha_domain: snooz
+ha_integration_type: device
+ha_category:
+  - Health & wellbeing
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @AustinBrunkhorst
 ha_platforms:
   - fan
-ha_integration_type: device
+description: 关于如何将 SNOOZ 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Snooz
 
 将 [SNOOZ](https://getsnooz.com/) 设备集成到 Home Assistant 中。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Snooz device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-启用且可正常工作的 [Bluetooth](/home-assistant/integrations/bluetooth) 集成后，SNOOZ 集成会自动发现设备。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snooz)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snooz) 按钮。
+
+- 搜索 **Snooz** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+启用 [蓝牙](/home-assistant/integrations/bluetooth) 集成并正常工作后，SNOOZ 集成会自动发现设备。
 
 ## 支持的设备
 
 - [SNOOZ White Noise Machine](https://getsnooz.com/products/snooz-white-noise-machine)
+- [SNOOZ Pro](https://getsnooz.com/products/snooz-pro-white-noise-machine)
+- [SNOOZ Breez](https://getsnooz.com/products/snooz-breez-smart-bedroom-fan-sound-machine)
 
 ## 设置
 
-设备被发现后，需要先将其置于配对模式，才能完成设置。
+设备被发现后，需要将其置于配对模式才能完成设置。
 
 ### 进入配对模式
 
 1. 确保设备未连接到移动应用或任何其他蓝牙控制器。
-2. 按住电源按钮，直到所有按键开始闪烁（约 5 秒）。
+2. 按住电源按钮，直到所有按钮开始闪烁（约 5 秒）。
 
 <p class='img'>
-  <img src='/home-assistant/images/integrations/snooz/pairing_mode.jpg' alt='Top down view of a SNOOZ White Noise Machine, highlighting the power button.'>
+  <img src='/home-assistant/images/integrations/snooz/pairing_mode.jpg' alt='SNOOZ White Noise Machine 的俯视图，突出显示了电源按钮。'>
 </p>
 
-## 平台
+## 支持的功能
 
-### Fan
+**Snooz** 集成提供以下实体（entity）。
 
-设备会以 Fan 实体的形式暴露，并与设备保持持久连接。
+### 风扇
 
-风扇速度百分比会映射到设备音量等级。
+设备以风扇（fan）实体的形式呈现，并与设备保持持久连接。
 
-:::note
-低于 10 的速度百分比不会产生区别——它们都会映射为设备上的值 1。
-
-:::
-## 操作
-
-### 操作：Transition on
-
-`snooz.transition_on` 操作会在指定时长内平滑过渡到目标音量。如果设备当前已关闭，则过渡会从最低音量开始。
-
-[![Open **Settings** > **Developer tools** > **Actions** in your Home Assistant instance.](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=snooz.transition_on)
-
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------- |
-| `duration` | 是 | 过渡到目标音量所需的秒数。 |
-| `volume` | 是 | 音量百分比。如未指定，则使用设备当前音量。 |
-
-#### 自动化示例
-
-```yaml
-automation:
-  - triggers:
-      - trigger: time
-        at: "04:20:00"
-    actions:
-      - action: snooz.transition_on
-        target:
-          entity_id: fan.snooz_abcd
-        data:
-          volume: 33
-          duration: 120
-```
-
-### 操作：Transition off
-
-`snooz.transition_off` 操作会在指定时长内将音量平滑降低到最低，然后关闭设备。
+风扇速度百分比映射到设备的音量级别。
 
 :::note
-过渡完成后，音量会恢复为过渡开始前的值。
-
+低于 10 的速度百分比没有效果——它们在设备上都映射为值 1。
 :::
-[![Open **Settings** > **Developer tools** > **Actions** in your Home Assistant instance.](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=snooz.transition_off)
 
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------- |
-| `duration` | 是 | 完成过渡所需的秒数。 |
+## 动作列表
 
-#### 自动化示例
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-```yaml
-automation:
-  - triggers:
-      - trigger: time
-        at: "16:20:00"
-    actions:
-      - action: snooz.transition_off
-        target:
-          entity_id: fan.snooz_abcd
-        data:
-          duration: 120
-```
+## 已知限制
+
+- 在所有型号上，该集成仅控制声音（开/关和音量）。声音以风扇实体的形式呈现，其中风扇速度用于设置音量。
+- 在 SNOOZ Breez 上，目前尚不支持制冷风扇和夜灯。

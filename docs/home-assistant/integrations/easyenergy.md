@@ -1,199 +1,124 @@
 ---
 title: easyEnergy
-description: 'easyEnergy 集成可将 easyEnergy(https://www.easyenergy.com) API 平台接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Energy
-  - Sensor
 ha_release: 2023.3
+ha_domain: easyenergy
+ha_integration_type: service
+ha_category:
+  - Energy prices
 ha_iot_class: Cloud Polling
+ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - '@klaasnicolaas'
-ha_domain: easyenergy
+  - @klaasnicolaas
 ha_platforms:
   - diagnostics
   - sensor
-ha_integration_type: service
+description: 如何在 Home Assistant 中集成 easyEnergy 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # easyEnergy
 
-**easyEnergy** 集成可将 [easyEnergy](https://www.easyenergy.com) API 平台接入 Home Assistant。
+**easyEnergy** 集成 集成将 [easyEnergy](https://www.easyenergy.com) API 平台与 Home Assistant 集成在一起。
 
-该集成可从 easyEnergy 获取动态电价和燃气价格，帮助您了解当天的价格走势，并据此调整能源使用方式。
+该集成可以从 easyEnergy 获取动态能源/天然气价格，帮助您了解当天的价格趋势，并据此调整您的用电用气行为。
 
 使用 easyEnergy 数据的公司：
 
 - [NieuweStroom](https://nieuwestroom.nl)
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 easyEnergy service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=easyenergy)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=easyenergy) 按钮。
+
+- 搜索 **easyEnergy** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 支持的功能
+
+### 传感器
+
+easyEnergy 集成为天然气和电力价格创建多个传感器实体。
+
+#### 电力市场价格
+
+easyEnergy 为您使用（购买）和回馈（出售）的电力提供不同的价格。
+
+- `current hour`（当前小时）和 `next hour`（下一小时）电力市场价格
+- 当天平均电价
+- 最低能源价格
+- 最高能源价格
+- 价格最高的时间
+- 价格最低的时间
+- 当前价格相对于最高价格的百分比
+
+对于用电，另有一个传感器统计价格等于或低于当前用电价格的小时数。对于电力回馈，另有一个传感器统计价格等于或高于当前回馈价格的小时数。利用这些信息，您可以在一天中最便宜的时段使用设备，如下图所示。
+
+<p class='img'>
+  <img src='/home-assistant/images/integrations/easyenergy/pricegraph.png' alt='显示能源价格图表的截图。'>
+  显示能源价格图表的示例。
+</p>
+
+#### 天然气市场价格
+
+对于动态天然气价格，由于价格在 24 小时内始终固定，因此只创建显示 `current hour`（当前小时）和 `next hour`（下一小时）价格的实体。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 使用场景
 
-在 [能源仪表板](/home-assistant/energy) 中，您可以使用 `current hour` 价格实体，根据 easyEnergy 的价格来计算每小时的用电或用气成本。您也可以将某个动作与[模板传感器](#prices-sensor-with-response-data)结合，在仪表板图表中显示未来 24 小时的价格。
+借助[能源仪表盘](https://www.home-assistant.io/energy)，您可以使用 `current hour` 价格实体，根据 easyEnergy 的价格计算每小时电力或天然气的费用。或者将其中一个动作与[模板传感器](#prices-sensor-with-response-data)结合使用，在仪表盘的图表中显示今天的价格。
 
-## 数据更新
+## easyEnergy 自动化示例
 
-该集成每 10 分钟轮询一次 easyEnergy API，以更新 Home Assistant 中的数据。
+这些蓝图使用 easyEnergy **Energy market price - Usage** 设备上的 **Current hour** 传感器。请以 EUR/kWh 为单位设置您的价格阈值；传感器价格包含增值税，但不包含能源税和采购成本。两个蓝图都会在价格跌破阈值时运行。如果您在价格已经低于阈值时启用它们，它们不会立即运行。当价格数据重新可用且数值低于阈值时，它们也可以运行。
 
-## 已知限制
+### 自动化：能源价格低时发送通知
 
-通过 API 获取的价格是包含增值税的基础价格，但能源公司通常还会收取其他费用，例如**能源税**和**采购成本**。该集成没有提供将这些费用直接加入价格的配置选项，不过您可以为此创建一个[模板传感器](#all-in-price-sensor)。
+当用电价格低于您选择的阈值时接收通知。创建自动化时，请选择您的 easyEnergy 价格传感器和一个通知实体。消息中包含当前价格。
 
-## 传感器
+### 自动化：能源价格低时启动洗碗机
 
-easyEnergy 集成会为燃气价格和电价创建多个传感器实体。
-
-### 电力市场价格
-
-在电力方面，您会看到两个独立服务。easyEnergy 对您使用（购入）的电力和回馈（售出）的电力采用不同价格。每天大约在 **14:00 UTC**，会发布次日的新价格。
-
-- `current` 和 `next hour` 电力市场价格
-- 当日平均电价
-- 最低电价
-- 最高电价
-- 价格最高的时间点
-- 价格最低的时间点
-- 当前价格相对于最高价的百分比
-- 高于或低于当前价格的小时数
-
-带有小时数的实体用于显示，一天中有多少小时的价格**高于**或**低于**当前小时价格。以下图为例，如果当前时间是 00:30，那么有 8 个小时的价格低于当前价格，4 个小时的价格高于当前价格。借助这些信息，您可以让设备在一天中最便宜的若干小时内运行。
-
-<p class='img'>
-  <img src='/home-assistant/images/integrations/easyenergy/pricegraph.png' alt='Screenshot showing energy price graph.'>
-  电价图示例。
-</p>
-
-### 燃气市场价格
-
-对于动态燃气价格，只会创建显示 `current` 和 `next hour` 价格的实体，因为燃气价格始终会固定 24 小时；新价格会在每天早上 **05:00 UTC** 发布。
-
-## 动作
-
-电价和燃气价格通过[动作](/home-assistant/docs/scripts/perform-actions/)提供。这些动作会将价格数据填充到[响应数据](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)中。
-
-### 动作：获取燃气价格
-
-`easyenergy.get_gas_prices` 动作可让您获取燃气的每小时价格。
-
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------- | ---- | ---- | ---- |
-| `config_entry` | 否 | 要使用的配置条目 ID | 013713c172577bada2874a32dbe44feb |
-| `incl_vat` | 否 | 定义价格是否包含增值税 | False |
-| `start` | 是 | 获取价格的开始时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-| `end` | 是 | 获取价格的结束时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-
-:::tip
-您可以在[开发者工具](/home-assistant/docs/tools/dev-tools/)中通过动作获取 `config_entry`：使用任一 easyEnergy 动作，然后查看 YAML。
-
-:::
-#### 响应数据
-
-响应数据是一个字典，其中包含以字符串和浮点数形式表示的燃气时间戳与价格。
-
-```json
-{
-  "prices": [
-    {
-      "timestamp": "2023-12-09 03:00:00+00:00",
-      "price": 0.46914
-    },
-    {
-      "timestamp": "2023-12-09 04:00:00+00:00",
-      "price": 0.46914
-    }
-  ]
-}
-```
-
-### 动作：获取用电价格
-
-`easyenergy.get_energy_usage_prices` 动作可让您获取您使用（购入）电力的每小时价格。
-
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------- | ---- | ---- | ---- |
-| `config_entry` | 否 | 要使用的配置条目 ID | 013713c172577bada2874a32dbe44feb |
-| `incl_vat` | 否 | 定义价格是否包含增值税 | False |
-| `start` | 是 | 获取价格的开始时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-| `end` | 是 | 获取价格的结束时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-
-:::tip
-您可以在[开发者工具](/home-assistant/docs/tools/dev-tools/)中通过动作获取 `config_entry`：使用任一 easyEnergy 动作，然后查看 YAML。
-
-:::
-#### 响应数据
-
-响应数据是一个字典，其中包含以字符串和浮点数形式表示的电力时间戳与价格。
-
-```json
-{
-  "prices": [
-    {
-      "timestamp": "2023-12-09 03:00:00+00:00",
-      "price": 0.08418
-    },
-    {
-      "timestamp": "2023-12-09 04:00:00+00:00",
-      "price": 0.08758
-    }
-  ]
-}
-```
-
-### 动作：获取回馈电价
-
-`easyenergy.get_energy_return_prices` 动作可让您获取您回馈（售出）电力的每小时价格。
-
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------- | ---- | ---- | ---- |
-| `config_entry` | 否 | 要使用的配置条目 ID | 013713c172577bada2874a32dbe44feb |
-| `start` | 是 | 获取价格的开始时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-| `end` | 是 | 获取价格的结束时间。默认为当天 00:00:00 | 2023-01-01 00:00:00 |
-
-:::tip
-您可以在[开发者工具](/home-assistant/docs/tools/dev-tools/)中通过动作获取 `config_entry`：使用任一 easyEnergy 动作，然后查看 YAML。
-
-:::
-#### 响应数据
-
-响应数据是一个字典，其中包含以字符串和浮点数形式表示的电力时间戳与价格。
-
-```json
-{
-  "prices": [
-    {
-      "timestamp": "2023-12-09 03:00:00+00:00",
-      "price": 0.06957
-    },
-    {
-      "timestamp": "2023-12-09 04:00:00+00:00",
-      "price": 0.07238
-    }
-  ]
-}
-```
+当用电价格低于您选择的阈值时打开一个开关。对于洗碗机，请选择一个能启动其程序的开关；仅接通电源可能无法启动洗涤程序。您也可以将此蓝图用于其他由开关控制的设备。价格上涨时，开关保持开启状态。
 
 ## 模板
 
-您可以创建模板传感器，在图表中显示价格，或计算包含所有费用的每小时价格。
+创建模板传感器以在图表中显示价格，或计算全包小时价格。
 
-### 使用响应数据的价格传感器
+### 带响应数据的价格传感器
 
-要使用动作返回的响应数据，您可以创建一个每小时更新一次的模板传感器。
-
+要使用动作的响应数据，您可以创建一个每小时更新的模板传感器。此示例以一刻钟为间隔获取今天的全包用电价格。请将 `YOUR_CONFIG_ENTRY_ID` 替换为您的 easyEnergy 配置条目 ID。
 
 ```yaml
 template:
   - triggers:
       - trigger: time_pattern
-        seconds: "*"
+        minutes: 0
     actions:
       - action: easyenergy.get_energy_usage_prices
         response_variable: prices
         data:
-          config_entry: 013713c172577bada2874a32dbe44feb
+          config_entry: YOUR_CONFIG_ENTRY_ID
           incl_vat: true
+          granularity: quarter
+          price_type: invoice
     sensor:
       - name: Energy prices
         device_class: timestamp
@@ -202,34 +127,62 @@ template:
           prices: "{{ prices }}"
 ```
 
+### 全包价格传感器
 
-### 含全部费用的价格传感器
+通过在当前 easyEnergy 用电价格上加上您的能源税和采购成本，创建一个全包电价传感器。
 
-要计算包含全部费用的每小时价格，您可以创建一个模板传感器，根据当前价格、能源税和采购成本进行计算。
+## 数据更新
 
+该集成将每 10 分钟轮询一次 easyEnergy API，以更新 Home Assistant 中的数据。
 
-```yaml
-template:
-  - sensor:
-      - name: easyEnergy all-in current price
-        unique_id: allin_current_price
-        icon: mdi:cash
-        unit_of_measurement: "€/kWh"
-        state_class: measurement
-        state: >
-          {% set energy_tax = PUT_HERE_THE_PRICE %}
-          {% set purch_costs = PUT_HERE_THE_PRICE %}
-          {% set current_price = states('sensor.easyenergy_today_energy_usage_current_hour_price') | float(0) %}
-          {{ (current_price + energy_tax + purch_costs) | round(2) }}
-```
+次日的电力价格和天然气价格每天发布一次。您可以使用动作获取特定日期已发布的价格。
 
+## 已知限制
+
+传感器价格是包含增值税的裸价格，但能源公司还会收取其他费用，例如能源税和采购成本。该集成没有添加这些数值的配置选项，但您可以为此创建一个[模板传感器](#all-in-price-sensor)。
+
+## 故障排除
+
+<details>
+<summary>无法获取明天的价格</summary>
+
+**症状：** 动作无法获取明天的价格。
+
+**描述：** 所请求日期的价格可能尚未发布。请参阅[数据更新](#data-updates)。
+
+**解决方法：**
+等待 easyEnergy 发布价格，然后再次运行动作，并将 `start` 和 `end` 设置为 `YYYY-MM-DD` 格式的同一日期。在 YAML 中，请为日期值加上引号，使其保持为字符串。
+
+</details>
+
+<details>
+<summary>价格与我的能源账单不符</summary>
+
+**症状：** Home Assistant 显示的价格低于能源公司收取的价格。
+
+**描述：** 传感器价格不包含[已知限制](#known-limitations)中所述的额外费用。
+
+**解决方法：**
+创建一个模板传感器，将这些额外费用加到当前价格中。请参阅[全包价格传感器](#all-in-price-sensor)示例。
+
+</details>
 
 ## 移除集成
 
-该集成遵循标准的集成移除步骤。如果您还使用了模板传感器，则需要手动将其删除。
+此集成遵循标准的集成移除步骤。如果您还使用了模板传感器，则需要手动移除它们。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

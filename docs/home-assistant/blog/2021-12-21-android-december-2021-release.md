@@ -1,97 +1,97 @@
 ---
 title: 'Android 2021.12: Wear OS Beta!'
-description: 'Hey Everyone! It''s time for the December 2021 Android 发布. It has been a while since the last Android 发布 as the team has been very busy working on many new。'
+description: Wear OS Beta、即时更新小组件及更多内容！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
+
 # Android 2021.12: Wear OS Beta!
 
-![Screenshot of the Android app](/home-assistant/images/blog/2021-12-21-android-december-2021/Companion.png)
+![Android 应用截图](/home-assistant/images/blog/2021-12-21-android-december-2021/Companion.png)
 
-Hey Everyone! It's time for the December 2021 Android 发布. It has been a while since the last Android 发布 as the team has been very busy working on many new and exciting features. To kick things off we would like to announce that there is now a Wear OS app that you can find in the Play Store alongside todays phone app 发布!
+大家好！2021 年 12 月的 Android 版本发布时间到了。距离上一次 Android 发布已经有一段时间了，因为团队一直忙于开发许多全新且令人兴奋的功能。首先我们想宣布，现在有了 Wear OS 应用，你可以在 Play Store 中与今天的手机应用一同找到它！
 
 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" style="display:inline-block"><img width="200" class="download-badge" alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" style='box-shadow:none;border:0'></a>
 
 ## Wear OS Beta
 
-For the past couple of months the Android repo has been seeing a lot new contributors coming and bringing in some amazing work. There is now a Wear OS Beta app released in the Play Store! A big thank you to [leroyboerefijn], [dshokouhi], [JBassett], [Kisty], [apo-mak],
-[SkechyWolf] and [HunterX86] for all your hard work! A lot of work has been done to share the codebase between the phone and the watch because we wanted the watch to also have a standalone experience in case you are not near your phone. The app will remain as a Beta for several months but we feel in its current 状态 it is ready for you to enjoy. The reason we have decided to keep it with a beta label for now is because there is more work to be done and some of the underlying libraries being used have not received a stable 发布 yet.
+过去几个月里，Android 仓库迎来了许多新贡献者，他们带来了非常出色的工作成果。现在 Play Store 中已经发布了 Wear OS Beta 应用！非常感谢 [leroyboerefijn]、[dshokouhi]、[JBassett]、[Kisty]、[apo-mak]、[SkechyWolf] 和 [HunterX86] 的辛勤付出！我们做了大量工作来在手机和手表之间共享代码库，因为我们希望手表也能拥有独立的使用体验，以防你不在手机附近。该应用将在未来几个月内保持 Beta 状态，但我们认为它目前的状态已经可以供大家使用了。我们决定暂时保留 Beta 标签的原因是还有更多工作要做，而且一些正在使用的底层库尚未发布稳定版本。
 
-![Screenshot of Wear OS on wrist](/home-assistant/images/blog/2021-12-21-android-december-2021/wear.jpg)
+![手腕上 Wear OS 的截图](/home-assistant/images/blog/2021-12-21-android-december-2021/wear.jpg)
 
-As of today you can login to the app using either the watch or you can open up the phone app and head over to App 配置 and login using the new Wear OS 设置 section! Once you are logged in you will see a brief loading screen while we get your 实体 ready. To avoid some of the loading delays we have a Favorites feature that will allow you to add your most used 实体 to appear at the top of the app for quick and easy access. You can add/remove these 实体 using the 设置 screen in the watch app or you can add/remove and change the order using the phone app. We highly recommend setting up your favorite 实体 as they will be available during the loading process.
+从今天起，你可以直接在手表上登录该应用，也可以打开手机应用，前往"应用配置"，使用新增的 Wear OS 设置部分进行登录！登录后，在我们准备你的实体时会看到一个简短的加载画面。为了避免一些加载延迟，我们提供了"收藏"功能，允许你将最常用的实体添加到应用顶部，以便快速便捷地访问。你可以在手表应用的设置界面中添加/移除这些实体，也可以在手机应用中添加/移除并调整它们的顺序。我们强烈建议设置你的收藏实体，因为它们在加载过程中也可用。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-12-21-android-december-2021/wear_home.png' alt='Screenshot of Wear OS Home Screen'>
-Screenshot of Wear OS Home Screen
+Wear OS 主屏幕截图
 </p>
 
-The Wear OS app also offers a tile for even faster access to execute or 切换 your 设备 without needing to open the app. You can select up to 7 实体 to 切换 or execute inside the 设置 portion of the app. We recommend using custom MDI icons to easily distinguish between your 实体 as the default will make it hard to tell apart when you have 2 灯光 side by side.
+Wear OS 应用还提供了一个磁贴（tile），让你无需打开应用即可更快地执行或切换设备。你可以在应用的设置部分选择最多 7 个实体进行切换或执行。我们建议使用自定义 MDI 图标来轻松区分你的实体，因为默认图标会让你难以分辨并排放置的两个灯。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-12-21-android-december-2021/wear_tile.png' alt='Screenshot of Wear OS Tile'>
-Screenshot of Wear OS Tile
+Wear OS 磁贴截图
 </p>
 
-Initial support for 传感器 has also been added! Upon logging in the default battery 传感器 will be registered in your Home Assistant server. The app will wait for a network connection to provide an 更新 so you won't have to worry about it constantly maintaining a connection. Soon we will be looking into adding a UI to enable/disable 传感器 as well as evaluating all current phone 传感器 and adding whichever ones we can!
+我们还添加了对传感器的初步支持！登录后，默认的电池传感器将注册到你的 Home Assistant 服务器中。应用会等待网络连接后再提供更新，因此你不必担心它会持续保持连接。很快我们将考虑添加一个界面来启用/禁用传感器，同时评估所有现有的手机传感器并尽可能添加更多传感器！
 
-One thing to keep in mind is that its important to ensure both the phone and watch are on the same 版本 in order for some of the features to work as expected. Feel free to [join the beta] and help development by finding bugs and submitting feature requests! Be on the look out for future updates to the Wear OS app!
+需要注意的一点是，为了确保某些功能按预期工作，手机和手表必须保持相同的版本。欢迎[加入 Beta 测试]，通过发现漏洞和提交功能请求来帮助开发！请留意 Wear OS 应用的未来更新！
 
 <p class='img'>
-<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/phone_wear.png' alt='Screenshot of Wear OS 设置 in Phone app'>
-Screenshot of Wear OS 设置 in Phone app
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/phone_wear.png' alt='Screenshot of Wear OS Settings in Phone app'>
+手机应用中 Wear OS 设置的截图
 </p>
 
-## Websockets and Instant Widget Updates
+## Websockets 与即时小组件更新
 
-A very big internal feature was also added to both apps this 发布 and that is the introduction of websockets! Websockets is one of the many APIs that Home Assistant offers. With this new API the app can now do cool things like register for 实体 updates to have instant widgets! Previous versions of the app relied on the Home Assistant REST API to do things like get an 实体 状态 or execute a 服务 call. Now with websockets the app will no longer need to poll the server requesting for 实体 updates as needed, instead we now get a constant stream of 实体 updates. This allows us to keep your widgets up to date with the latest 状态 or template and also allows us to keep the Android Power Menu up to date. The Wear OS app also benefits by having instant updates on the home screen.
+本次发布中，两个应用都加入了一个非常重大的内部功能，那就是引入了 websockets！Websockets 是 Home Assistant 提供的众多 API 之一。借助这个新 API，应用现在可以做一些很酷的事情，比如注册实体更新以实现即时小组件！之前的版本依赖 Home Assistant REST API 来执行诸如获取实体状态或调用服务之类的操作。现在有了 websockets，应用不再需要按需轮询服务器请求实体更新，而是可以持续接收实体更新流。这使我们能够让你的小组件保持最新的状态或模板，也让我们能够保持 Android 电源菜单的实时更新。Wear OS 应用也从中受益，主屏幕可以实现即时更新。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-12-21-android-december-2021/instant_updates.gif' alt='GIF of instant updates'>
-GIF of instant updates
+即时更新的 GIF
 </p>
 
-There is still a lot more to be done with respect to websockets but the good news is that foundation is there for more 开发者 to come and consume the API. We have already seen some interest and PRs so I would expect this feature to improve even further over time! Big thank you to [JBassett] for getting this done!
+在 websockets 方面还有很多工作要做，但好消息是基础已经打好，更多开发者可以前来使用这个 API。我们已经看到了一些关注和 PR，因此我预计这个功能会随着时间不断改进！非常感谢 [JBassett] 完成了这项工作！
 
-## Theme and UI Updates
+## 主题与界面更新
 
-In this 发布 we had a lot of changes being done to the overall theme of the app to better fit with the design of the Home Assistant 前端 theme. The status and navigation bar will now match your theme of choice. The overall loading experience has also had some improvements to align more closely to the browser loading experience. Thank you to [LasseRosenow] for all your hard work here!
+在本次发布中，我们对应用的整体主题进行了大量修改，以更好地契合 Home Assistant 前端主题的设计。状态栏和导航栏现在会与你选择的主题保持一致。整体加载体验也得到了一些改进，更接近浏览器的加载体验。感谢 [LasseRosenow] 在这方面的辛勤付出！
 
-With the 发布 of [Jetpack Compose] we have decided to start migrating all UI elements to Compose. If you are familiar with Android Development then you will remember that the UI is always built with XML and then referenced in your activities/fragments. Now with Compose, XML is no longer needed and bulding robust UI's becomes a breeze. We find these new libraries to be very easy to use and it has allowed us to improve upon our internal architecture to make things easier for new and upcoming features.
+随着 [Jetpack Compose] 的发布，我们决定开始将所有界面元素迁移到 Compose。如果你熟悉 Android 开发，你会记得界面总是用 XML 构建，然后在 activity/fragment 中引用。现在有了 Compose，不再需要 XML，构建强大的界面变得轻而易举。我们发现这些新库非常易于使用，它还让我们得以改进内部架构，为新的和即将推出的功能提供便利。
 
-In the phone app the entire onboarding experience has been rewritten in Compose, including a brand new welcome screen to help first time users understand what Home Assistant is all about. The 通知 detail page found in 通知 history has also received a compose 更新. The Wear OS home screen is actually built using compose including the new 设置 screens found in the phone app.
+在手机应用中，整个引导流程已用 Compose 重写，包括一个全新的欢迎界面，帮助初次使用的用户了解 Home Assistant 的核心内容。通知历史中的通知详情页面也进行了 Compose 更新。Wear OS 主屏幕实际上也是用 Compose 构建的，包括手机应用中新增的设置界面。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-12-21-android-december-2021/welcome.png' alt='Screenshot of welcome screen'>
-Screenshot of welcome screen
+欢迎界面截图
 </p>
 
-## Other Changes
+## 其他变更
 
-With so many changes since the last 更新 its impossible to list all of the other cool new features but here is a list of some welcomed improvements:
+自上次更新以来变更太多，无法列出所有其他酷炫的新功能，但以下是一些值得欢迎的改进列表：
 
--  New 传感器 to report the 状态 of [High Accuracy Mode] by [dshokouhi]
--  New 通知 parameters to change the [Status Bar Icon] and also to [alert once] for any given 通知 by [dshokouhi]
--  New [WebView] 设置 to keep the screen on and to auto play videos by [dshokouhi] and [skynetua]
--  New [通知 command] to keep the screen on by [skynetua]
--  Updated 通知 commands to accept URL encoding in extras by [mvn23]
--  [BLE Transmitter] improvements to power output and adverister mode by [Alfiegerner] and [amadeo-alex]
--  Quick 设置 Tile limit increased from 5 to 12 by [dshokouhi]
--  Support for Android 12 by [dshokouhi]
--  Updated design for Media Player Widget by [jannis3005]
+-  由 [dshokouhi] 添加的用于报告[高精度模式]状态的新传感器
+-  由 [dshokouhi] 添加的用于更改[状态栏图标]以及为任意通知[仅提醒一次]的新通知参数
+-  由 [dshokouhi] 和 [skynetua] 添加的保持屏幕常亮和自动播放视频的新 [WebView] 设置
+-  由 [skynetua] 添加的保持屏幕常亮的新[通知命令]
+-  由 [mvn23] 更新的通知命令，支持在 extras 中接受 URL 编码
+-  由 [Alfiegerner] 和 [amadeo-alex] 改进的 [BLE Transmitter] 功率输出和广播模式
+-  由 [dshokouhi] 将快速设置磁贴上限从 5 个增加到 12 个
+-  由 [dshokouhi] 添加的对 Android 12 的支持
+-  由 [jannis3005] 更新的媒体播放器小组件设计
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-12-21-android-december-2021/media_player.png' alt='Screenshot of Media Player Widget'>
-Screenshot of Media Player Widget
+媒体播放器小组件截图
 </p>
 
--  Support for cookie based authentication by [duncf]
--  Setting to always try the internal URL first. This is helpful to those who like to leave location off by [dshokouhi]
--  Support for 实体 category and 状态 class in 传感器 by [dshokouhi]
+-  由 [duncf] 添加的对基于 cookie 的身份验证的支持
+-  新增始终优先尝试内部 URL 的设置。这对喜欢关闭位置功能的人很有帮助，由 [dshokouhi] 提供
+-  由 [dshokouhi] 添加的对传感器中实体类别和状态类别的支持
 
-Big thank you to everyone involved. Please keep those bug reports and feature requests coming! Be sure to watch the 状态 of the Open Home address for what to expect in 2022 and a live demo of some of the features above!
+非常感谢所有参与其中的人。请继续提交漏洞报告和功能请求！请务必观看 State of the Open Home 演讲，了解 2022 年的展望以及上述部分功能的现场演示！
 
-<lite-youtube videoid="6ZMXE5PXPqU" videotitle="状态 of the Open Home 2021" videoStartAt="9291" posterquality="maxresdefault"></lite-youtube>
+<lite-youtube videoid="6ZMXE5PXPqU" videotitle="State of the Open Home 2021" videoStartAt="9291" posterquality="maxresdefault"></lite-youtube>
 
-## Changelog
+## 更新日志
 
 - 2021.5.1 - https://github.com/home-assistant/android/releases/tag/2021.5.1
 - 2021.6.2 - https://github.com/home-assistant/android/releases/tag/2021.6.2
@@ -114,11 +114,11 @@ Big thank you to everyone involved. Please keep those bug reports and feature re
 [amadeo-alex]: https://github.com/amadeo-alex
 [duncf]: https://github.com/duncf
 [skynetua]: https://github.com/skynetua
-[High Accuracy Mode]: https://companion.home-assistant.io/docs/core/sensor#high-accuracy-mode
-[Status Bar Icon]: https://companion.home-assistant.io/docs/通知/通知-basic#通知-status-bar-icon
-[alert once]: https://companion.home-assistant.io/docs/通知/通知-basic#alert-once
+[High Accuracy Mode]: https://companion.home-assistant.io/docs/core/sensors#high-accuracy-mode
+[Status Bar Icon]: https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-status-bar-icon
+[alert once]: https://companion.home-assistant.io/docs/notifications/notifications-basic#alert-once
 [WebView]: https://companion.home-assistant.io/docs/integrations/android-webview
-[通知 command]: https://companion.home-assistant.io/docs/通知/通知-commands
-[BLE Transmitter]: https://companion.home-assistant.io/docs/core/sensor#蓝牙-sensor
-[Jetpack Compose]: https://android-开发者.googleblog.com/2021/07/jetpack-compose-announcement.html
+[notification command]: https://companion.home-assistant.io/docs/notifications/notification-commands
+[BLE Transmitter]: https://companion.home-assistant.io/docs/core/sensors#bluetooth-sensors
+[Jetpack Compose]: https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html
 [join the beta]: https://play.google.com/apps/testing/io.homeassistant.companion.android

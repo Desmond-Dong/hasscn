@@ -1,100 +1,196 @@
 ---
 title: Prana
-description: 'Prana recuperators 集成可让您控制 Prana 热回收设备。您可以管理电机及其工作模式，并监控设备提供的一系列传感器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2026.2
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@prana-dev-official'
 ha_domain: prana
-ha_integration_type: device
 related:
   - url: https://prana.ua
-    title: Prana
-ha_category: []
+  - title: Prana
+ha_integration_type: device
+ha_category:
+  - Fans & ventilation
+ha_iot_class: Local Polling
 ha_quality_scale: bronze
-ha_platforms:
-  - switch
 ha_config_flow: true
-ha_zeroconf: true
+ha_codeowners:
+  - @prana-dev-official
+ha_platforms:
+  - fan
+  - number
+  - sensor
+  - switch
+description: 用于控制 Prana 新风换气机的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Prana
 
-**Prana recuperators** 集成可让您控制 Prana 热回收设备。您可以管理电机及其工作模式，并监控设备提供的一系列传感器。
+**Prana 新风换气机** 集成 可让您控制 Prana 新风换气机。您可以管理电机及其运行模式，并监控设备提供的多种传感器。
 
-使用场景：如果您有一台 Prana 热回收设备，并希望自动化通风、监控滤网状态，或将该设备接入其他 Home Assistant 自动化，此集成就能帮助您实现这些需求。
+使用场景：如果您拥有 Prana 新风换气机，并希望实现通风自动化、监控滤网状态，或将新风换气机与其他 Home Assistant 自动化集成，此集成可以帮助您实现。
 
 ## 支持的设备
 
-- 具备 Wi-Fi 控制功能且固件版本为 47 或更高的设备
+- 支持 Wi‑Fi 控制且固件版本为 49 或更新的设备
 
 ## 不支持的设备
 
 - 没有本地网络接口的型号
-- 固件版本为 46 或更低的设备
+- 固件版本为 48 或更旧的设备
 
 ## 前提条件
 
-1. 将 Prana 热回收设备连接到与 Home Assistant 相同的本地网络。
+1. 将 Prana 新风换气机连接到与 Home Assistant 相同的本地网络。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Prana device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=prana)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=prana) 按钮。
+
+- 搜索 **Prana** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：您的 Prana 设备的 IP 地址或主机名。当 Home Assistant 在您的网络上发现该设备时，不会显示此字段。
 
 ## 支持的功能
 
 ### 实体
 
-此集成会提供以下实体。
+此集成提供以下实体。
+
+#### 风扇
+
+此集成提供风扇实体，用于控制新风换气机的速度和气流。
+
+- **送风（Supply）**
+  - **描述**：独立控制新风进气速度。
+- **排风（Extract）**
+  - **描述**：独立控制排气速度。
+
+:::note
+当**绑定模式（Bound mode）**处于活动状态时，送风和排风风扇会同步运行。调整其中一个风扇的速度会自动将另一个更新为相同的值，以确保气流平衡。
+:::
+
+所有风扇实体都支持速度控制（0-100%）以及以下预设：
+
+  - **夜间（Night）**：将设备设置为静音、最低速度运行。
+  - **加速（Boost）**：将设备设置为最高速度。
 
 #### 开关
 
-- **Auto**
-  - Description: 启用自动控制
-- **Auto+**
-  - Description: 增强型自动模式，运行更安静
-- **Winter**
-  - Description: 用于除霜逻辑的冬季模式
-- **Heater**
-  - Description: 打开加热器（如果设备支持）
-- **Bound**
-  - Description: 绑定或同步两个风扇及其相关参数
+- **自动（Auto）**
+  - **描述**：根据传感器读数启用自动控制。
+- **自动+（Auto+）**
+  - **描述**：增强的自动模式，具有更安静的运行限制。
+- **冬季（Winter）**
+  - **描述**：冬季模式，防止结冰并管理除霜。
+- **加热器（Heater）**
+  - **描述**：打开微型加热元件（如果配备）。
+- **绑定（Bound）**
+  - **描述**：同步送风和排风风扇。启用后，您控制的是绑定（Bound）风扇。禁用后，您可以分别控制送风和排风风扇。
+
+#### 数字
+
+此集成提供数字实体，用于配置设备设置。
+
+- **显示屏亮度**
+  - **描述**：调整设备显示面板的亮度。数值可在 0 到 6 的范围内设置，其中 0 表示关闭显示屏，6 表示最大亮度。
+
+#### 传感器
+
+此集成提供传感器，用于监控空气质量和环境状况。
+
+空气质量和环境传感器：
+
+- **CO2**
+  - **描述**：房间内的二氧化碳浓度。
+  - **单位**：ppm（百万分之一）
+- **VOC**
+  - **描述**：挥发性有机化合物水平（室内空气污染）。
+  - **单位**：ppm（百万分之一）
+- **湿度**
+  - **描述**：房间内的相对湿度水平。
+  - **单位**：%（相对湿度）
+- **气压**
+  - **描述**：当前大气压力。
+  - **单位**：mmHg（毫米汞柱）
+
+- **室内温度**
+  - **描述**：从房间排出的空气温度。
+  - **单位**：°C
+- **室内温度 2**
+  - **描述**：进入的空气经热交换器加热后的温度。
+  - **单位**：°C
+- **室外温度**
+  - **描述**：进入设备前的新鲜室外空气温度。
+  - **单位**：°C
+- **室外温度 2**
+  - **描述**：排出的空气经过热交换器后的温度。
+  - **单位**：°C
+
+:::note
+如果您的 Prana 型号没有相应的传感器，某些传感器可能不会出现在 Home Assistant 中。
+:::
 
 ## 数据更新
 
-此集成使用本地轮询。默认情况下，Home Assistant 每 10 秒轮询一次设备。如果设备停止响应，相关实体会被标记为 *unavailable*，直到通信恢复。
+此集成使用本地轮询。默认情况下，Home Assistant 每 10 秒轮询一次设备。如果设备停止响应，实体将被标记为*不可用*，直到通信恢复。
 
 ## 已知限制
 
-- 某些较旧的 Prana 型号没有官方支持。
-- 某些指示信息或设备特有细节可能仅能在厂商应用中查看。
-- 此集成不提供云端或远程控制功能。
+- 不正式支持某些较旧的 Prana 型号。
+- 某些指示器或设备特定细节可能仅在制造商的应用程序中可用。
+- 此集成不提供云端或远程控制。
 
 ## 故障排除
 
 ### 未发现设备
 
-1. 确保 Home Assistant 和 Prana 设备位于同一本地网络。
+1. 确保 Home Assistant 和 Prana 设备位于同一本地网络中。
 2. 重启设备和 Home Assistant。
-3. 检查路由器是否允许 mDNS/LLMNR。
+3. 检查您的路由器是否允许 mDNS/LLMNR。
 
-### 实体显示为 unavailable
+### 实体显示为不可用
 
-- 检查设备网络连接。
-- 确保设备已通电且可以访问；通信恢复后，实体会自动重新可用。
+- 检查设备的网络连接。
+- 确保设备已通电且可访问；通信恢复后，实体会自动变为可用。
+- 对于风扇，请注意当绑定模式处于活动状态时，送风和排风风扇会变为不可用（反之亦然）。这是预期行为。
 
 ## 社区说明
 
-- 如果您使用的型号未按预期工作，请在仓库或社区中补充说明，并附上型号和固件版本。
+- 如果您的型号无法按预期工作，请在代码仓库或社区中添加说明，并注明型号和固件版本。
 
-## 删除集成
+## 移除集成
 
-此集成遵循 Home Assistant 的标准集成删除流程。
+此集成遵循 Home Assistant 中的标准集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-从 Home Assistant 中移除此集成后，我们建议您在 Prana Online 2.0 应用中检查设备设置。
+从 Home Assistant 中移除此集成后，我们建议您在 Prana Online 2.0 应用程序中检查设备设置。

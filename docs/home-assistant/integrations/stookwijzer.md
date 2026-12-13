@@ -1,91 +1,75 @@
 ---
 title: Stookwijzer
-description: 'Stookwijzer 集成会查询 Atlas Leefomgeving Stookwijzer(https://www.atlasleefomgeving.nl/stookwijzer) API，以获取风速和空气质量指数。基于这些数值，Stookwijzer 会建议人们不要焚烧木托盘或木材。'
-ha_category:
-  - Environment
-  - Sensor
 ha_release: 2023.2
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@fwestenberg'
 ha_domain: stookwijzer
+ha_integration_type: service
+ha_category:
+  - Air quality & pollen
+ha_iot_class: Cloud Polling
 ha_config_flow: true
+ha_codeowners:
+  - @fwestenberg
 ha_platforms:
   - diagnostics
+  - image
   - sensor
-ha_integration_type: service
+description: 在 Home Assistant 中使用 Stookwijzer 数据的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Stookwijzer
 
-**Stookwijzer** 集成会查询 [Atlas Leefomgeving Stookwijzer](https://www.atlasleefomgeving.nl/stookwijzer) API，以获取风速和空气质量指数。基于这些数值，Stookwijzer 会建议人们不要焚烧木托盘或木材，也不要使用烧烤设备，从而帮助减少周边居民的健康风险。
+**Stookwijzer** 集成 集成会查询 [Atlas Leefomgeving Stookwijzer](https://www.atlasleefomgeving.nl/stookwijzer) API 以获取风速和空气质量指数。基于这些数值，Stookwijzer 会建议人们不要燃烧托盘或木柴，或使用烧烤架。这有助于防止该地区的人们出现健康问题。
 
-其状态可提供三种不同等级的建议：
+状态可以提供三种不同级别的建议：
 
-- **Code Yellow**：请注意：燃烧木材会造成不适和空气污染。
-- **Code Orange**：建议当前不要燃烧木材。
-- **Code Red**：当前不要燃烧木材。
+- **黄色预警（Code Yellow）**：请注意：燃烧木柴会造成不适和空气污染。
+- **橙色预警（Code Orange）**：建议现在不要燃烧木柴。
+- **红色预警（Code Red）**：现在不要燃烧木柴。
 
-此外，还会提供多个传感器实体：
+此外，还提供多种传感器实体：
 
-- **Windspeed**：包含所选位置当前风速的传感器。
-- **Air Quality Index**：包含所选位置当前空气质量指数的传感器。
+- **风速（Windspeed）**：包含所选位置当前风速的传感器。
+- **空气质量指数（Air Quality Index）**：包含所选位置空气质量指数的传感器。
 
+该集成还提供一个图像实体：
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+- **地图（Map）**：显示所选位置周围当前 Stookwijzer 建议区域的地图，并带有建议代码图例。此实体默认处于禁用状态。
 
-## 操作：获取预报
+## 配置
 
-`stookwijzer.get_forecast` 操作会将 Stookwijzer 建议预报以映射形式写入 [response data](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)。
+要将 Stookwijzer service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-action: stookwijzer.get_forecast
-target:
-  config_entry_id: 12345
-response_variable: stookwijzer_forecast
-```
-
-响应数据中包含 `forecast` 字段。
-`forecast` 是某些时间点上的建议预报条目列表：
-
-| 响应数据 | 说明 | 示例 |
-|--------------|-----------------------------------------------------------------------------|---------------------------|
-| `datetime`   | 预报建议对应的时间。 | 2025-01-14T14:00:00+00:00 |
-| `advice`     | 预报建议代码。 | code_yellow |
-| `final`      | 指示该建议是否为最终结果，或后续仍可能变化。 | True |
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=stookwijzer)
 
 <details>
-<summary>操作响应示例</summary>
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-```yaml
-forecast:
-  - datetime: "2025-02-12T17:00:00+01:00"
-    advice: code_yellow
-    final: True
-  - datetime: "2025-02-12T23:00:00+01:00"
-    advice: code_yellow
-    final: True
-  - datetime: "2025-02-13T05:00:00+01:00"
-    advice: code_orange
-    final: False
-  - datetime: "2025-02-13T11:00:00+01:00"
-    advice: code_red
-    final: False
-```
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=stookwijzer) 按钮。
+
+- 搜索 **Stookwijzer** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
+
+- **`Location`**：您想要获取 Stookwijzer 信息的位置。在地图上选择它。默认为您 Home Assistant 的家庭位置。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 示例
 
 <details>
 <summary>使用 get_forecast 的模板传感器示例</summary>
 
-
-以下是包含 6 小时后和 12 小时后 Stookwijzer 预报的模板传感器示例。
-
+包含从现在起 6 小时和 12 小时 Stookwijzer 预报的模板传感器示例。
 
 ```yaml
 template:
@@ -94,8 +78,8 @@ template:
         hours: /1
     action:
       - action: stookwijzer.get_forecast
-        target:
-          entity_id: sensor.stookwijzer_advice_code
+        data:
+          config_entry_id: 1b4a46c6d0f3406c80d275f5b0c6483b
         response_variable: advice_forecast
     sensor:
       - name: Stookwijzer forecast 6 hours
@@ -112,5 +96,28 @@ template:
           timestamp: "{{ advice_forecast['forecast'][1]['datetime'] }}"
 ```
 
-
 </details>
+
+## 数据更新
+
+该集成每小时轮询一次 Stookwijzer API。**获取预报（Get forecast）**动作在每次运行时都会从 API 获取预报。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需执行额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

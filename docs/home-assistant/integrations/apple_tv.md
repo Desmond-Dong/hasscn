@@ -1,64 +1,82 @@
 ---
 title: Apple TV
-description: 'Apple TV 集成允许您控制 Apple TV（任何一代）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media player
-  - Multimedia
-  - Remote
-ha_iot_class: Local Push
 ha_release: 0.49
 ha_domain: apple_tv
-ha_codeowners:
-  - '@postlund'
+ha_integration_type: device
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Push
 ha_config_flow: true
-ha_zeroconf: true
+ha_codeowners:
+  - @postlund
 ha_platforms:
   - binary_sensor
+  - diagnostics
   - media_player
   - remote
-ha_integration_type: device
+description: 关于如何将 Apple TV 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Apple TV
 
-**Apple TV** 集成允许您控制 Apple TV（任何一代）。
+**Apple TV** 集成 集成允许您控制 Apple TV（任何一代）。
 
-目前 Apple TV 设备内支持以下实体：
+目前支持 Apple TV 设备中的以下实体（entity）：
 
 - [媒体播放器](#media-player)
-- [远程控制](#remote)
-- [键盘焦点](#keyboard-focused) `binary_sensor`
+- [遥控器](#remote)
+- [键盘](#keyboard) `binary_sensor` 和文本输入操作
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Apple TV device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 媒体播放器
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=apple_tv)
 
-Apple TV 媒体播放器平台将为网络上发现的每台 Apple TV 创建一个媒体播放器实体。
-该实体将显示活动应用程序和播放控制。
+<details>
+<summary>手动配置步骤</summary>
 
-### 启动应用程序
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-您可以使用 `media_player.select_source` 动作或媒体浏览器中的"应用程序"文件夹启动应用程序。
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-使用 `media_player.play_media` 动作，您还可以使用 `Deep Links` 在应用程序中启动特定内容。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=apple_tv) 按钮。
 
-热门应用程序的一些 `Deep Links` 示例：
+- 搜索 **Apple TV** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-| 应用程序  | URL                                                                   |
+</details>
+
+If Home Assistant asks for a pairing PIN but none appears on your TV, see the [PIN troubleshooting steps](#when-adding-a-new-device-a-pin-code-is-requested-but-none-is-shown-on-the-screen).
+
+## Media player
+
+Apple TV 媒体播放器平台会为网络上发现的每台 Apple TV 创建一个媒体播放器实体。
+该实体会显示当前运行的应用和播放控制。
+
+### 启动应用
+
+您可以使用 `media_player.select_source` 操作启动应用，也可以使用媒体浏览器中的“应用”文件夹。
+
+使用 `media_player.play_media` 操作，您还可以使用 `Deep Links`（深层链接）在应用中启动特定内容。
+
+一些热门应用的 `Deep Links` 示例：
+
+| 应用      | URL                                                                   |
 | --------- | --------------------------------------------------------------------- |
-| YouTube   | youtube://www.youtube.com/watch?v=dQw4w9WgXcQ                         |
+| YouTube   | youtube://watch/dQw4w9WgXcQ                                          |
 | Netflix   | https://www.netflix.com/title/80234304                                |
 | Disney+   | https://www.disneyplus.com/series/the-beatles-get-back/7DcWEeWVqrkE   |
 | Apple TV+ | https://tv.apple.com/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx |
 
-查找有用的 `Deep Links` 的最简单方法是使用 App 的 iOS 或 macOS 版本中的"分享"功能。分享表通常有"复制"或"复制链接"功能。对于有网页版的应用程序，从浏览器复制的链接通常也可以使用。如果开发人员维护单独的 iOS 和 tvOS 应用程序，此类链接可能无法使用。发现应用程序支持的链接的更多方法可以在 [pyatv 文档](https://pyatv.dev/development/apps/#app-deep-links)中找到。
+查找有用的 `Deep Links` 最简单的方法是使用 iOS 或 macOS 版应用中的“分享”功能。分享面板通常会有“拷贝”或“拷贝链接”功能。对于有网页版的应用，从浏览器复制的链接通常也可以使用。如果开发者维护着独立的 iOS 和 tvOS 应用，此类链接可能无法使用。有关发现应用所支持链接的更多方法，请参阅
+[pyatv 文档](https://pyatv.dev/development/apps/#app-deep-links)。
 
 示例：
 
 ```yaml
-# 在 Netflix 应用程序中打开特定标题
+# Open the Netflix app at a specific title
 action: media_player.play_media
 data:
   media_content_type: url
@@ -68,19 +86,19 @@ target:
 ```
 
 ```yaml
-# 打开特定的 YouTube 视频：
+# Open a specific YouTube video:
 action: media_player.play_media
 data:
   media_content_type: url
-  media_content_id: youtube://www.youtube.com/watch?v=dQw4w9WgXcQ
+  media_content_id: youtube://watch/dQw4w9WgXcQ
 target:
   entity_id: media_player.living_room_apple_tv
 ```
 
-## 远程控制
+## 遥控器
 
-Apple TV 远程控制平台将自动为您的 Home Assistant 实例上配置的每台 Apple TV 创建一个远程控制实体。
-这些实体允许您打开/关闭设备并发送控制命令。
+Apple TV 遥控器平台会为 Home Assistant 实例中配置的每台 Apple TV 自动创建一个遥控器（Remote）实体。
+这些实体允许您打开/关闭设备以及发送控制命令。
 
 目前支持以下命令：
 
@@ -89,6 +107,9 @@ Apple TV 远程控制平台将自动为您的 Home Assistant 实例上配置的�
 - `home`
 - `top_menu`
 - `menu`
+- `control_center`
+- `turn_on`
+- `turn_off`
 - `select`
 - `play`
 - `pause`
@@ -105,23 +126,23 @@ Apple TV 远程控制平台将自动为您的 Home Assistant 实例上配置的�
 
 **注意：** 并非所有 Apple TV 版本都支持所有命令。
 
-### 动作 `send_command`
+### 操作 `send_command`
 
-| 动作数据<br>属性 | 可选 | 描述                                                                                                                   |
+| 服务数据<br>属性          | 可选 | 描述                                                                                                                          |
 | ------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`               | 否       | Apple TV 的 `entity_id`                                                                                                   |
-| `command`                 | 否       | 要发送的命令或命令列表                                                                                       |
-| `num_repeats`             | 是      | 重复命令的次数                                                                                        |
-| `delay_secs`              | 是      | 一次发送与另一次发送之间的间隔（秒） <br> 这是一个 `float` 值，例如 1、1.2 等。                                |
-| `hold_secs`               | 是      | 按住按钮的秒数。 <br> 这是一个 `float` 值，但请使用 0 表示不按住，1 表示按住按钮 |
+| `entity_id`               | 否       | Apple TV 的 `entity_id`                                                                                                       |
+| `command`                 | 否       | 要发送的命令或命令列表                                                                                                        |
+| `num_repeats`             | 是       | 命令重复的次数                                                                                                                |
+| `delay_secs`              | 是       | 两次发送之间的间隔（秒）<br> 这是一个 `float` 值，例如 1、1.2 等。                                                             |
+| `hold_secs`               | 是       | 按住按钮的秒数。<br> 这是一个 `float` 值，但请使用 0 表示不按住，使用 1 表示按住按钮。                                          |
 
 ### 示例
 
-创建一个脚本，根据应用程序图标在主屏幕上的固定位置调用 Netflix 应用程序：
+创建一个脚本，根据应用图标在主屏幕上的固定位置来启动 Netflix 应用：
 
 ```yaml
 lounge_appletv_netflix:
-  alias: "选择 Netflix"
+  alias: "Select Netflix"
   sequence:
     - action: remote.send_command
       target:
@@ -139,7 +160,7 @@ lounge_appletv_netflix:
 
 ```yaml
 apple_tv_sleep:
-  alias: "让 Apple TV 进入睡眠"
+  alias: "Make the Apple TV sleep"
   sequence:
     - action: remote.send_command
       target:
@@ -165,16 +186,16 @@ data:
     - left
 ```
 
-## 键盘焦点
+## 键盘
 
-Apple TV 远程控制平台将自动为您的 Home Assistant 实例上配置的每台 Apple TV 创建一个二值传感器实体，以确定屏幕键盘是否处于活动状态。
+Apple TV 遥控器平台会为 Home Assistant 实例中配置的每台 Apple TV 自动创建一个二进制传感器（Binary sensor）实体，用于确定屏幕键盘是否处于活动状态。
 
 ### 示例
 
-创建一个自动化，每当屏幕键盘激活时清除搜索文本：
+创建一个自动化，在屏幕键盘被激活时清除搜索文本：
 
 ```yaml
-description: "始终以清除 Apple TV 搜索文本开始"
+description: "Always start with clear Apple TV search text"
 mode: single
 triggers:
   - trigger: state
@@ -183,40 +204,84 @@ triggers:
     from: "off"
     to: "on"
 actions:
-  - action: apple_tv.clear_search_text
-    target:
-      entity_id: remote.my_apple_tv_remote
+  - action: apple_tv.clear_keyboard_text
+    data:
+      config_entry_id: YOUR_CONFIG_ENTRY_ID
 ```
+
+有三个操作可用于向焦点所在的输入框发送文本：[设置键盘文本](/home-assistant/actions/apple_tv.set_keyboard_text/)、[追加键盘文本](/home-assistant/actions/apple_tv.append_keyboard_text/) 和 [清除键盘文本](/home-assistant/actions/apple_tv.clear_keyboard_text/)。它们要求键盘当前在设备上处于焦点状态。
+
+`config_entry_id` 可以在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) > **Apple TV** > 您的设备下找到。它是查看设备页面时 URL 的最后一部分。
+
+### 示例
+
+当键盘出现时输入搜索查询：
+
+```yaml
+description: "Search for a show on Apple TV"
+mode: single
+triggers:
+  - trigger: state
+    entity_id:
+      - binary_sensor.my_apple_tv_keyboard_focused
+    from: "off"
+    to: "on"
+actions:
+  - action: apple_tv.set_keyboard_text
+    data:
+      config_entry_id: YOUR_CONFIG_ENTRY_ID
+      text: "Severance"
+```
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 常见问题
 
-### 当我在前端按下开/关时，我的 Apple TV 没有开/关
+### 我在前端按下开/关时，Apple TV 没有打开/关闭
 
-这是正确的；它只在 Home Assistant 中切换电源状态。请参阅上面的示例使用快捷操作菜单。这可以在运行 tvOS 14.0 或更高版本的 Apple TV 上使用。
+这是正常的；它只会切换 Home Assistant 中的电源状态。请参阅上面的示例来使用快捷操作菜单。这适用于运行 tvOS 14.0 或更高版本的 Apple TV。
 
-### 是否可以在不与设备交互的情况下查看设备是否开启
+### 是否可以在不与设备交互的情况下查看设备是否已开启
 
 不可以
 
-### 添加新设备时，请求输入 PIN 码，但屏幕上没有显示任何内容
+### 添加新设备时要求输入 PIN 码，但屏幕上没有显示
 
-如果在配对 AirPlay 协议时访问设置错误，可能会发生这种情况。在您的 Apple TV 上，导航到设置，找到 AirPlay 菜单，确保访问设置设置为"同一网络上的所有人"，然后重试。
+This can happen when pairing the AirPlay protocol if the Apple TV is asleep, AirPlay is turned off, or the AirPlay access settings are too restrictive. Do the following:
+
+1. Wake the Apple TV and make sure your TV is turned on and switched to the Apple TV input so the on-screen PIN prompt can appear.
+2. On your Apple TV, go to **Settings** > **AirPlay and HomeKit**, make sure **AirPlay** is turned on, and set **Allow Access** to **Anyone on the Same Network** (or **Everyone on the Same Network** on older tvOS versions), then try again.
+3. If that does not resolve the issue, open the **Home** app on your iPhone or iPad, go to **Home Settings** > **Speakers & TV**, and set access to **Everyone**. In some network configurations, restricting access to the same network prevents the Apple TV from displaying the PIN prompt or completing pairing.
+4. Make sure Home Assistant and your Apple TV are on the same local network. Check that your router does not isolate guest devices or block <abbr title="multicast Domain Name System">mDNS</abbr> traffic.
 
 ### 按钮（播放、暂停等）不起作用
 
-tvOS 应用程序本身决定它们支持哪些命令以及何时支持它们。很可能，您使用的应用程序不支持您尝试执行的操作。在撰写有关此问题的问题之前，请验证在 iOS 的 Remote 应用程序中是否可以执行相同的操作。如果是这种情况，请在 [pyatv](https://github.com/postlund/pyatv/issues/new?assignees=&labels=bug&template=bug_report.yml) 中提交错误，并包含日志（请参阅下面的调试）。
+tvOS 应用本身决定它们支持哪些命令以及何时支持。很可能您正在使用的应用不支持您尝试执行的操作。在为此提交 issue 之前，请先验证在 iOS 的遥控器应用中是否可以执行相同的操作。如果可以，请在
+[pyatv](https://github.com/postlund/pyatv/issues/new?assignees=&labels=bug&template=bug_report.yml)
+中提交一个 bug，并附上日志（参见下方的调试部分）。
 
-### 在我的 Apple TV 上设置音量不起作用
+### 在我的 Apple TV 上调节音量不起作用
 
-音量控制功能取决于 Apple TV 的设置方式。如果 Apple TV 连接到 HomePod 或 HomePod 立体声组合，所有音量控制应该都可以工作。如果 Apple TV 连接到电视扬声器并通过 HDMI CEC 进行音量控制（设置 -> 遥控器和设备 -> 音量控制），则只有音量增大/减小控制可以工作。如果音量控制是通过 IR 进行的，则无法通过 Apple TV 远程控制音量，但您可以直接集成您的电视或条形音箱。
+音量控制功能取决于 Apple TV 的设置方式。如果 Apple TV 连接到
+HomePod 或 HomePod 立体声组合，所有音量控制都应该可以工作。如果 Apple TV 连接到
+电视扬声器并通过 HDMI CEC 控制音量（设置 -> 遥控器和设备 -> 音量控制），则只有音量
+增大/减小控制可以工作。如果音量控制是通过红外（IR）进行的，则无法通过 Apple TV 远程控制音量，但您可以直接集成您的
+电视或回音壁。
 
-### 我正在尝试通过 AirPlay 播放流，但不起作用
+### 我正在尝试通过 AirPlay 播放流媒体，但不起作用
 
-Apple TV 在播放哪些格式方面相当挑剔。最好的选择是 MP4。如果不起作用，很可能是因为媒体格式。
+Apple TV 对播放的格式相当挑剔。最好的选择是 MP4。如果不起作用，
+很可能是由于媒体格式的原因。
+
+### 设置过程中出现“未在网络中找到设备”错误，即使通过 IP 连接也是如此
+
+请确保 AirPlay 已启用并正确配置。请参阅[此常见问题条目](#when-adding-a-new-device-a-pin-code-is-requested-but-none-is-shown-on-the-screen)。
 
 ## 调试
 
-如果您有任何问题并打算提交问题，请确保包含相关日志。对于此集成，您可以像这样启用它们：
+如果您遇到任何问题并打算提交 issue，请确保附上相关的日志。对于此集成，您可以像这样启用它们：
 
 ```yaml
 logger:
@@ -225,4 +290,4 @@ logger:
     homeassistant.components.apple_tv: debug
 ```
 
-通过在创建问题时直接提供日志，您可能会更快地获得帮助。
+在创建 issue 时直接提供日志，您很可能会更快地获得帮助。

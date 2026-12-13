@@ -1,68 +1,58 @@
 ---
 title: Telldus Live
-description: 'The Telldus Live integration let you connect to the Telldus Live(https://live.telldus.com) API. It''s cloud platform that connects to your Tellstick Net or。'
-ha_category:
-  - Binary sensor
-  - Cover
-  - Hub
-  - Light
-  - Sensor
-  - Switch
 ha_release: 0.11
-ha_config_flow: true
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@fredrike'
 ha_domain: tellduslive
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @fredrike
 ha_platforms:
   - binary_sensor
   - cover
   - light
   - sensor
   - switch
-ha_integration_type: hub
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
+description: 将 Telldus Live 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Telldus Live
 
-The **Telldus Live** integration let you connect to the [Telldus Live](https://live.telldus.com) API. It's cloud platform that connects to your Tellstick Net or Tellstick ZNet connected gear at home.
+**Telldus Live** 集成 集成（integration）可让你连接到 [Telldus Live](https://live.telldus.com) API。它是一个云平台，用于连接你家中与 Tellstick Net 或 Tellstick ZNet 相连的设备。
 
 :::important
-You need a [Telldus Premium](https://telldus.com/en/telldus-premium/) subscription to access the Cloud API (https://telldus.com/en/important-announcement-english/).
-
-:::
-Local API supports only one device at this stage. Local API is only supported with the Znet Lite products, the older hardware (such as Tellstick Net) does not support local API.
-
-## Configuration
-
-To manually integrate your Telldus Live with Home Assistant, e.g., if your device is on another network or in another location, add the following section to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
+你需要订阅 [Telldus Premium](https://telldus.com/en/telldus-premium/) 才能访问云 API（https://telldus.com/en/important-announcement-english/）。
 :::
 
-```yaml
-# Example configuration.yaml entry
-tellduslive:
-```
+本地 API 目前仅支持一台设备。本地 API 仅在 Znet Lite 产品上受支持，较旧的硬件（例如 Tellstick Net）不支持本地 API。
 
-```yaml
-host:
-  description: Host address to Tellstick Net or Tellstick ZNet for Local API, only useful when automatic discovery is not enabled.
-  required: false
-  type: string
-scan_interval:
-  description: Interval (in seconds) for polling the Telldus Live server (or the local server).
-  required: false
-  type: integer
-  default: 60
-```
+## 配置
 
-The integration will offer configuration through the Home Assistant user interface where it will let you associate it with your Telldus Live account.
+要将 Telldus Live hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tellduslive)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tellduslive) 按钮。
+
+- 搜索 **Telldus Live** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+该集成将通过 Home Assistant 用户界面提供配置，让你将其与你的 Telldus Live 账户关联。
 
 :::note
-If you are receiving the error message: "The path '/tellduslive/authorize' was not found", you have to switch to a web browser that allows HTTP connections. Firefox is known to work fine. Chrome is known to cause issues.
-
-
+如果你收到错误消息："The path '/tellduslive/authorize' was not found"，你必须切换到允许 HTTP 连接的网页浏览器。已知 Firefox 可以正常工作，而 Chrome 已知会导致问题。
 :::

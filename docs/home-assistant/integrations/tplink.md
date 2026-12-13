@@ -1,28 +1,19 @@
 ---
 title: TP-Link Smart Home
-description: 'TP-Link Smart Home 集成可让你控制 TP-Link Kasa Smart Home 设备(https://www.kasasmart.com/)和 TP-Link Tapo 设备(https://www.tapo.com/)，包括摄像头、门铃、铃声设备、灯光、插座、墙壁开关、扫地机器人、Hu。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Camera
-  - Climate
-  - Fan
-  - Hub
-  - Light
-  - Number
-  - Select
-  - Sensor
-  - Siren
-  - Switch
-  - Vacuum
 ha_release: 0.89
+ha_domain: tplink
+ha_integration_type: device
+ha_category:
+  - Plugs & switches
+  - Bulbs & lamps
+  - Cameras
 ha_iot_class: Local Polling
+ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - '@rytilahti'
-  - '@bdraco'
-  - '@sdb9696'
-ha_domain: tplink
+  - @rytilahti
+  - @bdraco
+  - @sdb9696
 ha_platforms:
   - binary_sensor
   - button
@@ -37,216 +28,221 @@ ha_platforms:
   - siren
   - switch
   - vacuum
-ha_dhcp: true
-ha_integration_type: device
-ha_quality_scale: platinum
+description: 将 TP-Link 智能家居设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # TP-Link Smart Home
 
-**TP-Link Smart Home** 集成可让你控制 [TP-Link Kasa Smart Home 设备](https://www.kasasmart.com/)和 [TP-Link Tapo 设备](https://www.tapo.com/)，包括摄像头、门铃、铃声设备、灯光、插座、墙壁开关、扫地机器人、Hub 及 Hub 挂载设备。
+**TP-Link Smart Home** 集成 集成允许您控制 [TP-Link Kasa 智能家居设备](https://www.kasasmart.com/) 和 [TP-Link Tapo 设备](https://www.tapo.com/)，例如摄像头、门铃、门铃提示器、灯具、插座、墙壁开关、扫地机器人、集线器以及连接到集线器的设备。
 
-## 你可以如何使用此集成
+## 您可以用此集成做什么
 
-TP-Link 集成支持多种能力，例如根据计划或事件开关设备、在 Home Assistant 仪表板中监控能耗、查看摄像头实时画面，以及手动或通过自动化控制设备配置。
+TP-Link 集成让您可以做很多事情，例如根据日程或事件开关设备、在 Home Assistant 仪表盘中监控能耗、查看摄像头实时画面，以及手动或通过自动化控制设备配置。
 
-## 先决条件
+## 前提条件
 
-新购买的设备在通过集成添加前，需要先完成入网配置。你可以使用 [kasa 命令行工具](https://python-kasa.readthedocs.io/en/latest/cli.html#provisioning)，或先将设备添加到官方 Kasa / Tapo 应用后再尝试添加到 Home Assistant。TP-Link 其他产品的部分应用（如 Deco）也可添加 Kasa 与 Tapo 设备。由于这些设备都使用同一个 TP-Link 云账户授权，因此同样可用于此集成。
+您需要先对新购买的设备进行配置，使其连接到您的网络，然后才能通过集成添加。这可以通过 [kasa 命令行工具](https://python-kasa.readthedocs.io/en/latest/cli.html#provisioning) 完成，或者在尝试将其添加到 Home Assistant 之前，先将其添加到官方 Kasa 或 Tapo 应用中。TP-Link 其他产品的一些应用（例如 Deco 应用）也允许添加 Kasa 和 Tapo 设备。由于这些设备使用同一个 TP-Link 云账户进行授权，因此它们也可以与此集成配合使用。
 
-如果你的设备是较新的 Kasa 或 Tapo 型号，则需要 TP-Link 云账户用户名与密码用于本地访问认证。
-如果你的旧设备当前无需认证，你可以考虑关闭自动固件更新，以维持该行为。
+如果您的设备是较新的 Kasa 或 Tapo 设备，则需要您的 TP-Link 云用户名和密码来进行本地访问认证。
+如果您的设备是较旧的、目前无需认证的设备，您可以考虑禁用自动固件更新以保持这种状态。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 TP-Link Smart Home device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-  description: |
-    你的 TP-Link 设备主机名或 IP 地址。
-Username:
-  description: |
-    你的 TP-Link 云账户用户名，也就是区分大小写的邮箱地址。Tapo 及较新的 Kasa 设备必填。
-Password:
-  description: |
-    你的 TP-Link 云账户密码。Tapo 及较新的 Kasa 设备必填。
-Live view:
-  description: |
-    勾选后会为 Tapo 摄像头创建实时画面摄像头实体。需要使用你在 Tapo 应用 **Device Settings** > **Advanced Settings** > **Camera Account** 中设置的摄像头账户凭据。
-Camera account username:
-  description: |
-    你在 Tapo 应用中配置的摄像头账户用户名。
-Camera account password:
-  description: |
-    你在 Tapo 应用中为设备配置的摄像头账户密码。
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tplink)
 
-## Supported Devices
+<details>
+<summary>手动配置步骤</summary>
 
-最新支持列表（含硬件和固件版本）请参阅 [python-kasa 的 Supported Devices](https://python-kasa.readthedocs.io/en/stable/SUPPORTED.html)。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-未列出的设备也可能可用；如遇问题，请向 [python-kasa](https://github.com/python-kasa/python-kasa) 提交缺陷报告。
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tplink) 按钮。
+
+- 搜索 **TP-Link Smart Home** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：TP-Link 设备的主机名或 IP 地址。
+- **`Username`**：您的 TP-Link 云用户名，即您的*区分大小写*的电子邮件地址。Tapo 和较新的 Kasa 设备需要此项。
+- **`Password`**：您的 TP-Link 云密码。Tapo 和较新的 Kasa 设备需要此项。
+- **`Live view`**：勾选启用实时画面后，将为 Tapo 摄像头创建实时画面摄像头实体。需要您在 Tapo 应用的 **设备设置** > **高级设置** > **摄像头账户** 中设置的摄像头账户凭据。
+- **`Camera account username`**：您在 Tapo 应用中配置的摄像头账户用户名。
+- **`Camera account password`**：您在 Tapo 应用中为该设备配置的摄像头账户密码。
+
+## 支持的设备
+
+有关包括硬件和固件版本在内的最新列表，请参阅 [python-kasa 支持的设备](https://python-kasa.readthedocs.io/en/stable/SUPPORTED.html)。
+
+未列在下面的设备可能也能工作，但如果遇到问题，请向 [python-kasa](https://github.com/python-kasa/python-kasa) 提交错误报告。
 
 :::note
-Hub 挂载的 Tapo 按钮 S200B 和 S200D 当前不支持按下时告警。
-
+连接到集线器的 Tapo 按钮 S200B 和 S200D 目前不支持按钮按下时的警报功能。
 :::
+
 :::note
-部分 Tapo 摄像头固件版本在原生 Tapo 应用中未启用 **Tapo Lab** > **Third-Party Compatibility** 时无法认证。
-或者你也可以恢复出厂设置，然后阻止设备访问互联网。
-
+某些固件版本需要先明确启用第三方集成，才允许从 Home Assistant 访问。请参阅[第三方兼容性](#third-party-compatibility)。
 :::
+
 ### 支持的 Kasa 设备
 
-- **Plugs**: EP10, EP25[^1], HS100[^2], HS103, HS105, HS110, KP100, KP105, KP115, KP125, KP125M[^1], KP401
-- **Power Strips**: EP40, EP40M[^1], HS107, HS300, KP200, KP303, KP400
-- **Wall Switches**: ES20M, HS200[^2], HS210, HS220[^2], KP405, KS200, KS200M, KS205[^1], KS220, KS220M, KS225[^1], KS230, KS240[^1]
-- **Bulbs**: KL110, KL120, KL125, KL130, KL135, KL50, KL60, LB110
-- **Light Strips**: KL400L5, KL420L5, KL430
-- **Hubs**: KH100[^1]
-- **Hub-Connected Devices[^3]**: KE100[^1]
+- **插座**：EP10、EP25[^2]、HS100[^2]、HS103、HS105、HS110、KP100、KP105、KP115、KP125、KP125M[^1]、KP401
+- **插线板**：EP40、EP40M[^1]、HS107、HS300、KP200、KP303、KP400
+- **墙壁开关**：ES20M、HS200[^2]、HS210、HS220[^2]、KP405、KS200、KS200M、KS205[^1]、KS220、KS220M、KS225[^1]、KS230、KS240[^1]
+- **灯泡**：KL110、KL110B、KL120、KL125、KL130、KL135、KL50、KL60、LB100、LB110、LB130
+- **灯带**：KL400L10、KL400L5、KL420L5、KL430
+- **集线器**：KH100[^1]
+- **连接到集线器的设备[^3]**：KE100[^1]、KE110[^1]
 
-### 支持的 Tapo[^1] 设备
+### 支持的 Tapo 设备
 
-- **Plugs**: P100, P105, P110, P110M, P115, P125M, P135, TP15
-- **Power Strips**: P210M, P300, P304M, P306, TP25
-- **Wall Switches**: S210, S220, S500D, S505, S505D
-- **Bulbs**: L510B, L510E, L530E, L630
-- **Light Strips**: L900-10, L900-5, L920-5, L930-5
-- **Cameras**: C100, C120, C210, C220, C225, C325WB, C520WS, C720, TC65, TC70
-- **Doorbells and chimes**: D100C, D130, D230
-- **Vacuums**: RV20 Max Plus, RV30 Max
-- **Hubs**: H100, H200
-- **Hub-Connected Devices[^3]**: S200B, S200D, T100, T110, T300, T310, T315
+Tapo 设备需要认证。
+
+- **插座**：P100、P105、P110、P110M、P115、P116M、P125M、P135、TP10、TP15
+- **插线板**：P210M、P300、P304M、P306、P316M、TP25
+- **墙壁开关**：S210、S220、S500、S500D、S505、S505D、S515D、TS15
+- **灯泡**：L430C、L430P、L510B、L510E、L530B、L530E、L530EA、L535E、L630
+- **灯带**：L900-10、L900-5、L920-5、L930-5
+- **摄像头**：C100、C101、C110、C120、C200、C210、C220、C225、C325WB、C460、C520WS、C720、TC40、TC65、TC70
+- **门铃和门铃提示器**：D100C、D130、D230、TD21
+- **扫地机器人**：RV20 Max Plus、RV30 Max
+- **集线器**：H100、H200
+- **连接到集线器的设备[^3]**：S200B、S200D、T100、T110、T300、T310、T315
 
 [^1]: 该型号需要认证
 [^2]: 较新版本需要认证
-[^3]: 设备可能可在 TAPO/KASA 品牌 Hub 之间工作
+[^3]: 设备可能可在 TAPO/KASA 品牌的集线器之间使用
 
+## 支持的功能
 
-## Supported functionality
+### 摄像头、门铃和门铃提示器
 
-### 摄像头、门铃和铃声设备
+目前仅支持 Tapo 摄像头、门铃和门铃提示器。
+为了在支持实时画面的设备上使用实时画面，您需要在 Tapo 应用的 **设备设置** > **高级设置** > **摄像头账户** 中启用您的摄像头账户。
+如果您不想这样做，请在添加设备时保持 **实时画面** 未勾选。之后可以使用集成条目上的 `reconfigure` 选项进行更改。
 
-当前仅支持 Tapo 摄像头、门铃和铃声设备。
-要在支持的设备上使用实时画面，你需要在 Tapo 应用 **Device Settings** > **Advanced Settings** > **Camera Account** 中启用摄像头账户。
-如果你不想启用，请在添加设备时不要勾选 **Live view**。后续可通过集成条目的 `reconfigure` 选项修改。
+根据摄像头支持的功能，您可以控制各种设置，例如隐私模式、平移/俯仰以及移动侦测警报。
 
-根据摄像头支持的功能，你可以控制隐私模式、云台转动、移动侦测告警等设置。
+### 灯具
 
-### 灯光
+灯泡、灯带和调光开关会添加灯光实体。
+根据设备支持的功能，集成将允许更改亮度、颜色、色温和灯光效果。
 
-灯泡、灯带和调光开关会创建 light 实体。
-根据设备支持能力，集成可调整亮度、颜色、色温和灯效。
+如果设备支持灯光效果，可以从灯光卡片底部选择。
+还支持灯光预设，可以通过设备页面上的配置预设下拉菜单进行设置。
 
-如果设备支持灯效，可在灯光卡片底部选择。
-也支持灯光预设，可在设备页面的配置预设下拉菜单中设置。
-
-根据设备支持能力，你还可控制开关过渡、自动开关等其他配置。
+根据设备支持的功能，您还可以控制各种其他配置设置，例如开/关过渡和自动开/关。
 
 ### 插座和开关
 
-插座、普通墙壁开关和排插会创建 switch 实体。除开关控制外，你还可配置设备支持的选项，如自动开关和自动固件更新。
+插座、简易墙壁开关和插线板会添加开关实体。除了开关设备之外，您还可以控制设备支持的各种配置选项，例如自动开/关和自动固件更新。
 
 ### 扫地机器人
 
-扫地机器人会创建 vacuum 实体。除启动和暂停外，你还可以让其回充、定位设备并控制风速等配置。
+扫地机器人会添加吸尘器实体。除了启动和暂停设备之外，您还可以让它们返回充电座、定位它们，以及控制各种配置选项，例如风速。
 
 ### 能耗监控
 
-如果设备支持能耗监控，会创建对应传感器用于采集能耗指标，并可接入 Home Assistant 能源仪表板。
+如果设备支持能耗监控，将会为其能耗指标创建传感器，这些数据可以输入到 Home Assistant 能源仪表盘中。
 
-### Hub 挂载设备
+### 连接到集线器的设备
 
-支持多种 Hub 挂载设备，例如提供温控、移动检测、湿度监测和漏水检测的设备。
-
+支持各种连接到集线器的设备，例如提供温控、移动侦测、湿度监控和漏水检测的设备。
 
 ## 数据更新
 
-设备每 5 秒轮询一次更新数据。当你通过 Home Assistant 更改状态（例如开设备）时，设备状态会立即更新，而不是等待下一次轮询。
-该集成通过局域网直连设备，不经过 TP-Link 云。这与原生 Tapo/Kasa 应用不同，后者在设备可联网时会通过 TP-Link 云连接设备。
+设备每 5 秒轮询一次数据更新。当您通过 Home Assistant 进行更改（例如打开设备）时，设备的状态会立即更新，而无需等待下一次轮询。
+该集成在本地连接设备，无需经过 TP-Link 云。这与原生的 Tapo 和 Kasa 应用不同，后者在设备可以访问互联网时会通过 TP-Link 云连接设备。
 
-## Known limitations
+## 已知限制
 
-### 摄像头连接
+### 第三方兼容性
 
-部分 Tapo 摄像头固件版本在未启用 **Tapo Lab** > **Third-Party Compatibility** 时无法认证。
-或者你也可以恢复出厂设置，然后阻止设备访问互联网。
+某些固件版本需要先明确启用第三方集成，才允许从 Home Assistant 访问。这可能影响 Tapo 和 Kasa 产品线中的设备，包括某些摄像头、集线器和插座。
 
-### Subnets and discovery
+如果您遇到认证或通信问题，请确保在官方厂商应用中启用了 **第三方兼容性**。根据您要集成的设备，该选项可以在原生 Tapo 应用的 **Tapo Lab** > **第三方兼容性** 下，或 Kasa 应用的 **设置** > **第三方兼容性** 下找到。
 
-如果设备与 Home Assistant 不在同一子网，自动发现将无法工作。
-此时建议通过 IP 地址添加设备，并为其配置静态 IP，避免地址变化带来问题。
+或者，您可以恢复出厂设置，然后阻止设备访问互联网。
 
-### Buttons
+### 子网和发现
 
-Hub 挂载的 Tapo 按钮 S200B 和 S200D 当前不支持按下时告警。
+如果设备与 Home Assistant 位于不同的子网，自动发现将无法工作。
+在这种情况下，建议通过 IP 地址添加设备，并将其配置为静态 IP 地址，以防止 IP 地址变化时出现问题。
 
-### Hub-attached cameras
+### 按钮
 
-未来将支持 Hub 挂载摄像头。出于电池续航考虑，这类设备不支持实时画面。
+连接到集线器的 Tapo 按钮 S200B 和 S200D 目前不支持按钮按下时的警报功能。
 
-### No light effects on kasa bulbs
+### 连接到集线器的摄像头
 
-Kasa 灯泡当前不支持灯效。
+连接到集线器的摄像头将在未来得到支持。出于电池方面的考虑，它们不支持实时画面。
 
-### Kasa power strips
+### Kasa 灯泡不支持灯光效果
 
-由于设备限制，Kasa 排插子插孔的能耗状态仅每 60 秒更新一次。
+Kasa 灯泡目前不支持灯光效果。
 
-如有需要，你可以在 **Developer tools** > **Actions** > **Home Assistant Core Integration: Update entity** 中传入子实体列表以手动触发更新。
+### Kasa 插线板
 
-## Troubleshooting
+由于设备的限制，Kasa 插线板子插座的能耗监控状态每 60 秒才更新一次。
 
-### Device connections
+如有需要，您可以通过 **设置** > **工具** > **动作** > **Home Assistant Core Integration: Update entity** 手动触发更新，并传入子实体列表。
 
-- 注意上文关于子网的已知限制。
-- 确认用户名是 TP-Link 云账户用户名，即区分大小写的邮箱地址。
-- 确认已在 Tapo 应用中启用 **Tapo Lab** > **Third-Party Compatibility**。完成后你可能需要恢复出厂并重新添加到 Tapo 应用。某些排插和插座型号在该设置未正确处理时会连接失败，集成会报通信错误。
-- 禁用或移除与本集成支持的 TP-Link 设备冲突的自定义集成。
-- 确保 Home Assistant 与设备之间网络连接稳定。
-- 在接入新设备前，先断开网络中已存在的 TP-Link/Tapo 设备。TP-Link Simple Setup（TSS）协议会从已有设备共享凭据，可能导致认证异常。若问题持续，请恢复新设备出厂，并在无其他 TP-Link 设备在线时重新添加。
-- 查看下方[已报告的连接解决方案](#reported-connection-solutions)。
-- 查看[支持设备列表](#supported-devices)，确认设备是否经过测试并受支持。
-- 尝试运行 [kasa 工具](https://github.com/python-kasa/python-kasa)连接设备。简单方式是先[安装 uv](https://docs.astral.sh/uv/getting-started/installation/)，再运行 `uvx --from python-kasa kasa --username <tplink cloud username> --password <tplink cloud password>`。
-- 提交支持问题。请参阅下文[提交支持问题](#raising-support-issues)指南。
+## 故障排除
 
-#### Reported connection solutions
+### 设备连接
 
-以下是 Home Assistant 用户反馈可解决设备连接问题的一些方法：
+- 注意上面关于子网的已知限制。
+- 确保您的用户名是您的 TP-Link 云用户名，即您*区分大小写*的电子邮件地址。
+- 如果遇到认证或通信错误，请检查上面的[第三方兼容性](#third-party-compatibility)限制。
+- 禁用或移除任何与此集成支持的 TPLink 设备交互的自定义集成。
+- 确保 Home Assistant 与设备之间的网络连接稳定。
+- 在添加新设备之前，请先拔掉网络中现有的 TP-Link/Tapo 设备。TP-Link Simple Setup（TSS）协议会从现有设备共享凭据，可能会破坏认证。如果问题仍然存在，请将新设备恢复出厂设置，并在没有其他 TP-Link 设备处于活动状态的情况下重新添加。
+- 查看下面的[已报告的连接解决方案](#reported-connection-solutions)部分。
+- 查看[支持的设备列表](#supported-devices)，确认该设备是否经过测试可以与此集成配合使用。
+- 尝试运行 [kasa 工具](https://github.com/python-kasa/python-kasa)连接设备。一种简单的方法是[安装 uv](https://docs.astral.sh/uv/getting-started/installation/) 并运行 `uvx --from python-kasa kasa --username <tplink cloud username> --password <tplink cloud password>`
+- 提交支持问题。请参阅[下面的部分](#raising-support-issues)了解指南。
 
-- 将 TP-Link 云账户邮箱用户名首字母改为大写，这可能是首次在 Tapo 应用输入时被自动大写导致。
-- 从 Tapo 应用移除设备后，按正确型号搜索并重新添加（不要使用自动发现）。
-- 退出 Tapo 和 Kasa 应用，恢复设备出厂，重新登录 Tapo 应用，再把设备重新添加到 Tapo 应用。
-- 针对摄像头，可在 Tapo 应用 **Settings** > **Advanced Settings** > **Camera account** 中先关闭再开启相关选项。
-- 针对摄像头，可在 Tapo 应用 **Settings** > **Advanced Settings** > **Camera account** 中重置账户凭据。
+#### 已报告的连接解决方案
 
-### Unavailable entities
+以下是 Home Assistant 用户报告的解决设备连接问题的一些方法：
 
-如果某些实体已从集成中移除，它们可能显示为 Unavailable。
+- 将您的 TP-Link 云用户名电子邮件的首字母改为大写。这可能是因为首次输入到 Tapo 应用时被自动大写了。
+- 从 Tapo 应用中移除设备，然后通过搜索正确的型号重新添加（即不要使用自动发现）
+- 退出 Tapo 和 Kasa 应用，将设备恢复出厂设置，重新登录 Tapo 应用，然后将设备重新添加到 Tapo 应用。
+- 针对摄像头，在 Tapo 应用中禁用并重新启用 **设置** > **高级设置** > **摄像头账户** 选项。
+- 针对摄像头，在 Tapo 应用中重置 **设置** > **高级设置** > **摄像头账户** 凭据。
 
-#### Total consumption 传感器
+### 不可用的实体
 
-此实体仅由较旧 Kasa 设备上报。
-当前 Tapo 设备和较新的 Kasa 设备不会上报总耗电；在 2024.6 期间曾短暂错误地将“今日耗电”上报为“总耗电”。如果在较新 Kasa 或 Tapo 设备上该实体显示不可用，你可以安全删除。
+某些实体如果已从集成中移除，可能会显示为不可用。
 
-#### Update available 传感器
+#### 总能耗传感器
 
-该实体因调用 TP-Link 云 API 检查更新时存在稳定性问题而被移除。未来版本会以新的 Update 实体替代。如果你有以 `binary_sensor.` 开头、以 `update` 结尾且显示 Unavailable 的实体 ID，可以安全删除。
+此实体仅由较旧的 kasa 设备报告。
+目前，Tapo 设备和较新的 Kasa 设备不报告总能耗，不过在 2024.6 版本期间曾短暂地错误地将当日能耗报告为“总能耗”。如果此实体在较新的 Kasa 或 Tapo 设备上显示为不可用，您可以放心地删除它。
 
-### Raising support issues
+#### 有可用更新传感器
 
-为便于 TP-Link 集成维护者有效协助排查，请遵循以下指南：
+由于稳定性问题，此实体已从集成中移除，因为它会调用 TPLink 云 API 检查更新。它将在未来的版本中被新的更新实体取代，但如果您有一个以 `binary_sensor.` 开头、以 `update` 结尾的不可用实体 ID，您可以放心地删除它。
 
-- 在 [Home Assistant Core](https://github.com/home-assistant/core/issues) 提交 issue。
-- 尽可能完整填写 issue 模板字段。
-- 如适用，请列出你在上文[设备连接故障排除](#device-connections)中已执行的步骤。
-- 上传从 Home Assistant 启动到错误出现期间的[调试日志](#enable-debug-logging)。
+### 提交支持问题
 
-### Enable debug logging
+为了使 TP-Link 集成的维护者能够妥善协助解决支持问题，请遵循以下指南：
 
-要捕获从 Home Assistant 启动开始的调试日志，请将 [`configuration.yaml`](https://www.home-assistant.io/docs/configuration/) 更新为如下内容：
+- 向 [Home Assistant Core](https://github.com/home-assistant/core/issues) 提交问题。
+- 尽可能填写问题模板中的所有字段。
+- 如果适用，列出从上面的[设备连接故障排除](#device-connections)部分采取的所有步骤。
+- 上传从 Home Assistant 首次启动到遇到错误期间的[调试日志](#enable-debug-logging)。
+
+### 启用调试日志
+
+要捕获 Home Assistant 首次启动时的调试日志，请更新 [`configuration.yaml`](/home-assistant/docs/configuration/) 使其如下所示：
 
 ```yaml
 logger:
@@ -256,120 +252,39 @@ logger:
     kasa: debug
 ```
 
-然后重启 Home Assistant，复现错误，并在 **Settings** > **System** > **Logs** > **Download logs** 下载日志。
+然后重启 Home Assistant，触发错误，并从 **设置** > **系统** > **日志** > **下载日志** 下载日志。
 
 :::note
-排查完成后请记得关闭调试日志，以避免日志过快增长并影响性能。
-
+请记住在故障排除后禁用调试日志，以防止日志过度增长和影响性能。
 :::
+
 ## 示例
 
-### 自动化思路
+### 自动化创意
 
-- 天黑时自动开灯，并通过语音命令关灯。
-- 离家时（基于地理围栏）关闭室内摄像头隐私模式并开启移动侦测，回家后自动切回。
+- 天黑时打开灯光，并通过语音命令再次关闭。
+- 当您离开家时（通过地理围栏），关闭内部摄像头的隐私模式并开启移动侦测，回家时再切换回来。
 
-### 灯效服务
+## 动作列表
 
-有两个可在自动化中使用的灯效服务。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-这些服务可用于支持灯效的设备（如灯泡和灯带），但 [Kasa 灯泡](#no-light-effects-on-kasa-bulbs)除外。
+## 移除集成
 
-#### Random Effect - 动作 `tplink.random_effect`
+此集成遵循标准的集成移除流程。无需额外步骤。
 
-灯带支持设置随机效果。
+### 从 Home Assistant 中移除集成实例
 
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | The entity_id of the light strip to set the effect on |
-| `init_states` | Initial HSV sequence |
-| `backgrounds` | List of HSV sequences (Max 16) |
-| `segments` | List of segments (0 for all) |
-| `brightness` | Initial brightness |
-| `duration` | Duration |
-| `transition` | Transition |
-| `fadeoff` | Fade off |
-| `hue_range` | Range of hue |
-| `saturation_range` | Range of saturation |
-| `brightness_range` | Range of brightness |
-| `transition_range` | Range of transition |
-| `random_seed` | Random seed |
-
-```yaml
-#Example action
-action: tplink.random_effect
-target:
-  entity_id:
-    - light.strip
-data:
-  init_states: 199,99,96
-  backgrounds:
-    - - 199
-      - 89
-      - 50
-    - - 160
-      - 50
-      - 50
-    - - 180
-      - 100
-      - 50
-  segments: 0, 2, 4, 6, 8
-  brightness: 90
-  transition: 2000
-  fadeoff: 2000
-  hue_range: 340, 360
-  saturation_range: 40, 95
-  brightness_range: 90, 100
-  transition_range: 2000, 6000
-  random_seed: 80
-```
-
-#### Sequence Effect - 动作 `tplink.sequence_effect`
-
-灯带支持设置序列效果。
-
-| Data attribute | Description |
-| ---------------------- | ----------- |
-| `entity_id` | The entity_id of the light strip to set the effect on |
-| `sequence` | List of HSV sequences (Max 16) |
-| `segments` | List of segments (0 for all) |
-| `brightness` | Initial brightness |
-| `duration` | Duration |
-| `repeat_times` | Repetitions (0 for continuous) |
-| `transition` | Transition |
-| `spread` | Speed of spread |
-| `direction` | Direction |
-
-```yaml
-#Example action
-action: tplink.sequence_effect
-target:
-  entity_id:
-    - light.strip
-data:
-  sequence:
-    - - 340
-      - 20
-      - 50
-    - - 20
-      - 50
-      - 50
-    - - 0
-      - 100
-      - 50
-  segments: 0, 2, 4, 6, 8
-  brightness: 80
-  transition: 2000
-  spread: 1
-  direction: 1
-```
-
-## 删除集成
-
-此集成遵循标准移除流程，无需额外步骤。
-
-### To remove an integration instance from Home Assistant
-
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

@@ -1,43 +1,39 @@
 ---
 title: Free Mobile
-description: '免费移动集成使用法国移动运营商 Free Mobile(http://mobile.free.fr/) 将短信发送到您自己的手机。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Notifications
 ha_release: 0.11
-ha_iot_class: Cloud Push
 ha_domain: free_mobile
-ha_platforms:
-  - notify
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Email, SMS & calls
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+ha_platforms:
+  - notify
+description: 将 Free Mobile 短信通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Free Mobile
 
-**免费移动**集成使用法国移动运营商 [Free Mobile](http://mobile.free.fr/) 将短信发送到您自己的手机。
+**Free Mobile** 集成 集成使用法国移动运营商 [Free Mobile](http://mobile.free.fr/) 向您自己的手机发送短信。
 
-## 先决条件
+## 前提条件
 
-在执行任何操作之前，您必须在免费移动帐户中激活 SMS API 选项（在“Gérer mon compte -> Mes Options”中）。激活此选项将自动生成配置中所需的令牌。
+在开始之前，您必须在 Free Mobile 账户中启用短信 API 选项（位于“Gérer mon compte -> Mes Options”）。启用此选项后会自动生成一个令牌（token），配置中需要用到它。
 
 <p class='img'>
 <img src='/home-assistant/images/integrations/free_mobile/token.png' />
 </p>
 
-此 API 仅发送经典 SMS 消息，并且仅发送至帐户所有者的手机。因此，您只需在有效负载中提供一条短信。
+此 API 只发送普通短信，并且只能发送到账户所有者的手机。因此，您只需在负载（payload）中提供一条文本消息即可。
 
 :::note
-如果您禁用并重新启用 SMS API 选项，请务必更新配置中的令牌。
-
+如果您禁用后又重新启用短信 API 选项，请务必更新配置中的令牌。
 :::
-＃＃ 配置
 
-要在安装中使用此通知平台，请将以下内容添加到“`configuration.yaml`”文件中。
-：：：提示
-更改配置后需要重启Home Assistant。
-:::
+## 配置
+
+要在您的安装中使用此通知平台，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -49,17 +45,17 @@ notify:
 ```
 
 ```yaml
-姓名：
-描述：“可选参数名称允许创建多个通知程序。通知程序将绑定到 `notify.NOTIFIER_NAME` 操作。”
-必填：假
-类型：字符串
-默认：通知
-用户名：
-描述：这是 FreeMobile 提供的用于访问您的在线帐户的 ID。
-必填：真实
-类型：字符串
-访问令牌：
-描述：您可以通过激活在线帐户中的 SMS API 来获取此令牌。
-必填：真实
-类型：字符串
+name:
+  description: "可选参数 name 允许创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
+  required: false
+  type: string
+  default: notify
+username:
+  description: 这是 FreeMobile 提供的用于访问您在线账户的 id。
+  required: true
+  type: string
+access_token:
+  description: 您可以通过在在线账户中启用短信 API 来获取此令牌。
+  required: true
+  type: string
 ```

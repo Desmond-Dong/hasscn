@@ -1,18 +1,15 @@
 ---
 title: Xbox
-description: 'Xbox 集成可让您将 Home Assistant 连接到 Xbox Network。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Media player
-  - Media source
-  - Remote
-ha_iot_class: Cloud Polling
 ha_release: 0.117
-ha_codeowners:
-  - '@hunterjm'
-  - '@tr4nt0r'
 ha_domain: xbox
+ha_integration_type: hub
+ha_category:
+  - Gaming
+ha_iot_class: Cloud Polling
+ha_quality_scale: platinum
 ha_config_flow: true
+ha_codeowners:
+  - @tr4nt0r
 ha_platforms:
   - binary_sensor
   - diagnostics
@@ -20,39 +17,55 @@ ha_platforms:
   - media_player
   - remote
   - sensor
-ha_integration_type: hub
-ha_ssdp: true
-ha_dhcp: true
-ha_quality_scale: platinum
+description: 在 Home Assistant 中设置 Xbox 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Xbox
 
-**Xbox** 集成可让您将 Home Assistant 连接到 **Xbox Network**。
+**Xbox** 集成 允许您将 Home Assistant 连接到 **Xbox Network**。
 
 ## 关于 Xbox Network
 
-Xbox Network 是微软面向 Xbox 主机和 Windows PC 的在线游戏与娱乐平台。您可以使用 Xbox Network 进行多人游戏。它提供好友、派对、云存档和数字游戏购买等社交与服务功能，还可访问应用和在线服务。该平台可连接玩家、管理资料，并为整个 Xbox 生态系统提供在线功能支持。
+Xbox Network 是 Microsoft 面向 Xbox 主机和 Windows PC 的在线游戏与娱乐服务。您可以使用 Xbox Network 进行多人游戏。它提供好友和派对等社交功能、云存档以及数字游戏购买。Xbox Network 还提供对应用和在线服务的访问。该平台连接玩家、管理个人资料，并为整个 Xbox 生态系统提供在线功能支持。
 
-## 您可以如何使用此集成
+## 如何使用此集成
 
-Home Assistant Xbox 集成可让您监控和控制 Xbox One（及更新机型）主机，同时跟踪您在 Xbox Network 上关注的好友。它会公开主机状态和活动信息，并提供与好友在线状态及活动相关的数据，可用于仪表板和自动化。
+Home Assistant 的 Xbox 集成 让您可以监控和控制 Xbox One（及更新）主机，并跟踪您在 Xbox Network 上的好友。它会公开您主机的状态和活动，并提供与好友相关的在线状态和活动信息，您可以在仪表盘和自动化中使用这些信息。
 
 ## 前提条件
 
 - 您必须使用**非儿童 Xbox 账户**（18 岁以上）登录。
-- 要启用媒体播放器和遥控器实体，请确保已在 Xbox 上的 **Settings** > **Devices & connections** > **Remote features** 中开启 **remote features**。
-- Home Assistant 通过 OAuth2 并借助 Home Assistant Cloud 的账户关联服务连接到 **Xbox Network**。要使用此功能，您的 `configuration.yaml` 必须包含 `cloud:` 或 `default_config:`。
+- 要启用媒体播放器和遥控器实体，请确保在 Xbox 上的 **Settings** > **Devices & connections** > **Remote features** 中开启了**远程功能**。
+- Home Assistant 通过 Home Assistant Link 的账户关联服务，使用 OAuth2 连接到 **Xbox Network**。要使用此功能，您的 configuration.yaml 必须包含 `cloud:` 或 `default_config:`。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Xbox hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 跟踪好友在线状态
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox)
 
-**Xbox 集成**允许您跟踪好友的在线状态、活动及其他信息。要添加好友，请前往 [**Settings** > **Devices & services** > **Xbox**](https://my.home-assistant.io/redirect/integration/?domain=xbox) 并选择 **`[mdi:plus]` Add friend**。
+<details>
+<summary>手动配置步骤</summary>
 
-添加后，将出现一个新设备，并提供与您自己 Xbox 账户相同的一组实体，以便您跟踪好友活动。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox) 按钮。
+
+- 搜索 **Xbox** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 跟踪好友的在线状态
+
+**Xbox 集成**允许跟踪您好友的在线状态、活动和其他信息。要添加好友，请前往 [![Open **Settings** > **Devices & services** > **Xbox** in your Home Assistant instance.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=xbox)，然后选择 **[mdi:plus] Add friend**。
+
+添加后，将出现一个新设备，其中包含与您自己的 Xbox 账户相同的一组实体，让您可以跟踪好友的活动。
 
 ## 支持的设备
 
@@ -61,85 +74,205 @@ Home Assistant Xbox 集成可让您监控和控制 Xbox One（及更新机型）
 
 ## 媒体播放器
 
-Xbox 媒体播放器平台会为与您的 Microsoft 账户关联的每台主机创建媒体播放器实体。这些实体会显示当前活动应用和播放控制项，并提供媒体浏览器功能，让您能够启动任意已安装的应用。
+Xbox 媒体播放器平台将为链接到您 Microsoft 账户的每台主机制建媒体播放器实体。这些实体将显示当前运行的应用和播放控制，以及媒体浏览器实现，让您可以启动任何已安装的应用程序。
 
-### 操作：播放媒体
+要启动应用或返回 Xbox 仪表盘，请使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作，并选择您的 Xbox 媒体播放器作为目标。将 **Media content ID** 设置为 `Home` 以返回仪表盘，或输入应用的产品 ID。
 
-`play_media` 操作会使用应用的 product ID 在 Xbox 主机上启动应用。也支持使用 `Home` 跳转到仪表板主页。
-
-您可以在 [**Settings** > **Developer tools** > **Events**](https://my.home-assistant.io/redirect/developer_events/) 选项卡中监听 `call_service` 事件来查找 Product ID。在新的浏览器标签页中打开主机的媒体浏览器，并选择某个应用或游戏，即可在事件中看到对应的 product ID。
-
-| Data attribute         | Description                           |
-| ---------------------- | --------------------------------------|
-| `entity_id`            | `entity_id` of the Xbox media player  |
-| `media_content_id`     | "Home"/{product_id}                   |
-| `media_content_type`   | Any Value                             |
-
-#### 示例
-
-```yaml
-entity_id: media_player.xboxone
-media_content_type: ""
-media_content_id: "Home"
-```
-
-```yaml
-entity_id: media_player.xboxone
-media_content_type: ""
-media_content_id: "9WZDNCRFJ3TJ" # Netflix
-```
+您可以在 [![Open **Settings** > **Tools** > **Events** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_events.svg)](https://my.home-assistant.io/redirect/tools_events/) 中监听 `call_service` 事件来查找产品 ID。在另一个浏览器标签页中，打开您主机的媒体浏览器并选择一个应用或游戏。事件数据中将显示产品 ID。
 
 ## 遥控器
 
-Xbox 遥控器平台会为与您的 Microsoft 账户关联的每台主机创建 Remote 实体。这些实体允许您开关机，并向主机发送手柄指令或文本输入。
+Xbox 遥控器平台将为链接到您 Microsoft 账户的每台主机制建遥控器（Remote）实体。这些实体允许您开关主机，并向主机发送手柄或文本输入。
 
-### 操作：发送命令
+要向 Xbox 主机发送手柄命令或文本输入，请使用 **Send remote command** 动作，并选择您的 Xbox 遥控器作为目标。
 
-`send_command` 操作用于向 Xbox 主机发送手柄命令或文本输入。
+支持的手柄命令包括：
 
-| Data attribute | Optional | Description                                                       |
-| ---------------------- | -------- | --------------------------------------------------------- |
-| `entity_id`            | no       | `entity_id` of the Xbox remote.                           |
-| `command`              | no       | List of the controller commands or text input to be sent. |
-| `num_repeats`          | yes      | Number of times to repeat the commands.                   |
-| `delay_secs`           | yes      | Interval in seconds between one send and another.         |
+- `A`, `B`, `X`, `Y`
+- `Up`, `Down`, `Left`, `Right`
+- `Menu`
+- `View`
+- `Nexus`
+- `WakeUp`, `TurnOff`, `Reboot`
+- `Mute`, `Unmute`
+- `Play`, `Pause`, `Next`, `Previous`
+- `GoHome`, `GoBack`
+- `ShowGuideTab`, `ShowGuide`
 
-**可用命令**：`A`、`B`、`X`、`Y`、`Up`、`Down`、`Left`、`Right`、`Menu`、`View`、`Nexus`、`WakeUp`、`TurnOff`、`Reboot`、`Mute`、`Unmute`、`Play`、`Pause`、`Next`、`Previous`、`GoHome`、`GoBack`、`ShowGuideTab`、`ShowGuide`
+:::note
+任何与受支持命令**不**匹配的值都将作为字面文本输入发送。要强制发送与命令匹配的文本，请在其前面加上 `text:`，例如 `text:A`
+:::
 
-#### 示例
+## Xbox 自动化示例
+
+这些示例展示了在自动化中使用 Xbox 媒体播放器和遥控器实体的常见方式。在这些示例中，`media_player.xboxone` 和 `remote.xboxone` 是示例实体 ID。请将它们替换为您的 Xbox 媒体播放器和遥控器实体的实体 ID。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：夜间返回 Xbox 仪表盘
+
+此自动化每晚 23:00 将 Xbox 返回到仪表盘。
+
+- **触发器**：时间
+  - **时间**：`23:00:00`
+- **动作**：播放指定媒体
+  - **目标**：Xbox One（`media_player.xboxone`）
+  - **媒体内容 ID**：`Home`
+  - **媒体内容类型**：`app`
+
+<details>
+<summary>夜间返回 Xbox 仪表盘的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: remote.xboxone
-command: "A"
+automation: |
+  alias: "Return to the Xbox dashboard at night"
+  triggers:
+    - trigger: time
+      at: "23:00:00"
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.xboxone
+      data:
+        media_content_id: "Home"
+        media_content_type: app
 ```
 
-```yaml
-entity_id: remote.xboxone
-command: "A"
-num_repeats: 20
-```
+</details>
+
+</details>
+
+### 自动化：在设定时间启动应用
+
+此自动化每周五晚上在 Xbox 上启动 Netflix。请将示例产品 ID 替换为您要启动的应用的产品 ID。
+
+- **触发器**：时间
+  - **时间**：`19:30:00`
+- **条件**：时间
+  - **星期**：星期五
+- **动作**：播放指定媒体
+  - **目标**：Xbox One（`media_player.xboxone`）
+  - **媒体内容 ID**：`9WZDNCRFJ3TJ`
+  - **媒体内容类型**：`app`
+
+<details>
+<summary>在设定时间启动应用的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: remote.xboxone
-command:
-  - Right
-  - Right
-  - A
-delay_sec: 0.1
+automation: |
+  alias: "Launch Netflix on Friday evening"
+  triggers:
+    - trigger: time
+      at: "19:30:00"
+  conditions:
+    - condition: time
+      weekday:
+        - fri
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.xboxone
+      data:
+        media_content_id: "9WZDNCRFJ3TJ"
+        media_content_type: app
 ```
+
+</details>
+
+</details>
+
+### 自动化：发送手柄按键
+
+此自动化在设定时间向 Xbox 发送 **A** 按键命令。
+
+- **触发器**：时间
+  - **时间**：`20:00:00`
+- **动作**：发送遥控命令
+  - **目标**：Xbox One（`remote.xboxone`）
+  - **命令**：`A`
+
+<details>
+<summary>发送手柄按键的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Send the A button command to the Xbox"
+  triggers:
+    - trigger: time
+      at: "20:00:00"
+  actions:
+    - action: remote.send_command
+      target:
+        entity_id: remote.xboxone
+      data:
+        command: "A"
+```
+
+</details>
+
+</details>
+
+### 自动化：发送多个手柄按键
+
+此自动化向 Xbox 发送一串简短的手柄命令序列。您可以调整这些命令以匹配您希望主机执行的操作。
+
+- **触发器**：时间
+  - **时间**：`20:05:00`
+- **动作**：发送遥控命令
+  - **目标**：Xbox One（`remote.xboxone`）
+  - **命令**：`Right`, `Right`, `A`
+  - **延迟秒数**：`0.1`
+
+<details>
+<summary>发送多个手柄按键的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Send multiple controller commands to the Xbox"
+  triggers:
+    - trigger: time
+      at: "20:05:00"
+  actions:
+    - action: remote.send_command
+      target:
+        entity_id: remote.xboxone
+      data:
+        command:
+          - Right
+          - Right
+          - "A"
+        delay_secs: 0.1
+```
+
+</details>
+
+</details>
 
 ### 图片元素卡片
 
-下面是一个可添加到仪表板中的图片元素卡片示例，它可在前端提供 Xbox 手柄界面。它使用了上文介绍的服务。请将 `remote.xboxone` 和 `media_player.xboxone` 替换为您自己的实体名称即可。示例由 [@SeanPM5](https://github.com/SeanPM5) 和 [@hunterjm](https://github.com/hunterjm) 提供。
+下面是一个图片元素（picture elements）卡片，可以添加到仪表盘中，在您的前端提供 Xbox 手柄界面。它使用 **Send remote command** 动作。请将 `remote.xboxone` 和 `media_player.xboxone` 替换为您实体的名称。由 [@SeanPM5](https://github.com/SeanPM5) 和 [@hunterjm](https://github.com/hunterjm) 提供。
 
 <p class='img'>
   <img src='/home-assistant/images/integrations/xbox/xbox_picture_entity.png' alt='Screenshot showing Xbox Controller in a dashboard.'>
-  Screenshot showing Xbox Controller in a dashboard.
+  截图显示仪表盘中的 Xbox 手柄。
 </p>
 
 <details>
-<summary>查看 YAML 配置</summary>
-
+<summary>显示 YAML 配置</summary>
 
 ```yaml
 type: picture-elements
@@ -273,111 +406,122 @@ elements:
       overflow: hidden
 ```
 
-
 </details>
 
 ## 二进制传感器
 
-**Xbox 二进制传感器平台**会自动跟踪您自己账户以及好友的在线状态和活动情况。
+**Xbox 二进制传感器平台**会自动跟踪您自己账户以及您好友的在线状态和活动。
 
-| Entity Name                      | Description                                                            |
+| 实体名称                      | 描述                                                            |
 | -------------------------------- | ---------------------------------------------------------------------- |
-| (*Gamertag* )                    | Shows the online status of your friend. The entity’s attributes provide extra information, including real name and bio. |
-| **In game**                      | Shows if your friend is currently playing a game.                      |
-| **Subscribed to Xbox Game Pass** | Indicates whether the friend is currently subscribed to Xbox Game Pass.|
+| (*Gamertag* )                    | 显示账户的在线状态。实体的属性提供额外信息，包括真实姓名和个人简介。 |
+| **In game**                      | 显示账户当前是否正在玩游戏。                   |
 
 ## 传感器
 
-与二进制传感器类似，**Xbox 传感器平台**会监控您的账户和好友，并提供其活动与成就的详细信息。
+与二进制传感器类似，**Xbox 传感器平台**会监控您的账户和好友，提供有关其活动和成就的详细信息。
 
-| Entity Name      | Description                                                                |
-| ---------------- | -------------------------------------------------------------------------- |
-| **Status**       | Shows the text status of your friend as it appears in your friends list.   |
-| **Gamerscore**   | Friend's Gamerscore.                                                       |
-| **Friends**      | Displays the number of mutual friend relationships of the account.         |
-| **Follower**     | Displays the number of people following the account.                       |
-| **Following**    |  Displays the number of people the account is following.                   |
-| **Last online**  | Displays the last time the friend was active online.                       |
-| **In party**     | Shows the number of people in the user’s party chat if they are currently in one. |
-| **Now playing**  | Shows the title of the game currently being played. Additional details such as a short description, genre, developer, age rating, and achievement progress are available in the entity's attributes. |
+| 实体名称                 | 描述                                                                |
+| --------------------------- | -------------------------------------------------------------------------- |
+| **Status**                  | 显示账户在 Xbox Network 上显示的文本状态。         |
+| **Gamerscore**              | 显示账户的游戏分数（Gamerscore）。                                         |
+| **Friends**                 | 显示账户的互为好友关系的数量。         |
+| **Followers**               | 显示关注该账户的人数。                       |
+| **Following**               | 显示该账户关注的人数。                      |
+| **Last online**             | 显示账户最后一次在线活动的时间。                      |
+| **In party**                | 如果用户当前在派对聊天中，则显示派对聊天中的人数。 |
+| **Party join restrictions** | 显示账户当前所在派对的加入限制，为 `Invite-only` 或 `Joinable`。 |
+| **Now playing**             | 显示当前正在玩的游戏标题。更多详细信息（如简短描述、类型、开发商、年龄分级和成就进度）可在实体的属性中查看。 |
 
 ### 存储传感器
 
-这些传感器用于跟踪您自己的 **Xbox 主机**及其连接存储设备的存储空间情况。
+这些传感器跟踪您自己的 **Xbox 主机**以及已连接存储设备的存储情况。
 
-| Entity Name      | Description                                                                |
+| 实体名称 | 描述 |
 | ---------------- | -------------------------------------------------------------------------- |
-| **Total space: *{name}*** | Reports the total storage capacity of the device. A separate sensor is created for each Xbox console and connected internal and external storage device. |
-| **Free space: *{name}*** | Reports the available (unused) storage space on the device. A separate sensor is created for each Xbox console and connected internal and external storage device. |
+| **Total space: *{name}*** | 报告设备的总存储容量。每台 Xbox 主机以及每个已连接的内部和外部存储设备都会创建一个单独的传感器。 |
+| **Free space: *{name}*** | 报告设备上可用（未使用）的存储空间。每台 Xbox 主机以及每个已连接的内部和外部存储设备都会创建一个单独的传感器。 |
 
 ## 图像
 
-对于您的账户以及每位好友，都提供了多个图像实体：
+图像实体为 Xbox 账户或该账户当前正在玩的游戏提供图片。与游戏相关的图像实体仅在某款游戏正在被游玩时可用。
 
-| Entity Name      | Description                                                                            |
+| 实体名称      | 描述                                                                            |
 | ---------------- | -------------------------------------------------------------------------------------- |
-| **Avatar**       | Shows the classic Xbox avatar for you or your friend, if available. You can create or customize your own avatar using the [Xbox Original Avatars app](https://apps.microsoft.com/detail/9nblgggz5qdq?ocid=webpdpshare). |
-| **Gamerpic**     | Shows the current **Gamerpic** that represents you or your friend across the Xbox Network. |
-| **Now playing**  | Displays the cover art of the game you or your friends are currently playing.          |
+| **Avatar**       | 显示您或您好友的经典 Xbox 虚拟形象（如有）。您可以使用 [Xbox Original Avatars 应用](https://apps.microsoft.com/detail/9nblgggz5qdq?ocid=webpdpshare)创建或自定义您自己的虚拟形象。 |
+| **Gamerpic**     | 显示在 Xbox Network 上代表您或您好友的当前 **Gamerpic**。 |
+| **Now playing**  | 显示您或您好友当前正在玩的游戏的封面图。          |
+| **Box art**      | 游戏的官方盒装封面图。图像尺寸：1080 × 1080 像素。         |
+| **Poster**       | 游戏的官方海报图。图像尺寸：720 × 1080 像素。         |
+| **Branded key art** | 游戏的实体盒装封面图，展示游戏包装的品牌正面封面。图像尺寸：584 × 800 像素。 |
+| **Feature promotional square art** | 游戏的方形宣传图。图像尺寸：1080 × 1080 像素。 |
+| **Superhero art** |	展示关键角色、主题或视觉元素的游戏主视觉图。图像尺寸：1920 × 1080 像素。 |
+| **Titled hero art** |	将游戏标题或标志融入画面中的游戏主视觉图。图像尺寸：1920 × 1080 像素。 |
 
-## 媒体源
+## 媒体来源
 
-Xbox 媒体源平台允许您通过媒体浏览器面板浏览自己的和社区的游戏片段、截图，以及您玩过游戏的宣传图片。与其他媒体源集成一样，您也可以将这些内容发送到 Chromecast 等受支持的媒体播放器。
+Xbox 媒体来源平台让您可以通过媒体浏览器面板浏览您自己以及社区的游戏剪辑或截图，以及您玩过的游戏的宣传图片。与其他任何媒体来源 集成 一样，您还可以将这些剪辑发送到受支持的媒体播放器，例如 Chromecast。
 
 ## 手动 OAuth2 配置
 
 :::warning
-这些步骤并非必需，如果因此遇到问题，也不属于支持范围。
-
+这些步骤不是必需的，而且如果遇到问题，也不会提供支持。
 :::
-如果您不想使用 Home Assistant 账户关联服务，并且您的实例已通过 HTTPS 对外公开访问，则可以按照以下步骤手动配置本地实现：
 
-- Register a new application in [Azure AD](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
-  - Name your app
-  - Select "Personal Microsoft accounts only" under supported account types
-  - For Redirect URI, add: `https://my.home-assistant.io/redirect/oauth`
-- Copy your Application (client) ID for later use
-- On the App Page, navigate to "Certificates & secrets"
-  - Generate a new client secret and save for later use
+如果您不想使用 Home Assistant 账户关联服务，并且您的实例已通过 HTTPS 对外公开，则可以按照以下步骤手动配置本地实现：
 
-You may then add the credentials to [Application Credentials](/home-assistant/integrations/application_credentials/) and then setup the integration.
+- 在 [Azure AD](https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) 中注册一个新应用程序
+  - 为您的应用命名
+  - 在支持的账户类型下选择 "Personal Microsoft accounts only"
+  - 对于重定向 URI，添加：`https://my.home-assistant.io/redirect/oauth`
+- 复制您的应用程序（客户端）ID 以备后用
+- 在应用页面上，导航到 "Certificates & secrets"
+  - 生成一个新的客户端密钥并保存以备后用
+
+然后，您可以将凭据添加到[应用程序凭据](/home-assistant/integrations/application_credentials/)中，接着设置该 集成。
 
 <details>
-<summary>已手动禁用 My Home Assistant</summary>
+<summary>我已手动禁用 My Home Assistant</summary>
 
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
+您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-If you don't have [My Home Assistant](/home-assistant/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
-
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`.
-
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。
 
 </details>
 
 ## 数据更新
 
-此集成每 10 分钟将您的主机与 Xbox Network 同步一次。主机状态（包括电源状态和当前播放的媒体）每 10 秒刷新一次。在线状态信息每 30 秒更新一次。
+此集成每 10 分钟将您的主机与 Xbox Network 同步一次。主机状态（包括电源状态和当前正在播放的媒体）每 10 秒刷新一次。在线状态信息每 30 秒更新一次。
 
 ## 已知限制
 
-- 当 Xbox 主机处于 **energy saving** 模式时，无法通过 Home Assistant 将其唤醒。Xbox 关机后最终会自动进入节能模式。若要通过 Home Assistant 远程唤醒，必须在电源选项中将主机设置为 **sleep mode**。请注意，与 **shutdown (energy saving) mode** 相比，这种模式会消耗更多电能。更多详情请参阅 [Xbox documentation on power modes](https://support.xbox.com/en-US/help/hardware-network/power/learn-about-power-modes)。
+- 当 Xbox 主机处于**节能模式**时，无法通过 Home Assistant 唤醒。当 Xbox 关机后，它最终会自动进入节能模式。要通过 Home Assistant 实现远程唤醒，必须在电源选项中将主机设置为**睡眠模式**。请注意，与**关机（节能）模式**相比，此模式的能耗要高得多。更多详情，请参阅[关于电源模式的 Xbox 文档](https://support.xbox.com/en-US/help/hardware-network/power/learn-about-power-modes)。
 
 ## 故障排除
 
-**Xbox** 集成依赖可用的互联网连接与 **Xbox Network** 通信。如果您遇到问题，请确认网络连接稳定。Xbox Network 服务本身也可能出现不可用情况，可能是突发故障，也可能是计划维护所致。
+**Xbox** 集成依赖活动的互联网连接来与 **Xbox Network** 通信。如果遇到问题，请验证您的网络连接是否稳定。Xbox Network 服务本身也可能出现停机，这可能是意外情况或计划内维护所致。
 
-在报告问题时，请启用 [debug logging](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重启集成，并在问题再次出现后立即关闭调试日志。调试日志文件会自动下载。
+在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重启该集成。一旦问题再次出现，请再次停止调试日志。调试日志文件将自动下载。
 
-## 删除集成
+## 移除集成
 
-此集成可按以下步骤删除：
+可以按照以下步骤移除此集成：
 
 ### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

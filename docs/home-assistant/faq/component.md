@@ -1,12 +1,15 @@
 ---
-title: 我的集成没有显示出来
-description: '当集成没有显示出来时，可能有多种原因。在尝试以下任何步骤之前，请务必先查看日志(/home-assistant/integrations/logger/viewing-logs)，确认是否存在与您要设置的集成相关的错误。 本页属于 Home Assistant 中文文档。'
+title: 我的集成没有显示
+description: 如果你设置的集成没有出现在 Home Assistant 中，原因几乎总是在日志里。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 我的集成没有显示出来
 
-当集成没有显示出来时，可能有多种原因。在尝试以下任何步骤之前，请务必先查看[日志](/home-assistant/integrations/logger/#viewing-logs)，确认是否存在与您要设置的集成相关的错误。
+# 我的集成没有显示
 
-如果您的配置文件中有错误的条目，可以使用 CLI 脚本检查您的配置，每种安装类型在常见任务中都有各自的章节：
+如果你设置的集成没有出现在 Home Assistant 中，原因几乎总是在日志里。前往 [![Open **Settings** > **System** > **Logs** in your Home Assistant instance.](https://my.home-assistant.io/badges/logs.svg)](https://my.home-assistant.io/redirect/logs/)，查找提到该集成的错误。
 
-- [Home Assistant Operating System](/home-assistant/common-tasks/os/#configuration-check)
-- [容器](/home-assistant/common-tasks/container/#configuration-check)
+如果你是通过 `configuration.yaml` 配置的集成，而 YAML 文件有错误，Home Assistant 将拒绝加载受影响的部分。你可以在重启之前检查你的配置：
+
+- [Operating System](/home-assistant/common-tasks/os/#configuration-check)
+- [Container](/home-assistant/common-tasks/container/#configuration-check)
+
+大多数集成都是通过用户界面设置的，完全不需要任何 YAML。关于何时需要以及何时不需要 YAML 的更多信息，请参阅[使用 Home Assistant 需要学习 YAML 吗？](/home-assistant/faq/#do-i-need-to-learn-yaml-to-use-home-assistant)。

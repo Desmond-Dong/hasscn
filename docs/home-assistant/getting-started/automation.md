@@ -1,116 +1,93 @@
 ---
-title: Home Assistant 自动化
-description: '设置好设备后，是时候锦上添花了：自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 教程：创建你的第一个自动化
+description: 使用可视化编辑器构建你的第一个 Home Assistant 自动化，无需编写代码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Home Assistant 自动化
 
-设置好设备后，是时候锦上添花了：自动化。
+# 教程：创建你的第一个自动化
 
-我们将创建两个自动化：一个在日落时打开灯光，另一个在工作日前一天的晚上特定时间调暗灯光。
+现在你的设备已经连接好了，可以让它们发挥作用了。自动化能让你的家自主响应各种情况：太阳落山时开灯、所有人离开时调低暖气，或者睡前提醒你关闭车库门。你将使用可视化自动化编辑器来构建它们，因此无需编写任何代码即可跟随本教程操作。
 
-## 日落前打开灯光
+在本教程中，你将创建两个自动化：一个在日落前开灯，另一个在工作日的前一晚稍晚时调暗灯光。
 
-### 前提条件
-
-本教程假设以下条件：
-
-- 您已经[安装了 Home Assistant](/home-assistant/installation/)
-- 您已完成[初始设置步骤](/home-assistant/getting-started/onboarding/)
-- 您已按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作
-- 您有一个已集成到 Home Assistant 的灯光
-  - 如果您还没有灯光，不确定买什么，试试 [Philips Hue](/home-assistant/integrations/hue/)、[nanoleaf](/home-assistant/integrations/nanoleaf/) 或支持 [WLED](/home-assistant/integrations/wled/) 的产品
-
-### 自动在日落前打开灯光
-
-1. 转到 [**设置** > **自动化与场景**](https://my.home-assistant.io/redirect/automations/) 并选择 **创建自动化**。
-
-    ![自动化编辑器](/home-assistant/images/getting-started/automation-editor.png)
-
-   - 然后，选择 **创建新自动化**。这将打开一个空的自动化页面。
-
-     ![新自动化开始](/home-assistant/images/getting-started/new-automation.png)
-
-2. 第一步是定义什么应该触发自动化运行。
-   - 在这种情况下，我们要使用日落事件来触发自动化。
-   - 选择 **添加触发器**，输入 `sun` 并选择它。
-   ![使用太阳作为触发器](/home-assistant/images/getting-started/sun-trigger.png)
-3. 选择 **日落**。
-   - 我们希望自动化在那之前一点触发，所以添加 `-00:30` 作为偏移。这表示自动化将在日落前 30 分钟触发。很棒！
-
-    ![填写了太阳触发器的新自动化](/home-assistant/images/getting-started/new-trigger.png)
-
-4. 定义触发器后，我们需要定义应该发生什么。
-   - 选择 **添加动作**。
-5. 输入 `light` 并选择 **打开灯光**。
-   - 对于此自动化，我们将打开客厅的所有灯光，所以选择 **区域**。
-   - 这只有在您的灯光分配到区域时才有效。
-   - 要了解更多关于在区域中分组设备的信息，请参阅[区域文档](/home-assistant/docs/organizing/areas/)。
-
-   ![设置了打开客厅灯光动作的新自动化](/home-assistant/images/getting-started/action.png)
-
-6. 要保存自动化，选择 **保存**。给自动化命名，添加 **描述**，然后再次 **保存**。
-   - 选择名称时，要具体，这样即使有很多自动化也能找到它。例如，`日落时打开客厅台灯`。
-   - 现在等到日落前 30 分钟，看看您的自动化魔法！
-   - 或者按照这些步骤立即[测试您的自动化](/home-assistant/docs/automation/troubleshooting/#testing-your-automation)。
-
-## 工作日前一晚调暗灯光
-
-此自动化在工作日前一天的特定时间调暗灯光。
+## 在日落前开灯
 
 ### 前提条件
 
-本教程假设以下条件：
+- 你已经[安装了 Home Assistant](/home-assistant/installation/)。
+- 你已经完成了[入门引导步骤](/home-assistant/getting-started/onboarding/)。
+- 你已经按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作。
+- 你有一个已集成到 Home Assistant 的灯。
+  - 如果你还没有灯，并且不确定买什么，可以试试 [Philips Hue](/home-assistant/integrations/hue/)、[Nanoleaf](/home-assistant/integrations/nanoleaf/)，或支持 [WLED](/home-assistant/integrations/wled/) 的产品。
+- 你的灯已分配到某个 区域，这样你可以一次性打开房间里的所有灯。欲了解更多，请参阅[区域（Areas）](/home-assistant/docs/organizing/areas/)。
 
-- 您已经[安装了 Home Assistant](/home-assistant/installation/)
-- 您已完成[初始设置步骤](/home-assistant/getting-started/onboarding/)
-- 您已按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作
-- 您有一个已集成到 Home Assistant 的可调光灯光
+### 在日落前自动开灯
 
-### 工作日前一晚调暗灯光
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，选择 **Create automation** > **Create new automation**。
+   - 结果：会打开一个空的自动化。
+2. 定义什么启动自动化。这就是 触发器。
+   1. 在 **When** 部分，选择 **Add trigger**。
+   2. 在搜索框中搜索并选择 **Sunset**。
+   3. 在 **Offset** 下，选择 **Before**。
+   4. 在 **Duration** 下，输入 30 分钟。
+   - 结果：自动化将在日落前 30 分钟启动。
+3. 定义自动化做什么。这就是 动作。
+   1. 在 **Then do** 部分，选择 **Add action**。
+   2. 在搜索框中搜索并选择 **Turn on light**。
+   3. 在 **Targets** 下，选择 **Add target**，然后选择你的灯所在的区域。
+      - 例如，选择 **Living room** 以打开客厅里的所有灯。
+4. 要保存自动化，选择 **Save**。输入名称，以及可选的描述，然后再次选择 **Save**。
+   - 选择一个具体的名称，这样即使你有很多自动化，也能找到它。
+     - 例如，`Turn on living room lights before sunset`。
+   - 结果：自动化将在日落前 30 分钟打开灯。想立即看到效果，可以[测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
 
-1. 转到 [**设置** > **自动化与场景**](https://my.home-assistant.io/redirect/automations/) 并选择 **创建自动化**。
+## 在工作日的前一晚调暗灯光
 
-    ![自动化编辑器](/home-assistant/images/getting-started/automation-editor.png)
+此自动化在工作日的前一晚的特定时间调暗灯光，但仅当灯处于开启状态时。
 
-   - 然后，选择 **创建新自动化**。这将打开一个空的自动化页面。
+### 前提条件
 
-     ![新自动化开始](/home-assistant/images/getting-started/new-automation.png)
+- 你已经[安装了 Home Assistant](/home-assistant/installation/)。
+- 你已经完成了[入门引导步骤](/home-assistant/getting-started/onboarding/)。
+- 你已经按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作。
+- 你有一个已集成到 Home Assistant 的可调光灯。
+- 你已经设置了 [Workday](/home-assistant/integrations/workday/) 集成，并将 **Offset** 设置为 `1`，这样其传感器就能显示明天是否为工作日。
 
-2. 我们希望灯光在 21:45 开始变暗。这意味着我们需要一个由时间触发的自动化。
-   - 选择 **添加触发器** > **时间和位置** > **时间**。
-   - 选择 **固定时间** 并输入时间。
+### 在工作日的前一晚调暗灯光
 
-    ![填写了固定时间触发器的新自动化](/home-assistant/images/getting-started/automation_trigger_fixed_time.png)
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，选择 **Create automation** > **Create new automation**。
+   - 结果：会打开一个空的自动化。
+2. 设置自动化启动的时间。
+   1. 在 **When** 部分，选择 **Add trigger** > **Time** > **Time**。
+   2. 选择一个固定时间，并输入该时间。
+      - 例如，`21:45`。
+3. 添加一个 条件，使自动化仅在工作日的前一晚继续执行。
+   1. 在 **And if** 部分，选择 **Add condition**。
+   2. 在搜索框中搜索并选择 **State**。
+   3. 在 **Entity** 中，选择你的工作日传感器。
+   4. 在 **State** 中，选择 **On**。
+4. 确保仅在灯开启时才调暗。为此，请使用 **If-then** 构建块。
+   1. 在 **Then do** 部分，选择 **Add action** > **Blocks** > **If-then**。
+   2. 在 **If** 下，选择 **Add condition**，然后搜索并选择 **State**。
+   3. 在 **Entity** 中，选择你的灯。在 **State** 中，选择 **On**。
+   - 结果：**Then** 下的动作仅在灯开启时才会运行。
+5. 定义如何调暗灯光。
+   1. 在 **Then** 下，选择 **Add action**，然后搜索并选择 **Turn on light**。
+   2. 在 **Targets** 下，选择 **Add target**，然后选择你的灯。
+   3. 设置 **Brightness**。根据你的灯，你还可以设置 **Color temperature** 或 **Color**。
+6. 要保存自动化，选择 **Save**。输入名称，以及可选的描述，然后再次选择 **Save**。
+   - 例如，`Dim living room light the night before a workday`。
+7. [测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
 
-3. 我们只想在明天是工作日时执行此操作。
-   - 选择 **添加条件** > **实体** > **状态**。
-   - 在 **实体** 下，输入 `workd` 并选择您的工作日传感器。
-   - 在 **状态** 下，选择 **开启**。
-4. 接下来，我们要确保只有在灯实际打开时才调暗。如果灯没打开，就没有必要这样做。
-   - 为此，我们使用 **如果-那么** 动作。选择 **添加动作** > **构建块** > **如果-那么**。
-   - 您现在会看到一个名为 **条件执行动作** 的块。从 **实体** 列表中，选择您的灯光。
-   - 在 **如果** 下，选择 **添加条件** > **实体** > **状态**。
-   - 在 **状态** 下，选择 **开启**。
+<a href="/getting-started/presence-detection/" class="link-card next-step">
+    <div class="material-card text">
+        <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Presence detection</p>
+        <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
 
-    ![显示“如果-那么”动作中“如果”部分的截图](/home-assistant/images/getting-started/automation_if-then-action_if.png)
+    </div>
+</a>
 
-5. 现在我们要定义条件为真时（当灯打开时）执行的动作。
-   - 在 **那么** 下，选择 **添加动作** > **打开灯光**。
-   - 在 **实体** 下，选择您的灯光。
-   - 定义灯光设置，如亮度、色温或颜色。可用设置取决于您的灯光。
+如果你在完成本教程后想了解更多关于自动化的内容，请参阅以下页面：
 
-    ![显示“如果-那么”动作中“那么”部分的截图](/home-assistant/images/getting-started/automation_if-then-action_then.png)
-
-6. 要保存自动化，选择 **保存**。给自动化命名（例如，`工作日前一晚调暗客厅台灯`），添加 **描述**，然后再次 **保存**。
-7. [测试您的自动化](/home-assistant/docs/automation/troubleshooting/#testing-your-automation)。
-
-:::info [在场检测](/home-assistant/getting-started/presence-detection/)
-:::
-
-完成此入门后，如果您有兴趣阅读更多关于自动化的内容，我们推荐以下页面：
-
-- [触发器](/home-assistant/docs/automation/trigger/)
-- [条件](/home-assistant/docs/automation/condition/)
-- [动作](/home-assistant/docs/automation/action/)
-
-请注意，这些页面可能需要比您在本教程此时更多的 Home Assistant 经验。
+- [触发器（Triggers）](/home-assistant/docs/automation/trigger/)
+- [条件（Conditions）](/home-assistant/docs/automation/condition/)
+- [动作（Actions）](/home-assistant/docs/automation/action/)

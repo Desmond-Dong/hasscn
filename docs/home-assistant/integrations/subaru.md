@@ -1,33 +1,35 @@
 ---
 title: Subaru
-description: 'This integration retrieves vehicle information and actuates remote services provided by MySubaru Connected Services(https://www.subaru.com/vehicle-info/con。'
-ha_category:
-  - Car
-  - Lock
-  - Presence detection
-  - Sensor
 ha_release: 2021.3
+ha_domain: subaru
+ha_integration_type: hub
+ha_category:
+  - Cars & EVs
 ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - '@G-Two'
-ha_domain: subaru
+  - @G-Two
+  - @jpettitt
 ha_platforms:
+  - binary_sensor
+  - button
   - device_tracker
   - diagnostics
   - lock
   - sensor
-ha_integration_type: hub
+description: 将您的 Subaru 账户与 Home Assistant 对接的设置说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Subaru
 
-This integration retrieves vehicle information and actuates remote services provided by [MySubaru Connected Services](https://www.subaru.com/vehicle-info/connected-services/mysubaru-connected-services.html)(formerly known as Subaru STARLINK). This service is currently only available in the USA and Canada.
+此集成可获取车辆信息，并执行 [MySubaru Connected Services](https://www.subaru.com/vehicle-info/connected-services/mysubaru-connected-services.html)（前身为 Subaru STARLINK）提供的远程服务。该服务目前仅在美国和加拿大可用。
 
-This integration requires a telematics equipped Subaru and an active vehicle subscription to the MySubaru service. Before using this integration, you must first register and have login credentials to [MySubaru](https://www.mysubaru.com). 
+此集成需要配备远程信息处理（telematics）功能的 Subaru 车辆，以及有效的 MySubaru 服务车辆订阅。在使用此集成之前，您必须先注册 [MySubaru](https://www.mysubaru.com) 并拥有登录凭据。
 
-Subaru has deployed three generations of telematics with different feature sets. Use the table below to determine your vehicle's telematics generation and capabilities. This table is a best guess.
+Subaru 已部署了三代功能各异的远程信息处理系统。请使用下表确定您车辆的远程信息处理世代及功能。此表仅为最佳推测。
 
-| Model     | Gen 1     | Gen 2     | Gen 3 |
+| 车型      | 第 1 代   | 第 2 代   | 第 3 代 |
 |-----------|-----------|-----------|-------|
 | Ascent    |    ---    | 2019-2023 | 2024+ |
 | BRZ       |    ---    | 2022-2023 |  ---  |
@@ -39,100 +41,201 @@ Subaru has deployed three generations of telematics with different feature sets.
 | WRX       | 2017-2021 | 2022-2023 |  ---  |
 
 :::note
-This integration *does not* support the Subaru Solterra EV or any other Subaru that uses the [SubaruConnect](https://www.subaru.com/vehicle-info/connected-services/subaruconnect.html) service.
-
+此集成*不*支持 Subaru Solterra 电动车或任何使用 [SubaruConnect](https://www.subaru.com/vehicle-info/connected-services/subaruconnect.html) 服务的其他 Subaru 车型。
 :::
-In addition to the telematics generational differences, there are differing levels of MySubaru subscriptions. Remote services (such as locks and location tracking) require either a "Companion+" or "Security" level subscription.
 
+除了远程信息处理世代差异之外，MySubaru 订阅也有不同级别。远程服务（如车门锁定和位置跟踪）需要"Companion+"或"Security"级别的订阅。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 Subaru hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=subaru)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=subaru) 按钮。
+
+- 搜索 **Subaru** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::important
-If your account includes multiple vehicles, the same PIN will be used for all vehicles. Ensure that you have configured all vehicles in your account to have the same PIN.
-
+如果您的账户包含多辆车，所有车辆将使用同一个 PIN。请确保您账户中的所有车辆都已配置为相同的 PIN。
 :::
-## Sensors
 
-Available sensors will vary by model, year, and subscription type. The integration will add all supported sensors for your vehicle. Sensor data is usually only updated when the vehicle is turned off unless the [polling option](#options) is enabled.
+## 传感器
 
-| Sensor                   | Gen 1   | Gen 2   | Gen 3   |
-|--------------------------|---------|---------|---------|
-| Average fuel consumption |         | &check; | &check; |
-| Distance to empty        |         | &check; | &check; |
-| EV battery level         |         | &check; | &check; |
-| EV range                 |         | &check; | &check; |
-| EV time to full charge   |         | &check; | &check; |
-| Odometer                 | &check;*| &check; | &check; |
-| Tire pressures           |         | &check; | &check; |
+可用传感器因车型、年份和订阅类型而异。集成会为您的车辆添加所有受支持的传感器。除非启用了[轮询选项](#options)，否则传感器数据通常仅在车辆熄火后更新。
 
-\* Gen 1 odometer only updates every 500 miles <br>
+| 传感器                            | 第 1 代  | 第 2 代 | 第 3 代 |
+|-----------------------------------|----------|---------|---------|
+| 平均油耗                          |          | &check; | &check; |
+| 剩余可行驶距离                    |          | &check; | &check; |
+| EV 电池电量                       |          | &check; | &check; |
+| EV 续航里程                       |          | &check; | &check; |
+| EV 充满电所需时间                 |          | &check; | &check; |
+| 里程表                            | &check;* | &check; | &check; |
+| 建议前轮胎压                      |          | &check; | &check; |
+| 建议后轮胎压                      |          | &check; | &check; |
+| 胎压                              |          | &check; | &check; |
+| 车辆状态                          |          | &check; | &check; |
 
-## Lock
+\* 第 1 代里程表每 500 英里才更新一次。<br>
 
-This integration supports remote locking and unlocking of vehicle doors. If doors are remotely unlocked, they will automatically relock if a door is not opened within a minute. There is no remote notification of this automatic relock.  
-:::note
-This integration does not yet support tracking the current lock/unlock state.
+EV 传感器（EV 电池电量、EV 续航里程、EV 充满电所需时间）仅存在于 PHEV 车辆上。建议胎压传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，在较旧的第 2 代车辆上，如果车辆未在 `vehicle_health` 中上报胎压建议，则可能显示 `unknown`。车辆状态传感器报告 `ignition_off`、`ignition_acc`（附件电源）、`ignition_on` 或 `engine_on_remote_start` 之一；如果您的车辆报告的值不在此列表中，请提交错误报告并附上集成的诊断下载文件。
 
-:::
-### Unlock specific door
+## 二进制传感器
 
-In addition to the standard actions built into the lock entity, this integration also provides a `subaru.unlock_specific_door` action to specify a door to unlock.
+第 2 代及更新车型会添加二进制传感器。大多数二进制传感器来自车辆在发动机熄火后推送的数据，因此在收到第一次推送之前，传感器可能显示 `unknown`。
 
-The action requires the `door` parameter which may be set to one of the following:
+### 开合状态
 
-- `all`: unlocks all doors
-- `driver`: unlocks only the driver's door
-- `tailgate`: unlocks only the tailgate (not all vehicles support this option)
+每扇车门和车窗都会报告打开或关闭状态：
 
-## Device tracker
+- 左前门
+- 右前门
+- 左后门
+- 右后门
+- 发动机罩
+- 尾门
+- 左前车窗
+- 右前车窗
+- 左后车窗
+- 右后车窗
+- 天窗
 
-Tracks the most recently reported location of the vehicle. The vehicle reports its location when it is turned off. If enabled, the [polling option](#options) will also update the vehicle location.
+### 每车门锁定状态
 
-## Options
+每扇车门（左前/右前、左后/右后、尾门）的只读锁定状态——独立于[可控制的锁实体](#lock)，后者反映的是最后发送的命令，而非车辆的实际状态。
 
-Subaru integration options are set via:
+### EV
 
-[**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) > **Subaru** > **Options**.
+PHEV 车辆会额外获得两个二进制传感器：
 
-- **Enable vehicle polling *[Default: off]*:** When enabled, vehicle polling will send a remote command to your vehicle every 2 hours to obtain new sensor data. This involves "waking" your vehicle and requesting that it send new data to Subaru servers. Without vehicle polling, new sensor data is only received when the vehicle automatically pushes data (normally after engine shutdown). This option only applies to vehicles with Security Plus subscriptions because it uses a "locate" command to request the data.
+- EV 充电插头：连接充电线时为开启。
+- 充电中（默认禁用）：仅在车辆正在主动充电时为开启，与仅插上充电线不同。
+
+### 车辆健康
+
+车辆的警告指示灯（故障指示灯，即 MIL）以诊断二进制传感器的形式呈现。车辆健康默认启用，反映整体汇总状态。以下各个指示灯默认禁用；请启用您想要跟踪的指示灯。只会创建您的车辆实际报告的指示灯。
+
+- 安全气囊
+- AWD
+- ABS
+- 变速箱温度
+- 盲点/后方横向来车
+- 检查发动机
+- 电子制动力分配
+- 电子驻车制动
+- 发动机机油油位
+- EyeSight
+- 怠速启停
+- 机油压力
+- 电动助力转向
+- 倒车自动制动
+- 转向响应式大灯
+- 远程信息处理
+- 胎压
+- 车辆动态控制
+- 玻璃清洗液
+
+## 锁
+
+此集成支持远程锁定和解锁车门。如果车门被远程解锁，且在一分钟内没有车门被打开，车门将自动重新锁定。此自动重新锁定不会有远程通知。
+
+锁实体的状态反映的是最后发送的命令，不一定是车辆的实际状态。要查看每扇车门的当前锁定状态，请使用[每车门锁定状态二进制传感器](#per-door-lock-status)。
+
+### 解锁指定车门
+
+除了锁实体内置的标准操作之外，此集成还提供 `subaru.unlock_specific_door` 操作，用于指定要解锁的车门。
+
+该操作需要 `door` 参数，可设置为以下之一：
+
+- `all`：解锁所有车门
+- `driver`：仅解锁驾驶员车门
+- `tailgate`：仅解锁尾门（并非所有车辆都支持此选项）
+
+## 设备跟踪器
+
+跟踪车辆最近报告的位置。车辆在熄火时会报告其位置。如果启用了[轮询选项](#options)，也会更新车辆位置。
+
+## 远程启动
+
+受支持的第 2/3 代车辆可使用远程启动和停止功能。
+
+### 空调预设选择
+
+目前，远程启动操作将使用内置的"Auto"空调预设。未来将添加对选择空调预设的支持。
+
+## 选项
+
+Subaru 集成选项通过以下方式设置：
+
+[![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) > **Subaru** > **Options**。
+
+- **启用车辆轮询 *[默认：关闭]*：** 启用后，车辆轮询将每 2 小时向您的车辆发送一条远程命令以获取新的传感器数据。这涉及"唤醒"您的车辆并请求其向 Subaru 服务器发送新数据。如果不启用车辆轮询，只有在车辆自动推送数据时（通常在发动机熄火后）才会收到新的传感器数据。此选项仅适用于拥有 Security Plus 订阅的车辆，因为它使用"locate"命令来请求数据。
 
 :::warning
-Vehicle polling draws power from the 12V battery. Long term use without driving may drain the battery resulting in the inability to start.
-
+车辆轮询会消耗 12V 电池的电量。长期停放不驾驶可能会耗尽电池，导致无法启动。
 :::
-## FAQ - Troubleshooting
 
-**Q:** How do I use the locator, and remote light/horn features in Home Assistant?
+## 常见问题 - 故障排除
 
-**A:** Those features are supported by the underlying [subarulink](https://github.com/G-Two/subarulink) Python package, and will be integrated into Home Assistant soon.
+**问：** 如何在 Home Assistant 中使用定位器以及远程灯光/喇叭功能？
+
+**答：** 这些功能由底层的 [subarulink](https://github.com/G-Two/subarulink) Python 包支持，很快将集成到 Home Assistant 中。
+
+---
+**问：** 为什么在配置过程中需要输入我的 PIN？
+
+**答：** PIN 会保存到您的配置中以支持车辆轮询，因为会向您的车辆发送远程更新命令。此外，PIN 还用于支持锁平台，未来也将用于远程启动、定位器以及灯光/喇叭功能。
 
 ---
 
-**Q:** Will remote start ever be supported?
+**问：** 为什么在配置过程中没有要求我输入 PIN？
 
-**A:** Yes, Gen 2/3 remote start and climate settings are supported by the underlying [subarulink](https://github.com/G-Two/subarulink) Python package, and will be integrated into Home Assistant soon.
-
----
-**Q:** Why do I need to enter my PIN during configuration?
-
-**A:** The PIN is saved to your configuration to support vehicle polling, since a remote update command is being sent to your vehicle. In addition, the PIN is used to support the lock platform and will be used for the remote start, locator, and lights/horn functions in the future.
+**答：** 只有发送远程命令才需要 PIN。如果您的订阅不支持远程命令，则不会提示您输入 PIN。
 
 ---
 
-**Q:** Why wasn't I asked to enter my PIN during configuration?
+**问：** 为什么我的传感器读数似乎不是"实时"变化的？
 
-**A:** A PIN is only required to send a remote command. If you do not have a subscription that supports remote commands, you will not be prompted for a PIN.
-
----
-
-**Q:** Why don't my sensor readings appear to change in "real-time"?
-
-**A:** Gen 2/3 telematics vehicles will send updated data when the vehicle is shutdown. After about 5 minutes, the data should be reflected in Home Assistant. In addition, some data, such as tire pressures, are only measured while the vehicle is in motion. The pressures reported are the last reading when the vehicle is shutdown.
+**答：** 第 2/3 代远程信息处理车辆会在车辆熄火时发送更新数据。大约 5 分钟后，数据应会反映在 Home Assistant 中。此外，某些数据（如胎压）仅在车辆行驶时测量。报告的胎压是车辆熄火前的最后一次读数。
 
 ---
 
-**Q:** Should I enable the vehicle polling option?
+**问：** 我应该启用车辆轮询选项吗？
 
-**A:** Probably not. One use case is if you have a PHEV and want to monitor your charging progress.  Otherwise, the data isn't going to change much after you've shutdown your vehicle (tire pressures are only updated when the vehicle is in motion). A future revision will expose vehicle polling as an action to enable incorporation into automations.
+**答：** 可能不需要。一个使用场景是您拥有 PHEV 并想监控充电进度。否则，车辆熄火后数据不会有太大变化（胎压仅在车辆行驶时更新）。未来的版本将把车辆轮询作为一项操作公开，以便纳入自动化中。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+如果您还想撤销 Home Assistant 对您的 MySubaru 账户的访问权限，请登录 [MySubaru](https://www.mysubaru.com)，并在 **Settings** > **Devices** 下移除 Home Assistant 设备。

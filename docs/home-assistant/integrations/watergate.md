@@ -1,47 +1,52 @@
 ---
 title: Watergate
-description: 'Watergate 集成可将您的 Watergate 设备（目前为 Sonic Wi-Fi）接入 Home Assistant。 使用此集成，您可以：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_release: 2025.1
+ha_domain: watergate
+ha_integration_type: device
 ha_category:
-  - Sensor
-  - Valve
-  - Water management
-ha_release: '2025.1'
+  - Meters & leak detection
 ha_iot_class: Local Push
+ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - '@adam-the-hero'
-ha_domain: watergate
+  - @adam-the-hero
 ha_platforms:
+  - binary_sensor
+  - button
+  - diagnostics
   - event
+  - number
   - sensor
+  - switch
   - valve
-ha_quality_scale: silver
-ha_integration_type: device
+description: 如何将 Watergate 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Watergate
 
-**Watergate** 集成可将您的 Watergate 设备（目前为 Sonic Wi-Fi）接入 Home Assistant。
-使用此集成，您可以：
+**Watergate** 集成 集成（integration）将您的 Watergate 设备（目前为 Sonic Wi-Fi）与您的 Home Assistant 连接起来。
+通过此集成，您可以：
 
-- 控制阀门
-- 监控实时遥测数据（流量、水压、水温）
+- 控制您的阀门
+- 监控实时遥测数据（水流、水压、水温）
 - 监控用水量
-- 在 Sonic 因潜在漏水而关闭阀门时接收相关信息
+- 当 Sonic 因检测到潜在漏水而关闭阀门时接收信息
+- 开启或关闭自动漏水关闭功能
 
 ## 前提条件
 
 - 您需要拥有一台 Sonic 设备。
-- 必须在 Watergate 应用中启用 Local API 功能。
+- 必须在 Watergate 应用程序中启用本地 API 功能。
 
 ## 支持的设备
 
-已知此集成支持以下设备：
+以下设备已知受此集成支持：
 
 - Watergate Sonic Wi-Fi
 
 ## 不支持的设备
 
-此集成不支持以下设备：
+以下设备不受此集成支持：
 
 - Watergate Sonic Pro
 
@@ -51,79 +56,200 @@ ha_integration_type: device
 
 Watergate 集成提供以下实体。
 
-#### 传感器
+#### 二进制传感器（Binary sensors）
+
+- **Water flowing**
+  - **描述**：当前是否有水流经该设备。
+  - **备注**：该状态在设备被轮询时更新（参见[数据更新](#data-updates)），因此可能比实际状态滞后最多 2 分钟。如需实时流量信息，请使用 **Water flow rate** 传感器。
+
+- **MQTT connected**
+  - **描述**：设备是否已连接到其 MQTT 代理。
+  - **备注**：这是一个诊断实体，[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+
+- **Wi-Fi connected**
+  - **描述**：设备是否已连接到 Wi-Fi。
+  - **备注**：这是一个诊断实体，默认处于禁用状态。
+
+- **External power**
+  - **描述**：设备是否由外部（市电）电源供电。当设备同时使用电池运行时，该状态保持开启。
+  - **备注**：这是一个诊断实体。一旦设备报告其电源发生变化，该状态就会更新。
+
+#### 传感器（Sensors）
 
 - **Water meter volume**
-  - **Description**: Sonic 设备整个生命周期内通过该设备的累计用水量。
-  - **Remarks**: 可用于能源仪表板。
+  - **描述**：在 Sonic 设备的整个使用寿命期间，以正常流动方向流经该设备的水量。
+  - **备注**：可在能源仪表盘中使用。
+
+- **Water meter duration**
+  - **描述**：在 Sonic 设备的整个使用寿命期间，水以正常流动方向流经该设备的时间。
+
+- **Water meter negative volume**
+  - **描述**：在 Sonic 设备的整个使用寿命期间，以反向流动方向流经该设备的水量。
+  - **备注**：在正常运行的安装中，反向流动并不常见，因此该值上升可能表明存在回流问题。需要支持报告方向性读数的 Sonic 固件版本。
+
+- **Water meter negative duration**
+  - **描述**：在 Sonic 设备的整个使用寿命期间，水以反向流动方向流经该设备的时间。
+  - **备注**：需要支持报告方向性读数的 Sonic 固件版本。
 
 - **Water flow rate**
-  - **Description**: 当前通过设备的水流速率。
-  - **Remarks**: 适合用于监控实时用水情况。
+  - **描述**：当前流经设备的水流速率。
+  - **备注**：可用于监控实时用水情况。
 
 - **Water pressure**
-  - **Description**: 系统当前的水压。
-  - **Remarks**: 可用于检测供水系统中的潜在问题。
+  - **描述**：系统中的当前水压。
+  - **备注**：可用于检测供水系统中的潜在问题。
 
 - **Water temperature**
-  - **Description**: 当前水温。
-  - **Remarks**: 适合用于监控并确保水温安全。
+  - **描述**：当前的水温。
+  - **备注**：可用于监控并确保水温安全。
 
-#### 阀门
+- **Battery voltage**
+  - **描述**：设备电池的电压。
+  - **备注**：这是一个诊断实体。仅在设备装有电池时可用，对于仅由外部电源供电的设备不可用。
+
+#### 阀门（Valves）
 
 - **Water valve state**
-  - **Description**: 当前水阀状态（打开/关闭）。
-  - **Remarks**: 当阀门状态变化时会自动更新。
-  
-#### 事件
+  - **描述**：水阀的当前状态（打开/关闭）。
+  - **备注**：当阀门状态发生变化时会自动更新。
+
+#### 开关（Switches）
+
+- **Auto shut-off**
+  - **描述**：开启或关闭自动漏水关闭功能。启用后，如果 Sonic 检测到潜在漏水，会自动关闭阀门。
+  - **备注**：这是一个配置开关。禁用后，Sonic 在检测到漏水时不再自动关闭阀门。漏水检测和监控不受影响。
+
+#### 数字（Numbers）
+
+- **Auto shut-off volume threshold**
+  - **描述**：触发自动关闭的水量阈值（以升为单位）。
+  - **备注**：这是一个配置实体。在 **Auto shut-off** 开关关闭时不起作用。
+
+- **Auto shut-off duration threshold**
+  - **描述**：触发自动关闭的持续水流时间阈值（以分钟为单位）。
+  - **备注**：这是一个配置实体。在 **Auto shut-off** 开关关闭时不起作用。
+
+#### 按钮（Buttons）
+
+- **Reboot**
+  - **描述**：重启 Sonic 设备。
+  - **备注**：这是一个配置实体。设备在重启期间无法访问，因此实体可能会短暂变为不可用状态，并在设备恢复在线后自行恢复。该按钮不会自动重试重启。
+
+#### 事件（Events）
 
 - **Auto Shut-Off**
-  - **Description**: 当检测到漏水并自动关闭阀门时触发的事件。
-  - **Event Type**: `volume_threshold` 或 `duration_threshold`
-  - **Event Data**:
-    - `volume`: 触发关闭的用水量
-    - `duration`: 触发关闭的漏水持续时间
-  - **Remarks**: Home Assistant 重启后不会保留历史事件。
+  - **描述**：当阀门因检测到漏水而自动关闭时触发的事件。
+  - **事件类型**：`volume_threshold` 或 `duration_threshold`
+  - **事件数据**：
+    - `volume`：触发关闭的水量
+    - `duration`：触发关闭的漏水持续时间
+  - **备注**：历史事件不会在 Home Assistant 重启后保留。
 
 ## 数据更新
 
 Watergate 集成每 2 分钟从 Sonic 设备获取一次数据。
-借助 webhook 选项，当水流经过时，Sonic 会每秒直接向 Home Assistant 提供实时遥测数据。
+借助 webhook 选项，当有水流时，Sonic 会每秒将实时遥测数据直接发送到 Home Assistant。
 
 ## 已知限制
 
-此集成不支持设置自动关闭阈值。
+该集成不提供控制设备蜂鸣器或更改设备 Wi-Fi 配置的功能。
 
+Sonic 固件 2.11 及更早版本不会分别报告两个流动方向。在此类设备上，**Water meter negative volume** 和 **Water meter negative duration** 实体保持不可用状态，而 **Water meter volume** 和 **Water meter duration** 报告的是正常方向与反向读数之间的差值，而非仅正常方向的读数。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
 
-```yaml
-IP address:
-    description: "The IP address of your Sonic device."
-```
+要将 Watergate device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=watergate)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=watergate) 按钮。
+
+- 搜索 **Watergate** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`IP address`**：您的 Sonic 设备的 IP 地址。
+
+## 重新配置
+
+如果您的 Sonic 设备的 IP 地址发生变化，您无需移除并重新添加集成即可更新它：
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择 **Watergate**。
+3. 在该条目旁边，选择 **菜单** [mdi:dots-vertical]，然后选择 **重新配置**。
+4. 输入新的 IP 地址并选择 **提交**。
+
+新地址必须属于最初设置的那台 Sonic 设备。如果它属于其他设备，重新配置将停止，并显示消息“此地址上的设备不是最初配置的设备。”要添加其他 Sonic 设备，请改为[设置新的集成条目](#configuration)。
 
 ## 示例
 
-### 在能源仪表板中监控用水量
+### 在能源仪表盘中监控用水量
 
-可以将水表累计用量实体添加到能源仪表板中，以便监控用水量。
+水表体积实体可以添加到能源仪表盘中，让您能够监控用水量。
 
-### 自动化思路
+### 自动化创意
 
-- 当家里没人时关闭供水
-- 当有人到家时开启供水
-- 当水温过高时发送通知
-- 当水温过低时发送通知
-- 当水流持续时间过长时发送通知
+- 当家中无人时关闭水源。
+- 当有人到家时打开水源。
+- 当水温过高时发送通知。
+- 当水温过低时发送通知。
+- 当水流持续时间过长时发送通知。
 
-## 删除集成
+## 故障排除
 
-此集成遵循标准删除流程，无需额外步骤。
+### 能源仪表盘显示用水量出现一次性激增
 
-### To remove an integration instance from Home Assistant
+#### 症状：更新 Home Assistant 或 Sonic 固件后，用水量出现一次性的大幅增加
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+#### 描述
+
+自 Home Assistant 2026.11 起，**Water meter volume** 和 **Water meter duration** 仅报告以正常方向流动的水。在此之前，它们报告的是正常读数减去反向读数。如果您的 Sonic 设备曾记录过反向流动，这两个数值会一次性上升该数量，而 Home Assistant 会将这一上升计为用水量。
+
+#### 解决方法
+
+要消除该激增，请针对激增发生的那一小时[调整统计信息](/home-assistant/docs/tools/dev-tools/#adjusting-a-statistic)中的 **Water meter volume**。
+
+### 水表反向实体不可用
+
+#### 症状：**Water meter negative volume** 和 **Water meter negative duration** 实体不可用
+
+#### 描述
+
+这些实体需要高于 2.11 的 Sonic 固件。连接到 Watergate 云端的 Sonic 由 Watergate 保持更新，因此它已经拥有此固件。曾处于离线状态的 Sonic 可能仍在运行较旧的版本。
+
+#### 解决方法
+
+1. 将 Sonic 连接到您的网络。设备会在 24 小时内自行更新。
+2. 更新完成后，重新加载集成：前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 **Watergate**，选择该条目旁边的三点菜单 [mdi:dots-vertical]，然后选择 **重新加载**。重启 Home Assistant 也可以。
+3. 如果您的 Sonic 曾记录过反向流动，**Water meter volume** 和 **Water meter duration** 会在重新加载后一次性上升。要消除该激增，请参阅[能源仪表盘显示用水量出现一次性激增](#the-energy-dashboard-shows-a-one-time-spike-in-water-use)。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

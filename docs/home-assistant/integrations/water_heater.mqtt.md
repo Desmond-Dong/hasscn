@@ -1,21 +1,68 @@
 ---
-title: "MQTT water heater"
-description: 'The MQTT water heater integration lets you control your MQTT enabled water heater devices. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Water heater
+title: MQTT 热水器
 ha_release: 2023.7
-ha_iot_class: Local Polling
+ha_iot_class: Local Push
 ha_domain: mqtt
+ha_integration_type: service
+ha_category:
+  - DIY & makers
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @emontnemery
+  - @jbouwh
+  - @bdraco
+ha_platforms:
+  - alarm_control_panel
+  - binary_sensor
+  - button
+  - camera
+  - climate
+  - cover
+  - date
+  - datetime
+  - device_tracker
+  - diagnostics
+  - event
+  - fan
+  - humidifier
+  - image
+  - infrared
+  - lawn_mower
+  - light
+  - lock
+  - notify
+  - number
+  - scene
+  - select
+  - sensor
+  - siren
+  - switch
+  - text
+  - time
+  - update
+  - vacuum
+  - valve
+  - water_heater
+description: 如何将 MQTT 热水器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# MQTT water heater
 
-The **MQTT water heater** integration lets you control your MQTT enabled water heater devices.
+**MQTT 热水器** 集成 集成让您可以控制支持 MQTT 的热水器设备。
 
-## Configuration
+## 配置
 
-To use an MQTT water heater in your installation, [add an MQTT device as a subentry](/home-assistant/integrations/mqtt/#configuration), or add the following to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes.
+MQTT water heater 可以通过以下方式设置：
+
+- 通过在 UI 中[将 MQTT 设备添加为子条目](/home-assistant/integrations/mqtt/#configuration-via-subentries)。
+
+- 通过[设备发现](/home-assistant/integrations/mqtt/#device-discovery-payload)，作为在设备的发现有效载荷中包含 `"platform": "{{ include.platform }}"`(`p`)的组件。
+- 通过[单个组件发现](/home-assistant/integrations/mqtt/#single-component-discovery-payload)，在发现主题 `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config` 上。
+
+- [在 YAML 中手动配置](/home-assistant/integrations/mqtt/#manual-configured-mqtt-items)，将配置添加到您的 `configuration.yaml` 文件中，如下例所示。
+
+以下配置变量适用于发现和 YAML。设备信息的设置方式取决于配置方法。请参阅 [MQTT 设备配置](/home-assistant/integrations/mqtt/#mqtt-device-configuration)。
+
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -25,270 +72,245 @@ mqtt:
       mode_command_topic: "basement/boiler/mode/set"
 ```
 
-或者，更高级的方法是通过 [MQTT discovery](/home-assistant/integrations/mqtt/#mqtt-discovery) 进行设置。
-
 ```yaml
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题订阅列表。不能与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的有效载荷。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的有效载荷。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上接收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上接收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后接收到的 `payload_available` 或 `payload_not_available` 将决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。不能与 `availability` 一起使用。
   required: false
   type: string
 current_temperature_template:
-  description: A template with which the value received on `current_temperature_topic` will be rendered.
+  description: 一个模板，用于渲染在 `current_temperature_topic` 上接收到的值。
   required: false
   type: template
 current_temperature_topic:
-  description: The MQTT topic on which to listen for the current temperature. A `"None"` value received will reset the current temperature. Empty values (`'''`) will be ignored.
+  description: 用于监听当前温度的 MQTT 主题。接收到的 `"None"` 值将重置当前温度。空值（`'''`）将被忽略。
   required: false
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `water_heater.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available.  If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`water_heater.foobar`。在不使用 `unique_id` 的情况下，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果该实体 ID 已存在，则会在末尾加上数字创建实体 ID。在使用 `unique_id` 的情况下，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。
   required: false
   type: string
-device:
-  description: 'Information about the device this water heater device is a part of to tie it into the [device registry](https://developers.home-assistant.io/docs/en/device_registry_index.html). Only works through [MQTT discovery](/home-assistant/integrations/mqtt/#mqtt-discovery) and when [`unique_id`](#unique_id) is set. At least one of identifiers or connections must be present to identify the device.'
-  required: false
-  type: map
-  keys:
-    configuration_url:
-      description: 'A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://` or an internal `homeassistant://` URL.'
-      required: false
-      type: string
-    connections:
-      description: 'A list of connections of the device to the outside world as a list of tuples `[connection_type, connection_identifier]`. For example the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
-      required: false
-      type: list
-    hw_version:
-      description: The hardware version of the device.
-      required: false
-      type: string
-    identifiers:
-      description: 'A list of IDs that uniquely identify the device. For example a serial number.'
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: 'The manufacturer of the device.'
-      required: false
-      type: string
-    model:
-      description: 'The model of the device.'
-      required: false
-      type: string
-    model_id:
-      description: The model identifier of the device.
-      required: false
-      type: string
-    name:
-      description: 'The name of the device.'
-      required: false
-      type: string
-    serial_number:
-      description: "The serial number of the device."
-      required: false
-      type: string
-    suggested_area:
-      description: 'Suggest an area if the device isn’t in one yet.'
-      required: false
-      type: string
-    sw_version:
-      description: 'The firmware version of the device.'
-      required: false
-      type: string
-    via_device:
-      description: 'Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.'
-      required: false
-      type: string
+{% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Flag which defines if the entity should be enabled when first added.
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的有效载荷的编码。设置为 `""` 可禁用对传入有效载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://developers.home-assistant.io/docs/core/entity#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
+group:
+  description: 成员热水器实体的唯一 ID 列表。如果热水器实体代表一个热水器组，请设置此项。
+  required: false
+  type: list
 initial:
-  description: Set the initial target temperature. The default value depends on the temperature unit, and will be 43.3°C or 110°F.
+  description: 设置初始目标温度。默认值取决于温度单位，为 43.3°C 或 110°F。
   required: false
   type: integer
 icon:
-  description: "[Icon](/home-assistant/docs/configuration/customizing-devices/#icon) for the entity."
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/home-assistant/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: "The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation."
+  description: "用于接收 JSON 字典有效载荷并将其设置为传感器属性的 MQTT 订阅主题。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。"
   required: false
   type: string
 max_temp:
-  description: Maximum set point available. The default value depends on the temperature unit, and will be 60°C or 140°F.
+  description: 可用的最大设定点。默认值取决于温度单位，为 60°C 或 140°F。
   type: float
   required: false
+message_expiry_interval:
+  description: "控制 Home Assistant 发送的排队或保留消息在代理（broker）上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
+  required: false
+  type: map
+  keys:
+    days:
+      description: "为离线订阅者排队或保留已发布消息的天数。"
+      required: false
+      type: integer
+    hours:
+      description: "为离线订阅者排队或保留已发布消息的小时数。"
+      required: false
+      type: integer
+    minutes:
+      description: "为离线订阅者排队或保留已发布消息的分钟数。"
+      required: false
+      type: integer
+    seconds:
+      description: "为离线订阅者排队或保留已发布消息的秒数。"
+      required: false
+      type: integer
 min_temp:
-  description: Minimum set point available. The default value depends on the temperature unit, and will be 43.3°C or 110°F.
+  description: 可用的最小设定点。默认值取决于温度单位，为 43.3°C 或 110°F。
   type: float
   required: false
 mode_command_template:
-  description: A template to render the value sent to the `mode_command_topic` with.
+  description: 一个模板，用于渲染发送到 `mode_command_topic` 的值。
   required: false
   type: template
 mode_command_topic:
-  description: The MQTT topic to publish commands to change the water heater operation mode.
+  description: 用于发布更改热水器运行模式命令的 MQTT 主题。
   required: false
   type: string
 mode_state_template:
-  description: A template to render the value received on the `mode_state_topic` with.
+  description: 一个模板，用于渲染在 `mode_state_topic` 上接收到的值。
   required: false
   type: template
 mode_state_topic:
-  description: The MQTT topic to subscribe for changes of the water heater operation mode. If this is not set, the operation mode works in optimistic mode (see below). A "None" payload resets to an `unknown` state. An empty payload is ignored.
+  description: 用于订阅热水器运行模式变化的 MQTT 主题。如果未设置，运行模式将以乐观模式工作（见下文）。接收到的 "None" 有效载荷会将状态重置为 `unknown`。空有效载荷将被忽略。
   required: false
   type: string
 modes:
-  description: A list of supported modes. Needs to be a subset of the default values.
+  description: 支持的模式列表。必须是默认值的子集。
   required: false
   default: ['off', 'eco', 'electric', 'gas', 'heat_pump', 'high_demand', 'performance']
   type: list
 name:
-  description: The name of the water heater. Can be set to `null` if only the device name is relevant.
+  description: 热水器的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT water heater
 optimistic:
-  description: Flag that defines if the water heater works in optimistic mode
+  description: 定义热水器是否以乐观模式工作的标志
   required: false
   type: boolean
   default: "`true` if no state topic defined, else `false`."
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的有效载荷。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的有效载荷。
   required: false
   type: string
   default: offline
 payload_off:
-  description: The payload that represents disabled state.
+  description: 表示禁用状态的有效载荷。
   required: false
   type: string
   default: "OFF"
 payload_on:
-  description: The payload that represents enabled state.
+  description: 表示启用状态的有效载荷。
   required: false
   type: string
   default: "ON"
 platform:
-  description: Must be `water_heater`. Only allowed and required in [MQTT auto discovery device messages](/home-assistant/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `water_heater`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 power_command_template:
-  description: A template to render the value sent to the `power_command_topic` with. The `value` parameter is the payload set for `payload_on` or `payload_off`.
+  description: 一个模板，用于渲染发送到 `power_command_topic` 的值。`value` 参数是为 `payload_on` 或 `payload_off` 设置的有效载荷。
   required: false
   type: template
 power_command_topic:
-  description: The MQTT topic to publish commands to change the water heater power state. Sends the payload configured with `payload_on` if the water heater is turned on via the `water_heater.turn_on`, or the payload configured with `payload_off` if the water heater is turned off via the `water_heater.turn_off` action. Note that `optimistic` mode is not supported through `water_heater.turn_on` and `water_heater.turn_off` actions. When called, these actions will send a power command to the device but will not optimistically update the state of the water heater. The water heater device should report its state back via `mode_state_topic`.
+  description: 用于发布更改热水器电源状态命令的 MQTT 主题。当通过 `water_heater.turn_on` 动作打开热水器时，发送使用 `payload_on` 配置的有效载荷；当通过 `water_heater.turn_off` 动作关闭热水器时，发送使用 `payload_off` 配置的有效载荷。请注意，`water_heater.turn_on` 和 `water_heater.turn_off` 动作不支持 `optimistic` 模式。调用这些动作时，它们会向设备发送电源命令，但不会以乐观方式更新热水器的状态。热水器设备应通过 `mode_state_topic` 报告其状态。
   required: false
   type: string
 precision:
-  description: The desired precision for this device. Can be used to match your actual water heater's precision. Supported values are `0.1`, `0.5` and `1.0`.
+  description: 此设备所需的精度。可用于匹配您实际热水器的精度。支持的值为 `0.1`、`0.5` 和 `1.0`。
   required: false
   type: float
   default: 0.1 for Celsius and 1.0 for Fahrenheit.
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: Defines if published messages should have the retain flag set.
+  description: 定义发布的消息是否应设置保留（retain）标志。
   required: false
   type: boolean
   default: false
 temperature_command_template:
-  description: A template to render the value sent to the `temperature_command_topic` with.
+  description: 一个模板，用于渲染发送到 `temperature_command_topic` 的值。
   required: false
   type: template
 temperature_command_topic:
-  description: The MQTT topic to publish commands to change the target temperature.
+  description: 用于发布更改目标温度命令的 MQTT 主题。
   required: false
   type: string
 temperature_state_template:
-  description: A template to render the value received on the `temperature_state_topic` with.
+  description: 一个模板，用于渲染在 `temperature_state_topic` 上接收到的值。
   required: false
   type: template
 temperature_state_topic:
-  description: The MQTT topic to subscribe for changes in the target temperature. If this is not set, the target temperature works in optimistic mode (see below). A `"None"` value received will reset the temperature set point. Empty values (`'''`) will be ignored.
+  description: 用于订阅目标温度变化的 MQTT 主题。如果未设置，目标温度将以乐观模式工作（见下文）。接收到的 `"None"` 值将重置温度设定点。空值（`'''`）将被忽略。
   required: false
   type: string
 temperature_unit:
-  description: Defines the temperature unit of the device, `C` or `F`. If this is not set, the temperature unit is set to the system temperature unit.
+  description: 定义设备的温度单位，`C` 或 `F`。如果未设置，温度单位将设置为系统温度单位。
   required: false
   type: string
 unique_id:
-   description: An ID that uniquely identifies this water heater device. If two water heater devices have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+   description: 唯一标识此热水器设备的 ID。如果两个热水器设备具有相同的唯一 ID，Home Assistant 将引发异常。在与基于设备的发现一起使用时必需。
    required: false
    type: string
 value_template:
-  description: Default template to render the payloads on *all* `*_state_topic`s with.
+  description: 用于渲染 *所有* `*_state_topic` 上有效载荷的默认模板。
   type: template
   required: false
+visible_by_default:
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
+  required: false
+  type: boolean
+  default: true
 ```
 
-## Optimistic mode
+## 乐观模式
 
-If a property works in *optimistic mode* (when the corresponding state topic is not set), Home Assistant will assume that any state changes published to the command topics did work and change the internal state of the entity immediately after publishing to the command topic. If it does not work in optimistic mode, the internal state of the entity is only updated when the requested update is confirmed by the device through the state topic. You can enforce optimistic mode by setting the `optimistic` option to `true`. When set, the internal state will always be updated, even when a state topic is defined.
+如果某个属性以*乐观模式*工作（当未设置相应的状态主题时），Home Assistant 将假定发布到命令主题的任何状态更改都生效，并在发布到命令主题后立即更改 实体 的内部状态。如果它不以乐观模式工作，则只有在设备通过状态主题确认所请求的更新后，实体 的内部状态才会更新。您可以通过将 `optimistic` 选项设置为 `true` 来强制启用乐观模式。设置后，即使定义了状态主题，内部状态也将始终更新。
 
-## Using templates
+## 使用模板
 
-对于所有“*_state_topic”，可以指定一个模板，用于呈现这些主题上的传入有效负载。此外，可以将适用于所有状态主题的默认模板指定为“value_template”。如果您收到的有效负载是 JSON 格式等，这会很有用。由于在 JSON 中，带引号的字符串（例如“foo”）只是一个字符串，因此也可以用于取消引号。
+对于所有 `*_state_topic`，可以指定一个模板，用于渲染这些主题上传入的有效载荷。此外，还可以将适用于所有状态主题的默认模板指定为 `value_template`。如果您接收到的有效载荷例如是 JSON 格式，这会很有用。由于在 JSON 中，带引号的字符串（例如 `"foo"`）只是一个字符串，因此这也可用于去除引号。
 
-假设您通过“mode_state_topic”接收到操作模式“off”，但该模式实际上被称为“off”，您可以执行以下操作：
-
+假设您通过 `mode_state_topic` 接收到运行模式 `"off"`，但该模式实际上只叫 `off`，您可以这样做：
 
 ```yaml
 mqtt:
@@ -303,15 +325,13 @@ mqtt:
       mode_state_template: "{{ value_json }}"
 ```
 
+这会将传入的 `"off"` 解析为 JSON，结果为 `off`。显然，在这种情况下，您也可以直接设置 `value_template: {% raw %}"{{ value_json }}"{% endraw %}`。
 
-This will parse the incoming `"off"` as JSON, resulting in `off`. Obviously, in this case you could also just set `value_template: "{{ value_json }}"`.
+同样，对于 `*_command_topic`，也可以指定一个模板来渲染这些主题上传出的有效载荷。
 
-类似地，对于“*_command_topic”，可以指定一个模板来呈现这些主题的传出负载。
-
-## Example
+## 示例
 
 完整的配置示例如下所示。
-
 
 ```yaml
 # Full example configuration.yaml entry
@@ -330,5 +350,3 @@ mqtt:
       current_temperature_topic: "basement/boiler/current_temperature"
       precision: 1.0
 ```
-
-

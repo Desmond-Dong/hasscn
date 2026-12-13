@@ -1,47 +1,44 @@
 ---
 title: GeoRSS
-description: 'GeoRSS 集成会从 GeoRSS feed 中获取事件，并根据与 Home Assistant 位置的距离进行筛选，再按类别分组显示这些事件的信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
-ha_iot_class: Cloud Polling
 ha_release: 0.55
-ha_codeowners:
-  - '@exxamalte'
 ha_domain: geo_rss_events
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Web & data connectors
+  - Public warnings
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_codeowners:
+  - @exxamalte
+ha_platforms:
+  - sensor
+description: 在 Home Assistant 中设置 GeoRSS 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# GeoRSS
 
-**GeoRSS** 集成会从 GeoRSS feed 中获取事件，并根据与 Home Assistant 位置的距离进行筛选，再按类别分组显示这些事件的信息。
+**GeoRSS** 集成 会从 GeoRSS 信息源中获取事件，并显示这些事件的信息，按与 Home Assistant 所在位置的距离进行过滤，并按类别分组。
 
-如果住宅附近发生了突发事件，而 GeoRSS feed 中又包含大量距离较远且无关的条目，那么此集成会特别有用。典型示例包括丛林火灾警报或地震。
+当家庭附近意外发生事件，而 GeoRSS 信息源中又包含许多代表远处无关条目的事件时，此 集成 尤其有用。典型的例子是森林火灾警报或地震。
 
 <p class='img'>
   <img src='/home-assistant/images/screenshots/geo-rss-incidents-group-screenshot.png' />
 </p>
 
-用于比较距离的参考点默认由基础配置中的 `latitude` 和 `longitude` 定义。
+用于比较距离的参考点默认由基本配置中的 `latitude` 和 `longitude` 定义。
 
-只有在 feed 中以 *georss.org* 格式将位置定义为 `point` 或 `polygon`，或以 *WGS84 latitude/longitude* 形式提供位置的条目，才会被纳入考虑。
+仅会考虑信息源中以 *georss.org* 格式定义为 `point` 或 `polygon`，或以 *WGS84 latitude/longitude* 形式定义位置的条目。
 
 数据每 5 分钟更新一次。
 
 ## 配置
 
-若要启用 GeoRSS 事件传感器，请将以下内容添加到您的 `configuration.yaml` 文件中。
-以下示例配置展示了新南威尔士州乡村消防局的丛林火灾事件。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用 GeoRSS 事件传感器，请将以下几行添加到您的 `configuration.yaml` 文件中。
+这是一个示例配置，显示来自 NSW Rural Fire Service 的森林火灾事件。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 sensor:
   - platform: geo_rss_events
     name: NSW Fire Service
@@ -55,44 +52,44 @@ sensor:
 
 ```yaml
 url:
-  description: GeoRSS feed 的完整 URL。
+  description: GeoRSS 信息源的完整 URL。
   required: true
   type: string
 name:
-  description: 用于生成实体 ID 的传感器名称。
+  description: 传感器的名称，用于生成实体 id。
   required: false
   type: string
   default: Event Service
 latitude:
-  description: 用于判断事件范围的参考坐标纬度。
+  description: 事件考虑范围的中心坐标纬度。
   required: false
   type: string
-  default: 在您的 `configuration.yaml` 中定义的纬度
+  default: Latitude defined in your `configuration.yaml`
 longitude:
-  description: 用于判断事件范围的参考坐标经度。
+  description: 事件考虑范围的中心坐标经度。
   required: false
   type: string
-  default: 在您的 `configuration.yaml` 中定义的经度
+  default: Longitude defined in your `configuration.yaml`
 radius:
-  description: 以 Home Assistant 坐标为中心、纳入事件的距离范围（单位：公里）。
+  description: 以 Home Assistant 坐标为中心、考虑事件的距离范围（单位：公里）。
   required: false
   type: string
   default: 20km
 categories:
-  description: GeoRSS feed 中的事件类别名称列表。每个定义的类别都会创建一个单独的传感器。
+  description: GeoRSS 信息源中事件类别名称的列表。每个定义的类别都会创建一个单独的传感器。
   required: false
   type: list
-  default: 默认会将所有类别的事件合并到一个 `Any` 类别中。
+  default: Default is to join events from all categories into an 'Any' category.
 unit_of_measurement:
-  description: GeoRSS feed 中事件的类型。
+  description: 在 GeoRSS 信息源中找到的事件类型。
   required: false
   type: string
   default: Events
 ```
 
-## 示例 Feed
+## 信息源示例
 
-### 丛林火灾警报
+### 森林火灾警报
 
 ```yaml
 sensor:

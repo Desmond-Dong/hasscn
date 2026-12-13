@@ -1,71 +1,79 @@
 ---
 title: SFTP Storage
-description: 'The SFTP Storage integration works with the core Backup(/home-assistant/integrations/backup) integration. When you enable SFTP Storage in the Locations。'
-ha_category:
-  - Backup
-ha_release: '2025.10'
-ha_quality_scale: silver
+ha_release: 2025.10
 ha_domain: sftp_storage
-ha_codeowners:
-  - '@maretodoric'
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_integration_type: service
 related:
-  - docs: /common-tasks/general/#backups
-    title: Backups
+  - docs: /common-tasks/general/backups/
+  - title: 备份
   - docs: /more-info/backup-emergency-kit/
-    title: Backup emergency kit
+  - title: 备份应急工具包
+ha_integration_type: service
+ha_category:
+  - NAS & servers
+ha_iot_class: Local Polling
+ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @maretodoric
+description: 允许将通过备份系统创建的备份存储到远程 SFTP 主机上。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # SFTP Storage
 
-The **SFTP Storage** integration works with the core [Backup](/home-assistant/integrations/backup) integration. When you enable **SFTP Storage** in the **Locations** section of your [Backup](/home-assistant/integrations/backup) integration settings, Home Assistant automatically stores manual and automatic backups on your remote SSH/SFTP server.
+**SFTP Storage** 集成 集成与核心的[备份（Backup）](/home-assistant/integrations/backup)集成协同工作。当您在[备份（Backup）](/home-assistant/integrations/backup)集成设置的**位置**部分启用 **SFTP Storage** 后，Home Assistant 会自动将手动和自动备份存储到您的远程 SSH/SFTP 服务器上。
 
-To learn how to create and restore a backup, refer to the backup section under [common tasks](/home-assistant/common-tasks/general/#backups).
+要了解如何创建和恢复备份，请参阅[常见任务](/home-assistant/common-tasks/general/backups/)下的备份部分。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 SFTP Storage service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-  description: Hostname or IP address of SSH/SFTP Server to connect to.
-  required: true
-  type: string
-Port:
-  description: Port of your SSH/SFTP Server. This is usually 22.
-  required: true
-  type: integer
-  default: 22
-Username:
-  description: Username to authenticate with.
-  required: true
-  type: string
-Password:
-  description: Password to authenticate with. Provide this or a private key file.
-  required: true
-  type: string
-Private Key File:
-  description: Upload a private key file used for authentication. Provide this or password.
-  required: true
-  type: selector
-Remote path:
-  description: Remote path where to upload backups. Directory must already exist and user provided in `Username` must have write access to it.
-  required: true
-  type: string
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sftp_storage)
 
-If both `Password` and `Private Key File` are provided, service will try to login with private key first, then fallback to password-based authentication if private key authentication fails.
+<details>
+<summary>手动配置步骤</summary>
 
-## Removing the integration
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-This integration follows standard integration removal. No extra steps are required.
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-### To remove an integration instance from Home Assistant
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sftp_storage) 按钮。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+- 搜索 **SFTP Storage** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-- After you remove the integration, all Home Assistant backups stored on the remote server are not automatically deleted. You need to manually delete them from the remote filesystem.
+</details>
+
+- **`Host`**（`string`，必需）：要连接的 SSH/SFTP 服务器的主机名或 IP 地址。
+- **`Port`**（`integer`，必需，默认 `22`）：SSH/SFTP 服务器的端口。通常为 22。
+- **`Username`**（`string`，必需）：用于身份验证的用户名。
+- **`Password`**（`string`，必需）：用于身份验证的密码。请提供此项或 `Private Key File`。
+- **`Private Key File`**（`selector`，必需）：上传用于身份验证的私钥文件。该密钥不能使用密码短语保护。请提供此项或 `Password`。
+- **`Remote path`**（`string`，必需）：上传备份的远程路径。该目录必须已存在，且 `Username` 中提供的用户必须对其具有写入权限。
+
+如果同时提供了 `Password` 和 `Private Key File`，服务将首先尝试使用私钥登录，如果私钥身份验证失败，则回退到基于密码的身份验证。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需执行额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+- 移除集成后，存储在远程服务器上的所有 Home Assistant 备份不会被自动删除。您需要手动从远程文件系统中删除它们。

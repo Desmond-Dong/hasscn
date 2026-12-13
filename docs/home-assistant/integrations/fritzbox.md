@@ -1,18 +1,15 @@
 ---
 title: FRITZ!SmartHome
-description: 关于如何将 FRITZ! Smart Home（原 AVM FRITZ!DECT）组件集成到 Home Assistant 的说明。
-ha_category:
-  - Binary sensor
-  - Button
-  - Climate
-  - Light
-  - Sensor
-  - Switch
 ha_release: 0.68
-ha_iot_class: Local Polling
 ha_domain: fritzbox
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
+ha_iot_class: Local Polling
 ha_config_flow: true
-ha_ssdp: true
+ha_codeowners:
+  - @mib1185
+  - @flabbamann
 ha_platforms:
   - binary_sensor
   - button
@@ -22,160 +19,260 @@ ha_platforms:
   - light
   - sensor
   - switch
-ha_codeowners:
-  - '@mib1185'
-  - '@flabbamann'
-ha_integration_type: hub
+description: 有关如何将 FRITZ! Smart Home（原 AVM FRITZ!DECT）组件集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # FRITZ!SmartHome
 
-Home Assistant 的 **FRITZ!SmartHome** 集成允许您集成 [FRITZ! Smart Home](https://fritz.com/en/collections/smart-home/)（_前 AVM FRITZ!DECT_）设备，如插头、恒温器或快门驱动器，还可以触发所谓的智能家居模板（_包含相同类型智能家居设备的设置_）。
+适用于 Home Assistant 的 **FRITZ!SmartHome** 集成 集成允许您将 [FRITZ! Smart Home](https://fritz.com/en/collections/smart-home/)（_原 AVM FRITZ!DECT_）设备（如智能插座、温控器或百叶窗驱动器）集成进来，还可以触发所谓的智能家居模板（_包含针对同类智能家居设备的设置_）。
 
-#### 测试设备
+#### 已测试的设备
 
 - FRITZ!Box 路由器
-- [FRITZ!Box 5590 纤维][fritzbox_5590_ Fiber]
-- FRITZ!Box 6490 电缆
-- FRITZ!Box 6591 电缆
-- 弗里茨！盒子 7590
-- 弗里茨！盒子 7490
-- 弗里茨！盒子 7430
-- [FRITZ!Box 7590 AX][fritzbox_7590_ax]
-- [FRITZ!Box 7530 AX][fritzbox_7530_ax]
-- [FRITZ!智能网关][fritz_smart_gateway]
-- FRITZ！智能家居设备
-- [FRITZ!Smart Energy 200][fritzdect_200]（_前 FRITZ!DECT 200_）
-- [FRITZ!智能能源 210][fritzdect_210]（_前 FRITZ!DECT 210_）
-- FRITZ!Smart Thermo 301（_前 FRITZ!DECT 301_）
-- [FRITZ!Smart Thermo 302][fritzdect_302]（_前 FRITZ!DECT 302_）
-- 弗里茨！DECT 500
-- 其他供应商的智能家居设备
-- 欧洲电子彗星 DECT
-- 品红色智能家居 LED E27 颜色
-- 洋红色 SmartHome LED E27 暖白光
-- [Homepilot RolloTron DECT 1213][rademacher_rollotron_dect_1213]（_前 Rademacher RolloTron DECT 1213_）
+  - [FRITZ!Box 5590 Fiber][fritzbox_5590_fiber]
+  - FRITZ!Box 6490 Cable
+  - FRITZ!Box 6591 Cable
+  - [FRITZ!Box 6690 Cable][fritzbox_6690_cable]
+  - FRITZ!Box 7590
+  - FRITZ!Box 7490
+  - FRITZ!Box 7430
+  - [FRITZ!Box 7590 AX][fritzbox_7590_ax]
+  - [FRITZ!Box 7530 AX][fritzbox_7530_ax]
+- [FRITZ!Smart Gateway][fritz_smart_gateway]
+- FRITZ!SmartHome 设备
+  - [FRITZ!Smart Energy 200][fritzdect_200]（_原 FRITZ!DECT 200_）
+  - [FRITZ!Smart Energy 210][fritzdect_210]（_原 FRITZ!DECT 210_）
+  - FRITZ!Smart Thermo 301（_原 FRITZ!DECT 301_）
+  - [FRITZ!Smart Thermo 302][fritzdect_302]（_原 FRITZ!DECT 302_）
+  - FRITZ!DECT 500
+- 其他厂商的智能家居设备
+  - Eurotronic Comet DECT
+  - Magenta SmartHome LED E27 Color
+  - Magenta SmartHome LED E27 warmwhite
+  - [Homepilot RolloTron DECT 1213][rademacher_rollotron_dect_1213]（_原 Rademacher RolloTron DECT 1213_）
 
-## 先决条件
+## 前提条件
 
-请注意，在 [mesh](https://fritz.com/en/apps/knowledge-base/FRITZ-Box-7590/3329_Mesh-with-FRITZ/) 设置中，只有具有网格主机角色的 FRITZ!Box 才应添加到 FRITZ!SmartHome 集成中。
+在 [mesh](https://fritz.com/en/apps/knowledge-base/FRITZ-Box-7590/3329_Mesh-with-FRITZ/) 组网中，只应将具有 mesh master 角色的 FRITZ!Box 添加到 FRITZ!SmartHome 集成中。
 
 ### 用户名
 
-建议创建一个单独的用户将 Home Assistant 连接到您的 FRITZ!Box。要创建用户，请在 FRITZ!Box 中转至 **系统** > **FRITZ!Box 用户** > **用户** > **添加用户**。确保用户拥有**智能家居**权限。
+建议创建一个单独的用户来将 Home Assistant 连接到您的 FRITZ!Box。要创建用户，请在 FRITZ!Box 中前往 **System** > **FRITZ!Box Users** > **Users** > **Add User**。请确保该用户拥有 **Smart Home** 权限。
 
 :::note
-如果您仍想使用预定义用户，请注意，从 FRITZ!OS 7.24 开始，如果您没有自己设置用户名，FRITZ!Box 会为管理员用户创建一个随机用户名。登录 FRITZ!Box 并访问 **系统** > **FRITZ!Box 用户** > **用户** 后可以找到此信息。用户名以 `fritz` 开头，后跟四个随机数字。在右侧的属性下，显示 `created automatically`。在 FRITZ!OS 7.24 之前，默认用户名是 `admin`。
-
-:::
-:::注意配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+如果您仍想使用预定义用户：从 FRITZ!OS 7.24 开始，如果您没有自行设置用户名，FRITZ!Box 会为管理员用户创建一个随机用户名。登录 FRITZ!Box 后，可在 **System** > **FRITZ!Box Users** > **Users** 中找到该用户名。该用户名以 `fritz` 开头，后跟四个随机数字。右侧的属性中会显示 `created automatically`。在 FRITZ!OS 7.24 之前，默认用户名为 `admin`。
 :::
 
-```yaml
-主持人：
-描述：“您的 FRITZ!Box 路由器的主机名或 IP 地址。”
-用户名：
-描述：“将 Home Assistant 连接到 FRITZ!Box 的用户名（_参见 [Username](#username)_）”
-密码：
-描述：“用户将 Home Assistant 连接到 FRITZ!Box 的密码（_参见 [Username](#username)_）”
-```
+## 配置
 
-## 数据获取和限制
+要将 FRITZ!SmartHome hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-由于 FRITZ!Box 的 API 不提供推送机制，因此此集成每 30 秒从 FRITZ!Box 轮询一次数据。因此，集成无法支持基于事件的设备的主要功能，例如 [FRITZ!Smart Control 350][fritzdect_350] 门/窗接触传感器或 [FRITZ!Smart Control 440][fritzdect_440] 按钮（_有关详细信息，请参阅 [other devices](#other-devices) 部分_）。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fritzbox)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fritzbox) 按钮。
+
+- 搜索 **FRITZ!SmartHome** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`URL`**：您的 FRITZ!Box 的 URL。例如 `http://192.168.178.1`、`http://fritz.box` 或 `https://abcdef.myfritz.net:48317`。
+- **`Username`**：用于将 Home Assistant 连接到您的 FRITZ!Box 的用户名（_参见[用户名](#username)_）
+- **`Password`**：用于将 Home Assistant 连接到您的 FRITZ!Box 的用户密码（_参见[用户名](#username)_）
+- **`Verify SSL`**：使用 SSL 加密连接到您的 FRITZ!Box 时，是否验证 SSL 证书。
+
+## 数据获取与限制
+
+由于 FRITZ!Box 的 API 不提供推送机制，此集成每 30 秒从 FRITZ!Box 轮询一次数据。因此，该集成无法支持基于事件的设备的主要功能，例如 [FRITZ!Smart Control 350][fritzdect_350] 门窗接触传感器或 [FRITZ!Smart Control 440][fritzdect_440] 按钮（_详情参见[其他设备](#other-devices)部分_）。
 
 ## 设备
 
 ### 灯泡
 
-FRITZ!DECT 500 或 Magenta SmartHome LED E27 Color 等灯泡将作为灯光实体集成。
+像 FRITZ!DECT 500 或 Magenta SmartHome LED E27 Color 这样的灯泡将作为 light 实体集成。
 
 :::note
-FRITZ!DECT 500 灯泡仅支持 36 种颜色。当在 Home Assistant 中选择设备不支持的颜色时，将激活接近的颜色。
-
+FRITZ!DECT 500 灯泡仅支持 36 种颜色。当在 Home Assistant 中选择的颜色不受设备支持时，将激活一个接近的颜色。
 :::
-### 插头
 
-[FRITZ!Smart Energy 200][fritzdect_200] 或 [FRITZ!Smart Energy 210][fritzdect_210] 等插头将作为开关实体集成。
+### 智能插座
 
-此外，还根据每个设备的功能为其创建了额外的传感器和 binary sensor 实体：
+像 [FRITZ!Smart Energy 200][fritzdect_200] 或 [FRITZ!Smart Energy 210][fritzdect_210] 这样的智能插座将作为 switch 实体集成。
 
-- 通过用户界面锁定按钮
-- 设备上的按钮锁定
+此外，还会根据每个设备的功能为其创建额外的 传感器 和 二进制传感器 实体：
+
+- 通过 UI 锁定按钮
+- 在设备上锁定按钮
 - 电流
 - 功耗
 - 温度
-- 总能量
+- 总能耗
 - 电压
 
 ### 例程
 
-FRITZ内自定义[routines](https://fritz.com/en/apps/knowledge-base/FRITZ-Box-7590/3707_Creating-a-routine-for-smart-home-devices)！盒子智能家居配置菜单将被集成为开关实体。这些实体可以通过 Home Assistant 激活或停用。
+在 FRITZ!Box 智能家居配置菜单中自定义的[例程](https://fritz.com/en/apps/knowledge-base/FRITZ-Box-7590/3707_Creating-a-routine-for-smart-home-devices)将作为 switch 实体集成。这些实体可以从 Home Assistant 中激活或停用。
 
-### 快门驱动器
+### 百叶窗驱动器
 
-[Homepilot RolloTron DECT 1213][rademacher_rollotron_dect_1213] 等快门驱动器将作为封面实体集成。
+像 [Homepilot RolloTron DECT 1213][rademacher_rollotron_dect_1213] 这样的百叶窗驱动器将作为 cover 实体集成。
 
 ### 模板
 
-FRITZ!Box 智能家居配置菜单中自定义的 [templates](https://fritz.com/en/apps/knowledge-base/FRITZ-Box-7590/3708_Creating-a-template-and-scene-for-smart-home-devices) 将集成为按钮实体，并且可以从 Home Assistant 中触发。
+在 FRITZ!Box 智能家居配置菜单中自定义的[模板](https://fritz.com/en/apps/knowledge-base/FRITZ-Box-7590/3708_Creating-a-template-and-scene-for-smart-home-devices)将作为 button 实体集成，并且可以在 Home Assistant 中触发它们。
 
-### 恒温器
+### 温控器
 
-FRITZ!Smart Thermo 系列或 Eurotronic Comet DECT 等恒温器将被集成为气候实体。
+像 FRITZ!Smart Thermo 系列或 Eurotronic Comet DECT 这样的温控器将作为 climate 实体集成。
 
-此外，还为每个设备创建了额外的传感器和 binary sensor 实体，根据其功能，这些实体可用于自动化和模板：
+此外，还会根据每个设备的功能为其创建额外的 传感器 和 二进制传感器 实体，这些实体对于 自动化 和 模板 非常有用：
 
 - 电池
 - 电池电量低
-- 通过用户界面锁定按钮
-- 设备上的按钮锁定
+- 通过 UI 锁定按钮
+- 在设备上锁定按钮
 - 舒适温度
-- 当前预定预设
-- 生态温度
-- 假期模式
-- 下次预定变更时间
-- 下一个预定预设
-- 下一个预定温度
-- 检测到打开的窗口
+- 当前计划的预设
+- 节能温度
+- 假日模式
+- 下次计划更改时间
+- 下次计划预设
+- 下次计划温度
+- 检测到窗户打开
 - 夏季模式
 - 温度
 
 ### 其他设备
 
-基于事件的设备，如运动检测传感器或窗/门触点或按钮（_例如，[FRITZ!Smart Control 350][fritzdect_350] 或 [FRITZ!Smart Control 440][fritzdect_440]_）无法通过此集成进行控制或使用，但仍可以集成其传感器。
+基于事件的设备，如移动侦测传感器、门窗接触传感器或按钮（_例如 [FRITZ!Smart Control 350][fritzdect_350] 或 [FRITZ!Smart Control 440][fritzdect_440]_），无法通过此集成进行控制或使用，但它们的传感器仍可以被集成。
 
-这些传感器和 binary sensor 实体的可用性取决于所连接设备的特性和功能，并且可以是以下一项或多项：
+这些 传感器 和 二进制传感器 实体的可用性取决于所连接设备的功能和特性，可以是以下一项或多项：
 
 - 电池
 - 电池电量低
-- 通过用户界面锁定按钮
-- 设备上的按钮锁定
+- 通过 UI 锁定按钮
+- 在设备上锁定按钮
 - 湿度
-- 检测到打开的窗口
+- 检测到窗户打开
 - 温度
 
-[fritzbox_5590_ Fiber]：https://fritz.com/en/products/fritz-box-5590-fiber-20002981
-[fritzbox_7590_ax]：https://fritz.com/en/products/fritz-box-7590-ax-20002998
-[fritzbox_7530_ax]：https://fritz.com/en/products/fritz-box-7530-ax-20002930
-[fritzdect_200]：https://fritz.com/en/products/fritz-dect-200-20002572
-[fritzdect_210]：https://fritz.com/en/products/fritz-dect-210-20002723
-[fritzdect_302]：https://fritz.com/en/products/fritz-smart-thermo-302-20003120
-[fritzdect_350]：https://fritz.com/en/products/fritz-dect-440-20002905
-[fritzdect_440]：https://fritz.com/en/products/fritz-smart-control-350-20003119
-[fritz_smart_gateway]：https://fritz.com/en/products/fritz-smart-gateway-20003012
-[rademacher_rollotron_dect_1213]：https://www.rademacher.de/shop/rollladen-sonnenschutz/elektrischer-gurtwickler/rollotron-dect-1213
+[fritzbox_5590_fiber]: https://fritz.com/en/products/fritz-box-5590-fiber-20002981
+[fritzbox_6690_cable]: https://fritz.com/en/products/fritz-box-6690-cable-20002965
+[fritzbox_7590_ax]: https://fritz.com/en/products/fritz-box-7590-ax-20002998
+[fritzbox_7530_ax]: https://fritz.com/en/products/fritz-box-7530-ax-20002930
+[fritzdect_200]: https://fritz.com/en/products/fritz-dect-200-20002572
+[fritzdect_210]: https://fritz.com/en/products/fritz-dect-210-20002723
+[fritzdect_302]: https://fritz.com/en/products/fritz-smart-thermo-302-20003120
+[fritzdect_350]: https://fritz.com/en/products/fritz-dect-440-20002905
+[fritzdect_440]: https://fritz.com/en/products/fritz-smart-control-350-20003119
+[fritz_smart_gateway]: https://fritz.com/en/products/fritz-smart-gateway-20003012
+[rademacher_rollotron_dect_1213]: https://www.rademacher.de/shop/rollladen-sonnenschutz/elektrischer-gurtwickler/rollotron-dect-1213
+
+## 自动化示例
+
+### 根据是否有人在家控制供暖
+
+当 `zone.home` 中至少有一个人时，这将为 `climate.livingroom` 应用 **comfort**（舒适）预设；当该地理区域（zone）中没有人时，应用 **eco**（节能）预设。
+
+```yaml
+description: "Set comfort when at least one person is home, otherwise set eco."
+mode: single
+triggers:
+  - trigger: state
+    entity_id:
+      - zone.home
+conditions:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: zone.home
+        state:
+          - unavailable
+          - unknown
+actions:
+  - if:
+      - condition: numeric_state
+        entity_id: zone.home
+        above: 0
+    then:
+      - action: climate.set_preset_mode
+        target:
+          entity_id: climate.livingroom
+        data:
+          preset_mode: comfort
+    else:
+      - action: climate.set_preset_mode
+        target:
+          entity_id: climate.livingroom
+        data:
+          preset_mode: eco
+```
+
+### 根据太阳状态控制灯光
+
+这将在日落时打开 `light.outdoor`，并在日出时将其关闭。
+
+```yaml
+description: "Turn on the outdoor lights when the sun goes down."
+mode: single
+triggers:
+  - trigger: state
+    entity_id:
+      - sun.sun
+conditions:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: sun.sun
+        state:
+          - unavailable
+          - unknown
+actions:
+  - if:
+      - condition: state
+        entity_id: sun.sun
+        state:
+          - below_horizon
+    then:
+      - action: light.turn_on
+        target:
+          entity_id: light.outdoor
+    else:
+      - action: light.turn_off
+        target:
+          entity_id: light.outdoor
+```
 
 ## 故障排除
 
-无论如何，报告问题时，请启用 [debug logging](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重新启动集成，并且一旦问题再次发生，就再次停止调试日志记录（_调试日志文件的下载将自动开始_）。此外_如果仍然可能_，还请下载 [diagnostics](/home-assistant/integrations/diagnostics) 数据。如果您已收集调试日志和诊断数据，请向他们提供问题报告。
+无论如何，在报告问题时，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
 
-## 删除集成
+## 移除集成
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-如果您不再使用单独创建的 FRITZ!Box 用户，请将其从 FRITZ!Box 中的 **系统** > **FRITZ!Box 用户** > **用户** 下删除。
+如果您不再使用单独创建的 FRITZ!Box 用户，请在 FRITZ!Box 中的 **System** > **FRITZ!Box Users** > **Users** 下将其删除。

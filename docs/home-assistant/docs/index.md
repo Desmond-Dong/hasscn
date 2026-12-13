@@ -22,7 +22,6 @@ description: '本文档涵盖从入门到高级的安装、设置、配置和使
 - [配置](/home-assistant/docs/configuration/)
 - [认证](/home-assistant/docs/authentication/)
 - [前端](/home-assistant/docs/frontend/)
-- [后端](/home-assistant/docs/backend/)
 
 ### 管理与组织
 

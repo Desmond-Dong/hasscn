@@ -1,39 +1,86 @@
 ---
 title: Assist pipeline
-description: 'Assist pipeline 集成为 Home Assistant 中的 Assist(/home-assistant/voicecontrol/) 语音助手提供基础能力。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Voice
-ha_iot_class: Local Push
-ha_release: '2023.5'
-ha_codeowners:
-  - '@synesthesiam'
-  - '@arturpragacz'
+ha_release: 2023.5
 ha_domain: assist_pipeline
-ha_integration_type: system
-ha_quality_scale: internal
-ha_platforms:
-  - select
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
   - docs: /voice_control/voice_remote_local_assistant/
-    title: Configuring a voice pipeline
+  - title: 配置语音管道
   - docs: /voice_control/
-    title: Assist
+  - title: Assist
+ha_integration_type: system
+ha_iot_class: Local Push
+ha_quality_scale: internal
+ha_codeowners:
+  - @synesthesiam
+  - @arturpragacz
+ha_platforms:
+  - select
+description: Assist pipeline 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Assist pipeline
 
-**Assist pipeline** 集成为 Home Assistant 中的 [Assist](/home-assistant/voice_control/) 语音助手提供基础能力。
+**Assist pipeline** 集成 集成为 Home Assistant 中的 [Assist](/home-assistant/voice_control/) 语音助手提供了基础。
 
-对于大多数用户，无需手动安装此集成。Assist pipeline 集成属于默认配置的一部分，并会在其他集成需要时自动设置。
-如果您没有使用默认集成，则需要将以下内容添加到您的 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+对于大多数用户来说，无需手动安装此集成。Assist pipeline 集成是默认配置的一部分，如果其他集成需要，会自动进行设置。
+如果您没有使用默认的 集成，则需要在 `configuration.yaml` 文件中添加以下内容。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 assist_pipeline:
 ```
 
-有关更多信息，请参阅[配置语音流程](/home-assistant/voice_control/voice_remote_local_assistant/)的操作步骤。
+更多信息，请参考[配置管道](/home-assistant/voice_control/voice_remote_local_assistant/)的步骤说明。
+
+## 调试录音
+
+如果 Assist 无法理解您或对唤醒词没有反应，您可以保存语音命令的音频，并收听 Home Assistant 实际接收到的内容。
+
+:::important
+**存在录制私人对话和磁盘空间耗尽的风险**
+
+如果 Home Assistant 自身监听唤醒词，调试录音会保存它在等待唤醒词期间麦克风拾取到的所有内容，而不仅仅是您的命令。Home Assistant 从不删除这些录音，因此它们会一直占用磁盘空间，直到您手动删除。
+
+为避免这种情况：
+
+- 仅在重现问题时开启调试录音。
+- 完成后，[关闭调试录音](#turning-off-debug-recording)并删除录音文件夹。
+:::
+
+### 录制语音命令以进行调试
+
+前提条件：
+
+- 您可以[编辑 `configuration.yaml` 文件](/home-assistant/docs/configuration/#editing-configurationyaml)。
+- 在 Home Assistant OS 上：已安装 [Samba 应用](/home-assistant/common-tasks/os/#installing-and-using-the-samba-app)，以便您可以从其他计算机打开录音。
+
+1. 在您的 `configuration.yaml` 文件中，在 `assist_pipeline` 下添加 `debug_recording_dir`：
+
+   ```yaml
+   # Example configuration.yaml entry
+   assist_pipeline:
+     debug_recording_dir: /share/assist_pipeline
+   ```
+
+   - 在 Home Assistant OS 上，请使用 `/share` 中的文件夹。这是 Samba 应用中的 **share** 文件夹。
+   - 在其他安装类型上，请使用可以从 Home Assistant 外部访问的文件夹。
+   - 如果文件夹不存在，Home Assistant 会自动创建。
+2. 重启 Home Assistant。
+3. 重现问题：对出现问题的设备说出唤醒词和您的命令。
+4. 打开录音所在的文件夹。
+   - 每个语音命令都有自己的文件夹：`<debug_recording_dir>/<device ID>/<assistant name>/<number>`。如果命令并非来自设备，则没有 `<device ID>` 文件夹。
+   - 要查找设备 ID，请前往 [![Open **Settings** > **Devices & services** > **Devices** in your Home Assistant instance.](https://my.home-assistant.io/badges/devices.svg)](https://my.home-assistant.io/redirect/devices/) 并选择该设备。ID 是 URL 的最后一部分。
+   - 文件夹编号不是日期。要找到最新的录音，请按 **Date modified**（修改日期）排序。
+5. 收听录音。
+   - `01_stt-*.wav`：发送到语音转文本（speech-to-text）的音频。
+   - `00_wake-*.wav`：Home Assistant 为监听唤醒词而收听的音频。仅当 Home Assistant（而非设备本身）检测到唤醒词时才会保存。
+   - 结果：您可以听到唤醒词检测和语音转文本所接收到的内容。
+
+完成后，请[关闭调试录音](#turning-off-debug-recording)。
+
+### 关闭调试录音
+
+1. 在您的 `configuration.yaml` 文件中，删除 `debug_recording_dir` 这一行。
+2. 重启 Home Assistant。
+3. 删除录音所在的文件夹。

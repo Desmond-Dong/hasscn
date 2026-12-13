@@ -1,67 +1,67 @@
 ---
-title: Home Assistant Companion Android App April 2021 Release
-description: Search/Filter, In-App Log Viewer & Shortcuts in the April 2021 Android
-  Release
+title: Home Assistant Companion Android 应用 2021 年 4 月版发布
+description: 2021 年 4 月 Android 版本中的搜索/筛选、应用内日志查看器与快捷方式 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant Companion Android App April 2021 Release
 
-Hey Everyone! It's time for the April 2021 Android 发布. Last month we wrote that we would be aligning our releases closer to Home Assistant 核心 so here we are! Another month went by and the Android app has started to see more contributors coming along. Hopefully, you will join us next month as we can always use more contributors to move forward faster.
+# Home Assistant Companion Android 应用 2021 年 4 月版发布
 
-## In-App 日志 Viewer
+大家好！2021 年 4 月的 Android 版本发布时间到了。上个月我们说过将使我们的发布节奏与 Home Assistant core 更加一致，现在我们做到了！又一个月过去了，Android 应用迎来了更多贡献者。希望下个月你也能加入我们，因为我们始终需要更多贡献者来加快前进的步伐。
 
-This 发布 has a new feature that will make viewing and sharing the 日志 MUCH easier. Some of you may recall the large number of steps needed to get Android 日志 when you open issues. This usually involved installing [Android Studio](https://developer.android.com/studio) or another app and having to plug your devices into a computer to grant some special ADB permissions. This was very difficult to get set up for the average user and just wasn't user-friendly.
+## 应用内日志查看器
 
-We've added a new option to the App 配置 called "Show and Share 日志". It will show all the 日志 from our app, including 调试 日志 to help troubleshoot issues such as when the location does not 更新 or if the app is using the correct URL. You are not only able to view this 日志 but also share and select from it so you can copy the 日志 to a [GitHub issue](https://github.com/home-assistant/android/issues/new?assignees=&labels=bug&template=Bug_report.md&title=) for our team to look into.
+本次发布包含一项新功能，将使查看和共享日志变得容易得多。你们中的一些人可能还记得，在提交 issue 时获取 Android 日志需要大量的步骤。这通常需要安装 [Android Studio](https://developer.android.com/studio) 或其他应用，并且必须将设备连接到电脑以授予一些特殊的 ADB 权限。这对普通用户来说非常难以设置，实在不够友好。
 
-<p class='img'>
-<img src='/home-assistant/images/blog/2021-04-09-android-april-2021/log_viewer.png' alt='Screenshot of in-app 日志 viewer'></a>
-Screenshot of In-App 日志 Viewer
-</p>
-
-## 设置 Improvements
-
-We have had several improvements made to the overall design of the App 配置 pages to make better use of the space and add some neat features. First and foremost, every setting screen now has a new help icon taking you to the proper place in the [文档](https://companion.home-assistant.io/) like location 设置 or even 通知. Just look for the new help icon at the top right-hand corner, if the page does not offer enough information.
-
-As of this 发布 the app now has a total of 71 传感器, given your 设备 supports them all your number may be less. That is a lot of 传感器 and we don't expect a lot of users to actually use them all. We have added 2 new features to make this page easier to navigate. You can now filter by showing only the enabled 传感器 to get rid of the 传感器 you don't want to use, if you have all 传感器 enabled don't expect to see this filter. You can also perform a search against the list of 传感器 to find one quickly and manage it.
-
-通知 History now lets you search by the `message` that was sent to the 设备. Searching will bypass the filter options we have, which limits the view to the last 100 通知. Filtering and delete options have been moved to the top right-hand corner to make better use of the space.
+我们在应用配置中添加了一个名为"显示并共享日志"的新选项。它将显示我们应用的所有日志，包括调试日志，以帮助排查诸如位置未更新或应用是否使用了正确 URL 等问题。你不仅可以查看这些日志，还可以共享并从中选择内容，以便将日志复制到 [GitHub issue](https://github.com/home-assistant/android/issues/new?assignees=&labels=bug&template=Bug_report.md&title=) 中供我们的团队调查。
 
 <p class='img'>
-<img src='/home-assistant/images/blog/2021-04-09-android-april-2021/action_bar.png' alt='Screenshot of 传感器 Search and Filter'></a>
-Screenshot of 传感器 Search & Filter.
+<img src='/home-assistant/images/blog/2021-04-09-android-april-2021/log_viewer.png' alt='Screenshot of in-app log viewer'></a>
+应用内日志查看器截图
 </p>
 
-## Shortcuts
+## 设置改进
 
-Sometimes when you open the app you may already know exactly where you want to go. You may find yourself on the same view often to see your 摄像头 or give the nursery a quick look to make sure things are ok. You may even want to quickly see the history of an 实体 like when the door was last opened. In this 发布, we have introduced [Android Shortcuts](https://developer.android.com/guide/topics/ui/shortcuts) which will let you get to anywhere in the Home Assistant 前端 quickly, directly from your home screen. Shortcuts will look like a separate app on the home screen allowing you to make them easily accessible and even place them into a folder for better organization. You can navigate to any Lovelace [view or 仪表盘](/home-assistant/dashboards/仪表盘-and-views/) including other pages like the [Shopping List](/home-assistant/integrations/shopping_list/). You can also navigate to any 实体 directly to get more information like the history or see the graph.
+我们对应用配置页面的整体设计进行了多项改进，以更好地利用空间并添加了一些实用功能。首先，每个设置页面现在都有一个新的帮助图标，可将你带到[文档](https://companion.home-assistant.io/)中的相应位置，例如位置设置甚至通知。如果页面提供的信息不够，只需寻找右上角的新帮助图标即可。
 
-There are a few different shortcut types and in the nature of Home Assistant, we have opted not to add static shortcuts because they are static! We support dynamic shortcuts which will show up under the app long-press menu. Once you create a shortcut, you will be able to drag it onto your home screen. There is also support for pinned shortcuts that can be added automatically to your home screen without needing to drag the icon, given your 设备 and launcher support pinned shortcuts. Check out the [文档](https://companion.home-assistant.io/docs/integrations/android-shortcuts) for more details including known limitations.
+自本次发布起，应用现在总共有 71 个传感器，如果你的设备不支持全部，你的数量可能会更少。传感器非常多，我们不期望很多用户真的全部使用。我们添加了 2 个新功能，使这个页面更易于浏览。你现在可以筛选仅显示已启用的传感器，以去掉你不想使用的传感器；如果你启用了所有传感器，则不会看到这个筛选器。你还可以对传感器列表进行搜索，以快速找到并管理某个传感器。
+
+通知历史现在允许你按发送到设备的 `message` 进行搜索。搜索将绕过我们现有的筛选选项，该筛选选项将视图限制为最近 100 条通知。筛选和删除选项已移至右上角，以更好地利用空间。
+
+<p class='img'>
+<img src='/home-assistant/images/blog/2021-04-09-android-april-2021/action_bar.png' alt='Screenshot of Sensor Search and Filter'></a>
+传感器搜索与筛选截图。
+</p>
+
+## 快捷方式
+
+有时当你打开应用时，可能已经明确知道自己想去哪里。你可能经常停留在同一个视图上查看摄像头，或者快速看一眼婴儿房以确保一切正常。你甚至可能想快速查看某个实体的历史记录，比如门最后一次打开是什么时候。在本次发布中，我们推出了 [Android 快捷方式](https://developer.android.com/guide/topics/ui/shortcuts)，让你可以直接从主屏幕快速前往 Home Assistant 前端的任何位置。快捷方式在主屏幕上看起来就像一个独立的应用，方便你轻松访问，甚至可以将它们放入文件夹以便更好地整理。你可以导航到任何 Lovelace [视图或仪表盘](/home-assistant/dashboards/dashboards/)，包括[购物清单](/home-assistant/integrations/shopping_list/)等其他页面。你还可以直接导航到任何实体以获取更多信息，例如历史记录或查看图表。
+
+有几种不同的快捷方式类型，本着 Home Assistant 的精神，我们选择不添加静态快捷方式，因为它们是静态的！我们支持动态快捷方式，它们会显示在应用的长按菜单中。创建快捷方式后，你可以将其拖到主屏幕上。我们还支持固定快捷方式，如果你的设备和启动器支持，它们可以自动添加到主屏幕，无需拖动图标。更多详情（包括已知限制）请查看[文档](https://companion.home-assistant.io/docs/integrations/android-shortcuts)。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-04-09-android-april-2021/shortcuts.png' alt='Screenshot of Shortcuts'></a>
-Screenshot of Shortcuts
+快捷方式截图
 </p>
 
-## Other Changes
+## 其他变更
 
-Here is a list of the other changes you may notice:
+以下是你可能会注意到的其他变更列表：
 
--  [Battery Temperature sensor](https://companion.home-assistant.io/docs/core/sensor#battery-sensor)
--  通知 command to [打开 the screen](https://companion.home-assistant.io/docs/通知/通知-commands#screen-on)
--  [BLE Transmitter](https://companion.home-assistant.io/docs/core/sensor#蓝牙-sensor) has a new setting to enable/disable the transmitter so the sensor can remain enabled. This new setting will correspond to the existing 通知 command.
--  High Accuracy mode has a new zone-based 自动化 feature allowing you to 触发器 this mode faster. See the [文档](https://companion.home-assistant.io/docs/core/location#high-accuracy-mode) for more details.
+-  [电池温度传感器](https://companion.home-assistant.io/docs/core/sensors#battery-sensors)
+-  用于[打开屏幕](https://companion.home-assistant.io/docs/notifications/notification-commands#screen-on)的通知命令
+-  [BLE 发射器](https://companion.home-assistant.io/docs/core/sensors#bluetooth-sensors)新增了一个启用/禁用发射器的设置，以便传感器可以保持启用状态。此新设置将与现有的通知命令相对应。
+-  高精度模式新增了基于地理位置区域的自动化功能，让你可以更快地触发此模式。更多详情请参阅[文档](https://companion.home-assistant.io/docs/core/location#high-accuracy-mode)。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-04-09-android-april-2021/high_accuracy_zone.png' alt='Screenshot of High Accuracy Zoning'></a>
-Screenshot of High Accuracy Zoning.
+高精度地理位置区域截图。
 </p>
 
--  Long-pressing an 实体 in Android's Power Menu will now take you directly to the 实体 instead of the home page.
--  遮盖 that support setting the position are also supported in Android's Power Menu.
--  Lots of fixes and improvements in all other areas of the app.
+-  在 Android 的电源菜单中长按实体现在将直接跳转到该实体，而不是主页。
+-  支持设置位置的窗帘现在也在 Android 的电源菜单中受支持。
+-  应用的其他所有领域都有大量修复和改进。
 
-Big thank you to everyone involved. Please keep those bug reports and feature requests coming!
+非常感谢所有参与其中的人。请继续提交错误报告和功能请求！
 
-## Changelog
+## 更新日志
 
 - 2021.4.1 - https://github.com/home-assistant/android/releases/tag/2021.4.1

@@ -1,175 +1,161 @@
 ---
 title: Event
-description: '事件是在某些事情发生时发出的信号，例如用户按下门铃这样的实体按钮，或按下遥控器上的按钮时。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Event
 ha_release: 2023.8
-ha_quality_scale: internal
 ha_domain: event
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
 related:
-  - docs: /docs/automation/trigger/#event-trigger
-    title: Event triggers
-  - docs: /docs/configuration/customizing-devices/
-    title: Customizing devices
+  - docs: /triggers/event.received/
+  - title: 事件接收触发器
+  - docs: /docs/configuration/customizing-entities/
+  - title: 自定义设备
   - docs: /dashboards/
-    title: Dashboard
+  - title: 仪表盘
+ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 关于如何在 Home Assistant 中使用事件（event）实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Event
 
-事件是在某些事情发生时发出的信号，例如用户按下门铃这样的实体按钮，或按下遥控器上的按钮时。
+事件是当某件事情发生时发出的信号，例如，当用户按下门铃这样的物理按钮，或者按下遥控器上的按钮时。
 
-**Event** 集成为您提供事件实体，它和其他实体集成一样，也会触发状态变化事件。
+**Event** 集成 提供用于表示来自物理设备的这些瞬时信号的 实体。
 
-这些事件不会以传统意义上的状态来表示。例如，门铃并不存在“开”或“关”这样的状态，而是表示它在某个瞬间被按下。有些事件还会区分不同的事件类型，例如您的遥控器可能会发出单击、双击或长按等不同事件。
+这些事件并不以传统方式捕获状态。例如，门铃没有“开”或“关”这样的状态，而是被短暂按下。某些事件在发出的事件类型上可能有变化。例如，遥控器可能会发出单击、双击或长按事件。
 
-事件实体可以捕获现实世界中的这些事件，并将其作为实体提供给 Home Assistant 使用。
+事件实体捕获这些来自物理世界的事件，并将它们作为实体在 Home Assistant 中提供。
 
-:::note Building block integration
-This event is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this event building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the event building block offers.
+:::note
+**构建块集成**
+
+此 event 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 event 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 event 构建块所提供的功能。
 :::
 
-## 事件实体的状态
+## 事件状态
 
-事件实体不会记录 **On** 或 **Off** 这样的状态。相反，事件实体会记录最近一次检测到该事件的时间戳。
+事件实体的 状态 是一个时间戳，显示检测到最后一个事件的日期和时间。Home Assistant 以 UTC 存储该时间戳，例如 `2026-01-01T12:00:00.123+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示它。
 
-<p class='img'>
-  <img src='/home-assistant/images/integrations/event/event_timestamp.png' alt='Event entity with timestamp value in state and event type "pressed"'>
-  状态值为时间戳、事件类型为 "pressed" 的事件实体。
-</p>
+此外，该实体还可能具有以下状态。每一项显示界面标签，其后是存储的状态：
 
-此外，该实体还可能具有以下状态：
-
-- **Unavailable**：实体当前不可用。
-- **Unknown**：状态尚未知晓。
-
-由于 Home Assistant 中事件实体的状态是时间戳，因此我们可以在自动化中使用它。例如：
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id: event.doorbell
-actions:
-  - action: notify.frenck
-    data:
-      message: "Ding Dong! Someone is at the door!"
-```
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 ## 事件类型
 
-除了最近一次事件的时间戳外，事件实体还会记录最近一次发出的事件类型。您可以在自动化中根据事件类型触发不同的操作。
+除了最后一个事件的时间戳之外，事件实体还会记录最后发出的事件类型。这使您可以根据事件类型触发不同的自动化动作。
 
-例如，如果您的遥控器支持发出不同类型的事件，您就可以在按下一次或两次时触发不同的操作。
+例如，如果您的遥控器能够发出这些不同的事件类型，您可以在遥控器按钮被按一次与按两次时触发不同的动作。如果按钮使用按钮设备类别并支持标准的**多次按压**事件类型，您还可以使用[按钮按下](/home-assistant/triggers/button.pressed/)触发器，并将**按压次数**设置为**双击**。
 
-如果结合 [choose 动作](/home-assistant/docs/scripts/#choose-a-group-of-actions) 脚本，您可以为单个事件实体分配多种不同操作。下面的示例中，短按或长按遥控器按钮会触发不同场景：
+在 UI 中创建自动化时，事件类型会以下拉列表的形式提供，具体取决于您使用的事件实体。这意味着您不必记住或查找不同的事件类型。
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: event.hue_remote_control
-actions:
-  - alias: "Choose an action based on the type of event"
-    choose:
-      - conditions:
-        - alias: "Normal evening scene if the button was pressed"
-          condition: state
-          entity_id: event.hue_remote_control_on_button
-          attribute: "event_type"
-          state: "short_release"
-        sequence:
-          - scene: scene.living_room_evening
-      - conditions:
-        - alias: "Scene for watching a movie if the button was long-pressed"
-          condition: state
-          entity_id: event.hue_remote_control_on_button
-          attribute: "event_type"
-          state: "long_release"
-        sequence:
-          - scene: scene.living_room_movie
-```
-
-在界面的自动化编辑器中创建自动化时，根据您使用的事件实体不同，事件类型会以一个下拉列表的形式提供。这样一来，您不需要记住所有事件类型，也能轻松完成选择。
-
-## 基于按钮按压执行自动化
-
-本节展示一个与上方 YAML 示例类似的自动化，它同样由事件状态变化触发，但这里演示的是如何在界面中完成设置。要创建一个由按钮按压（或某种按压模式）触发的自动化，请按照以下步骤操作。
-
-### 前提条件
-
-- 您拥有一个可以接收按钮按压输入的设备，例如 Tuo Smart Button、Inovelli 的 VTM31SN 调光器，或 Innovation Matters 的 Matter Pushbutton Module
-- 该设备已经添加到 Home Assistant
-
-### 创建按钮按压自动化
-
-1. 如果您愿意，可以先为按钮事件实体设置一个更易懂的名称。
-   - 在 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) 下，选择 **Matter** 集成卡片，然后选择对应设备。
-   - 在 **Events** 卡片中，选择该按钮实体。
-     ![Select the button entity](/home-assistant/images/integrations/event/matter_button_event_entity.png)
-   - 在 **Name** 下，输入新的友好名称。
-     ![Change the entity name](/home-assistant/images/integrations/event/matter_button_rename.png)
-2. 前往 [**Settings** > **Automations & scenes**](https://my.home-assistant.io/redirect/automations/)，然后选择 **Create Automation**。
-
-   ![The automation editor.](/home-assistant/images/getting-started/automation-editor.png)
-
-   - 然后，选择 **Create new automation**。这会打开一个空白自动化页面。
-
-     ![The start of a new automation.](/home-assistant/images/getting-started/new-automation.png)
-3. 定义自动化的触发条件。
-   - 选择 **Add trigger**，然后选择 **Entity** > **State**。
-   - 输入 `event` 并选择您的按钮实体。
-   - **重要**：将其他字段保持为 **空白**。
-     ![Select button event as trigger](/home-assistant/images/integrations/event/matter_trigger_on_button_event.png)
-4. 防止自动化在不可用或未知状态下运行。
-   - 在刚刚创建的触发器上，选择三点菜单 `[mdi:dots-vertical]`，然后选择 **Edit in YAML**。
-   - 在 YAML 编辑器底部添加以下内容：
-      ```yaml
-      not_from:
-        - unavailable
-      not_to:
-        - unavailable
-        - unknown
-      ```
-
-   - 注意：`not_from` 部分可防止实体从不可用状态恢复时触发自动化，例如 ESPHome 设备重启完成时。当前这一点无法通过可视化条件编辑器实现。
-5. 定义在什么条件下需要执行操作。
-   - 在 **Then do** 下，选择 **Add action**。
-   - 输入 `choose` 并选择 **Add condition**。
-   - 选择 **Entity** > **State**，并从列表中选择您的按钮事件实体。
-   - 在 **Attribute** 下，选择 **Event type**。
-   - 在 **State** 下，选择您希望作为触发条件的事件类型，例如 **Pressed once**。
-      - **Pressed once** 是事件类型，而该事件的状态本身是按钮被按下时的时间戳。这就是为什么我们要基于状态变化来做自动化，这样每次按下按钮时都会被触发。
-     ![Condition - button pressed](/home-assistant/images/integrations/event/matter_condition_button_pressed.png)
-6. 定义自动化被触发时需要执行的操作，例如按钮被按下时。
-   - 选择 **Add action** 并设置您的操作。
-7. 对于每种想要监控的事件类型，重复这些步骤。
-   - 在这个示例中，我们希望在按钮被按两次时执行其他操作。
-     ![Condition - add another option when the button is pressed twice](/home-assistant/images/integrations/event/matter_button_option_2.png)
-8. **Save** 该自动化。
+对于按钮和门铃，Home Assistant 有标准的事件类型。如果集成使用标准事件类型并设置了匹配的设备类别，界面会以易读的名称显示它们，例如按钮的**长按开始**或门铃的**响铃**。
 
 ## 设备类别
 
-A device class is a measurement categorization in Home Assistant. It influences how the entity is represented in the [dashboard](/home-assistant/dashboards/). This can be modified in the [customize section](/home-assistant/docs/configuration/customizing-devices/). For example, different states may be represented by different icons, colors, or text.
+设备类别告诉 Home Assistant 事件实体报告的是哪种信号，例如门铃按压。Home Assistant 使用设备类别来选择图标、默认名称，以及[事件类型](#event-types)的易读名称，例如**响铃**。Google Home、Alexa 和 Apple Home 使用设备类别来识别门铃。
 
-下图展示了表示事件实体设备类别的不同图标：
+提供事件实体的集成会设置设备类别。当您使用[模板辅助元素](/home-assistant/integrations/template/)自行创建事件实体时，由您选择设备类别。
 
-<p class='img'>
-<img src='/home-assistant/images/integrations/event/device_class_event_icons.png' alt='Screenshot showing different icons representing device classes of the event entity' />
-事件实体不同设备类别图标的示例。
-</p>
+### 自动化和模板中的设备类别
 
-事件实体支持以下设备类别：
+- 自动化：按钮设备类别有自己的[按钮按下](/home-assistant/triggers/button.pressed/)、[按钮按住](/home-assistant/triggers/button.held/)和[按钮按住结束](/home-assistant/triggers/button.hold_ended/)触发器，门铃设备类别有[门铃响起](/home-assistant/triggers/doorbell.rang/)触发器。每个触发器只对其设备类别的事件实体作出反应。按钮设备类别还有自己的[按钮正被按住](/home-assistant/conditions/button.is_being_held/)条件。运动设备类别不会改变事件实体在自动化中的工作方式。
+- 模板：设备类别是实体的 `device_class` 属性。使用存储的值，例如 `doorbell`。例如，您可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
-- **None**：通用事件。这是默认值，无需设置。
-- **button**：用于遥控器按钮。
-- **doorbell**：专用于作为门铃使用的按钮。
-- **motion**：用于运动传感器检测到的运动事件。
+### 可用设备类别列表
 
-### 视频教程
+没有设备类别的事件实体是通用事件，显示 [mdi:eye-check]。
 
-这段详细的视频教程介绍了事件在 Home Assistant 中的工作方式，以及您如何设置 Emulated Roku，以便使用实体遥控器控制媒体播放器。
+每一项显示您在 Home Assistant 界面中看到的名称，其后是 Home Assistant 存储的设备类别。如果该设备类别有自己的触发器或条件，它们会列在该项下方。
 
-<lite-youtube videoid="nDHh1OjyuMA" videotitle="Event Triggers Unveiled: Control the Home Assistant Media Player with Your Remote Control!" posterquality="maxresdefault"></lite-youtube>
+- [mdi:gesture-tap-button] **按钮**（`button`）：用于按钮，例如遥控器上的按钮。
+  - 触发器：[按钮按下](/home-assistant/triggers/button.pressed/)
+  - 触发器：[按钮按住](/home-assistant/triggers/button.held/)
+  - 触发器：[按钮按住结束](/home-assistant/triggers/button.hold_ended/)
+  - 条件：[按钮正被按住](/home-assistant/conditions/button.is_being_held/)
+- [mdi:doorbell] **门铃**（`doorbell`）：用作门铃的按钮。
+  - 触发器：[门铃响起](/home-assistant/triggers/doorbell.rang/)
+- [mdi:motion-sensor] **运动**（`motion`）：用于运动传感器检测到的运动。
+
+## 触发器列表
+
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
+
+## 事件自动化示例
+
+### 自动化：门铃响起时发送通知
+
+使用此自动化，每当有人按门铃时，您的手机上就会收到一条消息。
+
+- **触发器**：事件接收
+  - **目标**：前门门铃（`event.front_door_doorbell`）
+  - **事件类型**：响铃
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
+
+<details>
+<summary>门铃响铃通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  - alias: "Notify me when the doorbell rings"
+    triggers:
+      - trigger: event.received
+        target:
+          entity_id: event.front_door_doorbell
+        options:
+          event_type:
+            - ring
+    actions:
+      - action: notify.send_message
+        target:
+          entity_id: notify.my_device
+        data:
+          message: "Someone is at the front door."
+```
+
+</details>
+
+</details>
+
+### 自动化：遥控器被双击时打开场景
+
+使用此自动化，当遥控器按钮被按两次时激活一个场景。
+
+- **触发器**：事件接收
+  - **目标**：客厅遥控器（`event.living_room_remote_on_button`）
+  - **事件类型**：双击
+- **动作**：激活场景
+
+<details>
+<summary>遥控器双击时激活场景的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  - alias: "Activate movie scene on remote double press"
+    triggers:
+      - trigger: event.received
+        target:
+          entity_id: event.living_room_remote_on_button
+        options:
+          event_type:
+            - double_short_release
+    actions:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.living_room_movie
+```
+
+</details>
+
+</details>

@@ -1,70 +1,71 @@
 ---
-title: '0.33：全新的日历组件、Wink 恒温器，以及 Cisco IOS'
-description: '这次发布我们主要专注于完成异步升级，并在这个过程中修复了大量问题。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: '0.33: 新增日历组件、Wink 温控器和 Cisco IOS'
+description: 继续我们的异步升级，修复了大量 bug 并添加了一些新功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.33：全新的日历组件、Wink 恒温器，以及 Cisco IOS
 
-这次发布我们主要专注于完成异步升级，并在这个过程中修复了大量问题。
+# 0.33: 新增日历组件、Wink 温控器和 Cisco IOS
 
-不过，没有新功能的新版本总少了点意思，这次当然也不例外。这个发布包含了由 [@mnestor] 开发的全新日历组件。它现在支持 Google 日历，你可以基于日历事件来创建自动化！
+在本次发布中，我们将重点放在完成异步（async）升级上，并在此过程中修复了一堆 bug。
 
-### Changes
+不过，如果一次新发布没有一些新东西，那就不算精彩了，这次发布也不例外。本次发布包含了由 [@mnestor] 开发的新日历组件。它现在支持 Google 日历，让你可以根据日历事件来自动化各种事情！
 
-- New [日历 component][google] including Google support ([@mnestor])
-- Final 核心 升级 for async ([@pvizeli])
--  [Neato] refactor + 传感器 support ([@turbokongen])
-- 设备 Tracker: [Swisscom Internet-Box][swisscom] now supported ([@betrisey])
-- 设备 Tracker - Locative: [Map support][locative] added ([@danijelst])
--  [Emulated Hue] will now sent request info as variables to 脚本 that get called ([@bah2830])
-- Wink: [Thermostats][wink-温控] are now supported ([@w1ll1am23])
-- 灯光: New [MQTT 模板][MQTT-模板] platform for custom communication ([@Diaoul])
--  [Wake on Lan 开关] can now 配置 a custom OFF 脚本 ([@Chris-V])
-- 设备 Tracker: [Cisco IOS][cisco] now supported ([@fbradyirl])
-- 传感器: Support for [PVOutput][pvoutput] snesor ([@fabaff])
-- 传感器: Show count of connected clients to the [API stream][api-stream] ([@balloob])
-- Fix platforms from doing I/O in the event loop ([@balloob], [@pvizeli], [@lwis], [@kellerza])
-- 开关 - [TP Link]: Add daily consumption ([@gonzalezcalleja])
-- 模板: Add new `strptime` [模板 function] for parsing times ([@lwis])
--  [HTTP] component: Fix X-Forwarded-For parsing ([@mweinelt])
-- 开关 - [Command Line]: Use configured object_id for 实体 IDs ([@n8henrie])
--  [MQTT] now supports birth and last will messages ([@bestlibre])
-- Better handling of accented characters in slugify ([@magicus])
-- 报警 Control 面板 - [Envisalink]: Add new keypress 服务 ([@jnimmo])
-- 灯光 - [Hue]: Add 服务 to activate 场景 defined in Hue app ([@sdague])
+### 变更
 
-### 发布 0.33.1 - November 20
+- 新增[日历组件][google]，包括 Google 支持（[@mnestor]）
+- 核心异步升级完成（[@pvizeli]）
+- [Neato] 重构 + 传感器支持（[@turbokongen]）
+- 设备追踪器：现已支持 [Swisscom Internet-Box][swisscom]（[@betrisey]）
+- 设备追踪器 - Locative：新增[地图支持][locative]（[@danijelst]）
+- [Emulated Hue] 现在会以变量的形式向被调用的脚本发送请求信息（[@bah2830]）
+- Wink：现已支持[温控器][wink-climate]（[@w1ll1am23]）
+- 灯光：新增用于自定义通信的 [MQTT template][mqtt-template] 平台（[@Diaoul]）
+- [Wake on Lan switch] 现在可以配置自定义的 OFF 脚本（[@Chris-V]）
+- 设备追踪器：现已支持 [Cisco IOS][cisco]（[@fbradyirl]）
+- 传感器：支持 [PVOutput][pvoutput] 传感器（[@fabaff]）
+- 传感器：显示连接到 [API 流][api-stream]的客户端数量（[@balloob]）
+- 修复平台在事件循环中进行 I/O 操作的问题（[@balloob]、[@pvizeli]、[@lwis]、[@kellerza]）
+- 开关 - [TP Link]：新增每日用电量（[@gonzalezcalleja]）
+- 模板：新增用于解析时间的 `strptime` [模板函数][template function]（[@lwis]）
+- [HTTP] 组件：修复 X-Forwarded-For 解析（[@mweinelt]）
+- 开关 - [Command Line]：使用配置的 object_id 作为实体 ID（[@n8henrie]）
+- [MQTT] 现已支持 birth 和 last will 消息（[@bestlibre]）
+- 改进 slugify 对带重音字符的处理（[@magicus]）
+- 安防控制面板 - [Envisalink]：新增按键服务（[@jnimmo]）
+- 灯光 - [Hue]：新增服务，用于激活 Hue 应用中定义的场景（[@sdague]）
 
- - Fix Z-Wave 灯光 ([@turbokongen])
+### 0.33.1 版本 - 11 月 20 日
 
-### 发布 0.33.2 - November 22
+ - 修复 Z-Wave 灯光（[@turbokongen]）
 
- - Fix 设备 Tracker init ([@pvizeli])
- - Fix Discovery init ([@pvizeli])
- - Fix TP-Link 开关 ([@mweinelt])
- - Fix Zwave 灯光 naming & configurable refresh ([@jchapple])
- - Neato fixes ([@turbokongen])
- - Fix 'Unknown' status for Nest Protect 设备 ([@Khabi])
+### 0.33.2 版本 - 11 月 22 日
 
-### 发布 0.33.3 - November 23
+ - 修复设备追踪器初始化（[@pvizeli]）
+ - 修复 Discovery 初始化（[@pvizeli]）
+ - 修复 TP-Link 开关（[@mweinelt]）
+ - 修复 Z-Wave 灯光命名及可配置的刷新（[@jchapple]）
+ - Neato 修复（[@turbokongen]）
+ - 修复 Nest Protect 设备的"未知"状态（[@Khabi]）
 
- - 更新 Yr.no 实体 every hour ([@kellerza])
- - Bump Netdisco to 0.7.7 (fixes discovery on Synology)
- - Fix discovery race 条件 (most obvious in Wemo) ([@balloob])
+### 0.33.3 版本 - 11 月 23 日
 
-### 发布 0.33.4 - November 24
+ - 每小时更新 Yr.no 实体（[@kellerza]）
+- 将 Netdisco 升级到 0.7.7（修复 Synology 上的发现功能）
+ - 修复发现功能的竞态条件（在 Wemo 上最明显）（[@balloob]）
 
- - Set executor pool size to 10 (as intended) ([@pvizeli])
+### 0.33.4 版本 - 11 月 24 日
 
-This should fix occasional performance problems that some people have reported.
+ - 将执行器线程池大小设置为 10（符合预期）（[@pvizeli]）
 
-### Backward-incompatible changes
+这应该能修复一些用户报告的偶发性性能问题。
 
- - We have included a fix that impacts how we generate 实体 ids. This only impacts 设备 with accented characters. Instead of being stripped out, they are now replaced with the non-accented 版本. So now `Tèst Mörê` will become `test_more` instead of `tst_mr`.
- - Command line 开关 will now use the specified object ID for their 实体 ID instead of basing it off the name.
+### 不向后兼容的变更
 
-### Reporting issues
+ - 我们加入了一个影响实体 ID 生成方式的修复。这仅影响名称中带有重音字符的设备。这些字符不再被直接剔除，而是被替换为不带重音的版本。因此，`Tèst Mörê` 现在会变成 `test_more`，而不是 `tst_mr`。
+ - 命令行开关现在将使用指定的对象 ID 作为其实体 ID，而不是基于名称生成。
 
-Experiencing issues introduced by this 发布? Please report them in our [issue tracker]. Make sure to fill in all fields of the issue 模板.
+### 报告问题
+
+遇到了本次发布引入的问题？请在我们的 [issue tracker] 中报告。请确保填写问题模板中的所有字段。
 
 [issue tracker]: https://github.com/home-assistant/home-assistant/issues
 [@bah2830]: https://github.com/bah2830
@@ -91,22 +92,22 @@ Experiencing issues introduced by this 发布? Please report them in our [issue 
 [@jchapple]: https://github.com/jchapple
 [@Khabi]: https://github.com/Khabi
 
-[api-stream]: /integrations/传感器.websocket_api
+[api-stream]: /integrations/sensor.websocket_api
 [cisco]: /integrations/cisco_ios
-[Command Line]: /integrations/开关.command_line/
+[Command Line]: /integrations/switch.command_line/
 [Envisalink]: /integrations/envisalink/
-[google]: /integrations/日历.google/
+[google]: /integrations/calendar.google/
 [Hue]: /integrations/hue
 [locative]: /integrations/locative
-[MQTT-模板]: /integrations/灯光.MQTT
-[MQTT-will]: /integrations/MQTT/
+[mqtt-template]: /integrations/light.mqtt
+[mqtt-will]: /integrations/mqtt/
 [pvoutput]: /integrations/pvoutput
 [swisscom]: /integrations/swisscom
 [TP Link]: /integrations/tplink
-[wink-温控]: /integrations/wink#温控
+[wink-climate]: /integrations/wink#climate
 [neato]: /integrations/neato/
 [Emulated Hue]: /integrations/emulated_hue/
-[Wake on Lan 开关]: /integrations/wake_on_lan#开关
-[模板 function]: /topics/templating/#home-assistant-模板-extensions
+[Wake on Lan switch]: /integrations/wake_on_lan#switch
+[template function]: /topics/templating/#home-assistant-template-extensions
 [HTTP]: /integrations/http/
-[MQTT]: /integrations/MQTT/
+[MQTT]: /integrations/mqtt/

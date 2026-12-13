@@ -1,23 +1,13 @@
 ---
 title: Abode
-description: 'Abode integration 允许您将 Abode 家庭安全系统集成到 Home Assistant 中，并使用其报警系统和传感器触发自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Camera
-  - Cover
-  - Hub
-  - Light
-  - Lock
-  - Sensor
-  - Switch
 ha_release: 0.52
+ha_domain: abode
+ha_category:
+  - Alarm systems
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - '@shred86'
-ha_domain: abode
-ha_homekit: true
+  - @shred86
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
@@ -27,48 +17,67 @@ ha_platforms:
   - lock
   - sensor
   - switch
-ha_integration_type: integration
+description: 将 Abode 家庭安防集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Abode
 
-**Abode** integration 允许您将 Abode 家庭安全系统集成到 Home Assistant 中，并使用其报警系统和传感器触发自动化。
+**Abode** 集成 允许您将 Abode 家庭安防系统集成到 Home Assistant 中，并使用其报警系统和传感器来触发自动化。
 
-请访问 [Abode 官网](https://goabode.com/) 了解更多关于 Abode 安全系统的信息。
+请访问 [Abode 网站](https://goabode.com/) 了解有关 Abode Security 的更多信息。
 
-目前 Home Assistant 支持以下 device 类型：
+Home Assistant 目前支持以下 设备 类型：
 
 - **报警控制面板**：报告当前报警状态，可用于布防和撤防系统。
-- **二值传感器**：报告`快速操作`、`门磁`、`连接`sensors（遥控器、键盘和状态指示器）、`湿度`传感器以及`运动`或`占用`传感器。
-- **摄像头**：报告`摄像头`设备，并将下载并显示最新捕获的静止图像。可以使用 [`camera.turn_off`](/home-assistant/integrations/camera/#action-turn_off) 和 [`camera.turn_on`](/home-assistant/integrations/camera/#action-turn_on) actions 关闭和开启。
-- **遮盖**：报告`安全屏障`，可用于打开和关闭遮盖。
-- **门锁**：报告`门锁`，可用于锁定和解锁门。
-- **灯光**：报告`调光灯`，可用于调光或开关灯。
-- **开关**：报告`电源开关`和`水阀`设备，可以打开和关闭。还报告在 Abode 系统中设置的`自动化`，并允许您激活或停用它们。
-- **传感器**：报告`温度`、`湿度`和`光照`传感器。
+- **二进制传感器**：报告 `Quick Actions`、`Door Contacts`、`Connectivity` 传感器（遥控器、键盘和状态指示器）、`Moisture` 传感器以及 `Motion` 或 `Occupancy` 传感器。
+- **摄像头**：报告 `Camera` 设备，并会下载并显示最新拍摄的静态图像。可以使用 [`camera.turn_off`](/home-assistant/integrations/camera/#action-turn-off) 和 [`camera.turn_on`](/home-assistant/integrations/camera/#action-turn-on) 动作 来关闭和开启。
+- **卷帘**：报告 `Secure Barriers`，可用于打开和关闭卷帘。
+- **锁**：报告 `Door Locks`，可用于锁定和解锁门锁。
+- **灯**：报告 `Dimmer` 灯，可用于调光或开关灯。
+- **开关**：报告可开关的 `Power Switch` 和 `Water Valve` 设备。还报告在 Abode 系统中设置的 `Automations`，并允许您激活或停用它们。
+- **传感器**：报告 `Temperature`、`Humidity` 和 `Light` 传感器。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Abode integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=abode)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=abode) 按钮。
+
+- 搜索 **Abode** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 事件
 
-Abode 可以触发多种 events。
-它们分为以下事件：
+Abode 可以触发多个 事件。
+它们归入以下事件：
 
-- **abode_alarm**：当 Abode 触发报警事件时触发。包括烟雾、一氧化碳、紧急和入侵报警。
+- **abode_alarm**：当 Abode 触发报警事件时触发。包括烟雾、一氧化碳、紧急和防盗报警。
 - **abode_alarm_end**：当 Abode 触发报警结束事件时触发。
 - **abode_automation**：当 Abode 触发自动化时触发。
-- **abode_panel_fault**：当 Abode 中心出现故障时触发。包括断电、低电量、防拆开关、轮询失败和信号干扰等事件。
+- **abode_panel_fault**：当 Abode 主机出现故障时触发。包括断电、电池电量低、防拆开关、轮询失败和信号干扰等事件。
 - **abode_panel_restore**：当面板故障恢复时触发。
 - **abode_disarm**：当报警撤防时触发。
-- **abode_arm**：当报警布防（在家或外出）时触发。
-- **abode_arm_fault**：当报警布防（在家或外出）并出现故障时触发。包括门窗未关、低电量、备用连接。如果存在故障，则不会触发 abode_arm。
+- **abode_arm**：当报警布防（在家或离家）时触发。
+- **abode_arm_fault**：当报警布防（在家或离家）且存在故障时触发。包括门窗未关、电池电量低、备用连接故障。存在故障时不会触发 abode_arm。
 - **abode_test**：当传感器处于测试模式时触发。
 - **abode_capture**：当捕获图像时触发。
-- **abode_device**：当设备更改/添加/删除时触发。
+- **abode_device**：当设备发生更改/添加/删除时触发。
 
-所有 events 都有以下字段：
+所有 事件 都包含以下字段：
 
 | 字段 | 描述 |
 | ----- | ----------- |
@@ -80,43 +89,16 @@ Abode 可以触发多种 events。
 | `event_type` | 事件的类型。 |
 | `event_utc` | 事件的 UTC 时间戳。 |
 | `user_name` | 触发事件的 Abode 用户（如适用）。 |
-| `app_type` | 触发事件的 Abode 应用程序（例如，网页应用、iOS 应用等）。 |
+| `app_type` | 触发事件的 Abode 应用（例如 Web 应用、iOS 应用等）。 |
 | `event_by` | 触发事件的键盘用户。 |
 | `date` | 事件的日期，格式为 `MM/DD/YYYY`。 |
 | `time` | 事件的时间，格式为 `HH:MM AM`。 |
 
-已知 event_codes 的唯一列表定义在
+已知事件代码的唯一列表定义在
 [events.csv](https://github.com/jaraco/jaraco.abode/blob/main/jaraco/abode/helpers/events.csv)
-中，推断的组及其事件代码范围定义在
+中，推断出的事件组及其事件代码范围定义在
 [timeline.py](https://github.com/jaraco/jaraco.abode/blob/main/jaraco/abode/helpers/timeline.py) 中。
 
-## 动作
+## 动作列表
 
-可用的 actions：`change_setting`、`capture_image`、`trigger_automation`
-
-### 动作：更改设置
-
-`abode.change_setting` 动作用于更改 Abode 系统上的设置。
-有关设置和有效值的完整列表，请参阅
-[`jaraco.abode` 设置部分](https://github.com/jaraco/jaraco.abode/blob/main/README.rst#settings)。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `setting` | 否 | 您希望更改的设置。 |
-| `value` | 否 | 您希望将设置更改为的值。 |
-
-### 动作：捕获图像
-
-`abode.capture_image` 动作用于从 Abode 摄像头请求新的静止图像。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 指向 Abode 摄像头 `entity_id` 的字符串或字符串列表。 |
-
-### 动作：触发自动化
-
-`abode.trigger_automation` 动作用于触发 Abode 系统上的自动化。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 指向代表 Abode 自动化的开关 `entity_id` 的字符串或字符串列表。 |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

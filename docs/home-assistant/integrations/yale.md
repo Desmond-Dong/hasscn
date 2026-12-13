@@ -1,21 +1,15 @@
 ---
 title: Yale Home
-description: 'The Yale integration allows you to integrate your Yale(https://www.assaabloy.com/vn/en/solutions/products/yale) devices in Home Assistant. 本页属于 Home。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Camera
-  - Doorbell
-  - Event
-  - Lock
-  - Sensor
 ha_release: 2024.9
+ha_domain: yale
+ha_integration_type: hub
+ha_category:
+  - Locks & access
+  - Doorbells & intercoms
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - '@bdraco'
-ha_domain: yale
-ha_dhcp: true
+  - @bdraco
 ha_platforms:
   - binary_sensor
   - button
@@ -24,121 +18,139 @@ ha_platforms:
   - event
   - lock
   - sensor
-ha_integration_type: hub
+description: 将您的 Yale 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Yale Home
 
-The **Yale** integration allows you to integrate your [Yale](https://www.assaabloy.com/vn/en/solutions/products/yale) devices in Home Assistant.
+**Yale** 集成 允许您将 [Yale](https://www.assaabloy.com/vn/en/solutions/products/yale) 设备集成到 Home Assistant 中。
 
-The login credentials used to authenticate the integration are the same as the ones used in the Yale Home app.
+用于验证该集成的登录凭据与 Yale Home 应用中使用的凭据相同。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Yale Home hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Known working devices
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yale)
 
-| Device                            | Requires [Connect Bridge](https://www.yalehome.com/vn/en/products/yale-smart-door-lock/smart-accessories/yale-connect-wi-fi-bridge) or Doorbell |
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yale) 按钮。
+
+- 搜索 **Yale Home** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 已知可正常工作的设备
+
+| 设备                            | 是否需要 [Connect Bridge](https://www.yalehome.com/vn/en/products/yale-smart-door-lock/smart-accessories/yale-connect-wi-fi-bridge) 或门铃 |
 | --------------------------------- | ------------------------------------|
-| Yale Assure Lock | yes |
-| Yale Conexis L1 | yes |
-| Yale Conexis L2 | yes |
-| Yale Doorman L3 | yes |
-| Yale Linus | yes |
-| Yale Linus L2 | no |
-| Yale Smart Safe | yes |
+| Yale Assure Lock | 是 |
+| Yale Conexis L1 | 是 |
+| Yale Conexis L2 | 是 |
+| Yale Doorman L3 | 是 |
+| Yale Linus | 是 |
+| Yale Linus L2 | 否 |
+| Yale Smart Safe | 是 |
 
-Other devices not listed above have not been tested and may not function as expected.
+上面未列出的其他设备尚未经过测试，可能无法按预期工作。
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- Doorbell
-- Binary sensor
-- Button
-- Sensor
-- Camera
-- Lock
+- 门铃
+- 二进制传感器
+- 按钮
+- 传感器
+- 摄像头
+- 锁
 
 :::note
-Most devices will need either a Yale Connect Bridge or a Doorbell to connect to Home Assistant.
-
+大多数设备需要 Yale Connect Bridge 或门铃才能连接到 Home Assistant。
 :::
-## Push updates not available for some entities
 
-While most entities can be updated via the push API, Yale/Yale does not offer a push API for some data, which means these entities will update slower:
+## 部分实体不支持推送更新
 
-- Doorbell ding sensor (Doorman models only)
-- Lock Battery sensor
-- Lock Operation sensor
+虽然大多数实体可以通过推送 API 更新，但 Yale/Yale 并未为某些数据提供推送 API，这意味着这些实体的更新速度会较慢：
 
-## Binary sensor
+- 门铃响铃传感器（仅限 Doorman 型号）
+- 锁电池传感器
+- 锁操作传感器
 
-If you have a Yale Doorbell, once you have enabled the Yale integration, you should see the following sensors:
+## 二进制传感器
 
-- Doorbell ding sensor
-- Doorbell motion sensor
-- Doorbell online sensor
+如果您有 Yale 门铃，启用 Yale 集成后，您应该会看到以下传感器：
 
-If you have a Yale Smart Lock with DoorSense, once you have enabled the Yale integration, you should see the following sensors:
+- 门铃响铃传感器
+- 门铃运动传感器
+- 门铃在线传感器
 
-- Door sensor
+如果您有带 DoorSense 的 Yale 智能锁，启用 Yale 集成后，您应该会看到以下传感器：
 
-## Button
+- 门传感器
 
-Buttons are created to wake locks from a deep sleep. If your lock is not reporting a status, it may be in a deep sleep, and the button can be used to wake it. Locks are not automatically woken from deep sleep to preserve battery life.
+## 按钮
 
-## Event
+创建按钮是为了将锁从深度睡眠中唤醒。如果您的锁没有报告状态，它可能处于深度睡眠状态，可以使用该按钮将其唤醒。为了延长电池续航，锁不会自动从深度睡眠中唤醒。
 
-If you have a Yale doorbell or lock that has a built-in doorbell, once you have enabled the Yale integration, you should see the following event entities:
+## 事件
 
-- Doorbell
-- Motion
+如果您有 Yale 门铃或带有内置门铃的锁，启用 Yale 集成后，您应该会看到以下事件实体：
 
-Not all models include motion sensors and support for locks with built-in doorbells is limited to Yale Doorman models type 7 and 10.
+- 门铃
+- 运动
 
-## Camera
+并非所有型号都包含运动传感器，并且对带内置门铃的锁的支持仅限于 Yale Doorman 7 型和 10 型。
 
-The `yale` camera platform allows you to view the latest camera image (triggered by motion) by your [Yale](https://yalehome.com/) device in Home Assistant.
+## 摄像头
 
-## Sensor
+`yale` 摄像头平台允许您在 Home Assistant 中查看 [Yale](https://yalehome.com/) 设备的最新摄像头图像（由运动触发）。
 
-If you have a Yale Doorbell with a battery, once you have enabled the Yale integration, you should see the following sensors:
+## 传感器
 
-- Doorbell Battery
+如果您有带电池的 Yale 门铃，启用 Yale 集成后，您应该会看到以下传感器：
 
-If you have a Yale Smart Lock, once you have enabled the Yale integration, you should see the following sensors:
+- 门铃电池
 
-- Lock Battery
-- Lock Operation
+如果您有 Yale 智能锁，启用 Yale 集成后，您应该会看到以下传感器：
 
-If you have a Yale Keypad, once you have enabled the Yale integration, you should see the following sensors:
+- 锁电池
+- 锁操作
 
-- Keypad Battery
+如果您有 Yale 键盘，启用 Yale 集成后，您应该会看到以下传感器：
 
-## Integration with Yale Access Bluetooth
+- 键盘电池
 
-Following Assa Abloy, Yale's parent company, purchasing Yale in 2017, most newer devices use the Yale Home branding.
+## 与 Yale Access Bluetooth 集成
 
-The [Yale Access Bluetooth](/home-assistant/integrations/yalexs_ble) integration provides local control over Bluetooth of many Yale Home locks that use the same system.
+继 Yale 的母公司 Assa Abloy 于 2017 年收购 Yale 之后，大多数较新的设备都使用 Yale Home 品牌。
 
-For locks that support the Yale Access system, the Yale integration can keep your offline access keys up to date to ensure you can operate your lock over Bluetooth. The following requirements must be met for the offline key updates to work:
+[Yale Access Bluetooth](/home-assistant/integrations/yalexs_ble) 集成可通过蓝牙对许多使用相同系统的 Yale Home 锁进行本地控制。
 
-- The Yale integration must support the lock.
-- The [Yale Access Bluetooth integration](/home-assistant/integrations/yalexs_ble) must support the lock.
-- The Bluetooth integration must be active and functional.
-- The lock must be discoverable by the [Yale Access Bluetooth integration](/home-assistant/integrations/yalexs_ble).
-- The account logged in with the Yale integration must have the offline keys.
+对于支持 Yale Access 系统的锁，Yale 集成可以保持您的离线访问密钥为最新，以确保您可以通过蓝牙操作您的锁。要使离线密钥更新正常工作，必须满足以下要求：
 
-### Troubleshooting offline key updates
+- Yale 集成必须支持该锁。
+- [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)必须支持该锁。
+- 蓝牙集成必须处于活动状态且正常工作。
+- 该锁必须可被 [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)发现。
+- 使用 Yale 集成登录的账户必须拥有离线密钥。
 
-- If you do not know which account has the offline keys, configure Yale integration with each different Owner account until you find the one that holds the keys. You may need to make a new owner account and grant the account access to your lock to force the keys to synchronize with the cloud service.
-- Ensure the lock is in range and discoverable by the [Yale Access Bluetooth integration](/home-assistant/integrations/yalexs_ble).
+### 离线密钥更新故障排除
 
-## Presence detection with lock operation
+- 如果您不知道哪个账户拥有离线密钥，请使用每个不同的 Owner 账户配置 Yale 集成，直到找到持有密钥的那个账户。您可能需要创建一个新的所有者账户并授予该账户访问您锁的权限，以强制密钥与云服务同步。
+- 确保锁在范围内且可被 [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)发现。
 
-Using the lock operation sensors, you can detect when a user operates a lock and is physically present (not remote). The below automation example (added to `automations.yaml`) will trigger when the user named “John Doe” in Yale locks or unlocks the door either from the keypad (if present), via Bluetooth from their phone, or by auto-unlock. The state of the sensor will be the name of the party operating the lock as returned by Yale.
+## 通过锁操作进行在场检测
 
+使用锁操作传感器，您可以检测用户何时操作锁并且实际在场（而非远程）。下面的自动化示例（添加到 `automations.yaml` 中）将在 Yale 中名为“John Doe”的用户通过键盘（如果存在）、通过手机蓝牙或通过自动解锁来锁门或解锁门时触发。传感器的状态将是 Yale 返回的操作锁的一方的名称。
 
 ```yaml
 - alias: "John Doe locks or unlocks the Front Door"
@@ -153,5 +165,3 @@ Using the lock operation sensors, you can detect when a user operates a lock and
     - action: camera.turn_off
       entity_id: camera.inside
 ```
-
-

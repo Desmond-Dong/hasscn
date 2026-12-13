@@ -1,152 +1,133 @@
 ---
-title: 编辑仪表盘
-description: '仪表盘是可自定义的页面，用于显示智能家居设备的信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 仪表盘简介
+description: 了解 Home Assistant 为你构建的概览仪表盘，并为厨房创建你的第一个仪表盘，包含时间、天气预报和你的购物清单。无需编写代码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 编辑仪表盘
 
-仪表盘是可自定义的页面，用于显示智能家居设备的信息。
+# 仪表盘简介
 
-## 仪表盘、卡片和视图
+仪表盘展示您家中的状态，并让您控制它。
+本页介绍 **概览** 仪表盘。
+然后，您为厨房创建自己的仪表盘。
+它显示时间、天气预报和您的购物清单。
 
-截图显示了一个带有许多[卡片](/home-assistant/dashboards/cards/)的**概览**仪表盘，用于表示传感器值。例如，一些灯光的状态、媒体播放器和一些温度值。它还显示控制元素。例如，您可以更改通风、灯光颜色或打开智能电视并启动 YouTube。
+## 仪表盘、视图和卡片
 
-### 视图
+您从侧边栏打开仪表盘。
+一个仪表盘有一个或多个视图，即它的标签页。
+每个视图显示卡片。
+卡片显示一个 设备 或一个 实体，并且通常让您控制它。
+例如，一张卡片可以显示一个 light，并让您打开或关闭它。
 
-以下截图显示了使用[砌体视图](/home-assistant/dashboards/masonry/)布局的完整仪表盘。顶部蓝色菜单栏中的图标每个代表不同的选项卡。每个选项卡包含一个[视图](/home-assistant/dashboards/views/)。
+Home Assistant 自带几个[内置仪表盘](/dashboards/dashboards/#home-assistant-built-in-dashboards)。
+例如 **概览**、**能源** 和 **历史**。
 
-<p class='img'>
-<img src='/home-assistant/images/getting-started/lovelace.png' alt='砌体视图中完整概览仪表盘截图'>
-砌体视图布局中完整概览仪表盘截图。
-</p>
+## 概览仪表盘
 
-以下截图显示了使用[分区视图](/home-assistant/dashboards/sections/)布局的完整仪表盘。
+**概览** 仪表盘是您在初始设置后看到的第一个页面。
+Home Assistant 根据您的 设备 和 区域 构建它，并保持其更新。
 
-<p class='img'>
-    <img src="/home-assistant/images/dashboards/section_view.png" alt="分区视图布局中完整的仪表盘"/>
-    分区视图布局中完整的仪表盘
-</p>
+![概览仪表盘，包含欢迎消息、收藏夹部分、按楼层分组的区域磁贴，以及灯光、气候、安防、媒体播放器、维护和能源的摘要](/images/dashboards/overview-dashboard.png)
 
-### 不同的仪表盘类型
+顶部是您的收藏夹。
+在它们下方，每个区域都有一个磁贴，按 楼层 分组。
+没有区域的设备位于 **设备** 磁贴后面。
+诸如 **灯光** 和 **气候** 之类的摘要会告诉您正在发生什么。
 
-在左侧的侧边栏中，您可以看到不同仪表盘的名称。Home Assistant 开箱即支持[不同的仪表盘类型](/home-assistant/dashboards/dashboards/)。
+要充分利用 **概览** 仪表盘，请[创建您的区域](/docs/organizing/areas/#creating-an-area)并[将您的设备分配到这些区域](/docs/organizing/areas/#assigning-an-area-to-multiple-items)。
 
-- 概览
-- 能源
-- 地图
-- 活动
-- 历史
-- 待办事项列表
+## 更改概览仪表盘
 
-## 初次接触概览仪表盘
+要更改 **概览** 仪表盘，请使用以下任务之一：
 
-**概览**[仪表盘](/home-assistant/dashboards/)是您在[初始设置过程](/home-assistant/getting-started/onboarding)后看到的第一页。
+- [个性化概览仪表盘](/dashboards/dashboards/#personalizing-the-overview-dashboard)
+- [在概览仪表盘上添加、移除和重新排序收藏夹](/dashboards/dashboards/#adding-removing-and-reordering-favorites-on-the-overview-dashboard)
+- [在概览仪表盘上移动卡片](/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard)
+- [从概览仪表盘删除卡片](/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard)
 
-如果您刚刚完成初始设置，您的仪表盘几乎为空。它使用[砌体视图](/home-assistant/dashboards/masonry/)布局，并显示自动检测到的设备卡片。您的仪表盘可能看起来很不同，取决于您家中的设备。
+## 教程：创建厨房仪表盘
 
-<p class='img'>
-<img src='/home-assistant/images/getting-started/onboarding_dashboard_raspi_bluetooth.png' alt='带有蓝牙设备的概览仪表盘截图'>
-带有蓝牙设备的新概览仪表盘截图。
-</p>
+在本教程中，您为厨房创建一个仪表盘。
+它显示时间、天气预报和您的购物清单。
+您将学习两种添加卡片的方式、如何更改卡片以及如何排列卡片。
+在您自己的仪表盘上，由您决定哪些卡片放在哪里。
+**概览** 仪表盘保持原样。
 
-让我们看看检测到的设备以及用于在仪表盘上表示它们的卡片。
+在初始设置期间，Home Assistant 为您设置了购物清单和天气预报。
+您将在本教程中使用它们，因此不需要任何 设备。
 
-- 1 个 Sonos 扬声器：[媒体控制](/home-assistant/dashboards/media-control/)卡片
-- 1 个人（离开）：[实体](/home-assistant/dashboards/entity/)卡片
-- 1 个天气预报：[天气预报](/home-assistant/dashboards/weather-forecast/)卡片
-- 2 个温度传感器：[实体](/home-assistant/dashboards/entity/)卡片
+前提条件：
 
-### Sonos 扬声器
+- 您以管理员身份登录。
 
-如果您有连接到 Wi-Fi 的智能扬声器，例如，它可能会被检测到。
+### 第 1 步：创建仪表盘
 
-### 人员
+1. 从头创建一个新仪表盘，标题为 `Kitchen`。
+   - 有关步骤，请参阅[创建新仪表盘](/dashboards/dashboards/#creating-a-new-dashboard)。
+2. 打开 **厨房** 仪表盘，然后在右上角选择 **编辑仪表盘** [mdi:pencil]。
+   - 结果：该仪表盘有一个分区，名为 **新分区**。
 
-初始设置后，这里显示的第一个人是 Home Assistant 所有者。在名称旁边，它显示该人**离开**。您可以跟踪一个人是否在场，并基于此创建自动化。例如，当每个人都离开家时调低暖气。有关基于在场的自动化更多信息，请从[在场检测](/home-assistant/getting-started/presence-detection/)开始。
+### 第 2 步：添加天气预报
 
-### 天气预报
+天气预报针对您在初始设置期间选择的家庭位置。
+要更改位置，请按照[编辑家庭信息](/docs/configuration/basic/#editing-the-home-information)中的步骤操作。
+预报会自动跟随新位置。
+如果您在初始设置期间没有选择位置，则您还没有天气预报。
+在这种情况下，请先设置您的家庭位置，然后添加 [Met.no](/integrations/met/) 集成。
 
-如果您在初始设置期间提供了位置，天气预报卡片会自动显示。
+1. 在该分区中，选择 **添加卡片** [mdi:plus]。
+2. 在 **按实体** 标签页上，选择您家的天气 实体。
+   - 该实体具有您在初始设置期间为家指定的名称。
+3. 从建议的卡片中，选择 **天气预报 - 每日**。
+   - 结果：天气预报卡片已添加到该分区。
 
-### 温度传感器
+### 第 3 步：添加购物清单
 
-温度传感器显示是因为这里使用的 Home Assistant 设备（树莓派）有内置蓝牙模块。在这个家中，有 2 个蓝牙温度传感器。如果您的 Home Assistant 还没有蓝牙模块，您家中的蓝牙设备不会自动显示。
+1. 选择 **添加卡片** [mdi:plus]，然后在 **按实体** 标签页上，选择 **购物清单**。
+2. 从建议的卡片中，选择 **待办清单**。
+   - 结果：购物清单已添加到天气预报下方。
+3. 要为卡片命名，请选择该卡片，然后输入 **标题**。
+   - 例如，输入 `Groceries`。
+4. 选择 **保存**。
+   - 结果：购物清单显示其新名称。
 
-如果您的 Home Assistant 有其他控制器，例如 [Zigbee](/home-assistant/integrations/zha/) 或 [Z-Wave](/home-assistant/integrations/zwave_js/) 控制器，并且您有 Zigbee 或 Z-Wave 设备，它们可能会被检测并显示在这里。但是，这些设备通常需要先配对。
+### 第 4 步：添加时钟
 
-## 创建新仪表盘
+1. 选择 **添加卡片** [mdi:plus]，然后在 **按卡片** 标签页上，选择 **时钟**。
+   - 结果：时钟卡片的设置打开。
+2. 要显示带指针的时钟，请在 **时钟样式** 下选择 **模拟**。
+3. 在 **时钟大小** 下，选择 **大**。
+4. 要更改卡片的大小，请在 **布局** 标签页上关闭 **使用推荐大小**。
+   - 要尝试不同的大小，请拖动滑块。水平滑块设置宽度，垂直滑块设置高度。
+   - 要让时钟填满分区的宽度，请打开 **全宽**。
+5. 选择 **保存**。
+   - 结果：时钟已添加到购物清单下方。
 
-默认的**概览**仪表盘在您添加新设备时会自动更新。但是，一旦您开始编辑默认仪表盘，它就不再自动更新。因此，我们在这里从添加新仪表盘开始。这让我们保留默认的**概览**仪表盘。
+### 第 5 步：排列卡片
 
-按照[创建新仪表盘](/home-assistant/dashboards/dashboards/#creating-a-new-dashboard)中的步骤操作。
+1. 要首先显示时钟，请将其拖到天气预报上方。
+2. 在右上角，选择 **完成**。
+   - 结果：您的厨房仪表盘显示时间、天气预报和您的购物清单。
 
-## 在新仪表盘中编辑卡片
-
-1. 打开您的新仪表盘，在屏幕右上角选择铅笔按钮。
-2. 通过编辑仪表盘，您将接管此仪表盘的控制权。
-     - 这意味着当新的仪表盘元素可用时，它不再自动更新。
-     - 要继续，在对话框中选择三点菜单，然后选择 **接管控制**。
-     - 阅读并接受后继续。
-     - 您无法让这个特定仪表盘恢复自动更新。但是，您可以创建新的默认仪表盘。
-3. 您的仪表盘可能还没有太多内容。
-   - 如果您家中有智能家居设备，一些可能已经自动连接。
-   - 在此示例中，一些蓝牙温度传感器和 AV 接收器自动连接。
-   - 一些卡片是默认的，例如天气、设置系统的人的卡片和文字转语音服务。
-
-    ![新设备初始设置后的仪表盘](/home-assistant/images/getting-started/onboarding_dashboard_01.png)
-4. 接下来，我们要编辑天气卡片。
-   - 选择天气卡片。
-   - 然后，选择齿轮图标。
-
-   ![天气详情](/home-assistant/images/getting-started/weather_card_details_01.png)
-
-5. 如果您愿意，更改任何单位。
-   - 不要更改 **实体 ID**。
-   - 完成后，选择 **更新**。
-   ![天气详情](/home-assistant/images/getting-started/onboarding_card_settings_01.png)
-
-6. 接下来，我们要为此天气设备添加新卡片。
-   - 再次选择天气卡片，选择三点菜单，然后 **设备信息**。
-   - 在 **传感器** 下，选择 **添加到仪表盘**，然后 **选择不同卡片**。
-   ![仪表盘 - 更改卡片类型](/home-assistant/images/getting-started/onboarding_pick_different_card_01.png)
-
-7. 从列表中，选择 **显示当前天气和预报**。
-8. 选择要在卡片上显示的详细信息。
-    ![仪表盘 - 更改卡片详细信息](/home-assistant/images/getting-started/onboarding_card_settings_02.png)
-    - 选择 **保存**。
-    - 您现在可以看到仪表盘上的预报卡片。
-
-9. 现在让我们删除另一个天气卡片。
-    - 在右上角，选择铅笔。
-    ![仪表盘 - 编辑仪表盘](/home-assistant/images/getting-started/onboarding_edit_dashboard_01.png)
-    - 在卡片上，选择三点菜单并选择 **删除**。
-    ![仪表盘 - 删除卡片](/home-assistant/images/getting-started/onboarding_dashboard_delete_card.png)
-10. 最后，我们要将天气卡片移动到左上角。
-    - 在卡片底部，选择数字或使用减号按钮输入 `1`。
-    - 如果要移动其他卡片，请对其他卡片重复此操作。
-    - 完成后，在右上角选择 **完成**。
-11. 如果要更改任何其他卡片，选择卡片上的 **编辑** 按钮。
-12. 恭喜！您已完成第一个仪表盘自定义。
-13. 当您的仪表盘还小时，这是[将其迁移到分区视图](/home-assistant/dashboards/views/#migrating-a-view-into-a-sections-view)的好时机。
-    - 分区视图提供拖放、自定义列数和宽度以及更多标题选项等功能。
-    - 要了解更多信息，请转到[分区视图](/home-assistant/dashboards/sections/)文档。
-
-## 了解更多关于仪表盘
-
-如果您想了解更多关于仪表盘、视图和卡片的信息，请查看以下主题：
-
-1. 查看[仪表盘介绍](/home-assistant/dashboards/)并了解[仪表盘类型](/home-assistant/dashboards/dashboards)。
-2. 了解更多关于[视图类型](/home-assistant/dashboards/views/)
-3. 学习如何[添加卡片](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)到视图。
+要添加更多卡片并在以后更改它们，请参阅[仪表盘卡片](/dashboards/cards/)。
 
 ## 下一步：集成
 
-要继续本教程，选择下面的按钮了解集成。
+要继续本教程，请选择下面的按钮以了解 集成。
 
-:::info [集成](/home-assistant/getting-started/integration/)
-:::
+<a href="/getting-started/integration/" class="link-card next-step">
+    <div class="material-card text">
+        <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Integrations</p>
+        <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+
+    </div>
+</a>
 
 ## 相关主题
 
-- [仪表盘](/home-assistant/dashboards/)
-- [视图](/home-assistant/dashboards/views/)
-- [向视图添加卡片](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)
+- [仪表盘](/dashboards/)
+- [管理仪表盘](/dashboards/dashboards/)
+- [仪表盘卡片](/dashboards/cards/)
+- [区域](/docs/organizing/areas/)
+- [Meteorologisk institutt (Met.no)](/integrations/met/)
+- [购物清单](/integrations/shopping_list/)
+- [时钟卡片](/dashboards/clock/)

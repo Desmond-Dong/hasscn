@@ -1,20 +1,15 @@
 ---
 title: Pentair ScreenLogic
-description: 'Pentair ScreenLogic 集成允许您通过 Pentair ScreenLogic(https://www.pentair.com/products/residential/pool-spa-equipment/pool-automation/screenlogic2interfaceforint。'
-ha_release: '2021.4'
+ha_release: 2021.4
+ha_domain: screenlogic
+ha_integration_type: hub
 ha_category:
-  - Binary sensor
-  - Climate
-  - Hub
-  - Sensor
-  - Switch
+  - Pools & spas
 ha_iot_class: Local Push
 ha_config_flow: true
-ha_dhcp: true
 ha_codeowners:
-  - '@dieselrabbit'
-  - '@bdraco'
-ha_domain: screenlogic
+  - @dieselrabbit
+  - @bdraco
 ha_platforms:
   - binary_sensor
   - climate
@@ -23,76 +18,36 @@ ha_platforms:
   - number
   - sensor
   - switch
-ha_integration_type: hub
+description: 有关如何在 Home Assistant 中集成 ScreenLogic 网关的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Pentair ScreenLogic
 
-**Pentair ScreenLogic** 集成允许您通过 [Pentair ScreenLogic](https://www.pentair.com/products/residential/pool-spa-equipment/pool-automation/screenlogic2_interfaceforintellitouchandeasytouchautomationsystems.html) 网关，将 Pentair IntelliTouch 或 EasyTouch 泳池控制器接入 Home Assistant。
+**Pentair ScreenLogic** 集成 允许您通过 [Pentair ScreenLogic](https://www.pentair.com/products/residential/pool-spa-equipment/pool-automation/screenlogic2_interfaceforintellitouchandeasytouchautomationsystems.html) 网关，将您的 Pentair IntelliTouch 或 EasyTouch 泳池控制器集成到 Home Assistant 中。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Pentair ScreenLogic hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 选项
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=screenlogic)
 
-ScreenLogic 选项可通过 **Settings** > **Devices & services** > **Pentair ScreenLogic** > **Options** 进行设置。
+<details>
+<summary>手动配置步骤</summary>
 
-- **Seconds between scans** - 每次轮询 ScreenLogic 网关之间的秒数。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## 操作
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-### `screenlogic.set_color_mode`
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=screenlogic) 按钮。
 
-设置所有已连接彩灯的运行模式。
+- 搜索 **Pentair ScreenLogic** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------- |
-| `config_entry`         | 否       | 要设置颜色模式的 ScreenLogic 实例的集成 `entry_id`。 |
-| `color_mode`           | 否       | 要设置的颜色模式。有效值见下表。 |
+</details>
 
-### `screenlogic.start_super_chlorination`
+## 动作列表
 
-开始强力加氯；如果未指定时长，则默认运行 24 小时。
-
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `config_entry`         | 否       | 要开始强力加氯的 ScreenLogic 实例的集成 `entry_id`。 |
-| `runtime`              | 是       | 强力加氯持续的小时数。默认为 24 小时。 |
-
-### `screenlogic.stop_super_chlorination`
-
-停止强力加氯。
-
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| `config_entry`         | 否       | 要停止强力加氯的 ScreenLogic 实例的集成 `entry_id`。 |
-
-## 参考
-
-### 颜色模式
-
-| color_mode   | Name         | Description                                                                                               |
-| ------------ | ------------ | --------------------------------------------------------------------------------------------------------- |
-| `all_off`    | All Off      | Turns all light circuits off.                                                                             |
-| `all_on`     | All On       | Turns all light circuits on to their last mode.                                                           |
-| `color_set`  | Color Set    | Sets light circuits to their pre-set colors as set in the pool controller.                                |
-| `color_sync` | Color Sync   | Synchronize all IntelliBrite, SAm, SAL, or FIBERworks color changing lights and synchronize their colors. |
-| `color_swim` | Color Swim   | Cycles through white, magenta, blue and green colors. (Emulates Pentair SAm color changing light.)        |
-| `party`      | Party        | Rapid color changing building the energy and excitement.                                                  |
-| `romance`    | Romance      | Slow color transitions creating a mesmerizing and calming effect.                                         |
-| `caribbean`  | Caribbean    | Transitions between a variety of blues and greens.                                                        |
-| `american`   | American     | Patriotic red, white and blue transition.                                                                 |
-| `sunset`     | Sunset       | Dramatic transitions of orange, red and magenta tones.                                                    |
-| `royal`      | Royal        | Richer, deeper, color tones.                                                                              |
-| `save`       | Save Color   | Save the exact colors that are being displayed.                                                           |
-| `recall`     | Recall Color | Recall the saved colors.                                                                                  |
-| `blue`       | Blue         | Fixed color: Blue                                                                                         |
-| `green`      | Green        | Fixed color: Green                                                                                        |
-| `red`        | Red          | Fixed color: Red                                                                                          |
-| `white`      | White        | Fixed color: White                                                                                        |
-| `magenta`    | Magenta      | Fixed color: Magenta                                                                                      |
-| `thumper`    | Thumper      | Toggles the solenoid thumper on MagicStream laminars.                                                     |
-| `next_mode`  | Next Mode    | Cycle to the next color mode.                                                                             |
-| `reset`      | Reset        | Reset light modes.                                                                                        |
-| `hold`       | Hold         | Hold light transitions.                                                                                   |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

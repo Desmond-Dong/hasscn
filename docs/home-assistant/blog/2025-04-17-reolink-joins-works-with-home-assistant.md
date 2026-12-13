@@ -1,59 +1,46 @@
 ---
-title: Reolink 加入 Works with Home Assistant
-description: '<img src=''/home-assistant/images/blog/2025-04-reolink/art.jpg'' style=''border: 0;box-shadow: none;'' alt="Reolink + Works with Home Assistant"。'
+title: Reolink 加入 Works with Home Assistant 计划
+description: 提供该计划首批认证的摄像头和门铃。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Reolink 加入 Works with Home Assistant
+
+# Reolink 加入 Works with Home Assistant 计划
 
 <img src='/home-assistant/images/blog/2025-04-reolink/art.jpg' style='border: 0;box-shadow: none;' alt="Reolink + Works with Home Assistant" style='border: 0;box-shadow: none;'>
 
-我们很高兴宣布，[Reolink](https://reolink.com/) 已成为 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划的最新合作伙伴。
+我们很高兴地宣布，[Reolink](https://reolink.com/) 是最新加入 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划的合作伙伴。
 
-就在不久前，我们刚刚迎来了[窗帘类产品加入计划](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/)，现在 Reolink 又带来了首批通过认证的摄像头和门铃。Reolink 为多款设备完成了认证，涵盖电池供电和有线方案，也包括支持 PoE（以太网供电）和 Wi-Fi 连接的设备。
+就在不久前，我们迎来了[加入该计划的窗帘](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/)，而现在 Reolink 带来了首批通过认证的摄像头和门铃。Reolink 认证了种类繁多的设备，包括电池供电和有线供电的产品，以及支持以太网供电（PoE）和 Wi-Fi 连接的设备。
 
-在 Home Assistant 社区中，只要有人询问摄像头推荐，Reolink 往往总是榜上有名。这种口碑绝非偶然，因为他们重视本地控制，不要求通过云端才能使用高级功能，并且只要有可能就支持开放协议。<!--more-->
+当 Home Assistant 社区中有人寻求摄像头推荐时，Reolink 往往名列前茅。这一良好口碑实至名归，因为他们优先考虑本地控制，其高级功能不依赖云连接，并尽可能支持开放协议。<!--more-->
 
-## 看法一致
+## 志同道合
 
-Reolink 成立于 2009 年，多年来一直在打造适用于各种场景的视频安防方案——无论你需要的是一套“怪兽级”的 10 摄像头 PoE 系统，还是只想要几台 Wi-Fi 摄像头。他们在实现这一点的同时，也始终与 Open Home 的隐私、选择权和可持续性价值保持高度一致。
+Reolink 成立于 2009 年，多年来一直为几乎各种场景构建视频安防解决方案——无论你需要一套多达 10 个摄像头的强大 PoE 系统，还是仅仅几个 Wi-Fi 摄像头。在此过程中，他们始终紧密契合开放家庭（Open Home）的隐私、选择和可持续发展的价值观。
 
-首先，他们在隐私保护方面提供了很棒的选择，尤其优先支持本地存储视频，把云存储作为可选附加项。文件也不会被锁死——有线摄像头支持多种流媒体协议，而电池型号则可以把视频片段发送到 FTP 服务器——这让用户拥有更多选择与控制权。
+首先，他们提供了出色的隐私保护选项，特别优先支持本地存储视频，而云存储仅作为可选的附加项。文件不会被锁定——有线摄像头支持多种流媒体协议，电池型号则可以将片段发送到 FTP 服务器——为用户提供了更好的选择和控制权。
 
-当其他品牌把运动检测等功能锁在订阅之后时，Reolink 设备即使在完全离线状态下也能正常工作——所有宣传中的功能现在能用、未来也还能用。凭借对流媒体协议的支持和完全本地使用能力，这些摄像头能稳定服役多年，这对地球来说也是一件好事 💚。
+当其他品牌将移动侦测等功能锁定在订阅服务之后时，Reolink 设备可以完全在本地工作——即使没有互联网接入，所有宣传的功能现在和将来都能正常使用。凭借对流媒体协议和完全本地化使用的支持，这些摄像头可以持续使用多年，这对地球来说是一件好事 💚。
 
-一个尊重 Open Home 价值观、同时还支持各种最新功能的安防摄像头品牌，真的很难得——比如高于 4K 的分辨率、长续航、电源与网络一线通的 PoE、太阳能供电、彩色夜视，以及高级动作与目标检测功能。
+令人惊叹的是，竟然有一个安防摄像头品牌在尊重开放家庭价值观的同时，还支持所有最新功能——例如超过 4K 的分辨率、超长电池续航、PoE、太阳能供电、彩色夜视，以及先进的移动和物体侦测。
 
-## 完美成像的集成
+## 完美融合的集成
 
-这些摄像头之所以经常被推荐，另一个原因是它们拥有白金级的 [Reolink 集成](/home-assistant/integrations/reolink/)。这意味着自动设备发现、顺畅设置、固件更新和详细文档等用户友好功能都能得到保障。更关键的是，[白金级集成](/home-assistant/docs/quality_scale/#-platinum) 代表其代码质量极高、实现高效，这会提升整个系统的稳定性和可靠性。
+这些摄像头之所以被频繁推荐，另一个原因是其白金级品质的 [Reolink 集成](/home-assistant/integrations/reolink/)。这确保了诸如自动设备发现、流畅的设置流程、固件更新和详尽文档等用户友好的功能。至关重要的是，[白金级集成](/home-assistant/docs/quality_scale/#-platinum)包含极其高效且编写良好的代码，从而提升整个系统的稳定性和可靠性。
 
-所有获得 Works with Home Assistant 认证的设备都搭配高质量集成，而这次特别之处在于，这套集成是由 Home Assistant 社区打造出来的。非常感谢 Reolink 团队和 [@StarkillerOG](https://github.com/starKillerOG) 的努力，正是他们让这个集成在去年年底达到了白金级水平。
+所有通过 Works with Home Assistant 认证的设备都具备顶级品质的集成，但这个集成的特别之处在于它是由 Home Assistant 社区构建的。非常感谢 Reolink 团队和 [@StarkillerOG](https://github.com/starKillerOG) 的努力，使其在去年年底达到了白金级水平。
 
-Reolink 也是我们这个活跃且投入度极高的社区的忠实支持者，而加入 Works with Home Assistant，也是在继续保持与社区的紧密联系。
+Reolink 是我们活跃且热情参与的社区的忠实拥趸，加入 Works with Home Assistant 正是为了延续与社区的紧密联系。
 
 <div class="alert">
-    <p>"Reolink 很高兴加入 Home Assistant 生态系统，为用户带来更智能、更一体化的安防解决方案。与 Home Assistant 合作，让我们能够与一个以社区为核心的平台保持一致，而这个平台同样重视创新和可及性。"</p>
-<em style="text-align: right; display: block;">- Fabrice Klohoun，Reolink 市场传播总监</em>
+    <p>"Reolink 非常高兴加入 Home Assistant 的生态系统，为用户提供更智能、更一体化的安防解决方案。与 Home Assistant 合作，让我们能够与一个社区驱动的平台携手同行，该平台与我们一样致力于创新和易用性。"</p>
+<em style="text-align: right; display: block;">——Reolink 市场传播总监 Fabrice Klohoun</em>
 </div>
 
 ## 设备
-<p class='img'><video src="/home-assistant/images/blog/2025-04-reolink/argus-track.webm" autoplay muted loop playsinline>Your browser does not support the video tag.</video>🤖 安防从未显得如此友好……而且如此私密。</p>
+<p class='img'><video src="/home-assistant/images/blog/2025-04-reolink/argus-track.webm" autoplay muted loop playsinline>您的浏览器不支持 video 标签。</video>🤖 安防从未如此友好……且如此注重隐私。</p>
 
-如果你还不知道，Works with Home Assistant 与其他认证计划不同，它会在内部进行严格测试，确保产品开箱即可与 Home Assistant 无缝配合。加入该计划的公司还承诺提供长期支持和固件更新，并在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，而 [Home Assistant Cloud](/home-assistant/cloud/) 订阅者的支持正为这项工作提供资金。Reolink 已认证以下设备：
+你可能还不知道，Works with Home Assistant 与其他认证计划的不同之处在于，产品会经过严格的内部测试，以确保开箱即用、无缝运行。加入该计划的公司还承诺提供长期支持和固件更新，并在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。Reolink 已认证以下设备：
 
-**视频门铃**
-- [Reolink Video Doorbell (WiFi)](https://reolink.com/product/reolink-video-doorbell-WiFi/)
-- [Reolink Video Doorbell (Battery)](https://reolink.com/product/reolink-doorbell-battery/)
+## 监控之外
 
-**摄像头**
-- [Reolink Argus Track](https://reolink.com/product/argus-track/)
-- [Reolink Duo 3 PoE](https://reolink.com/product/reolink-duo-3-poe/)
-- [Reolink TrackMix PoE](https://reolink.com/product/reolink-trackmix-poe/)
-- [Reolink RLC-823S2](https://reolink.com/product/rlc-823s2/)
-- [Reolink RLC-1224A](https://reolink.com/gb/product/rlc-1224a/)
-
-**其他**
-- [Reolink Home Hub](https://reolink.com/product/reolink-home-hub/)
-
-## 闭路收尾
-
-如果你有留意，Works with Home Assistant 今年其实已经开了一个很大的好头（Reolink、[Apollo 自动化](/home-assistant/blog/2025/02/27/apollo-joins-wwha/) 和 [Motionblinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/)），而这一切都离不开你的支持。这股势头才刚刚开始，接下来我们还会带来更多公告！如果你错过了上周末的 State of the Open Home，其中还有许多关于 Works with Home Assistant 的更新，可以[在这里查看](/home-assistant/blog/2025/04/16/状态-of-the-open-home-recap/#works-with-home-assistant)！
+你可能已经注意到，Works with Home Assistant 在今年伊始就取得了丰硕成果（Reolink、[Apollo Automations](/home-assistant/blog/2025/02/27/apollo-joins-wwha/) 和 [Motionblinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/)），这要归功于你的支持。这股势头才刚刚开始，我们还有更多公告即将发布！如果你错过了，我们上周末的 State of the Open Home 活动中还有许多关于 Works with Home Assistant 的其他更新。请[点击此处观看](/home-assistant/blog/2025/04/16/state-of-the-open-home-recap/#works-with-home-assistant)！

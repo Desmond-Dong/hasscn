@@ -1,28 +1,23 @@
 ---
 title: MQTT Eventstream
-description: 'MQTT Eventstream 集成可通过 MQTT 连接两个 Home Assistant 实例。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Other
 ha_release: 0.11
-ha_iot_class: Local Polling
 ha_domain: mqtt_eventstream
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - DIY & makers
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+description: 在 Home Assistant 中设置 MQTT Eventstream 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# MQTT Eventstream
 
-**MQTT Eventstream** 集成可通过 MQTT 连接两个 Home Assistant 实例。
+**MQTT Eventstream** 集成 通过 MQTT 连接两个 Home Assistant 实例。
 
 ## 配置
 
-要将 MQTT Eventstream 集成到 Home Assistant 中，请将以下内容添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将 MQTT Eventstream 集成到 Home Assistant 中，请将以下部分添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Example configuration.yaml entry
@@ -37,7 +32,7 @@ publish_topic:
   required: false
   type: string
 subscribe_topic:
-  description: 用于接收远程服务器事件的主题。
+  description: 用于从远程服务器接收事件的主题。
   required: false
   type: string
 ignore_event:
@@ -46,9 +41,9 @@ ignore_event:
   type: list
 ```
 
-## 多实例
+## 多个实例
 
-来自多个实例的事件可以通过父实例订阅通配符主题的方式，汇总到单个父实例中。
+通过在父实例上订阅通配符主题，可以将来自多个实例的事件聚合到一个父实例中。
 
 ```yaml
 # Example parent instance configuration.yaml entry
@@ -60,7 +55,7 @@ mqtt_eventstream:
     - state_changed
 ```
 
-在多实例设置中，每个子实例都应发布到各自的主题。
+在多实例设置中，每个子实例都会发布到自己的主题。
 
 ```yaml
 # Example child instance configuration.yaml entry

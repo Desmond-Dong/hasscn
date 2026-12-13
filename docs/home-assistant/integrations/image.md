@@ -1,63 +1,37 @@
 ---
 title: Image
-description: 'Image 集成允许其他集成显示静态图像。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Image
 ha_release: 2023.7
-ha_quality_scale: internal
 ha_domain: image
-ha_codeowners:
-  - '@home-assistant/core'
 ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 关于如何在 Home Assistant 中集成图像的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Image
 
-**Image** 集成允许其他集成显示静态图像。
+**Image** 集成 集成允许其他集成显示静态图像。
 
-:::note Building block integration
-This image is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this image building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the image building block offers.
+:::note
+**构建块集成**
+
+此 image 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 image 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 image 构建块所提供的功能。
 :::
 
-## 图像实体的状态
+## 图像状态
 
-图像实体的状态是一个时间戳，用于显示图像上次更改的日期和时间。
+图像实体（entity）的 状态 是一个时间戳，显示图像上次更改的日期和时间，例如 `2026-01-01T12:00:00.123456+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示它。
 
-此外，实体还可以具有以下状态：
+此外，该实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-- **Unavailable**: The entity is currently unavailable.
-- **Unknown**: The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-### 操作
+## 动作列表
 
-加载后，`image` 平台会公开可调用的服务，以执行各种操作。
-
-可用服务：`snapshot`。
-
-#### `snapshot` 操作
-
-从图像中抓取快照。
-
-| Data attribute | Optional | Description                                                                    |
-| -------------- | -------- | ------------------------------------------------------------------------------ |
-| `entity_id`    | no       | 要抓取快照的实体名称，例如 `image.my_image`。                                  |
-| `filename`     | no       | 快照文件名                                                                     |
-
-`filename` 的路径部分必须在您的 `configuration.yaml` 文件 [`homeassistant:`](/home-assistant/docs/configuration/basic/) 部分的 `allowlist_external_dirs` 中列出。
-
-例如，以下自动化操作会从 "yourimage" 抓取快照，并以带时间戳的文件名保存到 `/tmp`。
-
-
-```yaml
-actions:
-  - variables:
-      entity_id: image.yourimage  # Store the camera entity_id in a variable for reuse
-  - action: image.snapshot
-    target:
-      entity_id: '{{ entity_id }}'
-    data:
-      filename: '/tmp/{{ entity_id }}_{{ now().strftime("%Y%m%d-%H%M%S") }}.jpg'
-```
-
-
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

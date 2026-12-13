@@ -1,25 +1,26 @@
 ---
-title: Home Assistant 行为准则 2.0
-description: '2017 年 1 月 21 日，Home Assistant 宣布(/home-assistant/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。我们希望通过这篇博客告知你：我们正在更新行为准则。'
+title: Home Assistant Code of Conduct 2.0
+description: Home Assistant 行为准则已更新，从现在到未来持续守护我们的社区。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant 行为准则 2.0
 
-2017 年 1 月 21 日，Home Assistant [宣布](/home-assistant/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。我们希望通过这篇博客告知你：我们正在更新行为准则。
+# Home Assistant Code of Conduct 2.0
+
+2017年1月21日，Home Assistant [宣布](/home-assistant/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
 
 ## 为什么需要行为准则？
 
-我们不断壮大的社区由来自世界各地的人组成。我们希望确保每个人都能在社区中获得无骚扰的体验，不受年龄、体型、可见或不可见残障、族裔、性特征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、外貌、种族、宗教或性身份与性取向的影响。
+我们不断壮大的社区由来自世界各地的人们组成，我们希望确保我们的社区对每个人来说都是不受骚扰的体验，无论年龄、体型、显性或隐性残疾、种族、性别特征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、个人外貌、种族、宗教，或性取向与性别认同如何。
 
-行为准则说明了社区中哪些行为不可接受、我们将如何处理违规行为，以及你可以如何报告事件。
+行为准则描述了在我们的社区中哪些行为被视为不可接受、我们将如何处理违规行为，以及如何举报事件。
 
-这能让我们的社区保持开放、友好、多元、包容和健康。
+这使我们的社区保持开放、友好、多元、包容和健康。
 
-## 具体更新了什么？
+## 更新了哪些内容？
 
-我们的行为准则基于 [Contributor Covenant](https://www.contributor-covenant.org/) 制定。该准则已被全球超过 20 万个开源项目采用。现在它已更新到 2.0 版本，Home Assistant 也将同步采用该版本。
+我们的行为准则改编自 [Contributor Covenant](https://www.contributor-covenant.org/)，全球已有超过 200,000 个开源项目采用了它。他们已将其更新至 2.0 版本，Home Assistant 现在也将跟进。
 
-总体来说，与[我们原有版本](https://github.com/home-assistant/home-assistant.io/pull/13588/files)相比，变化并不大，主要是措辞优化。最重要的变化是新增了执行指南，这将帮助 Home Assistant 的成员、贡献者、版主、管理员和维护者更一致地执行准则。
+总体而言，[与我们已有的内容相比](https://github.com/home-assistant/home-assistant.io/pull/13588/files)变化不大，主要是措辞得到了改进。最主要的改动是新增了执行指南，这有助于 Home Assistant 的成员、贡献者、版主、管理员和维护者了解如何执行这些规定。
 
-从现在开始，这份更新后的行为准则将适用于 Home Assistant 组织下的所有项目、社交渠道和社区沟通渠道。
+今后，这份更新后的行为准则将适用于 Home Assistant 组织的所有项目、社交渠道和社区交流渠道。
 
-[阅读我们的行为准则](/home-assistant/code_of_conduct/)
+[阅读我们的行为准则](https://www.home-assistant.io/code_of_conduct/)

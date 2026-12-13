@@ -1,25 +1,24 @@
 ---
 title: Mailgun
-description: '要接收来自 Mailgun 的 webhook，您的 Home Assistant 实例必须能从公网访问，并且需要正确配置(/home-assistant/integrations/homeassistant/allowlistexternalurls)外部 URL。'
-ha_category:
-  - Notifications
-ha_iot_class: Cloud Push
 ha_release: 0.38
-ha_config_flow: true
 ha_domain: mailgun
+ha_integration_type: service
+ha_category:
+  - Email, SMS & calls
+ha_iot_class: Cloud Push
+ha_config_flow: true
 ha_platforms:
   - notify
-ha_integration_type: service
+description: 有关如何将 Mailgun 邮件通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Mailgun
 
-要接收来自 Mailgun 的 webhook，您的 Home Assistant 实例必须能从公网访问，并且需要正确[配置](/home-assistant/integrations/homeassistant/#allowlist_external_urls)外部 URL。
+要能够接收来自 Mailgun 的 webhook，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/home-assistant/integrations/homeassistant/#allowlist_external_urls)外部 URL。
 
-要进行设置，请前往配置页面中的集成页面，找到 Mailgun，点击“配置”，然后按照屏幕上的说明完成配置。
+要进行设置，请进入配置界面中的集成页面并找到 Mailgun。点击配置。按照屏幕上的说明配置 Mailgun。
 
-您将获得一个如下格式的 URL：`https://<home-assistant-domain>/api/webhook/9940e99a26fae4dcf6fe0a478124b6b58b578ea4c55c9a584beb1c9f5057bb91`。要接收来自 Mailgun 的 webhook，您需要在 Mailgun 控制面板的 Webhooks 标签页中，将该 URL 作为回调 URL 提供给 Mailgun。
+您将获得以下格式的 URL：`https://<home-assistant-domain>/api/webhook/9940e99a26fae4dcf6fe0a478124b6b58b578ea4c55c9a584beb1c9f5057bb91`。要接收来自 Mailgun 的 webhook，您需要在 Mailgun 控制面板的 Webhooks 选项卡中将该 URL 提供为回调 URL。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
 - [通知](#notifications)。
 
@@ -34,23 +33,23 @@ mailgun:
 
 ```yaml
 domain:
-  description: 发送邮件时使用的域名。必须是您设置的第一个自定义域名。
+  description: 发送邮件时使用的域名。需要是您设置的第一个自定义域名。
   required: true
   type: string
 api_key:
-  description: 您在 Mailgun 账户中生成的 API 令牌。
+  description: 这是在您的 Mailgun 账户中生成的 API 令牌。
   required: true
   type: string
 sandbox:
-  description: "（**已弃用**）是否对发出邮件使用沙盒域名。由于 `domain` 项是必需的，因此应直接将其设置为沙盒域名，所以此选项不再需要。"
+  description: "（**已弃用**）是否使用沙箱域名发送外发邮件。由于 `domain` 项是必填的，应将其设置为沙箱域名，因此不需要此项。"
   required: false
   default: false
   type: boolean
 ```
 
-来自 Mailgun 的事件会在 Home Assistant 中以 `mailgun_message_received` 事件的形式触发。[Mailgun 定义的数据](https://documentation.mailgun.com/en/latest/api-events.html#event-structure)会作为事件数据提供。您可以使用此事件触发自动化。
+来自 Mailgun 的事件将作为事件在 Home Assistant 中可用，并以 `mailgun_message_received` 触发。[Mailgun 指定的数据](https://documentation.mailgun.com/en/latest/api-events.html#event-structure)将作为事件数据提供。您可以使用此事件来触发自动化。
 
-然后，您可以通过以下自动化使用这些信息：
+然后，您可以通过以下自动化来使用该信息：
 
 ```yaml
 automation:
@@ -67,7 +66,7 @@ automation:
 
 ## 通知
 
-Mailgun 通知操作允许您通过 Mailgun 的 REST API 发送电子邮件。它要求先完成 [Mailgun 组件](#configuration) 的设置。
+Mailgun 通知动作允许您通过 Mailgun 的 REST API 发送电子邮件。它需要先设置 [Mailgun 组件](#configuration)。
 
 ### 通知配置
 
@@ -81,7 +80,7 @@ notify:
 
 ```yaml
 name:
-  description: "可选参数 `name` 允许创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 操作。"
+  description: "可选参数 name 允许创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   type: string
   default: notify
@@ -92,13 +91,13 @@ recipient:
 sender:
   description: 发件人的电子邮件地址。
   required: false
-  default: "`hass@DOMAIN`, where `DOMAIN` is the outgoing mail domain, as defined by the `domain` configuration entry."
+  default: "`hass@DOMAIN`，其中 `DOMAIN` 是外发邮件域名，由 `domain` 配置项定义。"
   type: string
 ```
 
 ### 自动化示例
 
-以下自动化会在某个事件发生时发送一封带有两个附件的电子邮件。
+以下自动化通过发送一封带有两个附件的电子邮件来响应事件。
 
 ```yaml
 # Example automation using Mailgun notifications

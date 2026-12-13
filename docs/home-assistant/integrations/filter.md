@@ -1,74 +1,76 @@
 ---
 title: Filter
-description: '过滤器集成使传感器能够处理其他实体的状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Helper
-  - Sensor
-  - Utility
 ha_release: 0.65
-ha_iot_class: Local Push
-ha_quality_scale: internal
-ha_codeowners:
-  - '@dgomes'
 ha_domain: filter
-ha_config_flow: true
-ha_platforms:
-  - sensor
-ha_integration_type: helper
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_integration_type: helper
+ha_category:
+  - Calculate a value
+ha_iot_class: Local Push
+ha_quality_scale: internal
+ha_config_flow: true
+ha_codeowners:
+  - @dgomes
+ha_platforms:
+  - sensor
+description: 将数据过滤器传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Filter
 
-**过滤器**集成使传感器能够处理其他实体的状态。
+**Filter**（过滤器）集成 集成提供了能够处理其他实体状态的传感器。
 
-`filter` 将信号处理算法应用于传感器、先前和当前状态，并根据所选算法生成 `new state`。下图描绘了原始传感器和使用 [History Graph](/home-assistant/dashboards/history-graph/) 集成的同一传感器的滤光片传感器。
+`filter` 会对传感器的前一个状态和当前状态应用信号处理算法，并根据所选算法生成一个 `new state`（新状态）。下图展示了原始传感器以及使用 [历史图表](/home-assistant/dashboards/history-graph/) 集成创建的该传感器的过滤器传感器。
 
 <p class='img'>
-<img src='/home-assistant/images/screenshots/filter-sensor.png' />
+  <img src='/home-assistant/images/screenshots/filter-sensor.png' />
 </p>
 
+## 配置
 
-:::注意配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Filter helper 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=filter)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在屏幕顶部，选择标签页：[![Open **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)。
+- 在右下角，选择
+  [![Open Create helper in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=filter) 按钮。
+
+- 搜索 **Filter** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::note
-UI配置仅支持设置一个过滤器。对于需要多个过滤器的更高级配置，请使用 YAML 配置选项来配置您的过滤器传感器。
-
+UI 配置仅支持设置一个过滤器。对于需要多个过滤器的更高级配置，请使用 YAML 配置选项来配置您的过滤器传感器。
 :::
-有关这些配置选项的更多信息可以在 [YAML configuration](#yaml-configuration) 下找到
 
-```yaml
-姓名：
-描述：传感器应具有的名称。
-实体：
-描述：提供输入的实体。仅支持 `sensor` 实体。
-筛选：
-描述：用于过滤数据的算法。可用的过滤器有“低通”、“异常值”、“范围”、“节流”、“时间节流”和“移动平均值（基于时间）”。
-精确：
-描述：定义过滤状态的精度。
-窗户尺寸：
-描述：先前状态的窗口大小。基于时间的过滤器需要一个时间段，而其他过滤器需要一个整数。
-时间常数：
-描述：与状态影响输出所需的时间量大致相关。
-半径：
-描述：从先前状态的中值开始的带半径。
-类型：
-描述：定义简单移动平均线的类型。
-下限：
-描述：过滤器范围的下限。
-上限：
-描述：过滤器范围的上限。
-```
+有关这些配置选项的更多信息，请参阅 [YAML 配置](#yaml-configuration)
+
+- **`Name`**：传感器应具有的名称。
+- **`Entity`**：提供输入的实体。仅支持 `sensor` 实体。
+- **`Filter`**：用于过滤数据的算法。可用的过滤器有 "Lowpass"、"Outlier"、"Range"、"Throttle"、"Time throttle" 和 "Moving Average (Time based)"。
+- **`Precision`**：定义过滤后状态的精度。
+- **`Window size`**：之前状态窗口的大小。基于时间的过滤器需要时间段，而其他过滤器需要整数。
+- **`Time constant`**：大致对应于一个状态影响输出所需的时间量。
+- **`Radius`**：与之前状态中位数的距离半径。
+- **`Type`**：定义简单移动平均的类型。
+- **`Lower bound`**：过滤范围的下限。
+- **`Upper bound`**：过滤范围的上限。
 
 ## YAML 配置
 
-要在安装中启用过滤器传感器，请将以下内容添加到“`configuration.yaml`”文件中。
-：：：提示
-更改配置后需要重启Home Assistant。
-:::
+要在您的安装中启用过滤器传感器，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Example configuration.yaml entry
@@ -97,78 +99,78 @@ sensor:
         precision: 2
 ```
 
-过滤器可以链接并根据配置文件中存在的顺序应用。
+过滤器可以串联使用，并按照配置文件中出现的顺序依次应用。
 
 ```yaml
-实体_id：
-描述：要过滤的传感器的实体ID。
-必填：真实
-类型：字符串
-姓名：
-描述：在前端使用的名称。
-必填：假
-类型：字符串
-唯一ID：
-描述：唯一标识过滤器传感器的ID。将其设置为唯一值以允许通过 UI 进行自定义。
-必填：假
-类型：字符串
-过滤器：
-描述：要使用的过滤器。
-必填：真实
-类型：列表
-键：
-筛选：
-描述：用于过滤数据的算法。可用的过滤器有 `lowpass`、`outlier`、`range`、`throttle`、`time_throttle` 和 `time_simple_moving_average`。
-必填：真实
-类型：字符串
-精确：
-描述：通过 round() 的参数定义过滤状态的精度。
-必填：假
-类型：整数
-默认值：2
-窗口大小：
-描述：先前状态的窗口大小。基于时间的过滤器（例如 `time_simple_moving_average`）将需要一个时间段（时间大小），而其他过滤器（例如 `outlier`）将需要一个整数（状态数量大小）。时间段采用 _hh:mm_ 格式，并且必须加引号。
-必填：假
-类型：[整数，时间]
-默认值：1
-时间常数：
-description: See [_lowpass_](#low-pass) filter.与状态影响输出所需的时间量大致相关。
-必填：假
-类型：整数
-默认值：10
-半径：
-描述：参见 [_outlier_](#outlier) 过滤器。来自先前状态中值的带半径。
-必填：假
-类型： 浮动
-默认值：2.0
-类型：
-描述：参见 [_time_simple_moving_average_](#time-simple-moving-average) 过滤器。定义简单移动平均线的类型。
-必填：假
-类型：字符串
-默认值：最后一个
-下限：
-描述：参见 [_range_](#range) 过滤器。过滤器范围的下限。
-必填：假
-类型： 浮动
-默认值：负无穷大
-上限：
-描述：参见 [_range_](#range) 过滤器。过滤器范围的上限。
-必填：假
-类型： 浮动
-默认值：正无穷大
+entity_id:
+  description: 要过滤的传感器的实体 ID。
+  required: true
+  type: string
+name:
+  description: 在前端中使用的名称。
+  required: false
+  type: string
+unique_id:
+  description: 唯一标识过滤器传感器的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
+  required: false
+  type: string
+filters:
+  description: 要使用的过滤器。
+  required: true
+  type: list
+  keys:
+    filter:
+      description: 用于过滤数据的算法。可用的过滤器有 `lowpass`、`outlier`、`range`、`throttle`、`time_throttle` 和 `time_simple_moving_average`。
+      required: true
+      type: string
+    precision:
+      description: 通过 round() 的参数定义过滤后状态的精度。
+      required: false
+      type: integer
+      default: 2
+    window_size:
+      description: 之前状态窗口的大小。基于时间的过滤器（如 `time_simple_moving_average`）需要时间段（以时间表示的大小），而其他过滤器（如 `outlier`）需要整数（以状态数量表示的大小）。时间段采用 _hh:mm_ 格式，且必须加引号。
+      required: false
+      type: [integer, time]
+      default: 1
+    time_constant:
+      description: 参见 [_lowpass_](#low-pass) 过滤器。大致对应于一个状态影响输出所需的时间量。
+      required: false
+      type: integer
+      default: 10
+    radius:
+      description: 参见 [_outlier_](#outlier) 过滤器。与之前状态中位数的距离半径。
+      required: false
+      type: float
+      default: 2.0
+    type:
+      description: 参见 [_time_simple_moving_average_](#time-simple-moving-average) 过滤器。定义简单移动平均的类型。
+      required: false
+      type: string
+      default: last
+    lower_bound:
+      description: 参见 [_range_](#range) 过滤器。过滤范围的下限。
+      required: false
+      type: float
+      default: negative infinity
+    upper_bound:
+      description: 参见 [_range_](#range) 过滤器。过滤范围的上限。
+      required: false
+      type: float
+      default: positive infinity
 ```
 
 :::warning
-当配置不是时间且值大于默认值 `1` 的 `window_size` 时，数据库必须在 Home Assistant 启动期间检查该实体的几乎每个存储状态。如果您修改了 [Recorder `purge_keep_days`](/home-assistant/integrations/recorder/#purge_keep_days) 值或在数据库中存储了筛选实体的许多状态，这可能会导致您的 Home Assistant 实例在启动期间响应不佳。
-
+当配置的 `window_size` 不是时间且其值大于默认值 `1` 时，数据库在 Home Assistant 启动期间必须检查该实体几乎每一个已存储的状态。如果您修改了 [Recorder 的 `purge_keep_days`](/home-assistant/integrations/recorder/#purge_keep_days) 值，或者数据库中为被过滤的实体存储了大量状态，这可能会导致您的 Home Assistant 实例在启动期间响应缓慢。
 :::
+
 ## 过滤器
 
-### 低通
+### 低通（Low-pass）
 
-低通滤波器 (`lowpass`) 是信号处理中最常见的滤波器之一，因为它通过缩短峰值和谷值来平滑数据。
+低通过滤器（`lowpass`）是信号处理中最常见的过滤器之一，它通过削减峰值和谷值来平滑数据。
 
-附带的低通滤波器非常基本，基于 [exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing)，其中先前的数据点用新的数据点进行加权。
+内置的低通过滤器非常基础，基于 [指数平滑](https://en.wikipedia.org/wiki/Exponential_smoothing)，其中前一个数据点会与新数据点进行加权。
 
 ```python
 B = 1.0 / time_constant
@@ -176,11 +178,11 @@ A = 1.0 - B
 LowPass(state) = A * previous_state + B * state
 ```
 
-### 异常值
+### 离群值（Outlier）
 
-离群值过滤器 (`outlier`) 是一种基本的带通过滤器，因为它会滤除特定范围之外的任何值。
+离群值过滤器（`outlier`）是一种基本的带通过滤器，它会剔除特定范围之外的任何值。
 
-包含的离群值过滤器将丢弃以先前值的中值为中心的范围之外的任何值，并将其替换为先前值的中值。如果在带内，则返回当前状态。
+内置的离群值过滤器会丢弃超出以之前值的中位数为中心的频带之外的任何值，并用之前值的中位数替换它。如果当前状态在频带之内，则返回当前状态。
 
 ```python
 distance = abs(state - median(previous_states))
@@ -191,36 +193,35 @@ else:
     state
 ```
 
-### 油门
+### 节流（Throttle）
 
-Throttle 过滤器 (`throttle`) 将仅更新窗口中第一个状态的传感器状态。这意味着过滤器将跳过所有其他值。
+节流过滤器（`throttle`）只会为窗口中的第一个状态更新传感器的状态。这意味着该过滤器会跳过所有其他值。
 
-要调整速率，您需要设置 window_size。要将传感器节流至 10%，`window_size` 应设置为 10，50% 应设置为 2。
+要调整速率，您需要设置 window_size。要将传感器节流至 10%，`window_size` 应设置为 10；节流至 50% 则应设置为 2。
 
-当您有一个以非常高的速率产生状态的传感器时，此过滤器是相关的，您可能希望为了存储或可视化目的而降低该状态。
+当您有一个以非常高的速率产生状态的传感器，并且您可能希望为了存储或可视化目的而对其进行节流时，此过滤器非常有用。
 
-### 时间节流
+### 时间节流（Time throttle）
 
-时间节流过滤器 (`time_throttle`) 将仅更新窗口中第一个状态的传感器状态。这意味着过滤器将跳过所有其他值。
+时间节流过滤器（`time_throttle`）只会为窗口中的第一个状态更新传感器的状态。这意味着该过滤器会跳过所有其他值。
 
-要调整速率，您需要设置 window_size。要将传感器节流至每分钟 1 个值，`window_size` 应设置为“00:01”。
+要调整速率，您需要设置 window_size。要将传感器节流至每分钟 1 个值，`window_size` 应设置为 "00:01"。
 
-当您的传感器以非常高的不稳定速率产生状态时，此过滤器是相关的，您可能希望将其降低到某个恒定速率以用于存储或可视化目的。
+当您有一个以非常高的不稳定速率产生状态的传感器，并且您可能希望为了存储或可视化目的而将其节流到某个恒定速率时，此过滤器非常有用。
 
-### 时间简单移动平均线
+### 时间简单移动平均（Time Simple Moving Average）
 
-Time SMA 滤波器 (`time_simple_moving_average`) 基于 Andreas Eckner 的论文 [Algorithms for Unevenly Spaced Time Series: Moving Averages and Other Rolling Operators](http://www.eckner.com/papers/Algorithms%20for%20Unevenly%20Spaced%20Time%20Series.pdf)。
+时间 SMA 过滤器（`time_simple_moving_average`）基于 Andreas Eckner 的论文 [Algorithms for Unevenly Spaced Time Series: Moving Averages and Other Rolling Operators](http://www.eckner.com/papers/Algorithms%20for%20Unevenly%20Spaced%20Time%20Series.pdf)。
 
-本文定义了简单移动平均线 (SMA) 的三种类型/版本：*最后*、*下一个* 和*线性*。目前仅实现了*last*。
+该论文定义了简单移动平均（SMA）的三种类型/版本：*last*、*next* 和 *linear*。目前仅实现了 *last*。
 
-如论文中所述，Theta 是 `window_size` 参数，可以使用时间符号表示（例如，“00:05”表示五分钟时间窗口）。
+如论文中所述，Theta 即 `window_size` 参数，可以使用时间表示法表示（例如，"00:05" 表示五分钟的时间窗口）。
 
-＃＃＃ 范围
+### 范围（Range）
 
+范围过滤器（`range`）将传入数据限制在由下限和上限指定的范围内。
 
-范围过滤器 (`range`) 将传入数据限制在由下限和上限指定的范围内。
-
-所有大于上限的值都将替换为上限，所有小于下限的值将替换为下限。
+所有大于上限的值都会被替换为上限值，所有小于下限的值都会被替换为下限值。
 默认情况下，既没有上限也没有下限。
 
 ```python
@@ -230,3 +231,7 @@ if new_state < lower_bound:
     lower_bound
 new_state
 ```
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

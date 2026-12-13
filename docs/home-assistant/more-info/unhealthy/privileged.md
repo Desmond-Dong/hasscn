@@ -1,15 +1,16 @@
 ---
-title: 特权
-description: 'Supervisor 需要对主机上的 Docker 运行时拥有特权访问权限，才能执行它需要执行的所有操作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 特权模式
+description: 有关未以特权模式运行导致安装被标记为不健康的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 特权
 
-## 问题
+# 特权模式
 
-Supervisor 需要对主机上的 Docker 运行时拥有特权访问权限，才能执行它需要执行的所有操作。
+## 问题所在
 
-## 解决方案
+Supervisor 需要对主机上 Docker 运行时的特权访问，才能执行所有必需的任务。
 
-如果您运行的是较旧版本的 Home Assistant OS，请在[配置](https://my.home-assistant.io/redirect/config/)面板中更新它。
+## 解决方法
 
-如果这不是我们的 Home Assistant OS，您的操作系统可能已过时。尝试检查并安装更新，然后重启系统。如果这不起作用，您可能需要重新运行我们的[便捷安装脚本](https://github.com/home-assistant/supervised-installer)。
+如果您运行的是较旧版本的 Home Assistant OS，请在 [![Open Configuration in your Home Assistant instance.](https://my.home-assistant.io/badges/configuration.svg)](https://my.home-assistant.io/redirect/configuration/) 面板中进行更新。
+
+如果这不是 Home Assistant OS，则您的操作系统可能已过时。请尝试检查并安装更新，然后重启系统。如果仍然无效，您可能需要重新运行我们的[便捷安装脚本](https://github.com/home-assistant/supervised-installer)。

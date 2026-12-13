@@ -1,28 +1,28 @@
 ---
-title: '合作伙伴更新：HELTUN 已从 Works with Home Assistant 中移除'
-description: '<img src=''/home-assistant/images/blog/2026-01-partner-update-heltun/art.webp'' style=''border: 0;box-shadow: none;'' alt="合作伙伴更新：HELTUN 已从 Works with Home。'
-  计划。
+title: 合作伙伴更新：HELTUN 已从 Works with Home Assistant 计划中移除
+description: 为了保持透明，我们在此宣布正式将 HELTUN 从 Works with Home Assistant 计划中移除。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 合作伙伴更新：HELTUN 已从 Works with Home Assistant 中移除
 
-<img src='/home-assistant/images/blog/2026-01-partner-update-heltun/art.webp' style='border: 0;box-shadow: none;' alt="合作伙伴更新：HELTUN 已从 Works with Home Assistant 中移除">
+# 合作伙伴更新：HELTUN 已从 Works with Home Assistant 计划中移除
 
-上个月——甚至可以说是去年——我们发布了一篇[博客文章](/home-assistant/blog/2025/12/09/wwha-2025-recap/)，回顾了 2025 年 Works with Home Assistant 计划中的亮点。和任何认证计划一样，我们的合作关系也会不断变化：有的刚刚开始，有的持续成长，也有的自然走到阶段性终点。为了让社区了解这些变化，我们希望公开分享其中一次更新。当合作伙伴离开该计划时，我们认为有必要把这件事公开记录下来，让你获得完整的信息。<!--more-->
+<img src='/home-assistant/images/blog/2026-01-partner-update-heltun/art.webp' style='border: 0;box-shadow: none;' alt="Partner update: HELTUN removed from Works with Home Assistant">
 
-## 我们为什么要做出这一调整
+上个月——其实也是去年！——我们发布了一篇[回顾 2025 年 Works with Home Assistant 计划亮点的博客](/home-assistant/blog/2025/12/09/wwha-2025-recap/)。与任何认证计划一样，我们的合作关系也在不断演变：有些重新开始，有些发展得更大更强，有些则自然走到了尽头。为了让我们社区保持知情，我们想分享其中一项变动的最新情况。当合作伙伴退出该计划时，我们认为公开记录这一点很重要，以便您了解全貌。<!--more-->
 
-尽管我们在 2025 年期间多次联系 HELTUN，希望讨论他们与开放家庭基金会续签 Works with Home Assistant 合同的事宜，但始终未能取得有效沟通。由于其上一份合同现已到期，我们正式将 HELTUN 移出 Works with Home Assistant 计划。
+## 我们为何做出这一改变
 
-我们对 HELTUN 的设备本身没有任何特定问题，也希望它们会继续兼容 Home Assistant——由于 Z-Wave 设备基于开放标准运行，它们理论上仍应继续可用。不过，在没有合同的情况下，HELTUN 不再负有持续提供支持的正式义务，例如通过 Z-Wave JS 提供固件更新。
+尽管在 2025 年期间我们多次联系 HELTUN，商讨与 Open Home Foundation 续签其 Works with Home Assistant 合同，但始终未能取得联系。由于他们之前的合同现已到期，我们正式将 HELTUN 从 Works with Home Assistant 计划中移除。
 
-这也说明了为什么合同绝不只是走流程的文件。它是认证标识的一部分，因为它以具有法律约束力的形式，明确了合作伙伴对社区、对设备长期可用性，以及对我们共同重视价值观的承诺。没有这份合同，我们就无法维持认证状态。
+我们对 HELTUN 的设备没有任何具体问题，并希望它们能继续与 Home Assistant 兼容——由于 Z-Wave 设备基于开放标准运行，它们应该可以继续正常工作。然而，在没有合同的情况下，HELTUN 没有正式义务提供持续支持，例如通过 Z-Wave JS 进行固件更新。
 
-## 接下来会发生什么
+这个例子说明了为什么合同不仅仅是纸面文件。它是认证徽章的内在组成部分，因为它在一份具有法律约束力的文件中阐明了我们的合作伙伴对社区的承诺、让设备长期正常运行的承诺，以及我们共同珍视的价值观。没有它，我们就无法维持认证。
 
-HELTUN 的集成页面现在会从合作伙伴筛选中移除，我们也已在最初发布 HELTUN 的博客文章中补充更新，说明其中信息已不再适用。同时，他们也不再被允许在相关营销材料中使用 Works with 徽章。
+## 接下来会怎样
 
-由于我们对这些设备本身没有异议，如果 HELTUN 未来希望重新参与，我们也非常乐意欢迎他们回到该计划中。
+HELTUN 的集成页面现在将从合作伙伴筛选器中移除，并且我们已在最初的 HELTUN 发布博客上发布更新，说明相关信息不再适用。他们现在也被禁止在相关营销材料上使用 Works with 徽章。
+
+由于我们对设备本身没有任何问题，如果 HELTUN 未来希望重新参与，我们将很乐意欢迎他们重返该计划。
 
 ## 展望未来
 
-说点更积极的消息，别忘了我们已经推出了一份[最新认证设备列表](https://works-with.home-assistant.io/certified-products/)，汇总了当前所有 Works with 合作伙伴的认证产品，帮助你做出购买决策——也请继续关注，2026 年还会有更多品牌加入我们！
+更积极的消息是，别忘了我们已经推出了一个[最新列表](https://works-with.home-assistant.io/certified-products/)，收录了当前 Works with 合作伙伴的所有认证设备，以帮助您做出购买决策——敬请期待 2026 年更多品牌加入我们的详细信息！

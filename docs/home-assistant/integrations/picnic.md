@@ -1,78 +1,78 @@
 ---
 title: Picnic
-description: 'Picnic integration 允许从 Picnic(https://picnic.app) 获取有关订单、配送和购物车内容的信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Other
 ha_release: 2021.5
+ha_domain: picnic
+ha_integration_type: service
+ha_category:
+  - Shopping & groceries
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@corneyl'
-  - '@codesalatdev'
-ha_domain: picnic
+  - @corneyl
+  - @codesalatdev
 ha_platforms:
   - sensor
   - todo
-ha_integration_type: service
+description: 如何在 Home Assistant 中设置和使用 Picnic 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Picnic
 
-**Picnic** integration 允许从 [Picnic](https://picnic.app) 获取有关订单、配送和购物车内容的信息。
+**Picnic** 集成 允许用户从 [Picnic](https://picnic.app) 获取有关订单、配送和购物车内容的信息。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Picnic service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=picnic)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=picnic) 按钮。
+
+- 搜索 **Picnic** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 传感器
 
-此集成提供以下传感器。添加集成时，某些传感器默认禁用。
+此集成提供以下传感器。添加集成时，部分传感器默认处于[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 | 名称                           | 描述                                                                                                                                         |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cart items count               | 当前购物车中不同产品的数量。                                                                                             |
-| Cart total price               | 当前购物车中产品的总价。                                                                                                 |
-| Selected slot start            | 所选配送时段的开始时间，如果未选择则为 `unknown`。                                                                             |
-| Selected slot end              | 所选配送时段的结束时间，如果未选择则为 `unknown`。                                                                               |
-| Selected slot max order time   | 所选配送时段仍可下单的最长时间，如果未选择则为 `unknown`。                               |
-| Selected slot min order value  | 所选配送时段所需的最小订单金额，如果未选择则为 `unknown`。               |
-| Last order slot start          | 最近下单的配送时段开始时间                                                                                                      |
-| Last order slot end            | 最近下单的配送时段结束时间                                                                                                        |
-| Last order status              | 最近订单的状态，可能是 `CURRENT`、`CANCELLED` 或 `COMPLETED`。只有在发送发票邮件后才会转换为 `COMPLETED`。  |
-| Last order max order time      | 最近订单仍可添加产品的最长时间。 |
-| Last order delivery time       | 最近订单的配送时间，如果尚未配送则为 `unavailable`。 |
-| Last order total price         | 最近订单的总价。 |
-| Next delivery ETA start        | 下次配送的预计到达时间窗口开始时间，如果司机已出发会更精确。 |
-| Next delivery ETA end          | 下次配送的预计到达时间窗口结束时间。 |
-| Next delivery slot start       | 下次配送的配送时段开始时间。 |
-| Next delivery slot end         | 下次配送的配送时段结束时间。 |
-
+| 购物车商品数量               | 当前购物车中不同产品的数量。                                                                                             |
+| 购物车总价               | 当前购物车中产品的总价。                                                                                                 |
+| 所选时段开始            | 所选配送时段的开始时间；如果未选择任何时段，则为 `unknown`。                                                                             |
+| 所选时段结束              | 所选配送时段的结束时间；如果未选择任何时段，则为 `unknown`。                                                                               |
+| 所选时段最晚下单时间   | 仍可为所选配送时段下单的最晚时间；如果未选择任何时段，则为 `unknown`。                               |
+| 所选时段最低订单金额  | 要为所选配送时段下单所需的最低订单金额；如果未选择任何时段，则为 `unknown`。               |
+| 上次订单时段开始          | 上次已下订单的配送时段开始时间                                                                                                      |
+| 上次订单时段结束            | 上次已下订单的配送时段结束时间                                                                                                        |
+| 上次订单状态              | 上次订单的状态，为 `CURRENT`、`CANCELLED` 或 `COMPLETED`。只有在发票邮件发送后才会变为 `COMPLETED`。  |
+| 上次订单最晚下单时间      | 仍可/曾可为上次订单添加产品的最晚时间。 |
+| 上次订单配送时间       | 上次订单的配送时间；如果尚未配送，则为 `unavailable`。 |
+| 上次订单总价         | 上次订单的总价。 |
+| 下次配送预计到达开始        | 下次配送预计到达时间窗口的开始；如果司机已在途中，会变得更精确。 |
+| 下次配送预计到达结束          | 下次配送预计到达时间窗口的结束。 |
+| 下次配送预计到达时间 | 根据配送车辆的实时位置得出的下次配送精确预计到达时间。仅在配送前不久可用，否则为 `unknown`。 |
+| 下次配送时段开始       | 下次配送的配送时段开始时间。 |
+| 下次配送时段结束         | 下次配送的配送时段结束时间。 |
 
  ## 购物车
 
-此集成提供一个包含购物车内容的列表。此列表作为[待办事项列表](/home-assistant/integrations/todo/)提供，也可以在 Home Assistant 实例主侧边栏的待办事项列表仪表板中找到。
+此集成提供一个包含购物车内容的列表。该列表以[待办事项列表](/home-assistant/integrations/todo/)的形式提供，也可在 Home Assistant 实例主侧边栏的待办事项列表仪表盘中找到。
 
-您可以通过在 **Add item** 字段中输入名称将产品添加到购物车。就像 [`picnic.add_product`](#action-picnicadd_product) 动作一样，将进行搜索并添加找到的第一个项目。
+你可以通过在 **添加项目** 字段中输入名称来将产品添加到购物车。与[将产品添加到购物车](/home-assistant/actions/picnic.add_product/)动作一样，Picnic 会搜索该产品并将第一个结果添加到你的购物车。
 
-## 动作
+## 动作列表
 
-### 动作 `picnic.add_product`
-
-使用 `picnic.add_product` 动作将产品添加到购物车，可以使用产品 ID 或产品名称。
-当使用产品名称添加产品时，将进行搜索，第一个结果将被添加到购物车。
-当找不到产品，或未指定 `product_id` 或 `product_name` 时，动作将失败。
-
-| 数据属性 | 可选 | 描述                                                                      |
-|------------------------|----------|----------------------------------------------------------------------------------|
-| `config_entry_id`      | 否       | Picnic 服务配置条目的 ID。                                       |
-| `product_id`           | 是       | Picnic 产品 ID。                                                           |
-| `product_name`         | 是       | 要搜索的产品名称，第一个搜索结果将被添加到购物车。 |
-| `amount`               | 是       | 要添加的数量，默认为 1。                                                |
-
-```yaml
-# Example automation action to add a product to the cart by name.
-- action: picnic.add_product
-  data:
-    config_entry_id: 6b4be47a1fa7c3764f14cf756dc9899d
-    product_name: "Picnic cola zero"
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

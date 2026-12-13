@@ -1,17 +1,22 @@
 ---
-title: "RESTful Notifications"
-description: 'The RESTful Notifications integration allows you to deliver RESTful(https://en.wikipedia.org/wiki/Representationalstatetransfer) notifications from Home。'
-
-ha_category:
-  - Notifications
+title: RESTful 通知
 ha_release: 0.13
 ha_domain: rest
+ha_integration_type: service
+ha_category:
+  - Web & data connectors
+ha_iot_class: Local Polling
+ha_platforms:
+  - binary_sensor
+  - notify
+  - sensor
+  - switch
+description: 有关如何向 Home Assistant 添加 RESTful 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# RESTful Notifications
 
-The **RESTful Notifications** integration allows you to deliver [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) notifications from Home Assistant to another party.
+**RESTful 通知**集成集成允许您将 [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) 通知从 Home Assistant 发送给另一方。
 
-To enable the REST notification in your installation, add the following to your `configuration.yaml` file:
+要在您的安装中启用 REST 通知，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -23,82 +28,82 @@ notify:
 
 ```yaml
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 resource:
-  description: The resource or endpoint that will receive the value.
+  description: 接收该值的资源或端点。
   required: true
   type: string
 method:
-  description: The method of the request. Valid options are `GET`, `POST` or `POST_JSON`.
+  description: 请求的方法。有效选项为 `GET`、`POST` 或 `POST_JSON`。
   required: false
   default: GET
   type: string
 verify_ssl:
-  description: Verify the SSL certificate of the endpoint.
+  description: 验证端点的 SSL 证书。
   required: false
   type: boolean
-  default: True
+  default: true
 authentication:
-  description:  Type of the HTTP authentication. `basic` or `digest`.
+  description:  HTTP 身份验证的类型。`basic` 或 `digest`。
   required: false
   default: basic
   type: string
 username:
-  description: The username for accessing the REST endpoint.
+  description: 访问 REST 端点的用户名。
   required: false
   type: string
 password:
-  description: The password for accessing the REST endpoint.
+  description: 访问 REST 端点的密码。
   required: false
   type: string
 headers:
-  description: The headers for the request.
+  description: 请求的标头。
   required: false
   type: string
 message_param_name:
-  description: Parameter name for the message.
+  description: 消息的参数名称。
   required: false
   default: message
   type: string
 title_param_name:
-  description: Parameter name for the title.
+  description: 标题的参数名称。
   required: false
   type: string
 target_param_name:
-  description: Parameter name for the target.
+  description: 目标的参数名称。
   required: false
   type: string
 data:
-  description: Dictionary of extra parameters to send to the resource.
+  description: 要发送到资源的额外参数字典。
   required: false
   type: string
 data:
-  description: Template dictionary of extra parameters to send to the resource.
+  description: 要发送到资源的额外参数模板字典。
   required: false
   type: template
 ```
 
 要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
-### Using templates
+### 使用模板
 
-For incoming data, a value template translates incoming JSON or raw data into a valid payload.
-Incoming payloads are rendered with possible JSON values, so when rendering, the `value_json` variable can be used to access attributes in a JSON-based payload. Otherwise, the `value` variable can be used for non-JSON payloads.
+对于传入的数据，值模板会将传入的 JSON 或原始数据转换为有效的载荷。
+传入的载荷会连同可能的 JSON 值一起渲染，因此在渲染时，可以使用 `value_json` 来访问基于 JSON 的载荷中的属性，否则可以使用 `value` 变量来处理非 JSON 的数据。
 
-The `this` variable can also be used in the template. The `this` attribute refers to the current [entity state](/home-assistant/docs/configuration/state_object) of the entity.
-Further information about the `this` variable can be found in the [template documentation](/home-assistant/integrations/template/#template-and-action-variables).
+此外，`this` 可以作为模板中的变量使用。`this` 属性指的是该实体当前的[实体状态](/home-assistant/docs/configuration/state_object)。
+关于 `this` 变量的更多信息，请参阅[模板文档](/home-assistant/integrations/template/#template-and-action-variables)。
 
 :::note
-**Example value template with JSON:**
+**使用 JSON 的值模板示例：**
 
-With the following payload:
+给定以下载荷：
 
 ```json
 { "state": "ON", "temperature": 21.902 }
 ```
 
-Template `{{ value_json.temperature | round(1) }}` renders to `21.9`.
+模板 `{{ value_json.temperature | round(1) }}` 渲染为 `21.9`。
 :::

@@ -1,38 +1,31 @@
 ---
 title: Mochad
-description: 'Mochad 集成是用于接入所有由 mochad(https://sourceforge.net/projects/mochad/) 控制的 X10 平台的主集成。除启用此集成外，您还需要分别设置各个 X10 设备。 本页属于 Home Assistant 中文文档。'
-
-ha_category:
-  - Hub
-  - Light
-  - Switch
-ha_iot_class: Local Polling
 ha_release: 0.32
 ha_domain: mochad
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Wireless protocols
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
 ha_platforms:
   - light
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 将 Mochad 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Mochad
 
-**Mochad** 集成是用于接入所有由 [mochad](https://sourceforge.net/projects/mochad/) 控制的 X10 平台的主集成。除启用此集成外，您还需要分别设置各个 X10 设备。
+**Mochad** 集成 是用于集成所有由 [mochad](https://sourceforge.net/projects/mochad/) 控制的 X10 平台的主要集成。除了此集成之外，您还需要单独设置您的 X10 设备。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Light](#light)
-- [Switch](#switch)
+- [灯](#light)
+- [开关](#switch)
 
 ## 配置
 
-要将您的 Mochad 设备接入 Home Assistant，请将以下内容添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将您的 Mochad 设备与 Home Assistant 集成，请在您的 `configuration.yaml` 文件中添加以下部分。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -41,12 +34,12 @@ mochad:
 
 ```yaml
 host:
-  description: 运行 mochad 的主机。
+  description: mochad 运行所在的主机。
   required: false
   type: string
   default: localhost
 port:
-  description: mochad 运行所在端口。
+  description: mochad 运行所在的端口。
   required: false
   type: integer
   default: 1099
@@ -54,7 +47,7 @@ port:
 
 ## 示例
 
-完整配置示例如下：
+完整的配置示例如下所示：
 
 ```yaml
 # Example configuration.yaml entry
@@ -63,11 +56,11 @@ mochad:
   port: 1099
 ```
 
-## Light
+## 灯
 
-`mochad` light 平台可让您控制支持 X10 的调光器/灯光设备。
+`mochad` 灯平台让您可以控制支持 X10 的调光器/灯设备。
 
-要启用此实体，您需要先设置 [mochad 集成](#configuration)，然后将以下内容添加到 `configuration.yaml` 文件中：
+要启用此传感器，您首先必须设置 [mochad 集成](#configuration)，然后将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -89,22 +82,22 @@ name:
   default: x10_light_dev_address
   type: string
 comm_type:
-  description: `pl`（电力线）或 `rf`（无线电频率）。
+  description: pl（电力线）或 rf（射频）。
   required: false
   default: pl
   type: string
 brightness_levels:
-  description: X10 灯光设备支持的亮度级数。可选值为 32、64 或 256（注意，发送到设备的最大值将是 n-1，因为亮度从 0 开始计数）。
+  description: X10 灯设备支持的亮度级别数。可以是 32、64 或 256（注意，发送到设备的最大值将是 n-1，因为它从 0 开始）。
   required: false
   default: 32
   type: integer
 ```
 
-## Switch
+## 开关
 
-`mochad` switch 平台可让您控制支持 X10 的开关设备。
+`mochad` 开关平台让您可以控制支持 X10 的开关设备。
 
-要启用此实体，您需要先设置 [mochad 集成](#configuration)，然后将以下内容添加到 `configuration.yaml` 文件中：
+要启用此传感器，您首先必须设置 [mochad 集成](#configuration)，然后将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -126,7 +119,7 @@ name:
   default: x10_switch_dev_*address*
   type: string
 comm_type:
-  description: `pl`（电力线）或 `rf`（无线电频率）。
+  description: pl（电力线）或 rf（射频）。
   required: false
   default: pl
   type: string

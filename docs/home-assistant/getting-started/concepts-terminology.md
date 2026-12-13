@@ -1,90 +1,146 @@
 ---
 title: 概念与术语
-description: '现在您已经进入 Home Assistant，让我们了解最重要的概念。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: Home Assistant 背后的核心概念：集成、设备、实体、区域、自动化和人员。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # 概念与术语
 
-现在您已经进入 Home Assistant，让我们了解最重要的概念。
+Home Assistant 围绕一小组构建模块构建：集成、设备、实体、区域、自动化、脚本、场景和人员。
+
+![构建模块之间的关系。集成提供设备或服务以及实体。设备或服务被放置在一个区域中，并包含一个或多个实体。实体可以覆盖其设备或服务的区域。自动化、脚本和场景使用实体、设备和区域。仪表盘显示实体，通常按区域分组。](/home-assistant/images/getting-started/concept-map.svg)
 
 ## 集成
 
-集成是允许 Home Assistant 连接其他软件和平台的软件组件。例如，飞利浦的 Hue 产品使用 Philips Hue 集成，让 Home Assistant 能够与 Hue Bridge 硬件控制器通信。任何连接到 Hue Bridge 的 Home Assistant 兼容设备都会在 Home Assistant 中显示为[设备](#设备)。
+集成是允许 Home Assistant 连接到其他软件和平台的软件组件。例如，飞利浦（Philips）的一款名为 Hue 的产品会使用 Philips Hue 集成，并允许 Home Assistant 与硬件控制器 Hue Bridge 通信。任何连接到 Hue Bridge 的、与 Home Assistant 兼容的 设备 都会在 Home Assistant 中显示为[设备](#devices-and-services)。
 
-![集成](/home-assistant/images/getting-started/integrations.png)
+![集成页面截图，包含 Bluetooth、ESPHome 和 Met.no 等集成的卡片。每张卡片显示该集成拥有多少设备、服务或实体。](/home-assistant/images/getting-started/integrations.png)
 
-某些集成卡片会显示图标：
+一些集成卡片会显示图标：
 
-- 云图标 <img height="28px" src="/home-assistant/images/getting-started/cloud-icon.png" alt="云图标"/> 表示此集成依赖云服务。
-- 文件图标 <img height="28px" src="/home-assistant/images/getting-started/config-file_icon.png" alt="配置文件图标"/> 表示此集成不是通过 UI 设置的。您可能在 **`configuration.yaml`** 文件中设置，或者它是另一个集成的依赖项。如果要配置它，需要在 **`configuration.yaml`** 文件中进行。
-- 自定义图标 <img height="28px" src="/home-assistant/images/getting-started/custom-icon.png" alt="自定义图标"/> 表示这不是官方 Home Assistant 集成，而是自定义的。它可能来自其他来源，例如从 HACS 下载。
+- 地球图标 [mdi:web] 表示此集成需要互联网。
+- 文件图标 [mdi:file-code-outline] 表示此集成不是通过 UI 设置的。您要么在 `configuration.yaml` 文件中设置了它，要么它是由另一个集成设置的依赖项。如果要配置它，您需要在 `configuration.yaml` 文件中进行配置。
+- 自定义图标 [mdi:package-variant] 表示这不是官方的 Home Assistant 集成，而是自定义制作的。它可以从其他来源安装，例如从[市场](/home-assistant/integrations/marketplace/)（以前称为 HACS）安装。
 
-有关兼容集成的完整列表，请参阅[集成](/home-assistant/integrations/)文档。
+有关兼容 集成 的完整列表，请参阅[集成](/integrations/)文档。
 
-添加集成后，硬件和/或数据会在 Home Assistant 中表示为[设备和实体](#设备)。
+添加 集成 后，硬件和/或数据会在 Home Assistant 中表示为[设备和实体](#devices-and-services)。
 
-## 设备
+## 发现
 
-设备是一个或多个实体的逻辑分组。设备可以代表一个物理设备，该设备可能有一个或多个传感器。传感器显示为与设备关联的实体。例如，运动传感器表示为一个设备。它可能提供运动检测、温度和光照水平作为实体。实体有状态，例如检测到运动时为 *已检测到*，没有运动时为 *清除*。
+发现是 Home Assistant 自行查找兼容设备和服务的方式。
+它会在您的网络上、插入系统的 USB 适配器上以及通过蓝牙查找它们。
+您可以在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下的 **已发现** 部分看到结果。
+**已发现** 部分中显示的项目在您选择 **添加** 并按照屏幕上的步骤操作之前不会被添加。
+要了解如何添加集成，请参阅[添加集成](/common-tasks/general/integrations/#adding-an-integration)。
 
-![Home Assistant 设备](/home-assistant/images/getting-started/home-assistant-device_01.png)
+## 设备和服务
 
-设备和实体在整个 Home Assistant 中使用。举几个例子：
+设备（device）是对一个或多个 实体 的逻辑分组。一个 设备 可以代表一个物理 设备，它可以拥有一个或多个传感器。这些传感器以与该 设备 关联的实体形式出现。例如，一个运动传感器表示为一个 设备。它可以提供运动检测、温度和光照强度作为 实体。实体具有状态，例如检测到运动时为 *detected*（已检测），没有运动时为 *clear*（无运动）。
 
-- [仪表盘](/home-assistant/getting-started/onboarding_dashboard/) 可以显示实体状态。例如，灯是开还是关。
-- [自动化](#自动化) 可以由实体状态变化触发。例如，运动传感器实体检测到运动并触发打开灯光。
-- 灯光的预定义颜色和亮度设置保存为[场景](#场景)。
+其中一些分组被称为服务而不是设备。
+服务包含不属于硬件的某个对象的实体，例如在线提供商或程序。
+例如，Met.no 天气服务提供包含您家天气预报的实体。
+在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下，每个集成显示它拥有多少设备和服务。
 
-![Home Assistant 设备](/home-assistant/images/getting-started/home-assistant-device_02.png)
+![浴室中 Zigbee 运动传感器的设备页面。它显示设备信息、运动、照度和占用传感器实体、一个配置实体、电池电量等诊断实体以及最近活动。](/images/getting-started/home-assistant-device_01.png)
+
+设备和实体在整个 Home Assistant 中都有使用。举几个例子：
+
+- [仪表盘](/home-assistant/getting-started/onboarding_dashboard/)可以显示某个 实体 的状态。例如，灯是开还是关。
+- [自动化](#automations)可以由某个 实体 的状态变化触发。例如，运动传感器实体检测到运动并触发灯打开。
+- 灯的预定义颜色和亮度设置可以保存为[场景](#scenes)。
+
+<p class='img' style='padding: 16px'><img src='/images/getting-started/home-assistant-device_02.png' alt="Outdoor area on a dashboard with tiles for a door light, a flood light, a motion sensor, an illuminance sensor, and a temperature graph."></p>
 
 ## 实体
 
-实体是 Home Assistant 中保存数据的基本构建块。实体代表 Home Assistant 中的传感器、执行器或功能。实体用于监控物理属性或控制其他实体。实体通常是设备或集成的一部分。实体有状态。
+实体是 Home Assistant 中保存数据的基本构建模块。一个 实体 表示 Home Assistant 中的一个 传感器、actor 或功能。实体用于监控物理属性或控制其他 实体。一个 实体 通常是 设备 或 服务 的一部分。
 
-<p class='img'><img src='/home-assistant/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="实体表格截图">实体表格截图。每行代表一个实体。</p>
+每个实体都有一个 状态：它的当前值。
+例如，灯是 `on` 或 `off`，温度传感器显示 `21.5`。
+每个实体还有一个实体 ID，例如 `light.living_room_lamp`。
+Home Assistant 使用实体 ID 来引用实体，例如在自动化中。
+要了解更多信息，请参阅[实体与域](/docs/configuration/entities_domains/)和[状态对象](/docs/configuration/state_object/)。
+
+<p class='img'><img src='/home-assistant/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Entities table">实体表。每一行代表一个实体。</p>
 
 ## 区域
 
-Home Assistant 中的区域是设备和实体的逻辑分组，用于匹配现实世界中的区域（或房间）：您的家。例如，`客厅`区域将客厅中的设备和实体分组。区域允许您对整组设备调用服务。例如，关闭客厅的所有灯光。
+Home Assistant 中的区域是对 设备 和 实体 的逻辑分组，旨在匹配物理世界中的区域（或房间）：您的家。例如，`living room` 区域将您客厅中的设备和实体分组。区域允许您针对整组设备执行动作。例如，关闭客厅中的所有灯。
+区域可以分配给 楼层。
+区域也可用于自动生成的卡片，例如[区域卡片](/dashboards/area/)。
 
-您家中的位置，如客厅、舞池等。区域可以分配给设备。
+## 地理位置区域
 
-区域也可用于自动生成的卡片，如[区域卡片](/home-assistant/dashboards/area/)。
+地理位置区域是地图上围绕某个地点（例如您的家、办公室或学校）的圆形范围。
+Home Assistant 使用地理位置区域进行[存在检测](/getting-started/presence-detection/)，以了解人员所在的位置。
+例如，当有人离开家时可以启动自动化。
+
+地理位置区域与[区域](#areas)不同。
+区域是您家的一部分，例如厨房或花园，并对其中的设备进行分组。
+地理位置区域是地图上的一个位置。
+
+在初始设置期间，Home Assistant 会在您家的位置创建[家庭地理位置区域](/integrations/zone/#about-the-home-zone)。
+您可以在 [![Open **Settings** > **Areas, labels & zones** in your Home Assistant instance.](https://my.home-assistant.io/badges/zones.svg)](https://my.home-assistant.io/redirect/zones/) 下添加自己的地理位置区域。
+要了解如何添加和编辑地理位置区域，请参阅[地理位置区域](/integrations/zone/)。
 
 ## 自动化
 
-一组可重复的动作，可以设置为自动运行。自动化由三个关键组件组成：
+自动化（automation）会在您家中发生某些变化时自动运行一组步骤。例如，在日落时打开客厅的灯。在可视化自动化编辑器中，一个自动化包含三个部分：
 
-1. **触发器** - 启动自动化的事件。例如，日落或运动传感器被激活。
-2. **条件** - 自动化运行前必须满足的可选测试。例如，如果有人在家。
-3. **动作** - 与设备交互，例如打开灯。
+- **当**：触发器
+  - 触发器对变化做出反应并启动自动化，例如，日落时或运动传感器检测到运动时。
+- **并且如果**：条件，这是可选的
+  - 条件是自动化继续执行所必须满足的测试，例如，有人在家。
+- **然后执行**：动作
+  - 动作是自动化所做的事情，例如，打开灯、发送通知或激活场景。
+  - 您还可以在动作之间添加条件。只有当条件为真时，其后的动作才会运行。
 
-要了解自动化的基础知识，请参阅[自动化基础](/home-assistant/docs/automation/basics/)页面或尝试[创建自动化](/home-assistant/getting-started/automation)。
-
-![自动化编辑器](/home-assistant/images/getting-started/automation-editor.png)
+要了解 自动化 的基础知识，请参阅[自动化基础](/docs/automation/basics/)页面，或自己尝试[创建自动化](/getting-started/automation/)。
 
 ## 脚本
 
-与自动化类似，脚本是可运行的可重复动作。自动化和脚本的区别在于脚本没有触发器。这意味着脚本不能自动运行，除非在自动化中使用。如果您在不同的自动化中执行相同的动作，或从仪表盘触发它们，脚本特别有用。有关如何创建脚本的信息，请参阅[脚本](/home-assistant/integrations/script/)文档。
+脚本（script）是保存的步骤列表，在您启动它时运行，例如，通过仪表盘上的按钮、通过 Assist，或从某个 自动化 启动。一个步骤可以是一个 动作，例如打开灯，也可以是一个构建模块，例如等待几秒钟。与自动化不同，脚本没有触发器，因此它不会自行启动。当您想从多个地方启动相同的步骤，或者每次向脚本传递不同的值（例如消息或亮度级别）时，脚本非常有用。要了解如何创建和使用脚本，请参阅[脚本](/home-assistant/docs/script/)。
 
-![脚本](/home-assistant/images/getting-started/script_01.png)
+![脚本编辑器截图，包含一个 Go to sleep 脚本。其步骤会关闭灯光、锁门、关闭百叶窗、设置恒温器、等待 30 秒并关闭床头灯。](/home-assistant/images/getting-started/script_01.png)
 
 ## 场景
 
-场景允许您为设备创建预定义设置。类似于手机上的驾驶模式或汽车中的驾驶员配置文件，它可以改变环境以适合您。例如，您的*看电影*场景可能会调暗灯光、打开电视并增加音量。这可以保存为场景并使用，而无需每次都设置单独的设备。
+场景允许您为 设备 创建预定义设置。类似于手机上的驾驶模式或汽车中的驾驶员配置文件，它可以改变环境以适合您。例如，您的 _电影之夜_ 场景 可以调暗落地灯、打开电视并关闭百叶窗。这可以保存为 场景，并且无需每次都设置各个 设备 即可使用。
 
-要了解如何使用场景，请参阅[场景](/home-assistant/integrations/scene/)文档。
+要了解如何使用 场景，请参阅[场景](/home-assistant/integrations/scene/)文档。
 
-![场景](/home-assistant/images/getting-started/scene_02.png)
+![场景编辑器截图，包含一个电影之夜场景。它包含客厅中的电视插座、落地灯和百叶窗。](/home-assistant/images/getting-started/scene_02.png)
 
 ## 应用
 
-应用是提供 Home Assistant 附加功能的第三方应用程序。应用直接在 Home Assistant 旁运行，而集成将 Home Assistant 连接到其他应用。应用仅在 **Home Assistant 操作系统** 中[受支持](/home-assistant/installation/#advanced-installation-methods)。
+应用（App）是与 Home Assistant 在同一系统上运行的应用程序，例如文件编辑器。应用仅在 Home Assistant Operating System 上可用。详情请参阅[应用与集成](/home-assistant/docs/apps-and-integrations/#apps)。
 
-应用从应用商店安装，位于[**设置** > **应用**](https://my.home-assistant.io/redirect/supervisor/)。如果您现在好奇并想安装每个看起来有趣的应用：请注意，应用可能会占用相当多的资源，包括磁盘空间、内存和处理器负载。
+最常用的应用之一是提供 Home Assistant 中[文件访问和编辑文件](/docs/configuration/#to-set-up-file-access-and-prepare-an-editor)功能的应用。
 
-最常用的应用之一是提供 Home Assistant 中[文件访问和编辑文件](/home-assistant/docs/configuration/#to-set-up-access-to-the-files-and-prepare-an-editor)的应用。
+## 人员与用户
 
-<p class='img'><img src='/home-assistant/images/getting-started/app-store.png' style='border: 0;box-shadow: none;' alt="应用商店截图，显示所有可安装的应用">应用商店截图，显示所有可安装的应用。</p>
+在 Home Assistant 中，人员和用户是两种不同的东西：
 
-:::info [编辑仪表盘](/home-assistant/getting-started/onboarding_dashboard/)
-:::
+- 人员代表您家庭中的某个人。Home Assistant 可以跟踪他们的存在，通常通过他们手机上的 Companion app。Home Assistant 将人员的 状态 显示为他们所在的 zone，例如 **Home**，或者当他们不在任何地理位置区域中时显示为 **Away**。人员可以显示在地图上，并用于 自动化。
+- 用户是登录账户。它是某人用来登录 Home Assistant 的账户。
+
+您家庭中的某个人可以同时拥有两者，也可以只拥有其中一个。
+例如，孩子可以是人员而没有用户。此时 Home Assistant 会跟踪孩子的手机，但孩子无法登录。
+壁挂式平板电脑可以拥有用户而没有人员。
+
+每个用户具有以下访问级别之一：
+
+- 管理员可以更改设置、添加 集成 并管理其他用户。所有者是在初始设置期间创建的管理员账户。它无法被删除。
+- 其他用户可以使用仪表盘，但无法打开 **设置**。
+
+您在 [![Open **Settings** > **People** in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/) 下管理人员和用户。
+要了解如何添加和管理他们，请参阅[人员与用户配置](/docs/configuration/user-configuration/)。
+
+<a href="/getting-started/onboarding_dashboard/" class="link-card next-step">
+    <div class="material-card text">
+        <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Edit the dashboard</p>
+        <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+
+    </div>
+</a>

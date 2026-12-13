@@ -1,111 +1,121 @@
 ---
 title: OneDrive for Business
-description: 'The OneDrive for Business integration allows you to use OneDrive for Business(https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage)。'
-
 ha_release: 2026.3
-ha_category:
-  - Backup
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: onedrive_for_business
-ha_codeowners:
-  - '@zweckj'
-ha_integration_type: service
 related:
-  - docs: /common-tasks/general/#backups
-    title: Backups
+  - docs: /common-tasks/general/backups/
+  - title: 备份
+ha_integration_type: service
+ha_category:
+  - Cloud & developer tools
+ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @zweckj
 ha_platforms:
   - diagnostics
   - sensor
+description: 有关如何设置 OneDrive for Business 以配合备份使用的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # OneDrive for Business
 
-The **OneDrive for Business** integration allows you to use [OneDrive for Business](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) for [Home Assistant Backups](/home-assistant/common-tasks/general/#backups).
+**OneDrive for Business** 集成 集成允许您使用 [OneDrive for Business](https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage) 来存储 [Home Assistant 备份](/home-assistant/common-tasks/general/backups/)。
 
-备份加密默认启用，也可以禁用，如[备份文档](/home-assistant/common-tasks/general/#to-define-the-backup-location-for-automatic-backups)中所示。
+备份加密默认启用，可以按照[备份文档](/home-assistant/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
 
-## Configuration
+## 配置
 
-To add the **OneDrive for Business** service to your Home Assistant instance, use this My button:
+要将 OneDrive for Business service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=onedrive_for_business)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=onedrive_for_business).
-- From the list, select **OneDrive for Business**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=onedrive_for_business) 按钮。
+
+- 搜索 **OneDrive for Business** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-```yaml
-Tenant ID:
-  description: "Tenant ID of the Entra ID tenant where the account to be used with the integration lives."
-Client ID:
-  description: "Application ID of the app registration to be used with the integration."
-Client secret:
-  description: "Application secret for the app registration."
-Folder path:
-  description: "The path of the folder where to store backups."
-```
+- **`Tenant ID`**：集成所用账户所在的 Entra ID 租户的租户 ID。
+- **`Client ID`**：集成所用的应用注册的应用程序 ID。
+- **`Client secret`**：应用注册的应用程序密钥。
+- **`Folder path`**：用于存储备份的文件夹路径。
 
-## Options
+## 选项
 
-To define options for OneDrive for Business, follow these steps:
+要为 OneDrive for Business 定义选项，请按照以下步骤操作：
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of OneDrive for Business are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 OneDrive for Business 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
 
-4. Edit the options, then select **Submit** to save the changes.
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-## 集成请求的权限
+## 集成所需的权限
 
-集成将在您的 OneDrive 上请求以下权限才能使集成正常工作：
+该集成将在您的 OneDrive 上请求以下权限才能正常工作：
 
-- `Files.ReadWrite.All`：授予应用程序在 OneDrive 的任何文件夹中读取和写入的权限。不幸的是，与个人 OneDrive 不同，OneDrive for Business 不支持 `Files.ReadWrite.AppFolder` 权限，因此这些权限是最少的权限。
+- `Files.ReadWrite.All`：授予应用程序在您 OneDrive 的任何文件夹中读取和写入的权限。遗憾的是，与个人版 OneDrive 不同，OneDrive for Business 不支持 `Files.ReadWrite.AppFolder` 权限，因此这是最小可能的权限。
 - `offline_access`：授予应用程序刷新其身份验证令牌的权限，无需您手动干预。
-- `openid`：授予应用程序读取基本信息的权限，例如，如果您有 OneDrive。
+- `openid`：授予应用程序读取基本信息的权限，例如您是否拥有 OneDrive。
 
 ## 获取应用程序凭据
 
-您需要遵循 [Microsoft 有关注册应用程序的指南](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app?tabs=certificate) 创建您自己的客户端 ID 和密钥。
+您需要按照[微软关于注册应用程序的指南](https://learn.microsoft.com/entra/identity-platform/quickstart-register-app?tabs=certificate)来创建您自己的客户端 ID 和密钥。
 
-确保在应用程序注册时配置以下设置：
+请确保在应用注册中配置以下设置：
 
-- **支持的帐户类型**：选择“仅限此组织目录中的帐户”（推荐）、“任何组织目录中的帐户”、“任何组织目录中的帐户（任何 Microsoft Entra ID 租户 - 多租户）和个人 Microsoft 帐户”之一
-- **重定向 URI**：类型：`Web`，URL：`https://my.home-assistant.io/redirect/oauth`
+- **Supported account types（支持的账户类型）**：选择 `Accounts in this organizational directory only`（推荐）、`Accounts in any organizational directory` 或 `Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts` 之一
+- **Redirect URI（重定向 URI）**：类型：`Web`，URL：`https://my.home-assistant.io/redirect/oauth`
 
-## Sensors
+## 传感器
 
 该集成提供以下传感器，每 5 分钟更新一次：
 
-- **可用存储总量**：驱动器的总大小（默认情况下禁用）。
-- **已用存储空间**：您已用完的存储空间量。
+- **总可用存储空间**：您的驱动器的总大小（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- **已用存储空间**：您已使用的存储空间量。
 - **剩余存储空间**：驱动器中剩余的存储空间量。
-- **驱动器状态**：根据剩余存储空间计算出的驱动器状态。可能的值：“正常”、“接近限制”、“严重”、“超出”。
+- **驱动器状态**：根据剩余存储空间计算得出的驱动器状态。可能的值：`Normal`、`Nearing limit`、`Critical`、`Exceeded`。
 
 :::note
-A drive in **Drive state** `Exceeded` will be automatically frozen (meaning you can't upload any more backups & files) until you free up enough storage.
-
+处于 **驱动器状态** `Exceeded` 的驱动器将被自动冻结（即您无法再上传任何备份和文件），直到您释放出足够的存储空间。
 :::
-## Troubleshooting
+
+## 故障排除
 
 目前我们没有任何已知的故障排除步骤，如果您发现问题，请创建文档 PR。谢谢！
 
-## Removing the integration
+## 移除集成
 
-此集成遵循标准集成删除。不需要额外的步骤。
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

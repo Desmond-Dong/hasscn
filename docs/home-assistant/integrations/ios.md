@@ -1,21 +1,22 @@
 ---
 title: Home Assistant iOS
-description: 'The Home Assistant iOS integration is used by the Home Assistant Companion App for iOS to store and provide settings for actionable。'
-ha_category:
-  - Hub
 ha_release: 0.31
+ha_domain: ios
+ha_category:
+  - Phones & companion apps
+  - Push notifications
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - '@robbiet480'
-ha_domain: ios
+  - @robbiet480
 ha_platforms:
   - notify
   - sensor
-ha_integration_type: integration
+description: 关于如何在 Home Assistant 中使用 iOS 伴侣应用的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Home Assistant iOS
 
-The **Home Assistant iOS** integration is used by the Home Assistant Companion App for iOS to store and provide settings for [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications) and [actions](https://companion.home-assistant.io/docs/core/actions). Both of these can also be configured for a single device within the app, in which case the `ios` integration is not required.
+**Home Assistant iOS** 集成 由适用于 iOS 的 Home Assistant 伴侣应用（Companion App）使用，用于存储和提供[可操作通知](https://companion.home-assistant.io/docs/notifications/actionable-notifications)和[动作](https://companion.home-assistant.io/docs/core/actions)的设置。这两项功能也可以在应用内针对单个设备进行配置，此时则不需要 `ios` 集成。
 
-For further details please check the [Companion App Documentation Site](https://companion.home-assistant.io).
+更多详细信息，请查阅[伴侣应用文档站点](https://companion.home-assistant.io)。

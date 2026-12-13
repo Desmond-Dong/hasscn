@@ -1,98 +1,112 @@
 ---
 title: Minut Point
-description: 'The Point hub enables integration with the Minut Point(https://minut.com/). 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Hub
-  - Sensor
 ha_release: 0.83
-ha_config_flow: true
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@fredrike'
 ha_domain: point
+related:
+  - docs: /integrations/application_credentials/
+  - title: 应用程序凭据
+ha_integration_type: hub
+ha_category:
+  - Alarm systems
+  - Sensors
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @fredrike
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
   - sensor
-ha_integration_type: hub
-related:
-  - docs: /integrations/application_credentials/
-    title: Application credentials
+description: 将 Minut Point 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Minut Point
 
-The Point hub enables integration with the [Minut Point](https://minut.com/).
+Point 网关可实现与 [Minut Point](https://minut.com/) 的集成。
 
+## 前提条件
 
-## Prerequisites
+在将该集成添加到 Home Assistant 之前，您需要获取 Minut Point 的应用程序凭据。
 
-Before adding the integration to Home Assistant, you need to get Minut Point application credentials.
+1. 前往 [API-client | Minut](https://web.minut.com/settings/api-clients) 仪表盘并**创建客户端**：
 
-1. Navigate to the [API-client | Minut](https://web.minut.com/settings/api-clients) dashboard and **Create client**:
-
-   - Enter a **Name** for your client (this is just an identifier).
-   - Enter `https://my.home-assistant.io/redirect/oauth` in the **Redirect URI** field.
-2. Get the **ClientID** and **ClientSecret** for the new client and store them in a safe place. You need them to complete the integration setup in Home Assistant.
+   - 为您的客户端输入一个**名称**（这只是一个标识符）。
+   - 在**重定向 URI** 字段中输入 `https://my.home-assistant.io/redirect/oauth`。
+2. 获取新客户端的 **ClientID** 和 **ClientSecret**，并将其保存在安全的地方。在 Home Assistant 中完成集成设置时需要用到它们。
 
 <div class='note'>
 
-If you are a Kickstarter backer, you need to send an email to hello@minut.com to retrieve the **ClientID** and **ClientSecret**. Don't forget to mention that the **Redirect URI** should be `https://my.home-assistant.io/redirect/oauth`.
+如果您是 Kickstarter 支持者，您需要发送电子邮件至 hello@minut.com 以获取 **ClientID** 和 **ClientSecret**。别忘了说明**重定向 URI** 应为 `https://my.home-assistant.io/redirect/oauth`。
 
 </div>
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Minut Point hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Device types
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=point)
 
-The integration supports the following device types within Home Assistant:
-  - [Alarm](#alarm)
-  - [Binary sensor](#binary-sensor)
-  - [Sensor](#sensor)
+<details>
+<summary>手动配置步骤</summary>
 
-:::note
-The Point is just active occasionally so the [sensors](#sensor) are only updated every hour or so. The [binary sensors](#binary-sensor) are however updated via [Cloud Push](/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#cloud-pushing-new-state), making the changes close to instant.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-:::
-## Alarm
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-Each home configured in the Point mobile application will show up as a separate alarm control panel. The panels allow **arming** and **disarming** of the Point home alarm system.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=point) 按钮。
 
-:::note
-The Point only supports a Arm/Disarm action, so it is only `Arm Away` that is implemented.
+- 搜索 **Minut Point** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-:::
-## Binary sensor
+</details>
 
-Each Point exposes the following binary sensors:
+## 设备类型
 
-- **alarm**: `On` means alarm sound was recognized, `Off` means normal
-- **battery**: `On` means low, `Off` means normal
-- **button_press**: `On` means the button was pressed, `Off` means normal
-- **cold**: `On` means cold, `Off` means normal
-- **connectivity**: `On` means connected, `Off` means disconnected
-- **dry**: `On` means too dry, `Off` means normal
-- **glass**: `On` means the sound of glass break was detected, `Off` means normal
-- **heat**: `On` means hot, `Off` means normal
-- **light**: `On` means light detected, `Off` means no light
-- **moisture**: `On` means moisture detected (wet), `Off` means no moisture (dry)
-- **motion**: `On` means motion was detected, `Off` means no motion
-- **noise**: `On` means noise was detected, `Off` means noise levels have gone back to normal
-- **sound**: `On` means sound detected, `Off` means no sound (clear)
-- **tamper**: `On` means the point was removed, `Off` means normal
-- **tamper_old**: `On` means the point was removed or attached, `Off` means normal (this is only supported on some "old" devices)
+该集成支持 Home Assistant 中的以下设备类型：
+  - [警报器](#alarm)
+  - [二进制传感器](#binary-sensor)
+  - [传感器](#sensor)
 
 :::note
-The binary sensors **button_press**, **sound** and **tamper** are switched `On` for a brief moment and are then switched back to `Off`.
-
+Point 只是偶尔处于活动状态，因此[传感器](#sensor)大约每小时才更新一次。不过，[二进制传感器](#binary-sensor)通过[云端推送](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/#cloud-pushing-new-state)进行更新，因此变化几乎是即时的。
 :::
-### Automation example
 
-The following example show how to implement an automation for the **button_press** binary sensor.
+## 警报器
+
+在 Point 移动应用程序中配置的每个住宅都会显示为一个单独的警报控制面板。这些面板允许对 Point 住宅警报系统进行**布防**和**撤防**。
+
+:::note
+Point 仅支持布防/撤防操作，因此仅实现了 `Arm Away`（离家布防）。
+:::
+
+## 二进制传感器
+
+每个 Point 会暴露以下二进制传感器：
+
+- **alarm**：`On` 表示识别到警报声，`Off` 表示正常
+- **battery**：`On` 表示电量低，`Off` 表示正常
+- **button_press**：`On` 表示按钮被按下，`Off` 表示正常
+- **cold**：`On` 表示寒冷，`Off` 表示正常
+- **connectivity**：`On` 表示已连接，`Off` 表示已断开
+- **dry**：`On` 表示过于干燥，`Off` 表示正常
+- **glass**：`On` 表示检测到玻璃破碎的声音，`Off` 表示正常
+- **heat**：`On` 表示炎热，`Off` 表示正常
+- **light**：`On` 表示检测到光线，`Off` 表示无光线
+- **moisture**：`On` 表示检测到湿气（潮湿），`Off` 表示无湿气（干燥）
+- **motion**：`On` 表示检测到移动，`Off` 表示无移动
+- **noise**：`On` 表示检测到噪音，`Off` 表示噪音水平已恢复正常
+- **sound**：`On` 表示检测到声音，`Off` 表示无声音（安静）
+- **tamper**：`On` 表示 Point 被移除，`Off` 表示正常
+- **tamper_old**：`On` 表示 Point 被移除或安装，`Off` 表示正常（仅部分“旧”设备支持）
+
+:::note
+二进制传感器 **button_press**、**sound** 和 **tamper** 会短暂切换为 `On`，然后又切换回 `Off`。
+:::
+
+### 自动化示例
+
+以下示例展示了如何为 **button_press** 二进制传感器实现一个自动化。
 
 ```yaml
 # Example configuration.yaml Automation entry
@@ -109,10 +123,9 @@ automation:
       message: Point button was pressed.
 ```
 
-### Webhook events
+### Webhook 事件
 
-The events shown as [binary sensors](#binary-sensor) are sent to Home Assistant as webhooks with the `event_type` set to `point_webhook_received`. Below is an example of how to use such a webhook do note the `trigger.event.data.event.device_id` which translates to the id of the Point device that sent the event.
-
+以[二进制传感器](#binary-sensor)形式显示的事件会作为 webhook 发送到 Home Assistant，其 `event_type` 设置为 `point_webhook_received`。下面是一个使用此类 webhook 的示例，请注意 `trigger.event.data.event.device_id`，它对应发送该事件的 Point 设备的 ID。
 
 ```yaml
 # Example configuration.yaml Automation entry
@@ -132,11 +145,10 @@ automation:
       message: "Button press on Point {{ trigger.event.data.event.device_id }}"
 ```
 
+## 传感器
 
-## Sensor
+每个 Point 会暴露以下传感器：
 
-Each Point exposes the following sensors:
-
-- **temperature**: Temperature in °C.
-- **humidity**: Percentage of humidity in the air.
-- **sound_level**: Sound level in dBA
+- **temperature**：温度，单位为 °C。
+- **humidity**：空气湿度百分比。
+- **sound_level**：声级，单位为 dBA

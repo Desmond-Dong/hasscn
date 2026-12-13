@@ -1,32 +1,62 @@
 ---
-title: 安全设置
-description: 'Home Assistant 的一个主要优势是它不依赖云服务。即使您只在本地网络上使用 Home Assistant，也应该采取措施保护您的实例。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 保护您的 Home Assistant 安全
+description: 推荐的设置和最佳实践，帮助您保障 Home Assistant 的安全，从强密码到安全的远程访问。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/configuration/
+  - docs: /docs/configuration/remote/
+  - title: 远程访问
+  - docs: /docs/authentication/
+  - title: 身份验证
+  - docs: /docs/authentication/multi-factor-auth/
+  - title: 多重身份验证
+  - docs: /docs/configuration/secrets/
+  - title: Secrets.yaml 文件
+  - docs: /link/
+  - title: Home Assistant Link
+  - url: https://nabucasa.com/config/
+  - title: Nabu Casa
 ---
-# 安全设置
 
-Home Assistant 的一个主要优势是它不依赖云服务。即使您只在本地网络上使用 Home Assistant，也应该采取措施保护您的实例。
+# 保护您的 Home Assistant 安全
+
+Home Assistant 运行在您自己的硬件上，不依赖任何云服务即可工作，这已经消除了联网智能家居平台所带来的一大类风险。即便如此，您仍应采取一些简单的步骤来保障 Home Assistant 的安全，尤其是当您计划从家庭网络之外访问它时。
 
 ## 检查清单
 
-以下是您*必须*采取的措施来保护您的 Home Assistant 系统的摘要：
+保障 Home Assistant 安全最重要的事项：
 
-- 将敏感数据集中存储在 [secrets](/home-assistant/docs/configuration/secrets/) 中（但请记得备份它们）。
-  - **注意**：在 `secrets.yaml` 中存储机密信息并不会加密它们。
-- 定期保持系统更新。
+- 为每个账户使用强而唯一的密码，并启用[多重身份验证](/home-assistant/docs/authentication/multi-factor-auth/)。
+- 将敏感数据集中存放在[密钥（secrets）](/home-assistant/docs/configuration/secrets/)中（并记得备份）。
+  - **注意**：将密钥存储在 `secrets.yaml` 中并不会对其进行加密。
+- 随每次月度发布保持系统更新。
 
-## 远程访问
+## 关于账户安全基础
 
-如果您想要安全的远程访问，最简单的选择是使用 [Home Assistant Cloud](/home-assistant/cloud/)，您也可以通过它支持开发 Home Assistant、ESPHome 等项目的 [Open Home Foundation](https://www.openhomefoundation.org)。
+您的账户是第一道防线，尤其是当您从家庭网络之外访问 Home Assistant 时。
 
-另一个选择是通过集成 Let's Encrypt 的 [Duck DNS](/home-assistant/integrations/duckdns/) 应用程序使用 TLS/SSL。
+- 为每个账户选择强而唯一的密码。密码管理器可以让这变得更容易。
+- 启用[多重身份验证](/home-assistant/docs/authentication/multi-factor-auth/)以获得额外的保护层。
+- 仅向需要管理员权限的账户授予管理员访问权限。
 
-要将您的实例暴露到互联网，请使用 [VPN](https://pivpn.io) 或 [SSH 隧道](/home-assistant/blog/2017/11/02/secure-shell-tunnel/)。确保在路由器中开放使用的端口。
+更多信息，请参阅[身份验证](/home-assistant/docs/authentication/)。
+
+## 启用 Home Assistant 远程访问的方法
+
+如果您想从家庭网络之外访问 Home Assistant，请设置一种安全的[远程访问](/home-assistant/docs/configuration/remote/)方式，而不是将其直接暴露在互联网上。
+
+- 最简单、最安全的选择是 [Home Assistant Link](https://www.home-assistant.io/link/)。它无需端口转发或证书设置，而且您的订阅将支持 [Open Home Foundation](https://www.openhomefoundation.org)——Home Assistant、ESPHome 以及更多开源项目背后的非营利组织。
+
+- 另一种选择是通过 [Duck DNS](/home-assistant/integrations/duckdns/) 应用集成 Let's Encrypt 来使用 TLS/SSL。
+
+- 要远程访问您的实例，请使用 [VPN](https://pivpn.io) 或 [SSH 隧道](/home-assistant/blog/2017/11/02/secure-shell-tunnel/)。请确保在路由器上转发所需的端口。
+
+有关每种选项的更多说明，请参阅[远程访问](/home-assistant/docs/configuration/remote/)。
 
 ### 手动安装的额外建议
 
-除了上述内容外，我们建议您考虑以下措施以提高安全性：
+除上述内容外，我们建议您考虑以下几点以提高安全性：
 
-- 对于使用 SSH 的系统，在您的 sshd 配置（通常是 `/etc/ssh/sshd_config`）中设置 `PermitRootLogin no`，并使用 SSH 密钥而非密码进行身份验证。如果您启用了对 SSH 服务的远程访问，这一点尤为重要。
-- 按照最佳实践指南加固主机，例如：
-  - [Securing Debian Manual](https://www.debian.org/doc/manuals/securing-debian-manual/index.en.html)（这也适用于树莓派 OS）
-  - [Red Hat Enterprise Linux 7 Security Guide](https://access.redhat.com/docs/en-us/red_hat_enterprise_linux/7/html/security_guide/index), [CIS Red Hat Enterprise Linux 7 Benchmark](https://www.cisecurity.org/cis-benchmarks/)
+- 对于使用 SSH 的系统，在 sshd 配置（通常为 `/etc/ssh/sshd_config`）中设置 `PermitRootLogin no`，并使用 SSH 密钥而非密码进行身份验证。如果您启用了对 SSH 服务的远程访问，这一点尤为重要。
+- 遵循最佳实践指南锁定主机，例如：
+  - [Securing Debian Manual](https://www.debian.org/doc/manuals/securing-debian-manual/index.en.html)（这也适用于 Raspberry Pi OS）
+  - [Red Hat Enterprise Linux 7 Security Guide](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/index)、[CIS Red Hat Enterprise Linux 7 Benchmark](https://www.cisecurity.org/cis-benchmarks/)

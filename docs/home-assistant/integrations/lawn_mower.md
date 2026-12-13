@@ -1,63 +1,129 @@
 ---
 title: Lawn mower
-description: 'Lawn mower 集成可让机器人割草机的控制能力在 Home Assistant 中体现出来。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2023.9
 ha_domain: lawn_mower
-ha_quality_scale: internal
-ha_category:
-  - Lawn mower
-ha_codeowners:
-  - '@home-assistant/core'
 ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 在 Home Assistant 中设置和使用割草机的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Lawn mower
 
-**Lawn mower** 集成可让机器人割草机的控制能力在 Home Assistant 中体现出来。
+**割草机**（Lawn mower）集成 让您可以将兼容的机器人割草机接入 Home Assistant。
+使用它可以监控您的割草机是正在割草、已暂停、空闲、正在返回充电座、已停靠还是报告错误，并围绕这些状态构建自动化。
 
-:::note Building block integration
-This lawn mower is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this lawn mower building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the lawn mower building block offers.
+:::note
+**构建块集成**
+
+此 lawn mower 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 lawn mower 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 lawn mower 构建块所提供的功能。
 :::
 
-## 割草机实体的状态
+## 割草机状态
 
-割草机实体可以具有以下状态：
+割草机实体（entity）可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Mowing**：割草机当前正在割草。
-- **Docked**：割草机已完成割草，当前停靠在底座中。
-- **Paused**：割草机之前处于活动状态，现在已暂停。
-- **Returning**：割草机正在返回底座。
-- **Error**：割草机在运行时遇到错误，需要人工协助。
-- **Unavailable**：实体当前不可用。
-- **Unknown**：当前状态尚未知晓。
+- **正在割草**（`mowing`）：割草机当前正在割草。
+- **已停靠**（`docked`）：割草机位于其充电座中。
+- **已暂停**（`paused`）：割草机之前处于活动状态，现在已暂停。
+- **空闲**（`idle`）：割草机已停止，但既未停靠也未暂停。
+- **正在返回**（`returning`）：割草机正在返回充电座。
+- **错误**（`error`）：割草机处于错误状态，需要协助。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## 操作
+## 触发器列表
 
-可用操作：`start_mowing`、`pause` 和 `dock`。
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
-调用这些操作前，请先确认您的 lawn_mower 平台支持它们。
+## 条件列表
 
-### 操作：开始割草
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
-`lawn_mower.start_mowing` 操作用于开始或恢复割草任务。
+## 动作列表
 
-| 数据属性 | 可选 | 说明 |
-| -------------- | -------- | -------------------------------------------------------------------- |
-| `entity_id`    | yes      | 仅作用于特定 lawn_mower。使用 `entity_id: all` 可作用于全部。 |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-### 操作：暂停
+## 割草机自动化示例
 
-`lawn_mower.pause` 操作用于暂停割草任务。
+您可以使用割草机触发器（trigger）和条件（condition）在割草开始、暂停或结束时做出反应。
+您还可以将它们与天气、时间和通知相结合，让您的庭院日常维护更加简单。
 
-| 数据属性 | 可选 | 说明 |
-| -------------- | -------- | -------------------------------------------------------------------- |
-| `entity_id`    | yes      | 仅作用于特定 lawn_mower。使用 `entity_id: all` 可作用于全部。 |
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-### 操作：返回底座
+### 自动化：割草完成后发送通知
 
-`lawn_mower.dock` 操作用于让割草机返回底座。
+当割草机返回充电座时，发送一条消息，这样您无需查看应用即可知道工作已完成。
 
-| 数据属性 | 可选 | 说明 |
-| -------------- | -------- | -------------------------------------------------------------------- |
-| `entity_id`    | yes      | 仅作用于特定 lawn_mower。使用 `entity_id: all` 可作用于全部。 |
+- **触发器**：割草机已返回充电座
+  - **目标**：后院割草机
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
+
+<details>
+<summary>割草完成时通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Notify when the mower is done"
+  triggers:
+    - trigger: lawn_mower.returned_to_dock
+      target:
+        entity_id: lawn_mower.backyard
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The backyard mower is back at the dock."
+```
+
+</details>
+
+</details>
+
+### 自动化：开始下雨时让割草机返回充电座
+
+如果割草机工作时开始下雨，您可以提前结束运行并让它返回充电座。
+
+- **触发器**：状态已改变：雨量传感器已开启
+- **条件**：割草机正在割草
+  - **目标**：后院割草机
+- **动作**：让割草机返回充电座
+
+<details>
+<summary>下雨时让割草机回充的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Dock the mower when it starts raining"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.rain_detected
+      to: "on"
+  conditions:
+    - condition: lawn_mower.is_mowing
+      target:
+        entity_id: lawn_mower.backyard
+  actions:
+    - action: lawn_mower.dock
+      target:
+        entity_id: lawn_mower.backyard
+```
+
+</details>
+
+</details>

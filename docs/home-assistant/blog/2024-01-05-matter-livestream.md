@@ -1,19 +1,20 @@
 ---
-title: 物质状态直播
-description: 我们将于 1 月 10 日星期三举办 Matter 直播。请在评论部分询问有关 Matter 和 Home Assistant 的所有问题！
+title: Matter 现状直播
+description: 我们将于 1 月 10 日星期三举行 Matter 直播。欢迎在评论区提出所有关于 Matter 和 Home Assistant 的问题！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 物质状态直播
 
-TL;DR：我们将于 1 月 10 日星期三进行 Matter 直播。在评论部分发布您有关 Matter 和 Home Assistant 的所有问题，我们将尽力在直播期间回答这些问题！
+# Matter 现状直播
 
-2022 年末，Matter 首次向公众发布。它有望成为新的本地家庭自动化标准，将统一各个制造商的生态系统和智能设备。我们[加入了 CSA](/home-assistant/blog/2023/12/04/nabu-casa-at-the-Matter-member-meeting/)，这是一个开发 Matter 的联盟，以占据前排席位，并尽我们所能地实现 Matter。如今，一年过去了，Matter 是否兑现了承诺，Matter 在 Home Assistant 中的状态又如何呢？
+TL;DR：我们将于 1 月 10 日（星期三）举办一场 Matter 直播。请在评论区提出你关于 Matter 和 Home Assistant 的所有问题，我们会在直播中尽力解答！
 
-我们问这个问题是因为最近媒体上有关 Matter 的文章变得有点糟糕。他们表示，与 Zigbee 和 Z-Wave 等旧标准相比，Matter 的状况还不佳。但这并不是一个完全公平的比较：Zigbee 和 Z-Wave 经过多年的发展才成为现在的样子，而 Matter 才发布一年多。新标准总是需要一些时间来适应和成熟。
+2022 年底，Matter 首次公开发布。它承诺成为新的本地家庭自动化标准，统一各制造商的生态系统和智能设备。我们[加入了 CSA](/home-assistant/blog/2023/12/04/nabu-casa-at-the-matter-member-meeting/)——开发 Matter 的联盟——以便占据前排位置，并尽最大努力完善我们对 Matter 的实现。如今一年过去了，Matter 是否兑现了它的承诺？Matter 在 Home Assistant 中的现状又如何？
 
-我们对物质的看法既更加乐观又更加现实。我们认为 Matter 完全符合[我们的开放家庭愿景](/home-assistant/blog/2021/12/23/the-open-home/)。未来，Matter 将为我们提供智能家居设备的快速、可靠和本地控制。同时，我们也很现实；这种关于物质的完美愿景尚未到来，而且今天我们所希望的一切都不是可能的。尽管如此，全球各地的重要公司和组织仍然致力于 Matter，并且每个月都在改进它。我们相信物质会一直存在。
+我们提出这个问题，是因为最近媒体上关于 Matter 的文章变得有些负面。他们说，与 Zigbee 和 Z-Wave 等较老的标准相比，Matter 的表现还不尽如人意。但这种比较并不完全公平：Zigbee 和 Z-Wave 已经发展了许多年才达到今天的水平，而 Matter 发布才一年多。一个新标准总是需要一些时间来沉淀和成熟。
 
-因此，我们不想讨论 Matter 目前不起作用的内容，而是想解释 Matter 今天*可以*为您提供什么。我们想向您展示 Matter 未来的潜力，以及您今天迈出的第一步如何为此做好准备。谈论什么是 Thread，它与 Matter 有何关系 - 它们是不一样的！ - 以及如何构建您的 Thread 网络。还有更多。
+我们对 Matter 的看法既更加乐观，也依然现实。我们认为 Matter 完全符合[我们的 Open Home 愿景](/home-assistant/blog/2021/12/23/the-open-home/)。未来，Matter 将为我们所有人提供快速、可靠、本地的智能家居设备控制。与此同时，我们也保持现实：Matter 的这一完美愿景尚未到来，我们期望的许多功能今天还无法实现。尽管如此，全球众多重要的公司和组织都已投身于 Matter，并且每个月都在不断改进它。我们相信 Matter 会一直存在下去。
 
-1 月 10 日星期三，太平洋标准时间 12:00 / 欧洲中部时间 21:00，我们将举办 Matter 状态直播来讨论这一问题，并解决您对 Matter 和 Home Assistant 的问题和疑虑。我们将确保它对于初学者和更注重技术的观众来说都是一款出色的手表 - 我们的 Matter 开发人员也将在那里为您提供对 Matter 的技术深入研究。请将日期保存在您的日历中，并在我们的评论部分发布您的所有问题和疑虑！
+因此，与其讨论 Matter 目前还有哪些不足，我们更想解释 Matter *如今*能为你提供什么。我们想向你展示 Matter 未来的潜力，以及你今天迈出的 Matter 第一步如何为未来做好准备。我们还会介绍 Thread 是什么、它与 Matter 的关系——两者并不相同！——以及如何搭建你的 Thread 网络。还有更多精彩内容。
 
-<lite-youtube videoid="rEugjMk-4II" videotitle="The 状态 of Matter"></lite-youtube>
+1 月 10 日（星期三）太平洋时间 12:00 / 欧洲中部时间 21:00，我们将举办一场 State of Matter 直播，讨论这些话题，并解答你对 Matter 和 Home Assistant 的疑问与顾虑。无论你是新手还是偏技术向的观众，这场直播都会非常值得一看——我们的 Matter 开发者也会到场，为你带来关于 Matter 的技术深度解析。请把日期记在你的日历上，并在我们的评论区提出你的所有问题和顾虑！
+
+<lite-youtube videoid="rEugjMk-4II" videotitle="The State of Matter"></lite-youtube>

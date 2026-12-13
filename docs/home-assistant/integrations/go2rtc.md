@@ -1,37 +1,36 @@
 ---
 title: go2rtc
-description: 'go2rtc 是一个开源项目，提供支持 RTSP、WebRTC、HomeKit、FFmpeg、RTMP 等格式的摄像头流媒体应用。go2rtc 集成会连接到 go2rtc 实例，并为您的所有摄像头提供 WebRTC 代理。要了解更多 go2rtc 信息。'
-ha_category:
-  - Camera
 ha_release: 2024.11
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: go2rtc
-ha_integration_type: system
 related:
   - docs: /installation/
+ha_integration_type: system
+ha_iot_class: Local Polling
 ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 在 Home Assistant 中设置 go2rtc 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # go2rtc
 
-go2rtc 是一个开源项目，提供支持 RTSP、WebRTC、HomeKit、FFmpeg、RTMP 等格式的摄像头流媒体应用。**go2rtc** 集成会连接到 go2rtc 实例，并为您的所有摄像头提供 WebRTC 代理。要了解更多 go2rtc 信息，请参阅[项目的 GitHub 页面](https://github.com/AlexxIT/go2rtc/)。
+go2rtc 是一个开源项目，提供支持 RTSP、WebRTC、HomeKit、FFmpeg、RTMP 等格式的摄像头流媒体应用。**go2rtc** 集成 集成会连接到一个 go2rtc 实例，并为您的所有摄像头提供 WebRTC 代理。要了解更多关于 go2rtc 的信息，请参阅[该项目的 GitHub 页面](https://github.com/AlexxIT/go2rtc/)。
 
-如果您使用 [`default_config`](/home-assistant/integrations/default_config/)，并且通过以下任一安装类型运行 Home Assistant，则 go2rtc 集成会自动设置，您无需执行任何操作：
+如果您使用的是 [`default_config`](/home-assistant/integrations/default_config/)，并且通过以下安装类型之一运行 Home Assistant，则 go2rtc 集成将自动完成设置，您无需进行任何操作：
 
 - Home Assistant Operating System
 - Home Assistant Container
 
 ## 配置
 
-此集成属于 [`default_config`](/home-assistant/integrations/default_config/) 的一部分。
+该集成是 [`default_config`](/home-assistant/integrations/default_config/) 的一部分。
 
-可用的 YAML 选项如下：
+可以使用以下 YAML 选项：
 
 ```yaml
 debug_ui:
   required: false
-  description: 启用 go2rtc 的 UI，用于帮助调试 WebRTC 问题。`debug_ui` 仅应在调试期间启用，因为它会暴露 11984 端口。
+  description: 启用 go2rtc 的 UI，有助于调试 WebRTC 问题。`debug_ui` 只应在调试期间启用，因为它会暴露端口 11984。
   default: false
   type: boolean
 username:
@@ -48,13 +47,13 @@ url:
   type: string
 ```
 
-如果您使用的是由 Home Assistant 管理的 go2rtc 服务器，请注意，为避免端口冲突，所有端口都会在默认端口设置前加上 `1`：
-- API 端口 `1984` 会变为 `11984`
-- WebRTC 端口 `8555` 会变为 `18555`
+如果您使用的是由 Home Assistant 管理的 go2rtc 服务器，请注意，为避免端口冲突，所有端口相比默认端口设置都添加了前缀 `1`：
+- Api 端口 `1984` 变为 `11984`
+- WebRTC 端口 `8555` 变为 `18555`
 
 :::warning
-`debug_ui` 仅应在调试期间启用，因为它会暴露 11984 端口。
-调试结束后请立即禁用 `debug_ui`。
+`debug_ui` 只应在调试期间启用，因为它会暴露端口 11984。
+请在调试完成后立即禁用 `debug_ui`。
 :::
 
 ### 示例

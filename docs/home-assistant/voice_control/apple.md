@@ -1,120 +1,130 @@
 ---
 title: Apple 设备上的 Assist
-description: 'Assist 可用于 iPhone、iPad 和 MacBook。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+related:
+  - docs: /voice_control/voice_remote_expose_devices/
+  - title: 向语音助手公开实体
+  - docs: /voice_control/best_practices/
+  - title: Assist 最佳实践
+  - url: https://companion.home-assistant.io/docs/getting_started/
+  - title: Home Assistant Companion App
+  - url: https://support.nabucasa.com/hc/categories/24451727188125
+  - title: Voice Preview Edition
+description: Assist 可在 iPhone、iPad 和 Macbook 上使用。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Apple 设备上的 Assist
 
 ## iPhone 上的 Assist
 
-Assist 可用于 iPhone、iPad 和 MacBook。
+Assist 可在 iPhone、iPad 和 Macbook 上使用。
 
-演示了如何通过 iPhone 15 Pro 的操作按钮和锁定屏幕小组件触发 Assist。
+演示视频展示了如何通过 iPhone 15 Pro 的操作按钮以及锁屏小组件触发 Assist。
 
 <lite-youtube videoid="AW_eslcO6AU" videotitle="Assist in Companion App for iOS"></lite-youtube>
 
 ### 前提条件
 
-- [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/) 已安装
-- 已设置好一个 Assistant：可以是[云端](/home-assistant/voice_control/voice_remote_cloud_assistant/)（推荐，性能更好）或[本地](/home-assistant/voice_control/voice_remote_local_assistant/)
-- 你想通过 Assist 控制的设备已经[暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)，并且你已经检查了大部分[最佳实践](/home-assistant/voice_control/best_practices/)
+- 已安装 [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/)
+- 已设置好一个助手。例如，通过 [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 设置，或[在本地运行](/home-assistant/voice_control/voice_remote_local_assistant/)。
+- 你想用 Assist 控制的设备已[公开给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)，并且你已检查过大部分[最佳实践](/home-assistant/voice_control/best_practices/)。
 
 ### 在 Home Assistant 中启动 Assist
 
 1. 在手机上打开 Home Assistant。
-2. 在右上角选择三点菜单，然后选择 **Assist**。
-3. [说出命令](/home-assistant/voice_control/custom_sentences/)。
+2. 在右上角，选择三点菜单，然后选择 **Assist**。
+3. [下达命令](/home-assistant/voice_control/custom_sentences/)。
 
-### 在 iPhone 上通过快捷指令启动 Assist
+### 使用快捷指令在 iPhone 上启动 Assist
 
-本节基于 iOS 18 编写。根据你的机型和系统版本，具体步骤可能会有所不同。
+本节内容基于 iOS 18 编写。根据你的机型和版本，具体步骤可能有所不同。
 
-要将 Home Assistant Assist 用作语音助手，请按以下步骤操作：
+要将 Home Assistant Assist 用作你的语音助手，请按照以下步骤操作：
 
-1. 为 **Assist in app** 创建一个快捷指令。
-2. 选择以下任一方式来启动 Assist：
-   - [通过轻点背面启动 Assist](#to-start-assist-using-a-back-tap)。
-   - [通过操作按钮启动 Assist](#to-start-assist-using-the-action-button)。
-   - [通过控制中心启动 Assist](#to-start-assist-using-control-center)。
-   - [从锁定屏幕启动 Assist](#to-start-assist-from-lock-screen)。
-   - [通过语音控制启动 Assist](#to-start-assist-using-voice-control)。
-3. [说出命令](/home-assistant/voice_control/custom_sentences/)。
+1. 创建一个指向 **Assist in app** 的快捷指令。
+2. 选择以下任一方式激活 Assist：
+   - [使用轻点背面启动 Assist](#to-start-assist-using-a-back-tap)。
+   - [使用操作按钮启动 Assist](#to-start-assist-using-the-action-button)。
+   - [使用控制中心启动 Assist](#to-start-assist-using-control-center)。
+   - [从锁屏启动 Assist](#to-start-assist-from-lock-screen)。
+   - [使用语音控制启动 Assist](#to-start-assist-using-voice-control)。
+3. [下达命令](/home-assistant/voice_control/custom_sentences/)。
 
-#### To create a shortcut to Assist in App
+#### 创建指向 Assist in App 的快捷指令
 
-1. 在手机上打开 **Shortcuts** 应用，然后选择 **New**。
+1. 在手机上打开**快捷指令**应用，选择**新建**。
 2. 输入 `Home Assistant` 并选择 **Assist in app**。
-3. **Choose** 对应的管线。
-4. 选择 **Done**。现在你已经拥有一个 **Assist in app** 快捷指令。
+3. **选择**流水线（pipeline）。
+4. 选择**完成**。现在你就拥有了一个指向 **Assist in app** 的快捷指令。
 
-#### To start Assist using a back tap
+#### 使用轻点背面启动 Assist
 
-1. 按照 Apple 文档 [Running shortcuts by tapping the back of your iPhone](https://support.apple.com/en-gb/guide/shortcuts/apd897693606/ios) 中的说明，选择 **Assist in app** 快捷指令。
+1. 按照 Apple 文档中[通过轻点 iPhone 背面运行快捷指令](https://support.apple.com/en-gb/guide/shortcuts/apd897693606/ios)的说明操作，并选择指向 **Assist in app** 的快捷指令。
 2. 轻点手机背面即可启动 Assist。
 
-#### To start Assist using the Action button
+#### 使用操作按钮启动 Assist
 
-1. 前往 **设置** > **动作 Button**，向下滚动直到看到 **Controls**。
-2. 在 **Home Assistant** 下选择 **Assist**。
-3. 选择你偏好的管线。
-4. 长按操作按钮启动 Assist。
+1. 前往**设置** > **操作按钮**，滚动直到看到**控制**。
+2. 在 **Home Assistant** 下，选择 **Assist**。
+3. 选择你偏好的流水线。
+4. 长按操作按钮即可启动 Assist。
 
-对于控制中心和锁定屏幕：
+关于控制中心和锁屏：
 
-#### To start Assist using control center
+#### 使用控制中心启动 Assist
 
 1. 打开控制中心。
-2. 长按空白区域并找到 **Home Assistant**。
+2. 长按空白区域，找到 **Home Assistant**。
 3. 选择 **Assist**。
-4. 当图标出现在控制中心后，再次点击它以选择要使用的管线。
+4. 在控制中心看到图标后，再次点击它以选择要使用的流水线。
 
-#### To start Assist from Lock Screen
+#### 从锁屏启动 Assist
 
-1. 长按锁定屏幕上的空白区域。
-2. 在底部两个项目中选择一个你想用 Assist 替换的位置。
+1. 在锁屏上长按空白区域。
+2. 选择底部两个项目之一，用 Assist 替换它。
 3. 移除该项目。
 4. 点击它以添加新项目，并在列表中找到 **Home Assistant Assist**。
-5. 当图标出现在锁定屏幕后，再点击一次以选择要使用的管线。
-6. 或者，你也可以执行相同步骤，在锁屏时钟下方添加一个小组件。
+5. 在锁屏上看到图标后，再点击一次以选择要使用的流水线。
+6. 或者，你也可以执行相同的步骤，但在锁屏时钟下方添加一个小组件。
 
-#### To start Assist using Voice Control
+#### 使用语音控制启动 Assist
 
-iOS 内置了一项名为 **Voice Control** 的辅助功能，可让你完全通过语音命令操作 iPhone。借助 **custom commands**，你可以用自定义唤醒短语触发 **Assist in app** 快捷指令。
+iOS 包含一项名为**语音控制**的无障碍功能，可让你完全通过语音命令操作 iPhone。使用**自定义命令**，你可以用自己的唤醒短语触发 **Assist in app** 快捷指令。
 
-例如，你可以创建一条 **"Okay Nabu"** 自定义命令，用来运行 **Assist in app** 快捷指令。
+例如，你可以创建一个自定义命令，如 **"Okay Nabu"**，用于运行 **Assist in app** 快捷指令。
 
-设置方法如下：
+设置方法：
 
-1. 前往 **设置** > **Accessibility** > **Voice Control**。
-2. 启用 **Voice Control**。
-3. 点击 **Customize Commands** > **Create New Command**。
+1. 前往**设置** > **辅助功能** > **语音控制**。
+2. 启用**语音控制**。
+3. 点击**自定义命令** > **创建新命令**。
 4. 输入你想使用的短语（例如 `Okay Nabu`）。
-5. 在 **动作** 下，选择 **Run Shortcut**。
+5. 在**操作**下，选择**运行快捷指令**。
 6. 选择你之前创建的 **Assist in app** 快捷指令。
-7. 保存该命令。
+7. 保存命令。
 
-完成配置后，说出你的自定义短语即可启动 Assist。
+配置完成后，说出你的自定义短语即可启动 Assist。
 
 :::note
-虽然这种方式效果不错，但速度可能不如触发 Siri 或使用硬件按钮快。还请注意，启用 Voice Control 意味着整个系统的语音导航都会处于激活状态，这偶尔可能会意外触发其他命令。
+虽然这种方法效果不错，但可能不如触发 Siri 或使用硬件按钮那么快。另请注意，启用语音控制意味着整个系统的语音导航已激活，这可能会偶尔无意中触发其他命令。
 :::
 
 ## 调整语言
 
-通过 Siri 触发的快捷指令始终会使用 Siri 当前设置的语言。Assist Button 快捷指令则用于手动触发，可以配置为任意语言。
+通过 Siri 触发的快捷指令将始终使用与 Siri 相同的语言。Assist 按钮快捷指令设计为手动触发，可以配置为任何语言。
 
-打开“快捷指令”应用并编辑 Button Assist 快捷指令。引号中的文字会以你的设备语言显示。
+打开快捷指令应用，编辑 Assist 按钮快捷指令。引号中的文本将以你设备的语言显示。
 
-- 使用箭头展开 _"Dictate text"_ 动作选项，并选择你的语言。
+- 使用箭头展开 _"Dictate text"_（听写文本）动作选项，并选择你的语言。
 - 使用箭头展开 _"Assist with `Provided Input`"_ 选项，并选择你的语言。
 
 :::important
-你可以多次导入该按钮快捷指令，为不同语言创建多个版本。当系统询问是否替换现有快捷指令时，请选择 "Keep Both"。
+你可以多次导入按钮快捷指令，以创建不同语言的版本。当询问是否要替换你的快捷指令时，选择"保留两者"。
 :::
 
 ## 多个服务器
 
-如果你配置了多个 Home Assistant 服务器，Assist 快捷指令同样可以使用。默认情况下，它会提示你选择要将命令发送到哪个服务器。这样不够免操作，因此你可以更新快捷指令，让它固定指向某个特定服务器。你需要为每个服务器分别导入一次快捷指令。
+如果你配置了多个 Home Assistant 服务器，Assist 快捷指令同样可用。默认情况下，它会提示你选择要发送命令的服务器。这不太方便，因此你可以更新快捷指令以指向特定服务器。你需要多次导入快捷指令，每个服务器导入一次。
 
-打开“快捷指令”应用并编辑每个 Assist 快捷指令。引号中的文字会以你的设备语言显示。
+打开快捷指令应用并编辑每个 Assist 快捷指令。引号中的文本将以你设备的语言显示。
 
 - 使用箭头展开 _"Assist with `Provided Input`"_ 动作，并选择你的 Home Assistant 服务器。

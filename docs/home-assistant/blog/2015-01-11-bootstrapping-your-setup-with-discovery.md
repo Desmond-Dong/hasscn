@@ -1,19 +1,20 @@
 ---
-title: 使用 Discovery 快速启动你的配置
-description: '大多数人都不喜欢手动配置。大家希望开箱即用。我们即将介绍的新 discovery 组件，目标正是实现这一点。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: 使用发现功能引导你的配置
+description: Home Assistant 现在可以自动检测并设置你网络中的某些设备。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 使用 Discovery 快速启动你的配置
 
-大多数人都不喜欢手动配置。大家希望开箱即用。我们即将介绍的新 discovery 组件，目标正是实现这一点。
+# 使用发现功能引导你的配置
 
-discovery 组件会定期扫描 WiFi 网络中的 zeroconf/mDNS 和 uPnP 设备。首个版本主要先把整体架构搭好，并支持发现网络中的 Belkin WeMo 开关和 Google Chromecast。发现后，它会加载并通知对应组件，几秒内即可使用。
+大多数人不喜欢配置东西。东西就应该开箱即用。实现这一场景正是我们即将介绍的目标：我们全新的发现（discovery）组件。
 
-大多数设备在被发现后，仍需要用户进行某种交互——可能是按下按钮，也可能是完成认证。这是我们未来会继续解决的挑战。
+发现组件会不定期扫描 WiFi 网络中连接的 zeroconf/mDNS 和 uPnP 设备。首次发布主要侧重于搭建正确的架构，能够发现连接到你网络的 Belkin WeMo 开关和 Google Chromecast。发现设备后，它会加载并通知相应的组件，几秒钟内即可投入使用。
 
-要启用 discovery 组件，请在 `home-assistant.conf` 中添加：
+大多数设备在被发现后仍需要用户进行某种交互——比如按下某个按钮或进行某种身份验证。这是未来将要解决的挑战。
 
-```text
+要启用发现组件，请在你的 `home-assistant.conf` 中添加以下内容：
+
+```conf
 [discovery]
 ```
 
-我们已在“Adding a new platform”页面新增 [discovery 小节](/home-assistant/developers/add_new_platform/#discovery)，说明如何让你的平台支持被发现。
+我们在"添加新平台"页面中新增了一个[发现部分](https://www.home-assistant.io/developers/add_new_platform/#discovery)，介绍了如何让你的平台可被发现。

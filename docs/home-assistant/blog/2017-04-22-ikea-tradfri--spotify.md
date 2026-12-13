@@ -1,53 +1,53 @@
 ---
-title: 'Home Assistant 0.43: IKEA Trådfri, Spotify and our iOS app is live'
-description: Another packed release. Three major cool new features and a ton of small
-  ones.
+title: Home Assistant 0.43：IKEA Trådfri、Spotify，我们的 iOS 应用正式上线
+description: 又一个内容满满的版本。三大重磅新功能，外加大量小改进。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant 0.43: IKEA Trådfri, Spotify and our iOS app is live
+
+# Home Assistant 0.43：IKEA Trådfri、Spotify，我们的 iOS 应用正式上线
 
 <a href='/home-assistant/integrations/#added_in_current_version'><img src='/home-assistant/images/blog/2017-04-0.43/components.png' style='border: 0;box-shadow: none;'></a>
 
-噢耶，0.43 来了，而且这会是一次非常重磅的发布。如果你一直有关注我们的社交媒体，可能已经注意到 [我们对全新的 IKEA Trådfri 产品线非常兴奋][ikea-博客]。因此，我们也很高兴地宣布，感谢 [@ggravlingen]、[@MartinHjelmare] 和我自己的努力，这将成为首个支持 IKEA 灯泡的版本。Home Assistant 会自动检测你网络中的网关，并在你按照说明完成设置后，让你控制这些灯光。
+太棒了。0.43 版本来了，这将是一个杀手级的版本。一直在社交媒体上关注我们的朋友可能已经注意到，[我们对全新的 IKEA Trådfri 系列产品感到非常兴奋][ikea-blog]。因此我们非常高兴地宣布，感谢 [@ggravlingen]、[@MartinHjelmare] 和我本人的努力，这个版本将首次支持 IKEA 灯泡。Home Assistant 会自动检测你网络中的网关，按照说明操作后，你就可以控制你的灯具了。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2017-04-tradfri/discovery.png' />
-自动发现完成后，Home Assistant 会提示你完成与网关的配对。
+自动发现之后，Home Assistant 会要求用户完成与网关的配对。
 </p>
 
-如果你错过了另一条重磅消息：[ @robbiet480 ] 发布了 [我们 iOS 应用的首个版本][ios]！这个项目花了一年多时间，但它确实带来了许多让你的 iDevice 与 Home Assistant 配合工作的优秀方式。热烈祝贺 Robbie 正式发布！和我们的其他项目一样，这款应用也基于 APACHE 2 协议开源，欢迎贡献者加入。[来看看吧。][ios-source]
+如果你错过了另一条大新闻：[@robbiet480] 发布了[我们 iOS 应用的第一个版本][ios]！虽然花了一年多的时间，但它提供了一些很棒的方式，让你的 iDevice 与 Home Assistant 协同工作。热烈祝贺 Robbie 成功发布！与我们其他部分一样，该应用以 APACHE 2 协议开源，欢迎贡献者参与。[快去看看吧。][ios-source]
 
-本次发布还要特别感谢 [@happyleavesaoc]，感谢他持续不断地为 Home Assistant 带来精彩贡献。他的第一次贡献可以追溯到 2015 年 10 月，从那以后，[@happyleavesaoc] 已经参与了许多平台和错误修复，包括这次发布中的 Spotify 平台。谢谢你，[@happyleavesaoc]，你很好地诠释了我们的社区为何如此出色。
+本版本要特别感谢 [@happyleavesaoc]，他为 Home Assistant 持续贡献了大量优秀的成果。他的第一次贡献要追溯到 2015 年 10 月，从那以后，[@happyleavesaoc] 负责了许多平台和 bug 修复，包括本版本中的 Spotify 平台。谢谢 [@happyleavesaoc]，你是让我们社区如此出色的典范。
 
-新的 Spotify 集成基于全新的 Spotify Connect Playback API。它支持播放控制、专辑封面显示，以及切换当前控制的 Spotify 设备。
+新的 Spotify 集成基于全新的 Spotify Connect Playback API。它支持播放控制、专辑封面以及切换所控制的 Spotify 设备。
 
-另外也别忘了，你还有整个周末的时间，可以为我们在 [获得 Thomas Krenn Award 2017][krenn] 后拿到的低功耗服务器赠送活动 [提交申请][application]。[快去报名吧！][application]
+另外请注意，[申请][application]我们低功耗服务器抽奖活动的截止时间是本周末，这些服务器是[我们赢得 2017 年 Thomas Krenn 奖][krenn]时获得的。[快去申请吧！][application]
 
-[ikea-博客]: /博客/2017/04/17/ikea-tradfri-internet-of-things-done-right/
-[ios]: /博客/2017/04/15/ios/
+[ikea-blog]: /blog/2017/04/17/ikea-tradfri-internet-of-things-done-right/
+[ios]: /blog/2017/04/15/ios/
 [ios-source]: https://github.com/home-assistant/home-assistant-ios
-[krenn]: /博客/2017/04/01/thomas-krenn-award/
+[krenn]: /blog/2017/04/01/thomas-krenn-award/
 [application]: https://community.home-assistant.io/c/contest-2017
 
 ## 新平台
 
-- MaryTTS 平台 ([@johanpalmqvist] - [#6988]) ([tts.marytts docs]) (new-platform)
-- Telegram 机器人组件（包含 Webhook 和轮询平台） ([@sander76] - [#6913]) ([telegram_bot docs]) ([telegram_bot.polling docs]) ([telegram_bot.webhooks docs]) (breaking change) (new-platform)
-- 支持 Neato 地图数据 ([@turbokongen] - [#6939]) ([neato docs]) ([摄像头.neato docs]) ([传感器.neato docs]) (new-platform)
-- 支持 IKEA Trådfri ([@ggravlingen] - [#7074]) ([灯光.tradfri docs]) (new-platform)
-- MQTT 摄像头 ([@MrMep] - [#7092]) ([摄像头.MQTT docs]) (new-platform)
-- 支持 LIFX Cloud 场景 ([@amelchio] - [#7124]) ([场景.lifx_cloud docs]) (new-platform)
-- Spotify 媒体播放器 ([@happyleavesaoc] - [#6980]) ([媒体播放器.spotify docs]) (new-platform)
-- JSON MQTT 设备追踪器 ([@MrMep] - [#7055]) (new-platform)
-- Opensky 传感器 ([@happyleavesaoc] - [#7061]) ([传感器.opensky docs]) (new-platform)
-- Ping 二元传感器 ([@fabaff] - [#7052]) ([binary_sensor.ping docs]) (new-platform)
-- myStrom WiFi 灯泡 ([@fabaff] - [#7161]) ([灯光.mystrom docs]) (new-platform)
+- MaryTTS 平台（[@johanpalmqvist] - [#6988]）（[tts.marytts 文档]）（新平台）
+- Telegram bot 组件（包括 webhook 和轮询平台）（[@sander76] - [#6913]）（[telegram_bot 文档]）（[telegram_bot.polling 文档]）（[telegram_bot.webhooks 文档]）（破坏性变更）（新平台）
+- 支持来自 Neato 的地图数据（[@turbokongen] - [#6939]）（[neato 文档]）（[camera.neato 文档]）（[sensor.neato 文档]）（新平台）
+- 支持 IKEA Trådfri（[@ggravlingen] - [#7074]）（[light.tradfri 文档]）（新平台）
+- MQTT 摄像头（[@MrMep] - [#7092]）（[camera.mqtt 文档]）（新平台）
+- LIFX 云端场景支持（[@amelchio] - [#7124]）（[scene.lifx_cloud 文档]）（新平台）
+- Spotify 媒体播放器（[@happyleavesaoc] - [#6980]）（[media_player.spotify 文档]）（新平台）
+- JSON MQTT 设备追踪器（[@MrMep] - [#7055]）（新平台）
+- Opensky 传感器（[@happyleavesaoc] - [#7061]）（[sensor.opensky 文档]）（新平台）
+- Ping 二进制传感器（[@fabaff] - [#7052]）（[binary_sensor.ping 文档]）（新平台）
+- myStrom WiFi 灯泡（[@fabaff] - [#7161]）（[light.mystrom 文档]）（新平台）
 
 <!--more-->
-## 不向后兼容的变更
+## 向后不兼容的变更
 
-- 已从 `homeassistant.remote` 中移除弃用的类 ([@balloob] - [#7011])
-- `min_max` 传感器现在使用不同的默认名称，并会忽略 `unknown` 状态 ([@micw] - [#6786])
-- `telegram_webhooks` 已改造成新的 `telegram_bot` 组件，包含两个平台：Webhook 和轮询平台 ([@sander76] - [#6913]) ([telegram_bot docs])([telegram_bot.polling docs]) ([telegram_bot.webhooks docs])
+- 从 `homeassistant.remote` 中移除已弃用的类（[@balloob] - [#7011]）
+- min_max 传感器有了不同的默认名称，并且会忽略未知状态（[@micw] - [#6786]）
+- `telegram_webhooks` 已转换为新的 `telegram_bot` 组件。它有两个平台：webhook 平台和轮询平台（[@sander76] - [#6913]）（[telegram_bot 文档]）（[telegram_bot.polling 文档]）（[telegram_bot.webhooks 文档]）
 
 ```yaml
 telegram_bot:
@@ -58,8 +58,8 @@ telegram_bot:
         - 456789
 ```
 
-- Lutron_Caseta：现在不再需要在配置中填写用户名和密码。 ([@gurumitts] - [#7165]) ([lutron_caseta docs])
-- mvglive：配置已更新，现已支持多个出发信息。 ([@mountainsandcode] - [#6953]) ([传感器.mvglive docs])
+- Lutron_Caseta：不再需要在配置中指定用户名和密码。（[@gurumitts] - [#7165]）（[lutron_caseta 文档]）
+- mvglive：配置已更新，以支持多班次出发信息（[@mountainsandcode] - [#6953]）（[sensor.mvglive 文档]）
 
 ```yaml
 sensor:
@@ -77,163 +77,163 @@ sensor:
        directions: "1"
 ```
 
-## 如果你需要帮助
-欢迎使用我们非常活跃的 [论坛][forum]，或者加入聊天频道 [discord][discord]。发布说明虽然也开放评论，但我们更推荐你使用前面的沟通渠道。谢谢。
+## 如果你需要帮助……
+……请随时使用我们非常活跃的[论坛][forum]，或者加入我们的[聊天][discord]。本发布说明已启用评论，但更建议你使用上述沟通渠道。谢谢。
 
-## 反馈问题
-如果你遇到了这次发布引入的问题，请到我们的 [问题追踪器][issue] 提交反馈，并确保填写问题模板中的所有字段。
+## 报告问题
+遇到了本版本引入的问题？请在我们的[问题追踪器][issue]中报告。请务必填写问题模板中的所有字段。
 
-## 发布 0.43.1 - April 25
+## 0.43.1 版本 - 4 月 25 日
 
-- Zwave 遮盖 workaround for graber shades. ([@turbokongen] - [#7204]) ([遮盖.zwave docs]) (zwave.workaround docs)
-- 升级 paho-MQTT to 1.2.3 ([@fabaff] - [#7214])
-- Workround for wemo subscription bug. ([@pavoni] - [#7245]) ([wemo docs]) ([开关.wemo docs])
-- Fix telegram webhooks ([@MartinHjelmare] - [#7236]) ([telegram_bot docs]) ([telegram_bot.webhooks docs])
-- Work around bad content-type in Hook api response ([@KlaasH] - [#7267])
-- Recorder: Check for ENTITY_ID key that contains None value ([@balloob] - [#7287]) ([recorder docs])
+- Zwave 窗帘针对 graber 卷帘的临时解决方案。（[@turbokongen] - [#7204]）（[cover.zwave 文档]）（zwave.workaround 文档）
+- 将 paho-mqtt 升级到 1.2.3（[@fabaff] - [#7214]）
+- 针对 wemo 订阅 bug 的临时解决方案。（[@pavoni] - [#7245]）（[wemo 文档]）（[switch.wemo 文档]）
+- 修复 telegram webhooks（[@MartinHjelmare] - [#7236]）（[telegram_bot 文档]）（[telegram_bot.webhooks 文档]）
+- 规避 Hook api 响应中错误的 content-type（[@KlaasH] - [#7267]）
+- Recorder：检查包含 None 值的 ENTITY_ID 键（[@balloob] - [#7287]）（[recorder 文档]）
 
-## 发布 0.43.2 - April 27
+## 0.43.2 版本 - 4 月 27 日
 
-- 前端: Fix default date on history/logbook (@amelchio)
-- 前端: Fix logbook ui (@balloob)
-- 升级 pytradfri to 1.1 ([@balloob] - [#7290])
-- 升级 python-telegram-bot to 5.3.1 ([@fabaff] - [#7311]) ([通知.telegram docs]) ([telegram_bot.polling docs]) ([telegram_bot.webhooks docs])
-- 版本 bump of aioautomatic ([@armills] - [#7300])
-- 版本 bump for automatic ([@armills] - [#7329])
-- Fix breaking SSL in test HTML5 ([@balloob] - [#7310]) ([通知.html5 docs])
-- Fix for building Python Open Z-Wave in Docker ([@balloob] - [#7337])
+- 前端：修复历史/日志簿的默认日期（@amelchio）
+- 前端：修复日志簿界面（@balloob）
+- 将 pytradfri 升级到 1.1（[@balloob] - [#7290]）
+- 将 python-telegram-bot 升级到 5.3.1（[@fabaff] - [#7311]）（[notify.telegram 文档]）（[telegram_bot.polling 文档]）（[telegram_bot.webhooks 文档]）
+- aioautomatic 版本号提升（[@armills] - [#7300]）
+- automatic 版本号提升（[@armills] - [#7329]）
+- 修复测试 HTML5 时破坏 SSL 的问题（[@balloob] - [#7310]）（[notify.html5 文档]）
+- 修复在 Docker 中构建 Python Open Z-Wave 的问题（[@balloob] - [#7337]）
 
-## All changes
+## 全部变更
 
-- 更新 kodi for aiohttp2 ([@armills] - [#6967]) ([媒体播放器.kodi docs]) ([通知.kodi docs])
-- Fix current_temperature is rounded ([@aufano] - [#6960]) ([温控 docs])
-- Bugfix time and task coro ([@pvizeli] - [#6968])
-- Initial import for HassIO ([@pvizeli] - [#6935])
-- Preserve customize glob order. ([@andrey-git] - [#6963])
-- Foscam 摄像头: Adding exception handling when fetching the 摄像头 图像 to avoid python exception 错误 when host is not reachable or rather any URL 错误 to 摄像头 ([@viswa-swami] - [#6964]) ([摄像头.foscam docs])
-- 灯光.yeelight: catch i/o related exceptions from the 后端 lib ([@rytilahti] - [#6952])
-- From Dusk till Dawn ([@BillyNate] - [#6857]) ([sun docs])
-- Tests for zwave 服务 ([@armills] - [#6937]) ([zwave docs])
-- Fix control+c quitting HASS ([@balloob] - [#6974])
-- 更新 Emby for aiohttp v2 ([@mezz64] - [#6981])
-- 开关.tplink: 升级 to the newest upstream 发布 which adds support for plugs using the newer communication protocol ([@rytilahti] - [#6979]) ([开关.tplink docs])
-- 开关.tplink: bump pyhs100 版本 requirement ([@rytilahti] - [#6986])
-- Add tests for ZWaveDeviceEntityValues 助手 ([@armills] - [#6978]) ([zwave docs])
-- Bump Amcrest module to 1.1.8 ([@tchellomello] - [#6990])
-- 更新 gstreamer ([@happyleavesaoc] - [#6987]) ([媒体播放器.gstreamer docs])
-- Warn if start takes a long time. ([@balloob] - [#6975])
-- 升级 to aiohttp 2.0.6 ([@balloob] - [#6992])
-- Make discovery not block start ([@balloob] - [#6991])
-- Downgrade aiohttp to 205 ([@balloob] - [#6994])
-- Bump pywemo 版本. ([@pavoni] - [#7004])
-- Fix Synology 摄像头 content type ([@balloob] - [#7010]) ([摄像头.synology docs])
-- Fix two more instances of JSON parsing synology ([@balloob] - [#7014])
-- Bump pyalarmdotcom to support new 版本 of aiohttp ([@Xorso] - [#7021])
-- Fix US 状态 check (fixes #7015) ([@fabaff] - [#7017])
-- Remove deprecated 遥控器 classes ([@balloob] - [#7011]) (breaking change)
-- Replace 'vendor_id' with 'arch' (fixes #7003) ([@fabaff] - [#7023])
-- more tests for slugify ([@micw] - [#7027])
-- Additional ZWave coverage ([@armills] - [#7024]) ([zwave docs])
-- bump ups 版本 ([@happyleavesaoc] - [#7033])
-- 更新 usps 版本 ([@happyleavesaoc] - [#7035])
-- 更新 fedex ([@happyleavesaoc] - [#7034])
-- Google TTS can't read percent sign (#6971) ([@pezinek] - [#7030]) ([tts.google docs])
-- Feature/min max improvements ([@micw] - [#6786]) (breaking change)
-- 升级 psutil to 5.2.2 ([@fabaff] - [#7037]) ([传感器.systemmonitor docs])
-- 升级 sendgrid to 4.0.0 ([@fabaff] - [#7038]) ([通知.sendgrid docs])
-- Missing line name restriction added (fixes #7039) ([@DavidMStraub] - [#7040]) ([传感器.mvglive docs])
-- Plug file leak on LIFX unregister ([@amelchio] - [#7031]) ([灯光.lifx docs])
-- Make 核心 to look available 状态 of 设备 on servicecall ([@pvizeli] - [#7045])
-- Remove 配置 sample ([@fabaff] - [#7048])
-- Bugfix wait on start event ([@pvizeli] - [#7013])
-- Bugfix slider ([@pvizeli] - [#7047]) ([input_slider docs])
-- Add MaryTTS platform ([@johanpalmqvist] - [#6988]) ([tts.marytts docs]) (new-platform)
-- Fix mysensors callback ([@MartinHjelmare] - [#7057]) ([mysensors docs]) ([device_tracker.mysensors docs])
-- Constrain chardet to 2.3 ([@balloob] - [#7063])
-- Fix/slugify with german umlaut ss ([@micw] - [#7029])
-- Speed up aiohttp ([@balloob] - [#7064])
-- 升级 netdisco to 1.0.0rc2 ([@balloob] - [#7008])
-- Telegram bot component (incl. Webhook and polling platform) ([@sander76] - [#6913]) ([telegram_bot docs]) ([telegram_bot.polling docs]) ([telegram_bot.webhooks docs]) (breaking change) (new-platform)
-- 升级 paho-MQTT to 1.2.2 ([@fabaff] - [#7066])
-- Fix handling with register callbacks on added_to_hass ([@pvizeli] - [#7067])
-- Lutron. Bugfix callback registration. ([@pvizeli] - [#7042])
-- Adding AlarmDecoder platform ([@hawk259] - [#6900])
-- Add communication data 属性 to Zwave node_entity ([@turbokongen] - [#6813]) ([zwave docs])
-- Add product_name 属性 to zwave nodes. ([@andrey-git] - [#7071])
-- Bump braviarc 版本 to 0.3.7 ([@robbiet480] - [#7078]) ([媒体播放器.braviatv docs])
-- Fix account balance in fido 传感器 ([@titilambert] - [#7077]) ([传感器.fido docs])
-- MQTT: Managing binary payloads ([@MrMep] - [#6976]) ([MQTT docs])
-- Bump qnapstats library 版本 to 0.2.4 ([@colinodell] - [#7085]) ([传感器.qnap docs])
-- Add support fo map data from Neato ([@turbokongen] - [#6939]) ([neato docs]) ([摄像头.neato docs]) ([传感器.neato docs]) (new-platform)
-- Added initial support for IKEA Trådfri Gateway ([@ggravlingen] - [#7074]) ([灯光.tradfri docs]) (new-platform)
-- Better Thread safety in zwave node_entity ([@andrey-git] - [#7087])
-- Uber 版本 bump ([@armills] - [#7100]) (传感器.uber docs)
-- No product ids configured should fetch all ids ([@armills] - [#7091])
-- 升级 aiohttp to 2.0.7 ([@fabaff] - [#7106])
-- 更新 file header, add const for defaults, and 更新 日志 messages ([@fabaff] - [#7110])
-- 升级 speedtest-cli to 1.0.4 ([@fabaff] - [#7105]) ([传感器.speedtest docs])
-- Remove globally disabled pylint issue and 更新 docstrings ([@fabaff] - [#7111])
-- Use third-party lib aioautomatic for automatic ([@armills] - [#7126])
-- 升级 chardet to 3.0.2 ([@fabaff] - [#7112])
-- Send stderr of ping tracker to devnull ([@amelchio] - [#7096]) ([device_tracker.ping docs])
-- Upgraded Amcrest module to 1.1.9 to support new firmware versions: ([@tchellomello] - [#7130])
-- MQTT 摄像头 ([@MrMep] - [#7092]) ([摄像头.MQTT docs]) (new-platform)
-- Bump 版本 to 0.43.0.dev0 ([@MartinHjelmare] - [#7132])
-- Load zwave 面板 ([@balloob] - [#7127]) ([zwave docs])
-- IKEA Trådfri Gateway: added support for RGB ([@ggravlingen] - [#7115]) ([灯光.tradfri docs])
-- Make Trådfri discoverable ([@balloob] - [#7128])
-- Make 版本 number optional and a string to fix identify issue introduced in iOS 1.0.1 ([@robbiet480] - [#7141])
-- Fix for zwave RGB setting ([@armills] - [#7137])
-- Replace rollershutter with 遮盖 in demo ([@robbiet480] - [#7140])
-- Add 调试 logging to 自动化 initial 状态 ([@armills] - [#7068]) ([自动化 docs])
-- Always return True/False from is_state and is_state_attr ([@amelchio] - [#7138])
-- Add LIFX Cloud 场景 support ([@amelchio] - [#7124]) ([场景.lifx_cloud docs]) (new-platform)
-- Fix LIFX 灯光 with disappearing names ([@amelchio] - [#7119]) ([灯光.lifx docs])
-- lutron: fix typo that prevented callback registration ([@thecynic] - [#7148]) ([lutron docs])
-- Fix HassIO timeout bug ([@pvizeli] - [#7155])
-- small fix for random effect in order to use the whole rgb range. So 255 is not excluded anymore. ([@Mister-Espria] - [#7156]) ([灯光.flux_led docs]) ([灯光.yeelight docs])
-- exposed content_type in rest_command ([@cmsimike] - [#7101])
-- Add vera power meter. ([@pavoni] - [#7134]) ([vera docs]) ([传感器.vera docs])
-- Add support for tradfri color temp ([@MartinHjelmare] - [#7153]) ([灯光.tradfri docs])
-- Disable MQTT 摄像头 test ([@balloob] - [#7164])
-- myStrom WiFi bulbs ([@fabaff] - [#7161])
-- Fix #7026 adding a new wol parameter ([@titilambert] - [#7144]) ([开关.wake_on_lan docs])
-- Add subscription 更新 for Wemo 开关, fix bug in Insight 开关, fix wemo motion bug, fix wemo discovery ([@pavoni] - [#7135]) ([wemo docs])
-- 更新 neato.py ([@michaelarnauts] - [#7166]) ([neato docs])
-- Keep track of already added players ([@molobrakos] - [#7149])
-- Fix id 区域 mismatch ([@gurumitts] - [#7165]) ([lutron_caseta docs]) (breaking change)
-- 升级 pytradfri to 1.0 ([@balloob] - [#7163])
-- Value of 0 should not be considered `unknown`. ([@aequitas] - [#7139])
-- 升级 netdisco ([@balloob] - [#7171])
-- Added new 服务 to platform kodi ([@alexmogavero] - [#6426]) ([媒体播放器 docs]) ([媒体播放器.kodi docs])
-- Suppress trackback and 升级 PyMata to 2.14 ([@fabaff] - [#7176]) ([arduino docs])
-- Disable invalid-sequence-index ([@fabaff] - [#7177])
-- 升级 mypy to 0.501 (was renamed from mypy-lang) ([@fabaff] - [#7117])
-- Add 条件 for API failure ([@sytone] - [#7181])
-- Add history to component priority list ([@balloob] - [#7173])
-- Tweak Tradfri ([@balloob] - [#7172]) ([灯光.tradfri docs])
-- MQTT 摄像头 test ([@MrMep] - [#7175])
-- updated pylgtv module to fix problems with timeouts ([@hmn] - [#7184]) ([媒体播放器.webostv docs]) ([通知.webostv docs])
-- Fix wemo discovery ([@balloob] - [#7183]) ([wemo docs]) ([灯光.wemo docs]) ([开关.wemo docs])
-- Add Bose soundtouch discovery support and 升级 libsoundtouch library ([@CharlesBlonde] - [#7005])
-- spotify media player ([@happyleavesaoc] - [#6980]) ([媒体播放器.spotify docs]) (new-platform)
-- JSON MQTT 设备 tracker ([@MrMep] - [#7055]) (new-platform)
-- opensky 传感器 ([@happyleavesaoc] - [#7061]) ([传感器.opensky docs]) (new-platform)
-- Add ping 二元sensor ([@fabaff] - [#7052]) ([binary_sensor.ping docs]) (new-platform)
-- Added 灯光.pwm component. ([@soldag] - [#7009])
-- Fix for 错误 on missing preview on LG webos TV ([@masarliev] - [#6755]) ([媒体播放器.webostv docs])
-- Fix auto discovery for Apple TV ([@postlund] - [#7188]) ([媒体播放器.apple_tv docs])
-- Do not request artwork if not available ([@postlund] - [#7189]) ([媒体播放器.apple_tv docs])
-- mvglive bug fixes and improvements ([@mountainsandcode] - [#6953]) ([传感器.mvglive docs]) (breaking change)
-- 升级 py-cpuinfo to 3.2.0 ([@fabaff] - [#7190]) ([传感器.cpuspeed docs])
-- Add support of input registers while querying modbus 传感器. ([@LvivEchoes] - [#7082]) ([modbus docs]) ([传感器.modbus docs])
-- Add HassIO to discovery component ([@pvizeli] - [#7195])
-- LIFX 灯光 effects ([@amelchio] - [#7145]) ([灯光.lifx docs])
-- HassIO API v2 ([@pvizeli] - [#7201])
-- Support xy_color with LIFX 灯光 ([@amelchio] - [#7208]) ([灯光.lifx docs])
-- 更新 ios.py ([@biacz] - [#7160])
-- Fix arwn platform to 更新 hass 状态 when events are received ([@sdague] - [#7202])
-- Issue 6749 updated pylgtv to 0.1.6 to fix Thread leak in asyncio loop ([@hmn] - [#7199]) ([媒体播放器.webostv docs]) ([通知.webostv docs])
+- 为 aiohttp2 更新 kodi（[@armills] - [#6967]）（[media_player.kodi 文档]）（[notify.kodi 文档]）
+- 修复 current_temperature 被四舍五入的问题（[@aufano] - [#6960]）（[climate 文档]）
+- 修复时间和任务协程的 bug（[@pvizeli] - [#6968]）
+- HassIO 初始导入（[@pvizeli] - [#6935]）
+- 保留 customize glob 的顺序。（[@andrey-git] - [#6963]）
+- Foscam 摄像头：获取摄像头图像时增加异常处理，以避免在主机不可达或出现任何 URL 错误时产生 Python 异常（[@viswa-swami] - [#6964]）（[camera.foscam 文档]）
+- light.yeelight：捕获后端库的 i/o 相关异常（[@rytilahti] - [#6952]）
+- 从日落到黎明（[@BillyNate] - [#6857]）（[sun 文档]）
+- 为 zwave 服务添加测试（[@armills] - [#6937]）（[zwave 文档]）
+- 修复 control+c 退出 HASS 的问题（[@balloob] - [#6974]）
+- 为 aiohttp v2 更新 Emby（[@mezz64] - [#6981]）
+- switch.tplink：升级到最新的上游版本，增加了对使用较新通信协议的插头的支持（[@rytilahti] - [#6979]）（[switch.tplink 文档]）
+- switch.tplink：提升 pyhs100 版本要求（[@rytilahti] - [#6986]）
+- 为 ZWaveDeviceEntityValues 辅助元素添加测试（[@armills] - [#6978]）（[zwave 文档]）
+- 将 Amcrest 模块提升到 1.1.8（[@tchellomello] - [#6990]）
+- 更新 gstreamer（[@happyleavesaoc] - [#6987]）（[media_player.gstreamer 文档]）
+- 启动耗时过长时发出警告。（[@balloob] - [#6975]）
+- 升级到 aiohttp 2.0.6（[@balloob] - [#6992]）
+- 让发现过程不阻塞启动（[@balloob] - [#6991]）
+- 将 aiohttp 降级到 205（[@balloob] - [#6994]）
+- 提升 pywemo 版本。（[@pavoni] - [#7004]）
+- 修复 Synology 摄像头 content type（[@balloob] - [#7010]）（[camera.synology 文档]）
+- 修复另外两处 Synology JSON 解析问题（[@balloob] - [#7014]）
+- 提升 pyalarmdotcom 以支持新版 aiohttp（[@Xorso] - [#7021]）
+- 修复美国州检查（修复 #7015）（[@fabaff] - [#7017]）
+- 移除已弃用的 remote 类（[@balloob] - [#7011]）（破坏性变更）
+- 将 'vendor_id' 替换为 'arch'（修复 #7003）（[@fabaff] - [#7023]）
+- 为 slugify 增加更多测试（[@micw] - [#7027]）
+- 增加 ZWave 测试覆盖率（[@armills] - [#7024]）（[zwave 文档]）
+- 提升 ups 版本（[@happyleavesaoc] - [#7033]）
+- 更新 usps 版本（[@happyleavesaoc] - [#7035]）
+- 更新 fedex（[@happyleavesaoc] - [#7034]）
+- Google TTS 无法读取百分号（#6971）（[@pezinek] - [#7030]）（[tts.google 文档]）
+- 功能/min max 改进（[@micw] - [#6786]）（破坏性变更）
+- 将 psutil 升级到 5.2.2（[@fabaff] - [#7037]）（[sensor.systemmonitor 文档]）
+- 将 sendgrid 升级到 4.0.0（[@fabaff] - [#7038]）（[notify.sendgrid 文档]）
+- 增加缺失的线路名称限制（修复 #7039）（[@DavidMStraub] - [#7040]）（[sensor.mvglive 文档]）
+- 修复 LIFX 注销时的文件泄漏（[@amelchio] - [#7031]）（[light.lifx 文档]）
+- 让核心在服务调用时检查设备的可用状态（[@pvizeli] - [#7045]）
+- 移除配置示例（[@fabaff] - [#7048]）
+- 修复等待启动事件的 bug（[@pvizeli] - [#7013]）
+- 修复滑块的 bug（[@pvizeli] - [#7047]）（[input_slider 文档]）
+- 添加 MaryTTS 平台（[@johanpalmqvist] - [#6988]）（[tts.marytts 文档]）（新平台）
+- 修复 mysensors 回调（[@MartinHjelmare] - [#7057]）（[mysensors 文档]）（[device_tracker.mysensors 文档]）
+- 将 chardet 限制在 2.3（[@balloob] - [#7063]）
+- 修复带德语变音字母 ss 的 slugify（[@micw] - [#7029]）
+- 提升 aiohttp 速度（[@balloob] - [#7064]）
+- 将 netdisco 升级到 1.0.0rc2（[@balloob] - [#7008]）
+- Telegram bot 组件（包括 webhook 和轮询平台）（[@sander76] - [#6913]）（[telegram_bot 文档]）（[telegram_bot.polling 文档]）（[telegram_bot.webhooks 文档]）（破坏性变更）（新平台）
+- 将 paho-mqtt 升级到 1.2.2（[@fabaff] - [#7066]）
+- 修复在 added_to_hass 上注册回调的处理（[@pvizeli] - [#7067]）
+- Lutron。修复回调注册的 bug。（[@pvizeli] - [#7042]）
+- 添加 AlarmDecoder 平台（[@hawk259] - [#6900]）
+- 为 Zwave node_entity 添加通信数据属性（[@turbokongen] - [#6813]）（[zwave 文档]）
+- 为 zwave 节点添加 product_name 属性。（[@andrey-git] - [#7071]）
+- 将 braviarc 版本提升到 0.3.7（[@robbiet480] - [#7078]）（[media_player.braviatv 文档]）
+- 修复 fido 传感器中的账户余额（[@titilambert] - [#7077]）（[sensor.fido 文档]）
+- MQTT：管理二进制负载（[@MrMep] - [#6976]）（[mqtt 文档]）
+- 将 qnapstats 库版本提升到 0.2.4（[@colinodell] - [#7085]）（[sensor.qnap 文档]）
+- 添加对来自 Neato 的地图数据的支持（[@turbokongen] - [#6939]）（[neato 文档]）（[camera.neato 文档]）（[sensor.neato 文档]）（新平台）
+- 添加对 IKEA Trådfri 网关的初始支持（[@ggravlingen] - [#7074]）（[light.tradfri 文档]）（新平台）
+- 提升 zwave node_entity 的线程安全性（[@andrey-git] - [#7087]）
+- Uber 版本号提升（[@armills] - [#7100]）（sensor.uber 文档）
+- 未配置产品 id 时应获取所有 id（[@armills] - [#7091]）
+- 将 aiohttp 升级到 2.0.7（[@fabaff] - [#7106]）
+- 更新文件头，为默认值添加常量，并更新日志消息（[@fabaff] - [#7110]）
+- 将 speedtest-cli 升级到 1.0.4（[@fabaff] - [#7105]）（[sensor.speedtest 文档]）
+- 移除全局禁用的 pylint 问题并更新文档字符串（[@fabaff] - [#7111]）
+- 为 automatic 使用第三方库 aioautomatic（[@armills] - [#7126]）
+- 将 chardet 升级到 3.0.2（[@fabaff] - [#7112]）
+- 将 ping 追踪器的 stderr 发送到 devnull（[@amelchio] - [#7096]）（[device_tracker.ping 文档]）
+- 将 Amcrest 模块升级到 1.1.9 以支持新固件版本：（[@tchellomello] - [#7130]）
+- MQTT 摄像头（[@MrMep] - [#7092]）（[camera.mqtt 文档]）（新平台）
+- 将版本号提升到 0.43.0.dev0（[@MartinHjelmare] - [#7132]）
+- 加载 zwave 面板（[@balloob] - [#7127]）（[zwave 文档]）
+- IKEA Trådfri 网关：添加对 RGB 的支持（[@ggravlingen] - [#7115]）（[light.tradfri 文档]）
+- 让 Trådfri 可被发现（[@balloob] - [#7128]）
+- 将版本号改为可选的字符串，以修复 iOS 1.0.1 引入的识别问题（[@robbiet480] - [#7141]）
+- 修复 zwave RGB 设置（[@armills] - [#7137]）
+- 在演示中用 cover 替换 rollershutter（[@robbiet480] - [#7140]）
+- 为自动化的初始状态添加调试日志（[@armills] - [#7068]）（[automation 文档]）
+- is_state 和 is_state_attr 始终返回 True/False（[@amelchio] - [#7138]）
+- 添加 LIFX 云端场景支持（[@amelchio] - [#7124]）（[scene.lifx_cloud 文档]）（新平台）
+- 修复名称消失的 LIFX 灯（[@amelchio] - [#7119]）（[light.lifx 文档]）
+- lutron：修复阻止回调注册的拼写错误（[@thecynic] - [#7148]）（[lutron 文档]）
+- 修复 HassIO 超时 bug（[@pvizeli] - [#7155]）
+- 小幅修复随机效果，以使用完整的 rgb 范围。因此 255 不再被排除。（[@Mister-Espria] - [#7156]）（[light.flux_led 文档]）（[light.yeelight 文档]）
+- 在 rest_command 中暴露 content_type（[@cmsimike] - [#7101]）
+- 添加 vera 电表。（[@pavoni] - [#7134]）（[vera 文档]）（[sensor.vera 文档]）
+- 添加对 tradfri 色温的支持（[@MartinHjelmare] - [#7153]）（[light.tradfri 文档]）
+- 禁用 MQTT 摄像头测试（[@balloob] - [#7164]）
+- myStrom WiFi 灯泡（[@fabaff] - [#7161]）
+- 修复 #7026，添加新的 wol 参数（[@titilambert] - [#7144]）（[switch.wake_on_lan 文档]）
+- 为 Wemo 开关添加订阅更新，修复 Insight 开关中的 bug，修复 wemo 动作传感器 bug，修复 wemo 发现（[@pavoni] - [#7135]）（[wemo 文档]）
+- 更新 neato.py（[@michaelarnauts] - [#7166]）（[neato 文档]）
+- 追踪已添加的播放器（[@molobrakos] - [#7149]）
+- 修复 id zone 不匹配的问题（[@gurumitts] - [#7165]）（[lutron_caseta 文档]）（破坏性变更）
+- 将 pytradfri 升级到 1.0（[@balloob] - [#7163]）
+- 值为 0 不应被视为 `unknown`。（[@aequitas] - [#7139]）
+- 升级 netdisco（[@balloob] - [#7171]）
+- 为 kodi 平台添加新服务（[@alexmogavero] - [#6426]）（[media_player 文档]）（[media_player.kodi 文档]）
+- 抑制回溯并将 PyMata 升级到 2.14（[@fabaff] - [#7176]）（[arduino 文档]）
+- 禁用 invalid-sequence-index（[@fabaff] - [#7177]）
+- 将 mypy 升级到 0.501（由 mypy-lang 更名而来）（[@fabaff] - [#7117]）
+- 为 API 失败添加条件（[@sytone] - [#7181]）
+- 将 history 添加到组件优先级列表（[@balloob] - [#7173]）
+- 微调 Tradfri（[@balloob] - [#7172]）（[light.tradfri 文档]）
+- MQTT 摄像头测试（[@MrMep] - [#7175]）
+- 更新 pylgtv 模块以修复超时问题（[@hmn] - [#7184]）（[media_player.webostv 文档]）（[notify.webostv 文档]）
+- 修复 wemo 发现（[@balloob] - [#7183]）（[wemo 文档]）（[light.wemo 文档]）（[switch.wemo 文档]）
+- 添加 Bose soundtouch 发现支持并升级 libsoundtouch 库（[@CharlesBlonde] - [#7005]）
+- Spotify 媒体播放器（[@happyleavesaoc] - [#6980]）（[media_player.spotify 文档]）（新平台）
+- JSON MQTT 设备追踪器（[@MrMep] - [#7055]）（新平台）
+- Opensky 传感器（[@happyleavesaoc] - [#7061]）（[sensor.opensky 文档]）（新平台）
+- 添加 ping 二进制传感器（[@fabaff] - [#7052]）（[binary_sensor.ping 文档]）（新平台）
+- 添加 light.pwm 组件。（[@soldag] - [#7009]）
+- 修复 LG webos TV 预览缺失时的错误（[@masarliev] - [#6755]）（[media_player.webostv 文档]）
+- 修复 Apple TV 的自动发现（[@postlund] - [#7188]）（[media_player.apple_tv 文档]）
+- 不可用时不再请求封面图（[@postlund] - [#7189]）（[media_player.apple_tv 文档]）
+- mvglive 的 bug 修复与改进（[@mountainsandcode] - [#6953]）（[sensor.mvglive 文档]）（破坏性变更）
+- 将 py-cpuinfo 升级到 3.2.0（[@fabaff] - [#7190]）（[sensor.cpuspeed 文档]）
+- 查询 modbus 传感器时支持输入寄存器。（[@LvivEchoes] - [#7082]）（[modbus 文档]）（[sensor.modbus 文档]）
+- 将 HassIO 添加到发现组件（[@pvizeli] - [#7195]）
+- LIFX 灯光效果（[@amelchio] - [#7145]）（[light.lifx 文档]）
+- HassIO API v2（[@pvizeli] - [#7201]）
+- LIFX 灯支持 xy_color（[@amelchio] - [#7208]）（[light.lifx 文档]）
+- 更新 ios.py（[@biacz] - [#7160]）
+- 修复 arwn 平台在接收到事件时更新 hass 状态（[@sdague] - [#7202]）
+- Issue 6749：将 pylgtv 更新到 0.1.6，以修复 asyncio 循环中的线程泄漏（[@hmn] - [#7199]）（[media_player.webostv 文档]）（[notify.webostv 文档]）
 
 [#6426]: https://github.com/home-assistant/home-assistant/pull/6426
 [#6755]: https://github.com/home-assistant/home-assistant/pull/6755
@@ -414,58 +414,58 @@ sensor:
 [@viswa-swami]: https://github.com/viswa-swami
 
 [arduino docs]: /integrations/arduino/
-[自动化 docs]: /integrations/自动化/
-[binary_sensor.ping docs]: /integrations/ping#binary-传感器
+[automation docs]: /integrations/automation/
+[binary_sensor.ping docs]: /integrations/ping#binary-sensor
 [binary_sensor.wemo docs]: /integrations/wemo
-[摄像头.foscam docs]: /integrations/foscam
-[摄像头.MQTT docs]: /integrations/摄像头.MQTT/
-[摄像头.neato docs]: /integrations/neato#摄像头
-[摄像头.synology docs]: /integrations/synology
-[温控 docs]: /integrations/温控/
+[camera.foscam docs]: /integrations/foscam
+[camera.mqtt docs]: /integrations/camera.mqtt/
+[camera.neato docs]: /integrations/neato#camera
+[camera.synology docs]: /integrations/synology
+[climate docs]: /integrations/climate/
 [device_tracker.mysensors docs]: /integrations/device_tracker.mysensors/
 [device_tracker.ping docs]: /integrations/ping
 [hassio docs]: /integrations/hassio/
 [input_slider docs]: /integrations/input_number
-[灯光.flux_led docs]: /integrations/flux_led
-[灯光.lifx docs]: /integrations/lifx
-[灯光.lutron_caseta docs]: /integrations/lutron_caseta/
-[灯光.mystrom docs]: /integrations/mystrom#灯光
-[灯光.服务.yaml docs]: /integrations/灯光.服务.yaml/
-[灯光.tradfri docs]: /integrations/tradfri
-[灯光.wemo docs]: /integrations/wemo
-[灯光.yeelight docs]: /integrations/yeelight
+[light.flux_led docs]: /integrations/flux_led
+[light.lifx docs]: /integrations/lifx
+[light.lutron_caseta docs]: /integrations/lutron_caseta/
+[light.mystrom docs]: /integrations/mystrom#light
+[light.services.yaml docs]: /integrations/light.services.yaml/
+[light.tradfri docs]: /integrations/tradfri
+[light.wemo docs]: /integrations/wemo
+[light.yeelight docs]: /integrations/yeelight
 [lutron docs]: /integrations/lutron/
 [lutron_caseta docs]: /integrations/lutron_caseta/
-[媒体播放器 docs]: /integrations/媒体播放器/
-[媒体播放器.apple_tv docs]: /integrations/apple_tv
-[媒体播放器.braviatv docs]: /integrations/braviatv
-[媒体播放器.gstreamer docs]: /integrations/gstreamer
-[媒体播放器.kodi docs]: /integrations/kodi
-[媒体播放器.spotify docs]: /integrations/spotify
-[媒体播放器.webostv docs]: /integrations/webostv#media-player
+[media_player docs]: /integrations/media_player/
+[media_player.apple_tv docs]: /integrations/apple_tv
+[media_player.braviatv docs]: /integrations/braviatv
+[media_player.gstreamer docs]: /integrations/gstreamer
+[media_player.kodi docs]: /integrations/kodi
+[media_player.spotify docs]: /integrations/spotify
+[media_player.webostv docs]: /integrations/webostv#media-player
 [modbus docs]: /integrations/modbus/
-[MQTT docs]: /integrations/MQTT/
+[mqtt docs]: /integrations/mqtt/
 [mysensors docs]: /integrations/mysensors/
 [neato docs]: /integrations/neato/
-[通知.kodi docs]: /integrations/kodi
-[通知.sendgrid docs]: /integrations/sendgrid
-[通知.webostv docs]: /integrations/webostv
-[场景.lifx_cloud docs]: /integrations/lifx_cloud
-[传感器.cpuspeed docs]: /integrations/cpuspeed
-[传感器.crimereports docs]: /integrations/crimereports
-[传感器.fido docs]: /integrations/fido
-[传感器.modbus docs]: /integrations/传感器.modbus/
-[传感器.mvglive docs]: /integrations/mvglive
-[传感器.neato docs]: /integrations/neato/
-[传感器.opensky docs]: /integrations/opensky
-[传感器.qnap docs]: /integrations/qnap
-[传感器.speedtest docs]: /integrations/speedtestdotnet
-[传感器.systemmonitor docs]: /integrations/systemmonitor
-[传感器.vera docs]: /integrations/vera#传感器
+[notify.kodi docs]: /integrations/kodi
+[notify.sendgrid docs]: /integrations/sendgrid
+[notify.webostv docs]: /integrations/webostv
+[scene.lifx_cloud docs]: /integrations/lifx_cloud
+[sensor.cpuspeed docs]: /integrations/cpuspeed
+[sensor.crimereports docs]: /integrations/crimereports
+[sensor.fido docs]: /integrations/fido
+[sensor.modbus docs]: /integrations/sensor.modbus/
+[sensor.mvglive docs]: /integrations/mvglive
+[sensor.neato docs]: /integrations/neato/
+[sensor.opensky docs]: /integrations/opensky
+[sensor.qnap docs]: /integrations/qnap
+[sensor.speedtest docs]: /integrations/speedtestdotnet
+[sensor.systemmonitor docs]: /integrations/systemmonitor
+[sensor.vera docs]: /integrations/vera#sensor
 [sun docs]: /integrations/sun/
-[开关.tplink docs]: /integrations/tplink
-[开关.wake_on_lan docs]: /integrations/wake_on_lan#开关
-[开关.wemo docs]: /integrations/wemo
+[switch.tplink docs]: /integrations/tplink
+[switch.wake_on_lan docs]: /integrations/wake_on_lan#switch
+[switch.wemo docs]: /integrations/wemo
 [telegram_bot docs]: /integrations/telegram_bot/
 [telegram_bot.polling docs]: /integrations/telegram_polling
 [telegram_bot.webhooks docs]: /integrations/telegram_webhooks
@@ -484,9 +484,9 @@ sensor:
 [#7267]: https://github.com/home-assistant/home-assistant/pull/7267
 [#7287]: https://github.com/home-assistant/home-assistant/pull/7287
 [@KlaasH]: https://github.com/KlaasH
-[遮盖.zwave docs]: /integrations/zwave#遮盖
+[cover.zwave docs]: /integrations/zwave#cover
 [recorder docs]: /integrations/recorder/
-[开关.wemo docs]: /integrations/wemo
+[switch.wemo docs]: /integrations/wemo
 [telegram_bot docs]: /integrations/telegram_bot/
 [telegram_bot.webhooks docs]: /integrations/telegram_webhooks
 [wemo docs]: /integrations/wemo/
@@ -501,7 +501,7 @@ sensor:
 [#7329]: https://github.com/home-assistant/home-assistant/pull/7329
 [#7337]: https://github.com/home-assistant/home-assistant/pull/7337
 [hassio docs]: /integrations/hassio/
-[通知.html5 docs]: /integrations/html5
-[通知.telegram docs]: /integrations/telegram
+[notify.html5 docs]: /integrations/html5
+[notify.telegram docs]: /integrations/telegram
 [telegram_bot.polling docs]: /integrations/telegram_polling
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://discord.gg/home-assistant

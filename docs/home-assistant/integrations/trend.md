@@ -1,49 +1,55 @@
 ---
 title: Trend
-description: 'The Trend integration allows you to create sensors which show the trend of numeric state orstateattributes from other entities. This sensor requires at。'
-ha_category:
-  - Binary sensor
-  - Helper
-  - Utility
 ha_release: 0.28
-ha_iot_class: Calculated
-ha_quality_scale: internal
 ha_domain: trend
+ha_integration_type: helper
+ha_category:
+  - Calculate a value
+ha_iot_class: calculated
+ha_quality_scale: internal
+ha_config_flow: true
+ha_codeowners:
+  - @jpbede
 ha_platforms:
   - binary_sensor
-ha_config_flow: true
-ha_integration_type: helper
-ha_codeowners:
-  - '@jpbede'
+description: 将 Trend 二进制传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Trend
 
-The **Trend** integration allows you to create sensors which show the trend of
-numeric `state` or`state_attributes` from other entities. This sensor requires
-at least two updates of the underlying sensor to establish a trend.
-Thus it can take some time to show an accurate state. It can be useful
-as part of automations, where you want to base an action on a trend.
+**Trend** 集成允许您创建传感器，以显示其他实体的数值 `state` 或 `state_attributes` 的趋势。该传感器需要被跟踪实体至少更新两次才能建立趋势，因此可能需要一些时间才能显示准确的状态。它在自动化中很有用，可以让您根据趋势来执行动作。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Trend helper 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Name:
-  description: The name the sensor should have. You can change it again later.
-Entity that the sensor tracks:
-  description: The sensor entity that is to be tracked and whose trend is to be detected.
-Attribute of the entity that the sensor tracks:
-  description: The attribute of the previous selected sensor entity that this sensor tracks. If no attribute is specified then the sensor will track the state.
-Invert the result:
-  description: Invert the result. A `true` value would mean descending rather than ascending.
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trend)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在屏幕顶部，选择标签页：[![Open **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)。
+- 在右下角，选择
+  [![Open Create helper in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trend) 按钮。
+
+- 搜索 **Trend** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Name`**：传感器的名称。之后您可以再次更改。
+- **`Entity that the sensor tracks`**：该传感器所跟踪的传感器或计数器实体。
+- **`Attribute of the entity that the sensor tracks`**：该传感器所跟踪的先前所选实体的属性。如果未指定属性，传感器将跟踪状态。
+- **`Invert the result`**：反转结果。`true` 值表示下降趋势而非上升趋势。
 
 ### YAML Configuration
 
-To enable Trend binary sensors in your installation,
-add the following to your "`configuration.yaml`" file:
+要在您的安装中启用 Trend 二进制传感器，
+请在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -56,88 +62,89 @@ binary_sensor:
 
 ```yaml
 sensors:
-  description: List of your sensors.
+  description: 您的传感器列表。
   required: true
   type: map
   keys:
     entity_id:
-      description: The entity that this sensor tracks.
+      description: 该传感器所跟踪的实体。
       required: true
       type: string
     attribute:
       description: >
-        The attribute of the entity that this sensor tracks.
-        If no attribute is specified then the sensor will track the state.
+        该传感器所跟踪的实体的属性。
+        如果未指定属性，传感器将跟踪状态。
       required: false
       type: string
     device_class:
-      description: Sets the [class of the device](/home-assistant/integrations/binary_sensor/), changing the device state and icon that is displayed on the frontend.
+      description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，更改前端显示的设备状态和图标。
       required: false
       type: string
     friendly_name:
-      description: Name to use in the Frontend.
+      description: 在前端使用的名称。
       required: false
       type: string
     invert:
       description: >
-        Invert the result. A `true` value would
-        mean descending rather than ascending.
+        反转结果。`true` 值表示
+        下降趋势而非上升趋势。
       required: false
       type: boolean
       default: false
     max_samples:
-      description: Limit the maximum number of stored samples.
+      description: 限制存储样本的最大数量。
       required: false
       type: integer
       default: 2
     min_samples:
-      description: The minimum number of samples that must be collected before the gradient can be calculated.
+      description: 在计算梯度之前必须收集的最小样本数量。
       required: false
       type: integer
       default: 2
     min_gradient:
       description: >
-        The minimum rate at which the observed value
-        must be changing for this sensor to switch on.
-        The gradient is measured in sensor units per second.
+        该传感器切换为开启状态时，观测值
+        必须达到的最小变化速率。
+        梯度以传感器单位每秒来度量。
       required: false
       type: string
       default: 0.0
     sample_duration:
       description: >
-        The duration **in seconds** to store samples for.
-        Samples older than this value will be discarded.
+        存储样本的持续时间（**以秒为单位**）。
+        早于该值的样本将被丢弃。
       required: false
       type: integer
       default: 0
     unique_id:
       description: >
-        An ID that uniquely identifies this sensor. Set this to a unique value to allow
-        customization through the UI and to enable the sensor to be placed in areas.
+        唯一标识该传感器的 ID。将其设置为唯一值，以便
+        通过 UI 进行自定义，并允许将传感器放置到区域中。
       required: false
       type: string
 ```
 
 ## Using Multiple Samples
 
-If the optional `sample_duration` and `max_samples` parameters are specified
-then multiple samples can be stored and used to detect long-term trends.
+如果指定了可选的 `sample_duration` 和 `max_samples` 参数，
+则可以存储多个样本并用于检测长期趋势。
 
-Each time the state changes, a new sample is stored along with the sample time. Samples older than `sample_duration` seconds will be discarded. The `max_samples` parameter must be large enough to store sensor updates over the requested duration. If you want to trend over two hours and your sensor updates every 120s then `max_samples` must be at least 60, i.e., 7200/120 = 60.
+每次状态改变时，都会存储一个新样本及其采样时间。早于 `sample_duration` 秒的样本将被丢弃。`max_samples` 参数必须足够大，以存储所请求持续时间内的传感器更新。如果您想跟踪两小时的趋势，而您的传感器每 120 秒更新一次，那么 `max_samples` 必须至少为 60，即 7200/120 = 60。
 
-A trend line is then fitted to the available samples, and the gradient of this
-line is compared to `min_gradient` to determine the state of the trend sensor.
-The gradient is measured in sensor units per second - so if you want to know
-when the temperature is falling by 2 degrees per hour,
-use a gradient of (-2) / (60 x 60) = -0.00055
+然后对可用样本拟合一条趋势线，并将该线的梯度与 `min_gradient` 进行比较，以确定趋势传感器的状态。梯度以传感器单位每秒来度量——因此，如果您想知道温度何时以每小时 2 度的速度下降，
+请使用梯度 (-2) / (60 x 60) = -0.00055
 
-The current number of stored samples is displayed on the States page.
+当前存储的样本数量显示在状态页面上。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## Examples
 
-In this section you find some real-life examples of how to use this sensor.
+在本节中，您可以找到一些关于如何使用该传感器的实际示例。
 
-This example indicates `true` if the sun is still rising:
+此示例在太阳仍在升起时指示 `true`：
 
 ```yaml
 binary_sensor:
@@ -148,9 +155,8 @@ binary_sensor:
         attribute: elevation
 ```
 
-This example creates two sensors to indicate whether the temperature is
-rising or falling at a rate of at least 3 degrees an hour,
-and collects samples over a two hour period:
+此示例创建两个传感器，用于指示温度是否以至少每小时 3 度的速率上升或下降，
+并在两小时的时间段内收集样本：
 
 ```yaml
 binary_sensor:

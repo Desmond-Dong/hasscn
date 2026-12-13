@@ -14,7 +14,7 @@ Home Assistant 提供多种配置选项来自定义您的智能家居系统。
 
 ## 高级配置
 
-- [自定义设备](/home-assistant/docs/configuration/customizing-devices) - 自定义设备和实体
+- [自定义设备](/home-assistant/docs/configuration/customizing-entities) - 自定义设备和实体
 - [实体域](/home-assistant/docs/configuration/entities_domains) - 实体域类型
 - [事件](/home-assistant/docs/configuration/events) - 事件系统
 - [包](/home-assistant/docs/configuration/packages) - 分包配置
@@ -28,6 +28,6 @@ Home Assistant 提供多种配置选项来自定义您的智能家居系统。
 
 ## 模板与故障排除
 
-- [模板](/home-assistant/docs/configuration/templating) - 使用 Jinja2 模板
+- [模板](/home-assistant/docs/templating) - 使用 Jinja2 模板
 - [状态对象](/home-assistant/docs/configuration/state_object) - 状态对象详解
 - [故障排除](/home-assistant/docs/configuration/troubleshooting) - 解决配置问题

@@ -1,31 +1,32 @@
 ---
-title: Nabu Casa 参加 Matter 成员大会
-description: Nabu Casa 在日内瓦的 Matter 成员大会上代表了 Home Assistant、我们的社区以及 Open Home 愿景。我们还将在 1 月举办一场关于 Matter 的专场直播！
+title: Nabu Casa 出席 Matter 会员会议
+description: Nabu Casa 代表 Home Assistant、我们的社区以及 Open Home 愿景出席了在日内瓦举行的 Matter 会员会议。我们还将在一月带来一场关于 Matter 的专题直播！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Nabu Casa 参加 Matter 成员大会
 
-一句话总结：我们在日内瓦的 Matter 成员大会上代表了 Home Assistant、我们的社区以及 Open Home 愿景。我们将在 1 月举办一场 Matter 直播，向你更新我们的进展并回答你的问题。欢迎在下方评论区留下你的问题！
+# Nabu Casa 出席 Matter 会员会议
 
-两周前，我和 Marcel van der Veldt、Stefan Agner 一起前往日内瓦，在 Connectivity Standards Alliance（CSA，连接标准联盟）成员大会上代表 Home Assistant、我们的社区以及 Open Home 愿景。这是一场非常重要的会议，来自世界各地的公司会在这里讨论并决定 Matter 标准及其落地实施方式。
+TL;DR：我们代表 Home Assistant、我们的社区以及开放家居（Open Home）愿景，出席了在日内瓦举行的 Matter 成员会议。我们将在一月举办一场直播，与大家聊聊 Matter，汇报我们的进展并回答大家的问题。请在下方评论区留下你的问题！
 
-_(Matter 是一项新的智能家居标准，承诺让每个人的智能家居设备都能跨平台、跨生态系统互相协作，同时保持本地运行和隐私保护。它由 CSA 负责开发，而 CSA 也是 Zigbee 的负责组织。)_
+两周前，我和 Marcel van der Veldt、Stefan Agner 一起前往日内瓦，代表 Home Assistant、我们的社区以及开放家居愿景，出席了连接标准联盟（CSA）的成员会议。这是一场重要的会议，来自世界各地的公司齐聚一堂，讨论并决定 Matter 标准及其实现方式。
+
+_（Matter 是新的智能家居标准，承诺让每个人的智能家居设备都能跨平台、跨生态系统，以本地化且保护隐私的方式协同工作。它由 CSA 开发，CSA 也是 Zigbee 的负责组织。）_
 
 <p class='img'>
 <img src="/home-assistant/images/blog/2023-11-matter-member-meeting/matter-image.jpg">
 Stefan 和 Marcel
 </p>
 
-我们之所以能够参加，是因为 [Nabu Casa](https://www.nabucasa.com) 是 CSA 的成员。这项费用来自你的 Home Assistant Cloud 订阅收入（谢谢你！）。加入 CSA，能确保我们获取官方技术文档和支持，从而把 Matter 更好地构建进 Home Assistant。它也让我们在 CSA 内部拥有发声权，可以用来为 Home Assistant 用户的利益以及我们的 Open Home 愿景发声。
+我们能够参会，是因为 [Nabu Casa](https://www.nabucasa.com) 是 CSA 的成员。我们用你们订阅 Home Assistant Link（前身为 Home Assistant Cloud）的收入来支付这笔费用（谢谢你们！）。CSA 会员资格确保我们能够获取官方技术文档和支持，以便将 Matter 构建到 Home Assistant 中。它还让我们在 CSA 内部拥有发言权，我们借此为 Home Assistant 用户和我们的开放家居愿景争取利益。
 
 <!--more-->
-我们很喜欢参加这类活动，也喜欢听到遇见的人分享各种精彩故事。在与 CSA 中负责 Matter 的工程师交流时，我们发现其中很多人自己家里就运行着 Home Assistant，而且还是这个项目的热情支持者！与设备制造商交流后，我们也意识到，Home Assistant 正被当作测试平台使用，因为我们的 Matter 服务器最灵活。这是一件很棒的事，因为这会提高 Matter 设备在 Home Assistant 中良好运行的概率，毕竟这些设备已经在上面实现并测试过了。
+我们很喜欢参加这类活动，聆听与会者的精彩故事。在与 CSA 中从事 Matter 开发的工程师交流时，我们注意到他们中很多人自己家里就在运行 Home Assistant，并且是这个项目的热情支持者！与设备制造商的交谈让我们意识到，Home Assistant 被用作测试平台，因为我们的 Matter 服务器是最灵活的。这非常棒，因为设备会在其上进行实现和测试，从而提高了 Matter 设备在 Home Assistant 中良好运行的可能性！
 
-我们参与 Matter 的开发，也意味着我们会定期与其他公司的工程师保持联系。当前市面上最受欢迎的 Matter 设备之一，Eve Energy Plug，带有自定义的能耗计量支持，而这项功能目前尚未被 Matter 标准正式支持。过去，你只能在 Eve 自家的应用中查看能耗数据。现在，我们已经与 Eve 合作，因此可以通过自定义 Matter 集群读取这些插座的测量数据，并在 Home Assistant 中展示出来！这项功能会在 Home Assistant 12 月版本中提供。如果你拥有 Eve Energy Plug，这就是我们送给你的提前圣诞礼物。
+我们参与 Matter 的开发也意味着我们与其他公司的工程师保持着定期联系。目前市场上最受欢迎的 Matter 设备之一，Eve Energy Plug，对能耗计量提供了自定义支持——这是当前 Matter 标准尚未支持的功能。以前查看能耗数据的唯一途径是使用 Eve 自己的应用。我们与 Eve 展开了合作，现在可以通过自定义 Matter 集群读取其插座的测量数据，并在 Home Assistant 中显示！此功能将在 Home Assistant 十二月版本中提供。如果你拥有 Eve Energy Plug，这就是我们送给你的一份提前的圣诞礼物。
 
 ## Home Assistant 与 Matter
 
-我们不只是加入了 CSA；我们还有专门的开发者在努力确保 Matter 成为 Home Assistant 中的一等公民。在我们看来，由于 Matter 协议具有本地运行的特性，它非常适合 Home Assistant 用户。我们的目标，是让 Home Assistant 成为一个在 CSA 注册并获得官方认证的 Matter 控制器。
+我们不仅仅是加入了 CSA；我们还有专门的开发人员致力于确保 Matter 在 Home Assistant 中成为一等公民。在我们看来，由于该协议的本地化特性，它对 Home Assistant 用户来说是理想的选择。我们的目标是让 Home Assistant 成为在 CSA 注册的、经过官方认证的 Matter 控制器。
 
-为了进一步分享我们在 Matter 方面持续推进的进展，我们将在 1 月举办一场直播。直播会完整更新 Matter 的当前状态，并深入介绍我们的后续计划。具体日期我们会很快公布。
+为了进一步介绍我们在 Matter 方面的持续进展，我们将在一月举办一场直播。直播将全面介绍 Matter 的现状，并深入讲解我们的计划。我们会尽快公布日期。
 
-我们不希望这只是我们单方面聊 Matter 的一场直播。我们知道你对 Matter 有很多问题，也有很多地方还不够清楚，或者希望我们帮你理解。所以请在下方评论区留下你最想问的问题！
+我们不希望这只是一场我们单方面向你讲述 Matter 的直播。我们知道你对 Matter 有很多疑问，有些事情还不清楚，或者你希望我们帮你理解。所以请在下方评论区提出你最关心的问题吧！

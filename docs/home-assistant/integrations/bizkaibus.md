@@ -1,37 +1,32 @@
 ---
 title: Bizkaibus
-description: 'Bizkaibus 集成将为您提供所选站点下一班公交车的时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
-  - Transport
-ha_iot_class: Cloud Polling
 ha_release: 0.93
-ha_codeowners:
-  - '@UgaitzEtxebarria'
 ha_domain: bizkaibus
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Public transport
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_codeowners:
+  - @UgaitzEtxebarria
+ha_platforms:
+  - sensor
+description: 关于如何在 Home Assistant 中集成 Bizkaibus 出行时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Bizkaibus
 
-**Bizkaibus** 集成将为您提供所选站点下一班公交车的时间。
+**Bizkaibus** 集成 集成将为您显示所选站点下一班公交车的到站时间。
 
-以下网站可以帮助您确定公交站点的 ID。您可以通过访问[下一个链接](https://apli.bizkaia.net/APPS/DANOK/TQ/DATOS_PARADAS/DATOS_Paradas.xml)并查找 STOP_ID 对应的 PR_CODE 来验证是否正确。
+以下网站可以帮助您确定公交站点的 ID。您可以前往[此链接](https://apli.bizkaia.net/APPS/DANOK/TQ/DATOS_PARADAS/DATOS_Paradas.xml)，查看 STOP_ID 对应的 PR_CODE，以确认其是否正确。
 
-为了正确使用传感器，所选路线必须在所选站点停靠。
+要正确使用该传感器，所选线路必须停靠所选站点。
 
-然后将数据添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+然后将数据添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 sensor:
   - platform: bizkaibus
     stopid: STOP_ID

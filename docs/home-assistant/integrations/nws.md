@@ -1,77 +1,59 @@
 ---
 title: National Weather Service (NWS)
-description: 'The NWS integration uses the National Weather Service(https://www.weather.gov) web API as a source for meteorological data for your location. 本页属于 Home。'
-
-ha_category:
-  - Weather
 ha_release: 0.99
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@MatthewFlamm'
-  - '@kamiyo'
 ha_domain: nws
+ha_integration_type: service
+ha_category:
+  - Forecasts
+ha_iot_class: Cloud Polling
 ha_config_flow: true
+ha_codeowners:
+  - @MatthewFlamm
+  - @kamiyo
 ha_platforms:
   - diagnostics
   - sensor
   - weather
-ha_integration_type: service
+description: 在 Home Assistant 中集成 National Weather Service 数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # National Weather Service (NWS)
 
-The **NWS** integration uses the [National Weather Service](https://www.weather.gov) web API as a source for meteorological data for your location.
+**NWS** 集成 使用 [National Weather Service](https://www.weather.gov) Web API 作为您所在位置气象数据的来源。
 
-## Configuration
+## 配置
 
-To add the **National Weather Service (NWS)** service to your Home Assistant instance, use this My button:
+要将 National Weather Service (NWS) service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nws)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=nws).
-- From the list, select **National Weather Service (NWS)**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nws) 按钮。
+
+- 搜索 **National Weather Service (NWS)** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-根据[API文档](https://www.weather.gov/documentation/services-web-api/)，API密钥需要一个字符串，建议在字符串中包含电子邮件地址。
+根据 [API 文档](https://www.weather.gov/documentation/services-web-api/)，API 密钥需要一个字符串，并且建议在字符串中包含一个电子邮件地址。
 
-提供 METAR 站点代码是可选的，如果未提供，将选择最接近纬度和经度的站点。如果没有提供电台，附近电台的列表将以“DEBUG”级别打印到日志中。也可以在[NOAA网站](https://www.cnrfc.noaa.gov/metar.php)上找到站点。仅包含三个字符的代码（例如“ADW”）应以字母 K、“KADW”作为前缀。
+提供 METAR 站点代码是可选的，如果不提供，将选择距离经纬度最近的站点。如果未提供站点，附近站点的列表将以 `DEBUG` 级别打印到日志中。站点也可以在 [NOAA 网站](https://www.cnrfc.noaa.gov/metar.php)上查找。只有三个字符的代码，例如 `ADW`，应加上字母 K 前缀，即 `KADW`。
 
-为配置中的每个条目创建一个天气实体。通过 [`weather.get_forecasts` 操作](/home-assistant/integrations/weather#action-weatherget_forecasts) 提供每小时和日/夜预报。为每个预测提供的时间是预测的开始时间。传感器在配置后也会被创建为禁用实体，并且可由用户启用。
+配置中的每个条目都会创建一个天气实体。每小时和白天/夜间预报通过 [`weather.get_forecasts` 动作](/home-assistant/integrations/weather#action-weatherget_forecasts)提供。每个预报所提供的时间是该预报的开始时间。配置后还会创建传感器作为已禁用的实体，用户可以启用它们。
 
-## 操作 `nws.get_forecasts_extra`
+## 动作列表
 
-`nws.get_forecasts_extra` 以类似于 `weather.get_forecasts` 的形式提供额外数据。请参阅 [`weather.get_forecasts` 文档](/home-assistant/integrations/weather#action-weatherget_forecasts)。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-| Data attribute | Optional | Description | Example |
-| ---------------------- | -------- | ----------- | --------|
-| `type` | no | The type of forecast, must be either `twice_daily` or `hourly`. | `twice_daily` |
+## 详情
 
-```yaml
-action: nws.get_forecasts_extra
-target:
-  entity_id:
-    - weather.khou
-data:
-  type: twice_daily
-response_variable: weather_forecast
-```
-
-响应数据字段是被调用目标实体的映射，每个目标实体都包含“预测”字段。
-“forecast”是给定时间点的预测条件列表，这些条件不是从“weather.get_forecasts”返回的。  仍为上下文提供“datetime”和“is_daytime”属性。
-
-| Response data | Description | Example |
-| ---------------------- | ----------- | -------- |
-| `datetime` | The time of the forecasted conditions. | 2023-02-17T14:00:00+00:00 |
-| `is_daytime` | Only set for `twice_daily` forecasts. | True |
-| `detailed_description` | Only set for `twice_daily` forecasts. | 50% Chance of rain, otherwise partly cloudy with a high of 75F. |
-| `short_description` | Short weather condition | Partly Sunny then Slight Chance Showers And Thunderstorms |
-
-## Details
-
-有关 API 的详细信息，请参阅 [NWS API 文档](https://www.weather.gov/documentation/services-web-api)。 [pynws](https://github.com/MatthewFlamm/pynws) 库用于检索数据。
+有关 API 的详细信息，请参阅 [NWS API 文档](https://www.weather.gov/documentation/services-web-api)。数据检索使用了 [pynws](https://github.com/MatthewFlamm/pynws) 库。

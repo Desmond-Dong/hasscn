@@ -1,32 +1,28 @@
 ---
 title: Garadget
-description: 'Garadget 集成可让您通过 Home Assistant 控制 Garadget(https://www.garadget.com/) 车库门控制设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Cover
 ha_release: 0.32
-ha_iot_class: Cloud Polling
 ha_domain: garadget
-ha_platforms:
-  - cover
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Blinds & curtains
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - cover
+description: 在 Home Assistant 中集成 Garadget 卷帘门的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Garadget
 
-**Garadget** 集成可让您通过 Home Assistant 控制 [Garadget](https://www.garadget.com/) 车库门控制设备。
+**Garadget** 集成 集成让您可以通过 Home Assistant 控制 [Garadget](https://www.garadget.com/) 车库门。
 
 ## 配置
 
-若要在您的安装中启用 Garadget 车库门实体，请将以下内容添加到您的 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中启用 Garadget 卷帘门，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 
  cover:
   - platform: garadget
@@ -45,12 +41,12 @@ ha_quality_scale: legacy
 
 ```yaml
 covers:
-  description: 您的车库门列表。
+  description: 您的车门列表。
   required: true
   type: list
   keys:
     device:
-      description: 这是您在 Garadget 门户中的设备 ID。可在 Garadget 网站或移动应用的设置部分找到。
+      description: 这是来自您的 Garadget 门户的设备 ID。可以在 Garadget 网站或移动应用程序的 Settings（设置）部分找到。
       required: true
       type: string
     username:
@@ -62,11 +58,11 @@ covers:
       required: false
       type: string
     access_token:
-      description: 从您的 Garadget 账户生成的 `access_token`。要获取 `access_token`，请在登录 Garadget 网站后，使用浏览器开发者工具的网络面板查看。当提供此项时，不再需要 `username` 和 `password`。
+      description: 从您的 Garadget 账户生成的 `access_token`。要获取 `access_token`，请在登录 Garadget 网站时使用网页浏览器开发者工具中的网络（network）标签页。提供此值时，则无需 `username` 和 `password`。
       required: false
       type: string
     name:
-      description: 在前端中使用的名称，否则将使用 Garadget 中配置的名称。
+      description: 在前端使用的名称，否则将使用在 Garadget 中配置的名称。
       required: false
       default: Garadget
       type: string
@@ -77,7 +73,6 @@ covers:
 <p class='img'>
   <img src='/home-assistant/images/integrations/garadget/cover_garadget_details.png' />
 </p>
-
 
 ```yaml
 # Related configuration.yaml entry
@@ -115,8 +110,7 @@ customize:
     icon: mdi:wifi
 ```
 
-
-Garadget 的某些传感器可能会在 **Activity** 部分产生大量杂项记录。可在您的 `configuration.yaml` 中使用以下配置排除这些条目。
+一些 Garadget 传感器可能会在 **Activity**（活动）部分造成大量杂乱信息。请在您的 `configuration.yaml` 中使用这段代码来排除这些条目。
 
 ```yaml
 logbook:
@@ -126,9 +120,9 @@ logbook:
       - sensor.garage_door_wifi_signal_strength
 ```
 
-从固件版本 1.17 开始，Garadget 设备原生支持 MQTT。用户可以将设备配置为“仅云端”、“云端和 MQTT”或“仅 MQTT”。
+从固件版本 1.17 开始，Garadget 设备原生支持 MQTT。这些选项允许最终用户以以下方式配置设备：“仅云端”、“云端和 MQTT”或“仅 MQTT”。
 
-若要将 Garadget 配置为 MQTT cover：
+要将 Garadget 配置为 MQTT 卷帘门：
 
 ```yaml
 mqtt:
@@ -152,4 +146,4 @@ mqtt:
 
 ```
 
-请将 `device_name` 替换为配置 Garadget 时提供的设备名称。
+将 device_name 替换为配置 Garadget 时提供的设备名称。

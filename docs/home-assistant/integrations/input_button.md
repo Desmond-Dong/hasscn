@@ -1,34 +1,32 @@
 ---
 title: Input button
-description: 'Input button 辅助集成允许您定义可通过用户界面按下的按钮，并可用于触发事物，如自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Automation
-  - Helper
 ha_release: 2022.2
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: input_button
 ha_integration_type: helper
+ha_category:
+  - Helpers
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 有关如何在 Home Assistant 中使用 input button 辅助元素的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Input button
 
-**Input button** 辅助集成允许您定义可通过用户界面按下的按钮，并可用于触发事物，如自动化。
+**Input button** 集成 可让你创建一个按钮辅助元素：这是一个你可以按下的实体，但它不会存储开启或关闭状态。由于该按钮并不绑定到某个物理设备，你可以用它从用户界面启动某些操作，例如运行脚本或触发自动化。例如，你可以创建一个按钮辅助元素来敲响门铃、重新启动某个例程，或给自己发送通知。
+
+当你按下按钮辅助元素时，Home Assistant 会记录按下的时间戳。你的自动化可以将这次按下作为触发器，这使得按钮辅助元素成为从仪表盘启动某个动作的便捷方式。
 
 ## 配置
 
-配置按钮辅助工具的首选方式是通过用户界面。
-要添加一个，请转到 **[**设置** > **设备与服务** > **辅助工具**](https://my.home-assistant.io/redirect/helpers/)** 并点击添加按钮；然后选择 **[按钮](https://my.home-assistant.io/redirect/config_flow_start/?domain=input_button)** 选项。
+1. 转到 [![Open **设置** > **设备与服务** > **辅助元素** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/) 并选择 **创建辅助元素**。
+2. 选择 **[![Open 按钮 in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=input_button)**。
 
-要通过用户界面添加 **辅助工具**，您的 "`configuration.yaml`" 中应该有 `default_config:`，除非您删除了它，否则默认情况下它应该已经存在。如果您从配置中删除了 `default_config:`，必须先将 `input_button:` 添加到您的 `configuration.yaml` 中，然后才能使用 UI。
-
-输入按钮也可以通过 "`configuration.yaml`" 配置：
+输入按钮也可以通过 `configuration.yaml` 进行配置：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 input_button:
   ring_bell:
-    name: 按门铃
+    name: Ring bell
     icon: mdi:bell
 ```
 
@@ -43,38 +41,50 @@ input_button:
       required: false
       type: string
     icon:
-      description: 在前端输入元素前显示的图标。
+      description: 在前端中显示在输入元素前面的图标。
       required: false
       type: icon
 ```
 
 ## 自动化示例
 
-`input_button` 实体是无状态的，即它不能像普通开关实体那样具有 `on` 或 `off` 状态。
+`input_button` 实体是无状态的，也就是说，它不能具有像普通开关实体那样的 `on` 或 `off` 状态。
 
-每个输入按钮实体确实会跟踪上次在 Home Assistant UI 中按下输入按钮实体或通过服务调用按下的时间戳。
+每个输入按钮实体都会记录该输入按钮实体上次在 Home Assistant 用户界面中被按下或通过动作被按下的时间戳。
 
-因为 Home Assistant 中输入按钮实体的状态是时间戳，这意味着我们可以在自动化中使用它。例如：
+要在按下按钮辅助元素时运行自动化，请使用[按钮被按下](/home-assistant/triggers/button.pressed/)触发器。例如：
 
 ```yaml
 triggers:
-  - trigger: state
-    entity_id: input_button.my_button
+  - trigger: button.pressed
+    target:
+      entity_id: input_button.my_button
 actions:
   - action: notify.frenck
     data:
-      message: "我的按钮已被按下！"
+      message: "My button has been pressed!"
 ```
 
-## 动作
+更多详细信息和示例，请参阅[按钮被按下](/home-assistant/triggers/button.pressed/)触发器。
 
-输入按钮实体公开一个动作：
-[**Settings** > **Developer tools** > **Actions**](https://my.home-assistant.io/redirect/developer_call_service/?service=input_button.press)
+## 动作列表
 
-此动作可用于触发该实体的按钮按下。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-```yaml
-- action: input_button.press
-  target:
-    entity_id: input_button.my_button
-```
+## 故障排除
+
+### 用户界面中缺少 Button 辅助元素选项
+
+#### 症状
+
+当你转到 [![Open **设置** > **设备与服务** > **辅助元素** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/) 添加辅助元素时，**Button** 选项并未列出。
+
+#### 描述
+
+按钮辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，该配置默认包含在你的 `configuration.yaml` 中。如果你删除了 `default_config:`，该选项就不再可用。
+
+#### 解决方案
+
+1. 将 `input_button:` 添加到你的 `configuration.yaml` 中。
+2. 重启 Home Assistant。
+3. 重启后，从用户界面创建你的按钮辅助元素。

@@ -1,50 +1,47 @@
 ---
 title: Notify.Events
-description: 'The Notify.Events service(https://notify.events/) is an integration for the notify integration. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
 ha_release: 0.112
-ha_category:
-  - Notifications
 ha_domain: notify_events
-ha_codeowners:
-  - '@matrozov'
-  - '@papajojo'
-ha_iot_class: Cloud Push
-ha_platforms:
-  - notify
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Push notifications
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+ha_codeowners:
+  - @matrozov
+  - @papajojo
+ha_platforms:
+  - notify
+description: 将 Notify.Events 服务与您的 Home Assistant 通知进行集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Notify.Events
 
-## Description
+## 描述
 
-The [Notify.Events service](https://notify.events/) is an integration for the **notify** integration. 
+[Notify.Events 服务](https://notify.events/) 是 **notify** 集成的一个 集成。
 
-该平台允许您快速配置不同收件人之间的消息分发，无论他们习惯如何接收通知：
+该平台允许您快速配置在不同接收者之间分发消息，无论他们习惯于通过何种方式接收通知：
 
-- [电报](https://telegram.org/)
+- [Telegram](https://telegram.org/)
 - [Viber](https://viber.com/)
 - [Slack](https://slack.com/)
 - [Rocket.Chat](https://rocket.chat/)
 - [Discord](https://discordapp.com/)
-- 贾伯/XMPP
-- 网页推送
-- 短信
-- 语音通话
+- Jabber / XMPP
+- Webpush
+- SMS
+- VoiceCall
 
-您可以在[此处](https://notify.events/features)找到完整支持的信使列表。
+您可以在[这里](https://notify.events/features)找到完整支持的消息服务列表。
 
-## Setting up
+## 设置
 
-To start getting notifications, you need to follow those simple steps:
- 
-1. Sign up to [Notify.Events](https://notify.events/) and create a Channel
-2. Add **Home Assistant** source to this channel and get your **token**
-3. Add the Notify.Events integration to your installation by adding the following to your `configuration.yaml` file:
+要开始接收通知，您需要按照以下简单步骤操作：
+
+1. 注册 [Notify.Events](https://notify.events/) 并创建一个频道（Channel）
+2. 将 **Home Assistant** 来源添加到该频道，并获取您的 **token**
+3. 通过在您的 `configuration.yaml` 文件中添加以下内容，将 Notify.Events 集成添加到您的安装中：
 
 ```yaml
 notify_events:
@@ -53,13 +50,14 @@ notify_events:
 
 ```yaml
 token:
-  description: Your channel source token.
+  description: 您的频道来源 token。
   required: true
   type: string
 ```
 
-Now you can use notify_events integration as a platform for your **notify service**, add the following to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. The integration is shown on the integrations page under [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/). Its entities are listed on the integration card itself and on the [**Entities**](https://my.home-assistant.io/redirect/entities/) tab.:
+现在您可以将 notify_events 集成作为 **notify 服务**的平台使用，在您的 `configuration.yaml` 文件中添加以下内容。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
+：
 
 ```yaml
 # Example configuration.yaml entry
@@ -71,21 +69,21 @@ notify:
 
 ```yaml
 name:
-  description: "The optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action."
+  description: "可选参数 `name` 允许创建多个通知器（notifier）。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   type: string
   default: notify
 ```
 
-### That's it!
+### 大功告成！
 
-现在，您可以使用 Home Assistant 中的“notify.events”操作来：
+现在您可以在 Home Assistant 中使用 `notify.events` 动作来：
 - 发送任何通知或警报
-- 按“级别”和“优先级”分配事件
-- 附加**文件**和**图像**（本地或远程）
-- ..并继续使用您最喜欢的信使来接收它们！
+- 按 `level` 和 `priority` 分发事件
+- 附加**文件**和**图片**（本地或远程）
+- ……并且继续使用您喜爱的消息服务来接收它们！
 
-### Example action
+### 动作示例
 
 ```yaml
 - action: notify.events
@@ -103,23 +101,23 @@ name:
 
 ### 消息可选参数
 
-以下属性可以放置在“data”中以实现扩展功能。
+以下属性可以放置在 `data` 中以实现扩展功能。
 
-| Attribute  | Description                                                                                                                                                                                      |
+| 属性       | 描述                                                                                                                                                                                             |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`    | Message title.                                                                                                                                                                                   |
-| `level`    | For recipients who have differences in the display of messages at different levels, this level will be applied.<br>Available values: `verbose`, `info`, `notice`, `warning`, `error`, `success`. |
-| `priority` | For recipients which supports priority, the message will be highlighted accordingly.<br>Available values: `lowest`, `low`, `normal`, `high`, `highest`.                                          |
-| `images`   | Array of images to attach (see item properties below).                                                                                                                                           |
-| `files`    | Array of files to attach (see item properties below).                                                                                                                                            |
-| `token`    | Notify.Events channel token (in case you want to override the channel to get this message to).                                                                                                   |
+| `title`    | 消息标题。                                                                                                                                                                                       |
+| `level`    | 对于在不同级别显示消息有所差异的接收者，将应用此级别。<br>可用值：`verbose`、`info`、`notice`、`warning`、`error`、`success`。                                                                    |
+| `priority` | 对于支持优先级的接收者，消息将相应地高亮显示。<br>可用值：`lowest`、`low`、`normal`、`high`、`highest`。                                                                                          |
+| `images`   | 要附加的图片数组（参见下方条目属性）。                                                                                                                                                           |
+| `files`    | 要附加的文件数组（参见下方条目属性）。                                                                                                                                                           |
+| `token`    | Notify.Events 频道 token（如果您想覆盖接收此消息的频道）。                                                                                                                                       |
 
-每一项图像和文件都具有以下属性：
+images 和 files 的每个条目都具有以下属性：
 
-| Property                     | Required | Description      |
+| 属性                         | 必需     | 描述             |
 | ---------------------------- | -------- | ---------------- |
-| `path` or `url` or `content` | True     | File source.     |
-| `name`                       | False    | Result file name |
-| `mime_type`                  | False    | File MIME-type   |
+| `path` 或 `url` 或 `content` | 是       | 文件来源。       |
+| `name`                       | 否       | 结果文件名       |
+| `mime_type`                  | 否       | 文件 MIME 类型   |
 
 要有效地使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

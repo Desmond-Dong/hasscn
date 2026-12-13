@@ -1,21 +1,21 @@
 ---
 title: Saunum
-description: 'Saunum 集成可将你的 Saunum Leil(https://saunum.com/en/product/control-devices/) 桑拿控制单元接入 Home Assistant。Saunum(https://saunum.com/) 是一家爱沙尼亚公司。'
-ha_iot_class: Local Polling
 ha_release: 2025.12
-ha_codeowners:
-  - '@mettolen'
 ha_domain: saunum
-ha_integration_type: device
-ha_config_flow: true
-ha_quality_scale: platinum
 related:
   - url: https://www.saunum.com/
-    title: Saunum
+  - title: Saunum
   - url: https://saunum.com/en/product/control-devices/
-    title: Saunum Leil product page
+  - title: Saunum Leil 产品页面
+ha_integration_type: device
 ha_category:
-  - Climate
+  - Pools & spas
+  - Thermostats & heating
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @mettolen
 ha_platforms:
   - binary_sensor
   - climate
@@ -23,281 +23,254 @@ ha_platforms:
   - light
   - number
   - sensor
+description: 将 Saunum 桑拿控制单元集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Saunum
 
-**Saunum** 集成可将你的 [Saunum Leil](https://saunum.com/en/product/control-devices/) 桑拿控制单元接入 Home Assistant。[Saunum](https://saunum.com/) 是一家爱沙尼亚公司，专注于带有智能功能的先进桑拿加热器和控制系统。
+**Saunum** 集成 可将您的 [Saunum Leil](https://saunum.com/en/product/control-devices/) 桑拿控制单元与 Home Assistant 集成。[Saunum](https://saunum.com/) 是一家爱沙尼亚公司，致力于打造具有智能功能的先进桑拿加热器和控制系统。
 
-借助 Leil 控制单元，你可以精确控制温度、自定义桑拿体验，并监控桑拿运行状态。
+借助 Leil 控制单元，您可以精确控制温度、定制桑拿体验，并监控桑拿的运行状态。
 
 ## 支持的设备
 
-已知此集成支持以下设备：
+以下设备已知可被该集成支持：
 
 - Saunum Leil 触摸屏控制面板
 
-## 先决条件
+## 前提条件
 
-设置此集成前，你需要：
+在设置该集成之前，您需要：
 
-1. 已安装 Saunum Leil 桑拿控制单元，并将其连接到你的网络。
-2. 知道控制单元的 IP 地址。你可以在 Leil 触摸面板上找到：
-   - 前往 **Settings** > **Modbus Settings**
+1. 已安装 Saunum Leil 桑拿控制单元并连接到您的网络。
+2. 知道控制单元的 IP 地址。您可以在 Leil 触摸面板上找到：
+   - 导航至 **Settings** > **Modbus Settings**
    - 记下显示的 IP 地址
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Saunum device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-    description: "你的 Saunum Leil 控制单元的 IP 地址。你可以在 Leil 触摸面板的 **Settings** > **Modbus Settings** 中找到它。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=saunum)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=saunum) 按钮。
+
+- 搜索 **Saunum** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：您的 Saunum Leil 控制单元的 IP 地址。您可以在 Leil 触摸面板的 **Settings** > **Modbus Settings** 下找到它。
 
 <details>
 <summary>更改温度单位</summary>
 
-
-Home Assistant 中显示的温度单位由 Home Assistant 系统设置控制，而不是由此集成或 Leil 触摸面板设置控制。
+Home Assistant 中显示的温度单位由您的 Home Assistant 系统设置控制，而不是由该集成或 Leil 触摸面板设置控制。
 
 要在摄氏度和华氏度之间切换：
 
-1. 前往 [**Settings** > **System** > **General**](https://my.home-assistant.io/redirect/general/)。
-2. 在 **Unit system** 下，选择：
+1. 前往 [![Open **Settings** > **System** > **General** in your Home Assistant instance.](https://my.home-assistant.io/badges/general.svg)](https://my.home-assistant.io/redirect/general/)。
+2. 在 **Unit system** 下，选择以下之一：
    - **Metric** 表示摄氏度（°C）
    - **Imperial** 表示华氏度（°F）
-3. 温度实体会自动更新为你选择的单位显示。
+3. 温度实体将自动更新为您所选单位的显示方式。
 
-Saunum Leil 控制单元原生使用摄氏度运行，即使你在 Leil 触摸面板显示设置中选择了华氏度也是如此。当 Home Assistant 选择 Imperial 单位制时，会自动将温度转换并显示为华氏度。温度范围如下：
+Saunum Leil 控制单元本身以摄氏度运行，即使在 Leil 触摸面板显示设置中选择了华氏度也是如此。当选择 Imperial 单位系统时，Home Assistant 会自动转换并以华氏度显示温度。温度范围为：
 
 - 摄氏度：40-100°C
 - 华氏度：104-212°F
-
 
 </details>
 
 ## 使用桑拿
 
-### 开始一次桑拿会话
+### 开始桑拿会话
 
-1. 将 **Sauna** 气候实体设为加热模式，以**开启会话**。
-2. 使用气候实体的温度调节控件**调整目标温度**（40-100°C / 104-212°F）。
-3. （可选）**调整风扇模式**，以控制桑拿空气循环风扇速度。
+1. **开启会话**：将 **Sauna** 气候实体设置为加热模式。
+2. **调节目标温度**：使用气候实体的温度旋钮（40-100°C / 104-212°F）。
+3. **调节风扇模式**（可选）：控制桑拿空气循环风扇的速度。
 
-启动后，桑拿会开始加热到目标温度，并在达到配置的持续时间后自动关闭。在会话进行期间，你无法更改桑拿类型、桑拿时长或风扇时长设置。
+会话开始后，桑拿开始加热至目标温度，并在配置的时长结束后自动关闭。在会话进行期间，您无法更改桑拿类型、桑拿时长或风扇时长设置。
 
 :::note
-当桑拿门处于打开状态时，你无法启动桑拿会话。控制单元会出于安全原因阻止加热启动。尝试开始加热前，请先关闭桑拿门。你可以使用 **Door open** 二进制传感器监控门状态。
-
+桑拿门打开时无法开始桑拿会话。作为安全措施，控制单元会阻止加热启动。在尝试开始加热会话之前，请先关闭桑拿门。您可以使用 **Door open** 二进制传感器监控门的状态。
 :::
+
 ### 桑拿类型预设模式
 
-Saunum Leil 控制单元支持三种桑拿类型预设，可分别保存不同的温度、桑拿时长和风扇时长配置。这些预设可让你快速以不同设置开始桑拿会话。
+Saunum Leil 控制单元支持三种桑拿类型预设，可以存储不同的温度、桑拿时长和风扇时长配置。这些预设让您可以快速以不同的设置开始桑拿会话。
 
-你可以使用气候实体的预设模式控件选择当前预设。该预设决定启动桑拿会话时温度、持续时间和风扇设置的默认值。
+您可以使用气候实体的预设模式控件选择当前激活的预设。预设决定了开始桑拿会话时温度、时长和风扇设置的默认值。
 
 :::note
-仅当桑拿会话未激活时，才可以更改预设模式（桑拿类型）。
-
+预设模式（桑拿类型）只能在桑拿会话未激活时更改。
 :::
+
 #### 自定义预设名称
 
-预设名称可以直接在 Saunum Leil 控制单元上配置。你也可以在 Home Assistant 中自定义预设名称，使其与你设备上的名称保持一致：
+预设名称可以在 Saunum Leil 控制单元本身上进行配置。您也可以在 Home Assistant 中自定义预设名称，以匹配您设备上配置的名称：
 
-1. 前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) 中的 Saunum 集成。
-2. 为你的 Saunum Leil 设备选择 **Configure**。
-3. 为三个桑拿类型预设分别输入自定义名称，使其与你在 Leil 触摸面板中配置的名称一致，例如 **Finnish Sauna**、**Quick Session**、**Deep Heat**。
+1. 在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 中前往 Saunum 集成。
+2. 为您的 Saunum Leil 设备选择 **Configure**。
+3. 为三个桑拿类型预设分别输入自定义名称，以匹配您在 Leil 触摸面板上配置的名称（例如 **Finnish Sauna**、**Quick Session**、**Deep Heat**）。
 4. 选择 **Submit** 保存更改。
 
-自定义预设名称会立即显示在气候实体的预设模式选择器中，让你更容易识别并选择偏好的桑拿配置。
+自定义预设名称将立即出现在气候实体的预设模式选择器中，便于识别和选择您偏好的桑拿配置。
 
 ### 风扇模式设置
 
-桑拿加热器内置通风风扇，可帮助空气循环并保持温度分布均匀。你可以在桑拿会话进行期间使用气候实体的风扇模式控件调整风扇速度：
+桑拿加热器内置通风风扇，有助于空气循环并保持温度均匀分布。您可以在桑拿会话进行期间使用气候实体的风扇模式控件调节风扇速度：
 
-- **Off** (0)：关闭风扇
-- **Low** (1)：低速
-- **Medium** (2)：中速
-- **High** (3)：高速
+- **Off**（0）：风扇关闭
+- **Low**（1）：低风扇速度
+- **Medium**（2）：中风扇速度
+- **High**（3）：高风扇速度
 
 :::note
-仅当桑拿会话处于激活状态时（加热模式开启），才可以更改风扇模式。桑拿关闭时，风扇模式设置不可用。
-
+只有在桑拿会话激活（加热模式开启）时才能更改风扇模式。当桑拿关闭时，风扇模式设置不可用。
 :::
-:::warning
-**火灾和烫伤风险**：将毛巾、衣物或清洁用品等可燃物留在桑拿加热器上方或附近，可能引燃并导致火灾，进而造成财产损失、严重伤害或死亡。高温的桑拿表面也可能造成严重烫伤。
 
-不要让正在加热的桑拿长时间无人看管。始终确保通风良好，切勿将可燃物放在桑拿加热器附近或其上方。开始加热前，请确保桑拿区域内没有可燃物。
+:::warning
+**火灾和烧伤危险**：留在桑拿加热器上或附近易燃物品（如毛巾、衣物或清洁用品）可能被点燃并引发火灾，导致财产损失、严重伤害或死亡。高温的桑拿表面可能造成严重烧伤。
+
+切勿长时间让加热中的桑拿处于无人看管状态。务必确保通风良好，切勿在桑拿加热器附近或上面放置易燃物品。在开始加热会话之前，请保持桑拿区域没有可燃物品。
 
 <details>
 <summary>远程控制安全指南</summary>
 
-
 通过 Home Assistant 远程控制桑拿时：
 
-- 开始远程加热前，务必确认桑拿内无人。
-- 确保桑拿内部及周围没有遗留可燃物。
-- 设置合适的会话时长，避免长时间无人值守运行。
-- 定期查看报警传感器，确认是否存在安全问题。
-- 桑拿表面，尤其是靠近加热器的位置，可能导致严重烫伤。桑拿高温时请务必小心。
-
+- 在开始远程加热会话之前，务必确认桑拿房内无人。
+- 确保桑拿房内或附近没有遗留易燃物品。
+- 设置适当的会话时长，以防止长时间无人看管运行。
+- 定期监控报警传感器，留意任何安全问题。
+- 桑拿表面，尤其是加热器附近，可能造成严重烧伤。桑拿高温时请小心谨慎。
 
 </details>
-
-
 :::
+
 ## 支持的功能
 
-**Saunum** 集成会提供以下实体。
+**Saunum** 集成提供以下实体。
 
-### 气候
+### Climate（气候）
 
 - **Sauna**
-  - **说明**：桑拿的主要气候控制实体，可用于设置目标温度并控制加热。
-  - **功能**：温度控制、HVAC 模式（off、heat）、风扇模式（off、low、medium、high）、预设模式（桑拿类型选择）。
+  - **描述**：桑拿的主气候控制，允许您设置目标温度并控制加热。
+  - **功能**：温度控制、HVAC 模式（关闭、加热）、风扇模式（关闭、低、中、高）、预设模式（桑拿类型选择）。
 
-### 灯光
+### Lights（灯）
 
 - **Sauna light**
-  - **说明**：如果照明连接到控制单元，可用于控制桑拿灯光。
+  - **描述**：如果灯连接到控制单元，则可控制桑拿照明。
   - **功能**：打开或关闭桑拿灯。
 
-### 数值实体
+### Numbers（数字）
 
 - **Sauna duration**
-  - **说明**：配置桑拿会话在自动关闭前可运行多长时间。
+  - **描述**：配置桑拿会话在自动关闭之前运行的时长。
   - **单位**：分钟
   - **范围**：1-720 分钟（0-12 小时）
   - **默认值**：未设置时为 120 分钟（2 小时）
-  - **备注**：在桑拿会话激活期间无法更改。
+  - **备注**：在桑拿会话进行期间无法更改。
 
 - **Fan duration**
-  - **说明**：配置桑拿空气循环风扇在自动关闭前运行多长时间。
+  - **描述**：配置桑拿空气循环风扇在自动关闭之前运行的时长。
   - **单位**：分钟
-  - **范围**：1-30 分钟
+  - **范围**：1-15 分钟
   - **默认值**：未设置时为 15 分钟
-  - **备注**：在桑拿会话激活期间无法更改。
+  - **备注**：在桑拿会话进行期间无法更改。
 
-### 传感器
+### Sensors（传感器）
 
 - **Temperature**
-  - **说明**：桑拿内部当前温度。
-  - **单位**：取决于你的 Home Assistant 单位系统，可显示为 °C（摄氏度）或 °F（华氏度）。
+  - **描述**：桑拿房内的当前温度。
+  - **单位**：°C（摄氏度）或 °F（华氏度），取决于您的 Home Assistant 单位系统。
 
 - **Heater elements active**
-  - **说明**：当前激活的加热元件数量（0-3）。
+  - **描述**：激活的加热元件数量（0-3）。
   - **用途**：监控加热强度和功耗。
 
 - **On time**
-  - **说明**：Leil 触摸屏控制面板自上次重启以来的累计运行时间。
+  - **描述**：Leil 触摸屏控制面板自上次重启以来的累计运行时间。
   - **单位**：秒
-  - **备注**：此传感器默认禁用。如果你想跟踪使用统计，请在实体设置中启用它。
+  - **备注**：该传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想跟踪使用统计信息，请在实体设置中启用它。
 
-### 二进制传感器
+### Binary sensors（二进制传感器）
 
 - **Door open**
-  - **说明**：指示当前桑拿门是否打开。
+  - **描述**：指示桑拿门当前是否打开。
   - **设备类别**：Door
-  - **用途**：用于出于安全和自动化目的监控桑拿门状态。
+  - **用途**：出于安全和自动化目的监控桑拿门状态。
 
 - **Door open during heating alarm**
-  - **说明**：当加热器正在运行时打开桑拿门所触发的安全报警。
+  - **描述**：当加热器正在运行时打开桑拿门而触发的安全报警。
   - **设备类别**：Problem
   - **类别**：Diagnostic
-  - **用途**：重要安全警报，用于防止过热并确保安全运行。
+  - **用途**：防止过热并确保安全运行的重要安全警报。
 
 - **Door open too long alarm**
-  - **说明**：当桑拿门长时间保持打开状态时触发的报警。
+  - **描述**：当桑拿门长时间保持打开时触发的报警。
   - **设备类别**：Problem
   - **类别**：Diagnostic
-  - **用途**：提醒你可能存在能源浪费或门未关闭的问题。
+  - **用途**：提醒您可能存在能源浪费或门被遗忘未关。
 
 - **Thermal cutoff alarm**
-  - **说明**：当因温度过高而触发热保护断路时产生的关键安全报警。
+  - **描述**：当因过热导致热安全切断装置启动时触发的关键安全报警。
   - **设备类别**：Problem
   - **类别**：Diagnostic
-  - **用途**：需要立即处理，表示存在严重过热情况。
+  - **用途**：需要立即关注——表示存在严重的过热情况。
 
 - **Internal temperature alarm**
-  - **说明**：当内部电子元件温度过高时触发的报警。
+  - **描述**：当内部电子元件温度过高时触发的报警。
   - **设备类别**：Problem
   - **类别**：Diagnostic
   - **用途**：表示控制单元可能存在通风或散热问题。
 
 - **Temperature sensor shorted alarm**
-  - **说明**：表示温度传感器发生短路的诊断报警。
+  - **描述**：指示温度传感器短路的诊断报警。
   - **设备类别**：Problem
   - **类别**：Diagnostic
-  - **用途**：表示传感器故障，需要技术维护。
+  - **用途**：传感器故障，需要技术维修。
 
 - **Temperature sensor disconnected alarm**
-  - **说明**：表示温度传感器断开连接或开路的诊断报警。
+  - **描述**：指示温度传感器断开连接或存在断路的诊断报警。
   - **设备类别**：Problem
   - **类别**：Diagnostic
-  - **用途**：表示传感器连接有问题，需要技术维护。
+  - **用途**：传感器连接问题，需要技术维修。
 
 :::important
-请定期查看报警类二进制传感器。任何处于活动状态的报警传感器都表示存在潜在的安全或运行问题，应立即处理。触发安全报警时，桑拿加热器会自动关闭。
-
+请定期监控报警二进制传感器。任何处于激活状态的报警传感器都表示存在潜在的安全或运行问题，应立即处理。当触发安全报警时，桑拿加热器将自动关闭。
 :::
-## 操作
 
-**Saunum** 集成提供以下操作。
+## 动作列表
 
-### 操作：Start session
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-`saunum.start_session` 操作可使用自定义时长、目标温度和风扇时长来启动桑拿会话。与气候实体相比，此操作提供了更细粒度的控制，让你可以在一次调用中指定所有会话参数。
+## 示例
 
-- **数据属性**: `entity_id`
-  - **说明**: Saunum 气候实体的实体 ID。
-  - **必需**: 是
+使用 Saunum 集成可以创建的自动化示例。
 
-- **数据属性**: `duration`
-  - **说明**: 会话时长，使用时间段格式表示，例如 `{"hours": 2}`。默认值为 2 小时。
-  - **必需**: 否
+### 桑拿就绪通知（带灯光）
 
-- **数据属性**: `target_temperature`
-  - **说明**: 目标温度，单位为摄氏度（40-100）。默认值为 80。
-  - **必需**: 否
-
-- **数据属性**: `fan_duration`
-  - **说明**: 风扇时长，使用时间段格式表示，例如 `{"minutes": 10}`。默认值为 10 分钟。
-  - **必需**: 否
-
-:::note
-当桑拿门打开时，你无法启动桑拿会话。控制单元会出于安全原因阻止加热启动。
-
-:::
-#### 示例
-
-```yaml
-action: saunum.start_session
-target:
-  entity_id: climate.saunum_leil
-data:
-  duration:
-    hours: 2
-  target_temperature: 80
-  fan_duration:
-    minutes: 10
-```
-
-## 自动化
-
-以下是一些你可以使用 Saunum 集成创建的自动化示例。
-
-### 桑拿就绪通知与灯光联动
-
-当达到目标温度时，发送通知并打开桑拿灯。
+当达到目标温度时发送通知并打开桑拿灯。
 
 <!-- markdownlint-disable MD034 -->
-[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fsauna-ready-notification-with-light-saunum%2F986784)
+[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/)
 <!-- markdownlint-enable MD034 -->
 
 <details>
 <summary>YAML 配置示例</summary>
-
 
 ```yaml
 alias: "Sauna ready notification with light"
@@ -308,102 +281,107 @@ description: >-
 mode: restart
 
 variables:
-  sauna_climate: climate.saunum_leil
   notification_title: "Sauna is Ready!"
   notification_message: "Your sauna has reached {target_temperature}°C. Enjoy!"
 
 triggers:
   - trigger: state
     entity_id: climate.saunum_leil
-    to: "heat"
+    to: heat
     from: "off"
-    id: session_start
 
 actions:
   - wait_template: >-
-      {% set current = state_attr(sauna_climate, 'current_temperature') | float(0) %}
-      {% set target = state_attr(sauna_climate, 'temperature') | float(0) %}
+      {% set current = state_attr('climate.saunum_leil', 'current_temperature') | float(0) %}
+      {% set target = state_attr('climate.saunum_leil', 'temperature') | float(0) %}
       {{ current >= target }}
     continue_on_timeout: false
   - action: light.turn_on
     target:
       entity_id: light.saunum_leil
-  - action: notify.mobile_app_your_phone
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
     data:
       title: "{{ notification_title }}"
       message: >-
-        {% set target_temperature = state_attr(sauna_climate, 'temperature') | int %}
+        {% set target_temperature = state_attr('climate.saunum_leil', 'temperature') | int %}
         {{ notification_message.replace('{target_temperature}', target_temperature | string) }}
 
 ```
-
 
 </details>
 
 ## 数据更新
 
-**Saunum** 集成默认每 1 分钟从控制单元 polls 一次数据。
+**Saunum** 集成默认每 1 分钟从控制单元轮询一次数据。
 
 ## 已知限制
 
-- 此集成使用 Modbus TCP 协议与控制单元通信。请确保你的网络允许通过 502 端口通信。
-- 当桑拿会话处于激活状态时，无法更改桑拿时长、风扇时长和桑拿类型。
-- 此集成不提供重启功能，如有需要，可通过 Leil 触摸屏控制面板执行。
+- 该集成使用 Modbus TCP 协议与控制单元通信。请确保您的网络允许 502 端口上的通信。
+- 当桑拿会话激活时，无法更改桑拿时长、风扇时长和桑拿类型。
+- 该集成不提供重启功能，可以通过 Leil 触摸屏控制面板进行重启。
 
 ## 故障排除
 
 <details>
 <summary>无法连接到设备</summary>
 
+**症状：**“无法连接到设备”
 
-**症状：** "Failed to connect to the device"
+在尝试设置该集成时，您收到连接失败的错误消息。
 
-尝试设置集成时，你会收到连接失败的错误消息。
-
-这通常意味着控制单元在你的网络中不可达，或者 Modbus TCP 设置不正确。
+这通常意味着控制单元在您的网络上不可达，或 Modbus TCP 设置不正确。
 
 要解决此问题，请尝试以下步骤：
 
-1. 确认控制单元已通电并连接到你的网络。
+1. 确认控制单元已通电并连接到您的网络。
 2. 在 Leil 触摸面板上检查 IP 地址：
    - 前往 **Settings** > **Modbus Settings**。
-   - 确认 IP 地址与你输入的一致。
-3. 确保 Home Assistant 实例可以访问控制单元：
-   - 尝试从 Home Assistant 主机系统 ping 该 IP 地址。
-   - 检查是否有防火墙或网络隔离阻止通信。
-4. 确认 **502** 端口可访问：
-   - 检查路由器和防火墙设置。
-5. 确保没有其他设备或软件已经通过同一个 Modbus 连接与控制单元通信。
-
+   - 确认 IP 地址与您输入的一致。
+3. 确保您的 Home Assistant 实例可以访问控制单元：
+   - 尝试从您的 Home Assistant 主机系统 ping 该 IP 地址。
+   - 检查是否有防火墙或网络分段阻止通信。
+4. 确认端口 **502** 可访问：
+   - 检查您的路由器和防火墙设置。
+5. 确保没有其他设备或软件已在同一 Modbus 连接上与控制单元通信。
 
 </details>
 
 <details>
-<summary>实体显示为 unavailable</summary>
+<summary>实体显示为不可用</summary>
 
+**症状：**所有实体显示为“不可用”
 
-**症状：** 所有实体都显示为 "unavailable"
+设置成功后，实体已出现但显示不可用状态。
 
-成功设置后，实体已经出现，但状态显示为 unavailable。
-
-这表明集成最初连接成功，但现在无法与控制单元通信。
+这表示该集成最初成功连接，但现在无法与控制单元通信。
 
 1. 检查控制单元是否仍然通电。
-2. 确认 Home Assistant 与控制单元之间的网络连接正常。
-3. 检查控制单元的 IP 地址是否发生变化（DHCP）：
-   - 可以考虑在路由器中为控制单元设置静态 IP 地址。
-   - 如果 IP 地址已变化，请使用新地址删除并重新添加该集成。
-4. 如果通信问题仍然存在，请重启 Saunum Leil 控制单元。
-
+2. 验证 Home Assistant 与控制单元之间的网络连接。
+3. 检查控制单元的 IP 地址是否已更改（DHCP）：
+   - 考虑在路由器中为控制单元设置静态 IP 地址。
+   - 如果 IP 地址已更改，请使用新地址移除并重新添加该集成。
+4. 如果通信问题持续存在，请重启 Saunum Leil 控制单元。
 
 </details>
 
-## 删除集成
+## 移除该集成
 
-此集成遵循标准删除流程，无需额外步骤。
+该集成遵循标准的集成移除流程。无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

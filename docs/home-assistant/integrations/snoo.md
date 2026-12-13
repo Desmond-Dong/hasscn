@@ -1,18 +1,15 @@
 ---
 title: Happiest Baby Snoo
-description: 'Snoo(https://www.happiestbaby.com/products/snoo-smart-bassinet) 是由 Happiest Baby(https://www.happiestbaby.com/) 推出的智能婴儿床，帮助宝宝入睡并保持睡眠状态。'
-ha_category:
-  - Binary Sensor
-  - Event
-  - Select
-  - Sensor
-  - Switch
-ha_iot_class: Cloud Push
 ha_release: 2025.3
+ha_domain: snoo
+ha_integration_type: hub
+ha_category:
+  - Health & wellbeing
+ha_iot_class: Cloud Push
+ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - '@Lash-L'
-ha_domain: snoo
+  - @Lash-L
 ha_platforms:
   - binary_sensor
   - button
@@ -20,73 +17,93 @@ ha_platforms:
   - select
   - sensor
   - switch
-ha_integration_type: hub
-ha_quality_scale: bronze
+description: 将 Snoo 集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Happiest Baby Snoo
 
-[Snoo](https://www.happiestbaby.com/products/snoo-smart-bassinet) 是由 [Happiest Baby](https://www.happiestbaby.com/) 推出的智能婴儿床，帮助宝宝入睡并保持睡眠状态。
-
+[Snoo](https://www.happiestbaby.com/products/snoo-smart-bassinet) 是由 [Happiest Baby](https://www.happiestbaby.com/) 制造的智能婴儿摇篮，可以帮助宝宝入睡并保持睡眠。
 
 ## 安装集成
-此集成遵循标准的集成安装流程，无需额外步骤。
+此集成遵循标准集成安装流程，无需额外步骤。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Happiest Baby Snoo hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snoo)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snoo) 按钮。
+
+- 搜索 **Happiest Baby Snoo** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Username`**：您的 Snoo 账户的用户名或电子邮件地址。
+- **`Password`**：您的 Snoo 账户的密码。
 
 ## 二进制传感器
 
-### 左右安全卡扣
+### 左右安全夹
 
-显示左侧或右侧安全卡扣是否已连接到宝宝的襁褓。
+指示左侧或右侧安全夹是否连接到宝宝的襁褓上。
 
 ## 事件
 
 ### Snoo 事件
 
-这些是设备广播出来的事件，其中最值得关注的是宝宝哭泣事件。
+这些是您的设备广播的事件。最值得关注的事件是宝宝哭泣。
 
-可能的事件包括：
+它们可以是：
 
-- Timer - 当前 Snoo 等级的计时器已启动或更新。
-- Cry - Snoo 检测到宝宝哭泣。
-- Command sent - Snoo 收到了一条命令。
-- Safety clip changed - 左侧或右侧安全卡扣已断开或连接。
-- Long activity press - 长按活动按钮。
-- Activity press - 短按活动按钮。
-- Power button pressed - 按下电源按钮。
-- Status requested - 集成或移动应用请求了状态更新。
-- Sleepytime sounds updated - Sleepytime sounds 已被开启或关闭。
-- Config change - 某项配置已更改，例如 motion limiter。
+- Timer - 当前 Snoo 档位的计时器已启动或更新。
+- Cry - Snoo 检测到您的宝宝在哭泣。
+- Command sent - Snoo 已接收到一条命令。
+- Safety clip changed - 左侧或右侧安全夹已断开或连接。
+- Long activity press - 活动按钮被长按。
+- Activity press - 活动按钮被按下。
+- Power button pressed - 电源按钮被按下。
+- Status requested - 集成或您的移动应用请求了状态更新。
+- Sleepytime sounds updated - Sleepytime 声音被开启或关闭。
+- Config change - 某项配置发生了变化，例如晃动限制器。
 
 ## 传感器
 
 ### 状态
 
-Snoo 可能处于以下 8 种状态之一：
-1. Baseline - Snoo 启动时的基础状态，尚未检测到需要进一步安抚。
-2. Level 1 - 最低级别的安抚
+Snoo 可以处于以下 8 种状态之一：
+1. Baseline - 这是 Snoo 启动时的基本状态。它尚未检测到需要进一步安抚。
+2. Level 1 - 这是最低的安抚档位。
 3. Level 2
 4. Level 3
 5. Level 4
-6. Stop - Snoo 已停止运行
-7. Pre-timeout - Snoo 正准备回到停止旋转状态
-8. Timeout - Snoo 正在停止旋转
+6. Stop - Snoo 已停止运行。
+7. Pre-timeout - Snoo 正在准备停止轮换档位。
+8. Timeout - Snoo 正在停止轮换档位。
 
 ## 剩余时间
-该值表示 Snoo 距离下次切换等级还有多久；如果当前没有计划切换等级，则显示为 Unknown。
+这表示距离 Snoo 更换档位还有多长时间；如果当前不打算更换档位，则为 Unknown（未知）。
 
-## 选择器
+## 选择
 
 ### 强度
 
-这允许您设置 Snoo 的安抚等级。
+这允许您设置 Snoo 的安抚级别。
 
-1. Baseline - Snoo 启动时的基础状态，尚未检测到需要进一步安抚。
-2. Weaning baseline - 与 Baseline 相同，但不包含运动。
-3. Level 1 - 最低级别的安抚。
+1. Baseline - 这是 Snoo 启动时的基本状态。它尚未检测到需要进一步安抚。
+2. Weaning baseline - 与 Baseline 相同，但不包含晃动。
+3. Level 1 - 这是最低的安抚档位。
 4. Level 2
 5. Level 3
 6. Level 4
@@ -94,24 +111,38 @@ Snoo 可能处于以下 8 种状态之一：
 
 ## 开关
 
-### 等级锁定
+### 档位锁定
 
-将 SNOO 的节奏锁定在宝宝偏好的等级（Baseline、Level 1 或 Level 2）。
+将 SNOO 的节奏锁定在宝宝最喜欢的档位（Baseline、Level 1 或 Level 2）。
 
-### Sleepytime sounds
+### Sleepytime 声音
 
-允许您在把宝宝放入 SNOO 前，或在抱出宝宝换尿布/喂奶后，开启 SNOO 的安抚声音。
+允许您在将宝宝放入 SNOO 之前，或在为宝宝换尿布或喂奶而将宝宝抱出 SNOO 之后，开启 SNOO 的安抚声音。
 
 ## 按钮
 
-### Start
+### 启动
 
-为 SNOO 启动 Sleepytime sounds 和运动。此操作会遵循 car ride 或 weaning mode 等设置。
+启动 SNOO 的 Sleepytime 声音和晃动。此操作会遵循诸如乘车模式或断奶模式等设置。
 
-## 移除此集成
+## 数据更新
 
-### To remove an integration instance from Home Assistant
+该集成通过 Happiest Baby 云订阅来自您 SNOO 的更新。它在启动时会请求一次 SNOO 的状态，之后 SNOO 会在变化发生时推送这些变化。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+## 移除集成
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

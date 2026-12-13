@@ -1,36 +1,83 @@
 ---
 title: Govee lights local
-description: '使用本地 API 控制，将 Govee(https://www.govee.com/) 灯具接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - light
 ha_release: 2024.2
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Galorhallen'
 ha_domain: govee_light_local
+ha_category:
+  - Lighting
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @Galorhallen
 ha_platforms:
+  - diagnostics
   - light
-ha_integration_type: integration
+description: 关于如何通过 Govee 本地 API 集成 Govee 灯的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Govee lights local
 
-使用本地 API 控制，将 [Govee](https://www.govee.com/) 灯具接入 Home Assistant。
+通过本地 API 控制将 [Govee](https://www.govee.com/) 灯集成到 Home Assistant 中。
 
-若要在 Govee 设备上启用本地控制，请参阅[这里](https://app-h5.govee.com/user-manual/wlan-guide)的说明。
+要在您的 Govee 设备上启用本地控制，请参阅[此处](https://app-h5.govee.com/user-manual/wlan-guide)提供的说明。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Govee lights local integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=govee_light_local)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=govee_light_local) 按钮。
+
+- 搜索 **Govee lights local** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 支持的设备
 
+H1232,
+H1250,
+H1270,
+H1310,
+H1401,
+H14A1,
+H14C0,
+H14C1,
+H1630,
+H16B0,
+H16C0,
+H1A43,
+H1A45,
+H2A40,
+H2A41,
+H3200,
+H3500,
+H3501,
+H3510,
+H3511,
+H3751,
+H6004,
+H6006,
 H6008,
+H600A,
+H600D,
+H601A,
 H6020,
 H6022,
+H6038,
 H6039,
 H6042,
+H6043,
 H6046,
 H6047,
 H6048,
@@ -50,6 +97,7 @@ H606A,
 H6072,
 H6073,
 H6076,
+H6076A,
 H6078,
 H6079,
 H607C,
@@ -57,14 +105,24 @@ H6087,
 H6088,
 H608A,
 H608B,
+H608C,
 H608D,
+H6093,
+H6094,
+H6095,
+H609D,
+H60A0,
 H60A1,
 H60A4,
 H60A6,
+H60B0,
 H60B1,
 H60B2,
+H60C1,
 H610A,
 H610B,
+H610E,
+H610F,
 H6110,
 H6117,
 H612A,
@@ -72,6 +130,7 @@ H612B,
 H612C,
 H612D,
 H612F,
+H6141,
 H6143,
 H6144,
 H6159,
@@ -84,14 +143,20 @@ H6163,
 H6167,
 H6168,
 H6169,
+H616C,
+H616D,
+H616E,
 H6172,
 H6173,
 H6175,
 H6176,
+H617E,
+H6182,
 H618A,
 H618C,
 H618E,
 H618F,
+H618G,
 H619A,
 H619B,
 H619C,
@@ -104,10 +169,13 @@ H61A2,
 H61A3,
 H61A5,
 H61A8,
+H61A9,
+H61B1,
 H61B2,
 H61B3,
 H61B5,
 H61B6,
+H61B8,
 H61B9,
 H61BA,
 H61BC,
@@ -116,6 +184,7 @@ H61C2,
 H61C3,
 H61C5,
 H61D3,
+H61D4,
 H61D5,
 H61D6,
 H61E0,
@@ -126,9 +195,20 @@ H61F2,
 H61F5,
 H61F6,
 H6609,
+H6630,
+H6631,
 H6640,
 H6641,
+H6671,
+H6672,
+H6800,
 H6810,
+H6811,
+H6840,
+H6841,
+H6860,
+H6861,
+H6870,
 H6871,
 H7012,
 H7013,
@@ -136,19 +216,28 @@ H7020,
 H7021,
 H7025,
 H7026,
+H7027,
 H7028,
+H702A,
 H702B,
+H702C,
+H7030,
 H7033,
 H7037,
 H7038,
 H7039,
+H703A,
+H703B,
 H7041,
 H7042,
+H7045,
+H7046,
 H7050,
 H7051,
 H7052,
 H7053,
 H7055,
+H7056,
 H7057,
 H7058,
 H705A,
@@ -167,28 +256,68 @@ H7067,
 H706A,
 H706B,
 H706C,
+H7070,
+H7071,
+H7072,
+H7073,
 H7075,
 H7076,
+H7078,
+H707A,
+H707B,
+H707C,
 H7086,
+H7087,
 H7093,
+H7094,
 H70A1,
 H70A2,
 H70A3,
 H70B1,
 H70B3,
+H70B5,
 H70B6,
+H70B8,
 H70BC,
 H70C1,
 H70C2,
 H70C4,
 H70C5,
+H70C7,
+H70C9,
 H70D1,
+H70D2,
+H70D3,
+H8015,
+H801A,
+H801B,
+H801D,
 H8022,
+H8025,
+H8026,
+H802A,
+H8048,
+H8057,
 H805A,
+H805B,
 H805C,
+H8066,
+H8069,
 H8072,
-H80C5
+H8076,
+H8076A,
+H807C,
+H808A,
+H80A1,
+H80A4,
+H80C4,
+H80C5,
+H80D1,
+H8630,
+H8811,
+H8840,
+H8841
 
 :::note
-某些场景可能并不受所有设备支持。如果您发现某个场景在特定型号上无法使用，请在[底层库](https://github.com/Galorhallen/govee-local-api/issues)中提交 issue。
+并非所有设备都支持所有场景。如果您发现某个场景在特定型号上无法使用，请在[底层库](https://github.com/Galorhallen/govee-local-api/issues)中提交 issue。
 :::

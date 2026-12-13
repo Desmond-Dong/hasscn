@@ -1,17 +1,17 @@
 ---
-title: Home Assistant Companion for Android 1.6 and 1.7
-description: Today we're releasing a big update for our Android companion app including
-  actionable 通知, requesting location updates, 传感器 and more
+title: 适用于 Android 的 Home Assistant 伴侣应用 1.6 和 1.7
+description: 今天我们为 Android 伴侣应用发布了一次重大更新，新增可操作通知、请求位置更新、传感器等更多功能 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant Companion for Android 1.6 and 1.7
 
-在过去一周里，我们为 Home Assistant Companion for Android 带来了一些很棒的新功能和改进。我想借这个机会，重点介绍一下 1.6 和 1.7 版本中最近加入的内容。
+# 适用于 Android 的 Home Assistant 伴侣应用 1.6 和 1.7
 
-## 可交互通知
+在过去的一周里，我们为 Home Assistant Companion for Android 发布了一些非常棒的新功能和改进。我想借此机会介绍一下我们在 1.6 和 1.7 版本中引入的一些新内容。
 
-现在你可以动态为通知定义操作按钮。当你点击这些按钮中的任意一个时，应用会把事件回传给 Home Assistant，这样你就能根据用户点击的按钮执行对应操作。
+## 可操作的通知
 
-下面是一个示例：当车库门持续打开 30 分钟后，询问用户是否要将其关闭：
+现在您可以动态定义要附加到通知的操作按钮。当您点击其中一个按钮时，会向 Home Assistant 触发一个事件，以便您根据所选择的按钮采取相应的操作。
+
+下面是一个示例，在车库门打开 30 分钟后询问用户是否要关闭车库门：
 
 ```yaml
 automation:
@@ -44,40 +44,40 @@ automation:
         entity_id: cover.garage_door
 ```
 
-添加这些自动化后，只要车库门持续打开 30 分钟，你的设备就会收到一条类似下面的通知：
+添加这些自动化之后，只要您的车库门保持打开 30 分钟，您的设备就会收到如下所示的通知：
 
-![A 通知 showing an open garage](/home-assistant/images/blog/2020-02-android-16-17-release/garage.png)
+![显示打开的车库门的通知](/home-assistant/images/blog/2020-02-android-16-17-release/garage.png)
 
-当你按下“关闭车库门”按钮时……车库门就会自动关闭！
+当您按下"关闭车库"按钮时……您的车库门就会关闭！
 
-接下来几个版本里，我们还计划继续扩展通知能力，让它逐步追上 iOS 应用中已有的功能，比如把文本回复发送回 Home Assistant，以及支持关键警报等。
+我们计划在接下来的几个版本中继续扩展通知功能，以逐步对齐 iOS 应用中已有的功能。这包括向 Home Assistant 回传文本以及紧急警报等功能。
 
 ## 通过通知请求位置更新
 
-现在你只需发送一条内容为 `request_location_update` 的通知；当它到达设备后，应用就会在 Home Assistant 中更新当前位置。不过也别过度使用这个功能，因为它会消耗电池电量。
+您现在可以发送一条仅包含消息 `request_location_update` 的通知，一旦它到达您的设备，设备就会在 Home Assistant 中更新其当前位置。不过请谨慎使用此功能，因为它可能会消耗大量电量。
 
 ## 传感器
 
-在 1.7 版本中，我们首次为应用加入了传感器支持。目前你可以看到以下几个新传感器：
+1.7 版本的新功能中，我们为应用添加了首批传感器。目前，您可以看到以下新传感器：
 
-- Battery percentage
-- Battery 状态
-- Current Wi-Fi network information
+- 电池电量百分比
+- 电池状态
+- 当前 Wi-Fi 网络信息
 
-接下来我们还会继续扩展传感器支持，加入蜂窝网络状态等更多项目。
+我们计划在不久的将来继续扩展传感器，添加诸如蜂窝网络状态等更多内容。
 
 ## 文档
 
-感谢几位投入的志愿者以及一轮冲刺式推进，[我们的文档网站已经焕然一新](https://companion.home-assistant.io/)。新站点基于最新版 [Docusaurus](https://docusaurus.io/)，不仅整体视觉更新了，还加入了深色模式支持，看起来舒服多了！
+感谢几位热心的志愿者和一次冲刺，[我们的文档网站焕然一新](https://companion.home-assistant.io/)。它使用了最新版本的 [Docusaurus](https://docusaurus.io/)，这意味着它不仅换了新外观，还支持深色模式。看起来舒服多了！
 
-除了工具链更新之外，我们也开始系统整理 Android 与 iOS 之间的差异。之后你会看到 Android 和 Apple 的图标，用来标识各项功能适用于哪个平台。
+除了工具更新之外，我们还开始记录 Android 和 iOS 之间的差异。请留意 Android 和 Apple 的标志，以标明哪些功能在哪个平台上可用。
 
-长期来看，我们希望 Android 和 iOS 在功能以及与 Home Assistant 的交互方式上尽可能保持一致。这样一来，同时使用两个平台、或者准备切换平台的用户，都能几乎无缝地继续使用，而无需重新调整配置。
+随着时间的推移，我们计划在功能以及与 Home Assistant 交互的方式方面，尽可能让 Android 和 iOS 保持一致。让两个平台能够以相同的方式使用，这样同时使用两个平台或在不同平台之间切换的用户无需任何修改即可使用。
 
 ## 结语
 
-除了上面这些重点内容，我们还顺手消灭了数量相当可观的 Bug。感谢 [JBassett](https://github.com/JBassett)、[KBerstene](https://github.com/KBerstene)、[quthla](https://github.com/quthla) 和 [neopilou](https://github.com/neopilou) 为这些工作做出的贡献。
+除了上述亮点之外，我们还修复了数量可观的错误。感谢 [JBassett](https://github.com/JBassett)、[KBerstene](https://github.com/KBerstene)、[quthla](https://github.com/quthla) 和 [neopilou](https://github.com/neopilou) 为以上所有工作付出的努力。
 
-祝你用得开心！如果你喜欢这个应用，别忘了留下评分，这也能帮助更多用户发现它。
+享受新版本吧！如果您喜欢这个应用，别忘了给它评分，这将帮助其他用户发现这个应用。
 
 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_gb/badges/static/images/badges/en_badge_web_generic.png" width="155" style='border: 0;box-shadow: none;'></a>

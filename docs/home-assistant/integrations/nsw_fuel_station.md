@@ -1,41 +1,40 @@
 ---
 title: NSW Fuel Station Price
-description: 'The NSW Fuel Station Price integration uses the NSW Fuel Check App(https://www.fuelcheck.nsw.gov.au/app) data as a source for current fuel price data.。'
-
-ha_category:
-  - Car
 ha_release: 0.72
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@nickw444'
 ha_domain: nsw_fuel_station
+ha_category:
+  - Local services
+ha_iot_class: Cloud Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @nickw444
 ha_platforms:
   - sensor
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 将新南威尔士州（NSW）加油站油价集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # NSW Fuel Station Price
 
-The **NSW Fuel Station Price** integration uses the [NSW Fuel Check App](https://www.fuelcheck.nsw.gov.au/app) data as a source for current fuel price data.
+**NSW Fuel Station Price** 集成 集成使用 [NSW Fuel Check App](https://www.fuelcheck.nsw.gov.au/app) 的数据作为当前燃油价格数据的来源。
 
-## Setup
+## 设置
 
-要获取任何新南威尔士州加油站的加油站 ID，您需要：
+要获取新南威尔士州任意加油站的站点 ID，你需要：
 
-- 访问[燃油检查应用程序](https://www.fuelcheck.nsw.gov.au/app)。
-- 打开浏览器的开发者控制台（对于 Chrome，单击查看 -> 开发者 -> 开发者工具）。单击开发者控制台中的“网络”选项卡。
-- 在燃油检查应用程序中，搜索您的邮政编码或单击“我附近的燃油”。
-- 在开发者控制台中，您应该会看到对“/FuelCheckApp/v1/fuel/prices/bylocation”的请求。打开此请求并预览响应。找到您要添加的电台，然后复制“ServiceStationID”字段。
+- 访问 [Fuel Check App](https://www.fuelcheck.nsw.gov.au/app)。
+- 打开浏览器的开发者控制台（对于 Chrome，点击 View -> Developer -> Developer Tools）。在开发者控制台中点击 "Network" 标签页。
+- 在 Fuel Check App 中，搜索你的邮编或点击 "Fuel Near Me"。
+- 在开发者控制台中，你应该能看到一个对 `/FuelCheckApp/v1/fuel/prices/bylocation` 的请求。打开该请求并预览响应。找到你想要添加的加油站，记下 `ServiceStationID` 字段。
 
-Alternatively:
+或者：
 
-- 选择您想要查找其 ID 的电台。
-- 选择“报告该电台”。
-- 在打开的新页面的 URL 中，找到“serviceStationId”。
+- 选择你想要查找 ID 的加油站。
+- 选择 "Report this Station"。
+- 在新打开页面的 URL 中，找到 `serviceStationId`。
 
-## Configuration
+## 配置
 
-To add the NSW fuel station price sensor to your installation, add the following to your `configuration.yaml` file:
+要将新南威尔士州加油站油价传感器添加到你的安装中，请在你的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 sensor:
@@ -43,13 +42,57 @@ sensor:
     station_id: 291
 ```
 
+要跟踪多个加油站，请为每个加油站添加一个单独的 `nsw_fuel_station` 条目。你还可以为每个加油站指定多种燃油类型。以下示例为四个加油站分别请求六种燃油类型。只有当某个加油站和燃油类型的价格数据可用时，才会创建传感器。
+
+此示例中的加油站 ID 仅供参考。请按照上述步骤，将其替换为你想要监控的加油站的 ID。
+
+```yaml
+sensor:
+  - platform: nsw_fuel_station
+    station_id: 2069
+    fuel_types:
+      - "E10"
+      - "U91"
+      - "P95"
+      - "P98"
+      - "DL"
+      - "PDL"
+  - platform: nsw_fuel_station
+    station_id: 101
+    fuel_types:
+      - "E10"
+      - "U91"
+      - "P95"
+      - "P98"
+      - "DL"
+      - "PDL"
+  - platform: nsw_fuel_station
+    station_id: 1539
+    fuel_types:
+      - "E10"
+      - "U91"
+      - "P95"
+      - "P98"
+      - "DL"
+      - "PDL"
+  - platform: nsw_fuel_station
+    station_id: 20246
+    fuel_types:
+      - "E10"
+      - "U91"
+      - "P95"
+      - "P98"
+      - "DL"
+      - "PDL"
+```
+
 ```yaml
 station_id:
-  description: The ID of the station to track
+  description: 要跟踪的加油站 ID
   required: true
   type: string
 fuel_types:
-  description: A list of fuel types to track for the station. Must be one of `["E10", "U91", "E85", "P95", "P98", "DL", "PDL", "B20", "LPG", "CNG", "EV"]`. Descriptions of fuel types can be found [here](https://www.fuelcheck.nsw.gov.au/App/Home/FuelTypes).
+  description: 要为该加油站跟踪的燃油类型列表。必须是 `["E10", "U91", "E85", "P95", "P98", "DL", "PDL", "B20", "LPG", "CNG", "EV"]` 之一。燃油类型的说明可在[这里](https://www.fuelcheck.nsw.gov.au/App/Home/FuelTypes)找到。
   required: false
   default: "`['E10', 'U91']`"
   type: list

@@ -1,101 +1,156 @@
 ---
 title: Jewish Calendar
-description: 'Jewish Calendar 集成通过多个传感器公开犹太日历信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Calendar
-ha_iot_class: Calculated
 ha_release: 0.79
-ha_codeowners:
-  - '@tsvi'
 ha_domain: jewish_calendar
+ha_category:
+  - Calendars & to-dos
+ha_iot_class: calculated
+ha_config_flow: true
+ha_codeowners:
+  - @tsvi
 ha_platforms:
   - binary_sensor
+  - calendar
   - diagnostics
   - sensor
-ha_integration_type: integration
-ha_config_flow: true
+description: 在 Home Assistant 中集成犹太历（Jewish Calendar）集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Jewish Calendar
 
-**Jewish Calendar** 集成通过多个传感器公开犹太日历信息。
+**犹太历（Jewish Calendar）**集成通过多个传感器提供犹太历信息。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
 
-```yaml
-Language:
-  description: 文本传感器使用的语言，希伯来语（א' תשרי תשע"ט）或英文字符（1 Tishrei 5779）。有效选项为 `english` 和 `hebrew`。默认值为 `english`。
+要将 Jewish Calendar integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-Diaspora:
-  description: 将位置视为离散（חוץ לארץ）用于计算每周部分和节日。默认情况下，它将位置视为以色列（一天 Yom Tov），将其设置为 true 将显示第二天的 Yom Tov。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=jewish_calendar)
 
-Latitude, Longitude, Time Zone and Elevation:
-  description: 允许您覆盖 Home Assistant 提供的默认位置信息用于计算。
-```
+<details>
+<summary>手动配置步骤</summary>
 
-## 高级选项
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-```yaml
-Minutes before sunset for candle lighting:
-  description: 日落前多少分钟被视为点灯时间。在以色列，这通常是 20、30 或 40 分钟，具体取决于您的位置。在以色列以外，通常使用 18 或 24 分钟。*默认设置为 18 分钟。*
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-Minutes after sunset for Havdalah:
-  description: 默认情况下，Havdalah 时间被视为太阳在地平线下 8.5 度的时刻。通过指定此偏移量，Havdalah 时间将计算为相对于日落的静态时间偏移。
-```
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=jewish_calendar) 按钮。
+
+- 搜索 **Jewish Calendar** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Language`**：用于希伯来字符（א' תשרי תשע"ט）或英文字符（1 Tishrei 5779）的文本传感器所使用的语言。有效选项为 `english` 和 `hebrew`。默认值为 `english`。
+- **`Diaspora`**：在计算每周读经篇目和节日时，将所在位置视为流散地（חוץ לארץ）。默认情况下会将位置视为以色列（一天 Yom Tov），设置为 true 则会显示第二天的 Yom Tov。
+- **`Latitude, Longitude, Time Zone and Elevation`**：允许您覆盖 Home Assistant 提供的默认位置信息以用于计算。
+
+## 配置选项
+
+该集成提供以下配置选项：
+
+- **`Minutes before sunset for candle lighting`**：日落前多少分钟被视为点烛时间。在以色列，通常为 20、30 或 40 分钟，具体取决于您所在的位置。在以色列以外，习惯上使用 18 或 24。*默认设置为 18 分钟。*
+- **`Minutes after sunset for Havdalah`**：默认情况下，Havdalah 时间被视为太阳位于地平线以下 8.5 度的时刻。通过指定此偏移量，Havdalah 时间将计算为相对于日落的固定时间偏移。
+- **`Daily events to display`**：选择应在每日事件日历中显示的每日事件。默认显示希伯来历日期、日出、日落和天黑。
+- **`Learning schedule to display`**：选择应在学习日程日历中显示的学习日程。目前，Daf Yomi 是唯一可用的选项。
+- **`Yearly events to display`**：选择应在年度事件日历中显示的年度事件。默认显示节日、每周读经篇目、点烛和 Havdalah。您还可以添加数算俄梅珥（Omer count）。
+
+## 日历
+
+**犹太历（Jewish Calendar）**集成提供三个日历实体（entity），每个日历侧重于不同类型的犹太历事件。您可以通过集成的配置选项自定义每个日历中显示的事件类型。
+
+### 每日事件
+
+每日事件日历显示每天发生的基于时间的事件，例如希伯来历日期和哈拉卡（halachic）祈祷时间。可以配置以下事件类型：
+
+- **Hebrew date**：每天的希伯来历日期（例如，“1 Tishrei 5779”）
+- **Alot Hashachar**：哈拉卡黎明
+- **Netz Hachama**：哈拉卡日出
+- **Sof Zman Shema (Gr"A)**：根据 Gr"a 计算的诵读 Shema 的最晚时间
+- **Sof Zman Shema (Mg"A)**：根据 Mg"A 计算的诵读 Shema 的最晚时间
+- **Sof Zman Tefilla (Gr"A)**：根据 Gr"a 计算的 Tefilla 的最晚时间
+- **Sof Zman Tefilla (Mg"A)**：根据 Mg"A 计算的 Tefilla 的最晚时间
+- **Chatzot Hayom**：哈拉卡正午
+- **Mincha Gedola**：Mincha 的最早时间
+- **Mincha Ketana**：Mincha 的较佳时间
+- **Plag Hamincha**：Plag Hamincha
+- **Shkia**：日落
+- **T'set Hakochavim**：天黑（夜幕降临）
+
+默认显示希伯来历日期、日出（Netz Hachama）、日落（Shkia）和天黑（T'set Hakochavim）。
+
+### 学习日程
+
+学习日程日历显示每日学习日程。此日历[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以通过实体设置启用。可以配置以下事件类型：
+
+- **Daf Yomi**：根据 Daf Yomi 周期进行的每日塔木德学习页面
+
+### 年度事件
+
+年度事件日历显示与犹太历年相关的事件，例如节日和每周读经篇目。可以配置以下事件类型：
+
+- **Jewish holidays**：犹太节日，包括 Rosh Hashana、Yom Kippur、Sukkot、Chanukah、Purim、Pesach、Shavuot 等
+- **Torah portion**：每周读经篇目（Parshat Hashavua）
+- **Omer count**：在 Pesach 和 Shavuot 之间的 49 天内每日数算俄梅珥
+- **Candle lighting**：根据您的位置和配置的偏移量计算的安息日和节日点烛时间事件
+- **Havdalah**：根据您的位置和配置的偏移量计算的安息日和节日 Havdalah 时间事件
+
+默认显示节日、每周读经篇目、点烛和 Havdalah。数算俄梅珥可以通过配置选项添加。
 
 ## 传感器列表
 
 ### 数据传感器
 
-- `date`：显示今天的希伯来日期。
-- `parshat_hashavua`：显示每周部分（parshat hashavu'a - פרשת השבוע）
-- `holiday`：如果是节日，显示节日名称（_更多信息见下文_）。
-- `day_of_the_omer`：指示 Omer 日期（1-49）的整数传感器，如果当前不是 Omer 则为 0。
-- `daf_yomi`：显示日期的 daf yomi 页面。
+- `date`：显示今天的希伯来历日期。
+- `parshat_hashavua`：显示每周读经篇目（parshat hashavu'a - פרשת השבוע）
+- `holiday`：如果是节日，则显示节日名称 _（更多信息见下文）_。
+- `day_of_the_omer`：一个整数传感器，指示俄梅珥数算的第几天（1-49），如果当前不是数算俄梅珥期间则为 0。
+- `daf_yomi`：显示当天的 daf yomi 页面。
 
 ### 时间传感器
 
-*注意：由于各拉比对计算不同时间的意见不同，我们不对您宗教依赖这些计算承担任何责任。*
+*注意：由于拉比们对计算不同时间的观点各异，我们对您在宗教事务上依赖这些计算不承担任何责任。*
 
-时间传感器状态表示为 ISO8601 格式的 *UTC 时间*。
+时间传感器的状态以 ISO8601 格式的 *UTC 时间* 表示。
 
-- `alot_hashachar`：黎明第一道光（Alot Hashachar - עלות השחר）
-- `talit_and_tefillin`：披巾和经文匣的最早时间（Misheyakir - משיכיר）
-- `hanetz_hachama`：晨祷的最早时间（Hanetz Hachama - הנץ החמה）
-- `latest_time_for_shma_gr_a`：根据 Gr"a 的 Shma 阅读最后时间。
-- `latest_time_for_shma_mg_a`：根据 MG"A 的 Shma 阅读最后时间。
-- `latest_time_for_tefilla_gr_a`：根据 Gr"a 的完整晨祷最后时间。
-- `latest_time_for_tefilla_mg_a`：根据 MG"A 的完整晨祷最后时间。
+- `alot_hashachar`：黎明的第一缕光（Alot Hashachar - עלות השחר）
+- `talit_and_tefillin`：佩戴 tallit 和 tefillin 的最早时间（Misheyakir - משיכיר）
+- `hanetz_hachama`：Shacharit 的最早时间（Hanetz Hachama - הנץ החמה）
+- `latest_time_for_shma_gr_a`：根据 Gr"a 计算的诵读 Shma 的最晚时间。
+- `latest_time_for_shma_mg_a`：根据 MG"A 计算的诵读 Shma 的最晚时间。
+- `latest_time_for_tefilla_gr_a`：根据 Gr"a 计算的完整 shacharit 的最晚时间。
+- `latest_time_for_tefilla_mg_a`：根据 MG"A 计算的完整 shacharit 的最晚时间。
 - `chatzot_hayom`：一天的中点（Chatzot Hayom - חצות היום）
-- `mincha_gedola`：午后祷告的最早时间（Mincha Gedola - מנחה גדולה）
-- `mincha_ketana`：午后祷告的首选最早时间（Mincha Ketana - מנחה קטנה）
-- `plag_hamincha`：Plag Hamincha 时间（פלג המנחה）
+- `mincha_gedola`：Mincha 的最早时间（Mincha Gedola - מנחה גדולה）
+- `mincha_ketana`：Mincha 的较佳最早时间（Mincha Ketana - מנחה קטנה）
+- `plag_hamincha`：Plag Hamincha 的时间（פלג המנחה）
 - `shkia`：日落（Shkiya - שקיעה）
 - `t_set_hakochavim`：第一颗星星可见的时间（Tseit Hakochavim - צאת הכוכבים）
 - `t_set_hakochavim_3_stars`：三颗星星可见的时间，主要用于 Havdalah
-- `upcoming_shabbat_candle_lighting`：当前安息日（如果当前是安息日）或即将到来的安息日的点灯时间。
-- `upcoming_shabbat_havdalah`：当前安息日（如果当前是安息日）或即将到来的安息日的 Havdalah 时间。如果当前是三天假日，此值*可能*为 None（例如，如果假日是周六/周日/周一，而现在是周六，将没有 `shabbat_havdalah` 值。有关详细信息，请参阅 hdate 库中的注释。）
-- `upcoming_candle_lighting`：当前安息日或节日，或即将到来的安息日或节日的点灯时间。例如，如果今天是周日，而犹太新年是周一晚上到周三晚上，这将报告周一晚上犹太新年的点灯时间。这避免了在当前是节日时触发点灯前自动化的情况。要始终获取安息日时间，请使用 `upcoming_shabbat_candle_lighting` 传感器。
-- `upcoming_havdalah`：当前安息日或节日，或即将到来的安息日或节日的 Havdalah 时间。例如，如果今天是周日，而犹太新年是周一晚上到周三晚上，这将报告周三晚上犹太新年的 Havdalah 时间。要始终获取安息日时间，请使用 `upcoming_shabbat_havdalah` 传感器。
+- `upcoming_shabbat_candle_lighting`：当前安息日（如果当前是安息日）或即将到来的安息日的点烛时间。
+- `upcoming_shabbat_havdalah`：当前安息日（如果当前是安息日）或即将到来的安息日的 Havdalah 时间。如果当前是三天的节日，此值*可能*为 None（即，如果节日是周六/周日/周一，而今天是周六，则将没有 `shabbat_havdalah` 值。详情请参阅 hdate 库中的注释。）
+- `upcoming_candle_lighting`：当前安息日或 Yom Tov，或即将到来的安息日或 Yom Tov 的点烛时间。例如，如果今天是周日，而 Rosh Hashana 是周一晚上至周三晚上，则此传感器报告的是周一晚上 Rosh Hashana 的点烛时间。这避免了在当前是 Yom Tov 期间触发点烛前自动化（automation）的情况。要始终获取安息日时间，请使用 `upcoming_shabbat_candle_lighting` 传感器。
+- `upcoming_havdalah`：当前安息日或 Yom Tov，或即将到来的安息日或 Yom Tov 的 Havdalah 时间。例如，如果今天是周日，而 Rosh Hashana 是周一晚上至周三晚上，则此传感器报告的是周三晚上 Rosh Hashana 的 Havdalah 时间。要始终获取安息日时间，请使用 `upcoming_shabbat_havdalah` 传感器。
 
-### 二值传感器
+### 二进制传感器
 
-- `issur_melacha_in_effect`：指示当前是否不允许工作的布尔传感器。当前是安息日或节日时值为 _on_，否则为 _off_。
-- `erev_shabbat_hag`：指示即将到来的安息日或节日的布尔传感器。
-- `motzei_shabbat_hag`：指示安息日或节日已结束的布尔传感器。
+- `issur_melacha_in_effect`：一个布尔传感器，指示当前是否禁止 melacha。当前是安息日或 Yom Tov 时值为 _on_，否则为 _off_。
+- `erev_shabbat_hag`：一个布尔传感器，指示即将到来的是安息日或节日（Hag）。
+- `motzei_shabbat_hag`：一个布尔传感器，指示安息日或节日（Hag）已经结束。
 
 ### 节日传感器
 
 节日传感器包含 2 个属性：*type* 和 *id*。
 
-*id* 对自动化很有用，这样它们就不依赖于语言。
+*id* 对于自动化非常有用，因为它不依赖于语言。
 
-在 Tevet 月的 Rosh Chodesh，这总是落在光明节期间，传感器将报告两个值："Rosh Chodesh, Chanukah"。
+在 Rosh Chodesh Tevet（它总是落在 Chanukah 期间），传感器将报告两个值："Rosh Chodesh, Chanukah"。
 
-在以色列，Shvat 月 30 日，传感器将报告："Rosh Chodesh, Family day"。在 Tishrei 月 22 日，它将报告："Shmini Atzeret, Simchat Torah"。
+在以色列，在 Shvat 月 30 日，传感器将报告："Rosh Chodesh, Family day"。在 Tishrei 月 22 日，它将报告："Shmini Atzeret, Simchat Torah"。
 
-以下是传感器知道的节日列表及其选定的类型：
+以下是传感器已知的节日列表及其选定的类型：
 
 | ID                   | English                    | Hebrew                | Type                      |
 |----------------------|----------------------------|-----------------------|---------------------------|
@@ -141,59 +196,6 @@ Minutes after sunset for Havdalah:
 | tu_bav               | Tu B'Av                    | ט"ו באב               | MINOR_HOLIDAY             |
 | rosh_chodesh         | Rosh Chodesh               | ראש חודש              | ROSH_CHODESH              |
 
-## 操作
+## 动作列表
 
-可用操作：
-
-- `jewish_calendar.count_omer`
-
-### 操作 数 Omer
-
-`jewish_calendar.count_omer` 操作返回给定日期的数 Omer 祷文。
-
-| 数据属性 | 可选 | 描述                              |
-| -------------- | -------- | ---------------------------------------- |
-| `date`         | 是    | 获取 Omer 祝福的日期。默认为今天。 |
-| `after_sunset` | 是  | 如果为 true 且提供了日期，则根据日落后的希伯来日期计算 Omer 计数。如果未指定日期则忽略。默认为 true。 |
-| `nusach`       | 否     | Omer 祝福的 Nusach（传统）。 |
-| `language`     | 是    | 返回的语言。默认为希伯来语。 |
-
-如果给定日期没有 Omer 计数，消息将为空。
-支持的 nusachim 有：Ashkenaz、Sfarad、Adot Mizrah 和 Italian。
-
-#### 示例
-
-```yaml
-action: jewish_calendar.count_omer
-data:
-  nusach: sfarad
-  date: "2025-05-20"       # 可选；默认为今天
-  language: en             # 可选；默认为希伯来语
-  after_sunset: true       # 可选；默认为 true
-```
-
-将返回以下内容：
-
-```yaml
-message: Today is the thirty-seventh day, which are five weeks and two days of the Omer
-weeks: 5
-days: 2
-total_days: 37
-```
-
-#### 最小调用
-
-```yaml
-action: jewish_calendar.count_omer
-data:
-  nusach: sfarad
-```
-
-将根据希伯来日期返回当前希伯来语文本，考虑当前时间相对于日落。
-
-```yaml
-message: היום ארבעה עשר יום שהם שני שבועות לעומר
-weeks: 2
-days: 0
-total_days: 14
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

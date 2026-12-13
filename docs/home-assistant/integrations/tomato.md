@@ -1,34 +1,33 @@
 ---
 title: Tomato
-description: 'Tomato 集成可跟踪连接到运行 Tomato(https://tomato.groov.pl/) 固件的无线路由器上的设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Presence detection
 ha_release: pre 0.7
 ha_domain: tomato
+ha_category:
+  - Network presence
+  - Routers & network
 ha_iot_class: Local Polling
+ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 将 Tomato 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Tomato
 
-**Tomato** 集成可跟踪连接到运行 [Tomato](https://tomato.groov.pl/) 固件的无线路由器上的设备。
+**Tomato** 集成 集成可用于追踪连接到运行 [Tomato](https://tomato.groov.pl/) 固件的无线路由器的设备。
 
-由于 Tomato API 的限制，此集成只能跟踪无线设备。
+由于 Tomato API 的限制，此集成只能追踪无线设备。
 
-已确认此集成可与 [FreshTomato](https://freshtomato.org) 2020.8 一起使用，也可能兼容 [AdvancedTomato](https://advancedtomato.com/)。
+此集成已确认可与 [FreshTomato](https://freshtomato.org) 2020.8 正常工作，也可能适用于 [AdvancedTomato](https://advancedtomato.com/)。
 
 ## 设置
 
-此集成需要一个额外的配置变量 `http_id`。你可以登录 Tomato 管理界面，并在页面源代码中搜索 `http_id` 来获取其值。
+该集成需要一个额外的配置变量 `http_id`。该值可以通过登录 Tomato 管理界面，并在页面源代码中搜索 `http_id` 来获取。
 
 ## 配置
 
-要在你的安装中使用此设备跟踪器，请将以下内容添加到 `configuration.yaml` 文件中：
+要在您的安装中使用此设备追踪器，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 device_tracker:
   - platform: tomato
     host: YOUR_ROUTER_IP_ADDRESS
@@ -39,11 +38,11 @@ device_tracker:
 
 ```yaml
 host:
-  description: "你的路由器的 IP 地址或主机名，例如 `192.168.1.1` 或 `rt-ac68u`。"
+  description: "路由器的 IP 地址或主机名，例如 `192.168.1.1` 或 `rt-ac68u`。"
   required: true
   type: string
 port:
-  description: "你的路由器端口号，例如 `443`。"
+  description: "路由器的端口号，例如 `443`。"
   required: false
   type: integer
   default: 80/443 (automatically detected)
@@ -53,16 +52,16 @@ ssl:
   type: boolean
   default: false
 verify_ssl:
-  description: "如果需要关闭 HTTPS 资源的 SSL 验证（例如自签名证书），可设置为布尔值 `false` 或 `true`，或者传入设备上可用于验证的证书路径，例如 `/mnt/NAS/router_cert.pem`。"
+  description: "如果需要关闭 HTTPS 资源的 SSL 验证（例如自签名证书等），此项可以取布尔值 `false` 或 `true`，也可以传入设备上一个可用于验证的证书路径，例如 `/mnt/NAS/router_cert.pem`。"
   required: false
   type: [string, boolean]
   default: true
 username:
-  description: "具有管理权限的用户名，通常为 *admin*。"
+  description: "具有管理员权限的用户名，通常为 *admin*。"
   required: true
   type: string
 password:
-  description: "对应管理员账号的密码。"
+  description: "您所提供管理员账户的密码。"
   required: true
   type: string
 http_id:
@@ -71,11 +70,11 @@ http_id:
   type: string
 ```
 
-有关如何配置要跟踪的人员，请参阅 [device tracker 集成页面](/home-assistant/integrations/device_tracker/)。
+有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 ## SSL 证书
 
-可以使用以下命令（或类似命令）获取路由器的 SSL 证书：
+可以使用以下（或类似）命令获取路由器的 SSL 证书：
 
 ```bash
 openssl s_client -showcerts -connect 172.10.10.1:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > router_cert.pem

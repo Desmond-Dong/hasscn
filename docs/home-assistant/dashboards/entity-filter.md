@@ -1,32 +1,36 @@
 ---
-title: 实体过滤卡片
-description: '实体过滤卡片允许您定义一个实体列表，仅在它们处于特定状态时进行跟踪。这非常适合显示您忘记关闭的灯光，或仅在人们在家时显示人员列表。'
+type: card
+title: 实体筛选卡片
+sidebar_label: 实体筛选
+description: 实体筛选卡片允许您定义一个实体列表，仅当它们处于特定状态时才进行跟踪。非常适合显示您忘记关闭的灯，或仅当人们在家时显示人员列表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 实体过滤卡片
 
-实体过滤卡片允许您定义一个实体列表，仅在它们处于特定状态时进行跟踪。这非常适合显示您忘记关闭的灯光，或仅在人们在家时显示人员列表。
+# 实体筛选卡片
+
+实体筛选卡片允许您定义一个实体列表，仅当它们处于特定状态时才进行跟踪。非常适合显示您忘记关闭的灯，或仅当人们在家时显示人员列表。
 
 <p class='img'>
-<img src='/home-assistant/images/dashboards/entity_filter.png' alt='实体过滤卡片截图'>
-实体过滤卡片截图。
+<img src='/home-assistant/images/dashboards/entity_filter.png' alt='实体筛选卡片的截图'>
+实体筛选卡片的截图。
 </p>
 
-这种卡片还可以与其他支持多个实体的卡片一起使用，例如 [glance](/home-assistant/dashboards/glance/) 或 [picture-glance](/home-assistant/dashboards/picture-glance/)。默认情况下，它使用[实体卡片](/home-assistant/dashboards/entities/)模型。
+这种类型的卡片也可以与其他支持多个实体的卡片一起使用，例如 [glance](/home-assistant/dashboards/glance/) 或 [picture-glance](/home-assistant/dashboards/picture-glance/)。默认情况下，它使用 [entities](/home-assistant/dashboards/entities/) 卡片模型。
 
-要将此卡片添加到您的用户界面：
+## 将 实体筛选卡片 添加到仪表盘
 
-1. 在屏幕右上角，选择编辑按钮 `[mdi:edit]`。
-   - 如果这是您第一次编辑仪表盘，会出现 **编辑仪表盘** 对话框。
-     - 编辑仪表盘意味着您将接管该仪表盘的控制权。
+1. 在屏幕右上角，选择编辑 [mdi:edit] 按钮。
+   - 如果这是您第一次编辑仪表盘，将会出现 **编辑仪表盘** 对话框。
+     - 通过编辑仪表盘，您将接管此仪表盘的控制权。
      - 这意味着当新的仪表盘元素可用时，它将不再自动更新。
-     - 一旦接管，您无法将这个特定仪表盘恢复为自动更新状态。不过，您可以创建一个新的默认仪表盘。
-     - 若要继续，请在对话框中选择三点菜单 `[mdi:dots-vertical]`，然后选择 **接管控制**。
-2. [将卡片添加到仪表盘并自定义动作和功能](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。
+     - 一旦您接管了控制权，就无法让此特定仪表盘恢复自动更新。不过，您可以创建一个新的默认仪表盘。
+     - 要继续，请在对话框中选择三个点 [mdi:dots-vertical] 菜单，然后选择 **接管控制**。
+2. 在您的仪表盘中[添加卡片并自定义动作和功能](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。
 
 ## YAML 配置
 
-此卡片只能通过 YAML 配置。
+此卡片只能通过 YAML 进行配置。
 
+```yaml
 type:
   required: true
   description: "`entity-filter`"
@@ -37,29 +41,31 @@ entities:
   type: list
 conditions:
   required: false
-  description: 要检查的条件列表。请参阅[可用条件](#条件选项)。*
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。*
   type: list
 state_filter:
   required: false
-  description: （旧版）表示状态或筛选器的字符串列表。请参阅[可用旧版筛选器](#旧版状态筛选器)。*
+  description: （旧版）表示状态或要检查的过滤器的字符串列表。参见[可用的旧版过滤器](#legacy-state-filters)。*
   type: list
 card:
   required: false
-  description: 传递给渲染结果卡片的额外选项。
+  description: 传递给渲染结果的卡片的额外选项。
   type: map
-  default: 实体卡片
+  default: entities card
 show_empty:
   required: false
-  description: 当筛选结果没有返回任何实体时，允许隐藏卡片。
+  description: 当过滤器未返回任何实体时，允许隐藏卡片。
   type: boolean
   default: true
+```
 
-*必须提供其中一项（`conditions` 或 `state_filter`）。
+*必须提供其中一个（`conditions` 或 `state_filter`）
 
-### 实体选项
+### 实体的选项
 
-如果您将实体定义为对象而不是字符串（通过在实体 ID 前添加 `entity:`），您可以添加更多自定义和配置：
+如果您将实体定义为对象而不是字符串（通过在实体 ID 前添加 `entity:`），则可以添加更多自定义和配置：
 
+```yaml
 entity:
   required: true
   description: 实体 ID。
@@ -70,16 +76,16 @@ type:
   type: string
 name:
   required: false
-  description: 覆盖友好名称。
+  description: 覆盖实体的默认名称。
   type: string
 icon:
   required: false
-  description: 覆盖图标或实体图片。您可以使用任意 [Material Design Icons](https://pictogrammers.com/library/mdi/) 图标。图标名称前需添加 `mdi:` 前缀，例如 `mdi:home`。
+  description: 覆盖图标或实体图片。您可以使用 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中的任何图标。在图标名称前加上 `mdi:` 前缀，例如 `mdi:home`。
   type: string
-  default: 实体域图标
+  default: Entity domain icon
 secondary_info:
   required: false
-  description: "显示附加信息。可选值：`entity-id`、`last-changed`。"
+  description: "显示附加信息。取值：`entity-id`、`last-changed`。"
   type: string
 format:
   required: false
@@ -87,22 +93,23 @@ format:
   type: string
 conditions:
   required: false
-  description: 要检查的条件列表。请参阅[可用条件](#条件选项)。*
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。*
   type: list
 state_filter:
   required: false
-  description: （旧版）表示状态或筛选器的字符串列表。请参阅[可用旧版筛选器](#旧版状态筛选器)。*
+  description: （旧版）表示状态或要检查的过滤器的字符串列表。参见[可用的旧版过滤器](#legacy-state-filters)。*
   type: list
+```
 
-*只会应用一种筛选器：优先使用 `conditions`，若未提供则使用 `state_filter`。
+*只会应用一个过滤器：如果不存在 `conditions`，则使用 `conditions` 或 `state_filter`
 
 ## 条件选项
 
-您可以指定多个 `conditions`。在这种情况下，实体只有在匹配所有条件时才会显示。
+您可以指定多个 `conditions`，在这种情况下，实体只有在满足所有条件时才会显示。
 
 ### 状态
 
-测试实体是否具有指定状态。
+测试实体是否具有指定的状态。
 
 ```yaml
 type: entity-filter
@@ -135,28 +142,30 @@ conditions:
     state: sensor.gas_station_lowest_price
 ```
 
+```yaml
 condition:
   required: true
   description: "`state`"
   type: string
 state:
   required: false
-  description: 实体状态或 ID 等于此值。可以包含状态数组。*
+  description: 实体状态或 ID 等于此值。可以包含一个状态数组。*
   type: [list, string]
 state_not:
   required: false
-  description: 实体状态或 ID 不等于此值。可以包含状态数组。*
+  description: 实体状态或 ID 不等于此值。可以包含一个状态数组。*
   type: [list, string]
 entity:
   required: false
-  description: 用于测试状态条件的可选实体 ID。如果未提供，则会测试当前显示实体的状态。
+  description: 用于测试状态条件的可选实体 ID。如果未提供，则测试所显示实体的状态。
   type: string
+```
 
-*必须提供其中一项（`state` 或 `state_not`）。
+*必须提供其中一个（`state` 或 `state_not`）
 
 ### 数值状态
 
-测试实体状态是否符合阈值条件。
+测试实体状态是否匹配阈值。
 
 ```yaml
 type: entity-filter
@@ -170,6 +179,7 @@ conditions:
     below: 20
 ```
 
+```yaml
 condition:
   required: true
   description: "`numeric_state`"
@@ -184,14 +194,15 @@ below:
   type: string
 entity:
   required: false
-  description: 用于测试数值状态条件的可选实体 ID。如果未提供，则会测试当前显示实体的数值状态。
+  description: 用于测试数值状态条件的可选实体 ID。如果未提供，则测试所显示实体的数值状态。
   type: string
+```
 
-*至少需要一项（`above` 或 `below`），也可以同时使用以定义一个区间。
+*至少需要提供其中一个（`above` 或 `below`），也可以同时提供两者以匹配介于两者之间的值。
 
 ### 屏幕
 
-按屏幕尺寸指定实体的可见性。UI 中提供了一些屏幕尺寸预设，但您也可以在 YAML 中使用任意 CSS 媒体查询。
+指定实体在不同屏幕尺寸下的可见性。UI 中提供了一些屏幕尺寸预设，但在 YAML 中您可以使用任何想要的 CSS 媒体查询。
 
 ```yaml
 type: entity-filter
@@ -204,18 +215,20 @@ conditions:
     media_query: "(min-width: 1280px)"
 ```
 
+```yaml
 condition:
   required: true
   description: "`screen`"
   type: string
 media_query:
   required: true
-  description: 用于检查哪些屏幕尺寸允许显示实体的媒体查询。
+  description: 用于检查允许显示实体的屏幕尺寸的媒体查询。
   type: string
+```
 
 ### 用户
 
-按用户指定实体的可见性。
+指定实体对不同用户的可见性。
 
 ```yaml
 type: entity-filter
@@ -229,18 +242,20 @@ conditions:
       - 581fca7fdc014b8b894519cc531f9a04
 ```
 
+```yaml
 condition:
   required: true
   description: "`user`"
   type: string
 users:
   required: true
-  description: 可查看实体的用户 ID（可在用户配置页面找到的唯一十六进制值）。
+  description: 可以看到该实体的用户 ID（在用户配置页面找到的唯一十六进制值）。
   type: list
+```
 
-### 与
+### And
 
-指定必须同时满足所有条件。
+指定必须同时满足两个条件。
 
 ```yaml
 type: entity-filter
@@ -258,16 +273,18 @@ conditions:
           - 581fca7fdc014b8b894519cc531f9a04
 ```
 
+```yaml
 condition:
   required: true
   description: "`and`"
   type: string
 conditions:
   required: false
-  description: 要检查的条件列表。请参阅[可用条件](#条件选项)。
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。
   type: list
+```
 
-### 或
+### Or
 
 指定至少满足其中一个条件。
 
@@ -287,33 +304,35 @@ conditions:
           - 581fca7fdc014b8b894519cc531f9a04
 ```
 
+```yaml
 condition:
   required: true
   description: "`or`"
   type: string
 conditions:
   required: false
-  description: 要检查的条件列表。请参阅[可用条件](#条件选项)。
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。
   type: list
+```
 
-## 旧版状态筛选器
+## 旧版状态过滤器
 
-### 字符串筛选器
+### 字符串过滤器
 
-仅显示家中处于活动状态的开关或灯光。
+仅显示家中处于活动状态的开关或灯。
 
 ```yaml
 type: entity-filter
 entities:
   - entity: light.bed_light
-    name: 床头灯
+    name: Bed
   - light.kitchen_lights
   - light.ceiling_lights
 state_filter:
   - "on"
 ```
 
-使用 [glance](/home-assistant/dashboards/glance/) 仅显示在家的人：
+使用 [glance](/home-assistant/dashboards/glance/) 仅显示在家的人员：
 
 ```yaml
 type: entity-filter
@@ -325,38 +344,40 @@ state_filter:
   - home
 card:
   type: glance
-  title: 在家的人
+  title: People at home
 ```
 
 <p class='img'>
-  <img src='/home-assistant/images/dashboards/entity_filter_glance.png' alt='实体过滤卡片与 glance 卡片组合使用的截图'>
-  实体过滤卡片与 glance 卡片组合使用的截图。
+  <img src='/home-assistant/images/dashboards/entity_filter_glance.png' alt='实体筛选与 glance 卡片结合使用'>
+  实体筛选与 glance 卡片结合使用。
 </p>
 
-您也可以指定多个 `state_filter` 条件。在这种情况下，实体只要匹配任意一个条件就会显示。
+您还可以指定多个 `state_filter` 条件，在这种情况下，实体只要满足任一条件就会显示。
 
-如果您将 `state_filter` 定义为对象而不是字符串，则可以像下文所述那样为筛选器添加更多自定义选项。
+如果您将 `state_filter` 定义为对象而不是字符串，则可以为过滤器添加更多自定义，如下所述。
 
-### 运算符筛选器
+### 运算符过滤器
 
-测试实体状态是否符合所应用的 `operator`。
+测试实体状态是否与所应用的 `operator` 相符。
 
+```yaml
 value:
   required: true
   description: 表示状态的字符串。
   type: string
 operator:
   required: true
-  description: 用于比较的运算符。可以是 `==`、`<=`、`<`、`>=`、`>`、`!=`、`in`、`not in` 或 `regex`。
+  description: 比较中使用的运算符。可以是 `==`、`<=`、`<`、`>=`、`>`、`!=`、`in`、`not in` 或 `regex`。
   type: string
 attribute:
   required: false
-  description: 用于替代状态的实体属性。
+  description: 要使用的实体属性，代替状态。
   type: string
+```
 
 #### 示例
 
-显示所有在家或在工作地点的人。
+显示所有在家或在工作的人。
 
 ```yaml
 type: entity-filter
@@ -371,10 +392,10 @@ state_filter:
     value: work
 card:
   type: glance
-  title: 在家或在工作地点的人
+  title: Who's at work or home
 ```
 
-为单个实体指定筛选器。
+为单个实体指定过滤器。
 
 ```yaml
 type: entity-filter
@@ -392,12 +413,12 @@ entities:
         attribute: humidity
 ```
 
-对实体属性使用正则表达式筛选。下面的正则表达式会查找长度为 1 位、且数字在 0 到 7 之间的值（因此会显示今天或未来 7 天内的节假日），并将这些节假日作为实体显示在实体过滤卡片中。
+对实体属性使用正则表达式过滤器。下面的正则表达式过滤器查找长度为 1 位数字且数值在 0-7 之间的表达式（即显示今天或未来 7 天内的假期），并将这些假期作为实体显示在实体筛选卡片中。
 
 ```yaml
 type: entity-filter
 card:
-  title: "未来 7 天即将到来的节假日"
+  title: "Upcoming Holidays In Next 7 Days"
   show_header_toggle: false
 state_filter:
   - operator: regex

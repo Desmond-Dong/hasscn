@@ -1,52 +1,62 @@
 ---
 title: Sony Songpal
-description: 'The Sony Songpal integration allows you to control Sony''s Songpal ("Audio Control API(https://developer.sony.com/develop/audio-control-api/)") compatible。'
-ha_category:
-  - Media player
-ha_iot_class: Local Push
 ha_release: 0.65
+ha_domain: songpal
+ha_integration_type: device
+ha_category:
+  - Speakers & audio
+ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - '@rytilahti'
-  - '@shenxn'
-ha_domain: songpal
-ha_ssdp: true
+  - @rytilahti
+  - @shenxn
 ha_platforms:
   - media_player
-ha_integration_type: device
+description: 将 Sony Songpal 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Sony Songpal
 
-The **Sony Songpal** integration allows you to control Sony's Songpal ("[Audio Control API](https://developer.sony.com/develop/audio-control-api/)") compatible devices such as soundbars, AV receivers and wireless speakers from Home Assistant.
+**Sony Songpal** 集成 允许您从 Home Assistant 控制 Sony 的 Songpal（"[Audio Control API](https://developer.sony.com/develop/audio-control-api/)"）兼容设备，例如回音壁、AV 功放和无线音箱。
 
-Even when the API officially supports only a few devices (HT-ST5000, HT-MT500, HT-CT800, SRS-ZR5 and STR-DN1080), it has also been confirmed to work on others. [The list of supported devices](https://vssupport.sony.net/en_ww/device.html) from Sony's Songpal website lists devices which are likely to be compatible with this platform.
+尽管该 API 官方仅支持少数几款设备（HT-ST5000、HT-MT500、HT-CT800、SRS-ZR5 和 STR-DN1080），但已确认它也可以在其他设备上使用。Sony Songpal 网站上的[支持设备列表](https://vssupport.sony.net/en_ww/device.html)列出了可能与该平台兼容的设备。
 
-If the platform works with your non-listed device, or you encounter bugs, please feel free to [report them upstream](https://github.com/rytilahti/python-songpal).
+如果该平台可以在您未列出的设备上使用，或者您遇到了错误，请随时[向上游报告](https://github.com/rytilahti/python-songpal)。
 
-A few notes:
+一些注意事项：
 
-- The quick start-up mode has to be enabled in order to turn the device on.
-- Supports currently only one output terminal, i.e., the volume control works only on the first volume controller as reported by the backend library.
-- Some devices, e.g., HT-XT3, do not support decreasing the volume step-by-step correctly.
-- Feel free to improve the available actions!
+- 必须启用快速启动模式才能打开设备。
+- 目前仅支持一个输出端子，也就是说，音量控制仅对后端库报告的第一个音量控制器有效。
+- 某些设备（例如 HT-XT3）无法正确支持逐步降低音量。
+- 欢迎您改进可用的动作！
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Sony Songpal device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-See [python-songpal's documentation](https://github.com/rytilahti/python-songpal#locating-the-endpoint) how to get your API endpoint.
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=songpal)
 
-## Actions
+<details>
+<summary>手动配置步骤</summary>
 
-In addition to the general [media player actions](/home-assistant/integrations/media_player/#actions), the following actions are provided:
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### Action: Set sound setting
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-The `songpal.set_sound_setting` action sets a sound setting. For a list of available settings and their values use the [`songpal sound`](https://github.com/rytilahti/python-songpal#sound-settings) command.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=songpal) 按钮。
 
-| Data attribute | Optional | Description                                      |
-|------------------------|----------|--------------------------------------------------|
-| `entity_id`            |      yes | Target entity. To target all songpal devices, use `all` |
-| `name`                 |       no | Configuration variable, e.g., `nightmode`         |
-| `value`                |       no | New configuration value, e.g., `on`               |
+- 搜索 **Sony Songpal** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+请参阅 [python-songpal 的文档](https://github.com/rytilahti/python-songpal#locating-the-endpoint)了解如何获取您的 API 端点。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+除此之外，Sony Songpal 设备还支持通用的[媒体播放器动作](/home-assistant/integrations/media_player/#list-of-actions)。

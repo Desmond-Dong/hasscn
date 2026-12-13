@@ -1,151 +1,138 @@
 ---
 title: Immich
-description: '此集成允许将 Immich(https://immich.app/) 用户账户添加到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media source
-  - Multimedia
-  - Sensor
-  - Update
 ha_release: 2025.6
-ha_config_flow: true
-ha_iot_class: Local Polling
 ha_domain: immich
+ha_integration_type: service
+ha_category:
+  - Documents & photos
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @mib1185
 ha_platforms:
   - diagnostics
   - sensor
   - update
-ha_codeowners:
-  - '@mib1185'
-ha_integration_type: service
-ha_quality_scale: platinum
+description: 将 Immich 用户账户集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Immich
 
 此集成允许将 [Immich](https://immich.app/) 用户账户添加到 Home Assistant。
 
-## 先决条件
+## 前提条件
 
-您需要在 Immich 实例中为您的用户账户[获取 API key](https://immich.app/docs/features/command-line-interface#obtain-the-api-key)。
+您需要在 Immich 实例中为您的用户账户[获取 API 密钥](https://immich.app/docs/features/command-line-interface#obtain-the-api-key)。
 
-### API key 权限
+### API 密钥权限
 
-创建 API key 时，请启用以下权限。缺少这些权限时，集成可能无法正常工作。“admin-only” 权限仅在 API key 属于管理员用户时可用。
+创建 API 密钥时，请启用以下权限。如果没有这些权限，集成可能无法正常工作。“仅限管理员”的权限仅在您的 API 密钥属于管理员用户时可用。
 
-- `album.read`
-- `albumAsset.create`
 - `asset.download`
 - `asset.upload`
+- `asset.read`
 - `asset.view`
+- `album.read`
+- `albumAsset.create`
 - `person.read`
 - `server.about`
-- `server.statistics` (_admin-only_)
+- `server.statistics`（_仅限管理员_）
 - `server.storage`
 - `server.versionCheck`
 - `tag.read`
 - `user.read`
 
 :::important
-在 Immich server 1.138.0 之前，您的 API key 需要 `all` 权限。
-
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+在 Immich 服务器版本 1.138.0 之前，您的 API 密钥需要 `all` 权限。
 :::
 
-```yaml
-URL:
-  description: "您的 Immich 实例 URL。(_例如 `https://immich.example.com`_)。"
-API key:
-  description: "用于连接到 Immich 实例的用户账户 API key。"
-Verify SSL certificate:
-  description: "当使用 SSL 加密连接到 Immich 实例时，是否验证 SSL 证书。"
-```
+## 配置
+
+要将 Immich service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=immich)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=immich) 按钮。
+
+- 搜索 **Immich** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`URL`**：您的 Immich 实例的 URL。（_例如 `https://immich.example.com`_）。
+- **`API key`**：用于连接您的 Immich 实例的用户账户的 API 密钥。
+- **`Verify SSL certificate`**：当使用 SSL 加密连接到您的 Immich 实例时，是否验证 SSL 证书。
 
 ## 数据获取
 
-此集成每 60 秒轮询一次数据。
+该集成每 60 秒轮询一次数据。
 
-## 媒体源
+## 媒体来源
 
-此集成为您的 [Immich](https://immich.app/) 相册提供一个[媒体源](/home-assistant/integrations/media_source/)。它只显示您拥有或与您共享的资源。如果您在 Home Assistant 中配置了多个 Immich 集成（_每个 Immich 用户一个集成_），则只会显示对应用户的资源。这些资源会按相册、人物和标签分组。
+为您的 [Immich](https://immich.app/) 相册提供了[媒体来源](/home-assistant/integrations/media_source/)。它仅显示您拥有的或与您共享的资源。如果您在 Home Assistant 中有多个 Immich 集成（_每个 Immich 用户对应一个集成_），则仅显示该特定用户的资源。资源按相册、人物和标签分组。
+
+### 搜索
+
+搜索不是简单的文件名搜索。它是上下文相关的，需要在您的 Immich 服务器上启用[智能搜索](https://docs.immich.app/features/searching)功能。由于它具有上下文感知能力，结果取决于您从哪里开始搜索。例如，从相册概览开始搜索将仅返回相册中的资源，而从特定人物的概览开始搜索将仅返回与该人物相关的资源。
 
 ## 传感器
 
-将创建以下传感器。其中部分传感器要求 API key 具有管理员权限。
+将创建以下传感器。其中一些需要 API 密钥具有管理员权限。
 
-| Entity | Description | Default enabled |
+| 实体 | 描述 | 默认启用 |
 | --- | --- | --- |
-| **Disk size** | Overall size of the disk | ✅ |
-| **Disk available** | Free space on the disk  | ✅ |
-| **Disk used** | Used space on the disk | ❌ |
-| **Disk usage** | Usage of the disk in percentage | ❌ |
-| **Photos count** | Count of stored photos (_admin only_) | ✅ |
-| **Videos count** | Count of stored videos (_admin only_) | ✅ |
-| **Disk used by photos** | Used disk space by photos (_admin only_) | ❌ |
-| **Disk used by videos** | Used disk space by videos (_admin only_) | ❌ |
+| **Disk size** | 磁盘总大小 | ✅ |
+| **Disk available** | 磁盘可用空间 | ✅ |
+| **Disk used** | 磁盘已用空间 | ❌ |
+| **Disk usage** | 磁盘使用率（百分比） | ❌ |
+| **Photos count** | 已存储照片的数量（_仅限管理员_） | ✅ |
+| **Videos count** | 已存储视频的数量（_仅限管理员_） | ✅ |
+| **Disk used by photos** | 照片占用的磁盘空间（_仅限管理员_） | ❌ |
+| **Disk used by videos** | 视频占用的磁盘空间（_仅限管理员_） | ❌ |
 
 ## 更新实体
 
-会创建一个更新实体，用于提示是否有新的 Immich server 版本可用（_需要 Immich server v1.134.0_）。
+将创建一个更新实体，用于通知有新的 Immich 服务器版本可用（_需要 Immich 服务器 v1.134.0_）。
 
-## 操作
+## 动作列表
 
-### 上传文件
-
-此操作允许您将媒体文件上传到 Immich 实例。它接受以下参数：
-
-```yaml
-Immich instance:
-  description: 要上传文件到哪个 Immich 实例的配置条目。
-File:
-  description: 使用 [MediaSelector](/home-assistant/docs/blueprint/selectors/#media-selector) 定义要上传的文件。
-  keys:
-    media_content_id:
-      description: [媒体源](/home-assistant/integrations/media_source) URL。
-    media_content_type:
-      description: 要上传文件的 MIME 类型。
-Album ID:
-  description: 文件上传后应放入的相册。要获取相册 ID，请在浏览器中打开 Immich 实例 Web UI 并进入对应相册，相册 ID 可在 URL `https://your-immich-instance/albums/<ALBUM-ID>` 中找到。
-```
-
-#### 脚本示例
-
-通过 [`camera.snapshot`](/home-assistant/integrations/camera/#action-snapshot) 操作抓取摄像头实体快照，使用 [local media](/home-assistant/integrations/media_source/#local-media) 路径保存快照，然后将其上传到 Immich 实例中的指定相册。
-
-
-```yaml
-sequence:
-  - variables:
-      file_name: camera.yourcamera_{{ now().strftime("%Y%m%d-%H%M%S") }}.jpg
-  - action: camera.snapshot
-    data:
-      filename: "/media/{{ file_name }}"
-    target:
-      entity_id: camera.yourcamera
-  - action: immich.upload_file
-    data:
-      config_entry_id: 01JVJ0RA387MWA938VE8HGXBMJ
-      file:
-        media_content_id: "media-source://media_source/local/{{ file_name }}"
-        media_content_type: "image/jpeg"
-      album_id: f2de0ede-d7d4-4db3-afe3-7288f4e65bb1
-```
-
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 故障排除
 
-无论遇到什么问题，在报告 issue 时，请先启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现后立即关闭调试日志（_调试日志文件会自动开始下载_）。如果仍然可行，也请同时下载[诊断](/home-assistant/integrations/diagnostics/)数据。如果您已收集调试日志和诊断数据，请在 issue 报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics/)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 已知限制
 
-目前没有已知限制。
+没有已知的限制。
 
 ## 移除集成
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-如果 API key 不再使用，您可以在 Immich 实例中将其删除。
+如果 API 密钥不再使用，您可以从您的 Immich 实例中将其删除。

@@ -1,25 +1,45 @@
 ---
 title: Ambient Weather Network
-description: 'Ambient Weather Network 集成通过 Ambient Weather Network(https://ambientweather.net) 获取本地气象站信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Weather
 ha_release: 2024.5
+ha_domain: ambient_network
+ha_integration_type: service
+ha_category:
+  - Weather & alerts
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@thomaskistler'
-ha_domain: ambient_network
+  - @thomaskistler
 ha_platforms:
+  - diagnostics
   - sensor
-ha_integration_type: service
+description: 如何在 Home Assistant 中集成 Ambient Weather Network 气象站。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Ambient Weather Network
 
-**Ambient Weather Network** 集成通过 [Ambient Weather Network](https://ambientweather.net) 获取本地气象站信息。
+**Ambient Weather Network** 集成 通过 [Ambient Weather Network](https://ambientweather.net) 获取本地气象站信息。
 
-与 [Ambient Weather Station](https://www.home-assistant.io/integrations/ambient_station/) 集成类似，此集成从单个气象站收集传感器数据。然而，与 [Ambient Weather Station](https://www.home-assistant.io/integrations/ambient_station/) 集成不同 —— 后者仅允许所有者从其拥有的气象站获取数据 —— 此集成直接从 <https://ambientweather.net> 获取公共数据，无需 API 密钥，但数据集有所减少（例如，不包括室内传感器）。
+与 [Ambient Weather Station](/home-assistant/integrations/ambient_station/) 集成类似，此集成从各个气象站收集传感器数据。不过，与仅允许所有者获取其所拥有气象站数据的 [Ambient Weather Station](/home-assistant/integrations/ambient_station/) 集成不同，此集成直接从 [Ambient Weather Network](https://ambientweather.net) 拉取公开数据，无需 API 密钥，但数据集有所缩减（例如不包含室内传感器）。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Ambient Weather Network service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ambient_network)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ambient_network) 按钮。
+
+- 搜索 **Ambient Weather Network** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>

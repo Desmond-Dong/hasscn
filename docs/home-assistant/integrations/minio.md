@@ -1,26 +1,26 @@
 ---
 title: Minio
-description: '此集成添加了与 Minio(https://min.io) 交互的能力。 它还支持监听存储桶通知：参阅文档(https://docs.min.io/docs/minio-client-complete-guide.htmlwatch)。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Utility
-ha_iot_class: Cloud Push
 ha_release: 0.98
-ha_codeowners:
-  - '@tkislan'
 ha_domain: minio
-ha_integration_type: integration
+ha_category:
+  - Cloud & developer tools
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+ha_codeowners:
+  - @tkislan
+description: 用于与 Minio 对象存储交互的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Minio
 
-此集成添加了与 [Minio](https://min.io) 交互的能力。
-它还支持监听存储桶通知：[参阅文档](https://docs.min.io/docs/minio-client-complete-guide.html#watch)
+此集成添加了与 [Minio](https://min.io) 的交互。
+它还支持监听存储桶（bucket）通知：[参见文档](https://docs.min.io/docs/minio-client-complete-guide.html#watch)
 
-要下载或上传文件，相关文件夹必须添加到 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 中。
+要下载或上传文件，必须将文件夹添加到 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 ## 配置
 
-要在您的安装中启用 Minio 集成，请将以下内容添加到 `configuration.yaml` 文件中：
+要在您的安装中启用 Minio 集成，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 minio:
@@ -33,7 +33,7 @@ minio:
 
 ```yaml
 host:
-  description: Minio 服务器主机名
+  description: Minio 服务器主机
   required: true
   type: string
 port:
@@ -45,7 +45,7 @@ access_key:
   required: true
   type: string
 secret_key:
-  description: Minio 服务器密钥
+  description: Minio 服务器私密密钥
   required: true
   type: string
 secure:
@@ -54,7 +54,7 @@ secure:
   type: boolean
   default: false
 listen:
-  description: 要监听事件的配置列表
+  description: 用于监听事件的配置列表
   required: false
   default: []
   type: list
@@ -74,7 +74,7 @@ listen:
       type: string
       default: ".*"
     events:
-      description: 要监听的事件类型
+      description: 什么文件
       required: false
       type: string
       default: "s3:ObjectCreated:*"
@@ -82,8 +82,7 @@ listen:
 
 ## 自动化
 
-当 Minio 服务器上创建新文件时，可以触发自动化。
-
+可以使用 `data_template` 在 Minio 服务器上创建新文件时触发自动化。
 
 ```yaml
 #Automatically upload new local files
@@ -120,40 +119,6 @@ automation:
         file_path: "/tmp/{{ trigger.event.data.file_name }}"
 ```
 
+## 动作列表
 
-## 操作
-
-提供以下操作：
-
-- `get`
-- `put`
-- `remove`
-
-### 操作：Get
-
-`minio.get` 操作用于从 Minio 存储中下载文件。
-
-| Data attribute | Required | Description                        |
-| ---------------------- | -------- | ---------------------------------- |
-| `bucket`               | yes      | 要使用的存储桶                     |
-| `key`                  | yes      | 文件的对象键                       |
-| `file_path`            | yes      | 本地文件系统中的文件路径           |
-
-### 操作：Put
-
-`minio.put` 操作用于将文件上传到 Minio 存储。
-
-| Data attribute | Required | Description                        |
-| ---------------------- | -------- | ---------------------------------- |
-| `bucket`               | yes      | 要使用的存储桶                     |
-| `key`                  | yes      | 文件的对象键                       |
-| `file_path`            | yes      | 本地文件系统中的文件路径           |
-
-### 操作：Remove
-
-`minio.remove` 操作用于从 Minio 存储中删除文件。
-
-| Data attribute | Required | Description            |
-| ---------------------- | -------- | ---------------------- |
-| `bucket`               | yes      | 要使用的存储桶         |
-| `key`                  | yes      | 文件的对象键           |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

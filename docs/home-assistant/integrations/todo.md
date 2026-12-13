@@ -1,168 +1,141 @@
 ---
 title: To-do list
-description: 'To-do list 集成为待办列表提供实体，使其他集成可以将待办列表接入 Home Assistant。待办列表会显示在 To-do lists 仪表板中，用于跟踪事项及其是否已完成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_domain: todo
 ha_release: 2023.11
-ha_category:
-  - To-do list
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
 related:
   - docs: /integrations/local_todo
-    title: Local to-do list integration documentation
+  - title: 本地待办列表集成文档
   - docs: /dashboards/todo-list/
-    title: To-do list card
+  - title: 待办列表卡片
+ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 在 Home Assistant 中使用待办列表的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # To-do list
 
-**To-do list** 集成为待办列表提供实体，使其他集成可以将待办列表接入 Home Assistant。待办列表会显示在 **To-do lists** 仪表板中，用于跟踪事项及其是否已完成。
+**待办列表**（To-do list）集成 提供待办列表 实体，允许其他集成将待办列表集成到 Home Assistant 中。待办列表显示在**待办列表**仪表盘上，用于跟踪条目及其是否已完成。
 
-:::note Building block integration
-This to-do list is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this to-do list building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the to-do list building block offers.
+:::note
+**构建块集成**
+
+此 to-do list 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 to-do list 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 to-do list 构建块所提供的功能。
 :::
 
-例如，[Local to-do](/home-assistant/integrations/local_todo/) 是一个完全本地化的集成，可在您的 Home Assistant 实例中创建待办列表和任务；[Shopping list](/home-assistant/integrations/shopping_list) 专门用于购物清单，并可通过 Assist 添加内容；其他集成则可与提供待办数据的在线服务配合使用。
+例如，[本地待办](/home-assistant/integrations/local_todo/) 是一个完全本地的集成，可在您的 Home Assistant 实例中创建待办列表和任务；[购物清单](/home-assistant/integrations/shopping_list) 专门用于购物，可以通过 Assist 添加条目；或者其他集成则与提供待办列表数据的在线服务协同工作。
 
 ## 查看和管理待办列表
 
-每个待办列表在 Home Assistant 中都会表示为一个独立实体，并可在待办列表仪表板中查看和管理。您可以在 Home Assistant 实例主侧边栏中找到该仪表板。
+每个待办列表在 Home Assistant 中都表示为它自己的实体，可以在待办列表仪表盘上查看和管理。您可以在 Home Assistant 实例的主侧边栏中找到待办列表仪表盘。
 
-## 待办列表实体的状态
+## 待办列表状态
 
-待办列表实体的状态是一个数字，表示列表中未完成事项的数量。
+待办列表实体的 状态 是列表中未完成条目的数量，例如 `3`。
 
-<p class='img'>
-<img src='/home-assistant/images/integrations/todo/state_todo.png' alt='Screenshot showing the state of a to-do list entity in the developer tools' />
-在开发者工具中显示待办列表实体状态的截图。
-</p>
+此外，该实体还可以具有以下状态。每个条目显示界面标签，后跟存储的状态：
 
-此外，该实体还可以具有以下状态：
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不可知。
 
-- **Unavailable**：实体当前不可用。
-- **Unknown**：状态尚未知晓。
+## 向指定列表添加条目的蓝图
 
-## 向指定列表添加项目的蓝图
+此蓝图允许您创建一个脚本，将条目添加到预先配置的待办列表中。
 
-此蓝图允许您创建一个脚本，将项目添加到预先配置好的待办列表中。
+[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/)
 
-[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fadd-to-do-item%2F699193)
+## 触发器列表
 
-## 操作
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
-某些待办列表集成允许 Home Assistant 管理列表中的待办事项。下面介绍部分待办列表实体提供的操作；您也可以阅读更多关于 [actions](/home-assistant/docs/scripts/perform-actions/) 的说明。
+## 条件列表
 
-### 操作：Get items
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
-`todo.get_items` 操作用于从待办列表中获取待办事项。待办列表 `target` 通过 [target selector](/home-assistant/docs/blueprint/selectors/#target-selector) 选择。`data` 负载支持以下字段：
+## 动作列表
 
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------------- | -------- | ----------------------------------------- | --------------------------- |
-| `status`       | 是      | 仅返回具有此状态的待办事项。 | `needs_action`, `completed` |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-以下是一个完整示例，用于返回所有尚未完成的待办事项：
+## 待办列表自动化示例
 
-```yaml
-action: todo.get_items
-target:
-  entity_id: todo.vacation_preparation
-data:
-  status:
-    - needs_action
-```
+待办列表触发器和条件使您更容易对列表中的变化做出反应，或检查列表是否仍需要关注。
 
-以下是 `get_items` 操作的响应示例：
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-```yaml
-todo.vacation_preparation:
-  items:
-    - summary: Water plants
-      uid: 01244b28-e604-11ee-a0a4-e45f0197c057
-      status: needs_action
-    - summary: turn down heating
-      uid: ae993df4-e604-11ee-a0a4-e45f0197c057
-      status: needs_action
-```
+### 自动化：当有人添加购物条目时发送通知
 
-### 操作：Add item
+如果您与家人共享购物清单，此自动化可以在有人添加新条目时立即通知您。
 
-`todo.add_item` 操作用于添加新的待办事项。待办列表 `target` 通过 [Target Selector](/home-assistant/docs/blueprint/selectors/#target-selector) 选择，`data` 负载支持以下字段：
+- **触发器**：待办条目已添加
+  - **目标**：购物清单
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------------- | -------- | ----------------------------------------------------------------- | ------------------------------------------------------------ |
-| `item`         | 否       | 待办事项的名称/摘要。 | Submit income tax return |
-| `due_date`     | 是      | 待办事项预期完成日期。 | 2024-04-10 |
-| `due_datetime` | 是      | 待办事项预期完成的日期和时间。 | 2024-04-10 23:00:00 |
-| `description`  | 是      | 比摘要更完整的说明。 | Collect all necessary documents and submit the final return. |
+<details>
+<summary>购物清单通知的 YAML 示例</summary>
 
-`due_date` 和 `due_datetime` 只能二选一。
-
-以下是一个完整的 YAML 示例：
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-action: todo.add_item
-target:
-  entity_id: todo.personal_tasks
-data:
-  item: "Submit Income Tax Return"
-  due_date: "2024-04-10"
-  description: "Collect all necessary documents and submit the final return."
+automation: |
+  alias: "Notify me when a shopping item is added"
+  triggers:
+    - trigger: todo.item_added
+      target:
+        entity_id: todo.shopping_list
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          A new item was added to the shopping list.
 ```
 
-### 操作：Update item
+</details>
 
-`todo.update_item` 操作用于更新待办事项。待办列表 `target` 通过 [Target Selector](/home-assistant/docs/blueprint/selectors/#target-selector) 选择，`data` 负载支持以下字段：
+</details>
 
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `item`         | 否       | 待办事项的名称/摘要。在某些情况下，例如存在同名事项时，使用 UID 可能更合适。要查找某项的 UID，请对待办列表执行一次 `get_items` 操作。 | `Submit income tax return` 或 `01244b28-e604-11ee-a0a4-e45f0197c057` |
-| `rename`       | 是      | 待办事项的新名称。 | Something else |
-| `status`       | 是      | 待办事项的整体状态。 | `needs_action` 或 `completed` |
-| `due_date`     | 是      | 待办事项预期完成日期。 | 2024-04-10 |
-| `due_datetime` | 是      | 待办事项预期完成的日期和时间。 | 2024-04-10 23:00:00 |
-| `description`  | 是      | 比摘要更完整的说明。 | Collect all necessary documents and submit the final return. |
+### 自动化：当晚间清单完成时锁上前门
 
-`rename` 和 `status` 至少要提供一个。`due_date` 和 `due_datetime` 只能二选一。以下是一个更新待办事项状态和名称的完整示例。
+如果您在 Home Assistant 中维护一份晚间清单，此自动化会在最后一项任务标记为完成后锁上前门。
+
+- **触发器**：待办条目已完成
+- **条件**：所有待办条目已完成
+  - **目标**：晚间清单
+- **动作**：锁定门锁
+
+<details>
+<summary>晚间清单完成后上锁的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-action: todo.update_item
-target:
-  entity_id: todo.personal_tasks
-data:
-  item: "Submit income tax return"
-  rename: "Something else"
-  status: "completed"
+automation: |
+  alias: "Lock the front door when the evening checklist is done"
+  triggers:
+    - trigger: todo.item_completed
+      target:
+        entity_id: todo.evening_checklist
+  conditions:
+    - condition: todo.all_completed
+      target:
+        entity_id: todo.evening_checklist
+  actions:
+    - action: lock.lock
+      target:
+        entity_id: lock.front_door
 ```
 
-### 操作：Remove item
+</details>
 
-`todo.remove_item` 操作用于删除待办事项。待办列表 `target` 通过 [Target Selector](/home-assistant/docs/blueprint/selectors/#target-selector) 选择，`data` 负载支持以下字段：
-
-| 数据属性 | 可选 | 说明 | 示例 |
-| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `item`         | 否       | 待办事项的名称/摘要。在某些情况下，例如存在同名事项时，使用 UID 可能更合适。要查找某项的 UID，请对待办列表执行一次 `get_items` 操作。 | `Submit income tax return` 或 `01244b28-e604-11ee-a0a4-e45f0197c057` |
-
-以下是一个按指定名称删除待办事项的完整示例。
-
-```yaml
-action: todo.remove_item
-target:
-  entity_id: todo.personal_tasks
-data:
-  item: "Submit income tax return"
-```
-
-### 操作：Remove completed items
-
-`todo.remove_completed_items` 操作用于删除所有已完成的待办事项。待办列表 `target` 通过 [Target Selector](/home-assistant/docs/blueprint/selectors/#target-selector) 选择。
-
-以下是一个删除所有已完成待办事项的完整示例。
-
-```yaml
-action: todo.remove_completed_items
-target:
-  entity_id: todo.personal_tasks
-```
+</details>

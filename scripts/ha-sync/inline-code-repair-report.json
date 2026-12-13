@@ -1,0 +1,9 @@
+{
+  "stats": {
+    "filesFixed": 52,
+    "linesFixed": 678,
+    "ambiguous": [],
+    "missingKeys": {}
+  },
+  "ambiguous": []
+}

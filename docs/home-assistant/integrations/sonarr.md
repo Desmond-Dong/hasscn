@@ -1,439 +1,68 @@
 ---
 title: Sonarr
-description: 'The Sonarr integration pulls data from a given Sonarr(https://sonarr.tv/) instance. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Downloading
 ha_release: 0.34
-ha_iot_class: Local Polling
 ha_domain: sonarr
+ha_integration_type: service
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@ctalkington'
+  - @ctalkington
 ha_platforms:
+  - calendar
+  - diagnostics
   - sensor
-ha_integration_type: service
+description: 将 Sonarr 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Sonarr
 
-The **Sonarr** integration pulls data from a given [Sonarr](https://sonarr.tv/) instance.
+**Sonarr** 集成 集成会从指定的 [Sonarr](https://sonarr.tv/) 实例中获取数据。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Sonarr service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-URL:
-  description: The URL of your Sonarr instance, including the port number and base path if applicable (for example, `http://localhost:8989` or `http://192.168.1.100:8989/sonarr`).
-API Key:
-  description: Your Sonarr API key. To find it, open your Sonarr web interface and navigate to **Settings** > **General**. The API key is listed under the **Security** section.
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sonarr)
 
-## Sensors
+<details>
+<summary>手动配置步骤</summary>
 
-The Sonarr integration will add the following sensors:
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-- **Upcoming**: The number of upcoming episodes.
-- **Commands**: The number of commands being run. (disabled by default)
-- **Disk space**: Available disk space in gigabytes. (disabled by default)
-- **Queue**: The number of episodes in the download queue. (disabled by default)
-- **Shows**: The number of series in Sonarr. (disabled by default)
-- **Wanted**: The number of episodes still wanted. (disabled by default)
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-The sensors provide summary counts. For detailed information about each item, such as series details or download progress, use the corresponding actions described below.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sonarr) 按钮。
 
-## Actions
+- 搜索 **Sonarr** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### Action: Get series
+</details>
 
-The `sonarr.get_series` action retrieves the list of all series in your Sonarr library with their details and statistics.
+- **`URL`**：你的 Sonarr 实例的 URL，包括端口号和基础路径（如适用），例如 `http://localhost:8989` 或 `http://192.168.1.100:8989/sonarr`。
+- **`API Key`**：你的 Sonarr API 密钥。要找到它，请打开 Sonarr 网页界面并前往 **Settings**（设置）> **General**（常规）。API 密钥列在 **Security**（安全）部分下。
 
-- **Data attribute**: `entry_id`
-  - **Description**: The config entry ID to use.
-  - **Optional**: No
+## 日历
 
-#### Response data
+系统会创建一个 日历 实体，显示即将播出的剧集。每个事件的标题包含剧集名称、季数和集数以及单集标题，例如 `Bob's Burgers - S04E11 - Easy Com-mercial, Easy Go-mercial`。事件的时间根据单集的播出时间和剧集的时长来确定。
 
-The response contains a `shows` key with a dictionary of series keyed by series title.
+## 传感器
 
-- **id**: Internal Sonarr series ID
-- **year**: Series premiere year
-- **tvdb_id**: TheTVDB ID
-- **imdb_id**: IMDb ID
-- **status**: Series status, such as `continuing` or `ended`
-- **monitored**: Whether the series is monitored
-- **episode_file_count**: Number of episode files downloaded
-- **episode_count**: Total number of episodes
-- **episodes_info**: Formatted string showing downloaded/total episodes
-- **images**: Dictionary of image URLs by type, including poster, banner, fanart, and clearlogo
+Sonarr 集成将添加以下传感器：
 
-#### Example
+- **Upcoming（即将播出）**：即将播出的剧集数量。
+- **Commands（命令）**：正在运行的命令数量。（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Disk space（磁盘空间）**：可用磁盘空间（以 GB 为单位）。（默认禁用）
+- **Queue（队列）**：下载队列中的剧集数量。（默认禁用）
+- **Shows（剧集）**：Sonarr 中的剧集数量。（默认禁用）
+- **Wanted（缺失）**：仍缺失的剧集数量。（默认禁用）
 
-```yaml
-action: sonarr.get_series
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-response_variable: series_data
-```
+这些传感器提供汇总计数。有关每个项目的详细信息（例如剧集详情或下载进度），请使用下文所述的相应 动作 动作。
 
-```yaml
-shows:
-  "1923":
-    id: 19
-    year: 2022
-    tvdb_id: 416491
-    imdb_id: "tt18335752"
-    status: "ended"
-    monitored: true
-    episode_file_count: 7
-    episode_count: 7
-    episodes_info: "7/7 Episodes"
-    images:
-      banner: "https://artworks.thetvdb.com/banners/416491/banner.jpg"
-      poster: "https://artworks.thetvdb.com/banners/416491/poster.jpg"
-      fanart: "https://artworks.thetvdb.com/banners/416491/fanart.jpg"
-      clearlogo: "https://artworks.thetvdb.com/banners/416491/clearlogo.png"
-```
+## 动作列表
 
-### Action: Get episodes
-
-The `sonarr.get_episodes` action retrieves all episodes for a specific series. Useful for displaying episode details, tracking watched status, or building episode lists.
-
-- **entry_id** (required): The config entry ID to use.
-- **series_id** (required): Internal Sonarr series ID from `sonarr.get_series`.
-- **season_number** (optional): Filter to a specific season.
-
-#### Response data
-
-The response contains an `episodes` key with a dictionary of episodes keyed by episode identifier (for example, `S01E01`).
-
-- **id**: Internal episode ID
-- **series_id**: Internal Sonarr series ID
-- **tvdb_id**: Episode TheTVDB ID
-- **season_number**: Season number
-- **episode_number**: Episode number
-- **episode_identifier**: Formatted identifier like `S01E01`
-- **title**: Episode title
-- **air_date**: Air date in local time
-- **air_date_utc**: Air date in UTC
-- **overview**: Episode overview or description if available
-- **has_file**: Whether the episode file exists
-- **monitored**: Whether the episode is monitored
-- **runtime**: Episode runtime in minutes
-- **episode_file_id**: ID of the episode file, or 0 if no file exists
-- **finale_type**: Finale type if applicable, such as `series` or `season`
-
-#### Example
-
-```yaml
-action: sonarr.get_episodes
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-  series_id: 19
-  season_number: 1
-response_variable: episodes_data
-```
-
-```yaml
-episodes:
-  "S01E01":
-    id: 1001
-    series_id: 19
-    tvdb_id: 8765432
-    season_number: 1
-    episode_number: 1
-    episode_identifier: "S01E01"
-    title: "1923"
-    air_date: "2022-12-18 00:00:00"
-    air_date_utc: "2022-12-18 05:00:00+00:00"
-    overview: "The Dutton family's origin story begins in 1883..."
-    has_file: true
-    monitored: true
-    runtime: 60
-    episode_file_id: 5001
-  "S01E02":
-    id: 1002
-    series_id: 19
-    tvdb_id: 8765433
-    season_number: 1
-    episode_number: 2
-    episode_identifier: "S01E02"
-    title: "Nature's Empty Throne"
-    air_date: "2022-12-25 00:00:00"
-    air_date_utc: "2022-12-25 05:00:00+00:00"
-    overview: "Spencer embarks on a journey home..."
-    has_file: true
-    monitored: true
-    runtime: 60
-    episode_file_id: 5002
-```
-
-### Action: Get queue
-
-The `sonarr.get_queue` action retrieves all episodes currently in the download queue with their progress and details.
-
-- **entry_id** (required): The config entry ID to use.
-- **max_items** (optional): Maximum number of queue items to return. Use 0 for no limit, maximum is 500, default is 0.
-
-#### Response data
-
-The response contains a `shows` key with a dictionary of queue items keyed by download title.
-
-- **id**: Internal queue item ID
-- **series_id**: Internal Sonarr series ID
-- **episode_id**: Internal episode ID
-- **title**: Series title
-- **download_title**: Download release name
-- **season_number**: Season number
-- **episode_number**: Episode number
-- **episode_title**: Episode title
-- **episode_identifier**: Formatted identifier like `S01E01`
-- **progress**: Download progress percentage
-- **size**: Total download size in bytes
-- **size_left**: Remaining download size in bytes
-- **status**: Download status, such as `downloading` or `paused`
-- **tracked_download_status**: Tracked download status, such as `ok` or `warning`
-- **tracked_download_state**: Tracked download state like `downloading`
-- **quality**: Quality profile name, such as `Bluray-1080p`
-- **languages**: List of language names
-- **download_client**: Download client name
-- **download_id**: Download client's ID for this download
-- **indexer**: Indexer name
-- **protocol**: Download protocol like `ProtocolType.TORRENT` or `ProtocolType.USENET`
-- **episode_has_file**: Whether the episode already has a file
-- **estimated_completion_time**: Estimated completion timestamp, or `None`
-- **time_left**: Time remaining, or `None`
-- **images**: Dictionary of series image URLs by type including poster, banner, fanart, and clearlogo
-
-#### Example
-
-```yaml
-action: sonarr.get_queue
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-  max_items: 50
-response_variable: queue_data
-```
-
-```yaml
-shows:
-  "Homeland.S02.Bluray.EAC3.5.1.1080p.x265-iVy":
-    id: 785716933
-    series_id: 65
-    episode_id: 2497
-    title: "Homeland"
-    download_title: "Homeland.S02.Bluray.EAC3.5.1.1080p.x265-iVy"
-    season_number: 2
-    episode_number: 12
-    episode_title: "The Choice"
-    episode_identifier: "S02E12"
-    progress: "3.80%"
-    size: 13525611258
-    size_left: 13011284730
-    status: "paused"
-    tracked_download_status: "ok"
-    tracked_download_state: "downloading"
-    quality: "Bluray-1080p"
-    languages:
-      - "English"
-    download_client: "qBittorrent"
-    download_id: "CAB00BB592895242A586AD65801AF8ADF2742F47"
-    indexer: "your Indexer (Prowlarr)"
-    protocol: "ProtocolType.TORRENT"
-    episode_has_file: false
-    estimated_completion_time: null
-    time_left: null
-    images:
-      banner: "https://artworks.thetvdb.com/banners/247897/banner.jpg"
-      poster: "https://artworks.thetvdb.com/banners/247897/poster.jpg"
-      fanart: "https://artworks.thetvdb.com/banners/247897/fanart.jpg"
-      clearlogo: "https://artworks.thetvdb.com/banners/247897/clearlogo.png"
-```
-
-### Action: Get disk space
-
-The `sonarr.get_diskspace` action retrieves the disk space information for all storage locations configured in Sonarr.
-
-- **entry_id** (required): The config entry ID to use.
-- **space_unit** (optional): Unit for disk space values, such as KB, KiB, GB, GiB, PB, and PiB. Default is bytes.
-
-#### Response data
-
-The response contains a `disks` key with a dictionary of disk information keyed by path.
-
-- **path**: The storage path
-- **label**: The disk label if available
-- **free_space**: Free space in the selected unit
-- **total_space**: Total space in the selected unit
-- **unit**: The unit being used for the space values
-- **usage_percent**: Percentage of disk space used
-
-#### Example
-
-```yaml
-action: sonarr.get_diskspace
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-  space_unit: "GB"
-response_variable: disk_data
-```
-
-```yaml
-disks:
-  "/mnt/media":
-    path: "/mnt/media"
-    label: "Media Storage"
-    free_space: 1862.65
-    total_space: 3725.29
-    unit: "GB"
-    usage_percent: 50.0
-  "/mnt/downloads":
-    path: "/mnt/downloads"
-    label: ""
-    free_space: 465.66
-    total_space: 931.32
-    unit: "GB"
-    usage_percent: 50.0
-```
-
-### Action: Get upcoming
-
-The `sonarr.get_upcoming` action retrieves upcoming episodes from the calendar. Episodes are returned if their air date falls between today and today plus the specified number of days.
-
-- **entry_id** (required): The config entry ID to use.
-- **days** (optional): Number of days to look ahead for upcoming episodes. Valid range is 1-30, default is 1.
-
-#### Response data
-
-The response contains an `episodes` key with a dictionary of upcoming episodes keyed by series title and episode identifier (for example, `Breaking Bad S01E01`).
-
-- **id**: Internal episode ID
-- **series_id**: Internal Sonarr series ID
-- **season_number**: Season number
-- **episode_number**: Episode number
-- **episode_identifier**: Formatted identifier like `S01E01`
-- **title**: Episode title
-- **air_date**: Air date in local time
-- **air_date_utc**: Air date in UTC
-- **overview**: Episode overview or description
-- **has_file**: Whether the episode file exists
-- **monitored**: Whether the episode is monitored
-- **runtime**: Episode runtime in minutes
-- **finale_type**: Finale type if applicable, such as `series` or `season`
-- **series_title**: Series title
-- **series_year**: Series premiere year
-- **series_tvdb_id**: Series TheTVDB ID
-- **series_imdb_id**: Series IMDb ID
-- **series_status**: Series status
-- **network**: Network the series airs on
-- **images**: Dictionary of series image URLs by type including poster, banner, fanart, and clearlogo
-
-#### Example
-
-```yaml
-action: sonarr.get_upcoming
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-  days: 7
-response_variable: upcoming_data
-```
-
-```yaml
-episodes:
-  "The Rookie S08E03":
-    id: 2008
-    series_id: 50
-    season_number: 8
-    episode_number: 3
-    episode_identifier: "S08E03"
-    title: "The Red Place"
-    air_date: "2026-01-20 00:00:00"
-    air_date_utc: "2026-01-21 03:00:00+00:00"
-    overview: "Nolan makes a quiet arrest, and Lucy and Celina race to rescue a kidnapping victim."
-    has_file: false
-    monitored: true
-    runtime: 0
-    finale_type: null
-    series_title: "The Rookie"
-    series_year: 2018
-    series_tvdb_id: 350665
-    series_imdb_id: "tt7587890"
-    series_status: "continuing"
-    network: "ABC (US)"
-    images:
-      banner: "https://artworks.thetvdb.com/banners/350665/banner.jpg"
-      poster: "https://artworks.thetvdb.com/banners/350665/poster.jpg"
-      fanart: "https://artworks.thetvdb.com/banners/350665/fanart.jpg"
-      clearlogo: "https://artworks.thetvdb.com/banners/350665/clearlogo.png"
-```
-
-### Action: Get wanted
-
-The `sonarr.get_wanted` action retrieves wanted (missing) episodes that Sonarr is searching for.
-
-- **entry_id** (required): The config entry ID to use.
-- **max_items** (optional): Maximum number of wanted episodes to return. 0 = no limit, max: 500, default: 0.
-
-#### Response data
-
-The response contains an `episodes` key with a dictionary of wanted episodes keyed by series title and episode identifier (for example, `Westworld S00E62`).
-
-- **id**: Internal episode ID
-- **series_id**: Internal Sonarr series ID
-- **season_number**: Season number
-- **episode_number**: Episode number
-- **episode_identifier**: Formatted identifier like `S01E01`
-- **title**: Episode title
-- **air_date**: Air date in local time
-- **air_date_utc**: Air date in UTC
-- **overview**: Episode overview or description
-- **has_file**: Whether the episode file exists
-- **monitored**: Whether the episode is monitored
-- **runtime**: Episode runtime in minutes
-- **tvdb_id**: Episode TheTVDB ID
-- **series_title**: Series title
-- **series_year**: Series premiere year
-- **series_tvdb_id**: Series TheTVDB ID
-- **series_imdb_id**: Series IMDb ID
-- **series_status**: Series status
-- **network**: Network the series airs on
-- **images**: Dictionary of series image URLs by type including poster, banner, fanart, and clearlogo
-
-#### Example
-
-```yaml
-action: sonarr.get_wanted
-data:
-  entry_id: "01234567890abcdef1234567890abcde"
-  max_items: 100
-response_variable: wanted_data
-```
-
-```yaml
-episodes:
-  "Westworld S00E62":
-    id: 1346
-    series_id: 3
-    season_number: 0
-    episode_number: 62
-    episode_identifier: "S00E62"
-    title: "Westworld: Original Movie"
-    air_date: "1973-11-21 00:00:00"
-    air_date_utc: "1973-11-22 02:00:00+00:00"
-    overview: "In the then-future year of 1983, a high-tech, highly realistic adult amusement park called Delos features three themed worlds."
-    has_file: false
-    monitored: true
-    runtime: 88
-    tvdb_id: 11348391
-    series_title: "Westworld"
-    series_year: 2016
-    series_tvdb_id: 296762
-    series_imdb_id: "tt0475784"
-    series_status: "ended"
-    network: "HBO"
-    images:
-      banner: "https://artworks.thetvdb.com/banners/296762/banner.jpg"
-      poster: "https://artworks.thetvdb.com/banners/296762/poster.jpg"
-      fanart: "https://artworks.thetvdb.com/banners/296762/fanart.jpg"
-      clearlogo: "https://artworks.thetvdb.com/banners/296762/clearlogo.png"
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

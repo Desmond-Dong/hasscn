@@ -1,147 +1,146 @@
 ---
 title: NETGEAR
-description: 'This integration allows you to detect presence by looking at connected devices to a NETGEAR(https://www.netgear.com/) device and control the NETGEAR。'
-
-ha_category:
-  - Presence detection
-  - Update
-ha_iot_class: Local Polling
 ha_release: pre 0.7
 ha_domain: netgear
+ha_integration_type: hub
+ha_category:
+  - Routers & network
+  - Network presence
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @Quentame
+  - @starkillerOG
 ha_platforms:
   - button
   - device_tracker
   - sensor
   - switch
   - update
-ha_config_flow: true
-ha_codeowners:
-  - '@hacf-fr'
-  - '@Quentame'
-  - '@starkillerOG'
-ha_ssdp: true
-ha_integration_type: hub
+description: 将 NETGEAR 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # NETGEAR
 
-This integration allows you to detect presence by looking at connected devices to a [NETGEAR](https://www.netgear.com/) device and control the NETGEAR device.
-Both routers and access points can be used with this integration. Some access points will not be automatically discovered and need to be set up manually.
-Attached devices are only tracked on NETGEAR devices set to the router mode, otherwise, duplicate entities will occur from access points that also report the same devices.
+此集成允许您通过查看连接到 [NETGEAR](https://www.netgear.com/) 设备的设备来检测是否在家，并控制该 NETGEAR 设备。
+路由器和接入点都可以与此集成一起使用。某些接入点不会被自动发现，需要手动设置。
+只有设置为路由器模式的 NETGEAR 设备才会跟踪所连接的设备，否则，同样报告这些设备的接入点会导致出现重复的实体。
 
-## Configuration
+## 配置
 
-To add the **NETGEAR** hub to your Home Assistant instance, use this My button:
+要将 NETGEAR hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=netgear)
 
-NETGEAR can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=netgear).
-- From the list, select **NETGEAR**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=netgear) 按钮。
+
+- 搜索 **NETGEAR** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Options
+## 选项
 
-To define options for NETGEAR, follow these steps:
+要为 NETGEAR 定义选项，请按照以下步骤操作：
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of NETGEAR are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 NETGEAR 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
-4. Edit the options, then select **Submit** to save the changes.
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-```yaml
-Consider_home:
-  description: "The consider home time is the number of seconds to wait till marking someone as not home after not being seen. This parameter is most useful for households with Apple iOS devices that go into sleep mode while still at home to conserve battery life. iPhones will occasionally drop off the network and then re-appear. This option helps prevent false alarms in presence detection."
-```
+- **`Consider_home`**：consider home 时间是指在某设备不再被检测到后，等待多少秒才将其标记为不在家。此参数对于家中有 Apple iOS 设备的用户最为有用，因为这些设备在仍处于家中时会进入睡眠模式以节省电池电量。iPhone 偶尔会从网络中掉线然后重新出现。此选项有助于防止在检测是否在家时出现误报。
 
-## Router entities
+## 路由器实体
 
 NETGEAR 路由器将具有以下实体。
 
-请注意，并非所有路由器都支持所有功能，如果路由器不支持某功能，则即使该实体被禁用，相应的实体也会处于不可用状态。
+请注意，并非所有路由器都支持所有功能。如果路由器不支持某项功能，即使该实体已被禁用，对应的实体也会显示不可用状态。
 
-您可能还会在日志中看到以下错误“404 服务'...'，未找到方法'...'”，为了防止这些错误，请禁用不支持的实体。
+您可能还会在日志中看到以下错误 `404 service '...', method '...' not found`，为避免这些错误，请保持不支持的功能的实体处于禁用状态。
 
-默认情况下禁用所有可能不受支持的实体。
+所有可能不受支持的实体默认均为[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Reboot button
+### 重启按钮
 
-用于重新启动路由器的按钮实体。
+用于重启路由器的按钮实体。
 
-### Update entity
+### 更新实体
 
-更新实体以查看当前和最新的固件版本，并安装路由器的最新固件。
+用于查看当前和最新固件版本，并安装路由器最新固件的更新实体。
 
-### Traffic meter data
+### 流量统计数据
 
-可以每天/每周/每月跟踪通过路由器下载/上传数据的总量和平均量。
-为了让这些实体显示数据（而不是 0），应在路由器设置中启用“流量计”。
-启用“流量计”开关实体并将其打开。
+通过路由器下载/上传数据的总量和平均量可以按天/周/月进行跟踪。
+为了让这些实体显示数据（而不是 0），需要在路由器设置中启用“流量统计”（Traffic Meter）。
+启用 `Traffic Meter` 开关实体并将其打开。
 
-### Router feature switches
+### 路由器功能开关
 
-可以打开/关闭以下路由器功能，并可以读取状态：
+以下路由器功能可以打开/关闭，并且可以读取其状态：
 
-- 访问控制
-- 流量计
-- 家长控制
-- 服务质量
-- 2.4G 宾客无线网络
-- 5G 宾客无线网络
-- 智能连接
+- 访问控制（Access Control）
+- 流量统计（Traffic Meter）
+- 家长控制（Parental Control）
+- 服务质量（Quality of Service）
+- 2.4G 访客 WiFi
+- 5G 访客 WiFi
+- Smart Connect
 
-### Speed test data
+### 测速数据
 
-可以通过每 2 小时执行一次速度测试来跟踪“平均 Ping”、“下行链路带宽”和“上行链路带宽”。
-如果启用这些传感器实体，它们将首先显示集成负载的先前结果。第一次新的速度测试在集成加载后 2 小时进行。
-速度测试间隔选择为2小时，以免给网络带来不必要的负载并减少数据使用。
-当启用三个传感器中的一个或多个时，将执行速度测试。请注意，这可能会导致较高的数据使用量，具体取决于您的互联网连接速度，这在使用按流量计费/有限网络时可能相关。
+通过每 2 小时执行一次测速，可以跟踪“平均 Ping”、“下行带宽”和“上行带宽”。
+如果启用了这些传感器实体，它们在集成加载时会首先显示之前的结果。第一次新的测速会在集成加载 2 小时后进行。
+测速间隔选择为 2 小时，是为了不给网络带来不必要的负载并减少数据使用量。
+当三个传感器中的一个或多个被启用时，就会执行测速。请注意，根据您的互联网连接速度，这可能会导致较高的数据使用量，在使用按流量计费/受限网络时可能需要留意这一点。
 
-### Ethernet link status
+### 以太网链路状态
 
 以太网链路状态传感器指示路由器当前是否能够连接到互联网。
 
-### Utilization sensors
+### 使用率传感器
 
-CPU 和内存利用率传感器以路由器可用资源的百分比表示。
+以路由器可用资源的百分比显示的 CPU 和内存使用率传感器。
 
-## Connected device entities
+## 已连接设备的实体
 
-对于连接到 NETGEAR 路由器的每个设备，以下实体将可用：
+对于连接到 NETGEAR 路由器的每台设备，将提供以下实体：
 
-### Device tracker
+### 设备跟踪器
 
-显示设备当前是否连接到路由器（在家）或未连接到路由器（离开）。
+显示该设备当前是否连接到路由器（在家/Home）或未连接（离开/Away）。
 
-### Allowed on Network
+### 允许接入网络
 
-允许您允许或阻止网络上的设备的开关。
-为了使该实体真正阻止设备，需要在路由器设置中打开“访问控制”。
-启用“访问控制”开关实体并将其打开。
+允许您在网络中允许或阻止某台设备的开关。
+要使此实体真正阻止该设备，需要在路由器设置中打开“访问控制”（Access Control）。
+启用 `Access Control` 开关实体并将其打开。
 
-### Signal strength
+### 信号强度
 
-显示设备的 wifi 信号强度。
+显示该设备的 WiFi 信号强度。
 
-### Link rate
+### 链路速率
 
-显示设备的当前链路速率，指示当前连接的最大可能数据速度。
+显示该设备当前的链路速率，表示当前连接下的最大可能数据速度。
 
-### Link type
+### 链路类型
 
-显示当前链路类型：有线、2.4GHz 或 5GHz。
+显示当前的链路类型：有线、2.4GHz 或 5GHz。
 
-## Troubleshooting
+## 故障排除
 
-- 如果您在尝试设置 NETGEAR 集成时收到“连接或登录错误”，请尝试使用路由器的 IP 地址（通常为“192.168.1.1”）作为主机，而不是默认的“routerlogin.net”。
+- 如果在尝试设置 NETGEAR 集成时出现“连接或登录错误”，请尝试使用路由器的 IP 地址（通常为“192.168.1.1”）作为主机，而不是默认的“routerlogin.net”。

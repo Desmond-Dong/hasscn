@@ -1,43 +1,39 @@
 ---
-title: '0.30: More Async, HASSbian, Digital Ocean, statistics, REST'
-description: More asynchronous, HASSbian 图像, Support for Digital Ocean, statistics,
-  Västtrafik public transport, and Hacktoberfest.
+title: 0.30：更多异步、HASSbian、Digital Ocean、统计、REST
+description: 更多异步化、HASSbian 镜像、Digital Ocean 支持、统计、Västtrafik 公共交通，以及 Hacktoberfest。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.30: More Async, HASSbian, Digital Ocean, statistics, REST
 
-没错，只过了九天我们就发布了 0.30。别担心，我们会尽量保持常规发布节奏，不会变成天天发版。
+# 0.30：更多异步、HASSbian、Digital Ocean、统计、REST
 
-你可能已经知道了：[树莓派 图像][pi-图像] 现已可用。对于 Hassbian，[@Landrash] 将 Home Assistant 所需的关键部分整合成了一个易用的树莓派设备镜像。Hassbian 还很年轻，我们非常期待收到你的[反馈][hassbian-forum]、[问题报告][hassbian-forum]和[改进建议][hassbian-forum]，一起把它做得更好。
+是的，仅仅九天之后就迎来了 0.30。别担心，我们会尽量保持惯常的发布周期，不会开始每天发布。
 
-目前开发资源的很大一部分，仍然投入在继续把 Home Assistant 往异步编程方向推进。这项工作非常耗时，也会伴随一些段错误，以及在特定传感器组合下出现实例不稳定的问题。但它带来的回报，是未来明显的性能提升。
+我们猜您已经知道了：[Raspberry Pi 镜像][pi-image] 现已可用。对于 Hassbian，[@Landrash] 将 Home Assistant 设置中最核心的部分整合到了一个易于使用的镜像中，适用于 Raspberry Pi 设备系列。Hassbian 还很年轻，因此我们期待收到[反馈][hassbian-forum]、[问题报告][hassbian-forum]和[建议][hassbian-forum]来改进它。
 
-为了减少测试运行时间，[@balloob] 做了很多优化。目前我们临时排除了 RFXtrx 测试，这让你的 Pull Request 所需测试时间大约减半。
+开发的很大一部分资源仍然集中在将 Home Assistant 进一步推向异步编程的工作上。这是一项劳动密集型任务，会带来段错误，以及在某些传感器组合使用时的不稳定实例。其好处是在不久的将来会带来更快的速度。
+
+为了缩短您测试的运行时间，[@balloob] 做了大量调整。目前 RFXtrx 测试已被排除，这将您在 Pull Request 上运行测试所需的时间缩短了一半。
 
 ### 文档
 
-现在所有配置示例都尽量精简。这可以帮助初学者和新用户避免困惑，因为他们看到的是“必需项”，而不是包含所有可选项的完整样例。如果你的 `configuration.yaml` 中某个条目有问题，错误消息会提供一个指向文档的 URL。
+所有配置示例条目现在都已精简。这应该有助于避免初学者和新手遇到问题，因为他们只会得到所需的内容，而不是包含所有可选条目的完整示例。如果您的 `configuration.yaml` 文件中的某个条目有问题，错误消息会提供一个指向文档的 URL。
 
 <p class='img'>
   <img src='/home-assistant/images/screenshots/config-validation-url.png' />
 </p>
 
-[Hacktoberfest] 一开始，文档相关的 Pull Request 就大量涌入。向所有参与者致以衷心感谢！我们还要特别给 [@hillaryfraley] 发一块“虚拟小饼干”。她目前已经提交了大约十几个 Pull Request，不仅修复了拼写错误，还补全了完整章节。[Hacktoberfest] 仍在进行中，我们也期待收到更多 Pull Request。
+[Hacktoberfest] 一开始，就有大量针对文档的 Pull Request 涌入。向所有参与者致以巨大的"感谢"。特别地，我们想给 [@hillaryfraley] 一块饼干。她迄今为止创建了大约十几个 Pull Request，不仅修复了拼写错误，还完善了完整的章节。[Hacktoberfest] 仍在进行中，我们期待收到更多 Pull Request。
 
-### Statistics
+### 统计
 
-我们想通过 [statistics 传感器][stats-传感器] 介绍一个全新传感器，它和 [模板 传感器][模板-传感器] 或 [trend 传感器][trend-传感器] 有些类似。这个传感器会读取另一个传感器的值，并对数据进行统计分析。它会基于一组样本计算平均值、最小值/最大值、总和、标准差和方差，这些结果都可以用于你的自动化规则。如果数据源是二元传感器，它还会统计状态变化次数。
+通过[统计传感器][stats-sensor]，我们想介绍一种类似于[模板传感器][template-sensor]或[趋势传感器][trend-sensor]的新传感器。该传感器从另一个传感器获取数值，并对数据进行一些统计分析。它会在一组样本上计算平均值/均值、最小值/最大值、总和、标准差和方差，这些可以在您的自动化规则中使用。如果源是二进制传感器（binary sensor），则会统计状态变化次数。
 
-<p class='img'>
-  <img src='/home-assistant/images/screenshots/history-line-graphs.png' />
-</p>
+由于结果是即时处理的，您仍需要使用数据库中的数据来对存储的信息进行深入分析。请查看最新的[笔记本][notebook]，了解如何使用您的 Home Assistant 数据库进行统计。
 
-由于这些结果是实时计算的，如果你想做更深入的历史分析，仍然需要使用数据库中的数据。你可以查看最新的 [notebook]，了解如何对 Home Assistant 数据库做统计分析。
+### REST！我们不……
 
-### REST! We don't...
+我们在处理 RESTful API 的实现上做了大量工作。[@w1ll1am23] 扩展了 [aREST] 平台，以显示 aREST 单元是否可用。aREST 实现现在也包含在配置检查中。更多详情请查看"不向后兼容的变更"部分。
 
-我们在 RESTful API 相关实现上投入了很多工作。[@w1ll1am23] 扩展了 [aREST] 平台，现在可以显示某个 aREST 单元是否可用。aREST 实现也已经纳入配置检查范围。更多细节请查看 Backward-incompatible changes 部分。
-
-[REST 传感器][rest-传感器] 现在支持 HTTP 认证（basic 和 digest）以及自定义请求头。这让你可以访问受保护的资源。下面这个示例传感器会访问 GitHub 并获取最新发布号，同时绕过未认证请求的速率限制。
+[REST 传感器][rest-sensor]现在支持 HTTP 认证（basic 和 digest）以及自定义请求头。这将允许您访问受保护的资源。这个示例传感器将访问 GitHub 并获取最新的发布版本号，同时绕过未认证请求的速率限制。
 
 ```yaml
 sensor
@@ -46,79 +42,79 @@ sensor
     username: YOUR_GITHUB_USERNAME
     password: YOUR_GITHUB_ACCESS_TOKEN
     authentication: basic
-    value_template: ""
+    value_template: "{{ value_json.tag_name }}"
     headers:
       Accept: application/vnd.github.v3+json
       Content-Type: application/json
       User-Agent: Home Assistant REST sensor
 ```
 
-### Misc
+### 其他
 
-- GitHub 在最近一次更新中发布了 review 功能。你在审阅开放 Pull Request 时，可以更灵活地管理评论。
-- 感谢 [@robbiet480]，我们现在启用了 [mention-bot]。当你创建新的 Pull Request 时，它会帮助你识别潜在审阅者。
-- [Home Assistant Community Forum][forum] 现在新增了一个名为“安装”的版块。
+- GitHub 在最近的一次更新中发布了评审功能。这将在您评审一个打开的 Pull Request 时，让您对自己的评论有更多控制。
+- 感谢 [@robbiet480]，我们现在运行着 [mention-bot]。当您创建新的 Pull Request 时，它会帮助您识别潜在的评审者。
+- [Home Assistant 社区论坛][forum]现在增加了一个名为"Installation"的板块。
 
-### All changes
+### 所有变更
 
 <img src='/home-assistant/images/supported_brands/digital_ocean.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/volvo.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/dark_sky.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/vasttrafik.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
-- 核心: A lot of stuff is now async ([@balloob])
-- Nest: Support for operation modes ([@jawilson])
-- Z-Wave: Massive 更新 for command classes and 设备 classes  ([@turbokongen])
-- Digital Ocean: New [开关][do-开关] to control and [二元sensor][do-bin-传感器] to monitor droplets ([@fabaff])
-- 遮盖: Support for [MySensors 遮盖][mysensors-遮盖] ([@OttoWinter])
-- Wink: Support for oAuth2 and relay 传感器 ([@w1ll1am23])
-- 传感器: [Forecast][darksky] 更新 interval is now configurable ([@KlaasH])
-- 核心: Failed login attempts are reported as persistent 通知 ([@fabaff])
-- 温控: Temperature convert now available in the 温控 object ([@pvizeli])
-- 通知: 更新 to accept a list ([@robbiet480])
-- 设备 tracker: Support for tracking of your [Volvo] ([@molobrakos])
-- 开关: Flux improvements ([@jawilson])
-- InfluxDB: Time-out for connections ([@simonszu])
-- 传感器: New MySensors types available ([@MartinHjelmare])
-- 开关: [ANEL PwrCtrl][pwrctrl-开关] 设备 are now supported ([@mweinelt])
-- 前端: Path of the 配置 file now visible on the 前端 ([@justweb1])
-- Homematic:  Extended 设备 support (RF, IP and wired 设备) ([@pvizeli], [@danielperna84])
-- 传感器: New 传感器 for [statistical analysis][stats-传感器] ([@fabaff])
-- 传感器: Support for headers and HTTP 认证 for [REST 传感器][rest-传感器] ([@fabaff])
-- 设备 tracker: Support for encrypted Owntracks payload ([@molobrakos])
-- Tests: Improvement of the HTML5 通知 tests ([@capellini])
-- Wink: Support for Wink Smoke and CO detectors ([@w1ll1am23])
-- 传感器: [TED5000][ted5000] 传感器 was included ([@gwendalg])
-- 传感器: Support for [Västtrafik][vasttrafik] public transport ([@persandstrom])
-- 通知: Pushetta no longer sends message on start up ([@Danielhiversen])
-- 传感器: [Forecast.io][forecast] 传感器 was replaced by [Dark Sky][darksky] ([@fabaff])
-- 设备 Tracker: The `known_device.yaml` file is now validated ([@kellerza])
-- Minor features and bug fixes by [@tchellomello], [@pavoni], [@fabaff], [@pvizeli], [@lwis], [@turbokongen], [@Danielhiversen], [@persandstrom], [@balloob], [@robbiet480], [@sam-io], [@bbangert], and you if you are missing here.
+- Core：很多东西现在都是异步的了（[@balloob]）
+- Nest：支持运行模式（[@jawilson]）
+- Z-Wave：对命令类和设备类的大规模更新（[@turbokongen]）
+- Digital Ocean：新增用于控制 droplet 的[开关][do-switch]和用于监控 droplet 的[二进制传感器][do-bin-sensor]（[@fabaff]）
+- Cover：支持 [MySensors 窗帘][mysensors-cover]（[@OttoWinter]）
+- Wink：支持 oAuth2 和中继传感器（[@w1ll1am23]）
+- Sensor：[Forecast][darksky] 的更新间隔现在可配置（[@KlaasH]）
+- Core：失败的登录尝试现在会作为持久通知报告（[@fabaff]）
+- Climate：温度转换现在在 Climate 对象中可用（[@pvizeli]）
+- Notify：更新为接受列表（[@robbiet480]）
+- Device tracker：支持追踪您的 [Volvo]（[@molobrakos]）
+- Switch：Flux 改进（[@jawilson]）
+- InfluxDB：连接超时（[@simonszu]）
+- Sensor：新增可用的 MySensors 类型（[@MartinHjelmare]）
+- Switch：现在支持 [ANEL PwrCtrl][pwrctrl-switch] 设备（[@mweinelt]）
+- Frontend：配置文件的路径现在在前端可见（[@justweb1]）
+- Homematic：扩展的设备支持（RF、IP 和有线设备）（[@pvizeli]、[@danielperna84]）
+- Sensor：用于[统计分析][stats-sensor]的新传感器（[@fabaff]）
+- Sensor：[REST 传感器][rest-sensor]支持请求头和 HTTP 认证（[@fabaff]）
+- Device tracker：支持加密的 Owntracks 负载（[@molobrakos]）
+- Tests：改进 HTML5 通知测试（[@capellini]）
+- Wink：支持 Wink 烟雾和一氧化碳探测器（[@w1ll1am23]）
+- Sensor：加入了 [TED5000][ted5000] 传感器（[@gwendalg]）
+- Sensor：支持 [Västtrafik][vasttrafik] 公共交通（[@persandstrom]）
+- Notify：Pushetta 不再在启动时发送消息（[@Danielhiversen]）
+- Sensor：[Forecast.io][forecast] 传感器被 [Dark Sky][darksky] 取代（[@fabaff]）
+- Device Tracker：`known_device.yaml` 文件现在会被验证（[@kellerza]）
+- 次要功能和错误修复由 [@tchellomello]、[@pavoni]、[@fabaff]、[@pvizeli]、[@lwis]、[@turbokongen]、[@Danielhiversen]、[@persandstrom]、[@balloob]、[@robbiet480]、[@sam-io]、[@bbangert] 以及您——如果您在这里被遗漏了——完成。
 
-### 发布 0.30.1 - October 8
+### 0.30.1 版本 - 10 月 8 日
 
- - 设备 Tracker `known_devices.yaml` validation is now more accepting ([@kellerza])
- - Handle X10 灯光 numbers greater than 9 ([@mtl010957])
- - Fix command line 遮盖 without a 模板 ([@roidayan])
+ - Device Tracker `known_devices.yaml` 验证现在更加宽容（[@kellerza]）
+ - 处理大于 9 的 X10 灯编号（[@mtl010957]）
+ - 修复没有模板的命令行窗帘（[@roidayan]）
 
-### 发布 0.30.2 - October 12
+### 0.30.2 版本 - 10 月 12 日
 
-- Handle Volvo's with dashes in their name ([@molobrakos])
-- Fix some html5 push 通知 配置 options were discarded after first use ([@T3m3z])
-- Fix Homematic 设备 name with autodiscovery ([@pvizeli])
-- Make 'pin' optional for Zigbee 设备 config ([@flyte])
-- Fix when sending a 通知 to a 服务 with target attached (i.e., `notify.html5_unnamed_device_2`) the target was not submitted to the platform as a list causing iteration over every character in the string. ([@robbiet480])
-- Fix for Slack targets ([@fabaff])
-- Fix for Pushover targets ([@Nixon506E])
+- 处理名称中带连字符的 Volvo（[@molobrakos]）
+- 修复某些 html5 推送通知配置选项在首次使用后被丢弃的问题（[@T3m3z]）
+- 修复使用自动发现时的 Homematic 设备名称（[@pvizeli]）
+- 使 zigbee 设备配置中的 'pin' 变为可选（[@flyte]）
+- 修复向附加了目标的服务发送通知时（例如 `notify.html5_unnamed_device_2`），目标未作为列表提交给平台，导致对字符串中的每个字符进行迭代的问题。（[@robbiet480]）
+- 修复 Slack 目标（[@fabaff]）
+- 修复 Pushover 目标（[@Nixon506E]）
 
-### Backward-incompatible changes
+### 不向后兼容的变更
 
-- All deprecated 条件 options from `automation` have been removed (deprecated since May and have printed 警告 to your console):
-  - `use_trigger_values` is gone. You have to copy your 触发器 to 条件 and adjust for the correct config.
-  - `condition_type` is gone. Use `condition: or` instead.
-  - To specify the type of a 条件, use `condition:` instead of `platform:`.
-- The [Forecast.io][forecast] was renamed to [Dark Sky][darksky]. Replace your `- platform: forecast` with `- platform: darksky`.
-- The [aREST][arest] 配置 between the [传感器][arest-传感器] and the [开关][arest-开关] platform was aligned.
+- `automation` 中所有已弃用的条件选项都已被移除（自 5 月起已弃用，并已向您的控制台打印警告）：
+  - `use_trigger_values` 已移除。您必须将触发器复制到条件中，并调整为正确的配置。
+  - `condition_type` 已移除。请改用 `condition: or`。
+  - 要指定条件的类型，请使用 `condition:` 而不是 `platform:`。
+- [Forecast.io][forecast] 已更名为 [Dark Sky][darksky]。请将您的 `- platform: forecast` 替换为 `- platform: darksky`。
+- [传感器][arest-sensor]和[开关][arest-switch]平台之间的 [aREST][arest] 配置已对齐。
 
-### If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/c5DvZ4e). The 发布 notes have comments enabled but it's preferred if you the former communication channels. Thanks.
+### 如果您需要帮助……
+……请毫不犹豫地使用我们的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议您使用前述的沟通渠道。谢谢。
 
 [@balloob]: https://github.com/balloob
 [@bbangert]: https://github.com/bbangert
@@ -154,24 +150,24 @@ sensor
 [@Nixon506E]: https://github.com/Nixon506E
 
 [arest]: https://arest.io/
-[arest-传感器]: /integrations/arest#传感器
-[arest-开关]: /integrations/arest#开关
+[arest-sensor]: /integrations/arest#sensor
+[arest-switch]: /integrations/arest#switch
 [darksky]: /integrations/darksky
-[do-bin-传感器]: /integrations/digital_ocean#binary-传感器
-[do-开关]: /integrations/digital_ocean#开关
+[do-bin-sensor]: /integrations/digital_ocean#binary-sensor
+[do-switch]: /integrations/digital_ocean#switch
 [forecast]: /integrations/darksky
 [forum]: https://community.home-assistant.io/
-[Hacktoberfest]: /博客/2016/10/02/hacktoberfest/
+[Hacktoberfest]: /blog/2016/10/02/hacktoberfest/
 [hassbian-forum]: https://community.home-assistant.io/c/installation/hassbian
 [mention-bot]: https://github.com/mention-bot
-[mysensors-遮盖]: /integrations/遮盖.mysensors/
+[mysensors-cover]: /integrations/cover.mysensors/
 [notebook]: https://nbviewer.jupyter.org/github/home-assistant/home-assistant-notebooks/blob/master/other/database-statistics.ipynb
-[pi-图像]: /博客/2016/10/01/we-have-raspberry-图像-now/
-[pwrctrl-开关]: /integrations/anel_pwrctrl
-[rest-传感器]: /integrations/rest
-[stats-传感器]: /integrations/statistics
+[pi-image]: /blog/2016/10/01/we-have-raspberry-image-now/
+[pwrctrl-switch]: /integrations/anel_pwrctrl
+[rest-sensor]: /integrations/rest
+[stats-sensor]: /integrations/statistics
 [ted5000]: /integrations/ted5000
-[模板-传感器]: /integrations/模板
-[trend-传感器]: /integrations/trend
+[template-sensor]: /integrations/template
+[trend-sensor]: /integrations/trend
 [vasttrafik]: /integrations/vasttrafik
 [Volvo]: /integrations/volvooncall

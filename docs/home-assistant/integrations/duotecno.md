@@ -1,39 +1,55 @@
 ---
 title: Duotecno
-description: '您可以使用 Duotecno 集成在 Home Assistant 中控制 Duotecno(https://www.duotecno.be/) 节点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_release: 2023.8
+ha_domain: duotecno
+ha_integration_type: hub
 ha_category:
-  - Climate
-  - Cover
-  - Light
-  - Switch
+  - Building automation
 ha_iot_class: Local Push
-ha_release: '2023.8'
 ha_config_flow: true
 ha_codeowners:
-  - '@cereal2nd'
-ha_domain: duotecno
+  - @cereal2nd
 ha_platforms:
   - binary_sensor
   - climate
   - cover
   - light
   - switch
-ha_integration_type: hub
+description: 访问并控制您的 Duotecno 节点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Duotecno
 
-您可以使用 **Duotecno** 集成在 Home Assistant 中控制 [Duotecno](https://www.duotecno.be/) 节点。
+**Duotecno** 集成 可用于在 Home Assistant 中控制 [Duotecno](https://www.duotecno.be/) 节点。
 
 Home Assistant 目前支持以下设备类型：
 
-- Climate
-- Cover
-- Light
-- Switch
+- 气候
+- 窗帘
+- 灯光
+- 开关
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Duotecno hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-您需要提供 Smart Box 的连接信息。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=duotecno)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=duotecno) 按钮。
+
+- 搜索 **Duotecno** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+所需信息是连接到您的 Smart Box 的连接信息。

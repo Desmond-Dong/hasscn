@@ -1,161 +1,162 @@
 ---
 title: Rain Bird
-description: 'The Rain Bird integration allows interacting with LNK WiFi(https://www.rainbird.com/products/lnk-wifi-module) module of the Rain Bird Irrigation system in。'
-ha_category:
-  - Binary sensor
-  - Calendar
-  - Irrigation
-  - Sensor
-  - Switch
-ha_config_flow: true
 ha_release: 0.61
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@konikvranik'
-  - '@allenporter'
 ha_domain: rainbird
+ha_integration_type: hub
+ha_category:
+  - Garden & plants
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @konikvranik
+  - @allenporter
 ha_platforms:
   - binary_sensor
+  - button
   - calendar
+  - diagnostics
   - number
   - sensor
   - switch
-ha_integration_type: hub
+description: 关于如何在 Home Assistant 中集成 Rain Bird LNK WiFi 模块的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Rain Bird
 
-The **Rain Bird** integration allows interacting with [LNK WiFi](https://www.rainbird.com/products/lnk-wifi-module) module of the Rain Bird Irrigation system in Home Assistant.
+**Rain Bird** 集成 集成允许在 Home Assistant 中与 Rain Bird 灌溉系统的 [LNK WiFi](https://www.rainbird.com/products/lnk-wifi-module) 模块进行交互。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Calendar](#calendar)
-- [Number](#number)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [日历](#calendar)
+- [数字](#number)
+- [传感器](#sensor)
+- [开关](#switch)
 
-Home Assistant allows you to control the irrigation values, log details about
-the device including optional rain sensor, and allow you to view any upcoming
-irrigations schedules on a calendar.
+Home Assistant 允许您控制灌溉阀门、记录设备详细信息（包括可选的雨水传感器），并允许您在日历上查看即将进行的灌溉计划。
 
-## Prerequisites
+## 前提条件
 
-1. Follow the Rain Bird instructions for set up of your sprinkler system
-1. Follow the setup guide for installing your LNK WiFi Module
-1. Complete the necessary steps in the Rain Bird App
-1. Home Assistant should auto discover the device on your network based on the mac address. Otherwise you will need to know the devices IP address on your network to let Home Assistant know how to connect to it.
+1. 按照 Rain Bird 的说明设置您的洒水系统
+1. 按照安装指南安装您的 LNK WiFi 模块
+1. 在 Rain Bird 应用中完成必要的步骤
+1. Home Assistant 应该会根据 MAC 地址自动发现网络上的设备。否则，您需要知道设备在网络上的 IP 地址，以便让 Home Assistant 知道如何连接到它。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Rain Bird hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rainbird)
 
-```yaml
-Host:
-  description: "The IP address of your Rain Bird device. You can find the IP address under the device in the Rain Bird app under **Controller Settings** > **Network Info**."
-Password:
-  description: "The password used to authenticate the Rain Bird device."
-```
+<details>
+<summary>手动配置步骤</summary>
 
-## Configuration options
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-The integration provides the following configuration options:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-```yaml
-Default irrigation time:
-  description: The number of minutes that the irrigation will run when turning on a zone switch. The default is 6 minutes. This can be overridden with an action (see below).
-```
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rainbird) 按钮。
 
-## Data updates
+- 搜索 **Rain Bird** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-The Rain Bird integration fetches available irrigation zones once, then polls
-every minute to check the current state of each valve. The irrigation schedule
-calendar is only fetched every 15 minutes.
+</details>
 
-## Supported functionality
+- **`Host`**：您的 Rain Bird 设备的 IP 地址。您可以在 Rain Bird 应用的设备页面 **Controller Settings** > **Network Info** 下找到该 IP 地址。
+- **`Password`**：**控制器密码**，即您首次配置 Rain Bird WiFi 控制器时设置的密码。这不是您的 Rain Bird 账户密码。它由 4-8 个字母或数字组成；如果您使用 Rain Bird 2.0 应用进行设置，则为 6 位数字 PIN 码。
 
-### Entities
+控制器密码特定于控制器，用于保护其网络和共享设置。Rain Bird 在此处提供了相关文档：
 
-The Rain Bird integration provides the following entities.
+- [WiFi 控制器密码及其保护的内容](https://wifi.rainbird.com/articles/wifi-controller-password-and-what-it-protects/)
+- [如何更改我的控制器密码？](https://wifi.rainbird.com/articles/how-do-i-change-my-controller-password/)
+- [忘记控制器密码](https://wifi.rainbird.com/articles/forgotten-controller-passwords/)
 
-#### Binary sensor
+## 配置选项
 
-- **Rain sensor**
-  - **Description**: The rain sensor will tell if you if the device has detected rain. 
-  - **Available for devices**: The rain sensor is an optional add-on for the device purchased from Rain Bird.
+该集成提供以下配置选项：
 
-#### Calendar
+- **`Default irrigation time`**：打开区域（zone）开关时灌溉运行的分钟数。默认为 6 分钟。可以通过动作（action）覆盖此设置（见下文）。
 
-- **Controller irrigation schedule**
-  - **Description**: The irrigation schedule calendar
-    entity is created for each schedule configured in the Rain Bird app. You can view the program schedule
-    in the Home Assistant calendar UI, or trigger other automations based on the irrigation start or end time.
-  - **Available for devices**: Only available for Rain Bird devices irrigation schedules.
+## 数据更新
 
-#### Number
+Rain Bird 集成会获取一次可用的灌溉区域，然后每分钟轮询一次以检查每个阀门的当前状态。灌溉计划每 15 分钟才获取一次，且仅在日历或程序下次运行传感器启用时才会获取。
 
-- **Rain Delay**
-  - **Description**: Lets you set and view the number of days, if any, the automatic irrigation schedule has 
-    been delayed due to rain. You may use the number entity with an automation such as increasing the number
-    of days to delay irrigation when combined with another weather forecast integration in Home Assistant.
-  - **Available for devices**: Only available for Rain Bird devices irrigation schedules.
+## 支持的功能
 
-#### Switch
+### 实体
 
-- **Irrigation Zone**
-  - **Description**: Switches are automatically added for all available zones of
-    configured controllers. Turning on the switch will open the irrigation valve for that zone.
-  - **Available for devices**: All
+Rain Bird 集成提供以下实体。
 
-## Actions
+#### 二进制传感器
 
-The integration exposes actions to give additional control over a Rain Bird device.
+- **雨水传感器**
+  - **描述**：雨水传感器会告知您设备是否检测到降雨。
+  - **适用设备**：雨水传感器是从 Rain Bird 购买的设备可选配件。
 
-### `rainbird.start_irrigation`
+#### 按钮
 
-Start a Rain Bird zone for a set number of minutes. This action accepts a Rain Bird sprinkler
-zone switch entity and allows a custom duration unlike the switch.
+- **运行程序**
+  - **描述**：为控制器支持的每个程序创建一个按钮（Run PGM A、Run PGM B 等）。按下该按钮会立即启动该程序，使用存储在控制器上的区域和运行时间，与在控制器上手动启动程序相同。您可以在自动化中将其与 `button.press` 动作一起使用。
+  - **适用设备**：全部。按钮的数量取决于您的控制器型号支持多少个程序。
 
-| Data attribute | Optional | Description                                           |
-| ---------------------- | -------- | ----------------------------------------------------- |
-| `entity_id`            | no       | The Rain Bird Sprinkler zone switch to turn on.       |
-| `duration`             | no       | Number of minutes for this zone to be turned on.      |
+- **同步时间**
+  - **描述**：将控制器的日期和时间设置为您的 Home Assistant 时区的当前时间。用于校正已经漂移的控制器时钟，例如在断电或夏令时变更之后。该按钮[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用它，请从控制器的设备页面启用它。
+  - **适用设备**：全部
 
+#### 日历
 
-```yaml
-# Example configuration.yaml automation entry
-automation:
-  - alias: "Turn irrigation on"
-    triggers:
-      - trigger: time
-        at: "5:30:00"
-    actions:
-      - action: rainbird.start_irrigation
-        data:
-          entity_id: switch.rain_bird_sprinkler_1
-          duration: 5
-```
+- **控制器灌溉计划**
+  - **描述**：为在 Rain Bird 应用中配置的每个计划创建一个灌溉计划日历实体。您可以在 Home Assistant 日历 UI 中查看程序计划，或基于灌溉开始或结束时间触发其他自动化。每个事件的描述列出了程序浇水的区域以及每个区域的运行时间（以分钟为单位），例如 `Zone 1: 25 min`。在自动化中，它以 `trigger.calendar_event.description` 的形式提供。
+  - **适用设备**：仅适用于 Rain Bird 设备的灌溉计划。
 
-This lets you other triggers in Home Assistant to set a more complex schedule
-than what is possible using the built in schedule in the Rain Bird app.
+#### 数字
 
-## Known Limitations
+- **雨水延迟**
+  - **描述**：允许您设置和查看自动灌溉计划因降雨而延迟的天数（如有）。您可以将该数字实体与自动化结合使用，例如在 Home Assistant 中结合另一个天气预报集成来增加灌溉延迟的天数。
+  - **适用设备**：仅适用于 Rain Bird 设备的灌溉计划。
 
-The new Rain Bird 2.0 App and Firmware is not compatible with Home Assistant.
-The upgrade process will migrate devices to require use of the new Rain Bird
-IQ4 cloud, and Home Assistant will not be able to access the device.
+#### 传感器
 
-The Rain Bird LNK WiFi can only receive one incoming request at a time. It may
-not be possible for Home Assistant to send commands to the device while you
-are also using the Rain Bird App. Home Assistant tries to carefully limit
-connections to the device to avoid failures.
+- **程序下次运行**
+  - **描述**：每个程序一个传感器（例如，**PGM A next run**），显示程序计划启动的下一次时间，并考虑任何雨水延迟。一旦某次运行开始，它就会切换到下一次运行。如果程序没有启动时间或区域，则该传感器为未知状态。这些传感器默认禁用。要使用其中一个，请从控制器的设备页面启用它。
+  - **适用设备**：仅适用于带有灌溉程序的 Rain Bird 设备。
 
-## Removing the integration
+#### 开关
 
-This integration can be removed by following these steps:
+- **灌溉区域**
+  - **描述**：会为已配置控制器的所有可用区域自动添加开关。打开开关将打开该区域的灌溉阀门。
+  - **适用设备**：全部
 
-### To remove an integration instance from Home Assistant
+## 动作列表
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 已知限制
+
+由 Rain Bird 2.x 应用和更新固件更新的控制器通过 HTTPS 而非 HTTP 提供其本地 API。Home Assistant 2026.3.1 或更高版本会同时尝试两者，因此支持这些控制器，并且仍然在本地进行控制，无需云端。在较早的版本上，设置会因连接错误而失败。
+
+Rain Bird LNK WiFi 一次只能接收一个传入请求。当您同时在使用 Rain Bird 应用时，Home Assistant 可能无法向设备发送命令。Home Assistant 会谨慎地限制与设备的连接，以避免失败。
+
+## 移除集成
+
+可以通过以下步骤移除此集成：
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

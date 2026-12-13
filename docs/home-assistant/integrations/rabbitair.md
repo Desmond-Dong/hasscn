@@ -1,59 +1,91 @@
 ---
 title: Rabbit Air
-description: 'Rabbit Air 集成允许您通过本地网络控制空气净化器。目前支持以下设备型号：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Fan
-ha_iot_class: Local Polling
 ha_release: 2024.2
-ha_codeowners:
-  - '@rabbit-air'
 ha_domain: rabbitair
+ha_integration_type: device
+ha_category:
+  - Air purifiers & humidifiers
+ha_iot_class: Local Polling
 ha_config_flow: true
-ha_zeroconf: true
+ha_codeowners:
+  - @rabbit-air
 ha_platforms:
   - fan
-ha_integration_type: device
+  - sensor
+description: 如何在 Home Assistant 中集成 Rabbit Air 空气净化器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Rabbit Air
 
-**Rabbit Air** 集成允许您通过本地网络控制空气净化器。目前支持以下设备型号：
+**Rabbit Air** 集成让您可以通过本地网络控制您的空气净化器。
 
-- MinusA2（第 2 代）
+## 支持的设备
+
+目前支持以下设备型号：
+
+- MinusA2（第二代）
 - A3
 
-此集成的风扇平台允许您开关设备、选择预设模式或手动设置风速。
+## 前提条件
 
-## 先决条件
+要设置该集成，您需要从 **Rabbit Air 2** 应用中获取 **Thing ID** 和 **User key**。在 Home Assistant 中，将 **Thing ID** 用作 `host` 的一部分，将 **User key** 用作 `access_token`。
 
-设置此集成时，您需要知道设备地址和访问令牌。
+1. 打开 **Rabbit Air 2** 应用。您将看到连接到您账户的设备列表。
+2. 点击您的 Rabbit Air 设备，打开设备控制页面。
+3. 在右上角，点击三点菜单并选择 **Rename**（重命名）。
+4. 在 **Rename device**（重命名设备）屏幕上，点击您的设备名称（例如 **MinusA2**）以展开该部分，显示 **Thing ID** 和 **User key**。
 
-1. 打开 Rabbit Air 手机应用。您会看到与账户关联的设备列表。
-2. 点击列表项，打开设备控制页面。
-3. 在设备页面中，选择 **Edit** 按钮。随后会看到一个包含设备位置和名称设置的页面。
-4. 在该页面上，快速连续点击 **Serial Number** 几次，直到出现之前隐藏的另外两行信息。第一行为设备 ID，第二行为访问令牌。
+**Thing ID** 是设备的 mDNS 主机名。您可以在 **Thing ID** 末尾添加后缀 `.local`，将其用作 `host`。将 **User key** 用作 `access_token`。
 
-请注意，设备 ID 会作为设备的 mDNS 名称使用。因此，您可以在其末尾加上后缀 `.local`，并将其作为“Host”值填写。
-
-例如，您得到了以下信息：
+例如，应用中显示：
 
 <p class='img'>
-  <a href='/home-assistant/images/integrations/rabbitair/access_token.png' target='_blank'>
-    <img height='460' src='/home-assistant/images/integrations/rabbitair/access_token.png' alt='Screenshot: Access token on the &quot;Edit device&quot; screen'>
+  <a href='/home-assistant/images/integrations/rabbitair/rename_device_menu.jpg' target='_blank'>
+    <img height='460' src='/home-assistant/images/integrations/rabbitair/rename_device_menu.jpg' alt='Screenshot: Rabbit Air 2 device menu with Rename selected'>
+  </a>
+  <a href='/home-assistant/images/integrations/rabbitair/rename_device_keys.jpg' target='_blank'>
+    <img height='460' src='/home-assistant/images/integrations/rabbitair/rename_device_keys.jpg' alt='Screenshot: Rabbit Air 2 Rename device screen showing Thing ID and User key'>
   </a>
 </p>
 
-然后，您可以将 `abcdef1234_123456789012345678.local` 用作 **Host**，将 `0123456789ABCDEF0123456789ABCDEF` 用作 **Access Token**。
+然后将 **Thing ID** 用作 `host`，将 **User key** 用作 `access_token`。
 
-在某些情况下，访问令牌不会立即显示，此时您会看到“Tap for setup user key”消息。要生成访问令牌，请点击该消息并按照说明操作。如果应用提示“your device is not supported”，通常表示您正在尝试连接第一代 MinusA2 型号（较旧的硬件版本）。该版本目前尚不受此集成支持。
+如果应用提示“您的设备不受支持”，则可能表示您尝试连接的是第一代 MinusA2 型号（较旧的硬件版本）。该集成尚不支持此型号。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Rabbit Air device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-host:
-  description: 设备的主机名或 IP 地址。
-access_token:
-  description: 可在 Rabbit Air 应用中获取的访问令牌。
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rabbitair)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rabbitair) 按钮。
+
+- 搜索 **Rabbit Air** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`host`**：设备的主机名或 IP 地址。
+- **`access_token`**：可在 Rabbit Air 应用中获取的访问令牌（Access Token）。
+
+## 支持的功能
+
+**Rabbit Air** 集成提供以下实体。
+
+### 风扇
+
+- **Rabbit Air**：打开或关闭空气净化器、选择预设模式，或手动设置风速。
+
+### 传感器
+
+- **空气质量**：显示设备报告的当前空气质量。该传感器可以报告 `lowest`、`low`、`medium`、`high` 或 `highest`。

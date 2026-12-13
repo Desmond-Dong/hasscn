@@ -1,56 +1,58 @@
 ---
-title: '0.12：Insteon、LIFX、Twitter 和 Zigbee'
-description: '又一个冲刺阶段结束了，而且我们看起来丝毫没有放慢脚步。0.12 带来了许多新的组件、平台，以及界面组织方面的改进。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
-  自动化变得更简单。
+title: 0.12：Insteon、LIFX、Twitter 和 Zigbee
+description: Home Assistant 0.12 带来了改进的组织工具，并使使用 Python 编写自动化更加容易。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-又一个冲刺阶段结束了，而且我们看起来丝毫没有放慢脚步。0.12 带来了许多新的组件、平台，以及界面组织方面的改进。
 
-我想特别感谢 @ @ PH0 @ @，因为几乎每次发布中都有他的贡献。他不断为新平台增加支持，或提升现有组件和平台的可靠性。请继续保持！
+# 0.12：Insteon、LIFX、Twitter 和 Zigbee
 
-这次发布还包含了一个被频繁请求的功能：能够在前端中使用不同标签页来组织实体。请查看[演示][the demo]了解它的实际效果，并阅读 @ @ PH0 @ @ 的入门指南以获取更多信息。
+又一个冲刺（sprint）已经结束，而我们似乎一点也没有放慢脚步 🚀。0.12 充满了新组件、平台和组织方面的新增功能。
 
-@ @ PH0 @ @
-@ @ PH0 @ @ @ @ @ PH1 @ @ @ @ PH2 @ @
-中的新视图示例前端。@ @ PH0 @ @了解更多。@ @ PH1 @ @
-@ @ PH0 @ @
+我想特别感谢 [Greg Dowling (@pavoni)][@pavoni]，因为每个版本都包含他的新工作。他不断为新平台添加支持，或改进现有组件和平台的可靠性。继续保持出色的工作！
 
-@ @ PH0 @ @ @ @ @ PH1 @ @ @ @ PH2 @ @ @ @ PH3 @ @
+此版本包含一个经常被请求的功能：能够在前端的不同标签页中组织实体。请查看[演示][the demo]了解实际效果，并在[分组文档][group]中阅读更多关于如何开始的信息。
 
- -二元传感器： [command传感器]已添加([@ Bart274])
- - [Nest]支持扩展到包括传感器和二元传感器（ [@ joshughes] ）
- -灯光: [LIFX]平台已添加([@ TangoAlpha])
- -通知: [Twitter]平台已添加([@ HydrelioxGitHub])
- -传感器: [模板]平台已添加([@ pavoni])
- -开关: [Wink]平台现在支持警报器([@ w1ll1am23])
- - [Insteon HUB]支持已添加([@ FreekingDean])
- - [Statsd]组件已添加（ [@ michaelkuty] ）
- - 灯光: [Rfxtrx] platform now supports dimming ([@turbokongen])
- - Time scheduling (including [time 自动化]) now works with intervals (ie. `/5`) ([@kennedyshead])
- - 传感器: [onewire] support added ([@deisi])
- - [Zigbee] support added ([@flyte])
- - 设备 Tracker: [OwnTracks] can now track iBeacons ([@pavoni])
- - 通知: Google Voice SMS platform added ([@w1ll1am23])
- - 切换 服务 added to `homeassistant`, `switch`, `light` and `media_player` ([@rmkraus])
- - [Thermostat] 服务 added to control 风扇 ([@auchter])
- - Improved Python 自动化: Event 助手 are now also available as decorators for custom components ([@rmkraus])
- - 前端: support added for tabs to show [different views][group] of your house ([@balloob])
- - Bugfixes by [@molobrakos], [@MartinHjelmare], [@pavoni], [@trollkarlen], [@zmrow], [@maddox], [@persandstrom], [@happyleavesaoc], [@balloob], [@fabaff], [@stefan-jonasson], [@haraldnagel].
+<p class='img'>
+<a href='/home-assistant/demo/'><img src='/home-assistant/images/blog/2016-01-release-12/views.png'></a>
+前端中新视图的示例。<a href='/home-assistant/integrations/group/'>了解更多。</a>
+</p>
+
+<img src='/home-assistant/images/supported_brands/insteon.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/lifx.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/twitter.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/zigbee.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
+
+ - 二进制传感器：新增 [command sensor]（[@Bart274]）
+ - [Nest] 支持已扩展，包含传感器和二进制传感器（[@joshughes]）
+ - 灯光：[LIFX] 平台已添加（[@TangoAlpha]）
+ - 通知：[Twitter] 平台已添加（[@HydrelioxGitHub]）
+ - 传感器：[Template] 平台已添加（[@pavoni]）
+ - 开关：[Wink] 平台现在支持警报器（[@w1ll1am23]）
+ - 已添加 [Insteon hub] 支持（[@FreekingDean]）
+ - 已添加 [Statsd] 组件（[@michaelkuty]）
+ - 灯光：[Rfxtrx] 平台现在支持调光（[@turbokongen]）
+ - 时间调度（包括 [time automation]）现在支持间隔（例如 `/5`）（[@kennedyshead]）
+ - 传感器：已添加 [onewire] 支持（[@deisi]）
+ - 已添加 [Zigbee] 支持（[@flyte]）
+ - 设备跟踪器：[OwnTracks] 现在可以跟踪 iBeacons（[@pavoni]）
+ - 通知：已添加 Google Voice SMS 平台（[@w1ll1am23]）
+ - 已向 `homeassistant`、`switch`、`light` 和 `media_player` 添加切换服务（[@rmkraus]）
+ - 已添加 [Thermostat] 服务以控制风扇（[@auchter]）
+ - 改进的 Python 自动化：事件辅助函数现在也可作为自定义组件的装饰器使用（[@rmkraus]）
+ - 前端：已添加对标签页的支持，以显示您房屋的[不同视图][group]（[@balloob]）
+ - 错误修复由 [@molobrakos]、[@MartinHjelmare]、[@pavoni]、[@trollkarlen]、[@zmrow]、[@maddox]、[@persandstrom]、[@happyleavesaoc]、[@balloob]、[@fabaff]、[@stefan-jonasson]、[@haraldnagel] 完成。
 
 [the demo]: /demo/
-[command 传感器]: /integrations/command_line/
+[command sensor]: /integrations/command_line/
 [Insteon hub]: /integrations/insteon/
 [LIFX]: /integrations/lifx
 [Nest]: /integrations/nest/
 [onewire]: /integrations/onewire
 [OwnTracks]: /integrations/owntracks
-[Rfxtrx]: /integrations/rfxtrx#灯光
+[Rfxtrx]: /integrations/rfxtrx#lights
 [Statsd]: /integrations/statsd/
-[模板]: /integrations/模板
-[Thermostat]: /integrations/温控/
-[time 自动化]: /getting-started/自动化-触发器/#time-触发器
+[Template]: /integrations/template
+[Thermostat]: /integrations/climate/
+[time automation]: /getting-started/automation-trigger/#time-trigger
 [Twitter]: /integrations/twitter
 [Wink]: /integrations/wink/
-[Zigbee]: /integrations/Zigbee/
+[Zigbee]: /integrations/zigbee/
 [group]: /integrations/group/
 [@auchter]: https://github.com/auchter
 [@balloob]: https://github.com/balloob
@@ -78,6 +80,6 @@ description: '又一个冲刺阶段结束了，而且我们看起来丝毫没有
 [@w1ll1am23]: https://github.com/w1ll1am23
 [@zmrow]: https://github.com/zmrow
 
-# # #向后不兼容的更改
- - Nest config has moved from thermostat to the [Nest component][Nest].
- - 实体 IDs for Z-Wave 设备 are now generated in a deterministic way causing all IDs to change starting this 发布. This is a one time change. [(Changed again in 0.31)](/home-assistant/blog/2016/10/22/flash-briefing-updater-hacktoberfest/)
+### 向后不兼容的更改
+ - Nest 配置已从 thermostat 移至 [Nest 组件][Nest]。
+ - Z-Wave 设备的实体 ID 现在以确定性方式生成，导致从本版本开始所有 ID 都会改变。这是一次性更改。[（在 0.31 中再次更改）](/home-assistant/blog/2016/10/22/flash-briefing-updater-hacktoberfest/)

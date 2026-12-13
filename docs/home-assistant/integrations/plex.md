@@ -1,398 +1,463 @@
 ---
 title: Plex Media Server
-description: 'Plex Media Server integration 允许您将 Home Assistant 连接到 Plex Media Server(https://plex.tv)。配置完成后，正在流式传输的 Plex 客户端(https://www.plex.tv/apps-devices/)。'
-ha_category:
-  - Button
-  - Media player
-  - Sensor
-  - Update
 featured: true
 ha_release: 0.7.4
+ha_domain: plex
+ha_integration_type: service
+ha_category:
+  - TV & streaming
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - '@jjlawren'
-ha_domain: plex
+  - @jjlawren
 ha_platforms:
   - button
+  - diagnostics
   - media_player
   - sensor
   - update
-ha_zeroconf: true
-ha_integration_type: service
+description: 将 Plex 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Plex Media Server
 
-**Plex Media Server** integration 允许您将 Home Assistant 连接到 [Plex Media Server](https://plex.tv)。配置完成后，正在流式传输的 [Plex 客户端](https://www.plex.tv/apps-devices/) 会显示为[媒体播放器](/home-assistant/integrations/media_player/)，并通过 Home Assistant 中的[传感器](/home-assistant/integrations/sensor/)报告播放状态和资料库大小。媒体播放器将允许您控制媒体播放并查看当前播放的项目。
+**Plex Media Server** 集成 允许您将 Home Assistant 连接到 [Plex Media Server](https://plex.tv)。配置完成后，正在播放的 [Plex 客户端](https://www.plex.tv/apps-devices/) 会作为[媒体播放器](/home-assistant/integrations/media_player/)显示，并通过 Home Assistant 中的[传感器](/home-assistant/integrations/sensor/)报告播放状态和媒体库大小。媒体播放器允许您控制媒体播放并查看当前正在播放的项目。
 
-支持在链接的 [Sonos](/home-assistant/integrations/sonos/) 扬声器上直接播放音乐的功能在 [Sonos 播放](#sonos-playback) 部分中提供。
+在关联的 [Sonos](/home-assistant/integrations/sonos/) 扬声器上直接播放音乐的支持，请参见 [Sonos 播放](#sonos-playback) 部分。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Sensor](#sensor)
-- [Button](#button)
-- [Update](#update)
-- [Media player](#media-player)
+- [传感器](#sensor)
+- [按钮](#button)
+- [更新](#update)
+- [媒体播放器](#media-player)
 
-如果 Plex 服务器已通过[认领界面](https://plex.tv/claim)被 Plex 账户认领，Home Assistant 将需要身份验证才能连接。
+如果 Plex 服务器已通过[认领界面](https://plex.tv/claim)被某个 Plex 账户认领，Home Assistant 将需要身份验证才能连接。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Plex Media Server service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-在设置过程中，您需要以服务器管理员身份登录。集成将检查所有可能的连接 Plex 服务器的方式 - 即本地或公共地址、HTTP 或 HTTPS、通过 IP 或使用 `plex.direct` 的子域，或者如果所有其他方法都失败则使用 Plex 中继。集成将优先选择本地而非公共，安全而非不安全，按此顺序。选定的地址显示在集成页面上的 Plex 卡片上。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plex)
 
-如果您的路由器强制执行 DNS 重绑定保护，则连接到本地 `plex.direct` 主机名可能会失败（请参阅 [Plex 文档](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/#dnsrebinding)）。为避免这种情况，请按照文档链接中的说明配置路由器以允许 `plex.direct` 的 DNS 重绑定。
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plex) 按钮。
+
+- 搜索 **Plex Media Server** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+在设置过程中，您需要以服务器管理员身份登录。该集成会检查连接到您的 Plex 服务器的所有可能方式，即本地或公共地址、HTTP 或 HTTPS、通过 IP 或使用 `plex.direct` 的子域名，或者在所有其他方法都失败时使用 Plex 中继。集成会优先选择本地而非公共、安全而非不安全，按此顺序。所选地址显示在集成页面的 Plex 卡片上。
+
+如果您的路由器启用了 DNS 重绑定保护，连接到本地 `plex.direct` 主机名可能会失败（参见 [Plex 文档](https://support.plex.tv/articles/206225077-how-to-use-secure-server-connections/#dnsrebinding)）。为避免此问题，请按照文档链接中的说明配置路由器，允许对 `plex.direct` 进行 DNS 重绑定。
 
 ### 集成选项
 
-提供了几个选项来调整 `media_player` 实体的行为。这些可以在集成页面的 **Plex** > **Options** 处更改。
+提供了多个选项来调整 `media_player` 实体的行为。可以在集成页面的 **Plex** > **选项** 中进行更改。
 
-**Use episode art**：显示电视剧集艺术图而不是电视剧艺术图。
+**使用剧集图片**：显示电视剧集图片而不是电视节目图片。
 
-**Monitored users**：有权访问 Plex 服务器的账户列表。只有选定的用户才会创建 `media_player` 实体。
+**受监控的用户**：有权访问 Plex 服务器的账户列表。只有选中的用户才会创建 `media_player` 实体。
 
-**Ignore new managed/shared users**：启用以忽略被授予服务器访问权限的新 Plex 账户。
+**忽略新的受管/共享用户**：启用后将忽略被授予服务器访问权限的新 Plex 账户。
 
-**Ignore Plex Web clients**：不为 Plex Web 客户端创建 `media_player` 实体。
+**忽略 Plex Web 客户端**：不为 Plex Web 客户端创建 `media_player` 实体。
 
 ### 手动配置
 
-或者，您可以在配置 Plex 集成时选择"Configure Plex server manually"来手动配置 Plex 服务器连接。此选项仅对"高级模式"下的用户可用。这将允许您指定服务器连接选项，这些选项将在设置完成前进行验证。可用选项如下所述：
+或者，您可以在配置 Plex 集成时选择“手动配置 Plex 服务器”来手动配置 Plex 服务器连接。这将允许您指定服务器连接选项，这些选项将在设置完成前进行验证。可用选项如下所述：
 
-**Host**：您的 Plex 服务器的 IP 地址或主机名。如果提供了 'Token'，则可选。
+**主机**：您的 Plex 服务器的 IP 地址或主机名。如果提供了“Token”则为可选。
 
-**Port**：您的 Plex 服务器的端口。
+**端口**：您的 Plex 服务器的端口。
 
-**Use SSL**：使用 HTTPS 连接到 Plex 服务器。
+**使用 SSL**：使用 HTTPS 连接到 Plex 服务器。
 
-**Verify SSL certificate**：验证您 Plex 服务器的 SSL 证书。如果使用 IP 连接或使用自签名证书，可能会使用此选项。
+**验证 SSL 证书**：验证您的 Plex 服务器的 SSL 证书。在使用 IP 连接或使用自签名证书时可能会用到。
 
-**Token**：您的 Plex 服务器的有效授权令牌。如果在没有 'Host' 的情况下提供，将从 Plex 检索连接 URL。
+**Token**：您的 Plex 服务器的有效授权令牌。如果在不提供“主机”的情况下提供，将从 Plex 获取连接 URL。
 
 ## 传感器
 
-活动传感器提供当前正在从 Plex 服务器观看媒体的用户计数。点击传感器显示活跃用户和媒体流的详细信息。
+活动传感器提供当前正在从 Plex 服务器观看媒体的用户数量。选择该传感器可查看活动用户和媒体流的详细信息。
 
-资料库传感器显示每个资料库中的项目计数。根据资料库内容，传感器将在其属性中显示额外的详细信息。例如，电视剧资料库传感器将表示资料库中的剧集总数，其属性还将报告其包含的节目和季数。还会提供最后添加的媒体项目（电影、专辑或剧集）以及显示其添加到各自资料库的时间戳。
+媒体库传感器显示每个媒体库中的项目数量。根据媒体库的内容，传感器会在其属性中显示额外的详细信息。例如，电视节目的媒体库传感器将表示媒体库中剧集的总数，其属性还会报告所包含的节目数和季数。每个媒体库传感器还会提供最后添加的媒体项目（电影、专辑或剧集）以及显示其添加时间的时间戳。
 
-除了项目计数外，每个资料库传感器还提供最后添加的媒体项目（电影、专辑或剧集）和显示其添加时间的时间戳。
+除了项目数量外，每个媒体库传感器还会提供最后添加的媒体项目（电影、专辑或剧集）以及显示其添加时间的时间戳。
 
-使用资料库传感器上的 `last_added_item` 属性在添加新媒体时发送通知的自动化示例：
+### 自动化：添加新媒体时通知
 
+您可以使用媒体库传感器上的 `last_added_item` 属性，在添加新媒体时通知您。
+
+要在 UI 中创建此自动化：
+
+1. 前往 [![Open **设置** > **自动化与场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 选择 **创建自动化** > **创建新的自动化**。
+3. 添加三个 **状态改变** 触发器：
+   - **实体**：电影媒体库传感器，例如 `sensor.plex_library_movies`
+   - **实体**：音乐媒体库传感器，例如 `sensor.plex_library_music`
+   - **实体**：电视节目媒体库传感器，例如 `sensor.plex_library_tv_shows`
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择 **发送通知消息**。
+   - **目标**：我的设备（`notify.my_device`）
+6. 输入通知标题和消息。
+7. 选择 **保存**。
+
+<details>
+<summary>新媒体通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-alias: "Plex - New media added"
-triggers:
-  - trigger: state
-    entity_id: sensor.plex_library_movies
-    id: movie
-  - trigger: state
-    entity_id: sensor.plex_library_music
-    id: album
-  - trigger: state
-    entity_id: sensor.plex_library_tv_shows
-    id: episode
-
-actions:
-  - action: notify.mobile_app_phone
-    data:
-      title: "New {{ trigger.id }} added"
-      message: "{{ trigger.to_state.attributes.last_added_item }}"
+automation: |
+  alias: "Notify when Plex adds new media"
+  triggers:
+    - trigger: state
+      entity_id: sensor.plex_library_movies
+      id: movie
+    - trigger: state
+      entity_id: sensor.plex_library_music
+      id: album
+    - trigger: state
+      entity_id: sensor.plex_library_tv_shows
+      id: episode
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "New {{ trigger.id }} added"
+        message: "{{ trigger.to_state.attributes.last_added_item }}"
 ```
 
+</details>
+
+</details>
 
 :::important
-资料库传感器默认禁用，但可以通过 Plex 集成页面启用。启用传感器后，您可能需要在填充最后添加的媒体属性之前向资料库添加新项目。
-
+媒体库传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，但可以在 Plex 集成页面上启用。启用传感器后，您可能需要向媒体库添加一个新项目，最后添加的媒体属性才会被填充。
 :::
+
 ## 按钮
 
-有一个 `button.scan_clients` 实体可用于发现新的可控 Plex 客户端。这在控制 Plex 客户端应用的脚本或自动化中可能是必要的，但底层设备必须先打开。此按钮优于旧的 `plex.scan_for_clients` 动作。
+`button.scan_clients` 实体可用于发现新的可控制的 Plex 客户端。在控制 Plex 客户端应用程序的脚本或自动化中，如果底层设备必须先打开，则可能需要此功能。此按钮优于旧版的 `plex.scan_for_clients` 动作。
 
-脚本示例：
+### 脚本：在电视上播放 Plex
 
+您可以在脚本中使用扫描客户端按钮，该脚本会在电视上打开 Plex，扫描 Plex 客户端，然后开始播放。
+
+要在 UI 中创建此脚本：
+
+1. 前往 [![Open **设置** > **自动化与场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/scripts.svg)](https://my.home-assistant.io/redirect/scripts/)。
+2. 选择 **创建脚本**。
+3. 为您的电视媒体播放器添加一个 **选择媒体播放器源** 动作，并选择 **Plex** 作为源。
+4. 添加一个等待，直到电视媒体播放器打开。
+5. 为 Plex 扫描客户端按钮添加一个 **按下按钮** 动作。
+   - **目标**：扫描客户端 Plex（`button.scan_clients_plex`）
+6. 添加一个等待模板，检查 Plex 媒体播放器是否可用。
+7. 为 Plex 媒体播放器添加一个 **播放指定媒体** 动作。
+   - **目标**：Plex 智能电视（`media_player.plex_smart_tv`）
+8. 选择 **保存**。
+
+<details>
+<summary>在电视上播放 Plex 的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-play_plex_on_tv:
-  sequence:
-    - action: media_player.select_source
-      target:
-        entity_id: media_player.smart_tv
-      data:
-        source: "Plex"
-    - wait_for_trigger:
-        - trigger: state
+script: |
+  play_plex_on_tv:
+    sequence:
+      - action: media_player.select_source
+        target:
           entity_id: media_player.smart_tv
-          to: "on"
-      timeout:
-        seconds: 10
-    - action: button.press
-      target:
-        entity_id: button.scan_clients_plex
-    - wait_template: "{{ not is_state('media_player.plex_smart_tv', 'unavailable') }}"
-      timeout: "00:00:10"
-      continue_on_timeout: false
-    - action: media_player.play_media
-      target:
-        entity_id: media_player.plex_smart_tv
-      data:
-        media_content_id: "{"library_name": "Movies", "title": "Zoolander"}"
-        media_content_type: movie
+        data:
+          source: "Plex"
+      - wait_for_trigger:
+          - trigger: state
+            entity_id: media_player.smart_tv
+            to: "on"
+        timeout:
+          seconds: 10
+      - action: button.press
+        target:
+          entity_id: button.scan_clients_plex
+      - wait_template: >-
+          {{ not is_state('media_player.plex_smart_tv', 'unavailable') }}
+        timeout: "00:00:10"
+        continue_on_timeout: false
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.plex_smart_tv
+        data:
+          media_content_id: >
+            {"library_name": "Movies", "title": "Zoolander"}
+          media_content_type: movie
 ```
 
+</details>
+
+</details>
 
 ## 更新
 
-Plex Media Server 新版本的通知通过更新实体显示。提供详细的发行说明。
+Plex Media Server 新版本的发布通知通过更新实体显示。并提供详细的发布说明。
 
-对于某些安装类型，如 Windows 和某些 NAS 设备，可以触发 Plex Media Server 的自动升级。
+对于某些安装类型（例如 Windows 和某些 NAS 设备），可以触发 Plex Media Server 的自动升级。
 
 ## 媒体播放器
 
-Plex 媒体播放器平台将为每个连接的客户端设备创建媒体播放器实体。这些实体将显示媒体信息、播放进度和播放控制（如果流媒体设备支持）。
+Plex 媒体播放器平台将为每个已连接的客户端设备创建媒体播放器实体。这些实体将显示媒体信息、播放进度和播放控制（如果流媒体设备支持）。
 
-默认情况下，Plex 集成将为 Plex 服务器上的所有本地、托管和共享用户创建媒体播放器实体。要自定义要监控的用户或客户端类型，请调整[集成选项](#integration-options)下描述的"*Monitored users*"、"*Ignore new managed/shared users*"和"*Ignore Plex Web clients*"选项。
+默认情况下，Plex 集成将为 Plex 服务器上的所有本地、受管和共享用户创建媒体播放器实体。要自定义要监控的用户或客户端类型，请调整[集成选项](#integration-options)下描述的“*受监控的用户*”、“*忽略新的受管/共享用户*”和“*忽略 Plex Web 客户端*”选项。
 
-### 动作：Play media
+### 在自动化中播放 Plex 媒体
 
-`media_player.play_media` 动作在 Plex 客户端或其他支持的设备上播放 Plex 服务器上托管的媒体。
+要播放 Plex 服务器上托管的媒体，请使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作，并选择您的 Plex 媒体播放器作为目标。您可以播放音乐、播放列表、电视剧集、电影以及来自 Plex 媒体库的搜索结果。
 
-`media_content_id` 负载中的必填字段已标记，其他为可选。有一些特殊参数可以添加到任何查询中：
+要在自动化或脚本中使用此动作：
 
-- `shuffle`：随机播放媒体的播放顺序。接受 `1` 或 `true` 以启用。
-- `resume`：如果有上次部分观看的位置，则从该位置恢复播放，否则从头开始播放。
-- `offset`：所需的播放开始位置（以秒为单位）。
-- `allow_multiple`：搜索必须找到一个特定项目才能成功。此参数接受搜索中的多个匹配项，并将所有找到的项目排队播放。接受 `1` 或 `true` 以启用。
-- `username`：本地 Plex 用户账户的用户名。仅当 Plex 服务器有多个用户并且您希望为特定用户播放媒体时才需要。
-- `continuous`：Plex 将自动播放系列中的下一集。接受 `1` 或 `true` 以启用。
+1. 前往 [![Open **设置** > **自动化与场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他东西调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的内容。在 **按目标** 下，选择 Plex 媒体播放器。
+6. 从该目标显示的动作中，选择 **播放指定媒体**。
+7. 从媒体浏览器中选择媒体，或输入 **媒体内容 ID** 和 **媒体内容类型**。
+8. 选择 **保存**。
 
-为[音乐](#music)、[电视剧集](#tv-episode)和[电影](#movie)提供了简化示例。有关复杂/智能搜索功能，请参阅[高级搜索](#advanced-searches)。
+`media_content_id` 值可以是一个标识要播放的 Plex 媒体的 JSON 载荷。该载荷可以包含以下常用搜索参数：
 
-:::note
-如果投放到非 Plex 播放器，请参阅这些链接：
+- `library_name`：要搜索的 Plex 媒体库。大多数搜索都需要。
+- `shuffle`：打乱媒体的播放顺序。使用 `true` 启用。
+- `resume`：如果可用，从上次部分观看的位置恢复播放。否则，从头开始播放。对于电视节目，播放从 Plex 中该节目的 On Deck 剧集开始。这是您正在观看的剧集，位于您停止的位置，或者是下一个未观看的剧集。如果该节目没有 On Deck 剧集，则从第一集开始播放。
+- `offset`：以秒为单位的播放起始位置。
+- `allow_multiple`：允许搜索中的多个匹配项，并将所有找到的项目加入播放队列。使用 `true` 启用。
+- `username`：要使用的本地 Plex 用户账户。仅当 Plex 服务器有多个用户且您想为特定用户播放媒体时才需要。
+- `continuous`：自动播放该系列的下一集。使用 `true` 启用。
 
-- [Chromecast](/home-assistant/integrations/cast/#plex)
-- [Sonos](/home-assistant/integrations/plex#sonos-playback)
+搜索会尝试根据搜索中最具体的媒体类型来查找媒体类型。例如，使用 `artist.title` 和 `album.year` 的搜索会查找该艺术家在那一年发行的专辑。如果您添加 `track.title`，搜索则会查找曲目。要直接选择媒体类型，请添加 `libtype`，其值可以是：`movie`、`episode`、`season`、`show`、`track`、`album` 或 `artist`。
 
-:::
+对于音乐，JSON 载荷可以包含 `artist_name`、`artist.title`、`album_name`、`album.title`、`track_name`、`track.title`、`track_number` 和 `track.index`。
+
+对于播放列表，JSON 载荷可以包含 `playlist_name`。
+
+对于电视剧集，JSON 载荷可以包含 `show_name`、`show.title`、`season_number`、`season.index`、`episode_number` 和 `episode.index`。
+
+对于电影，JSON 载荷可以包含 `title`。
+
+对于更具体的搜索，JSON 载荷还可以包含 Plex 支持的过滤器，例如 `actor`、`collection`、`contentRating`、`decade`、`director`、`genre`、`resolution`、`sort`、`unwatched` 和 `year`。某些搜索可能需要 `maxresults` 来将结果限制为单个项目。
+
+更多搜索参数可在 [`plexapi` 库文档](https://python-plexapi.readthedocs.io/en/latest/modules/library.html#plexapi.library.LibrarySection.search)中找到。
+
 :::important
-集成必须配置令牌才能使播放命令正常工作。如果在 Plex 服务器上使用 `List of IP addresses and networks that are allowed without auth` 选项，则可能会发生这种情况。如果需要该功能，建议在临时禁用该功能的情况下配置集成。
-
+必须使用令牌配置集成，播放命令才能生效。如果您使用 Plex 服务器的 **List of IP addresses and networks that are allowed without auth** 选项，请在该选项临时禁用的情况下配置集成。
 :::
-#### 音乐
 
-| 数据属性 | 描述                                                                                                                                                                                                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `entity_id`            | 客户端的 `entity_id`                                                                                                                                                                                                                                                                        |
-| `media_content_id`     | 包含以下内容的引号 JSON：<br/><ul><li>`library_name`（必填）</li><li>`artist_name` 或 `artist.title`</li><li>`album_name` 或 `album.title`</li><li>`track_name` 或 `track.title`</li><li>`track_number` 或 `track.index`</li><li>`shuffle`（0 或 1）</li><li>`allow_multiple`（0 或 1）</li></ul> |
-| `media_content_type`   | `MUSIC`                                                                                                                                                                                                                                                                                          |
+#### 动作：从 Plex 媒体库播放电影
 
-##### 示例：
+此示例在 Plex 媒体播放器上播放 Plex 媒体库中的一部电影。
 
-在音乐资料库中播放 Adele 专辑 25 中的 Hello
+- **动作**：播放指定媒体
+  - **目标**：Plex 播放器（`media_player.plex_player`）
+  - **媒体内容类型**：movie
+  - **媒体内容 ID**：`{"library_name": "Movies", "title": "Blade"}`
 
-```yaml
-entity_id: media_player.plex_player
-media_content_type: MUSIC
-media_content_id: '{ "library_name": "Music", "artist_name": "Adele", "album_name": "25", "track_name": "Hello" }'
-```
+<details>
+<summary>从 Plex 媒体库播放电影的 YAML 示例</summary>
 
-在音乐资料库中随机播放 Stevie Wonder 的曲目
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: media_player.plex_player
-media_content_type: MUSIC
-media_content_id: '{ "library_name": "Music", "artist_name": "Stevie Wonder", "shuffle": "1" }'
+action: |
+  action: media_player.play_media
+  target:
+    entity_id: media_player.plex_player
+  data:
+    media_content_type: movie
+    media_content_id: >
+      {"library_name": "Movies", "title": "Blade"}
 ```
 
-#### 播放列表
+</details>
 
-| 数据属性 | 描述                                                                                         |
-| ---------------------- | --------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 客户端的 `entity_id`                                                                           |
-| `media_content_id`     | 包含以下内容的引号 JSON：<br/><ul><li>`playlist_name`（必填）</li><li>`shuffle`（0 或 1）</li></ul> |
-| `media_content_type`   | `PLAYLIST`                                                                                          |
+</details>
 
-##### 示例：
+#### 动作：从 Plex 媒体库播放随机电视剧集
 
-启用随机播放播放列表 The Best of Disco
+此示例在 Plex 媒体播放器上播放 Plex 媒体库中的一个随机电视剧集。
+
+- **动作**：播放指定媒体
+  - **目标**：Plex 播放器（`media_player.plex_player`）
+  - **媒体内容类型**：episode
+  - **媒体内容 ID**：包含 `library_name`、`show_name` 和 `shuffle` 的 JSON 载荷
+
+<details>
+<summary>播放随机电视剧集的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: media_player.plex_player
-media_content_type: PLAYLIST
-media_content_id: '{ "playlist_name": "The Best of Disco", "shuffle": "1" }'
+action: |
+  action: media_player.play_media
+  target:
+    entity_id: media_player.plex_player
+  data:
+    media_content_type: episode
+    media_content_id: >
+      {
+        "library_name": "Kids TV",
+        "show_name": "Sesame Street",
+        "shuffle": true
+      }
 ```
 
-#### 电视剧集
+</details>
 
-| 数据属性 | 描述                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 客户端的 `entity_id`                                                                                                                                                                                                                                                                                                                            |
-| `media_content_id`     | 包含以下内容的引号 JSON：<br/><ul><li>`library_name`（必填）</li><li>`show_name` 或 `show.title`</li><li>`season_number` 或 `season.index`</li><li>`episode_number` 或 `episode.index`</li><li>`shuffle`（0 或 1）</li><li>`resume`（0 或 1）</li><li>`offset`（以秒为单位）</li><li>`allow_multiple`（0 或 1）</li><li>`continuous`（0 或 1）</li></ul> |
-| `media_content_type`   | `EPISODE`                                                                                                                                                                                                                                                                                                                                            |
+</details>
 
-##### 示例：
+#### 动作：从 Plex 合集播放最早的未观看电影
 
-从资料库 Adult TV 播放 Rick and Morty S2E5
+此示例在 Plex 媒体播放器上播放 Plex 合集中最早的未观看电影。
+
+- **动作**：播放指定媒体
+  - **目标**：Plex 播放器（`media_player.plex_player`）
+  - **媒体内容类型**：movie
+  - **媒体内容 ID**：包含 `library_name`、`collection`、`unwatched`、`sort` 和 `maxresults` 的 JSON 载荷
+
+<details>
+<summary>播放最早的未观看电影的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: media_player.plex_player
-media_content_type: EPISODE
-media_content_id: '{ "library_name": "Adult TV", "show_name": "Rick and Morty", "season_number": 2, "episode_number": 5 }'
+action: |
+  action: media_player.play_media
+  target:
+    entity_id: media_player.plex_player
+  data:
+    media_content_type: movie
+    media_content_id: >
+      {
+        "library_name": "Movies",
+        "collection": "Back to the Future",
+        "unwatched": true,
+        "sort": "year:asc",
+        "maxresults": 1
+      }
 ```
 
-从资料库 Kids TV 随机播放一集芝麻街
+</details>
 
-```yaml
-entity_id: media_player.plex_player
-media_content_type: EPISODE
-media_content_id: '{ "library_name": "Kids TV", "show_name": "Sesame Street", "shuffle": "1" }'
-```
-
-从资料库 News TV 恢复播放 60 Minutes 的下一未看完剧集
-
-```yaml
-entity_id: media_player.plex_player
-media_content_type: EPISODE
-media_content_id: '{ "library_name": "News TV", "show_name": "60 Minutes", "episode.unwatched": true, "episode.inProgress": [true, false], "resume": 1, "sort": "addedAt:asc", "maxresults": 1 }'
-```
-
-从 S2E5 开始连续播放 Rick and Morty 剧集
-
-```yaml
-entity_id: media_player.plex_player
-media_content_type: EPISODE
-media_content_id: '{ "library_name": "Adult TV", "show_name": "Rick and Morty", "season_number": 2, "episode_number": 5, "continuous": 1}'
-```
-#### 电影
-
-| 数据属性 | 描述                                                                                                                                     |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 客户端的 `entity_id`                                                                                                                       |
-| `media_content_id`     | 包含以下内容的引号 JSON：<br/><ul><li>`library_name`（必填）</li><li>`title`</li><li>`resume`（0 或 1）</li><li>`offset`（以秒为单位）</li></ul> |
-| `media_content_type`   | `movie`                                                                                                                                         |
-
-##### 示例：
-
-从资料库 Adult Movies 播放 Blade
-
-```yaml
-entity_id: media_player.plex_player
-media_content_type: movie
-media_content_id: '{ "library_name": "Adult Movies", "title": "Blade" }'
-```
-
-#### 高级搜索
-
-除了搜索特定的已知媒体外，还有许多额外的参数可用于运行更强大的搜索。当标题的简单搜索有多个匹配项时（例如电影翻拍），这也可以使用。
-
-这些是可以包含在 `media_content_id` JSON 负载中以自定义搜索的可选键示例：
-
-- `unwatched`：仅将搜索限制为未观看的项目（`true`、`false`）
-- `actor`：限制搜索包含特定演员的电影
-- `collection`：限制在命名的 Plex 收藏集中搜索（"Back to the Future"、"Indiana Jones"）
-- `contentRating`：限制搜索特定的内容分级（"PG"、"R"）
-- `country`：限制搜索特定的原产国
-- `decade`：限制搜索特定的年代（"1960"、"2010"）
-- `director`：限制搜索特定的导演
-- `genre`：限制搜索特定的类型（"Animation"、"Drama"、"Sci-Fi"）
-- `resolution`：限制搜索特定的视频分辨率（480、720、1080、"4k"）
-- `year`：限制搜索特定的年份
-
-更多参数和其他详细信息可以在 `plexapi` 库[文档](https://python-plexapi.readthedocs.io/en/latest/modules/library.html#plexapi.library.LibrarySection.search)中找到。
-
-##### 示例
-
-以下是高级搜索的示例。所有示例都显示可以在 `media_content_id` 参数中发送的内容。
-
-请注意，某些搜索可能需要 `"maxresults": 1` 来将结果限制为单个项目。但是，"项目"可能是一组媒体，例如专辑、季、艺术家、节目等。
-
-搜索将尝试根据搜索参数中使用最具体的媒体类型来猜测媒体类型。例如，使用 `artist.title` 和 `album.year` 的搜索将搜索特定年份发行的艺术家专辑。如果向搜索添加 `track.title`，它将尝试查找曲目。您可以使用 `libtype` 参数指定要搜索的媒体类型，可以是 `movie`、`episode`、`season`、`show`、`track`、`album` 或 `artist` 之一。如果您只知道特定曲目的名称，这在搜索专辑时可能很有用（参见下面的示例）。
-
-```json
-# Play the original instead of the 2004 remake:
-{ "library_name": "Movies", "title": "The Manchurian Candidate", "year": 1962 }
-
-# "Lazy" searches are also possible (would find the sequel, "Die Hard: With a Vengeance"):
-{ "library_name": "Movies", "title": "die hard", "year": 1995 }
-
-# Play for an artist's album where only a track name is known:
-{ "library_name": "Music", "artist.title": "Stevie", "track.title": "Higher Ground" }
-
-# Play all albums with "orange" in the title:
-{ "library_name": "Music", "album.title": "orange", "allow_multiple": true }
-
-# Watch the most recently added movie
-{ "library_name": "Movies", "sort": "addedAt:desc", "maxresults": 1 }
-
-# Play an unwatched movie from the "Bond" collection which was released in the 2000s
-{ "library_name": "Movies", "collection": "Bond", "decade": 2000, "unwatched": true }
-
-# Play the most recently added TV show which has been partially watched
-{ "library_name": "TV Shows", "inProgress": true, "sort": "addedAt:desc", "maxresults": 1 }
-
-# Listen to a random electronic album which was added over 3 years ago but hasn't been listened to for at least 3 months
-{ "library_name": "Music", "addedAt<<": "3y", "album.genre": "Electronic", "album.lastViewedAt<<": "3mon", "sort": "random", "maxresults": 1 }
-
-# Watch the worst rated movie from the 2000s starring either Nicolas Cage or Danny Devito
-{ "library_name": "Movies", "actor": ["Nicolas Cage", "Danny DeVito"], "decade": 2000, "sort": "audienceRating:asc", "maxresults": 1 }
-```
+</details>
 
 ### 兼容性
 
-| 客户端             | 限制                                |
+| 客户端             | 限制                                       |
 | ------------------ | ------------------------------------------ |
-| 远程客户端     | 控制不可用                   |
-| Apple TV           | 无                                       |
-| iOS                | 无                                       |
-| NVidia Shield      | 无                                       |
-| Plexamp            | 无（仅音乐播放）                 |
-| Plex Desktop & Web | 控制不可用（截至 2022 年 6 月） |
-| Plex HTPC          | 无                                       |
+| 远程客户端         | 控制不可用                                 |
+| Apple TV           | 无                                         |
+| iOS                | 无                                         |
+| NVidia Shield      | 无                                         |
+| Plexamp            | 无（仅音乐播放）                           |
+| Plex Desktop & Web | 控制不可用（截至 2022 年 6 月）            |
+| Plex HTPC          | 无                                         |
 
 ## Sonos 播放
 
 要将 Plex 音乐直接播放到 Sonos 扬声器，必须满足以下要求：
 
-1. 为您的 Plex 服务器启用远程访问。
-2. Sonos 扬声器链接到您的 Plex 账户[（说明）](https://support.plex.tv/articles/control-sonos-playback-with-a-plex-app/)。
-3. 配置 [Sonos](/home-assistant/integrations/sonos/) 集成。
+1. 您的 Plex 服务器已启用远程访问。
+2. Sonos 扬声器已链接到您的 Plex 账户。有关设置说明，请参阅[使用 Plex 应用控制 Sonos 播放](https://support.plex.tv/articles/control-sonos-playback-with-a-plex-app/)。
+3. 已配置 [Sonos](/home-assistant/integrations/sonos/) 集成。
 
-调用 `media_player.play_media` 动作，使用 Sonos 集成设备的 `entity_id`，并在 `media_content_type` 前加上 `plex://`。支持[音乐](#music)和[播放列表](#playlist)的 `media_content_type` 值。
+调用[播放指定媒体](/home-assistant/actions/media_player.play_media/)动作，使用 Sonos 集成设备的 `entity_id`，并将 `media_content_type` 以 `plex://` 为前缀。有效的 `media_content_type` 值为 `music` 和 `playlist`。
 
-### 示例：
+### 动作：在 Sonos 扬声器上播放 Plex 曲目
 
-在 Sonos 扬声器上使用高级过滤播放曲目
+此示例直接在 Sonos 扬声器上播放一首曲目。
+
+- **动作**：播放指定媒体
+  - **目标**：Sonos 扬声器（`media_player.sonos_speaker`）
+  - **媒体内容类型**：`plex://music`
+  - **媒体内容 ID**：包含 `library_name`、`artist_name`、`album_name` 和 `track_name` 的 JSON 载荷
+
+<details>
+<summary>在 Sonos 上播放 Plex 曲目的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: media_player.sonos_speaker
-media_content_type: music
-media_content_id: 'plex://{ "library_name": "Music", "artist_name": "Adele", "album_name": "25", "track_name": "Hello" }'
+action: |
+  action: media_player.play_media
+  target:
+    entity_id: media_player.sonos_speaker
+  data:
+    media_content_type: plex://music
+    media_content_id: >
+      {
+        "library_name": "Music",
+        "artist_name": "Adele",
+        "album_name": "25",
+        "track_name": "Hello"
+      }
 ```
 
-在 Sonos 扬声器上播放播放列表
+</details>
+
+</details>
+
+### 动作：在 Sonos 扬声器上播放 Plex 播放列表
+
+此示例直接在 Sonos 扬声器上播放一个 Plex 播放列表。
+
+- **动作**：播放指定媒体
+  - **目标**：Sonos 扬声器（`media_player.sonos_speaker`）
+  - **媒体内容类型**：`plex://playlist`
+  - **媒体内容 ID**：`{"playlist_name": "Party Mix"}`
+
+<details>
+<summary>在 Sonos 上播放 Plex 播放列表的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-entity_id: media_player.sonos_speaker
-media_content_type: playlist
-media_content_id: 'plex://{ "playlist_name": "Party Mix" }'
+action: |
+  action: media_player.play_media
+  target:
+    entity_id: media_player.sonos_speaker
+  data:
+    media_content_type: plex://playlist
+    media_content_id: >
+      {"playlist_name": "Party Mix"}
 ```
 
-## 额外动作
+</details>
 
-### 动作：Refresh library
+</details>
 
-`plex.refresh_library` 动作刷新 Plex 资料库以扫描新的和更新的媒体。
+## 动作列表
 
-| 数据属性 | 必填 | 描述                                                | 示例          |
-| ---------------------- | -------- | ---------------------------------------------------------- | ---------------- |
-| `server_name`          | 否       | 如果配置了多台服务器，则使用的 Plex 服务器名称。 | "My Plex Server" |
-| `library_name`         | 是       | 要更新的 Plex 资料库名称。                            | "TV Shows"       |
-
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 注意事项
 
-- Plex 集成支持多台 Plex 服务器。可以在 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) 下配置其他连接。
-- 电影必须位于 Plex 资料库的 'Movies' 部分下，才能正确查看 'playing' 状态。
+- Plex 集成支持多个 Plex 服务器。可以在 [![Open **设置** > **设备与服务** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下配置其他连接。
+- 电影必须位于 Plex 媒体库的“Movies”部分下，才能正确显示“正在播放”状态。

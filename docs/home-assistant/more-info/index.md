@@ -8,7 +8,6 @@ description: '这里收录系统状态说明、运行限制、健康检查，以
 
 ## 系统状态与诊断
 
-- [系统健康](/home-assistant/more-info/system-health)
 - [统计信息](/home-assistant/more-info/statistics)
 - [可用空间](/home-assistant/more-info/free-space)
 
@@ -21,10 +20,10 @@ description: '这里收录系统状态说明、运行限制、健康检查，以
 
 ## 媒体与恢复
 
-- [本地媒体](/home-assistant/more-info/local-media/)
+- [本地媒体设置](/home-assistant/more-info/local-media/setup-media)
 - [备份应急工具包](/home-assistant/more-info/backup-emergency-kit)
 
 ## 系统状态分类
 
-- [不健康状态](/home-assistant/more-info/unhealthy/)
-- [不支持状态](/home-assistant/more-info/unsupported/)
+- [不健康状态：Supervisor 设置失败](/home-assistant/more-info/unhealthy/setup)
+- [不支持状态：配置与版本问题](/home-assistant/more-info/unsupported/docker_configuration)

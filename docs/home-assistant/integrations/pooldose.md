@@ -1,19 +1,15 @@
 ---
 title: SEKO PoolDose
-description: 'SEKO PoolDose 集成可将 SEKO(https://www.seko.com/) 水处理系统连接到 Home Assistant。SEKO 是一家生产泳池和水疗池各类监测与控制设备的制造商。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Water Management
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_release: '2025.9'
-ha_codeowners:
-  - '@lmaertin'
+ha_release: 2025.9
 ha_domain: pooldose
+ha_integration_type: device
+ha_category:
+  - Pools & spas
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @lmaertin
 ha_platforms:
   - binary_sensor
   - diagnostics
@@ -21,166 +17,235 @@ ha_platforms:
   - select
   - sensor
   - switch
-ha_integration_type: device
-ha_quality_scale: platinum
-ha_dhcp: true
+description: 将您的 SEKO PoolDose 水处理系统连接到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # SEKO PoolDose
 
-**SEKO PoolDose** 集成可将 [SEKO](https://www.seko.com/) 水处理系统连接到 Home Assistant。SEKO 是一家生产泳池和水疗池各类监测与控制设备的制造商。
+**SEKO PoolDose** 集成 将 [SEKO](https://www.seko.com/) 水处理系统连接到 Home Assistant。SEKO 是一家为泳池和水疗设备制造各种监测与控制装置的厂商。
 
-此集成使用未公开文档的本地 HTTP API。它可提供泳池传感器的实时读数，例如温度、pH、ORP/氧化还原值、报警状态、继电器状态以及配置参数。
+此集成使用未公开的本地 HTTP API。它提供泳池传感器的实时读数，例如温度、pH、ORP/Redox、报警状态、继电器状态以及配置参数。
 
 ## 前提条件
 
 1. 按照用户手册安装并设置 PoolDose 设备。
-   1. 特别是，要将设备连接到你的 Wi-Fi 网络。
-   2. 确认设备的 IP 地址或主机名。
-2. 通过 IP 地址或主机名访问设备。使用 HTTP 和端口 80。
-   1. 登录 Web 界面。
-   2. 确认能看到传感器数据，例如以仪表盘形式显示的水温或 pH 值。
-   3. 停用设备密码，也就是将其设置为 0000。
-3. 可选：阻止设备访问互联网，以确保完全本地运行，并防止可能带来问题的固件更新。
+   1. 特别是，将设备连接到您的 Wi-Fi 网络。
+   2. 确定设备的 IP 地址或主机名。
+2. 浏览到该 IP 地址或主机名。使用 HTTP 和端口 80。
+   1. 登录到 Web 界面。
+   2. 验证传感器数据是否显示，例如以仪表形式显示的水温或 pH 值。
+   3. 停用设备密码，即将其设置为 0000。
+3. 可选：阻止设备的互联网访问，以保证完全本地运行，并防止可能造成破坏的固件更新。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 SEKO PoolDose device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-  description: 您设备的 IP 地址或主机名。可在设备的 Web 界面或路由器中查看。
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pooldose)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pooldose) 按钮。
+
+- 搜索 **SEKO PoolDose** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：您设备的 IP 地址或主机名。可在设备或路由器的 Web 界面中找到。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
 ## 数据更新
 
-默认情况下，此集成每 10 分钟（600 秒）从设备轮询一次数据。设置这一轮询间隔是为了在数据新鲜度与设备稳定性之间取得平衡：
+此集成默认每 10 分钟（600 秒）从设备轮询一次数据。此轮询间隔经过配置，以在数据新鲜度与设备稳定性之间取得平衡：
 
-- 设备不支持频繁请求，较短的轮询间隔可能导致其变得不稳定。
-- 实际水处理数值通常变化较慢，不需要频繁监测。
-- 此间隔既能满足泳池水质管理的监控需求，也能保持设备可靠性。
+- 设备不支持频繁请求，较短的间隔可能导致其变得不稳定
+- 物理水处理数值通常变化缓慢，不需要频繁监测
+- 此间隔可为泳池水管理提供足够的监测，同时保持设备可靠性
 
 ### 更新与写入行为
 
-集成会避免并行读取只读值，并将写入操作串行化（一次只写一个值）。这样可以降低设备有限硬件的负载，并防止竞争条件。
+避免对只读值进行并行读取，写入操作会串行执行（一次一个值）。这减少了设备有限硬件的负载，并防止竞态条件。
 
 ## 支持的设备
 
-已知以下设备受此集成支持：
+已知此集成支持以下设备：
 
 - SEKO PoolDose Double
+- SEKO PoolDose Double Spa
+- SEKO PoolDose pH+ORP CF Group Wi-Fi
+- SEKO PoolDose pH
+- BWT MEDO CONNECT Wi-Fi
+- BWT Manager Connect Duo
 - VÁGNER POOL VA DOS BASIC
 - VÁGNER POOL VA DOS EXACT
+- KEMI DOSE AQUAVIVA pH-ORP
+- KEMI DOSE AQUAVIVA pH-ORP-CL
 
 ## 支持的功能
 
 此集成提供以下实体。
 
-### 二进制传感器
+### 二元传感器
 
-- **Recirculation pump alarm**: Recirculation pump issue.
-- **pH tank level alarm**: Low pH dosing solution level.
-- **ORP tank level alarm**: Low ORP dosing solution level.
-- **Chlorine tank level alarm**: Low chlorine dosing solution level.
-- **Flow rate alarm**: Water flow issues.
-- **pH overfeed alarm**: Excessive pH dosing detected.
-- **ORP overfeed alarm**: Excessive ORP dosing detected.
-- **Alarm relay**: Main alarm relay state.
-- **Auxiliary relay 1**: Auxiliary relay 1 output state.
-- **Auxiliary relay 2**: Auxiliary relay 2 output state.
-- **Auxiliary relay 3**: Auxiliary relay 3 output state.
+- **循环泵报警**：循环泵问题。
+- **pH 罐液位报警**：pH 投加液液位过低。
+- **ORP 罐液位报警**：ORP 投加液液位过低。
+- **氯罐液位报警**：氯投加液液位过低。
+- **流量报警**：水流问题。
+- **pH 过量投加报警**：检测到 pH 投加过量。
+- **pH 过量投加报警替代**：替代的 pH 过量投加报警。
+- **pH 过低**：pH 水平过低。
+- **pH 过高**：pH 水平过高。
+- **ORP 过量投加报警**：检测到 ORP 投加过量。
+- **ORP 过量投加报警替代**：替代的 ORP 过量投加报警。
+- **氯过量投加报警**：检测到氯投加过量。
+- **氯过量投加报警替代**：替代的氯过量投加报警。
+- **氯过低（ORP）**：基于 ORP 读数的氯浓度过低。
+- **氯过高（ORP）**：基于 ORP 读数的氯浓度过高。
+- **氯过高**：氯浓度过高。
+- **报警继电器**：主报警继电器状态。
+- **辅助继电器 1**：辅助继电器 1 输出状态。
+- **辅助继电器 2**：辅助继电器 2 输出状态。
+- **辅助继电器 3**：辅助继电器 3 输出状态。
+- **水温过低**：水温过低。
+- **水温过高**：水温过高。
+- **系统待机**：系统处于待机模式。
+- **循环泵监测**：控制器在投加时是否监测泳池循环泵。
+- **通电延迟**：是否在设备通电后、启用泵和投加控制前应用安全延迟。
+- **流量延迟**：是否在检测到水流后、开始投加前应用延迟，以便循环稳定。
 
 ### 传感器
 
-- **Temperature**: Water temperature.
-  - **Unit**: °C, °F
-- **pH**: pH value.
-- **ORP**: Current ORP (Redox) value.
-  - **Unit**: mV
-- **Chlorine**: Chlorine concentration.
-  - **Unit**: ppm
-- **Flow rate**: Water flow rate.
-  - **Unit**: L/s, m³/h
-- **pH type dosing**: Type of pH dosing being used.
-  - **Values**: pH+, pH-
-- **Peristaltic pH dosing**: pH peristaltic dosing mode.
-  - **Values**: Off, Proportional, On/Off, Timed
-- **Overfeed alert pH time**: Time threshold for pH overfeed alerts.
-  - **Unit**: min
-- **ORP type dosing**: Type of ORP dosing being used.
-  - **Values**: Low, High
-- **Peristaltic ORP dosing**: ORP peristaltic dosing mode.
-  - **Values**: Off, Proportional, On/Off, Timed
-- **Chlorine type dosing**: Type of chlorine dosing being used.
-  - **Values**: Low, High
-- **Peristaltic chlorine dosing**: Chlorine peristaltic dosing mode.
-  - **Values**: Off, Proportional, On/Off, Timed
-- **Overfeed alert ORP time**: Time threshold for ORP overfeed alerts.
-  - **Unit**: min
-- **pH calibration type**: Type of pH calibration being used.
-  - **Values**: Off, Reference, 1 point, 2 points
-- **pH calibration offset**: pH calibration offset value.
-  - **Unit**: mV
-- **pH calibration slope**: pH calibration slope value.
-  - **Unit**: mV
-- **ORP calibration type**: Type of ORP calibration being used.
-  - **Values**: Off, Reference, 1 point
-- **ORP calibration offset**: ORP calibration offset value.
-  - **Unit**: mV
-- **ORP calibration slope**: ORP calibration slope value.
-  - **Unit**: mV
-- **Totalizer**: Total water volume accumulated.
-  - **Unit**: L, m³
+- **温度**：水温。
+  - **单位**：°C、°F
+- **pH**：pH 值。
+- **ORP**：当前 ORP（Redox）值。
+  - **单位**：mV
+- **氯**：氯浓度。
+  - **单位**：ppm
+- **流量**：水流量。
+  - **单位**：L/s、m³/h
+- **pH 投加类型**：所使用的 pH 投加类型。
+  - **值**：pH+、pH-
+- **蠕动 pH 投加**：pH 蠕动投加模式。
+  - **值**：关闭、比例、开/关、定时
+- **pH 过量投加报警时间**：pH 过量投加报警的时间阈值。
+  - **单位**：min
+- **ORP 投加类型**：所使用的 ORP 投加类型。
+  - **值**：低、高
+- **蠕动 ORP 投加**：ORP 蠕动投加模式。
+  - **值**：关闭、比例、开/关、定时
+- **氯投加类型**：所使用的氯投加类型。
+  - **值**：低、高
+- **蠕动氯投加**：氯蠕动投加模式。
+  - **值**：关闭、比例、开/关、定时、循环
+- **ORP 过量投加报警时间**：ORP 过量投加报警的时间阈值。
+  - **单位**：min
+- **pH 校准类型**：所使用的 pH 校准类型。
+  - **值**：关闭、参考、1 点、2 点
+- **pH 校准偏移**：pH 校准偏移值。
+  - **单位**：mV
+- **pH 校准斜率**：pH 校准斜率值。
+  - **单位**：mV
+- **ORP 校准类型**：所使用的 ORP 校准类型。
+  - **值**：关闭、参考、1 点
+- **ORP 校准偏移**：ORP 校准偏移值。
+  - **单位**：mV
+- **ORP 校准斜率**：ORP 校准斜率值。
+  - **单位**：mV
+- **总量计**：累计的总水量。
+  - **单位**：L、m³
+- **设备配置**：整体水处理配置，定义哪些测量和投加通道处于活动状态。
+  - **值**：pH+ORP（仅控制 pH 和 ORP）、pH+ORP+氯（控制 pH、ORP 以及一个额外的氯投加通道）
+- **温度单位**：温度测量单位。
+  - **值**：摄氏度、华氏度
 
-### 数值
+### 数字
 
-- **pH target**: Target pH value for automatic dosing control.
-- **ORP target**: Target ORP (Redox) value for automatic dosing control.
-  - **Unit**: mV
-- **Chlorine target**: Target chlorine concentration for automatic dosing control.
-  - **Unit**: ppm
-- **pH overfeed alarm lower limit**: Lower threshold for pH overfeed detection.
-- **pH overfeed alarm upper limit**: Upper threshold for pH overfeed detection.
-- **ORP overfeed alarm lower limit**: Lower threshold for ORP overfeed detection.
-  - **Unit**: mV
-- **ORP overfeed alarm upper limit**: Upper threshold for ORP overfeed detection.
-  - **Unit**: mV
-- **Chlorine overfeed alarm lower limit**: Lower threshold for chlorine overfeed detection.
-  - **Unit**: ppm
-- **Chlorine overfeed alarm upper limit**: Upper threshold for chlorine overfeed detection.
-  - **Unit**: ppm
+- **pH 目标**：用于自动投加控制的目标 pH 值。
+- **ORP 目标**：用于自动投加控制的目标 ORP（Redox）值。
+  - **单位**：mV
+- **氯目标**：用于自动投加控制的目标氯浓度。
+  - **单位**：ppm
+- **pH 过量投加报警下限**：pH 过量投加检测的下限阈值。
+- **pH 过量投加报警上限**：pH 过量投加检测的上限阈值。
+- **ORP 过量投加报警下限**：ORP 过量投加检测的下限阈值。
+  - **单位**：mV
+- **ORP 过量投加报警上限**：ORP 过量投加检测的上限阈值。
+  - **单位**：mV
+- **氯过量投加报警下限**：氯过量投加检测的下限阈值。
+  - **单位**：ppm
+- **氯过量投加报警上限**：氯过量投加检测的上限阈值。
+  - **单位**：ppm
+- **pH 投加间隔时间**：pH 投加周期之间的暂停时长。
+  - **单位**：s
+- **ORP 投加间隔时间**：ORP 投加周期之间的暂停时长。
+  - **单位**：s
+- **氯投加间隔时间**：氯投加周期之间的暂停时长。
+  - **单位**：s
+- **通电延迟计时器**：通电后开始投加前的延迟。
+  - **单位**：s
+- **流量延迟计时器**：检测到水流后开始投加前的延迟。
+  - **单位**：s
 
 ### 开关
 
-- **Pause dosing**: Pauses or resumes the dosing process.
-- **Pump monitoring**: Enables or disables pump monitoring.
-- **Frequency input**: Enables or disables frequency input for a water meter.
+- **暂停投加**：暂停或恢复投加过程。
+- **泵监测**：启用或禁用泵监测。
+- **频率输入**：启用或禁用流量计的频率输入。
 
-### 选择项
+### 选择
 
-- **Water meter unit**: Water meter measurement unit.
-  - **Options**: Liters, Cubic meters
-- **Flow rate unit**: Flow rate measurement unit.
-  - **Options**: Cubic meters per hour, Liters per second
-- **pH dosing type**: pH dosing type.
-  - **Options**: pH+ / alcalyne, pH- / acid
-- **pH dosing method**: pH dosing control method.
-  - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
-- **ORP dosing type**: ORP/Redox dosing type.
-  - **Options**: Low intensity, High intensity
-- **ORP dosing method**: ORP/Redox dosing control method.
-  - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
-- **Chlorine dosing type**: Chlorine dosing type.
-  - **Options**: Low intensity, High intensity
-- **Chlorine dosing method**: Chlorine dosing control method.
-  - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
+- **水表单位**：水表测量单位。
+  - **选项**：升、立方米
+- **流量单位**：流量测量单位。
+  - **选项**：立方米每小时、升每秒
+- **pH 投加类型**：pH 投加类型。
+  - **选项**：pH+ / 碱性、pH- / 酸性
+- **pH 投加方式**：pH 投加控制方式。
+  - **选项**：禁用、比例控制、开/关控制、定时投加
+- **ORP 投加类型**：ORP/Redox 投加类型。
+  - **选项**：低强度、高强度
+- **ORP 投加方式**：ORP/Redox 投加控制方式。
+  - **选项**：禁用、比例控制、开/关控制、定时投加
+- **氯投加类型**：氯投加类型。
+  - **选项**：低强度、高强度
+- **氯投加方式**：氯投加控制方式。
+  - **选项**：禁用、比例控制、开/关控制、定时投加
 
 ## 示例
 
-### 监测 ORP 水平并发送提醒
+### 监测 ORP 水平并发送警报
 
-此自动化会监测泳池的 ORP 水平，并在其超出建议范围时发送通知。
-
+此自动化监测泳池的 ORP 水平，并在其超出推荐范围时发送通知。
 
 ```yaml
 automation:
@@ -201,11 +266,9 @@ automation:
           message: "ORP level is {{ trigger.id }}: {{ states('sensor.pool_device_orp') }} mV"
 ```
 
+### 监测 pH 水平并发送警报
 
-### 监测 pH 水平并发送提醒
-
-此自动化会监测泳池的 pH 水平，并在其超出建议范围时发送通知。
-
+此自动化监测泳池的 pH 水平，并在其超出推荐范围时发送通知。
 
 ```yaml
 automation:
@@ -226,11 +289,9 @@ automation:
           message: "pH level is {{ trigger.id }}: {{ states('sensor.pool_device_ph') }}"
 ```
 
+### 在 pH 极端时暂停投加
 
-### 在 pH 极端时暂停投药
-
-此自动化会在 pH 值达到危险的高值或低值时暂停投药系统，以防止化学药剂投加过量。
-
+此自动化在 pH 水平达到危险的高值或低值时暂停投加系统，防止过量投加化学品。
 
 ```yaml
 automation:
@@ -254,10 +315,9 @@ automation:
           message: "Dosing paused - pH is {{ trigger.id }}: {{ states('sensor.pool_device_ph') }}"
 ```
 
+### 泳池监测仪表盘
 
-### 泳池监控仪表板
-
-此示例结合多种卡片类型，创建一个全面的泳池监控视图。
+此示例组合多种卡片类型，创建一个全面的泳池监测视图。
 
 ```yaml
 type: vertical-stack
@@ -329,58 +389,70 @@ cards:
         name: Flow rate
 ```
 
+## 数据更新
+
+此集成默认每 10 分钟（600 秒）从设备轮询一次数据。此轮询间隔经过配置，以在数据新鲜度与设备稳定性之间取得平衡：
+
+- 设备不支持频繁请求，较短的间隔可能导致其变得不稳定。
+- 物理水处理数值通常变化缓慢，不需要频繁监测。
+- 此间隔可为泳池水管理提供足够的监测，同时保持设备可靠性。
+
+### 更新与写入行为
+
+避免对只读值进行并行读取，写入操作会串行执行（一次一个值）。这减少了设备有限硬件的负载，并防止竞态条件。
+
 ## 已知限制
 
 ### 硬件与连接问题
 
-PoolDose 设备有两个特性可能影响其网络连接能力：
+PoolDose 设备具有两个可能影响其网络连接的特性：
 
-- **硬件限制**：设备使用的是小型控制器，Web 服务器和数据处理任务会给它带来较高负载。这有时会导致短暂的连接中断，不过设备通常会很快恢复。
+- **硬件限制**：这些设备使用小型控制器，Web 服务器和数据处理任务会使其负载较重。这可能偶尔导致短暂的连接中断，不过设备通常能快速恢复。
 
-- **节能模式**：当设备设置中启用了泵监控功能时，如果未检测到泵运行，设备通常会进入节能模式。在此期间，设备对网络请求的响应可能变慢，或者暂时在网络上不可用，比如夜间。
+- **节能模式**：当设备设置中启用泵监测功能时，如果未检测到泵运行，设备通常会进入节能模式。在此期间，设备可能响应较慢或在网络上暂时不可用，例如在夜间。
 
 ### 缓存数据行为
 
-这些限制属于设备的正常行为，并非集成本身的问题。为应对这类连接问题，当设备暂时无响应时，集成会将数值最多缓存 300 秒（5 分钟）。缓存期结束后，实体会显示为“不可用”，直到设备再次提供新数据。
+这些限制是该设备的正常行为，而非集成本身的问题。为应对这些连接问题，当设备暂时无响应时，集成会缓存数值最多 300 秒（5 分钟）。此缓存期过后，实体将显示为“不可用”，直到设备再次提供新数据。
 
 ## 故障排除
 
 ### 找不到设备
 
-#### 症状：“无法在网络中找到设备”
+#### 症状：“无法在网络上找到设备”
 
-尝试设置集成时，你会收到无法找到设备的错误。
+尝试设置集成时，您收到无法找到设备的错误。
 
-##### 说明
+##### 描述
 
-设备可能没有正确连接到网络，或者它使用的 IP 地址或主机名与你预期的不一致。
+设备可能未正确连接到您的网络，或者它可能使用了与预期不同的 IP 地址或主机名。
 
 ##### 解决方法
 
-尝试以下步骤来解决此问题：
+要解决此问题，请尝试以下步骤：
 
-1. 检查设备是否已通电并连接到你的 Wi-Fi 网络。
-2. 在路由器的设备列表或 DHCP 客户端表中查找名为 “kommspot” 的设备。
-3. 在集成设置中使用 “kommspot” 显示的 IP 地址。
+1. 检查您的设备是否已通电并连接到 Wi-Fi 网络。
+2. 在路由器的设备列表或 DHCP 客户端表中查找名为“kommspot”的设备。
+3. 在集成设置中使用“kommspot”显示的 IP 地址。
 4. 确保设备与 Home Assistant 位于同一网段。
 
 ### 连接被拒绝
 
 #### 症状：“连接被拒绝”或身份验证错误
 
-尽管设备能在网络中被找到，但集成仍无法连接到它。
+即使设备在网络上被找到，集成也无法连接到设备。
 
-##### 说明
+##### 描述
 
-这通常发生在设备 Web 界面的密码未设置为默认值（0000），或者未被正确停用时。
+这通常发生在设备的 Web 界面密码未设置为默认值（0000）或未正确停用时。
 
 ##### 解决方法
 
-请按以下步骤操作：
+要解决此问题：
 
-1. 使用浏览器访问设备的 IP 地址。
-2. 登录 Web 界面。
-3. 将密码设为默认值（0000）或停用密码保护。
+1. 使用 Web 浏览器浏览到设备的 IP 地址。
+2. 登录到 Web 界面。
+3. 将密码设置为默认值（0000）或停用密码保护。
 4. 再次尝试设置集成。
 
 ### 连接不稳定
@@ -389,52 +461,63 @@ PoolDose 设备有两个特性可能影响其网络连接能力：
 
 传感器实体会间歇性显示为“不可用”，尤其是在一天中的某些时段。
 
-##### 说明
+##### 描述
 
-这是 PoolDose 设备的正常行为。当循环泵未运行时，设备会进入一种类似休眠的模式，对网络请求的响应会变慢。
+这是 PoolDose 设备的正常行为。当循环泵未运行时，设备会进入一种睡眠模式，对网络请求的响应变慢。
 
 ##### 解决方法
 
-这是预期行为，并不表示集成存在问题：
+此行为是预期内的，并不表示集成存在问题：
 
 1. 当设备暂时无响应时，集成会使用缓存值。
-2. 设备恢复响应后，实体会恢复正常。
-3. 在创建依赖这些传感器的自动化时，请考虑这种行为。
+2. 一旦设备再次响应，实体将恢复正常。
+3. 在创建依赖这些传感器的自动化时，请考虑此行为。
 
 ### 缺少蠕动泵状态
 
 #### 症状：没有可用的蠕动泵状态数据
 
-蠕动泵状态传感器不显示任何数据，或显示为不可用。
+蠕动泵状态传感器不显示任何数据或显示为不可用。
 
-##### 说明
+##### 描述
 
-只有当设备设置中启用了这些泵的外部继电器时，PoolDose 设备才会上传蠕动投药泵的状态。
+PoolDose 设备仅在设备设置中启用了这些泵的外部继电器时，才会传播蠕动投加泵的状态。
 
 ##### 解决方法
 
 要获取蠕动泵状态数据：
 
-1. 打开 PoolDose 设备的设置页面。
+1. 浏览到您的 PoolDose 设备设置。
 2. 找到 pH 和 ORP 泵的外部继电器配置。
-3. 为你想监控的泵启用外部继电器。
-4. 保存设置，并在需要时重启设备。
+3. 为要监测的泵启用外部继电器。
+4. 保存设置，如有需要则重启设备。
 
 ## 诊断
 
-此集成提供诊断信息，用于帮助调试和故障排除。诊断输出包括：
+此集成提供诊断信息，以帮助调试和故障排除。诊断输出包括：
 
-- 协调器上报的设备信息，其中敏感值会被脱敏处理。
-- 协调器最近一次从设备获取的数据。
+- 协调器报告的设备信息，敏感值已隐去。
+- 协调器从设备获取的最新数据。
 
-要收集诊断信息，请前往 **设置** > **设备与服务**，打开 PoolDose 集成，选择集成条目上的三点菜单，然后选择 **下载诊断信息**。报告问题时请附上下载的文件，以帮助维护者排查。
+要收集诊断信息，请转到 **设置** > **设备与服务**，打开 PoolDose 集成，
+点击集成条目上的三点菜单，选择 **下载诊断**。在报告问题时附上下载的文件，以帮助维护者进行调查。
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准的集成删除流程，无需额外步骤。
+此集成遵循标准的集成移除流程。无需额外步骤。
 
-### 从 Home Assistant 中删除集成实例
+### 从 Home Assistant 中移除集成实例
 
-1. 前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/) 并选择该集成卡片。
-2. 在设备列表中，选择你要删除的集成实例。
-3. 在该条目旁选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **删除**。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

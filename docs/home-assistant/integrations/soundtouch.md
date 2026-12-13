@@ -1,31 +1,47 @@
 ---
 title: Bose SoundTouch
-description: 'The Bose SoundTouch integration allows you to control your Bose SoundTouch(https://www.soundtouch.com/) speakers from Home Assistant. 本页属于 Home Assistant。'
-ha_category:
-  - Media player
 ha_release: 0.34
-ha_iot_class: Local Polling
 ha_domain: soundtouch
+ha_integration_type: device
+ha_category:
+  - Speakers & audio
+ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@kroimon'
+  - @kroimon
 ha_platforms:
   - media_player
-ha_integration_type: device
-ha_zeroconf: true
+description: 将 Bose SoundTouch 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Bose SoundTouch
 
-The **Bose SoundTouch** integration allows you to control your [Bose SoundTouch](https://www.soundtouch.com/) speakers from Home Assistant.
+**Bose SoundTouch** 集成 集成允许您从 Home Assistant 控制 [Bose SoundTouch](https://www.soundtouch.com/) 扬声器。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Bose SoundTouch device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Playing media
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=soundtouch)
 
-You can switch between one of your 6 pre-configured presets using `media_player.play_media`
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=soundtouch) 按钮。
+
+- 搜索 **Bose SoundTouch** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 播放媒体
+
+您可以使用 ```media_player.play_media``` 在 6 个预配置的预设之间切换
 
 ```yaml
 # Play media preset
@@ -37,7 +53,7 @@ You can switch between one of your 6 pre-configured presets using `media_player.
     media_content_type: PLAYLIST
 ```
 
-You can also play HTTP (not HTTPS) URLs:
+您还可以播放 HTTP（非 HTTPS）URL：
 
 ```yaml
 # Play media URL
@@ -49,48 +65,12 @@ You can also play HTTP (not HTTPS) URLs:
     media_content_type: MUSIC
 ```
 
-### Text-to-speech services
+### 文本转语音服务
 
-You can use TTS services like [Google text-to-speech](/home-assistant/integrations/google_translate) or [Amazon Polly](/home-assistant/integrations/amazon_polly) only if your Home Assistant is configured in HTTP and not HTTPS (current device limitation, a firmware upgrade is planned).
+只有当您的 Home Assistant 配置为 HTTP 而非 HTTPS 时，才能使用 [Google 文本转语音](/home-assistant/integrations/google_translate) 或 [Amazon Polly](/home-assistant/integrations/amazon_polly) 等 TTS 服务（这是当前设备的限制，固件升级已在计划中）。
 
-A workaround if you want to publish your Home Assistant installation on Internet in SSL is to configure an HTTPS Web Server as a reverse proxy ([NGINX](/home-assistant/docs/ecosystem/nginx/) for example) and let your Home Assistant configuration in HTTP on your local network. The SoundTouch devices will be available to access the TTS files in HTTP in local and your configuration will be in HTTPS on the Internet.
+如果您想以 SSL 方式将 Home Assistant 安装发布到互联网上，一种变通方法是将 HTTPS Web 服务器配置为反向代理（例如 [NGINX](https://www.home-assistant.io/docs/ecosystem/nginx/)），并让您的 Home Assistant 配置在本地网络中保持 HTTP。这样，SoundTouch 设备将能够在本地通过 HTTP 访问 TTS 文件，而您的配置在互联网上则是 HTTPS。
 
-## Actions
+## 动作列表
 
-### Action: Play everywhere
-
-The `soundtouch.play_everywhere` action creates a multi-room (zone) from a master and plays the same content on all other devices (slaves).
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `master` | no | `entity_id` of the master device
-
-### Action: Create zone
-
-The `soundtouch.create_zone` action creates a multi-room (zone) from a master and plays on selected slaves.
-
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `master` | no | `entity_id` of the master device|
-| `slaves` | no | List of slaves `entity_id`      |
-
-### Action: Add zone slave
-
-The `soundtouch.add_zone_slave` action adds slave(s) to an existing zone.
-
-| Data attribute | Optional | Description  |
-| ---------------------- | -------- | ------------ |
-| `master` | no | `entity_id` of the master device |
-| `slaves` | no | List of slaves `entity_id` to add|
-
-### Action: Remove zone slave
-
-The `soundtouch.remove_zone_slave` action removes slave(s) from an existing zone.
-
-Removing the last slave will destroy the zone. You will need to
-create a new zone in order to be able to add slave(s) again
-
-| Data attribute | Optional | Description      |
-| ---------------------- | -------- | ---------------- |
-| `master` | no | `entity_id` of the master device     |
-| `slaves` | no | List of slaves `entity_id` to remove |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

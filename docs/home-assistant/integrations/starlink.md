@@ -1,20 +1,12 @@
 ---
 title: Starlink
-description: 'Starlink 集成允许您将 Starlink(https://www.starlink.com/) 接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Device tracker
-  - Network
-  - Sensor
-  - Switch
-  - Time
 ha_release: 2023.2
+ha_domain: starlink
+ha_integration_type: device
+ha_category:
+  - Routers & network
 ha_iot_class: Local Polling
 ha_config_flow: true
-ha_codeowners:
-  - '@boswelja'
-ha_domain: starlink
 ha_platforms:
   - binary_sensor
   - button
@@ -23,64 +15,85 @@ ha_platforms:
   - sensor
   - switch
   - time
-ha_integration_type: device
+description: 将 Starlink 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Starlink
 
-**Starlink** 集成允许您将 [Starlink](https://www.starlink.com/) 接入 Home Assistant。
+**Starlink** 集成 允许您将 [Starlink](https://www.starlink.com/) 集成到 Home Assistant 中。
 
-**Important:** 如果您的 Starlink 处于 bypass 模式，您需要为其配置路由，以便访问本地 API。否则此集成将无法工作。
+**重要提示：** 如果您的 Starlink 处于旁路模式（bypass mode），您需要为其开放一条路由，以便能够访问本地 API。否则此集成将无法工作。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Starlink device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=starlink)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=starlink) 按钮。
+
+- 搜索 **Starlink** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ### 传感器
 
-- Ping - Starlink 测得的 ping，单位毫秒
-- Ping drop rate - ping 请求失败的百分比（即 “dropped”），等同于 Starlink 应用中 “Uptime” 的反值
-- Azimuth - Dishy 朝向的方位角，单位度
-- Elevation - Dishy 当前仰角，单位度
-- Last restart - Starlink 上次开机的时间
-- Uplink throughput - 用户终端上传的数据量
-- Downlink throughput - 用户终端下载的数据量
-- Upload - 用户终端累计上传字节数
-- Download - 用户终端累计下载字节数
-- Power - 最近一次测得的功率，单位 W
-- Energy - 能耗，单位 kWh
+- Ping - Starlink 测量到的 ping 延迟，单位为毫秒
+- Ping 丢包率 - 失败的 ping 请求（即“丢包”）的百分比。这是 Starlink 应用中“正常运行时间”（Uptime）的反向指标。
+- 信号质量 - Dishy 报告的信号质量，以百分比表示
+- 方位角 - Dishy 朝向的方向，以度为单位
+- 仰角 - Dishy 当前的仰角，以度为单位
+- 上次重启 - Starlink 上次开机的时间
+- 上行吞吐量 - 通过用户终端上传的数据量
+- 下行吞吐量 - 通过用户终端下载的数据量
+- 上传 - 通过用户终端上传的总字节数
+- 下载 - 通过用户终端下载的总字节数
+- 功率 - 上次测量的功率，单位为瓦
+- 能耗 - 能源消耗，单位为千瓦时
 
-### 二进制传感器
+### 二元传感器
 
-- Connected - Starlink 是否已连接到互联网
-- Update available - 是否有待安装的更新
-- Roaming mode - Starlink 是否处于 “roaming” 模式。Roaming 是一种可选升级，允许您在家庭地址之外使用 Starlink（也称 “portability mode”）
+- 已连接 - Starlink 是否已连接到互联网
+- 有可用更新 - 是否有待安装的更新
+- 漫游模式 - Starlink 是否处于“漫游”状态。漫游是一项可选的升级服务，允许您在家庭地址之外使用您的 Starlink（也称为“便携模式”）
 
 #### 诊断传感器
 
-- Obstructed - Dishy 当前是否被遮挡
-- Heating - Dishy 当前是否在加热。这可能是因为气温较低，或正在尝试融化积雪和冰层
-- Sleep - Starlink 是否按 Starlink 应用中定义的时间表进入 “sleeping” 状态
-- Mast near vertical - Dishy 是否安装得接近垂直
-- Motors stuck - Dishy 是否无法移动
-- Slow ethernet - 以太网链路是否未达到最大（千兆）速度
-- Thermal throttle - Starlink 是否为了避免过热而降低性能
-- Unexpected location - Starlink 是否检测到其运行位置超出指定区域
+- 受遮挡 - Dishy 当前是否被遮挡
+- 加热中 - Dishy 当前是否在加热。这可能是由于低温，或是在尝试融化冰雪
+- 休眠 - Starlink 是否处于“休眠”状态，依据 Starlink 应用中定义的时间表
+- 支杆接近垂直 - Dishy 是否安装端正
+- 电机卡住 - Dishy 是否无法移动
+- 以太网速度慢 - 以太网链路是否未达到最高（千兆）速度
+- 热节流 - Starlink 是否为避免过热而降低了性能
+- 位置异常 - Starlink 是否检测到在其指定区域之外运行
 
 ### 按钮
 
-- Restart - 重启用户终端
+- 重启 - 重启您的用户终端
 
 ### 开关
 
-- Stowed - 控制 Dishy 是否收纳
-- Sleep schedule - 控制 Starlink 是否按预设计划进入省电休眠模式
+- 收起 - 控制 Dishy 是否收起
+- 休眠时间表 - 控制 Starlink 是否按预定时间表进入节能休眠模式
+- 仅使用 Starlink 定位 - 控制 Dishy 是否仅使用 Starlink 卫星（不使用 GPS）来确定其位置。这与 Starlink 应用中的**仅使用 Starlink 定位**（Use Starlink positioning exclusively）设置相对应，在 GPS 被干扰或欺骗的地区可能会有所帮助。Dishy 重启时会关闭此设置。若要保持开启，请创建一个自动化，在**上次重启**传感器发生变化时重新打开该开关。
 
 ### 设备追踪器
 
-- Device location - 跟踪 Dishy 的纬度、经度和海拔。要使其生效，您需要通过 Starlink 应用允许本地网络位置访问。该选项在 Starlink 应用中默认禁用，因此在 Home Assistant 中也默认禁用。
+- 设备位置 - 追踪 Dishy 的纬度、经度和海拔。您需要通过 Starlink 应用允许本地网络的位置访问权限，此功能才能工作。该功能在 Starlink 应用中默认禁用，因此在 Home Assistant 中也默认禁用。
 
-### 时间实体
+### 时间
 
-- Sleep start - 如果启用了 `Sleep Schedule`，Starlink 进入休眠模式的时间
-- Sleep end - 如果启用了 `Sleep Schedule`，Starlink 退出休眠模式的时间
+- 休眠开始时间 - 如果启用了“休眠时间表”，Starlink 进入休眠模式的时间
+- 休眠结束时间 - 如果启用了“休眠时间表”，Starlink 退出休眠模式的时间

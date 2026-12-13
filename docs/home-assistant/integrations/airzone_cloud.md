@@ -1,17 +1,14 @@
 ---
 title: Airzone Cloud
-description: '此 integration 与 Airzone 设备(https://www.airzone.es/en/) 的云端 API 进行交互。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2023.6
+ha_domain: airzone_cloud
+ha_integration_type: hub
 ha_category:
-  - Binary sensor
-  - Climate
-  - Select
-  - Sensor
-  - Switch
-  - Water heater
+  - Heat pumps & air conditioning
 ha_iot_class: Cloud Push
 ha_config_flow: true
-ha_domain: airzone_cloud
+ha_codeowners:
+  - @Noltari
 ha_platforms:
   - binary_sensor
   - climate
@@ -20,114 +17,165 @@ ha_platforms:
   - sensor
   - switch
   - water_heater
-ha_codeowners:
-  - '@Noltari'
-ha_integration_type: hub
+description: 有关如何在 Home Assistant 中集成 Airzone Cloud 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Airzone Cloud
 
-此 integration 与 [Airzone 设备](https://www.airzone.es/en/) 的云端 API 进行交互。
+此集成与 [Airzone 设备](https://www.airzone.es/en/)的 Cloud API 交互。
 
-主要有两种类型的 Airzone 设备：
+:::important
+Airzone 对从家庭外部控制某些设备收取订阅费用。本地控制仍然免费。当 Home Assistant 与您的 Airzone 设备处于同一网络时，此集成无需订阅即可工作。哪些设备需要订阅取决于您的设备。详情请参阅 [Airzone 支持](https://support.airzonecontrol.com/aa/en/faqs/wird-sich-die-integration-mit-drittanbietersystemen-alexa-google-home-knx-bacnet-modbus-usw-mit-dem-neuen-modell-andern/)。
+
+如果您的设备支持本地 API，您也可以使用 [Airzone](/home-assistant/integrations/airzone/) 集成，它不使用云端。
+:::
+
+Airzone 设备有两种主要类型：
 - [Aidoo](https://www.airzonecontrol.com/aa/en/control-solutions/aidoo/wi-fi/) / [Aidoo Pro](https://www.airzonecontrol.com/aa/en/control-solutions/aidoo/pro/)
-- [Easyzones (US)](https://www.airzonecontrol.com/aa/en/control-solutions/easyzones/) / [Flexa (EU)](https://www.airzonecontrol.com/ib/es/soluciones-de-control/flexa/)
+- [Easyzone（美国）](https://www.airzonecontrol.com/aa/en/control-solutions/easyzone/) / [Flexa（欧洲）](https://www.airzonecontrol.com/ib/es/soluciones-de-control/flexa/)
 
 ## Aidoo / Aidoo Pro
 
 这些设备是 Wi-Fi 控制器，通常连接到单个分体式空调系统。
 
-## Easyzones (US) / Flexa (EU)
+## Easyzone（美国）/ Flexa（欧洲）
 
-这些设备连接到管道式空调、电动格栅和每个房间（区域）的独立温控器。因此，使用单个管道式空调系统，用户可以打开和关闭空调，并在每个房间设置不同的所需温度。
+这些设备连接到管道式空调、电动风口以及每个房间（区域）的独立恒温器。因此，通过单个管道式空调系统，用户可以开关空调，并在每个房间设置不同的期望温度。
 
-典型的 Airzone 暖通系统由一个父设备（在 Airzone 术语中称为*主区域*）和子设备（在 Airzone 术语中称为*从区域*）组成。[暖通模式](https://www.home-assistant.io/integrations/climate/#action-climateset_hvac_mode)只能在父设备上更改。在子设备上，您只能启用或禁用暖通并调整该特定设备的所需温度。
+典型的 Airzone HVAC 系统由一个父设备和多个子设备组成。[HVAC 模式](/home-assistant/integrations/climate/#action-set-hvac-mode)只能在父设备上更改。在子设备上，您只能启用或禁用 HVAC，并调整该特定设备的期望温度。
 
-请注意，多个暖通系统可以连接到同一个 Airzone Web 服务器。在这种情况下，每个暖通系统将有一个*父区域*，每个暖通系统也可能有*子区域*。
+请注意，多个 HVAC 系统可以连接到同一个 Airzone Web 服务器。在这种情况下，每个 HVAC 系统将有一个*父区域*，并且每个 HVAC 系统还可能有*子区域*。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Airzone Cloud hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Username:
-  description: "云端 API 用户名"
-Password:
-  description: "云端 API 密码"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=airzone_cloud)
 
-## 二值传感器
+<details>
+<summary>手动配置步骤</summary>
 
-对于每个 Airzone 系统（暖通机器），将创建以下*二值传感器*：
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-| 条件           | 描述                                               |
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=airzone_cloud) 按钮。
+
+- 搜索 **Airzone Cloud** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Username`**：Cloud API 用户名
+- **`Password`**：Cloud API 密码
+
+## 二元传感器
+
+对于每个 Airzone 系统（HVAC 机器），将创建以下*二元传感器*：
+
+| 条件                | 描述                                                      |
 | :------------------ | :-------------------------------------------------------- |
-| problems            | 表示当前系统有错误或警告。 |
+| problems            | 指示当前系统存在错误或警告。                              |
 
-对于每个 Airzone 区域（温控器），将创建以下*二值传感器*：
+对于每个 Airzone 区域（恒温器），将创建以下*二元传感器*：
 
-| 条件           | 描述                                             |
+| 条件                | 描述                                                      |
+| :------------------ | :-------------------------------------------------------- |
+| air_quality_active  | 指示空气质量控制正在运行。                                |
+| problems            | 指示当前区域存在错误或警告。                              |
+
+## Climate
+
+对于每个 Airzone Aidoo（HVAC Wi-Fi 控制器），将创建一个 climate 实体。
+
+对于每个 Airzone 区域（恒温器），将创建一个 climate 实体。
+
+**HVAC 模式只能在*父区域*上更改。**
+
+*子区域*只能启用/禁用相应*父区域*上选择的当前 HVAC 模式。尝试在*子区域*上更改 HVAC 模式将导致 Home Assistant 报错。
+
+## Select
+
+对于每个 Airzone 区域（恒温器），将创建以下*选择器*：
+
+| 条件                | 描述                                                    |
 | :------------------ | :------------------------------------------------------ |
-| air_quality_active  | 表示空气质量控制正在运行。      |
-| problems            | 表示当前区域有错误或警告。 |
-
-## 温控
-
-对于每个 Airzone Aidoo（暖通 Wi-Fi 控制器），将创建一个温控实体。
-
-对于每个 Airzone 区域（温控器），将创建一个温控实体。
-
-**暖通模式只能在*父区域*上更改。**
-
-*子区域*只能启用/禁用在相应*父区域*上选择的当前暖通模式。尝试在*子区域*上更改暖通模式将导致 Home Assistant 错误。
-
-## 选择器
-
-对于每个 Airzone 区域（温控器），将创建以下*选择器*：
-
-| 条件           | 描述                                         |
-| :------------------ | :-------------------------------------------------- |
-| air_quality         | 选择所需的空气质量工作模式。       |
+| air_quality         | 选择所需的空气质量工作模式。                            |
 
 ## 传感器
 
-对于每个 Airzone Aidoo（暖通 Wi-Fi 控制器），将创建以下*传感器*：
+对于每个 Airzone Aidoo（HVAC Wi-Fi 控制器），将创建以下*传感器*：
 
-| 条件           | 描述                                        |
-| :------------------ | :------------------------------------------------- |
-| temperature         | 测量暖温控器的温度。 |
+| 条件                | 描述                                                |
+| :------------------ | :-------------------------------------------------- |
+| temperature         | 测量 HVAC 恒温器的温度。                            |
 
-对于每个 Airzone 区域（温控器），将创建以下*传感器*：
+对于每个 Airzone 区域（恒温器），将创建以下*传感器*：
 
-| 条件           | 描述                                               |
-| :------------------ | :-------------------------------------------------------- |
-| air_quality_index   | 表示当前区域的空气质量指数。      |
-| humidity            | 测量当前区域的相对湿度。       |
-| pm1                 | 直径小于 1&nbsp;µm 的颗粒物浓度。   |
-| pm2_5               | 直径小于 2.5&nbsp;µm 的颗粒物浓度。 |
-| pm10                | 直径小于 10&nbsp;µm 的颗粒物浓度。  |
-| temperature         | 测量当前区域的温度。             |
+| 条件                | 描述                                                          |
+| :------------------ | :------------------------------------------------------------ |
+| air_quality_index   | 指示当前区域的空气质量指数。                                  |
+| humidity            | 测量当前区域的相对湿度。                                      |
+| pm1                 | 直径小于 1&nbsp;µm 的颗粒物浓度。                             |
+| pm2_5               | 直径小于 2.5&nbsp;µm 的颗粒物浓度。                           |
+| pm10                | 直径小于 10&nbsp;µm 的颗粒物浓度。                            |
+| temperature         | 测量当前区域的温度。                                          |
 
-对于每个 Airzone WebServer（暖通 Wi-Fi 控制器），将创建以下*传感器*：
+对于每个 Airzone WebServer（HVAC Wi-Fi 控制器），将创建以下*传感器*：
 
-| 条件           | 描述                                        |
-| :------------------ | :------------------------------------------------- |
-| rssi                | Wi-Fi 信号强度。                                        |
+| 条件                | 描述                                                |
+| :------------------ | :-------------------------------------------------- |
+| rssi                | Wi-Fi RSSI。                                        |
 
-## 开关
+## Switch
 
-对于每个 Airzone 区域（温控器），将创建一个开关实体来打开或关闭温控器（不更改暖通模式）。
+对于每个 Airzone 区域（恒温器），将创建一个 switch 实体，用于打开或关闭恒温器（不更改 HVAC 模式）。
 
 ## 热水器
 
-如果支持，将为每个 Airzone 设备创建一个*热水器实体*。
+对于每个支持的 Airzone 设备，将创建一个*热水器实体*。
+
+## 故障排除
+
+<details>
+<summary>设置失败并出现 402 Payment Required 错误</summary>
+
+### 症状："402 Payment Required"
+
+集成无法连接到 Airzone Cloud API，并报告 HTTP `402 Payment Required` 错误。
+
+### 描述
+
+在没有订阅的情况下，只有当 Home Assistant 和 Airzone 设备处于同一网络时，Airzone 才允许使用此集成。如果您的网络使用 IPv6，Airzone Cloud API 可能无法识别它们处于同一网络，从而返回此错误。
+
+### 解决方案
+
+- 确保 Home Assistant 和 Airzone 设备处于同一网络。
+- 如果您的网络使用 IPv6，请让 Home Assistant 通过 IPv4 连接到 `m.airzonecloud.com`，例如在路由器中设置一条 DNS 规则，使该主机名不返回 IPv6 地址。不要在 Home Assistant 主机上关闭 IPv6，因为其他集成（如 Matter）需要它。
+- 如果您的设备支持本地 API，请改用 [Airzone](/home-assistant/integrations/airzone/) 集成。
+- 如果错误仍然存在，请联系 Airzone 支持以检查您的订阅。
+
+</details>
 
 ## 移除集成
 
-此集成遵循标准集成移除流程。无需额外步骤。
+此集成遵循标准的集成移除流程，无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

@@ -1,24 +1,26 @@
 ---
 title: Keenetic NDMS2 Router
-description: '此集成通过检查连接到运行 NDMS 2.05 及以上固件版本的 Keenetic(https://keenetic.net/) 路由器的设备来提供存在检测功能。它使用 telnet 连接，因此请确保路由器未禁用 telnet。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Presence detection
-ha_iot_class: Local Polling
 ha_release: 0.54
-ha_codeowners:
-  - '@foxel'
 ha_domain: keenetic_ndms2
+ha_integration_type: device
+ha_category:
+  - Routers & network
+  - Network presence
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @foxel
 ha_platforms:
   - binary_sensor
   - device_tracker
-ha_config_flow: true
-ha_ssdp: true
-ha_integration_type: device
+  - diagnostics
+description: 将 Keenetic NDMS2 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Keenetic NDMS2 Router
 
-此集成通过检查连接到运行 NDMS 2.05 及以上固件版本的 [Keenetic](https://keenetic.net/) 路由器的设备来提供存在检测功能。它使用 telnet 连接，因此请确保路由器未禁用 telnet。
+此集成通过检查连接到运行 NDMS 固件（版本 2.05 及以上）的 [Keenetic](https://keenetic.net/) 路由器的设备来提供在线检测（presence detection）。它使用 telnet 连接，因此请确保您的路由器未禁用 telnet。
 
 ## 配置
 
-要将 Keenetic 路由器添加到您的安装中，请在 UI 中前往 **Settings** > **Devices & services**，选择 `+` 按钮，然后在集成列表中选择 **Keenetic NDMS2 Router**。
+要将 Keenetic 路由器添加到您的安装中，请在用户界面中前往 **设置** > **设备与服务**，点击带有 `+` 号的按钮，然后从集成列表中选择 **Keenetic NDMS2 Router**。

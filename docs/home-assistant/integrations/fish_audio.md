@@ -1,64 +1,84 @@
 ---
 title: Fish Audio
-description: 'Fish Audio 集成为 Home Assistant 带来了高质量的语音克隆和多种公共声音。它提供文字转语音（<abbr title="text-to-speech"TTS</abbr）服务，允许您创建富有表现力、类人的语音。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Text-to-speech
 ha_release: 2026.1
-ha_iot_class: Cloud Polling
 ha_domain: fish_audio
+ha_integration_type: service
+ha_category:
+  - Speech
+ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @noambav
 ha_platforms:
   - tts
-ha_config_flow: true
-ha_integration_type: service
-ha_codeowners:
-  - '@noambav'
-ha_quality_scale: bronze
+description: 有关如何在 Home Assistant 中设置 Fish Audio 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Fish Audio
 
-**Fish Audio** 集成为 Home Assistant 带来了高质量的语音克隆和多种公共声音。它提供文字转语音（<abbr title="text-to-speech">TTS</abbr>）服务，允许您创建富有表现力、类人的语音。
+**Fish Audio** 集成 为 Home Assistant 带来高质量的声音克隆和丰富多样的公共语音。它提供文本转语音（<abbr title="text-to-speech">TTS</abbr>）服务，让你能够创建富有表现力、类人的语音。
 
-Fish Audio 定位为领先的语音克隆服务。它具有先进的 `s1` 模型系列，支持情感和语调标记，使语音更加自然。
+Fish Audio 支持 `s2-pro` 和 `s2.1-pro` 模型，这些模型支持情感和语气标记，可让语音听起来更自然。
 
-## 前提条件
+## 先决条件
 
-- 需要 [Fish Audio](https://fish.audio) 账户。
-- 您需要一个 API 密钥，可以从 [Fish Audio API 密钥仪表板](https://fish.audio/app/api-keys)创建。
-- 您的 Home Assistant 实例必须具有互联网访问权限才能访问 Fish Audio API。
+- 需要一个 [Fish Audio](https://fish.audio) 账户。
+- 你需要一个 API 密钥，可在你的 [Fish Audio API 密钥仪表板](https://fish.audio/app/api-keys) 中创建。
+- 你的 Home Assistant 实例必须能够访问互联网，以连接到 Fish Audio API。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Fish Audio service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-设置是一个两步过程。首先，您使用 API 密钥配置集成，然后您可以添加一个或多个声音。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fish_audio)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fish_audio) 按钮。
+
+- 搜索 **Fish Audio** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+设置过程分为两步。首先，使用你的 API 密钥配置集成，然后你可以添加一个或多个语音。
 
 ### 初始设置
 
-系统会要求您提供 [Fish Audio](https://fish.audio) API 密钥。提供后，集成将被添加。
+系统会要求你提供 [Fish Audio](https://fish.audio) API 密钥。提供后，集成将被添加。
 
-### 添加声音
+### 添加语音
 
-要添加文字转语音（TTS）声音，请在集成卡片上选择 **添加 TTS 声音** 按钮。您可以重复此过程来添加多个声音。
+要添加文本转语音（TTS）语音，请选择集成卡片上的 **添加 TTS 语音** 按钮。你可以重复此过程以添加多个语音。
 
-添加声音的过程涉及两个步骤：
+添加语音的过程包括两步：
 
-1. 声音筛选：
-   - 首先，您将选择是只查看您的私有克隆声音，还是也查看 Fish Audio 推荐的公共声音。
-2. 声音配置：
-   - 根据您的筛选选择，您将在下一个屏幕上看到以下选项：
-      - **声音**：从可用声音的下拉列表中选择一个声音。您也可以输入来自 Fish Audio 网站的自定义声音 ID。
-      - **AI 语音模型**：选择默认后端模型。`s1` 是最新和最先进的模型。`s1` 和 `v1.6` 模型都支持[情感标记](#using-with-large-language-models-llms)。
-      - **延迟模式**：选择 `normal`（更好质量）或 `balanced`（更快速度）。
-      - **名称**：设置将创建的 TTS 实体的名称。
+1. 语音筛选：
+   - 首先，你将选择是仅查看你的私有克隆语音，还是也查看 Fish Audio 推荐的公共语音。
+2. 语音配置：
+   - 根据你的筛选选择，你将在下一个屏幕上看到以下选项：
+     - **语音**：从可用语音的下拉列表中选择一个语音。你也可以输入来自 Fish Audio 网站的自定义语音 ID。
+     - **AI 语音模型**：选择默认后端模型。`s2-pro` 是最新且最先进的模型。`s2-pro` 和 `s1` 模型都支持[情感标记](#using-with-large-language-models-llms)。
+     - **延迟模式**：在 `normal`（质量更好）和 `balanced`（延迟更低）之间选择。
+     - **语速**：设置语音说话的速度，从 `0.5`（较慢）到 `2.0`（较快）。默认值为 `1.0`。此设置按语音存储，因此当你在 Assist 管道中使用该语音时也会应用。
+     - **名称**：设置将要创建的 TTS 实体的名称。
 
-您添加的每个声音都会创建一个新的 TTS 实体。
+你添加的每个语音都会创建一个新的 TTS 实体。
 
 ### 语言和口音
 
-Fish Audio 根据输入文本确定口语语言，而不是声音的固定语言设置。这意味着您可以将英文文本提供给西班牙语声音，它将以西班牙口音说英语。同样，向英语声音提供西班牙语文本将导致以英语口音说西班牙语。
+Fish Audio 根据输入文本确定口语语言，而不是为语音设置固定语言。这意味着你可以将英文文本提供给西班牙语语音，它会用西班牙语口音说英语。同样，将西班牙语文本提供给英语语音，会用英语口音说西班牙语。
 
-目前支持的语言包括：
+当前支持的语言包括：
 
 - 阿拉伯语
 - 中文
@@ -68,13 +88,13 @@ Fish Audio 根据输入文本确定口语语言，而不是声音的固定语言
 - 日语
 - 韩语
 - 西班牙语
-- 任意：选择 **任意** 允许 Fish Audio 根据输入文本自动确定口语语言，启用上述跨语言口音行为。
+- 任意：选择 **任意** 可让 Fish Audio 根据输入文本自动确定口语语言，从而实现上述跨语言口音行为。
 
-## 文字转语音（TTS）
+## 文本转语音（TTS）
 
-`tts.speak` 服务允许您在自动化和脚本中使用 Fish Audio 声音。选择 `tts.fish_audio` 实体，选择一个媒体播放器，然后输入您的消息。
+`tts.speak` 服务允许你在自动化和脚本中使用 Fish Audio 语音。选择 `tts.fish_audio` 实体，选择一个媒体播放器，然后输入你的消息。
 
-YAML 中 `tts.speak` 服务调用的示例：
+YAML 中 `tts.speak` 动作的示例：
 
 ```yaml
 actions:
@@ -86,78 +106,90 @@ actions:
       message: "Hello, this is a test of my new voice!"
       options:
         voice_id: "802e3bc2b27e49c2995d23ef70e6ac89"
-        backend: "s1"
+        backend: "s2-pro"
         latency: "normal"
+        speed: 1.15
 ```
 
 ### 在 Assist 管道中使用
 
-您创建的 TTS 实体可以设置为您的 Assist 管道的声音。这允许您的语音助手使用高质量的 Fish Audio 声音进行响应。
+你创建的 TTS 实体可以设置为 Assist 管道的语音。这允许你的语音助手使用高质量的 Fish Audio 语音进行回复。
 
-要配置此设置：
+要进行配置：
 
-1. 前往 [**设置** > **语音助手**](https://my.home-assistant.io/redirect/voice_assistants/)。
-2. 选择您要配置的助手。
-3. 在 **文字转语音** 部分，从下拉菜单中选择您创建的声音之一。
+1. 转到 [![Open **Settings** > **Voice assistants** in your Home Assistant instance.](https://my.home-assistant.io/badges/voice_assistants.svg)](https://my.home-assistant.io/redirect/voice_assistants/)。
+2. 选择你要配置的助手。
+3. 在 **文本转语音** 部分，从下拉菜单中选择你创建的语音之一。
 
-您的助手现在将使用您为 Fish Audio 集成配置的默认声音和模型进行语音响应。
+你的助手现在将使用你为 Fish Audio 集成配置的默认语音和模型来进行语音回复。
 
-### 与大型语言模型（LLM）一起使用
+### 与大型语言模型（LLM）配合使用
 
-`s1` 和 `v1.6` 模型能够通过使用特殊的情感和语调标记来产生高度表现力的语音。要与大型语言模型（LLM）一起使用此功能，您可以在提示中添加说明，指导 LLM 在其响应中生成这些标记。有关可用标记的完整列表和更高级的示例，您可以参考[情感控制文档](https://docs.fish.audio/developer-guide/core-features/emotions)来帮助您制作完美的提示。
+`s2-pro`、`s1` 和 `v1.6` 模型能够通过使用特殊的情感和语气标记来进行高度富有表现力的语音表达。要与大型语言模型（LLM）配合使用此功能，你可以在提示词中添加指令，引导 LLM 在其响应中生成这些标记。有关可用标记的完整列表和更高级的示例，你可以参考[情感控制文档](https://docs.fish.audio/developer-guide/core-features/emotions)，以帮助你根据自己的需求编写完美的提示词。
 
-例如，您可以将您的主要请求与一组 LLM 说明结合起来，如下所示：
+例如，你可以将主要请求与一组给 LLM 的指令组合起来，如下所示：
 
-**提示：**
-> 宣布房子现在进入电影模式。灯光已调暗，窗帘已关闭。
+**提示词：**
 
-**LLM 的说明：**
+> 宣布房子现在处于电影模式。灯光已调暗，百叶窗已关闭。
+
+**给 LLM 的指令：**
 
 ```text
-通过在文本前插入标记来应用情感控制。
+Apply emotion control by inserting markers before text.
 
-- 使用情感标记：(angry)、(sad)、(excited)、(surprised)、(sarcastic)、(joyful)、(empathetic)
-- 使用语调标记：(in a hurry tone)、(shouting)、(screaming)、(whispering)、(soft tone)
-- 使用特殊标记：(laughing)、(chuckling)、(sobbing)、(sighing)、(panting)、(crowd laughing)
-- 可选地使用标记添加拟声词，例如："Ha,ha,ha" 表示笑声。
-- 将标记立即放在它们修饰的对话之前。
-- 如果未指定标记，默认为中性。
+- Use emotion markers: (angry), (sad), (excited), (surprised), (sarcastic), (joyful), (empathetic)
+- Use tone markers: (in a hurry tone), (shouting), (screaming), (whispering), (soft tone)
+- Use special markers: (laughing), (chuckling), (sobbing), (sighing), (panting), (crowd laughing)
+- Optionally add onomatopoeia with markers, for example: "Ha,ha,ha" for laughter.
+- Place markers immediately before the dialogue they modify.
+- Default to neutral if no marker is specified.
 ```
 
-LLM 可能会生成如下响应：
+然后，LLM 可能会生成如下响应：
 
-`(soft tone) 电影模式已激活。灯光已调暗，窗帘已关闭。(empathetic) 享受演出吧。`
+`(soft tone) Movie mode has been activated. The lights are dimmed, and the blinds are closed. (empathetic) Enjoy the show.`
 
 ## 故障排除
 
-### 没有私有声音出现
+### 不显示私有语音
 
-#### 症状："没有可用的私有声音"
+#### 症状：“没有可用的私有语音”
 
-尝试在启用"仅私有模型"选项的情况下添加声音时，您的克隆声音不会出现在声音选择列表中。
+当尝试在启用“仅私有模型”选项的情况下添加语音时，你的克隆语音不会出现在语音选择列表中。
 
 #### 描述
 
-这意味着您在 Fish Audio 账户中创建的私有声音尚无法通过 API 使用，或者它们尚未创建。
+这意味着你在 Fish Audio 账户中创建的私有语音尚未通过 API 提供，或者尚未创建。
 
-#### 解决方案
+#### 解决方法
 
 要解决此问题，请尝试以下步骤：
 
-1. 确保您已在 [Fish Audio 账户](https://fish.audio/app/my-voices/)中创建了克隆声音。
-2. 确保声音已完全处理并准备使用。
-3. 创建后等待几分钟，让新声音通过 API 可用。
+1. 确保你已在你的 [Fish Audio 账户](https://fish.audio/app/my-voices/) 中创建克隆语音。
+2. 确保语音已完全处理并可供使用。
+3. 创建后，请等待几分钟，让新语音通过 API 可用。
 
-### TTS 实体显示为双重命名
+### TTS 实体显示为重复名称
 
-如果 TTS 实体命名为"Adam"，它可能在界面中显示为"Adam Adam"。这是目前已知的 issue。
-  
+如果某个 TTS 实体名为“Adam”，它在界面中可能会显示为“Adam Adam”。这是一个已知问题。
+
 ## 移除集成
 
-此集成遵循标准集成移除流程。
+此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

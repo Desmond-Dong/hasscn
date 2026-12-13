@@ -1,82 +1,59 @@
 ---
 title: macOS
-description: '本指南介绍如何在 macOS 上使用虚拟机安装 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 在 Mac 上的虚拟机中运行 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+installation_type: macos
 ---
+
 # macOS
+
+在 Mac 上，Home Assistant 运行在虚拟机中。您的 Mac 继续运行 macOS，而 Home Assistant Operating System 在其旁边的虚拟机中运行。
 
 ## 安装 Home Assistant Operating System
 
-本指南介绍如何在 macOS 上使用虚拟机安装 Home Assistant。
+前提条件：
+
+- Mac 上的 VirtualBox。
+  - 如果 VirtualBox 不支持您的 Mac，并且您有使用虚拟机的经验，可以尝试使用 [UTM](https://mac.getutm.app/) 代替。
 
 ### 下载合适的镜像
 
-- [VirtualBox (Intel 芯片)][vdi] (.vdi)
-- [VirtualBox (Apple Silicon 芯片)][vmdk_arch64] (.vmdk)
-- [UTM (Apple Silicon)](https://mac.getutm.app/)
+下载与您 Mac 芯片匹配的镜像：
 
-下载后，解压缩镜像。如果镜像是 ZIP 文件，解压缩它。
+- [VirtualBox（Intel 芯片）][vdi] (.vdi)
+- [VirtualBox（Apple silicon 芯片）][vdi_aarch64] (.vdi)
 
-如果您已经在运行支持的虚拟机管理程序，请按照本指南操作。如果您不熟悉虚拟机，请直接在 [Home Assistant Yellow](/home-assistant/installation/yellow)、[树莓派](/home-assistant/installation/raspberrypi) 或 [ODROID](/home-assistant/installation/odroid) 上安装 Home Assistant OS。
+下载镜像后，请先解压镜像再继续。
 
-### 创建虚拟机
+### 创建并配置虚拟机
 
-将设备镜像加载到您的虚拟机管理程序中。
+创建虚拟机时，请根据预期的工作负载分配内存和 CPU 资源。如果工作负载增加，您可以稍后增加这些资源。
 
-最低推荐配置：
+虚拟机至少需要以下资源：
 
-- 2 GB RAM
-- 2vCPU
+- 内存：2 GB RAM
+- 处理器：2 个 vCPU
 
-### VirtualBox 配置
+要创建虚拟机，请按照以下步骤操作：
 
-#### 创建虚拟机
-
-1. 打开 VirtualBox 并选择 **新建** 按钮。
-2. **名称**：输入 Home Assistant。
-3. **ISO 镜像**：保留为 **无**。
-4. **类型和版本**：选择 **Linux**，然后选择 **Oracle Linux (64-bit)**（Apple Silicon Mac 选择 **ARM 64-bit**）。
-5. 选择 **下一步**。
-
-#### 配置硬件
-
-1. **基本内存**：至少 **2048 MB** (2GB)。
-2. **处理器数量**：至少 **2**。
-3. **EFI**：勾选 **启用 EFI（仅限特殊操作系统）**。
-4. 选择 **下一步**。
-
-#### 附加 Home Assistant 磁盘
-
-1. 选择新创建的 VM，选择 **设置**。
-2. 转到 **存储** 部分。
-3. 移除占位符磁盘。
-4. 选择 **添加硬盘**，选择您下载的 `.vdi` 文件。
-
-#### 配置网络
-
-1. 在 **网络** 部分，将 **连接方式** 改为 **桥接网卡**。
-2. 选择您用于互联网访问的适配器。
-
-### UTM 配置（Apple Silicon Mac）
-
-如果您使用的是 Apple Silicon Mac，可以使用 UTM：
-
-1. 下载并安装 [UTM](https://mac.getutm.app/)。
-2. 创建新的虚拟机。
-3. 选择 "Virtualize" 或 "Emulate"。
-4. 选择 Linux。
-5. 分配至少 2GB 内存和 2 个 CPU。
-6. 选择下载的镜像文件。
-
-### 启动虚拟机
+### 启动您的虚拟机
 
 1. 启动虚拟机。
-2. 观察 Home Assistant Operating System 的启动过程。
-3. 完成后，在浏览器中访问 <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>。
+   - 结果：Home Assistant Operating System 启动。这可能需要几分钟时间。
+2. 在 Mac 的浏览器中，访问 <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>。
 
-安装并可以访问 Home Assistant Operating System 后，您可以继续进行初始设置。
-
-:::info [初始设置](/home-assistant/getting-started/onboarding/)
+:::note
+如果您的网络配置较为严格，可能需要通过 <a href="http://homeassistant" target="_blank">homeassistant</a> 或 `http://X.X.X.X`（将 X.X.X.X 替换为您虚拟机的 IP 地址）访问 Home Assistant。
 :::
 
+在 Home Assistant Operating System 安装完成并可访问后，您可以继续进行入门引导（onboarding）。
+
+<a href="/getting-started/onboarding/" class="link-card next-step">
+    <div class="material-card text">
+        <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Onboarding</p>
+        <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
+
+    </div>
+</a>
+
 [vdi]: https://github.com/home-assistant/operating-system/releases/download//haos_ova-.vdi.zip
-[vmdk_arch64]: https://github.com/home-assistant/operating-system/releases/download//haos_ova--aarch64.vmdk.zip
+[vdi_aarch64]: https://github.com/home-assistant/operating-system/releases/download//haos_generic-aarch64-.vdi.zip

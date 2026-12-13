@@ -1,60 +1,77 @@
 ---
 title: Adax
-description: 'Adax integration 将 Adax 加热器集成到 Home Assistant 中，可以配置为使用本地或云接口。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Climate
-  - Sensor
 ha_release: 2021.8
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@danielhiversen'
-  - '@lazytarget'
 ha_domain: adax
+ha_category:
+  - Thermostats & heating
+ha_iot_class: Local Polling
 ha_config_flow: true
+ha_codeowners:
+  - @danielhiversen
+  - @lazytarget
 ha_platforms:
   - climate
   - sensor
-ha_integration_type: integration
+description: 如何将 Adax 取暖器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Adax
 
-**Adax** integration 将 Adax 加热器集成到 Home Assistant 中，可以配置为使用本地或云接口。
+**Adax** 集成 将 Adax 取暖器集成到 Home Assistant，并可通过配置选择使用本地接口或云端接口。
 
 ## 本地集成
 
-本地集成仅适用于同时具有蓝牙和 Wi-Fi 的新型 Adax 加热器。Home Assistant 使用蓝牙 LE 配置加热器，这意味着 _运行_ Home Assistant 的机器需要有蓝牙适配器，并且加热器在设置过程中需要在范围内。使用本地控制将禁用云通信，Adax 应用程序将无法工作。
+本地集成仅适用于同时支持蓝牙和 Wi-Fi 的较新型号 Adax 取暖器。Home Assistant 使用低功耗蓝牙（Bluetooth LE）来配置取暖器，这意味着_运行_ Home Assistant 的机器需要具备蓝牙适配器，且取暖器在安装过程中需要处于信号范围内。使用本地控制会禁用云端通信，Adax 应用将无法使用。
 
-1. 按 **+** 和 **OK** 重置加热器，直到显示屏显示 **Reset**。
-2. 按住加热器上的 **OK** 按钮，直到蓝色 LED 开始闪烁。
-3. 按 **Submit**。
+1. 按下 **+** 和 **OK** 重置取暖器，直到显示屏显示 **Reset**。
+2. 按住取暖器上的 **OK** 按钮，直到蓝色 LED 开始闪烁。
+3. 按下 **提交**。
 
 此过程可能需要几分钟。
 
-## 云集成
+## 云端集成
 
-对于云集成，您需要您的账户 ID。可以在 Adax WiFi 应用程序中按 **Account** 找到。ID 将显示为 **log out** 和 **close account** 按钮之间的数字。
+对于云端集成，您需要您的账户 ID。可以在 Adax WiFi 应用中按下 **账户** 找到它。该 ID 会以数字形式显示在 **退出登录** 和 **关闭账户** 按钮之间。
 
-您还需要一个凭证，可以在 Adax 应用程序中创建：
+您还需要一个凭据，可以在 Adax 应用中创建：
 
-1. 导航到 Account 选项卡。
-2. 转到 **Third party integrations**。
-3. 选择 **Remote API**。
-4. 选择 **Add Credential**。
-5. 为创建的凭证命名（例如 'Home Assistant'）并复制生成的密码。
+1. 导航至账户选项卡。
+2. 进入 **第三方集成**。
+3. 选择 **远程 API**。
+4. 选择 **添加凭据**。
+5. 为所创建的凭据指定一个名称（例如“Home Assistant”），并复制生成的密码。
 
-在配置弹出窗口中，您需要账户 ID 和生成的 API 密码（不是账户密码）
+在配置弹出窗口中，您需要账户 ID 以及生成的 API 密码（而不是账户密码）。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Adax integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 能源监控
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=adax)
 
-使用云集成时，Adax 集成提供能源监控传感器，用于跟踪加热器的功耗。这些传感器仅在使用云连接时可用，因为本地集成不支持能源数据。
+<details>
+<summary>手动配置步骤</summary>
 
-集成创建以下能源传感器：
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-- **单独能源传感器** - 每个 Adax 加热器一个传感器，显示其能源消耗（Wh）
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-能源传感器使用 `total_increasing` 状态类，使其适合与 Home Assistant 的能源仪表板一起使用，以跟踪您的加热成本和随时间的消耗。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=adax) 按钮。
+
+- 搜索 **Adax** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 能耗监测
+
+使用云端集成时，Adax 集成会提供用于监测取暖器功耗的能耗传感器。这些传感器仅在通过云端连接时可用，因为本地集成不支持能耗数据。
+
+该集成会创建以下能耗传感器：
+
+- **单独的能耗传感器** - 每个 Adax 取暖器一个传感器，以 Wh 为单位显示其能耗
+
+这些能耗传感器使用 `total_increasing` 状态类别，因此适合与 Home Assistant 的能源仪表盘配合使用，以便随时间追踪您的采暖成本和能耗。

@@ -1,45 +1,41 @@
 ---
 title: Kira
-description: 关于如何将 Keene Electronics IP 红外模块 (Kira) 集成到 Home Assistant 的说明。
-ha_category:
-  - Hub
-  - Remote
-  - Sensor
 ha_release: 0.45
-ha_iot_class: Local Push
 ha_domain: kira
+ha_category:
+  - Buttons & remotes
+ha_iot_class: Local Push
+ha_quality_scale: legacy
 ha_platforms:
   - remote
   - sensor
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 将 Keene Electronics IR over IP 模块（Kira）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Kira
 
-**Kira** 集成是用于将 Keene Electronics 的 IP 红外 [Kira](https://k2audio.co.uk/collections/ip-and-internet-control) 模块接入 Home Assistant 的主集成。
+**Kira** 集成 是将 Keene Electronics IR over IP [Kira](https://k2audio.co.uk/collections/ip-and-internet-control) 模块与 Home Assistant 集成的主要集成（integration）。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- Remote（在 Home Assistant 指示下发射 IR 代码）
-- Sensor（接收到特定 IR 信号时触发 Home Assistant 执行某些操作）
+- 遥控器（在 Home Assistant 指示时发射红外代码）
+- 传感器（在接收到特定红外信号时触发 Home Assistant 执行操作）
 
-某些型号（原版 Kira 和 Kira128）可配置为传感器或遥控器。设为 Standalone 模式时，它们也可以同时承担这两种角色。无线型号受硬件限制，接收器只能作为传感器集成，发射器只能作为遥控器集成。
+某些型号（原始 Kira 和 Kira128）可以配置为传感器或遥控器。设置为 Standalone 模式时，它们还可以同时充当两者。无线型号是硬件特定的，因此接收器只能作为传感器集成，发射器只能作为遥控器集成。
 
-如果你使用两个或更多 Kira 设备在网络中进行点对点 IR 传输，它们仍可继续执行这一功能，同时也可作为 Home Assistant 的传感器或遥控器使用。
+如果您使用两个或更多 Kira 设备在网络中进行点对点红外传输，它们可以继续执行此功能，同时充当 Home Assistant 的传感器或遥控器。
 
 ## 配置
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 kira:
 ```
 
-Kira 模块没有内建自动发现机制，因此需要配置为向 Home Assistant 发送数据包。具体过程取决于模块类型。各型号的文档可在[厂商网站](https://www.info.keene-electronics.co.uk)找到。
+Kira 模块没有内置的自动发现机制，因此需要配置为向 Home Assistant 发送数据包。具体过程因模块类型而异。每种模块的文档可以在[制造商网站](https://www.info.keene-electronics.co.uk)上找到。
 
 ### 配置选项
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 kira:
   sensors:
     - name: kira_sensor
@@ -62,7 +58,7 @@ sensors:
       required: false
       type: string
     host:
-      description: 此传感器绑定的地址。
+      description: 此传感器的绑定地址。
       required: false
       default: 0.0.0.0
       type: string
@@ -81,7 +77,7 @@ remotes:
       required: false
       type: string
     host:
-      description: 用于发送命令的 Kira 模块 IP 地址。
+      description: 要向其发送命令的 Kira 模块的 IP 地址。
       required: true
       type: string
     port:
@@ -91,22 +87,22 @@ remotes:
       type: integer
 ```
 
-如果未指定任何传感器或遥控器，将添加一个使用默认值的传感器。
+如果未指定传感器或遥控器，将添加一个使用默认值的传感器。
 
 ### 实体
 
-重启 Home Assistant 后，你现在应该会看到一个名为 `kira_remote` 的实体（或者你自定义的名称）。可前往 **Settings** > **Developer tools** > **States**，在实体列表中输入 “kira” 进行检查。
+重启 Home Assistant 后，您应该会看到一个名为 `kira_remote` 的实体（entity）（或您自己命名的名称）。要检查，请前往 [![Open **Settings** > **Tools** > **States** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_states.svg)](https://my.home-assistant.io/redirect/tools_states/)，并在实体列表中开始输入“kira”。
 
 <p class='img'>
   <img src='/home-assistant/images/integrations/kira/kira_states.png' />
 </p>
 
-### IR 代码
+### 红外代码
 
-首次加载 Kira 集成时，会在 Home Assistant 配置目录中创建 `kira_codes.yaml`。
+首次加载 Kira 集成时，将在 Home Assistant 配置目录中创建 `kira_codes.yaml`。
 
 ```yaml
-# kira_codes.yaml 示例条目
+# Example kira_codes.yaml entry
 - name: LivingRoomTVOn
   code: "K 2322 228A 1126 023E 0227 023E 0207 023F 0658 025D 0207 023F 0227 0220 0227 023F 0222 023E 0222 0220 067D 023F 0658 0222 0227 025C 0640 023F 0658 025D 0640 023E 0658 025D 0640 023F 0222 025C 0207 0222 0678 023E 0207 023F 0227 023F 0222 025C 063B 025C 0640 023E 0660 023E 0658 025D 0207 0222 0678 023E 0660 0220 0678 023E 0202 025D 0207 023F 2000"
   type: kira
@@ -130,57 +126,57 @@ code:
   required: true
   type: string
 device:
-  description: 与此代码关联的设备。
+  description: 此代码关联的设备。
   required: false
   default: unknown
   type: string
 type:
-  description: 此代码的类型。若省略该字段，会在可能时自动检测类型。
+  description: 此代码的类型。如果省略此字段，将尽可能自动检测类型。
   required: false
   type: string
 repeat:
-  description: 发送时重复此代码的次数。
+  description: 此代码的重复次数（发送时）。
   required: false
   default: 1
   type: integer
 ```
 
-某些厂商（例如 Samsung）要求某个 IR 代码在短时间内连续发送多次（通常为 3 次）。这不适用于绝大多数设备，但在需要时会很有帮助。
+某些制造商（例如 Samsung）要求红外代码以快速连续的方式发送多次（通常为 3 次）。这并不适用于绝大多数设备，但在需要时会有所帮助。
 
-你现在需要编辑 `kira_codes.yaml`，确保其中包含你希望 Kira 作为遥控器发射或作为传感器响应的代码。请注意，每次编辑并保存 `kira_codes.yaml` 后，都需要重启 Home Assistant 才能使更改生效，仅重新加载自动化是不够的。
+现在您需要编辑 `kira_codes.yaml`，确保其中包含您希望 Kira 作为遥控器发射或作为传感器响应的代码。请注意，每次编辑并保存 `kira_codes.yaml` 文件后，都需要重启 Home Assistant 才能使更改生效，仅重新加载自动化（automation）是不够的。
 
 ### 遥控器示例
 
-以下示例使用 Panasonic DVD 播放器上的数字 1 按钮：
+使用 Panasonic DVD 播放器的数字 1 按钮：
 
 ```yaml
-# kira_codes.yaml 示例条目
+# Example kira_codes.yaml entry
 - name: PanaOne
 code: "K 2432 0D31 06EB 0196 01F3 0194 0538 01B4 01D3 01B4 01D1 01B4 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B4 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 0518 01B7 2000"
 device: DVD
 type: kira
 ```
 
-前往“Configuration”，选择“Scripts”，然后点击添加新脚本。以下是使用上方 Panasonic 代码的示例。
+前往“配置”并选择“脚本”，然后点击添加新脚本。这是一个使用上述 Panasonic 代码的示例。
 
 <p class='img'>
   <img src='/home-assistant/images/integrations/kira/kira_remote_script.png' />
 </p>
 
-填写与 YAML 条目对应的数据后，保存脚本，并点击你设置的名称旁边的播放按钮进行测试。如果一切正常，Kira 模块现在应会发射该 IR 代码并控制你的设备。
+当您填写与 YAML 条目匹配的数据后，保存脚本，并通过点击您所命名名称旁边的播放按钮进行测试。如果一切顺利，您的 Kira 模块现在应该会发射此红外代码并操作您的设备。
 
 <p class='img'>
   <img src='/home-assistant/images/integrations/kira/kira_test_script.png' />
 </p>
 
-确认代码可以正常工作且流程正确后，你就可以通过多种方式使用该功能，例如根据传感器读数触发输出，或在 Home Assistant 前端中添加多个按钮作为虚拟遥控器。
+一旦您确认代码有效且流程正确，您可以通过多种方式使用此功能，例如基于传感器读数触发输出，或在 Home Assistant 前端中添加多个按钮作为虚拟遥控器。
 
 ### 传感器示例
 
-以下示例使用 Panasonic DVD 播放器上的数字 1 和 2 按钮：
+使用 Panasonic DVD 播放器的数字 1 和 2 按钮：
 
 ```yaml
-# kira_codes.yaml 示例条目
+# Example kira_codes.yaml entry
 - name: PanaOne
   code: "K 2432 0D31 06EB 0196 01F3 0194 0538 01B4 01D3 01B4 01D1 01B4 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B4 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 0518 01B7 2000"
   device: DVD
@@ -192,26 +188,26 @@ type: kira
   type: kira
 ```
 
-访问 Kira 模块配置页面，并根据你的模块用途确认做出以下更改：
+访问 Kira 模块配置页面，并根据您的模块用途确保进行以下更改：
 
-如果这是 Kira 模块的唯一用途，请将 TARGET IP 地址设置为你的 Home Assistant 安装实例地址。如果有“auto find”选项，请取消勾选。点击保存并重启模块。
+如果这是 Kira 模块的唯一用途，则将 TARGET IP 地址设置为您的 Home Assistant 安装的地址。如果存在“auto find”选项框，请取消勾选。点击保存并重启模块。
 
-如果 Kira 模块要与另一模块配合用于 IR over IP，请将 TARGET IP 地址保留为（或设置为）另一台 Kira 模块的地址；此时应将 COMPUTER IP 地址设置为你的 Home Assistant 安装实例的 IP 地址。如果有 “send to alternative device” 选项，请勾选。点击保存并重启以使更改生效。
+如果 Kira 模块将与另一个模块一起用于 IR over IP，则将 TARGET IP 地址保留（或设置）为另一个 Kira 模块的地址，在这种情况下，将 COMPUTER IP 地址设置为您的 Home Assistant 安装的 IP 地址。如果存在“send to alternative device”选项框，请勾选。点击保存并重启以使更改生效。
 
-请注意，一旦更改了 COMPUTER IP，你将无法再在 PC 上使用 Kira 工具来捕获 IR 代码。
+请注意，一旦更改了 COMPUTER IP，您将无法再使用 PC 上的 Kira 工具来捕获红外代码。
 
-接下来，在 Home Assistant 中前往 Developer tools -> States，向下滚动直到看到 `sensor.kira_(你设置的名称)`。将遥控器对准 Kira 设备，并按下你已保存代码的按钮。如果一切正常，你应会看到状态变为你为该代码设置的名称。
+接下来，在 Home Assistant 中前往 [![Open **Settings** > **Tools** > **States** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_states.svg)](https://my.home-assistant.io/redirect/tools_states/)，并向下滚动列表，直到看到 `sensor.kira_(whatever you called it)`。将遥控器对准 Kira 设备，并按下您存储了代码的按钮。如果一切正常，您应该会看到状态（state）更改为您为该代码指定的名称。
 
 <p class='img'>
   <img src='/home-assistant/images/integrations/kira/kira_sensor_states.png' />
 </p>
 
-以下是使用这些 IR 代码切换 Sonoff 插座的自动化示例。
+使用这些红外代码切换 Sonoff 插座的自动化示例。
 
 ```yaml
-# kira_sensor 示例
-- alias: "Panasonic 开启"
-  description: "打开 Sonoff S20 继电器"
+# Example kira_sensor
+- alias: "Panasonic on"
+  description: "Turn on sonoff s20 relay"
   triggers:
     - trigger: state
       entity_id: sensor.kira_wireless
@@ -222,8 +218,8 @@ type: kira
       entity_id: switch.plug2_relay
       type: turn_on
 
-- alias: "Panasonic 关闭"
-  description: "关闭 Sonoff S20 继电器"
+- alias: "Panaxonic off"
+  description: "Turn off sonoff s20 relay"
   triggers:
     - trigger: state
       entity_id: sensor.kira_wireless
@@ -239,8 +235,8 @@ type: kira
 
 在 `kira_codes.yaml` 中创建条目时，可以使用几种不同类型的代码。
 
-- **kira**：这是 Kira 模块使用的原生有线协议。可通过厂商网站提供的免费 Kira 工具进行捕获。
+- **kira**：这是 Kira 模块使用的原生线路协议。可以使用制造商网站上提供的免费 Kira 工具捕获这些代码。
 - **pronto**：支持 Pronto 代码。
-- **nec**：如果设备使用 NEC IR 代码且厂商已公开这些代码，也可以在这里使用。
+- **nec**：如果设备使用 NEC 红外代码且制造商已发布这些代码，则可以在此处使用。
 
-**注意**：NEC 代码本身包含足够的信息来识别 IR 序列，但不足以重建它。这类代码只能接收使用（可供传感器使用，不能供遥控器使用）。
+**注意**：NEC 代码本身包含足够的信息来识别红外序列，但不足以重建它。此类代码仅用于接收（可由传感器使用，但不能由遥控器使用）。

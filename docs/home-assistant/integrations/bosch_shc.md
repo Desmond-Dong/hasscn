@@ -1,72 +1,395 @@
 ---
 title: Bosch SHC
-description: 'Bosch SHC 集成允许您将 Bosch Smart Home Controller(https://www.bosch-smarthome.com) 连接到 Home Assistant，以控制和监控您的 Bosch 智能家居设备。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Binary sensor
-  - Cover
-  - Hub
-  - Sensor
-  - Switch
 ha_release: 2021.6
+ha_domain: bosch_shc
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - '@tschamm'
-ha_domain: bosch_shc
+  - @tschamm
+  - @mosandlt
 ha_platforms:
+  - alarm_control_panel
   - binary_sensor
+  - button
+  - climate
   - cover
+  - diagnostics
+  - event
+  - light
+  - number
+  - select
   - sensor
   - switch
-ha_zeroconf: true
-ha_integration_type: hub
+  - update
+  - valve
+description: 集成 Bosch SHC。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Bosch SHC
 
-**Bosch SHC** 集成允许您将 [Bosch Smart Home Controller](https://www.bosch-smarthome.com) 连接到 Home Assistant，以控制和监控您的 Bosch 智能家居设备。
+**Bosch SHC** 集成 允许您将 [Bosch Smart Home Controller](https://www.bosch-smarthome.com) 连接到 Home Assistant，以控制和监控您的 Bosch Smart Home 设备。
+使用场景：将门窗接触传感器与窗帘（cover）和开关结合，构建一套家庭安防与舒适设置，对家中实际发生的情况做出反应。
 
-目前 Home Assistant 支持以下设备类型：
+## 支持的设备
 
-- [二值传感器](#binary-sensor)
-- [遮盖](#cover)
-- [传感器](#sensor)
-- [开关](#switch)
+该集成支持连接到 Bosch Smart Home Controller 的设备，包括：
 
+- 门窗接触传感器和门窗接触传感器 II
+- 运动探测器
+- 烟雾探测器
+- 温控器和室内温控器
+- Twinguard
+- 智能插座和智能插座 Compact
+- 灯开关
+- 百叶窗控制
+- 微型模块百叶窗控制和微型模块百叶帘
+- 灯光控制微型模块调光器
+- Bosch Smart Home 摄像头（仅限部分控制功能）
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+设备可用的实体取决于控制器报告的能力。
 
-### 二值传感器
+## 前提条件
 
-二值传感器平台允许您监控门窗触点和电池传感器的状态。为以下每种设备添加二值传感器设备：
+设置集成之前：
 
-- 门窗触点
-- 门窗触点 II
+1. 确保 Bosch Smart Home Controller 和 Home Assistant 位于同一本地网络。
+2. 准备好控制器的系统密码。这是控制器初始设置期间创建的密码。
+3. 当 Home Assistant 要求输入密码时，按住控制器上的按钮，直到 LED 开始闪烁，以允许客户端注册。
+
+在注册过程中，Home Assistant 会生成客户端证书和密钥，并将其注册到控制器。
+
+## 配置
+
+要将 Bosch SHC hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=bosch_shc)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=bosch_shc) 按钮。
+
+- 搜索 **Bosch SHC** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 支持的功能
+
+### 报警控制面板
+
+您 Smart Home Controller 的入侵检测系统会以报警控制面板的形式提供。它支持 **离家布防**（全面保护）、**在家布防**（部分保护）、**自定义旁路布防**（单独保护）和 **撤防**。无需代码。
+
+### 二元传感器
+
+二元传感器平台允许您监控门窗接触传感器和电池传感器的状态。会为以下每种设备添加二元传感器设备：
+
+- 门窗接触传感器
+- 门窗接触传感器 II
 - 电池供电设备
 
-### 遮盖
+室内气候控制还会获得 **请求供热**、**计划覆盖生效**、**供暖间歇** 和 **可持续通风** 二元传感器。
 
-遮盖平台允许您控制您的遮盖。为每个遮盖控制设备添加遮盖设备。
+Twinguard 还会获得一个 **烟雾** 二元传感器。当该 Twinguard 是活动烟雾报警的来源时，它会开启；当报警结束时，它会关闭。
+
+户外警报器会获得 **声音报警** 和 **视觉报警** 二元传感器，在警报器发声或闪烁时开启；还会获得一个 **防拆** 诊断二元传感器。
+
+会上报电源状态的户外警报器还会获得诊断二元传感器：**交流/直流错误**、**电池故障**、**电池温度异常** 和 **主电源中断**，这些传感器会在故障存在期间开启。
+
+运动探测器 II 会获得一个 **占用** 二元传感器，以及一个 **防拆** 诊断二元传感器；当设备被拆动时，该防拆传感器会开启。
+
+烟雾探测系统会获得一个 **烟雾** 二元传感器。当系统报告烟雾报警（包括预警或已静音报警）时，它会开启；当报警结束时，它会关闭。
+
+### 按钮
+
+- 烟雾探测器会获得一个 **测试报警** 按钮，用于启动设备自检。
+- 支持该功能的运动探测器 II 会获得一个 **重置防拆** 按钮，用于确认设备已放回原位并清除活动的防拆报警。
+- 户外警报器会获得一个 **测试报警** 按钮，会以配置的音量触发短促报警。
+- 智能插座或智能插座 Compact 会获得一个 **重置用电量值** 按钮，用于重置累计能耗。
+- 具有调光器配置的微型模块调光器会获得 **预览最大亮度** 和 **预览最小亮度** 配置按钮，会以该亮度让所连接的负载闪烁，以帮助校准。它们[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+
+### 温控
+
+温控平台让您监控和控制每个房间的气候控制。实体以房间命名，并显示当前温度和目标温度。
+
+- **模式**：**自动** 遵循 Bosch Smart Home 应用中的计划，**制热** 保持手动目标温度，**关闭** 会关闭房间。**制冷** 仅在支持制冷的房间中可用。
+- **预设**：**Boost** 和 **Eco** 会临时覆盖当前模式。仅当房间支持某个预设时，该预设才可用。
+
+当房间处于关闭状态时设置目标温度不会生效。请先将房间开启，或在同一动作中设置模式。
+
+供暖回路还会获得一个以该回路命名的温控实体。它会显示目标温度以及该回路是在供暖还是空闲，但不显示当前温度。**自动** 遵循 Bosch Smart Home 应用中的计划，**制热** 保持手动目标温度。目标温度范围遵循在该回路上设置的限制。
+
+### 窗帘
+
+窗帘平台允许您控制百叶窗、遮阳篷和百叶帘。
+
+百叶窗控制和微型模块百叶窗控制设备支持打开、关闭、停止和设置位置。微型模块百叶帘还支持打开、关闭和设置倾斜位置。
+
+### 事件
+
+- 运动探测器或运动探测器 II 会获得一个事件实体，只要设备检测到运动就会触发。
+- 烟雾探测器会获得一个事件实体，只要其报警状态发生变化就会触发。
+- 通用开关或通用开关 II 会为每个按键获得一个事件实体，会触发短按、长按和长按释放。
+
+### 灯光
+
+- 灯光控制微型模块调光器会获得一个灯光实体，支持开启和关闭以及设置亮度。
+- 运动探测器 II 会获得一个 **方向灯** 实体，支持开启和关闭以及设置亮度。
+
+### 数值
+
+数值平台让您微调设备的数值设置：
+
+- 配置为脉冲开关模式的微型模块继电器会获得一个 **脉冲长度** 值，用于控制每次触发时继电器保持闭合的时间。
+- 门窗接触传感器 II 会获得一个 **中断功能超时** 值（1 至 15 分钟），用于控制活动的中断功能在自动到期前持续生效的时间。当该中断功能设置为永不过期时，此值无效。
+- 支持节能模式的智能插座或智能插座 Compact 会获得一个 **节能功率阈值** 值（0 至 3680 W），用于控制当功率低于该值时插座会自动关闭。
+- 智能插座或智能插座 Compact 会获得一个 **节能进入持续时间** 值（1 至 3600 秒），用于控制插座在进入节能模式前保持在功率阈值以下的时间。
+- 支持该功能的温控器、壁挂温控器或室内温控器 II 会获得一个 **温度偏移** 值，让您在设备允许的范围和步进内校正测量温度。
+- 支持该功能的智能插座或智能插座 Compact 会获得一个 **LED 亮度** 值（0 至 100 %），用于控制插座状态 LED 的亮度。
+- 支持校准的微型模块调光器会获得一个 **调光速度** 值（1 至 10），用于控制调光器改变亮度的速度。
+- 支持显示配置的温控器 II 或室内温控器 II 会获得一个 **显示亮度** 值（0 至 100 %）和一个 **显示开启时间** 值（0 至 3600 秒），用于控制显示屏的亮度以及按下按钮后保持开启的时间。
+- 支持校准的微型模块调光器会获得一个 **最小亮度** 和一个 **最大亮度** 值（0 至 100 %），用于设置调光器输出的最低和最高亮度。
+- 供暖回路会获得一个 **节能温度** 和一个 **舒适温度** 值，用于在控制器允许的范围内设置节能和舒适级别所使用的温度。
+
+### 选择
+
+选择平台让您在一组预定义选项之间进行选择。会为以下设备添加选择实体：
+
+- 户外警报器：一个 **警报器音量** 选择，让您在降低、中等或响亮之间选择
+- 支持该功能的运动探测器 II：一个 **运动灵敏度** 选择，让您在 **高**、**中** 或 **低** 之间选择。在 YAML 中，中等选项为 `middle`。
+- 门窗接触传感器 II Plus：一个 **振动灵敏度** 选择，让您在 **非常高**、**高**、**中**、**低** 或 **非常低** 之间选择。在 YAML 中，选项为 `very_high`、`high`、`medium`、`low` 和 `very_low`。
+- 支持该功能的烟雾探测器：一个 **烟雾灵敏度** 选择，让您在 **高**、**中** 或 **低** 之间选择。在 YAML 中，中等选项为 `middle`。
+- 温控器 II 和室内温控器 II：一个 **显示方向** 选择，让您在 **正常** 和 **旋转 180°** 之间选择；以及一个 **显示温度** 选择，让您在 **设定温度** 和 **测量温度** 之间选择。在 YAML 中，显示方向选项为 `normal` 和 `reversed`，显示温度选项为 `setpoint` 和 `measured`。
+- 支持该功能的智能插座和智能插座 Compact：一个 **断电后状态** 选择，让您在 **关闭**、**开启** 或 **最后状态** 之间选择。在 YAML 中，选项为 `off`、`on` 和 `last_state`。
+- 支持该功能的微型模块继电器：一个 **开关类型** 选择，让您在 **无**、**按钮开关**、**翘板开关** 或 **无开关** 之间选择。在 YAML 中，选项为 `none`、`pushbutton`、`switch` 和 `no_switch`。
+- 支持该功能的温控器 II：一个 **阀门类型** 选择（**常闭** 或 **常开**）和一个 **加热器类型** 选择（**地暖**、**低能耗地暖**、**散热器**、**被动对流器**、**主动对流器** 或 **集中供暖**）。
+- 支持该功能的室内温控器 II：一个 **传感器连接** 选择，让您选择如何使用端子上的外部传感器：**未使用**、**已连接地板传感器**、**地板传感器用于调节**、**电缆温度传感器（不调节）**、**电缆温度传感器（调节）**、**已连接无电压传感器**、**无电位触点** 或 **室外温度传感器**。在 YAML 中，选项为 `not_connected`、`floor_sensor_connected`、`floor_sensor_used_for_regulation`、`floor_sensor_displayed`、`floor_sensor_displayed_and_used_for_regulation`、`volt_free_sensor_connected`、`volt_free_sensor_connected_and_used_for_operation` 和 `outdoor_sensor_connected`。
+- 支持该功能的微型模块继电器：一个 **执行器类型** 选择，让您在 **常闭**、**常开** 或 **不支持** 之间选择。在 YAML 中，选项为 `normally_closed`、`normally_open` 和 `unsupported`。
+- 支持该功能的微型模块继电器：一个 **输出模式** 选择，让您在 **已连接**、**任意按键按下时断开**、**短按时断开**、**长按时断开** 或 **不支持** 之间选择。在 YAML 中，选项为 `attached`、`detached`、`detached_short_press`、`detached_long_press` 和 `unsupported`。
+- 支持该功能的运动探测器 II：一个 **报警系统灵敏度** 选择和一个 **其他情况灵敏度** 选择，每个都让您在 **高**、**中** 或 **低** 之间选择。在 YAML 中，中等选项为 `middle`。
+- 支持该功能的微型模块调光器：一个 **调光相位控制** 选择，让您在 **后沿相位切割** 和 **前沿相位切割** 之间选择。在 YAML 中，选项为 `trailing` 和 `leading`。
+- 运动探测器 II：一个 **方向灯响应时间** 选择，让您在 **长** 和 **短** 之间选择。在 YAML 中，选项为 `long` 和 `short`。
 
 ### 传感器
 
-传感器平台允许您监控温度、湿度、纯度、空气质量、功率、能量和阀瓣传感器的状态。为以下每种设备添加传感器设备：
+传感器平台允许您监控温度、湿度、纯度、空气质量、功率、能耗和阀门电机状态传感器的状态。会为以下每种设备添加传感器设备：
 
-- 恒温器
-- 墙壁恒温器
+- 温控器
+- 壁挂温控器
+- 室内温控器 II
 - Twinguard
+- 运动探测器 II
 - 智能插座
-- 紧凑型智能插座
+- 智能插座 Compact
+- 灯开关
+- 微型模块灯光控制
+- 微型模块百叶窗控制
+- 微型模块百叶帘
+
+支持该功能的户外警报器还会提供诊断传感器：**警报器电池**、**警报器电源**（**电池**、**太阳能**、**12 V**、**230 V** 或 **未知**）和 **警报器太阳能充电**（**差**、**中**、**好** 或 **未知**）。
+
+智能插座 Compact 设备还会提供通信质量传感器。温控器提供诊断阀门位置和阀门电机状态传感器；旧版原始阀门位置传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为阀门实体直接提供位置。
+
+室内温控器 II 设备在支持的情况下会提供湿度传感器；如果连接了地板传感器，还会提供 **地板温度** 传感器。
+
+电池供电设备还会提供诊断 **电池电量** 传感器（**正常**、**低** 或 **极低**；如果设备未报告任何内容，则为未知）。它默认禁用，因为 **电池** 二元传感器已经会在电池电量低时报告；如果您需要更精细的级别，请[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+
+此外，还会为整个家庭添加一个 **打开的门窗** 传感器，而不绑定到特定设备。其状态是当前打开的门、窗和其他开口的总数，每个打开项的名称列在 `open_doors`、`open_windows` 和 `open_others` 状态属性中。
 
 ### 开关
 
-开关平台允许您控制您的插座和灯开关。为以下每种设备添加开关：
+开关平台允许您控制插座、灯开关，并选择摄像头功能。会为以下每种设备添加开关：
 
 - 灯开关
 - 智能插座
-- 紧凑型智能插座
+- 智能插座 Compact
+- Camera Eyes
+- Camera 360
+- Camera Outdoor Gen2
 
-## 客户端注册
+某些设备还会获得一个额外的、特定于设备的开关。这些是配置实体，因此它们会出现在设备的配置控件下，而不是主控件中：
 
-要启动客户端注册，请按住控制器上的按钮直到 LED 开始闪烁。在配置期间，会生成客户端 SSL 证书/密钥对并在控制器上注册。对于此步骤，需要您控制器的系统密码，该密码是在控制器初始设置时创建的。
+- Camera Eyes：一个 **摄像头灯** 开关，用于开启或关闭其内置灯
+- Camera 360：一个 **通知** 开关，用于开启或关闭其通知
+- Camera Eyes：一个 **通知** 开关，用于开启或关闭其通知
+- Outdoor Camera Gen2：**环境光** 和 **前灯** 开关，用于开启或关闭其环境光和前灯
+- 运动探测器 II：**宠物免疫** 和 **破坏检测**
+- 支持该功能的运动探测器 II：**自动灵敏度**
+- 门窗接触传感器 II Plus：**振动检测**
+- 门窗接触传感器 II：两个 **中断功能** 开关，一个用于将接触传感器从入侵报警中排除，另一个用于防止该排除自动到期
+- 烟雾探测器 II：**入侵报警**，用于发出或清除其自身的报警
+- 支持静音运行的温控器：**静音模式**
+- 支持此功能的温控器 Gen2 或室内温控器 2：**湿度警告**
+- 支持节能模式的智能插座或智能插座 Compact：**节能模式**
+- 支持此功能的 Twinguard：**心跳**，用于启用或禁用其夜间自检通知
+- 支持开关配置的微型模块继电器：**交换输入** 和 **交换输出**
+
+### 更新
+
+Bosch Smart Home Controller 会获得一个 **软件更新** 实体。它会显示已安装的固件版本和可用固件版本，并在提供更新时让您启动安装。
+
+### 阀门
+
+阀门平台提供一个诊断实体，显示每个温控器的当前阀门位置，从完全关闭（0%）到完全打开（100%）。
+
+## Bosch SHC 自动化示例
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：门或窗保持打开时通知
+
+如果门窗接触传感器保持打开时间过长，您会收到提醒，以免打开的窗户被忽视。
+
+- **触发器**：状态已更改
+  - **实体**：前门（二元传感器）
+  - **到**：开启
+  - **至少持续**：`00:10:00`
+- **动作**：发送通知消息
+  - **目标**：我的设备 (`notify.my_device`)
+  - **消息**：`The front door has been open for 10 minutes.`
+
+<details>
+<summary>开门提醒的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Front door left open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.front_door
+      to: "on"
+      for:
+        minutes: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The front door has been open for 10 minutes."
+```
+
+</details>
+
+</details>
+
+### 自动化：日落时自动关闭窗帘
+
+将窗帘平台与太阳触发器结合，在天黑时关闭百叶窗。
+
+- **触发器**：日落
+- **动作**：关闭窗帘
+  - **目标**：客厅百叶窗
+
+<details>
+<summary>日落时关闭窗帘的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Close shutters at sunset"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.living_room_shutter
+```
+
+</details>
+
+</details>
+
+## 数据更新
+
+Bosch Smart Home Controller 会通过持久的本地连接，在状态变化发生时将其推送到 Home Assistant。这意味着实体会近乎实时地更新，对于大多数实体，Home Assistant 不需要定期向控制器查询。
+
+与摄像头相关的开关和 **打开的门窗** 传感器是例外：它们会改为定期检查，因为控制器不会推送它们的状态变化。
+
+如果与控制器的连接断开，例如由于网络短暂故障或控制器重启，Home Assistant 会在控制器再次可达后自动重新连接。
+
+## 已知限制
+
+- Bosch Smart Home Controller 通过本地网络与 Home Assistant 通信。控制器本身不需要从互联网可达。
+- 在设置集成后与控制器配对的设备不会自动出现。转到 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 **Bosch SHC**，然后选择 **重新加载** 以获取新设备。
+- 如果与控制器进行身份验证失败，Home Assistant 会启动重新身份验证，以便再次注册控制器。如果控制器的 IP 地址发生变化，并且通过 Zeroconf 被发现，Home Assistant 会自动更新已配置的地址。
+
+## 故障排除
+
+### 集成无法连接到控制器
+
+#### 症状
+
+设置过程报告 Home Assistant 无法连接到控制器。
+
+#### 描述
+
+Home Assistant 无法通过本地网络与 Bosch Smart Home Controller 建立连接。
+
+#### 解决方法
+
+确保控制器已开启，并且可从您的 Home Assistant 实例通过本地网络访问。如果您是手动输入地址，请验证 IP 地址或主机名是否正确。
+
+### 设置因配对错误而失败
+
+#### 症状
+
+输入系统密码后，设置过程报告配对或注册错误。
+
+#### 描述
+
+Bosch Smart Home Controller 仅在处于配对模式时接受新的客户端注册。
+
+#### 解决方法
+
+按住控制器上的按钮，直到 LED 开始闪烁，然后重试。
+
+### 设置因身份验证错误而失败
+
+#### 症状
+
+输入系统密码后，设置过程报告身份验证失败。
+
+#### 描述
+
+Home Assistant 无法使用提供的凭据与 Bosch Smart Home Controller 进行身份验证。
+
+#### 解决方法
+
+验证您输入的是为 Bosch Smart Home Controller 配置的系统密码。如果现有集成需要新凭据，请按照 Home Assistant 显示的重新身份验证流程再次注册控制器。
+
+## 移除集成
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+移除集成不会删除它在您的 Home Assistant 实例上创建的客户端证书和密钥文件。如果您不再需要它们，请从 Home Assistant 配置目录中的 `bosch_shc` 文件夹中删除它们。

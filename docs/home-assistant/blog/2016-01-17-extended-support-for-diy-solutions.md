@@ -1,63 +1,65 @@
 ---
-title: '0.11：扩展 DIY 方案支持'
-description: '2016 年 1 月，我们火力全开！@ @ PH0 @ @github-ha 在 GitHub 上已经突破 2500 星（发布时为 2596 星）。此外，还有 20 位 @ @ PH1 @ @发布-pr 贡献者参与了这次发布，持续改进并扩展 Home Assistant。'
-  和 MySensors 自制家庭自动化组件的支持。
+title: 0.11：扩展对 DIY 解决方案的支持
+description: Home Assistant 0.11 已发布，扩展了对使用 Raspberry Pi 和 MySensors 制作你自己的家庭自动化组件的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-2016 年 1 月，我们火力全开！[@ @ PH0 @ @][github-ha] 在 GitHub 上已经突破 2500 星（发布时为 2596 星）。此外，还有 20 位 [@ @ PH1 @ @][发布-pr] 贡献者参与了这次发布，持续改进并扩展 Home Assistant。项目仍在不断成长，我很期待 2016 年接下来会带来什么。
+
+# 0.11：扩展对 DIY 解决方案的支持
+
+2016 年的首个版本，我们火力全开 🔥！[主仓库][github-ha] 在 GitHub 上的 ⭐ 已超过 2500（目前为 2596 ⭐）。本次发布还拥有[创纪录数量的][release-pr] 20 位贡献者，他们都在改进和扩展 Home Assistant。随着持续增长，我非常期待 2016 年会给我们带来什么 🤘。
 
 [github-ha]: https://github.com/home-assistant/home-assistant/
-[发布-pr]: https://github.com/home-assistant/home-assistant/pull/883#partial-users-participants
+[release-pr]: https://github.com/home-assistant/home-assistant/pull/883#partial-users-participants
 
-@ @ PH1 @ @ @ @ @ PH2 @ @ @ @ PH3 @ @ @ @ PH4 @ @ @ PH5 @ @ @ @ PH6 @ @
+<img src='https://brands.home-assistant.io/mysensors/logo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/raspberry-pi.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='50' /><img src='/home-assistant/images/supported_brands/telldus_tellstick.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/free_mobile.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/netatmo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/proliphix.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - [MySensors]已改进并添加开关支持(@ @ PH0 @ @)
- - RPi GPIO的全重构。现在包括@ @ PH0 @ @和@ @ PH1 @ @ （ [@ sfam] ）
- -传感器: [YR]平台已添加([@ danielhiversen])
- -设备 跟踪器： Geofancy平台已重命名为[Locative] ([@ philipbl])
- -自动化:添加[sun条件] ([@ philipbl])
- -开关: [COMMAND_SWITCH]现在可以轮询状态(@ @ PH0 @ @)
- -开关: [wemo]现在使用订阅状态而不是投票（ @ @ PH0 @ @ ）
- - [Telldus Live]支持已添加（ [@ molobrakos] ）
- - [Vera]现在使用订阅状态而不是轮询（ [@ pavoni] ）
- -新[模板 助手method] @ @ PH0 @ @已添加([@ andythigpen])
- - 设备 tracker: [OwnTracks]过渡事件现在受支持([@ xifle])
- -灯光: [Philips Hue]平台现在支持多个集线器([@ rhooper])
- -通知: [免费移动]平台已添加([@ HydrelioxGitHub])
- -新的[MQTT Eventstream]组件，用于通过MQTT连接两个Home Assistant实例（ [@ moonshot] ）
- -媒体播放器： [Cast]巨大的稳定性改进（ [@ rmkraus] ）
- -媒体播放器： [Universal media player]添加到组合多个媒体播放器（ [@ rmkraus] ）
- -传感器: [Netatmo]平台已添加([@ HydrelioxGitHub])
- -报警 控制面板：已添加[报警.com]平台（ [@ Xorso] ）
- -温控器： [Proliphix]平台已添加([@ sdague])
- -新组件[input_boolean]将允许自定义自动化([@ balloob])
- -支持服务通过[Amazon Echo] ([@ balloob])拨打电话
+ - [MySensors] 已重构并添加开关支持（[@MartinHjelmare][@MartinHjelmare]）
+ - RPi GPIO 全面重构。现在包括[二进制传感器][rpi-bs]和[开关][rpi-s]（[@sfam]）
+ - 传感器：[YR] 平台已添加（[@danielhiversen]）
+ - 设备追踪器：Geofancy 平台已重命名为 [Locative]（[@philipbl]）
+ - 自动化：添加[太阳条件][sun condition]（[@philipbl]）
+ - 开关：[command_switch] 现在可以轮询状态（[@happyleavesaoc][@happyleavesaoc]）
+ - 开关：[wemo] 现在使用状态订阅而非轮询（[@pavoni][@pavoni]）
+ - 添加对 [Telldus Live] 的支持（[@molobrakos]）
+ - [Vera] 现在使用状态订阅而非轮询（[@pavoni]）
+ - 新增[模板辅助方法][template helper method] `is_state_attr(entity_id, name, value)`（[@andythigpen]）
+ - 设备追踪器：现在支持 [OwnTracks] 过渡事件（[@xifle]）
+ - 灯光：[Philips Hue] 平台现在支持多个桥接器（[@rhooper]）
+ - 通知：[Free Mobile] 平台已添加（[@HydrelioxGitHub]）
+ - 新增 [MQTT Eventstream] 组件，可通过 MQTT 连接两个 Home Assistant 实例（[@moonshot]）
+ - 媒体播放器：[Cast] 稳定性大幅改进（[@rmkraus]）
+ - 媒体播放器：添加 [Universal media player]，用于合并多个媒体播放器（[@rmkraus]）
+ - 传感器：[Netatmo] 平台已添加（[@HydrelioxGitHub]）
+ - 警报控制面板：[Alarm.com] 平台已添加（[@Xorso]）
+ - 恒温器：[Proliphix] 平台已添加（[@sdague]）
+ - 新组件 [input_boolean] 将允许自定义自动化（[@balloob]）
+ - 支持通过 [Amazon Echo] 调用服务（[@balloob]）
 
 [MySensors]: /integrations/mysensors/
 [Locative]: /integrations/locative
-[sun 条件]: /getting-started/自动化-条件/#sun-条件
-[command_switch]: /integrations/开关.command_line/
+[sun condition]: /getting-started/automation-condition/#sun-condition
+[command_switch]: /integrations/switch.command_line/
 [wemo]: /integrations/wemo
 [Telldus Live]: /integrations/tellduslive/
 [Vera]: /integrations/vera/
-[模板 助手 method]: /topics/templating/#home-assistant-模板-extensions
+[template helper method]: /topics/templating/#home-assistant-template-extensions
 [OwnTracks]: /integrations/owntracks
 [Philips Hue]: /integrations/hue
 [Free Mobile]: /integrations/free_mobile
 [MQTT Eventstream]: /integrations/mqtt_eventstream/
 [Cast]: /integrations/cast
 [Universal media player]: /integrations/universal
-[Netatmo]: /integrations/netatmo#传感器
+[Netatmo]: /integrations/netatmo#sensor
 [Proliphix]: /integrations/proliphix/
-[rpi-bs]: /integrations/rpi_gpio#binary-传感器
-[rpi-s]: /integrations/rpi_gpio#开关
+[rpi-bs]: /integrations/rpi_gpio#binary-sensor
+[rpi-s]: /integrations/rpi_gpio#switch
 [input_boolean]: /integrations/input_boolean/
-[MySensors 传感器 platform]: /integrations/传感器.mysensors/
+[MySensors sensor platform]: /integrations/sensor.mysensors/
 [Amazon Echo]: /integrations/alexa/
 
-# # #向后不兼容的更改
- - @ @ PH1 @ @已移至@ @ PH0 @ @组件。
- - [传感器MySensors平台]现在需要配置[MySensors]组件。
- - Geofancy平台已重命名为[Locative]。
+### 不向后兼容的变更
+ - [RPi.GPIO 传感器平台][rpi-bs] 已移至 `binary_sensor` 组件。
+ - [MySensors 传感器平台][MySensors sensor platform] 现在需要配置 [MySensors] 组件。
+ - Geofancy 平台已重命名为 [Locative]。
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [@danielhiversen]: https://github.com/danielhiversen

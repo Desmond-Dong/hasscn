@@ -1,14 +1,15 @@
 ---
-title: 现状与展望
-description: '<p class=''img'' <img src=''/home-assistant/images/blog/2018-11-state-of-the-union/share-the-love.jpg'' alt=''Photo of Paulus Schoutsen presenting the 状态 of。'
+title: 发展现状报告
+description: Paulus 讲述 Home Assistant 的起源，以及我们未来的发展方向。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 现状与展望
+
+# 发展现状报告
 
 <p class='img'>
-  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/share-the-love.jpg' alt='Photo of Paulus Schoutsen presenting the 状态 of the union.'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/share-the-love.jpg' alt='Photo of Paulus Schoutsen presenting the state of the union.'>
 </p>
 
-上周三（11 月 14 日），我们在阿姆斯特丹举办了一场由 <a href='https://www.ing.nl'>ING</a> 主办的线下聚会。80 多位 Home Assistant 爱好者到场，听我（Home Assistant 创始人 Paulus Schoutsen）分享。我讲了 Home Assistant 是如何起步的、它为什么能成功（社区！），以及我们正在努力的方向。
+上周三，11 月 14 日，我们在阿姆斯特丹举办了一场由 <a href='https://www.ing.nl'>ING</a> 承办的聚会。超过 80 名 Home Assistant 爱好者齐聚一堂，聆听我——Home Assistant 创始人 Paulus Schoutsen 的演讲。我谈到了 Home Assistant 是如何起步的、是什么让 Home Assistant 如此成功（社区！），以及我们正在努力的方向。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/egcOCWIh9jQ" frameborder="0" allowfullscreen></iframe>
@@ -16,30 +17,30 @@ description: '<p class=''img'' <img src=''/home-assistant/images/blog/2018-11-st
 
 特别感谢：
 
-  - Jeroen Joosse：发起并组织活动
-  - Erik-Jan Riemers：联合组织并把活动做大
-  - ING：提供活动场地
-  - Franck Nijhof：提供 Hass.io 演示
-  - Klaas Schoute：提供 TensorFlow 演示
-  - Frank Kuiper：剪辑演讲视频
+ - Jeroen Joosse 发起并组织了这次活动
+ - Erik-Jan Riemers 协助组织并将其办得如此盛大
+ - ING 承办了此次活动
+ - Franck Nijhof 提供了 Hass.io 演示
+ - Klaas Schoute 提供了 TensorFlow 演示
+ - Frank Kuiper 剪辑了演示视频
 
-更多照片见下方。
+点击查看更多照片。
 
 <!--more-->
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2018-11-state-of-the-union/chatter.jpg' alt='Crowd talking Home Assistant'>
-  现场交流 Home Assistant
+  大家热烈讨论 Home Assistant
 </p>
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2018-11-state-of-the-union/frenck-hassio.jpg' alt='Frenck showing all the ins and outs of Hass.io'>
-  Frenck 讲解 Hass.io 的方方面面
+  Frenck 展示 Hass.io 的方方面面
 </p>
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2018-11-state-of-the-union/zwave-table.jpg' alt='The Z-Wave table'>
-  Z-Wave 展台
+  Z-Wave 桌
 </p>
 
 <p class='img'>

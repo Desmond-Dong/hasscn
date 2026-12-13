@@ -1,65 +1,64 @@
 ---
 title: Shark IQ
-description: 'Shark IQ 集成允许您控制 Shark IQ(https://www.sharkclean.com/vacuums/robot-vacuums/) 扫地机器人。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Vacuum
-ha_iot_class: Cloud Polling
 ha_release: 0.115
+ha_domain: sharkiq
+ha_integration_type: hub
+ha_category:
+  - Cleaning
+ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@JeffResc'
-  - '@funkybunch'
-  - '@TheOneOgre'
-ha_domain: sharkiq
+  - @JeffResc
+  - @funkybunch
 ha_platforms:
   - vacuum
-ha_integration_type: hub
+description: 将您的 Shark IQ 扫地机器人与 Home Assistant 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Shark IQ
 
-**Shark IQ** 集成允许您控制 [Shark IQ](https://www.sharkclean.com/vacuums/robot-vacuums/) 扫地机器人。
+**Shark IQ** 集成 允许您控制您的 [Shark IQ](https://www.sharkclean.com/vacuums/robot-vacuums/) 扫地机器人。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Shark IQ hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 操作
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sharkiq)
 
-当前支持以下 [`vacuum`](/home-assistant/integrations/vacuum/) 操作：
+<details>
+<summary>手动配置步骤</summary>
 
-- `start`
-- `pause`
-- `stop`
-- `return_to_base`
-- `locate`
-- `set_fan_speed`
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### 房间定向清扫
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-除了 [`vacuum`](/home-assistant/integrations/vacuum/) 操作外，此集成还支持房间定向清扫。
-这样您可以选择要清扫的特定房间，而不是进行全屋清扫。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sharkiq) 按钮。
 
-```yaml
-action: sharkiq.clean_room
-data:
-  rooms:
-    - "Entry"
-    - "Living Room"
-target:
-  entity_id: vacuum.my_vacuum
-```
-**Important Note:** 房间列表必须与 Shark Clean 应用中显示的名称 _完全一致_。如果您想确认该操作可识别的准确名称，请在 Home Assistant 中查看 Shark 扫地机器人的 `Rooms` 属性。这里会填入机器人已配置的房间名称，操作也会按这些名称进行识别。
+- 搜索 **Shark IQ** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-如果您想在操作的 UI 中使用区域选择器，则需要让区域名称与扫地机器人 `Rooms` 属性中的显示完全一致。您也可以使用 Home Assistant 的 [Developer tools](https://www.home-assistant.io/docs/tools/dev-tools/) 查看该属性。
-<p class='img'>
-<img src='/home-assistant/images/integrations/sharkiq/sharkiq-room-service-attributes.png' />
-</p>
+</details>
 
-## 故障排查
+## 动作列表
 
-### 集成频繁断开
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-如果该集成频繁断开，而您又使用了 [Pi-hole](https://pi-hole.net/) 或 [AdGuard](https://adguard.com) 之类的广告拦截工具，请将 `ads-field.aylanetworks.com` 添加到允许列表中。连接需要该域名，但由于其子域名中包含 `ads`，可能会被自动拦截。
+目前支持的 [Vacuum](/home-assistant/integrations/vacuum/)（吸尘器）动作有：
 
-如果 `pause` 对您无效，则说明您的扫地机器人不支持该操作。`stop` 可提供类似功能。
+- `vacuum.start`
+- `vacuum.pause`
+- `vacuum.stop`
+- `vacuum.return_to_base`
+- `vacuum.locate`
+- `vacuum.set_fan_speed`
+
+## 故障排除
+
+### 集成频繁断开连接
+
+如果该集成频繁断开连接，并且您运行了像 [Pi-hole](https://pi-hole.net/) 或 [AdGuard](https://adguard.com) 这样的广告拦截器，请将 `ads-field.aylanetworks.com` 添加到允许列表中。连接需要此域名，由于子域名中包含 `ads`，它可能会被自动拦截。
+
+如果 `pause` 对您不起作用，则说明您的扫地机器人不支持该功能。`stop` 动作可以提供类似的功能。

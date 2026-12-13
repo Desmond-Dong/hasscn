@@ -1,9 +1,10 @@
 ---
-title: 为什么我点击插件的启动按钮时会闪烁红光？
-description: '如果您正在寻找关于无法启动或安装的插件的更多信息，请前往 UI 中的 设置 系统 日志(https://my.home-assistant.io/redirect/supervisorlogs/) 并检查日志。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 为什么我选择应用的启动按钮时会闪红色？
+description: 闪红色表示应用启动或安装失败。原因在日志中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 为什么我点击插件的启动按钮时会闪烁红光？
 
-如果您正在寻找关于无法启动或安装的插件的更多信息，请前往 UI 中的 [**设置** > **系统** > **日志**](https://my.home-assistant.io/redirect/supervisor_logs/) 并检查日志。
+# 为什么我选择应用的启动按钮时会闪红色？
 
-此页面上的日志与在自定义 CLI 中使用 `su logs` 看到的日志相同。
+启动按钮闪红色表示应用启动或安装失败。原因在日志中。
+
+前往 [![Open **Settings** > **System** > **Logs** in your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_logs.svg)](https://my.home-assistant.io/redirect/supervisor_logs/)，从下拉菜单中选择相关应用，查看其启动失败的原因。常见原因包括端口已被占用、缺少配置，或硬件设备不可用。

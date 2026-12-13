@@ -1,42 +1,43 @@
 ---
 title: R.I.P Hassbian
-description: '曾经最简单的 Home Assistant 安装方式，是时候退出历史舞台了。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+description: Hassbian 的终结 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
+
 # R.I.P Hassbian
 
-曾经最简单的 Home Assistant 安装方式，是时候退出历史舞台了。
+曾经是最简单的 Home Assistant 安装方式，如今到了该退役的时候了。
 
 ## R.I.P Hassbian
 
-你可能会想知道为什么 Hassbian 要停止维护，我会尽量说明白。
-第一个原因是老生常谈的 **时间**。作为 Hassbian 的主要开发者，我已经无法投入它所需的时间和精力，其他持续推进项目的人也不多。唯一的例外是 [@ludeeus]，在镜像改造为使用正式 apt 包和仓库时，他承担了大部分工作。
-第二个原因是：对大多数人来说，它已经不再是最佳安装方式。Hass.io 在我能想到的几乎所有方面都已经超过 Hassbian。
+你们中的一些人可能会好奇为什么 Hassbian 要退役，我会尽量给出一个合理的理由。
+首先是那个由来已久的因素：**时间**。作为 Hassbian 的主要开发者，我一直无法给予它所需的时间和关注，也几乎没有其他人推动这个项目继续前进。唯一的例外是 [@ludeeus]，在镜像被改造为使用正规的 apt 软件包和软件仓库时，大部分繁重的工作都是由他完成的。
+其次，作为一种安装方式，它对大多数人来说已不再是最佳选择。Hass.io 在我能想到的几乎所有方面都已经超越了 Hassbian。
 
 ## Hassbian 的下一步
 
-Hassbian 已经存在了很长时间，很多用户并不希望它消失。为了让过渡尽可能平滑，计划如下。
+由于 Hassbian 已经存在了相当长的一段时间，有不少用户不希望 Hassbian 消失。为了让这些用户尽可能轻松地过渡，以下是计划。
 
-- 托管 Hassbian 项目文件的 [pi-gen] 和 [hassbian-脚本] 仓库将迁移到新的组织下。
-- 我会在 2019 年第四季度中期发布最后一个版本。该镜像将托管在 [pi-gen] 仓库。
-- [pi-gen] 仓库会调整为基于标准 [raspbian] 镜像做少量修改，方便任何人制作自己的 “类 Hassbian” 镜像。这一直都可行，只是当前仓库与新版 Raspbian 镜像结构有些脱节。
-- [hassbian-脚本] 包会有最后一次发布，并继续托管在 Gitlab。我们也会做一些小改动来适配项目的新状态。
+- 托管 Hassbian 项目文件的 [pi-gen] 和 [hassbian-scripts] 仓库将被迁移到一个新的组织下。
+- 我将在 2019 年第四季度中期进行最后一次发布。该镜像将托管在 [pi-gen] 仓库中。
+- [pi-gen] 仓库将被重构，以便配合标准的 [raspbian] 镜像使用，只需少量修改，任何想要创建自己"类似 Hassbian"镜像的人都可以使用。这一直都是可行的，只是当前的仓库相对于 Raspbian 镜像目前的布局来说有些过时。
+- [hassbian-scripts] 软件包将进行最后一次发布，并继续托管在 Gitlab 上。我们将做一些小的修改，以反映项目的变更。
 
 ## Hassbian 用户的下一步
 
-Hassbian 镜像一直以来都以“手动安装 Raspbian Lite 并额外添加一些软件包”为目标。
-所以对 Hassbian 用户来说，实际上不会有太大变化；相关文档请参考[在树莓派上手动安装]方案。
+Hassbian 镜像一直力求等同于手动安装 Raspbian Lite 再添加一些软件包。
+对于所有 Hassbian 用户来说，实际上不会有任何重大变化；至于文档，请参考[在 Raspberry Pi 上手动安装]方法。
 
-## Alternatives
+## 替代方案
 
-如果你想继续使用类似方案，可以查看[在树莓派上手动安装]，因为 Hassbian 就是基于它发展而来。
-而对其他人，我真心推荐 Hass.io，因为我自己现在也在用它（它就是当年我希望 Hassbian 成为的样子，而且更好）。
+如果你想继续使用类似的方式，可以看看[在 Raspberry Pi 上手动安装]，因为 Hassbian 正是在它的基础上创建的。
+对于其他人，我衷心推荐 Hass.io，因为这就是我个人现在在使用的（它正是我曾希望 Hassbian 能成为的样子，但更好）。
 
-## 最后
+## 最后但同样重要的是
 
-最后，感谢所有以任何方式为 Hassbian 项目和镜像做出贡献的人。
+最后但同样重要的是，感谢所有以任何方式为 Hassbian 项目和镜像做出贡献的人。
 
 [@ludeeus]: https://github.com/ludeeus
 [pi-gen]: https://github.com/Hassbian/pi-gen
-[hassbian-脚本]: https://github.com/Hassbian/hassbian-脚本
-[manual 安装 on a 树莓派]: /docs/installation/raspberry-pi/
+[hassbian-scripts]: https://github.com/Hassbian/hassbian-scripts
+[在 Raspberry Pi 上手动安装]: /docs/installation/raspberry-pi/
 [raspbian]: https://www.raspberrypi.org/downloads/raspbian/

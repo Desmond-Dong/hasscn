@@ -1,18 +1,23 @@
 ---
-title: 此实体没有唯一 ID？
-description: '如果您尝试在 Home Assistant 中访问某个实体的配置对话框，可能会看到以下消息：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 为什么这个实体没有唯一 ID？
+description: 唯一 ID 是一种永久标识符（例如序列号），有些实体没有唯一 ID。没有唯一 ID，你就无法在用户界面中重命名该实体。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 此实体没有唯一 ID？
 
-如果您尝试在 Home Assistant 中访问某个实体的配置对话框，可能会看到以下消息：
+# 为什么这个实体没有唯一 ID？
 
-![无唯一 ID 弹窗截图](/home-assistant/images/faq/faq_no_unique_id.jpg)
+当你打开某个实体的设置时，可能会看到这条消息：**该实体（'climate.bath'）没有唯一 ID，因此无法在用户界面中管理其设置。**
 
-这意味着该实体没有唯一标识符，例如序列号或其他保证静态且永不变的标识符。因此，无法通过用户界面更改各种设置（如实体 ID、图标、友好名称等）的常规编辑过程在此不适用。
+在以下地方你也可能看到类似的消息：
 
-通常，当您使用 YAML 手动创建实体时会看到此消息，但如果提供该实体的集成无法确定唯一 ID，也可能出现此情况。这不是错误，而是您所使用集成的限制。少数集成（如 [`template`](/home-assistant/integrations/template/) 和 [`mqtt`](/home-assistant/integrations/mqtt/)）允许您定义唯一 ID。
+- 为 Assist 添加别名时：**不支持为没有唯一 ID 的实体添加别名。**
+- 为自动化、脚本、场景或辅助元素（helper）分配类别时，例如：**要为自动化分配类别，它必须具有唯一 ID。**
+- 在自动化列表中，对于没有唯一 ID 的自动化：**只有分配了唯一 ID 的自动化才可以调试。**
 
-### 用在哪里？
+唯一 ID 是一种永久标识符（例如序列号），保证永远不会改变。如果没有唯一 ID，Home Assistant 就无法安全地允许你在用户界面中重命名实体或更改其设置，因为将没有可靠的方法来跟踪你所指的是哪个实体。
+
+你通常会在以下实体上看到这种情况：你在 YAML 中手动创建的实体，或者来自无法确定底层设备唯一 ID 的集成的实体。这不是错误，而是集成的限制。要了解你是否可以自己添加唯一 ID，请参阅[我可以自己添加唯一 ID 吗？](#can-i-add-a-unique-id-myself)。
+
+### 每个 ID 的用途
 
 **唯一 ID：**
 
@@ -21,9 +26,9 @@ description: '如果您尝试在 Home Assistant 中访问某个实体的配置�
 **实体 ID：**
 
 - 具有唯一 ID 的实体：实体 ID 仅用作引用，例如在自动化或仪表盘中。
-- 没有唯一 ID 的实体：实体 ID 作为不存在唯一 ID 的替代，同时也作为引用，例如在自动化或仪表盘中。
+- 没有唯一 ID 的实体：实体 ID 既充当缺失的唯一 ID 的替代品，_又_用作自动化或仪表盘中的引用。
 
-### 可以更改吗？
+### 这些 ID 可以更改吗？
 
 **唯一 ID：**
 
@@ -31,17 +36,23 @@ description: '如果您尝试在 Home Assistant 中访问某个实体的配置�
 
 **实体 ID：**
 
-- 具有唯一 ID 的实体：实体 ID 可以自由调整（只要遵循格式 `<domain>.<id>` 且不会在 Home Assistant 中产生重复）。请注意，如果您更改实体 ID，还需要更新引用，例如在自动化和仪表盘中。<br>
-- 没有唯一 ID 的实体：实体 ID 被视为固定的静态标识符，无法更改。
+- 具有唯一 ID 的实体：实体 ID 可以自由更改，只要它遵循 `<domain>.<id>` 格式且不与其他实体冲突即可。如果你更改了实体 ID，请记得更新自动化和仪表盘中的引用。
+- 没有唯一 ID 的实体：实体 ID 被视为固定标识符，无法更改。
 
-如果您的实体没有唯一 ID，因此无法通过 UI 更改，可以通过 YAML 文件直接进行一些[手动自定义选项](/home-assistant/docs/configuration/customizing-devices)。
+如果你的实体没有唯一 ID，你仍然可以通过 YAML 中的[手动自定义选项](/home-assistant/docs/configuration/customizing-entities/)调整某些属性。
+
+### 如何删除没有唯一 ID 的实体？
+
+没有唯一 ID 的实体不会存储在实体注册表中，因此你无法从用户界面中删除它们。要删除此类实体，需要删除或更改创建该实体的配置。
+
+- 如果你在 YAML 中手动创建了该实体，请删除其配置。然后前往 [![Open **Settings** > **Tools** > **YAML** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_yaml.svg)](https://my.home-assistant.io/redirect/tools_yaml/)，如果列出了受影响的配置，则重新加载它。否则，重启 Home Assistant。
+- 如果该实体由某个集成创建，请前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择该集成，然后重新配置或删除提供该实体的来源。可用选项取决于具体的集成，详情请查看其文档。
 
 ### 我可以自己添加唯一 ID 吗？
 
-不可以，作为最终用户，您无法为没有唯一 ID 的实体添加唯一 ID。唯一 ID 是必须由集成本身提供的功能。这是因为唯一 ID 需要在重启后保持持久性，并应始终标识相同的物理设备或服务。
+这取决于集成。
 
-如果某个集成目前不为其实体提供唯一 ID，这意味着该集成可能需要进行现代化改造以包含此功能。但是，提供唯一 ID 目前并非所有集成的强制性要求。
+- 如果你在 YAML 中创建了该实体，请查看其集成的文档中是否有 `unique_id` 选项。一些集成（例如 [Template](/home-assistant/integrations/template/) 和 [MQTT](/home-assistant/integrations/mqtt/)）允许你自己设置唯一 ID。一旦实体具有了唯一 ID，你就可以在用户界面中重命名它并更改其设置。
+- 如果集成不提供该选项，你就无法自己添加唯一 ID。它必须来自集成，因为每次 Home Assistant 启动时，它都需要识别相同的设备或服务。
 
-Home Assistant 项目始终欢迎通过代码贡献来增强集成的这项能力。如果您有兴趣改进集成以提供唯一 ID，可以向 Home Assistant 项目贡献代码。有关贡献的更多信息，请访问[开发者文档](https://developers.home-assistant.io/docs/development_index)。
-
-如果您想进一步了解唯一 ID，请前往[开发者文档页面](https://developers.home-assistant.io/docs/entity_registry_index/)。
+如果某个集成不提供唯一 ID，可以对其进行改进以支持此功能。欢迎贡献。请参阅[开发者文档](https://contributors.home-assistant.io/core/)开始上手，并参阅[实体注册表文档](https://contributors.home-assistant.io/core/entities/registry/)了解更多关于唯一 ID 的信息。

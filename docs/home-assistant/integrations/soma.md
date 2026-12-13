@@ -1,27 +1,45 @@
 ---
 title: Soma Connect
-description: 'The Soma Connect integration will allow users to integrate their Soma Smarthome devices into Home Assistant using the Soma Connect hub. 本页属于 Home。'
+ha_release: 0.100
+ha_domain: soma
+ha_integration_type: hub
 ha_category:
-  - Cover
-  - Sensor
+  - Blinds & curtains
 ha_iot_class: Local Polling
 ha_config_flow: true
-ha_release: '0.100'
 ha_codeowners:
-  - '@ratsept'
-ha_domain: soma
+  - @ratsept
 ha_platforms:
   - cover
   - sensor
-ha_integration_type: hub
+description: 在 Home Assistant 中设置 Soma Connect 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Soma Connect
 
-The **Soma Connect** integration will allow users to integrate their Soma Smarthome devices into Home Assistant using the Soma Connect hub.
+**Soma Connect** 集成 允许用户通过 Soma Connect 集线器将其 Soma Smarthome 设备集成到 Home Assistant 中。
 
-You can build a Soma Connect yourself if you have a spare Raspberry Pi. You just need to follow the [ official instructions](https://support.somasmarthome.com/hc/en-us/articles/360035521234-Install-SOMA-Connect-software). After you have the SD card plug in the Pi and use an ethernet cable or [set up Wi-Fi](https://support.somasmarthome.com/hc/en-us/articles/360026210333). Then find the IP address by checking your routers DHCP table (we will work on this step).
+如果你有一台闲置的 Raspberry Pi，可以自己搭建一个 Soma Connect。你只需按照[官方说明](https://support.somasmarthome.com/hc/en-us/articles/360035521234-Install-SOMA-Connect-software)操作即可。准备好 SD 卡后，将 Raspberry Pi 接通电源，并使用以太网线或[设置 Wi-Fi](https://support.somasmarthome.com/hc/en-us/articles/360026210333)。然后通过查看路由器的 DHCP 表找到 IP 地址（我们正在改进这一步骤）。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Soma Connect hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=soma)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=soma) 按钮。
+
+- 搜索 **Soma Connect** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>

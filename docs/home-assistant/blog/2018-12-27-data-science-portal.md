@@ -1,21 +1,22 @@
 ---
-title: '数据科学门户上线'
-description: '今天我们正式发布全新的数据科学门户post，帮助你从自己的智能家居数据中获得洞察。你可以了解 Home Assistant 在本地存储了哪些数据，也能学习如何探索这些数据。只需 15 分钟，你就能搭建本地数据科学环境，并开始对自己的数据生成报告。 本页属于 Home Assistant 中文博客与更新记录。'
+title: 已上线：数据科学门户
+description: 了解您存储的数据，以及如何开始探索这些数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 数据科学门户上线
 
-今天我们正式发布全新的[数据科学门户][post]，帮助你从自己的智能家居数据中获得洞察。你可以了解 Home Assistant 在本地存储了哪些数据，也能学习如何探索这些数据。只需 15 分钟，你就能搭建本地数据科学环境，并开始对自己的数据生成报告。
+# 已上线：数据科学门户
 
-我们为流畅体验做了很多工作。基于 Jupyter 的本地数据科学环境可以一键搭建，并且预装了 Home Assistant 入门 notebook，能自动连接你的数据库并一键生成报告。
+今天，我们推出了全新的[数据科学门户][post]，教你如何从自己的智能家居数据中学习。了解 Home Assistant 在本地存储了哪些数据，并学习探索你的数据。只需 15 分钟，你就能搭建好一个本地数据科学环境，并开始对自己的数据运行报告。
 
-这一切由 [@frenck] 提供的全新 JupyterLab Hass.io 插件，以及 [@robmarkcole] 提供的全新 HASS Data Detective Python 包共同驱动。
+我们为打造流畅的体验付出了很多努力。只需单击一次，即可搭建由 Jupyter 驱动的本地数据科学环境。其中预装了我们的 Home Assistant Getting Started 笔记本，可自动连接到你的数据库，并一键生成报告。
 
-今天只是开始。我们会持续为 Home Assistant 打造数据工具。我们的目标是让 Home Assistant 成为家庭自动化数据科学从业者最易用的平台。
+这一切都由 [@frenck] 开发的新 JupyterLab hass.io 附加组件和 [@robmarkcole] 开发的新 HASS Data Detective Python 软件包提供支持。
 
-- [上线博客文章][post]
-- [Data Science Portal][portal]
+今天仅仅是个开始。我们将继续为 Home Assistant 开发数据工具。我们的目标是让 Home Assistant 成为对家庭自动化感兴趣的数据科学家最容易使用的平台。
 
-[post]: https://data.home-assistant.io/博客/2018/12/27/data-science-for-home-assistant-launched
+- [发布博文][post]
+- [数据科学门户][portal]
+
+[post]: https://data.home-assistant.io/blog/2018/12/27/data-science-for-home-assistant-launched
 [portal]: https://data.home-assistant.io
 [@robmarkcole]: https://github.com/frenck
 [@frenck]: https://github.com/frenck

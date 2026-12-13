@@ -1,30 +1,26 @@
 ---
 title: Alpha Vantage
-description: 'Alpha Vantage 集成使用 Alpha Vantage(https://www.alphavantage.co) 来监控股票市场。该平台还提供汇率详情。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_release: 0.60
+ha_domain: alpha_vantage
+related:
+  - docs: /docs/configuration/
+  - title: Configuration file
 ha_category:
   - Finance
 ha_iot_class: Cloud Polling
-ha_release: '0.60'
-ha_domain: alpha_vantage
+ha_quality_scale: legacy
 ha_platforms:
   - sensor
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 在 Home Assistant 中设置 Alpha Vantage 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Alpha Vantage
 
-**Alpha Vantage** 集成使用 [Alpha Vantage](https://www.alphavantage.co) 来监控股票市场。该平台还提供汇率详情。
+**Alpha Vantage** 集成 使用 [Alpha Vantage](https://www.alphavantage.co) 来监控股票市场。此平台还提供汇率相关的详细信息。
 
-要启用 `alpha_vantage` 平台，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用 `alpha_vantage` 平台，请将以下代码行添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 sensor:
   - platform: alpha_vantage
     api_key: YOUR_API_KEY
@@ -37,7 +33,7 @@ sensor:
         to: EUR
 ```
 
-必须配置股票代码或汇率，否则您将无法获取任何数据。
+必须配置股票代码或外汇，否则您将无法获取任何数据。
 
 ```yaml
 api_key:
@@ -50,11 +46,11 @@ symbols:
   type: map
   keys:
     name:
-      description: 用于前端的传感器名称。
+      description: 前端使用的传感器名称。
       required: false
       type: string
     currency:
-      description: 用于前端的传感器名称。
+      description: 前端使用的传感器名称。
       required: false
       type: string
       default: USD
@@ -68,7 +64,7 @@ foreign_exchange:
   required: false
   keys:
     name:
-      description: 用于前端的传感器名称。
+      description: 前端使用的传感器名称。
       required: false
       type: string
     from:
@@ -83,15 +79,15 @@ foreign_exchange:
 
 ## API 信息
 
-Alpha Vantage 提供两个级别的 API 密钥，一个是免费的，一个是付费的。如果您使用免费版本，每天将被限制为 25 次查询。传感器每 5 分钟轮询一次，因此您每天只能获取前两个小时的数据。可以使用 `scan_interval` 变量进行配置。要查找必要的股票代码，您可以使用 API 的搜索功能。例如，尝试 [这个 SYMBOL_SEARCH 查询](https://www.alphavantage.co/query?function=SYMBOL_SEARCH&apikey=<your-api-key>&keywords=IBM)。
+Alpha Vantage 提供两种 API 密钥层级，一种免费，一种付费。如果您使用的是免费版本，每天将限制为二十五次查询。该传感器每 5 分钟轮询一次，因此您每天只能获取前两小时的数据。这可以通过 `scan_interval` 变量进行配置。要查找所需的代码，您可以使用 API 的搜索功能。例如，试试[这个 SYMBOL_SEARCH 查询](https://www.alphavantage.co/query?function=SYMBOL_SEARCH&apikey=<your-api-key>&keywords=IBM)。
 
-付费版本从每分钟 75 次查询开始，大大增加了股票代码数量。
+付费版本起步为每分钟 75 次查询，代码数量可相应大幅增加。
 
 ## 示例
 
-在本节中，您可以找到一些如何使用此传感器的实际示例。
+在本节中，您将找到一些使用此传感器的实际示例。
 
-### Google 和比特币汇率
+### Google 以及比特币的汇率
 
 ```yaml
 sensor:

@@ -1,82 +1,97 @@
 ---
 title: Teltonika
-description: 'The Teltonika integration integrates Teltonika Networks(https://teltonika-networks.com/) routers with Home Assistant, allowing you to monitor cellular。'
 ha_release: 2026.3
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@karlbeecken'
 ha_domain: teltonika
-ha_integration_type: device
-ha_dhcp: true
-ha_config_flow: true
-ha_quality_scale: silver
-ha_category:
-  - Sensor
-ha_platforms:
-  - sensor
 related:
   - url: https://teltonika-networks.com/
-    title: Teltonika Networks
+  - title: Teltonika Networks
   - url: https://wiki.teltonika-networks.com/
-    title: Teltonika Networks Wiki
+  - title: Teltonika Networks Wiki
+ha_integration_type: device
+ha_category:
+  - Routers & network
+ha_iot_class: Local Polling
+ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @karlbeecken
+ha_platforms:
+  - sensor
+description: 将 Teltonika 路由器与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Teltonika
 
-The **Teltonika** integration integrates [Teltonika Networks](https://teltonika-networks.com/) routers with Home Assistant, allowing you to monitor cellular signal quality, modem temperature, and network connectivity.
+**Teltonika** 集成 集成（integration）将 [Teltonika Networks](https://teltonika-networks.com/) 路由器与 Home Assistant 集成，让您可以监控蜂窝信号质量、调制解调器温度和网络连接状态。
 
-## Supported devices
+## 支持的设备
 
-Most Teltonika routers running RutOS are supported, including:
+大多数运行 RutOS 的 Teltonika 路由器均受支持，包括：
 
-- RUT series (RUT240, RUT950, RUT955, etc.)
-- RUTX series (RUTX08, RUTX09, RUTX11, RUTX50, etc.)
-- TRB series (TRB140, TRB245, TRB500, etc.)
+- RUT 系列（如 RUT240、RUT950 和 RUT955）
+- RUTX 系列（如 RUTX08、RUTX09、RUTX11 和 RUTX50）
+- TRB 系列（如 TRB140、TRB245 和 TRB500）
 
-## Prerequisites
+## 前提条件
 
-You need the IP address and login credentials for your router's web interface.
+- 路由器的 IP 地址。
+- 路由器网页界面的登录凭据。
 
+为了提高安全性，建议在 RutOS 中为 Home Assistant 创建专用的用户和用户组，而不是使用权限过大的账户。该用户组需要对设备、系统和调制解调器信息的读取权限。如果某些传感器缺失，请在 RutOS 中检查该用户组的读取权限。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
 
-```yaml
-Host:
-  description: "The IP address or hostname of your router. The integration will try both HTTPS and HTTP."
-Username:
-  description: "Username for the router's web interface."
-Password:
-  description: "Password for the router's web interface."
-Validate SSL certificate:
-  description: "Enable SSL certificate validation. Leave disabled for self-signed certificates."
-```
+要将 Teltonika device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Automatic discovery
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=teltonika)
 
-Teltonika routers are automatically discovered via DHCP.
+<details>
+<summary>手动配置步骤</summary>
 
-## Sensors
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-The integration creates the following sensors for each cellular modem:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-- **RSSI** - Signal strength in dBm
-- **RSRP** - Reference signal power in dBm (LTE/5G)
-- **RSRQ** - Reference signal quality in dB (LTE/5G)
-- **SINR** - Signal to interference ratio in dB
-- **Temperature** - Modem temperature in °C
-- **Operator** - Mobile network operator name
-- **Connection type** - Network technology (2G/3G/4G/5G)
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=teltonika) 按钮。
 
-Signal sensors include additional attributes like frequency band and modem state.
+- 搜索 **Teltonika** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-## Data updates
+</details>
 
-Data is polled from the router every 30 seconds.
+- **`Host`**：路由器的 IP 地址或主机名。集成将同时尝试 HTTPS 和 HTTP。
+- **`Username`**：路由器网页界面的用户名。
+- **`Password`**：路由器网页界面的密码。
+- **`Validate SSL certificate`**：启用 SSL 证书验证。使用自签名证书时请保持禁用。
 
-## Examples
+## 自动发现
 
-### Signal monitoring card
+Teltonika 路由器会通过 DHCP 自动发现。
+
+## 传感器
+
+集成会为每个蜂窝调制解调器创建以下传感器：
+
+- **RSSI** - 信号强度（dBm）
+- **RSRP** - 参考信号功率（dBm）（LTE/5G）
+- **RSRQ** - 参考信号质量（dB）（LTE/5G）
+- **SINR** - 信号干扰比（dB）
+- **Temperature** - 调制解调器温度（°C）
+- **Operator** - 移动网络运营商名称
+- **Connection type** - 网络技术（2G/3G/4G/5G）
+
+信号传感器包含其他属性，例如频段和调制解调器状态。
+
+## 数据更新
+
+数据每 30 秒从路由器轮询一次。
+
+## 示例
+
+### 信号监控卡片
 
 ```yaml
 type: entities
@@ -98,26 +113,36 @@ entities:
     name: Connection Type
 ```
 
-## Known limitations
+## 已知限制
 
-- Only cellular modem monitoring is supported
-- No SMS sending or router configuration
-- Data usage statistics are not available
+- 仅支持蜂窝调制解调器监控
+- 不支持发送短信或路由器配置
+- 无法获取流量使用统计
 
-## Troubleshooting
+## 故障排除
 
-### Connection issues
+### 连接问题
 
-Verify the router is reachable on your network and the web interface is accessible. Check that you're using the correct IP address and credentials.
+请确认路由器在您的网络中可达，且网页界面可以访问。检查您使用的 IP 地址和凭据是否正确。
 
-### Sensors unavailable
+### 传感器不可用
 
-Ensure a SIM card is inserted and the modem has an active cellular connection. Check the modem status in the router's web interface under **Network > Mobile**.
+请确保已插入 SIM 卡，且调制解调器具有活动的蜂窝连接。在路由器网页界面的 **Network > Mobile** 下检查调制解调器状态。
 
-## Removing the integration
+## 移除集成
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

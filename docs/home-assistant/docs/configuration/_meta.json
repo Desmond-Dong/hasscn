@@ -32,20 +32,12 @@
     "link": "/docs/configuration/remote"
   },
   {
-    "label": "模板",
-    "link": "/docs/configuration/templating"
-  },
-  {
     "label": "事件",
     "link": "/docs/configuration/events"
   },
   {
     "label": "状态对象",
     "link": "/docs/configuration/state_object"
-  },
-  {
-    "label": "设备自定义",
-    "link": "/docs/configuration/customizing-devices"
   },
   {
     "label": "实体与域",

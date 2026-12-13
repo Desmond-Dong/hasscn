@@ -9,11 +9,8 @@ import { companionSidebar, homeAssistantSidebar } from './scripts/sidebar-config
 const llmsExcludedRoutes = new Set([
   '/403',
   '/404',
-  '/no-baidu',
   '/deprecated',
-  '/guide',
   '/BilibiliVideo',
-  '/TestVideo',
 ]);
 
 /** 生成 llms.txt：自定义头部 + 按导航分组的页面索引（排除指定路由） */
@@ -145,7 +142,7 @@ export default defineConfig({
     ],
     footer: {
       message:
-        'Copyright © 2025 Home Assistant 中文站（老王杂谈说） | <a href="https://beian.miit.gov.cn" target="_blank">浙ICP备2025160066号</a> | <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010902004199" target="_blank">浙公网安备33010902004199号</a>',
+        'Copyright © 2026 Home Assistant 中文站（老王杂谈说） | <a href="https://beian.miit.gov.cn" target="_blank">浙ICP备2025160066号</a> | <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010902004199" target="_blank">浙公网安备33010902004199号</a>',
     },
   },
 

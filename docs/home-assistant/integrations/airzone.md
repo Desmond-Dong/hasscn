@@ -1,17 +1,14 @@
 ---
 title: Airzone
-description: '此 integration 与 Airzone 暖通分区系统(https://www.airzone.es/en/) 的本地 API 进行交互。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2022.4
+ha_domain: airzone
+ha_integration_type: hub
 ha_category:
-  - Binary sensor
-  - Climate
-  - Select
-  - Sensor
-  - Switch
-  - Water heater
+  - Heat pumps & air conditioning
 ha_iot_class: Local Polling
 ha_config_flow: true
-ha_domain: airzone
+ha_codeowners:
+  - @Noltari
 ha_platforms:
   - binary_sensor
   - climate
@@ -20,111 +17,156 @@ ha_platforms:
   - sensor
   - switch
   - water_heater
-ha_codeowners:
-  - '@Noltari'
-ha_integration_type: hub
-ha_dhcp: true
+description: 在 Home Assistant 中集成 Airzone 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Airzone
 
-此 integration 与 [Airzone 暖通分区系统](https://www.airzone.es/en/) 的本地 API 进行交互。
+此集成与 [Airzone HVAC 分区系统](https://www.airzone.es/en/)的本地 API 进行交互。
 
-典型的 Airzone 设备每个暖通系统有一个*父区域*（主温控器），这是唯一可以更改暖通模式的区域。其余的是*子区域*，只能启用或禁用暖通并调整该特定区域的所需温度。
+典型的 Airzone 设备每个 HVAC 系统都有一个*父区域*（主温控器），这是唯一可以更改 HVAC 模式的区域。其余的是*子区域*，它们只能启用或禁用 HVAC，并调整该特定区域的目标温度。
 
-请注意，多个暖通系统可以连接到同一个 Airzone WebServer。在这种情况下，每个暖通系统将有一个*父区域*，每个暖通系统也可能有*子区域*。
+请注意，多个 HVAC 系统可以连接到同一个 Airzone WebServer。在这种情况下，每个 HVAC 系统都会有一个*父区域*，并且每个 HVAC 系统也可能有*子区域*。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Airzone hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-  description: "网络 IP 地址"
-Port:
-  description: "网络端口"
-ID:
-  description: "Airzone 系统 ID（仅当您的设备不支持系统 ID 0 时才需要）"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=airzone)
 
-## 二值传感器
+<details>
+<summary>手动配置步骤</summary>
 
-对于每个 Airzone 系统（暖通机器），将创建以下*二值传感器*：
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-| 条件           | 描述                        |
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=airzone) 按钮。
+
+- 搜索 **Airzone** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：网络 IP 地址
+- **`Port`**：网络端口
+- **`ID`**：Airzone 系统 ID（仅当您的设备不支持系统 ID 0 时才需要）
+
+## MQTT 更新
+
+Airzone 在兼容的 Airzone WebServer 上支持可选的 MQTT 更新。要启用它们，请将 Airzone WebServer 配置为连接到 MQTT 代理，并在 Home Assistant 中设置 [MQTT 集成](/home-assistant/integrations/mqtt/) 以使用相同的代理。
+
+要为现有的 Airzone 集成配置 MQTT 更新，请转到 **设置** > **设备与服务**，选择 **Airzone**，然后打开该集成的选项。输入在 Airzone WebServer 上配置的 **MQTT 主题前缀**。
+
+将 MQTT 主题前缀留空以禁用 MQTT 更新。即使启用了 MQTT，该集成也会继续轮询 Airzone HTTP API，因为 MQTT API 仅提供部分设备和属性的更新。
+
+## 二进制传感器
+
+对于每个 Airzone 系统（HVAC 设备），会创建以下*二进制传感器*：
+
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| problems            | 系统有错误或警告。     |
+| problems            | 系统有错误或警告。                 |
 
-对于每个 Airzone 区域（温控器），将创建以下*二值传感器*：
+对于 Airzone WebServer，会创建以下*二进制传感器*：
 
-| 条件           | 描述                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| air_demand          | 暖通正在运行。                   |
-| battery_low         | 温控器电池警告。        |
-| floor_demand        | 地暖正在运行。        |
-| problems            | 区域有错误或警告。       |
+| cloud_connected     | WebServer 已连接到 Airzone Cloud。诊断传感器。 |
 
-## 温控
+对于每个 Airzone 区域（温控器），会创建以下*二进制传感器*：
 
-对于每个 Airzone 区域（温控器），将创建一个*温控实体*。
-
-**暖通模式只能在*父区域*上更改。**
-
-*子区域*只能启用/禁用在相应*父区域*上选择的当前暖通模式。尝试在*子区域*上更改暖通模式将导致 Home Assistant 错误。
-
-## 选择器
-
-对于每个 Airzone 系统（暖通机器），将创建以下*选择器*：
-
-| 条件           | 描述                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| Q-Adapt             | 气流控制算法。         |
+| air_demand          | HVAC 正在运行。                    |
+| battery_low         | 温控器电池警告。                   |
+| cold_demand         | 制冷正在运行。                     |
+| floor_demand        | 地暖正在运行。                     |
+| heat_demand         | 制热正在运行。                     |
+| problems            | 区域有错误或警告。                 |
 
-对于每个 Airzone 区域（温控器），将创建以下*选择器*：
+## 气候
 
-| 条件           | 描述                        |
+对于每个 Airzone 区域（温控器），会创建一个*气候实体*。
+
+**HVAC 模式只能在*父区域*上更改。**
+
+*子区域*只能启用/禁用相应*父区域*上当前选定的 HVAC 模式。尝试在*子区域*上更改 HVAC 模式将导致 Home Assistant 错误。
+
+## 选择
+
+对于每个 Airzone 系统（HVAC 设备），会创建以下*选择*：
+
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| Cold Angle          | 制冷时的格栅角度。          |
-| Heat Angle          | 加热时的格栅角度。          |
-| Sleep               | 自动睡眠的分钟数。            |
+| Q-Adapt             | 气流控制算法。                     |
+
+对于每个 Airzone 区域（温控器），会创建以下*选择*：
+
+| 条件                | 描述                               |
+| :------------------ | :--------------------------------- |
+| Cold Angle          | 制冷时的格栅角度。                 |
+| Heat Angle          | 制热时的格栅角度。                 |
+| Heat Stage          | 区域使用的制热阶段：空气、辐射或组合。仅为支持多个阶段的区域创建。 |
+| Sleep               | 自动睡眠的分钟数。                 |
 
 ## 传感器
 
-对于 Airzone 生活热水，将创建以下*传感器*：
+对于 Airzone DHW，会创建以下*传感器*：
 
-| 条件           | 描述                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| temperature         | 当前生活热水温度。           |
+| temperature         | 当前 DHW 温度。                    |
 
-对于 Airzone WebServer，将创建以下*传感器*：
+对于 Airzone WebServer，会创建以下*传感器*：
 
-| 条件           | 描述                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| rssi                | WiFi 信号强度。                         |
+| interface           | 正在使用的网络接口：以太网或 Wi-Fi。诊断传感器。 |
+| rssi                | WiFi RSSI。                        |
 
-对于每个 Airzone 区域（温控器），将创建以下*传感器*：
+对于每个 Airzone 区域（温控器），会创建以下*传感器*：
 
-| 条件           | 描述                              |
+| 条件                | 描述                                     |
 | :------------------ | :--------------------------------------- |
-| battery             | 当前区域温控器电池。         |
-| humidity            | 当前区域相对湿度。          |
-| temperature         | 当前区域温度。                |
-| signal_strength     | 当前区域温控器信号强度。 |
+| battery             | 当前区域温控器电池。                     |
+| eco_adapt           | Eco-Adapt 模式：关闭、手动、A、A+ 或 A++。诊断传感器。 |
+| humidity            | 当前区域相对湿度。                       |
+| temperature         | 当前区域温度。                           |
+| signal_strength     | 当前区域温控器信号强度。                 |
 
 ## 开关
 
-对于每个 Airzone 区域（温控器），将创建一个*开关实体*。
+对于每个 Airzone 区域（温控器），会创建以下*开关实体*：
+
+| 条件                | 描述                                                         |
+| :------------------ | :----------------------------------------------------------- |
+| power               | 开启或关闭该区域。                                           |
+| anti_freeze         | 防冻保护。仅为支持该功能的区域创建。                         |
 
 ## 热水器
 
-如果支持，将为每个 Airzone 设备创建一个*热水器实体*。
+如果支持，每个 Airzone 设备都会创建一个*热水器实体*。
 
 ## 移除集成
 
-此集成遵循标准集成移除流程。无需额外步骤。
+此集成遵循标准的集成移除流程。无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

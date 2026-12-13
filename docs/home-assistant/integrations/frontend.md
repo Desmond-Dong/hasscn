@@ -1,32 +1,29 @@
 ---
 title: Home Assistant frontend
-description: '这提供了控制 Home Assistant 的官方前端。此集成默认启用，除非您从 "configuration.yaml" 文件中禁用或删除了 defaultconfig:(/home-assistant/integrations/defaultconfig/) 行。'
-ha_category:
-  - Other
 ha_release: 0.7
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/frontend'
 ha_domain: frontend
 ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/frontend
+description: 为 Home Assistant 提供官方前端。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Home Assistant frontend
 
-这提供了控制 Home Assistant 的官方前端。此集成默认启用，除非您从 "`configuration.yaml`" 文件中禁用或删除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何在 "`configuration.yaml`" 文件中手动启用此集成。
+**Frontend**（前端）集成 为控制 Home Assistant 提供官方前端。它默认处于启用状态，除非你已从 `configuration.yaml` 文件中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 这一行。如果是这种情况，可以通过在配置中添加以下内容来手动启用它：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 frontend:
 ```
 
 ```yaml
-  themes:
-    description: 允许您定义不同的主题。详情请参见下文。
+themes:
+    description: 允许你定义不同的主题。详情请参阅[定义主题](#defining-themes)。
     required: false
     type: map
     keys:
       "[identifier]":
-        description: 在前端使用的名称。
+        description: 在前端中使用的名称。
         required: true
         type: [list, map]
         keys:
@@ -35,23 +32,23 @@ frontend:
             required: true
             type: [list, string]
   extra_module_url:
-    description: "在 `latest` JavaScript 模式下要加载的额外 JavaScript 模块列表。"
+    description: "在 `latest` JavaScript 模式下加载的额外 JavaScript 模块列表。"
     required: false
     type: list
   extra_js_url_es5:
-    description: "在 `es5` JavaScript 模式下要加载的额外 JavaScript 代码列表。"
+    description: "在 `es5` JavaScript 模式下加载的额外 JavaScript 代码列表。"
     required: false
     type: list
   development_repo:
-    description: "允许您指向包含前端文件的目录，而不是从预构建的 PyPI 包中获取。适用于前端开发。更多信息，请参阅[前端开发](https://developers.home-assistant.io/docs/frontend/development)。"
+    description: "允许你指向一个包含前端文件的目录，而不是从预构建的 PyPI 包中获取。对前端开发很有用。更多信息请参阅[前端开发](https://contributors.home-assistant.io/frontend/development/)。"
     required: false
     type: string
   development_pr:
-    description: "允许您指向包含前端文件的特定前端[拉取请求](https://github.com/home-assistant/frontend/pulls)，而不是从预构建的 PyPI 包中获取。适用于前端开发。这需要设置 `github_token`。更多信息，请参阅[前端开发](https://developers.home-assistant.io/docs/frontend/development#test-an-existing-pr)。"
+    description: "允许你指向一个包含前端文件的特定前端[拉取请求（pull request）](https://github.com/home-assistant/frontend/pulls)，而不是从预构建的 PyPI 包中获取。对前端开发很有用。这需要设置 `github_token`。更多信息请参阅[前端开发](https://contributors.home-assistant.io/frontend/development/builds/#try-out-a-pull-request)。"
     required: false
     type: integer
   github_token:
-    description: "从特定拉取请求获取前端文件时使用的 GitHub 令牌。当设置 `development_pr` 时需要。更多信息，请参阅[创建 GitHub 令牌](https://developers.home-assistant.io/docs/frontend/development#creating-a-github-token)。"
+    description: "从特定拉取请求获取前端文件时使用的 GitHub 令牌。设置 `development_pr` 时必须提供。更多信息请参阅[创建 GitHub 令牌](https://contributors.home-assistant.io/frontend/development/builds/#create-a-github-token)。"
     required: false
     type: string
 ```
@@ -60,11 +57,11 @@ frontend:
 
 ### 主题格式
 
-前端集成允许您创建自定义主题来影响用户界面的外观和感觉。
-"`configuration.yaml`" 文件中的配置条目示例：
+前端集成允许你创建自定义主题来影响用户界面的外观和体验。
+`configuration.yaml` 文件中的配置条目示例：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 frontend:
   themes:
     happy:
@@ -75,20 +72,20 @@ frontend:
       accent-color: darkred
 ```
 
-上面的示例定义了两个名为 `happy` 和 `sad` 的主题。对于每个主题，您可以为 CSS 变量设置值。如果您想提供十六进制颜色值，请将它们用引号括起来，否则 YAML 会将它们视为注释（`primary-color: "#123456"`）。
+上面的示例定义了两个主题，分别名为 `happy` 和 `sad`。对于每个主题，你都可以为 CSS 变量设置值。如果你想提供十六进制颜色值，请用引号将其包裹起来，否则 YAML 会将其视为注释（`primary-color: "#123456"`）。
 
 ### 支持的主题变量
 
-#### 主色调和强调色
+#### 主色和强调色
 
-主色调和强调色是应用程序的主要颜色。
-它们可以通过 `primary-color` 和 `accent-color` 变量进行修改。
+主色和强调色是应用程序的主要颜色。
+可以使用 `primary-color` 和 `accent-color` 变量进行修改。
 
 #### 状态颜色
 
-每个实体都有自己的颜色，基于 `domain`、`device_class` 和 `state`，以便于识别。这些颜色用于[仪表板](/home-assistant/dashboards/)和[历史记录](/home-assistant/integrations/history/)。Home Assistant 具有适合大多数用例的默认颜色规则。
+每个实体（entity）都有基于 `domain`、`device_class` 和 `state` 的专属颜色，因此很容易识别。这些颜色用于[仪表盘](/home-assistant/dashboards/)和[历史记录](/home-assistant/integrations/history/)。Home Assistant 拥有适用于大多数用例的默认颜色规则。
 
-以下是支持颜色的域列表：`alarm_control_panel`、`alert`、`automation`、`binary_sensor`、`calendar`、`camera`、`climate`、`cover`、`device_tracker`、`fan`、`group`、`humidifier`、`input_boolean`、`light`、`lock`、`media_player`、`person`、`plant`、`remote`、`schedule`、`script`、`siren`、`sun`、`switch`、`timer`、`update` 和 `vacuum`。
+以下是支持颜色的域名（domain）列表：`alarm_control_panel`、`alert`、`automation`、`binary_sensor`、`calendar`、`camera`、`climate`、`cover`、`device_tracker`、`fan`、`group`、`humidifier`、`input_boolean`、`light`、`lock`、`media_player`、`person`、`plant`、`remote`、`schedule`、`script`、`siren`、`sun`、`switch`、`timer`、`update` 和 `vacuum`。
 
 颜色规则可以使用主题变量进行自定义：
 
@@ -97,10 +94,10 @@ frontend:
 3. `state-{domain}-(active|inactive)-color`
 4. `state-(active|inactive)-color`
 
-请注意，变量将按列出的顺序使用，因此如果有多个变量匹配您的实体，将使用第一个匹配的变量（即最具体的那个）。
+这些变量按列出的顺序进行求值，因此如果多个变量匹配你的实体，将使用第一个匹配项（最具体的一个）。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 frontend:
   themes:
     my_theme:
@@ -110,20 +107,63 @@ frontend:
 
 上面的示例为打开的车库门定义了红色，为非活动的媒体播放器定义了棕色。
 
-### 不支持的主题变量
+##### 为某个状态设置固定的时间线颜色
 
-尽管我们尽力保持功能正常，但其他主题变量的行为可能会在版本之间发生变化。有关主前端使用的变量部分列表，请参见 [color.globals.ts](https://github.com/home-assistant/frontend/blob/master/src/resources/theme/color/color.globals.ts)。
+不在上面列表中的域名（如 `sensor`）没有默认的状态颜色。在历史时间线中，自由文本状态（如文本传感器的状态）在首次出现时会从图表调色板中获取下一个颜色，因此下次访问时它可能会有不同的颜色。要保持颜色不变，请在你的主题中进行设置。
+
+1. 查找 Home Assistant 存储的状态：前往 [![Open **Settings** > **Tools** > **States** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_states.svg)](https://my.home-assistant.io/redirect/tools_states/) 并找到该实体。
+   - 使用此值，而不是时间线显示的翻译后的名称。
+2. 将状态转换为变量名：将其写成小写且不带重音符号，并将连续的空格或其他非字母数字字符替换为单个下划线。
+   - 例如，`Heating` 变为 `heating`，`Heating/Cooling` 变为 `heating_cooling`。
+3. 在你的主题中，添加一个 `state-{domain}-{state}-color` 变量。如果只想为具有特定设备类别的实体着色，请改用 `state-{domain}-{device_class}-{state}-color`。
+
+   ```yaml
+   # Example configuration.yaml entry
+   frontend:
+     themes:
+       my_theme:
+         state-sensor-heating-color: "#ff9800"
+         state-sensor-heating_cooling-color: "#9c27b0"
+   ```
+
+4. [重新加载你的主题](/home-assistant/actions/frontend.reload_themes/)，并确保该主题已[应用](#applying-themes)。
+   - 结果：历史时间线将以你设置的颜色显示该状态。
+
+### 面板、工具栏和表格背景
+
+以下变量默认未设置。如果你不设置它们，现有的背景将保持不变。
+
+| 变量 | 描述 |
+| -------- | ----------- |
+| `ha-panel-background` | 所有面板（如设置、历史记录、日志簿、能源、地图和个人资料）背后区域的背景。接受任何 CSS `background` 值（颜色、渐变、图像，包括 `fixed`）。仪表盘不受影响，它们继续使用 `lovelace-background`。 |
+| `ha-panel-toolbar-background` | 固定搜索栏（集成、已安装的应用）以及自动化和脚本追踪中标签栏的背景。 |
+| `ha-data-table-background` | 数据表格的背景，包括分组表格的组标题。 |
+
+```yaml
+frontend:
+  themes:
+    my_theme:
+      ha-panel-background: "linear-gradient(135deg, #1e3c72, #2a5298) fixed"
+      ha-panel-toolbar-background: "rgba(0, 0, 0, 0.3)"
+      ha-data-table-background: "transparent"
+```
+
+卡片、菜单和表单字段等表面保持它们自己的颜色。要让卡片透出面板背景，还需将 `ha-card-background` 设置为半透明的值。
+
+### 不受支持的主题变量
+
+尽管我们尽力保持一切正常工作，但其他主题变量的行为可能会在不同版本之间发生变化。有关主前端使用的变量的部分列表，请参阅 [color.globals.ts](https://github.com/home-assistant/frontend/blob/master/src/resources/theme/color/color.globals.ts)。
 
 ### 深色模式支持
 
-也可以创建基于默认深色模式主题的主题。新主题还可以同时支持浅色和深色模式，并允许用户在用户资料页面上切换：
+你还可以创建基于默认深色模式主题的主题。新主题也可以同时支持浅色和深色模式，并允许你在用户个人资料页面中切换它们：
 
-[![Open **User profile** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile.svg)](https://my.home-assistant.io/redirect/profile/)
+[![Open **your profile** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile.svg)](https://my.home-assistant.io/redirect/profile/)
 
-扩展示例以显示模式定义。
+下面是一个展示模式定义的扩展示例：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 frontend:
   themes:
     happy:
@@ -139,68 +179,55 @@ frontend:
       modes:
         light:
           secondary-text-color: olive
-        dark:  
+        dark:
           secondary-text-color: slategray
 ```
 
-主题 `happy`：与前面的示例相同。这种传统格式仍然受支持，将像以前一样工作，并自动使用默认浅色主题作为基础。
+主题 `happy`：与前面的示例相同。这种旧版格式仍然受支持，并自动使用默认浅色主题作为基础。
 
-主题 `sad`：通过使用新的 `modes` 键加上子键 `dark`，此主题现在将基于默认深色主题。最终的主题规则分三步确定：首先，应用默认深色主题 CSS 变量，然后应用主题顶层的与模式无关的 CSS 变量（此示例中的 `primary-color: steelblue`），最后将特定模式的 CSS 变量叠加在上面（`secondary-text-color: slategray`）。
+主题 `sad`：通过使用新的 `modes` 键以及子键 `dark`，此主题现在将基于默认深色主题。最终的主题规则分三步确定：首先应用默认深色主题的 CSS 变量，然后应用主题顶层中与模式无关的 CSS 变量（在此示例中为 `primary-color: steelblue`），最后将特定于模式的 CSS 变量叠加在上面（`secondary-text-color: slategray`）。
 
-注意：由于此示例主题只定义了 `dark` 模式，该模式将自动使用。
+注意：由于此示例主题只定义了 `dark` 模式，因此将自动使用该模式。
 
-主题 `day_and_night`：此主题同时具有 `light` 和 `dark` 模式部分。这告诉前端允许用户从用户资料中选择要使用的模式（默认选择基于系统设置）。无论选择如何，主色调都将设置为珊瑚色，但根据所选模式，将使用默认浅色或深色主题作为渲染基础，次要文本颜色将分别为橄榄色或石板灰色。
+主题 `day_and_night`：此主题同时具有 `light` 和 `dark` 模式部分。这告诉前端允许用户从用户个人资料中选择使用哪种模式（默认选择基于系统设置）。无论选择如何，主色都将设置为珊瑚色，但根据所选模式，将使用默认浅色或深色主题作为渲染基础，此外辅助文本颜色将是橄榄色或石板灰。
 
 ### 主题配置拆分
 
-与所有配置一样，您可以：
+与所有配置一样，你可以：
 
-- 直接在您的 "`configuration.yaml`" 文件中指定主题。
+- 直接在 `configuration.yaml` 文件中指定主题。
 - 将它们放入单独的文件（例如 `themes.yaml`）并在配置中包含该文件（`themes: !include themes.yaml`）。
 - 创建一个专用文件夹（例如 `my_themes`）并包含该文件夹中的所有文件（`themes: !include_dir_merge_named my_themes`）。
 
-有关将配置拆分为多个文件的更多详细信息，请参阅[此页面](/home-assistant/docs/configuration/splitting_configuration/)。
+更多详情，请参阅[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)。
 
-查看我们的[社区论坛](https://community.home-assistant.io/c/29)以找到可使用的主题。
+请访问我们的[社区论坛](https://community.home-assistant.io/c/29)查找可用的主题。
 
-## 设置主题
+## 应用主题
 
-有两个与主题相关的动作：
+当你的 `configuration.yaml` 文件中启用了主题后，你可以通过两种方式应用它们。
 
-- `frontend.reload_themes`：从您的 "`configuration.yaml`" 文件重新加载主题配置。
-- `frontend.set_theme`：设置后端首选的主题名称。
-
-### 动作：设置主题
-
-`frontend.set_theme` 动作允许您设置前端使用的主题。
-
-| 数据属性 | 描述                                                                                         |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| `name`         | 默认使用的主题名称。设置 `default` 以使用默认 _Home Assistant_ 主题。如果省略，将保留之前的设置。 |
-| `name_dark`    | 深色模式下默认使用的主题名称。设置 `default` 以使用默认 _Home Assistant_ 主题，或 `none` 以删除深色模式覆盖。如果省略，将保留之前的设置。 |
-
-如果从未设置过深色模式，或通过将 `name_dark` 设置为 `none` 已删除，则浅色模式主题也将用于深色模式。
-
-主题设置将被保存并在 Home Assistant 重启时恢复。
-
-### 手动选择主题
-
-当在 "`configuration.yaml`" 文件中启用主题时，用户资料页面中将显示一个新选项（通过单击侧边栏底部的用户账户首字母访问）。然后您可以从下拉列表中选择任何已安装的主题，它将立即应用。
-这将覆盖上述动作设置的主题设置，并保存到您的用户资料中，因此它适用于该用户的所有设备。
+第一种是按用户应用。主题选择器会出现在 [![Open **User profile** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile.svg)](https://my.home-assistant.io/redirect/profile/) 页面上，你可以通过选择侧边栏底部的名字来访问该页面。从下拉列表中选择任何已安装的主题，它会立即被应用。此选择会保存到你的用户个人资料中，因此会应用于你的所有设备。它还会覆盖通过以下动作设置的主题。
 
 <p class='img'>
-  <img src='/home-assistant/images/frontend/user-theme.png' />
+  <img src='/home-assistant/images/frontend/user-theme.png' alt='Screenshot showing the theme selector on the user profile page' />
   设置主题
 </p>
 
+第二种是全系统应用，使用动作。 [设置主题](/home-assistant/actions/frontend.set_theme/)动作为所有人设置默认的浅色和深色主题，例如在白天自动切换为较亮的外观，在夜间切换为较暗的外观。[重新加载主题](/home-assistant/actions/frontend.reload_themes/)动作在你于 YAML 中编辑主题定义后重新加载它们。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
 ## 加载额外的 JavaScript
 
-从版本 0.95 开始，您可以加载额外的自定义 JavaScript。
+你可以加载额外的自定义 JavaScript。
 
 示例：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 frontend:
   extra_module_url:
     - /local/my_module.js
@@ -208,16 +235,16 @@ frontend:
     - /local/my_es5.js
 ```
 
-模块将在支持它的设备上使用 `import({{ extra_module }})` 加载（`latest` 模式）。
-对于其他设备（`es5` 模式），您可以使用 `extra_js_url_es5`，这将使用 `<script defer src='{{ extra_module }}'></script>` 加载。
+在支持它的设备上（`latest` 模式），模块将通过 `import('{{ extra_module_url }}')` 加载。
+对于其他设备（`es5` 模式），你可以使用 `extra_js_url_es5`，它将通过 `<script defer src='{{ extra_js_url_es5 }}'></script>` 加载。
 
-ES5 和模块版本永远不会同时加载，根据设备是否支持 `import`，将加载模块或 ES5 版本。
+ES5 版本和模块版本绝不会同时加载。根据设备是否支持 `import`，要么加载模块版本，要么加载 ES5 版本。
 
 ### 手动选择语言
 
-浏览器语言会自动检测。要使用不同的语言，请转到用户资料页面（通过单击侧边栏底部的用户账户首字母访问）并选择一种。它将立即应用。
+浏览器语言会被自动检测。要使用其他语言，请前往 [![Open **User profile** > **Localization** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_localization.svg)](https://my.home-assistant.io/redirect/profile_localization/) 并选择一种。它会立即被应用。
 
 <p class='img'>
-  <img src='/home-assistant/images/frontend/user-language.png' />
+  <img src='/home-assistant/images/frontend/user-language.png' alt='Screenshot showing the language selector on the user profile page' />
   选择语言
 </p>

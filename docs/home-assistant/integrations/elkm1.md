@@ -1,64 +1,78 @@
 ---
 title: Elk-M1 Control
-description: 'Elk-M1 Control 集成让您将 Elk-M1 Gold 和 EZ8 报警面板连接到 Home Assistant。这些先进的家庭安防和自动化控制器提供强大的报警控制面板功能，以及广泛的自动化功能，帮助您管理和保护您的家。 本页属于 Home Assistant 中文文档。'
 ha_release: 0.81
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Climate
-  - Hub
-  - Light
-  - Scene
-  - Sensor
-  - Switch
-ha_iot_class: Local Push
 ha_domain: elkm1
-ha_dhcp: true
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_integration_type: hub
+ha_category:
+  - Alarm systems
+  - Smart home hubs
+ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - '@gwww'
-  - '@bdraco'
+  - @gwww
+  - @bdraco
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
   - climate
   - light
+  - number
   - scene
   - sensor
   - switch
-ha_integration_type: hub
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
+  - time
+description: 设置 Elk-M1 控制器以实现家庭安防和自动化的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Elk-M1 Control
 
-**Elk-M1 Control** 集成让您将 Elk-M1 Gold 和 EZ8 报警面板连接到 Home Assistant。这些先进的家庭安防和自动化控制器提供强大的报警控制面板功能，以及广泛的自动化功能，帮助您管理和保护您的家。
+**Elk-M1 Control** 集成 可让你将 Elk-M1 Gold 和 EZ8 报警面板连接到 Home Assistant。这些先进的家居安防和自动化控制器提供强大的警报控制面板功能，以及广泛的自动化功能，帮助你管理和保护你的家。
 
 Elk-M1 控制器由 [Elk Products](https://www.elkproducts.com) 制造。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Elk-M1 Control hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elkm1)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elkm1) 按钮。
+
+- 搜索 **Elk-M1 Control** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 支持的功能
 
 Home Assistant 目前支持以下设备类型：
 
-- **报警控制面板** - Elk-M1 区域（也称为分区）表示为 `alarm_control_panel` 实体
-- **二进制传感器** - 具有 4 种状态（非模拟区域）的 Elk-M1 区域表示为 `binary_sensor` 实体。`Normal` 状态为 `off`，任何其他状态为 `on`
-- **气候** - Elk-M1 恒温器表示为 `climate` 实体
+- **警报控制面板** - Elk-M1 区域（也称为分区）表示为 `alarm_control_panel` 实体
+- **二进制传感器** - 具有 4 种状态（非模拟防区）的 Elk-M1 防区表示为 `binary_sensor` 实体。`Normal` 状态为 `off`，任何其他状态为 `on`
+- **气候** - Elk-M1 温控器表示为 `climate` 实体
 - **灯光** - Elk-M1 灯光（X10、Insteon、UPB）表示为 `light` 实体
+- **数值** - Elk-M1 数值和持续时间设置表示为 `number` 实体
 - **场景** - Elk-M1 任务表示为 `scene` 实体
-- **传感器** - Elk-M1 计数器、键盘、面板状态、设置和区域表示为 `sensor` 实体
+- **传感器** - Elk-M1 计数器、键盘、面板状态、设置和防区表示为 `sensor` 实体
 - **开关** - Elk-M1 输出表示为 `switch` 实体
+- **时间** - Elk-M1 时间设置表示为 `time` 实体
 
-实现遵循 Elk Products ElkM1 "ASCII Protocol & Interface Specification, Revision 1.84" 文档。该文档可以在互联网上找到。
+该实现遵循 Elk Products ElkM1 “ASCII Protocol & Interface Specification, Revision 1.84” 文档。该文档可在互联网上找到。
 
 ## 前提条件
 
-在设置 Elk-M1 集成之前，请确保您的系统满足以下要求：
+在设置 Elk-M1 集成之前，请确保你的系统满足以下要求：
 
 ### ElkM1 版本
 
@@ -67,128 +81,145 @@ ElkM1 应运行：
 - 版本 4.6.8，或
 - 版本 5.2.0 或更高
 
-强制离家布防和留守布防在 5.3.0 或更高版本中可用。
+强制外出布防和留守布防在 5.3.0 或更高版本中可用。
 
-许多功能在较低版本的 ElkM1 上也能工作。有关详细信息，请查看"ElkM1 RS232 Protocol"手册。
+许多功能可在较低版本的 ElkM1 上运行。有关详细信息，请参阅 “ElkM1 RS232 Protocol” 手册。
 
 ### ELK-M1XEP 版本
 
-ELK-M1XEP 是 ElkM1 的以太网控制板。如果以安全模式连接集成，ELK-M1XEP 的版本决定支持哪种安全协议。
+ELK-M1XEP 是 ElkM1 的以太网控制器板。如果以安全模式连接集成，ELK-M1XEP 的版本决定支持哪种安全协议。
 
 - ELK-M1XEP 版本低于 2.0.46 支持 TLS 1.0（在 UI 中使用 `secure`）
 - ELK-M1XEP 版本 2.0.46 及以上支持 TLS 1.2（在 UI 中使用 `TLS 1.2`）
 
 :::note
 ELK-M1XEP 不支持 TLS 协议版本的自动协商。连接时必须指定正确的 TLS 版本。
-
 :::
+
 ## ElkM1 配置和设置
 
 ### 必需的全局设置
 
-为了获得最佳功能，请在您的 ElkM1 面板上配置以下全局设置：
+为获得最佳功能，请在 ElkM1 面板上配置以下全局设置：
 
 #### 全局设置 35 - 传输事件日志
 
-ElkM1 集成跟踪最后一个布防或撤防面板用户的用户编号和名称。`alarm_control_panel` 实体的 `changed_by` 和 `changed_by_id` 属性保存此信息。
+ElkM1 集成会跟踪最后一个布防或撤防面板的用户的编号和名称。`alarm_control_panel` 实体的 `changed_by` 和 `changed_by_id` 属性保存此信息。
 
 :::important
-必须启用全局设置 35"传输事件日志"才能使此功能正常工作。
-
+必须启用全局设置 35“传输事件日志”，此功能才能正常工作。
 :::
+
 :::note
-如果没有启用全局设置 35，在单区域系统中，`changed_by` 和 `changed_by_id` 仅在用户在物理键盘上输入有效代码时更新。
-
+在未启用全局设置 35 的情况下，在单区域系统中，`changed_by` 和 `changed_by_id` 仅在用户在物理键盘上输入有效代码时才会更新。
 :::
-#### 全局设置 36-40 - 特定功能设置
 
-根据您要使用的功能启用这些设置：
+#### 全局设置 36-40 - 功能特定设置
 
-| 设置 | 选项名称                      | 描述                                                                                                                                                                                                                        |
+根据要使用的功能启用这些设置：
+
+| 设置 | 选项名称                      | 说明                                                                                                                                                                                                                        |
 | ------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 36      | 传输区域变化            | 如果使用区域则启用。允许 Home Assistant 跟踪区域状态变化。                                                                                                                                                |
-| 37      | 传输输出变化          | 如果使用输出则启用。允许 Home Assistant 跟踪输出状态变化。                                                                                                                                            |
-| 38      | 传输自动化任务变化 | 如果使用 ElkM1 任务则启用。允许 Home Assistant 跟踪任务状态变化。                                                                                                                                          |
-| 39      | 传输灯光变化           | 如果使用 ElkM1 灯光则启用。允许 Home Assistant 跟踪灯光状态变化。                                                                                                                                        |
-| 40      | 传输键盘变化          | 启用以跟踪键盘变化和报警状态。按键事件和跟踪布防/撤防/报警状态需要此设置。 |
+| 36      | 传输防区更改            | 如果使用防区则启用。允许 Home Assistant 跟踪防区状态变化。                                                                                                                                                |
+| 37      | 传输输出更改          | 如果使用输出则启用。允许 Home Assistant 跟踪输出状态变化。                                                                                                                                            |
+| 38      | 传输自动化任务更改 | 如果使用 ElkM1 任务则启用。允许 Home Assistant 跟踪任务状态变化。                                                                                                                                          |
+| 39      | 传输灯光更改           | 如果使用 ElkM1 灯光则启用。允许 Home Assistant 跟踪灯光状态变化。                                                                                                                                        |
+| 40      | 传输键盘更改          | 启用以跟踪键盘变化和警报状态。键盘按键事件以及跟踪布防/撤防/警报状态所必需。 |
 
 ## 系统故障状态
 
-ElkM1 能够报告一般系统故障状态。这通过 Home Assistant 中面板传感器（通常命名为 `sensor.elkm1`）的 `system_trouble_status` 属性报告。
+ElkM1 可以报告一般系统故障状态。这通过 Home Assistant 中面板传感器（通常命名为 `sensor.elkm1`）的 `system_trouble_status` 属性报告。
 
-`system_trouble_status` 属性的格式是活动故障的逗号分隔列表。列表中只有活动的故障状态。
-如果故障是针对某个区域的，则 `zone <number>` 会附加到故障名称后面。
+`system_trouble_status` 属性的格式为以逗号分隔的活动故障列表。列表中仅包含活动故障状态。如果故障针对某个防区，则会在故障名称后附加 `zone <number>`。
 
-例如，如果区域 42 无线传感器与面板失去通信，则 `system_trouble_status` 将是"Lost Transmitter zone 42"。如果另外还有交流电故障，则 `system_trouble_status` 将是字符串"AC Fail, Lost Transmitter zone 42"。
+例如，如果 42 号防区的无线传感器与面板失去通信，则 `system_trouble_status` 为 “Lost Transmitter zone 42”。如果此外还发生了交流电源故障，则 `system_trouble_status` 为字符串 “AC Fail, Lost Transmitter zone 42”。
 
-故障状态的完整列表如下：
+完整的故障状态列表如下：
 
-- AC Fail
-- Box Tamper（区域是状态的一部分）
-- Fail To Communicate
-- EEProm Memory Error
-- Low Battery Control
-- Transmitter Low Battery（区域是状态的一部分）
-- Over Current
-- Telephone Fault
-- Output 2
-- Missing Keypad
-- Zone Expander
-- Output Expander
-- ELKRP Remote Access
-- Common Area Not Armed
-- Flash Memory Error
-- Security Alert（区域是状态的一部分）
-- Serial Port Expander
-- Lost Transmitter（区域是状态的一部分）
+- 交流电源故障（AC Fail）
+- 箱体防拆（Box Tamper）（防区属于状态的一部分）
+- 通信失败（Fail To Communicate）
+- EEProm 内存错误（EEProm Memory Error）
+- 低电量控制（Low Battery Control）
+- 发射器电池电量低（Transmitter Low Battery）（防区属于状态的一部分）
+- 过流（Over Current）
+- 电话故障（Telephone Fault）
+- 输出 2（Output 2）
+- 键盘缺失（Missing Keypad）
+- 防区扩展器（Zone Expander）
+- 输出扩展器（Output Expander）
+- ELKRP 远程访问（ELKRP Remote Access）
+- 公共区域未布防（Common Area Not Armed）
+- 闪存错误（Flash Memory Error）
+- 安全警报（Security Alert）（防区属于状态的一部分）
+- 串口扩展器（Serial Port Expander）
+- 发射器丢失（Lost Transmitter）（防区属于状态的一部分）
 - GE Smoke CleanMe
-- Ethernet
-- Display Message In Keypad Line 1
-- Display Message In Keypad Line 2
-- Fire（区域是状态的一部分）
+- 以太网（Ethernet）
+- 键盘第 1 行显示消息（Display Message In Keypad Line 1）
+- 键盘第 2 行显示消息（Display Message In Keypad Line 2）
+- 火灾（Fire）（防区属于状态的一部分）
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Elk-M1 Control hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elkm1)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elkm1) 按钮。
+
+- 搜索 **Elk-M1 Control** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 手动配置
 
-或者，您可以通过 "`configuration.yaml`" 文件为高级设置配置集成。
+或者，对于高级设置，你可以通过 `configuration.yaml` 文件配置集成。
 
-两种配置方法都支持**自动配置**，它会自动发现并仅添加在您的 ElkM1 面板上配置了"名称"的元素。例如，如果面板上的计数器 #11 配置了名称"Test counter"，它将出现在 Home Assistant 中。没有名称的元素不会出现，除非禁用自动配置。
+两种配置方法都支持**自动配置**，它会自动发现并仅添加在 ElkM1 面板上配置了“名称”的元素。例如，如果面板上的 11 号计数器配置了名称“Test counter”，它将出现在 Home Assistant 中。除非禁用自动配置，否则没有名称的元素不会出现。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 elkm1:
   - host: elk://IP_ADDRESS_1
   ...
   - host: elk://IP_ADDRESS_2
-    prefix: gh  # 用于客房控制器
+    prefix: gh  # for guest house controller
 ```
 
 ```yaml
 host:
-  description: Elk 的连接字符串，格式为 `<method>://<address>[:port]`。`<method>` 是 `elk` 用于非安全连接，`elks` 用于安全 TLS 1.0 连接，`elksv1_2` 用于安全 TLS 1.2 连接，`serial` 用于串口连接。`<address>` 是 IP 地址或域名，或对于 `serial` 是 Elk 连接的串口。可选的 `<port>` 是要连接到 Elk 的端口，默认为 `elk` 使用 2101，`elks` 和 `elksv1_2` 使用 2601。对于 `serial` 方法，_address_ 是 tty 的路径，例如 _/dev/ttyS1_，`[:baud]` 是连接的波特率（Elk 系统默认为 115200 波特，但这可以在 Elk 系统配置期间更改）。有关选择适当安全版本的信息，请参阅上面的 ELK-M1XEP 部分。您可以有多个 host 部分来连接多个控制器。
+  description: 用于连接 Elk 的连接字符串，格式为 `<method>://<address>[:port]`。`<method>` 中，`elk` 用于非安全连接，`elks` 用于安全 TLS 1.0 连接，`elksv1_2` 用于安全 TLS 1.2 连接，`serial` 用于串口连接。`<address>` 是 IP 地址或域名，或者对于 `serial`，是 Elk 所连接的串口。可选的 `<port>` 是要在 Elk 上连接的端口，`elk` 默认 2101，`elks` 和 `elksv1_2` 默认 2601。对于 `serial` 方法，_address_ 是 tty 路径，例如 _/dev/ttyS1_，而 `[:baud]` 是连接所用的波特率（Elk 系统默认 115200 波特，但可在 Elk 系统配置期间更改）。有关选择适当安全版本的信息，请参阅上面的 ELK-M1XEP 部分。你可以有多个 host 部分来连接多个控制器。
   required: true
   type: string
 username:
-  description: 登录 Elk 的用户名。如果使用安全连接方法则需要。
+  description: 用于登录 Elk 的用户名。使用安全连接方法时必需。
   required: false
   type: string
 password:
-  description: 登录 Elk 的密码。如果使用安全连接方法则需要。
+  description: 用于登录 Elk 的密码。使用安全连接方法时必需。
   required: false
   type: string
 prefix:
-  description: 用于此控制器创建的所有设备的前缀（如果有）。最多一个 host 可以省略前缀，所有其他必须在 Home Assistant 实例中具有唯一的前缀。
+  description: 用于为此控制器创建的所有设备的可选前缀。最多一个 host 可以省略前缀，所有其他 host 在 Home Assistant 实例中必须具有唯一前缀。
   require: false
   type: string
 auto_configure:
-  description: 自动配置 `area`、`counter`、`keypad`、`output`、`setting`、`task`、`thermostat`、`plc` 和 `zone`，仅添加 ElkM1 在初始同步时报告的元素。
+  description: 通过仅添加 ElkM1 在初始同步时报告的元素，自动配置 `area`、`counter`、`keypad`、`output`、`setting`、`task`、`thermostat`、`plc` 和 `zone`。
   required: false
   type: boolean
-  default: False
+  default: false
 area:
   description: 要包含在 Home Assistant 中的 Elk 区域。
   required: false
@@ -201,15 +232,15 @@ area:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 counter:
   description: 要包含在 Home Assistant 中的 Elk 计数器。
   required: false
@@ -222,15 +253,15 @@ counter:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 keypad:
   description: 要包含在 Home Assistant 中的 Elk 键盘。
   required: false
@@ -243,15 +274,15 @@ keypad:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 output:
   description: 要包含在 Home Assistant 中的 Elk 输出。
   required: false
@@ -264,15 +295,15 @@ output:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 setting:
   description: 要包含在 Home Assistant 中的 Elk 设置。
   required: false
@@ -285,15 +316,15 @@ setting:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 task:
   description: 要包含在 Home Assistant 中的 Elk 任务。
   required: false
@@ -306,17 +337,17 @@ task:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 thermostat:
-  description: 要包含在 Home Assistant 中的 Elk 恒温器。
+  description: 要包含在 Home Assistant 中的 Elk 温控器。
   required: false
   default: 全部包含。
   type: map
@@ -327,15 +358,15 @@ thermostat:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 plc:
   description: 要包含在 Home Assistant 中的 Elk PLC 灯光。
   required: false
@@ -348,17 +379,17 @@ plc:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 zone:
-  description: 要包含在 Home Assistant 中的 Elk 区域。
+  description: 要包含在 Home Assistant 中的 Elk 防区。
   required: false
   default: 全部包含。
   type: map
@@ -369,18 +400,18 @@ zone:
       required: false
       default: true
     include:
-      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要包含的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是正整数或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
       default: 全部包含。
     exclude:
-      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 房屋代码。有关范围示例，请参阅下面的配置。
+      description: 要排除的列表，格式为 `<value>` 或 `<value>-<value>`，其中 `<value>` 是数字或 X10 housecode。有关范围示例，请参阅下面的配置。
       type: list
       required: false
-      default: 无排除。
+      default: 不排除任何内容。
 ```
 
-上述配置示例：
+上述配置的示例：
 
 ```yaml
 elkm1:
@@ -406,13 +437,13 @@ elkm1:
   auto_configure: true
 ```
 
-在 /dev/ttyUSB0 上以 115200 波特率的串口实例示例：
+在 /dev/ttyUSB0 上以 115200 波特率连接的串口实例示例：
 
 ```yaml
 elkm1:
   - host: serial:///dev/ttyUSB0:115200
-    # Elk 不知道哪些区域/区域等未使用，所以它可能生成
-    # 许多不需要的 Home Assistant 实体。在排除它们时要大方：
+    # Elk doesn't know which areas/zones/etc are unused, so it can generate
+    # many unwanted Home Assistant Entities.  Be liberal in excluding them:
     area:
       exclude: [2-8]
     zone:
@@ -435,120 +466,23 @@ elkm1:
 
 ## 事件
 
-ElkM1 集成支持以下事件：`elkm1.keypad_key_pressed`。
-每当在 ElkM1 键盘上按下按键时，就会生成该事件。
-`event_data` 包含以下内容：
+ElkM1 集成支持以下事件：`elkm1.keypad_key_pressed`。每当在 ElkM1 键盘上按下按键时，都会生成该事件。`event_data` 包含以下内容：
 
 - `keypad_id`：报告按键的键盘编号。
 - `key_name`：按下的按键名称。
 - `key`：按下的按键编号。
 
-## 动作
+## 动作列表
 
-ElkM1 集成除了报警控制面板、气候、灯光、场景、传感器和开关的标准 Home Assistant 动作外，还提供额外的动作。
-
-### 报警动作
-
-#### 布防模式
-
-- `elkm1.alarm_arm_home_instant` - 以"即时留守"模式布防区域
-- `elkm1.alarm_arm_night_instant` - 以"即时夜间"模式布防区域
-- `elkm1.alarm_arm_vacation` - 以"度假"模式布防区域
-
-| 数据属性 | 可选 | 描述                                   |
-| -------------- | -------- | --------------------------------------------- |
-| `entity_id`    | 是      | 要布防的 ElkM1 区域                            |
-| `code`         | 否       | 布防系统的报警代码（4 或 6 位） |
-
-#### 区域管理
-
-- `elkm1.alarm_bypass` - 旁路与指定报警面板关联的所有区域
-- `elkm1.alarm_clear_bypass` - 清除与指定报警面板关联的所有区域的旁路
-
-| 数据属性 | 可选 | 描述                                           |
-| -------------- | -------- | ----------------------------------------------------- |
-| `entity_id`    | 是      | 要旁路或清除旁路的 ElkM1 区域                 |
-| `code`         | 否       | 旁路报警面板的报警代码（4 或 6 位） |
-
-#### 显示消息
-
-- `elkm1.alarm_display_message` - 在区域的键盘上显示文本
-
-| 数据属性 | 可选 | 描述                                                                      |
-| -------------- | -------- | -------------------------------------------------------------------------------- |
-| `entity_id`    | 是      | 显示消息的 ElkM1 区域                                         |
-| `clear`        | 是      | 0=清除消息，1=用 * 键清除消息，2=显示直到超时；默认 2 |
-| `beep`         | 是      | 0=无蜂鸣，1=蜂鸣；默认 0                                                    |
-| `timeout`      | 是      | 显示消息的时间，0=永远，最大 65535，默认 0                        |
-| `line1`        | 是      | 最多 16 个字符的文本（如果太长则截断）。默认为空白              |
-| `line2`        | 是      | 最多 16 个字符的文本（如果太长则截断）。默认为空白              |
-
-### 传感器动作
-
-#### 计数器管理
-
-- `elkm1.sensor_counter_refresh` - 刷新计数器的值
-- `elkm1.sensor_counter_set` - 将计数器设置为特定值
-
-:::note
-面板在某些条件下不会自动发送计数器值更新。使用刷新动作检索当前计数器值。
-
-:::
-| 数据属性 | 必需 | 描述                                 |
-| -------------- | -------- | ------------------------------------------- |
-| `entity_id`    | 否       | 要刷新或设置的 ElkM1 计数器             |
-| `value`        | 是（用于 `sensor_counter_set`） | 将计数器设置为的值（0-65536） |
-
-#### 区域管理
-
-- `elkm1.sensor_zone_bypass` - 旁路一个区域
-- `elkm1.sensor_zone_trigger` - 虚拟触发一个区域
-
-| 数据属性 | 必需 | 描述                                     |
-| -------------- | -------- | ----------------------------------------------- |
-| `entity_id`    | 否       | 要旁路或触发的 ElkM1 区域                |
-| `code`         | 是（仅用于旁路） | 报警代码（4 或 6 位）                |
-
-:::note
-ElkM1 提供的唯一清除区域旁路的机制是清除给定报警面板（区域）中所有已旁路的区域。
-
-:::
-:::note
-`sensor_zone_trigger` 动作在区域上创建虚拟瞬时开路条件，就像 EOL 硬连线回路被物理打开一样。
-
-:::
-### 系统动作
-
-#### 时间同步
-
-- `elkm1.set_time` - 将面板上的时间设置为与 Home Assistant 当前时间匹配
-
-| 数据属性 | 可选 | 描述                                               |
-| -------------- | -------- | --------------------------------------------------------- |
-| `prefix`       | 是      | 配置多个面板时用于标识面板的前缀 |
-
-#### 语音播报
-
-- `elkm1.speak_phrase` - 播报预定义短语
-- `elkm1.speak_word` - 播报预定义单词
-
-:::note
-可用短语和单词的列表在 ElkM1 ASCII 协议文档中定义。
-
-:::
-| 数据属性 | 可选 | 描述                                               |
-| -------------- | -------- | --------------------------------------------------------- |
-| `phrase`       | 否*      | 要播报的短语。*仅 `speak_phrase` 必需       |
-| `word`         | 否*      | 要播报的单词。*仅 `speak_word` 必需           |
-| `prefix`       | 是      | 配置多个面板时用于标识面板的前缀 |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 调试
 
-如果您遇到 ElkM1 集成问题，调试日志可以帮助识别问题。有关启用调试日志的详细说明，请参阅[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
+如果你遇到 ElkM1 集成问题，调试日志可帮助识别问题。有关启用调试日志的详细说明，请参阅[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
 
-或者，您可以在 "`configuration.yaml`" 文件中手动启用调试日志：
+或者，你可以在 `configuration.yaml` 文件中手动启用调试日志：
 
-1. 将以下内容添加到您的 "`configuration.yaml`" 文件：
+1. 将以下内容添加到你的 `configuration.yaml` 文件中：
 
    ```yaml
    logger:
@@ -558,14 +492,24 @@ ElkM1 提供的唯一清除区域旁路的机制是清除给定报警面板（�
    ```
 
 2. 重启 Home Assistant。
-3. 检查 Home Assistant `config` 目录中 `homeassistant.log` 文件中的调试日志。
+3. 在 Home Assistant `config` 目录中的 `homeassistant.log` 文件里检查调试日志。
 
 ## 移除集成
 
-此集成遵循标准集成移除流程。不需要额外步骤。
+此集成遵循标准的集成移除流程。无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

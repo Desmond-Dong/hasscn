@@ -1,20 +1,21 @@
 ---
-title: Set up Hass.io on top of a virtual machine
-description: A how-to about using Hass.io on x86_64 hardware in a virtualized way.
+title: 在虚拟机上安装 Hass.io
+description: 关于在 x86_64 硬件上以虚拟化方式使用 Hass.io 的操作指南。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Set up Hass.io on top of a virtual machine
 
-The 图像 for the 树莓派 family and the Intel NUC are an easy way to get started with [Hass.io](/home-assistant/getting-started). For a test or if you have a system which is already hosting virtual machines then the [**Hass.io installer**](/home-assistant/installation/) is an option to use Hass.io in a virtualized environment. In this guide the host is a Fedora 27 system with [libvirt](https://libvirt.org/) support and the guest will be running Debian 9. Hass.io will be 已安装 on the guest.
+# 在虚拟机上安装 Hass.io
+
+Raspberry Pi 系列和 Intel NUC 的镜像是开始使用 [Hass.io](/home-assistant/getting-started) 的简便方式。如果只是想测试一下，或者你已经有一台正在运行虚拟机的主机，那么可以使用 [**Hass.io 安装程序**](/home-assistant/installation/) 在虚拟化环境中运行 Hass.io。在本指南中，宿主机是一台支持 [libvirt](https://libvirt.org/) 的 Fedora 27 系统，客户机将运行 Debian 9。Hass.io 将安装在客户机上。
 
 <!--more-->
 
-Assuming that you already have 设置 `libvirtd`. You might need to 安装 `virt-builder` and `virt-viewer` additionally.
+假设你已经设置好了 `libvirtd`。你可能还需要额外安装 `virt-builder` 和 `virt-viewer`。
 
 ```bash
 sudo dnf -y install libguestfs-tools-c virt-install virt-viewer
 ```
 
-We will create a virtual machine with Debian 9 and a 10 GB disk 图像 in the QCOW format. Use `$ virt-builder --list` to get an 概述 about what's operating systems are available if you prefer to use a different system.
+我们将创建一台运行 Debian 9、带有 10 GB QCOW 格式磁盘镜像的虚拟机。如果你想使用其他系统，可以使用 `$ virt-builder --list` 查看有哪些可用的操作系统。
 
 ```bash
 $ sudo virt-builder debian-9 \
@@ -33,7 +34,7 @@ $ sudo virt-builder debian-9 \
                     Free space: 8.1G (87%)
 ```
 
-Now, we are making our new virtual machine available for `libvirtd`. If you get an 错误 that the OS is unknown, use `$ osinfo-query os` to get the name to use with `--os-variant`. To access the virtual machine is connected to the bridge `bridge0`.
+现在，我们将新虚拟机注册到 `libvirtd`。如果出现操作系统未知的错误，可以使用 `$ osinfo-query os` 获取与 `--os-variant` 配合使用的名称。虚拟机通过连接到网桥 `bridge0` 来访问。
 
 ```bash
 $ sudo virt-install --name hassio --import --ram 1024 \
@@ -43,55 +44,55 @@ $ sudo virt-install --name hassio --import --ram 1024 \
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-11-hassio-virtual/virtual-machine-manager.png' />
-  Hass.io virtual machine in Virtual Machine Manager
+  Virtual Machine Manager 中的 Hass.io 虚拟机
 </p>
 
-Depending on your preferences you can use the Virtual Machine Manager (`virt-manager`) or `virsh` to manage the 创建 virtual machine. 日志 in and create an 用户 with `# useradd ha` and set a 密码 with `# passwd ha`. We will need that 用户 to make a SSH connection to the virtual machine.
+根据个人偏好，你可以使用 Virtual Machine Manager（`virt-manager`）或 `virsh` 来管理创建的虚拟机。登录后，使用 `# useradd ha` 创建一个用户，并使用 `# passwd ha` 设置密码。我们需要这个用户来通过 SSH 连接到虚拟机。
 
-日志 in as `ha` with the given 密码. If your are using the default network of `libvirtd` then the DHCP range is defined in `/var/lib/libvirt/dnsmasq/default.conf`. In this guide the virtual machine is present at 192.168.0.109.
+使用设置的密码以 `ha` 身份登录。如果你使用的是 `libvirtd` 的默认网络，那么 DHCP 范围定义在 `/var/lib/libvirt/dnsmasq/default.conf` 中。在本指南中，虚拟机的地址是 192.168.0.109。
 
 ```bash
 $ ssh ha@192.168.0.109
-ha@192.168.0.109's password: 
+ha@192.168.0.109's password:
 Linux hassio 4.9.0-3-amd64 #1 SMP Debian 4.9.30-2+deb9u3 (2017-08-06) x86_64
 [...]
-$ 
+$
 ```
 
-安装 the requirements after you 开关 the 用户 to `root`.
+切换到 `root` 用户后安装所需的依赖。
 
 ```bash
 $ su
-Password: 
-root@hassio:/home/ha# 
+Password:
+root@hassio:/home/ha#
 root@hassio:/home/ha# apt-get update
 root@hassio:/home/ha# apt-get install bash socat jq curl avahi-daemon \
     apt-transport-https ca-certificates
 ```
 
-We want the latest Docker 发布. This requires additional steps to set it up as unlike other distributions Debian is lacking behind with current packages.
+我们希望使用最新版本的 Docker。这需要一些额外的设置步骤，因为与其他发行版相比，Debian 的软件包更新较慢。
 
 ```bash
-root@hassio:/home/ha# wget https://download.docker.com/linux/debian/gpg 
+root@hassio:/home/ha# wget https://download.docker.com/linux/debian/gpg
 root@hassio:/home/ha# apt-key add gpg
 OK
 root@hassio:/home/ha# echo "deb [arch=amd64] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | tee -a /etc/apt/sources.list.d/docker.list
 root@hassio:/home/ha# apt-get update
 ```
 
-Now, it's possible to 安装 a current 发布 of [Docker](https://www.Docker.com/).
+现在，就可以安装最新版本的 [Docker](https://www.docker.com/) 了。
 
 ```bash
 root@hassio:/home/ha# apt-get -y install docker-ce
 ```
 
-Start `docker` and enable it.
+启动 `docker` 并将其设置为开机自启。
 
 ```bash
 root@hassio:/home/ha# systemctl start docker && systemctl enable docker
 ```
 
-An [安装 脚本](https://github.com/home-assistant/hassio-build/tree/master/安装#安装-hassio) will take care about the 设置 of all moving parts.
+一个[安装脚本](https://github.com/home-assistant/hassio-build/tree/master/install#install-hassio)会负责完成所有组件的设置。
 
 ```bash
 root@hassio:/home/ha# curl -sL https://raw.githubusercontent.com/home-assistant/hassio-build/master/install/hassio_install | bash -
@@ -103,7 +104,7 @@ Created symlink /etc/systemd/system/multi-user.target.wants/hassio-supervisor.se
 [INFO] Start services
 ```
 
-If it's done, then there will be two new 容器.
+完成后，会出现两个新的容器。
 
 ```bash
 root@hassio:/home/ha# docker ps
@@ -112,14 +113,14 @@ ada5bbfc74f0        homeassistant/qemux86-64-homeassistant   "/usr/bin/entry.sh.
 5954ac452ffc        homeassistant/amd64-hassio-supervisor    "/usr/bin/entry.sh..."   7 minutes ago       Up 7 minutes                            hassio_supervisor
 ```
 
-After a connection to the 容器 which is containing Home Assistant is made, you will see the 日志 output.
+连接到包含 Home Assistant 的容器后，你将看到日志输出。
 
 ```bash
 root@hassio:/home/ha# docker attach --sig-proxy=false ada5bbfc74f0
 2017-11-28 19:24:30 INFO (MainThread) [homeassistant.core] Bus:Handling <Event state_changed[L]: entity_id=sun.sun, old_state=<state sun.sun=below_horizon; next_dawn=2017-11-29T06:17:58+00:00,...
 ```
 
-For further details about the 容器, `inspect` can help.
+要了解容器的更多细节，可以使用 `inspect`。
 
 ```bash
 root@hassio:/home/ha# docker inspect bb32b525d1ad
@@ -134,12 +135,11 @@ root@hassio:/home/ha# docker inspect bb32b525d1ad
 [...]
 ```
 
-Hass.io is now ready. The 前端 is available at [http://192.168.0.109:8123](http://192.168.0.109:8123). Yes, the IP address is the one of the guest.
+Hass.io 现在已经就绪。前端界面可通过 [http://192.168.0.109:8123](http://192.168.0.109:8123) 访问。没错，这个 IP 地址就是客户机的地址。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-11-hassio-virtual/hassio.png' />
-  Hass.io 概述
+  Hass.io 概览
 </p>
 
-Keep in mind that there are limitations with this approach. Not all [add-ons](/home-assistant/addons/) will work and some don't make sense to use as the hardware is not present. E.g., use the [SSH community add-on](https://github.com/hassio-addons/addon-ssh) instead of the default [SSH add-on](/home-assistant/addons/ssh/).
-
+请记住，这种方式存在一些限制。并非所有[加载项（add-on）](https://www.home-assistant.io/addons/)都能正常工作，而且由于硬件并不存在，有些加载项使用起来也没有意义。例如，请使用 [SSH 社区加载项](https://github.com/hassio-addons/addon-ssh)而不是默认的 [SSH 加载项](https://www.home-assistant.io/addons/ssh/)。

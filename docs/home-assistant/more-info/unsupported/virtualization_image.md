@@ -1,15 +1,16 @@
 ---
-title: 虚拟化镜像不正确
-description: '您的 Home Assistant OS 安装似乎运行在使用不适用于虚拟化环境的磁盘镜像的虚拟化环境中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 虚拟化使用了错误的镜像
+description: 有关虚拟化镜像为何将安装标记为不受支持的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 虚拟化镜像不正确
 
-## 问题
+# 虚拟化使用了错误的镜像
 
-您的 Home Assistant OS 安装似乎运行在使用不适用于虚拟化环境的磁盘镜像的虚拟化环境中。
+## 问题所在
 
-Home Assistant OS 发布了支持在虚拟化系统上运行的特定镜像。这些镜像经过优化，可在虚拟环境中运行，例如已安装客户工具并启用了半虚拟化驱动程序。
+您的 Home Assistant OS 安装似乎运行在虚拟化环境中，但使用的磁盘镜像并不适合在虚拟化环境中运行。
 
-## 解决方案
+Home Assistant OS 提供了专门支持在虚拟化系统上运行的镜像。这些镜像针对虚拟环境进行了优化，例如安装了客户机工具（guest tools）并启用了半虚拟化（para-virtualization）驱动。
+
+## 解决方法
 
 您需要使用支持在虚拟化系统上运行的镜像重新安装 Home Assistant OS，[请参阅此处的说明](/home-assistant/installation/alternative)。

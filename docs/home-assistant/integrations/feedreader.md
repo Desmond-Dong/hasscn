@@ -1,58 +1,72 @@
 ---
 title: Feedreader
-description: '添加一个 RSS/Atom 订阅读取器，每小时轮询一次订阅源，并将新条目发送到事件总线。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Event
-  - Other
 ha_release: 0.18
-ha_iot_class: Cloud Polling
 ha_domain: feedreader
-ha_config_flow: true
-ha_platforms:
-  - event
-ha_integration_type: service
 related:
   - docs: /common-tasks/general/#defining-a-custom-polling-interval
-    title: Defining a custom polling interval
+  - title: 定义自定义轮询间隔
+ha_integration_type: service
+ha_category:
+  - News & social media
+ha_iot_class: Cloud Polling
+ha_config_flow: true
 ha_codeowners:
-  - '@mib1185'
+  - @mib1185
+ha_platforms:
+  - diagnostics
+  - event
+description: 将 RSS 订阅源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Feedreader
 
-添加一个 RSS/Atom 订阅读取器，每小时轮询一次订阅源，并将新条目发送到事件总线。
+添加一个 RSS/Atom 订阅源阅读器，每小时轮询订阅源，并将新条目发送到事件总线。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
 
-```yaml
-URL:
-    description: 您要集成的 RSS/Atom 订阅源 URL。
-```
+要将 Feedreader service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Options
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=feedreader)
 
-To define options for Feedreader, follow these steps:
+<details>
+<summary>手动配置步骤</summary>
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Feedreader are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-4. Edit the options, then select **Submit** to save the changes.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=feedreader) 按钮。
 
-```yaml
-Maximum feed entries:
-  description: 每个订阅源最多提取的条目数。
-```
+- 搜索 **Feedreader** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`URL`**：你想要集成的 RSS/Atom 订阅源的 URL。
+
+## 选项
+
+要为 Feedreader 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Feedreader 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+- **`Maximum feed entries`**：从每个订阅源中提取的最大条目数。
 
 ## 用法
 
 ### 自动化
 
-Feedreader 事件可以直接用于触发自动化动作，例如：
+Feedreader 事件可以开箱即用地用于触发器自动化动作，例如：
 
 ```yaml
 automation:
@@ -65,7 +79,6 @@ automation:
         target:
           entity_id: script.my_action
 ```
-
 
 ```yaml
 automation:
@@ -83,45 +96,54 @@ automation:
           notification_id: "{{ trigger.event.data.title }}"
 ```
 
+`trigger.event.data` 变量至少包含以下键，根据所配置订阅源提供的数据，可能还会有更多键。
 
-`trigger.event.data` 变量至少包含以下键，具体还可能包含更多内容，这取决于已配置订阅源实际提供的数据。
-
-| 键 | 说明 |
+| 键 | 描述 |
 | --- | --- |
-| `trigger.event.data.link` | 该订阅条目的 URL |
-| `trigger.event.data.title` | 该订阅条目的标题 |
-| `trigger.event.data.description` | 该订阅条目的描述 |
-| `trigger.event.data.content` | 该订阅条目的正文内容 |
+| `trigger.event.data.link` | 此订阅源条目的 URL。 |
+| `trigger.event.data.title` | 此订阅源条目的标题。 |
+| `trigger.event.data.description` | 此订阅源条目的描述。 |
+| `trigger.event.data.content` | 此订阅源条目的内容。 |
 
 ### 事件实体
 
-系统会为每个已配置的订阅源创建一个 Event entity 实体，该实体始终表示该订阅源中的最新条目。
+每个已配置的订阅源都会创建一个事件实体实体，它始终代表该订阅源的最新条目。
 
 ### 视频教程
 
-这段视频教程介绍了如何设置 feedreader，并在 Home Assistant 的仪表板中显示新闻订阅条目列表。
+此视频教程讲解了如何设置订阅源阅读器，并在 Home Assistant 的仪表盘上显示新闻订阅源条目列表。
 
 <lite-youtube videoid="wqmLnjWQ4eY" videotitle="Show RSS News feeds on your Dashboard in Home Assistant!" posterquality="maxresdefault"></lite-youtube>
 
 ### 事件监听器
 
-对于更高级的用法，也可以使用一个自定义集成来注册并监听 `feedreader` 事件类型，例如：
+对于更高级的用例，可以改用一个注册到 `feedreader` 事件 类型的自定义集成：
 
 ```python
 EVENT_FEEDREADER = "feedreader"
 hass.bus.listen(EVENT_FEEDREADER, event_listener)
 ```
 
-若要开始开发自定义集成，请参阅 [developers](/home-assistant/developers) 文档。
+要开始开发自定义集成，请参阅[开发者](/home-assistant/developers)文档。
 
 ### 其他示例
 
-如果您想要一个可直接使用的完整 Feedreader 打包示例，可以参考 [PodCast notifier](https://github.com/CCOSTAN/Home-AssistantConfig/blob/22c19375ac5dcb49e0648aa16c431537407aa5e4/config/packages/hasspodcast.yaml)。
+如需一个开箱即用的 Feedreader 完整打包示例，你可以使用 [PodCast notifier](https://github.com/CCOSTAN/Home-AssistantConfig/blob/22c19375ac5dcb49e0648aa16c431537407aa5e4/config/packages/hasspodcast.yaml)。
 
 ## 移除集成
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

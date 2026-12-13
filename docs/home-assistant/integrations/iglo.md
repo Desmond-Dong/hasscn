@@ -1,30 +1,26 @@
 ---
 title: iGlo
-description: 'iGlo 集成允许您将 iGlo Lights(https://www.youtube.com/watch?v=oHTS9jiv-s) 集成到 Home Assistant 中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Light
-ha_iot_class: Local Polling
 ha_release: 0.61
 ha_domain: iglo
-ha_platforms:
-  - light
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Bulbs & lamps
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - light
+description: 将 iGlo 灯集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# iGlo
 
-**iGlo** 集成允许您将 [iGlo Lights](https://www.youtube.com/watch?v=oHTS9ji_v-s) 集成到 Home Assistant 中。
+**iGlo** 集成 允许你将 [iGlo 灯](https://www.youtube.com/watch?v=oHTS9ji_v-s) 集成到 Home Assistant 中。
 
-要在您的系统中使用 iGlo 灯，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在你的安装中使用 iGlo 灯，请将以下内容添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 light:
   - platform: iglo
     host: 192.168.1.10
@@ -33,16 +29,16 @@ light:
 ```yaml
 host:
   required: true
-  description: 用于连接灯光的 IP 地址。
+  description: 用于连接该灯的 IP 地址。
   type: string
 name:
   required: false
-  description: 此灯光的名称。
+  description: 该灯的名称。
   default: iGlo Light
   type: string
 port:
   required: false
-  description: 用于连接灯光的端口。
+  description: 用于连接该灯的端口。
   default: 8080
   type: integer
 ```

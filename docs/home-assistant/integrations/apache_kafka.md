@@ -1,23 +1,24 @@
 ---
 title: Apache Kafka
-description: 'Apache Kafka 集成会将所有状态变更发送到 Apache Kafka(https://kafka.apache.org/) 主题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - History
 ha_release: 0.97
-ha_codeowners:
-  - '@bachya'
 ha_domain: apache_kafka
+ha_category:
+  - Web & data connectors
 ha_iot_class: Local Push
-ha_integration_type: integration
 ha_quality_scale: legacy
+ha_codeowners:
+  - @bachya
+description: 将数据和事件发送到 Apache Kafka。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Apache Kafka
 
-**Apache Kafka** 集成会将所有状态变更发送到 [Apache Kafka](https://kafka.apache.org/) 主题。
+**Apache Kafka** 集成 会将所有状态变化发送到
+[Apache Kafka](https://kafka.apache.org/) 主题。
 
-Apache Kafka 是一个用于读写实时数据流的平台。它会将数据安全地存储在分布式、可复制且具备容错能力的集群中。
+Apache Kafka 是一个实时数据管道，可以读取和写入数据流。它
+将数据安全地存储在分布式、可复制、容错的集群中。
 
-要在您的 Home Assistant 实例中使用 **Apache Kafka** 集成，请将以下内容添加到 `configuration.yaml` 文件中：
+要在您的安装中使用 **Apache Kafka** 集成，请在您的
+`configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 apache_kafka:
@@ -36,24 +37,24 @@ port:
   required: true
   type: integer
 username:
-  description: Apache Kafka 集群用于 SASL 认证的用户名。仅在使用 `SASL_SSL` 安全协议时需要。
+  description: Apache Kafka 集群用于 SASL 身份验证的用户名。仅在使用 `SASL_SSL` 安全协议时需要。
   required: false
   type: string
 password:
-  description: Apache Kafka 集群用于 SASL 认证的密码。仅在使用 `SASL_SSL` 安全协议时需要。
+  description: Apache Kafka 集群用于 SASL 身份验证的密码。仅在使用 `SASL_SSL` 安全协议时需要。
   required: false
   type: string
 security_protocol:
-  description: 与代理通信时使用的安全协议。使用 `SSL` 建立安全连接，或使用 `SASL_SSL` 建立带 SASL 身份验证的安全连接。（仅支持 `SASL_PLAINTEXT` 机制）
+  description: 用于与 broker 通信的安全协议。使用 `SSL` 表示安全连接，或使用 `SASL_SSL` 表示带 SASL 身份验证的安全连接。（仅支持 `SASL_PLAINTEXT` SASL 机制）
   required: false
   default: PLAINTEXT
   type: string
 topic:
-  description: 要发送数据的 Kafka 主题。
+  description: 要发送数据到的 Kafka 主题。
   required: true
   type: string
 filter:
-  description: 要包含/排除的实体过滤器。（[配置过滤器](#configure-filter)）
+  description: 用于包含/排除实体的过滤器。（[配置过滤器](#configure-filter)）
   required: false
   type: map
   keys:
@@ -85,10 +86,10 @@ filter:
 
 ## 配置过滤器
 
-默认情况下，不会排除任何实体。要限制哪些实体会发送到 `Apache Kafka`，可以使用 `filter` 参数。
+默认情况下，不会排除任何实体。要限制哪些实体被暴露给 `Apache Kafka`，您可以使用 `filter` 参数。
 
 ```yaml
-# 示例过滤器：包含指定域并排除指定实体
+# Example filter to include specified domains and exclude specified entities
 apache_kafka:
   ip_address: localhost
   port: 9092
@@ -103,38 +104,38 @@ apache_kafka:
       - light.kitchen_light
 ```
 
-Filters are applied as follows:
+过滤器按以下方式应用：
 
-1. No filter
-    - All entities included
-2. Only includes
-    - Entity listed in entities include: include
-    - Otherwise, entity matches domain include: include
-    - Otherwise, entity matches glob include: include
-    - Otherwise: exclude
-3. Only excludes
-    - Entity listed in exclude: exclude
-    - Otherwise, entity matches domain exclude: exclude
-    - Otherwise, entity matches glob exclude: exclude
-    - Otherwise: include
-4. Domain and/or glob includes (may also have excludes)
-    - Entity listed in entities include: include
-    - Otherwise, entity listed in entities exclude: exclude
-    - Otherwise, entity matches glob include: include
-    - Otherwise, entity matches glob exclude: exclude
-    - Otherwise, entity matches domain include: include
-    - Otherwise: exclude
-5. Domain and/or glob excludes (no domain and/or glob includes)
-    - Entity listed in entities include: include
-    - Otherwise, entity listed in exclude: exclude
-    - Otherwise, entity matches glob exclude: exclude
-    - Otherwise, entity matches domain exclude: exclude
-    - Otherwise: include
-6. No Domain and/or glob includes or excludes
-    - Entity listed in entities include: include
-    - Otherwise: exclude
+1. 无过滤器
+    - 包含所有实体
+2. 仅包含
+    - 实体列在 entities include 中：包含
+    - 否则，实体匹配 domain include：包含
+    - 否则，实体匹配 glob include：包含
+    - 否则：排除
+3. 仅排除
+    - 实体列在 exclude 中：排除
+    - 否则，实体匹配 domain exclude：排除
+    - 否则，实体匹配 glob exclude：排除
+    - 否则：包含
+4. domain 和/或 glob 包含（可能也有排除）
+    - 实体列在 entities include 中：包含
+    - 否则，实体列在 entities exclude 中：排除
+    - 否则，实体匹配 glob include：包含
+    - 否则，实体匹配 glob exclude：排除
+    - 否则，实体匹配 domain include：包含
+    - 否则：排除
+5. domain 和/或 glob 排除（无 domain 和/或 glob 包含）
+    - 实体列在 entities include 中：包含
+    - 否则，实体列在 exclude 中：排除
+    - 否则，实体匹配 glob exclude：排除
+    - 否则，实体匹配 domain exclude：排除
+    - 否则：包含
+6. 无 domain 和/或 glob 包含或排除
+    - 实体列在 entities include 中：包含
+    - 否则：排除
 
-The following characters can be used in entity globs:
+实体 glob 中可以使用以下字符：
 
-`*` - The asterisk represents zero, one, or multiple characters
-`?` - The question mark represents zero or one character
+`*` - 星号代表零个、一个或多个字符
+`?` - 问号代表零个或一个字符

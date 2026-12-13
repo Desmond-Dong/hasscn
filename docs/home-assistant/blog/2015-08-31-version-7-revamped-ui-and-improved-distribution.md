@@ -1,43 +1,42 @@
 ---
-title: '0.7: Better UI and improved distribution'
-description: '随着 Home Assistant 用户越来越多，我们开始明显感受到缺少正式发布机制带来的问题。过去我们没有版本号，用户必须通过 Git 检出源码才能开始使用。此外，随着支持设备数量持续增长，所需依赖也越来越多。因此我们决定调整发布方式。从现在开始：。'
+title: 0.7：更好的 UI 与改进的分发
+description: Home Assistant 获得了版本号并焕然一新。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.7: Better UI and improved distribution
 
-随着 Home Assistant 用户越来越多，我们开始明显感受到缺少正式发布机制带来的问题。过去我们没有版本号，用户必须通过 Git 检出源码才能开始使用。此外，随着支持设备数量持续增长，所需依赖也越来越多。因此我们决定调整发布方式。从现在开始：
+随着 Home Assistant 获得越来越多的用户，我们开始感受到没有合适发布机制带来的痛苦。我们当时没有版本编号，并且要求用户使用 Git 检出源代码才能开始使用。除此之外，随着我们支持的设备数量不断增加，所使用的依赖项数量也在增加。这就是为什么我们决定改变运作方式。从现在开始：
 
-- 每次发布都会有版本号，从版本 0.7 开始。这个版本号的选择，表示我们已经发展了一段时间，但还不认为自己已经完全稳定。
-- 每次发布都会上传到 PyPi。这将成为唯一受支持的分发方式。
-- 安装后，Home Assistant 可通过命令行工具 `hass` 使用。
-- 默认配置位置已从当前工作目录下的 `config` 移动到 `~/.homeassistant`（Windows 上是 `%APPDATA%/.homeassistant`）。
-- 组件和平台依赖不再安装到当前 Python 环境（无论是否为虚拟环境），而是安装到 `<config-dir>/lib`。
+- 每个版本都将有一个版本号，从 0.7 版开始。之所以选择这个版本号，是因为它表明我们已经存在了一段时间，但还不认为自己完全稳定。
+- 每个版本都会推送到 PyPi。这将是唯一受支持的分发方式。
+- 安装后，Home Assistant 可作为命令行工具 `hass` 使用。
+- 默认配置位置已从当前工作目录中的 `config` 移至 `~/.homeassistant`（Windows 上为 `%APPDATA%/.homeassistant`）。
+- 组件和平台的依赖项不再安装到当前 Python 环境中（无论是否为虚拟环境），而是安装到 `<config-dir>/lib`。
 
-特别感谢 [Ryan Kraus](https://github.com/rmkraus) 促成了这一切。请务必阅读 [the full 博客 post][self]，了解如何迁移你现有设置的详细步骤。
+特别感谢 [Ryan Kraus](https://github.com/rmkraus) 让这一切成为可能。请务必阅读[完整博客文章][self]，了解如何迁移现有设置的详细信息。
 
-[self]: /博客/2015/08/31/版本-7-revamped-ui-and-improved-distribution/#read-more
+[self]: /blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/#read-more
 
-在 Ryan 处理分发机制的同时，我也一直在努力给 Home Assistant 的界面做一次焕新。我们原来的界面已经不错，但对于拥有大量设备的用户来说，组织方式还不够理想。新界面不再是每个实体一张卡片，而是改为按分组和域来展示卡片。[The demo](/home-assistant/demo/) 也已更新，欢迎体验。
+而在 Ryan 修复分发问题的同时，我一直努力为 Home Assistant 进行改头换面。我们看起来已经相当不错，但对于拥有许多设备的用户来说，缺少合适的组织方式。新 UI 不再为每个实体提供一张卡片，而是按组和域（domain）提供卡片。[演示](https://www.home-assistant.io/demo/) 已更新，所以去试用一下吧。
 
 <p class='img'>
   <a href='/home-assistant/demo/'>
     <img src='/home-assistant/images/screenshots/ui2015.png' />
   </a>
-  新界面截图
+  新 UI 的截图
 </p>
 
 <!--more-->
 
-## 迁移到版本 0.7
+## 迁移到 0.7 版本
 
-在这个示例中，假设你有一套旧版 Home Assistant 安装，路径为 `/home/paulus/home-assistant`。
+在本示例中，假设我们在 `/home/paulus/home-assistant` 中有一个旧的 Home Assistant 安装。
 
-如果你想把现有配置迁移为默认配置：
+如果你希望将现有配置迁移为默认配置：
 
 ```bash
 cp -r /home/paulus/home-assistant ~/.homeassistant
 ```
 
-如果你希望把配置放在其他位置，例如 `/home/paulus/home-assistant-config`，则需要在启动时将 Home Assistant 指向该配置文件夹：
+如果你想将配置放在其他位置，例如 `/home/paulus/home-assistant-config`，则需要在启动时让 Home Assistant 指向这个配置文件夹：
 
 ```bash
 hass --config /home/paulus/home-assistant-config
@@ -45,13 +44,13 @@ hass --config /home/paulus/home-assistant-config
 
 ## 新平台
 
-最后同样重要的是：新平台支持！
+最后但同样重要的是：新平台！
 
 __MQTT 传感器和开关__
-<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@sfam](https://github.com/sfam) 为我们带来了另外两个 MQTT 平台，进一步扩展了我们与 MQTT 的集成：[传感器][MQTT-传感器] 和 [开关][MQTT-开关]。这两个平台都要求 MQTT 组件先连接到 Broker。
+<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@sfam](https://github.com/sfam) 为我们带来了另外两个 MQTT 平台，以扩展我们与 MQTTT 的集成：[sensor][mqtt-sensor] 和 [switch][mqtt-switch]。两个平台都要求 MQTT 组件连接到代理（broker）。
 
-[MQTT-传感器]: /integrations/传感器.MQTT/
-[MQTT-开关]: /integrations/开关.MQTT/
+[mqtt-sensor]: /integrations/sensor.mqtt/
+[mqtt-switch]: /integrations/switch.mqtt/
 
 ```yaml
 # Example configuration.yaml entry
@@ -83,8 +82,8 @@ device_tracker:
   password: YOUR_ADMIN_PASSWORD
 ```
 
-__DHT 温湿度传感器__
-@MakeMeASandwich 贡献了 DHT 温湿度传感器支持。你可以从 DHT11、DHT22 或 AM2302 设备读取当前温度和湿度。
+__DHT 温度和湿度传感器__
+@MakeMeASandwich 贡献了对 DHT 温度和湿度传感器的支持。它允许你从 DHT11、DHT22 或 AM2302 设备获取当前温度和湿度。
 
 ```yaml
 # Example configuration.yaml entry
@@ -98,7 +97,7 @@ sensor:
 ```
 
 __Aruba 设备追踪器__
-[Michael Arnauts](https://github.com/michaelarnauts) 贡献了对 Aruba 无线路由器的支持，用于在家状态检测。
+[Michael Arnauts](https://github.com/michaelarnauts) 贡献了对 Aruba 无线路由器的支持，用于存在检测。
 
 ```yaml
 # Example configuration.yaml entry

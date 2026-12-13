@@ -1,47 +1,61 @@
 ---
 title: Scrape
-description: 'The Scrape sensor integration scrapes information from websites. The sensor loads an HTML page, and allows you to search and extract specific values. As。'
-ha_category:
-  - Sensor
 ha_release: 0.31
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@fabaff'
-  - '@gjohansson-ST'
 ha_domain: scrape
-ha_platforms:
-  - sensor
-ha_integration_type: integration
-ha_config_flow: true
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Web & data connectors
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @fabaff
+  - @gjohansson-ST
+ha_platforms:
+  - diagnostics
+  - sensor
+description: 有关如何将网页抓取传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Scrape
 
-The **Scrape** sensor integration scrapes information from websites. The sensor loads an HTML page, and allows you to search and extract specific values. As this is not a fully featured web scraper like [scrapy](https://scrapy.org/), it will work with simple web pages and it can be time-consuming to get the right section.
+**Scrape** 传感器 集成 从网站抓取信息。该传感器会加载 HTML 页面，并允许你搜索和提取特定值。由于它不是像 [scrapy](https://scrapy.org/) 那样功能完整的网页抓取器，因此它适用于简单的网页，并且找到正确的部分可能很耗时。
 
-Both UI and [YAML setup](#yaml-configuration) is supported while YAML provides additional configuration possibilities.
+同时支持 UI 和 [YAML 设置](#yaml-configuration)，而 YAML 提供额外的配置可能性。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Scrape integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scrape)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=scrape) 按钮。
+
+- 搜索 **Scrape** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::note
-Scrape uses configuration subentries for configuring the sensors.
+Scrape 使用配置子条目来配置传感器。
 
-1. Setup the resource configuration once per resource you want to scrape information from.
-2. Create one or multiple configuration subentries per sensor you want to create by scraping the website.
-
-
+1. 对于每个要从中抓取信息的资源，设置一次资源配置。
+2. 对于要通过抓取网站创建的每个传感器，创建一个或多个配置子条目。
 :::
-## YAML Configuration
 
-To enable this integration using YAML, add the following lines to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+## YAML 配置
+
+要使用 YAML 启用此 集成，请将以下行添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -54,154 +68,153 @@ scrape:
 
 ```yaml
 resource:
-  description: The resource or endpoint that contains the value.
+  description: 包含值的资源或端点。必须使用 `resource` 和 `resource_template` 中的一项。
   required: true
   type: string
 resource_template:
-  description: The resource or endpoint that contains the value with template support.
+  description: 支持模板的、包含值的资源或端点。必须使用 `resource` 和 `resource_template` 中的一项。
   required: true
   type: template
 method:
-  description: The method of the request. Either `POST` or `GET`.
+  description: 请求的方法。`POST` 或 `GET`。
   required: false
   type: string
   default: GET
 payload:
-  description: The payload to send with a POST request. Depends on the service, but usually formed as JSON.
+  description: 随 POST 请求发送的负载。取决于服务，但通常以 JSON 形式组成。
   required: false
   type: string
 payload_template:
-  description: The payload to send with a POST request with template support.
+  description: 支持模板的、随 POST 请求发送的负载。
   required: false
   type: template
 verify_ssl:
-  description: Verify the SSL certificate of the endpoint.
+  description: 验证端点的 SSL 证书。
   required: false
   type: boolean
-  default: True
+  default: true
 timeout:
-  description: Defines max time to wait data from the endpoint.
+  description: 定义等待端点数据的最大时间。
   required: false
   type: integer
   default: 10
 authentication:
-  description:  Type of the HTTP authentication. `basic` or `digest`.
+  description: HTTP 认证的类型。`basic` 或 `digest`。
   required: false
   type: string
 username:
-  description: The username for accessing the REST endpoint.
+  description: 访问资源的用户名。
   required: false
   type: string
 password:
-  description: The password for accessing the REST endpoint.
+  description: 访问资源的密码。
   required: false
   type: string
 headers:
-  description: The headers for the requests.
+  description: 请求的标头。
   required: false
   type: [list, template]
 params:
-  description: The query params for the requests.
+  description: 请求的查询参数。
   required: false
   type: [list, template]
 scan_interval:
-  description: Define the refrequency to call the REST endpoint in seconds.
+  description: 定义调用资源的频率（以秒为单位）。
   required: false
   type: integer
   default: 600
 encoding:
-  description: The character encoding to use if none provided in the header of the shared data.
+  description: 如果共享数据的标头中未提供字符编码，则使用的字符编码。
   required: false
   type: string
   default: UTF-8
 sensor:
-  description: A list of sensors to create from the shared data. All configuration settings that are supported by [RESTful Sensor](/home-assistant/integrations/sensor.rest#configuration-variables) not listed above can be used here.
+  description: 要从共享数据创建的传感器列表。
   required: true
   type: map
   keys:
     name:
-      description: Defines a template to get the name of the entity.
+      description: 定义用于获取实体名称的模板。
       required: false
       type: template
     select:
-      description: "Defines the HTML tag to search for. Check Beautifulsoup's [CSS selectors](https://www.crummy.com/software/BeautifulSoup/bs4/doc/#css-selectors) for details."
+      description: "定义要搜索的 HTML 标签。详情请查看 Beautifulsoup 的 [CSS 选择器](https://www.crummy.com/software/BeautifulSoup/bs4/doc/#css-selectors)。"
       required: true
       type: string
     attribute:
-      description: Get value of an attribute on the selected tag.
+      description: 获取所选标签上某个属性的值。
       required: false
       type: string
     index:
-      description: Defines which of the elements returned by the CSS selector to use.
+      description: 定义要使用 CSS 选择器返回的哪个元素。
       required: false
       default: 0
       type: integer
     value_template:
-      description: Defines a template to get the state of the sensor.
+      description: 定义用于获取传感器状态的模板。
       required: false
       type: template
     unique_id:
-      description: An ID that uniquely identifies this entity. Will be combined with the unique ID of the configuration block if available. This allows changing the `name`, `icon` and `entity_id` from the web interface.
+      description: 唯一标识此实体的 ID。如果可用，将与配置块的唯一 ID 组合。这允许从 Web 界面更改 `name`、`icon` 和 `entity_id`。
       required: false
       type: string
     icon:
-      description: Defines a template for the icon of the entity.
+      description: 定义实体图标的模板。
       required: false
       type: template
     availability:
-      description: Defines a template to get the `available` state of the entity. If the template either fails to render or returns `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"`, or a non-zero number, the entity will be `available`. If the template returns any other value, the entity will be `unavailable`. If not configured, the entity will always be `available`. Note that the string comparison not case sensitive; `"TrUe"` and `"yEs"` are allowed.
+      description: 定义用于获取实体 `available` 状态的模板。如果模板渲染失败，或返回 `True`、`"1"`、`"true"`、`"yes"`、`"on"`、`"enable"` 或非零数字，实体将为 `available`。如果模板返回任何其他值，实体将为 `unavailable`。如果未配置，实体将始终为 `available`。注意字符串比较不区分大小写；允许 `"TrUe"` 和 `"yEs"`。
       required: false
       type: template
       default: true
     unit_of_measurement:
-      description: "Defines the units of measurement of the sensor, if any. This will also display the value based on the user profile Number Format setting and influence the graphical presentation in the history visualization as a continuous value."
+      description: "定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别列出的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。这还会根据用户配置文件的数字格式设置显示值，并影响历史记录可视化中作为连续值的图形呈现。"
       required: false
       type: string
       default: None
     state_class:
-      description: "The [state_class](https://developers.home-assistant.io/docs/core/entity/sensor#available-state-classes) of the sensor. This will also display the value based on the user profile Number Format setting and influence the graphical presentation in the history visualization as a continuous value."
+      description: "传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。这还会根据用户配置文件的数字格式设置显示值，并影响历史记录可视化中作为连续值的图形呈现。"
       required: false
       type: string
       default: None
     picture:
-      description: Defines a template for the entity picture of the sensor.
+      description: 定义传感器实体图片的模板。
       required: false
       type: template
     device_class:
-      description: Sets the class of the device, changing the device state and icon that is displayed on the UI (see below). It does not set the `unit_of_measurement`.
+      description: 设置[设备类别](/home-assistant/integrations/sensor/#device-class)，更改 UI 上显示的设备状态和图标。它不会设置 `unit_of_measurement`。
       required: false
       type: device_class
       default: None
 ```
 
-### Using templates
+### 使用模板
 
-For incoming data, a value template translates incoming JSON or raw data into a valid payload.
-Incoming payloads are rendered with possible JSON values, so when rendering, the `value_json` variable can be used to access attributes in a JSON-based payload. Otherwise, the `value` variable can be used for non-JSON payloads.
+对于传入的数据，值模板会将传入的 JSON 或原始数据转换为有效的载荷。
+传入的载荷会连同可能的 JSON 值一起渲染，因此在渲染时，可以使用 `value_json` 来访问基于 JSON 的载荷中的属性，否则可以使用 `value` 变量来处理非 JSON 的数据。
 
-The `this` variable can also be used in the template. The `this` attribute refers to the current [entity state](/home-assistant/docs/configuration/state_object) of the entity.
-Further information about the `this` variable can be found in the [template documentation](/home-assistant/integrations/template/#template-and-action-variables).
+此外，`this` 可以作为模板中的变量使用。`this` 属性指的是该实体当前的[实体状态](/home-assistant/docs/configuration/state_object)。
+关于 `this` 变量的更多信息，请参阅[模板文档](/home-assistant/integrations/template/#template-and-action-variables)。
 
 :::note
-**Example value template with JSON:**
+**使用 JSON 的值模板示例：**
 
-With the following payload:
+给定以下载荷：
 
 ```json
 { "state": "ON", "temperature": 21.902 }
 ```
 
-Template `{{ value_json.temperature | round(1) }}` renders to `21.9`.
+模板 `{{ value_json.temperature | round(1) }}` 渲染为 `21.9`。
 :::
 
-## Examples
+## 示例
 
-In this section you find some real-life examples of how to use this sensor. There is also a [Jupyter notebook](https://nbviewer.jupyter.org/github/home-assistant/home-assistant-notebooks/blob/master/other/web-scraping.ipynb) available for this example to give you a bit more insight.
+在本节中，你可以找到一些如何使用此传感器的实际示例。还提供了一个 [Jupyter notebook](https://nbviewer.jupyter.org/github/home-assistant/home-assistant-notebooks/blob/master/other/web-scraping.ipynb) 用于此示例，以便让你有更深入的了解。
 
 ### Home Assistant
 
-The current release Home Assistant is published on [homepage](/)
-
+当前版本的 Home Assistant 发布在[主页](/home-assistant/)上。
 
 ```yaml
 scrape:
@@ -212,11 +225,9 @@ scrape:
         select: ".release-date"
 ```
 
+### 可用的实现
 
-### Available implementations
-
-Get the counter for all our implementations from the integrations page under [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-
+从 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下的集成页面获取我们所有实现的计数。
 
 ```yaml
 # Example configuration.yaml entry
@@ -228,10 +239,9 @@ scrape:
         value_template: '{{ value.split("(")[1].split(")")[0] }}'
 ```
 
+### 从标签中获取值
 
-### Get a value out of a tag
-
-The German [Federal Office for Radiation protection (Bundesamt für Strahlenschutz)](https://www.bfs.de/) is publishing various details about optical radiation including an UV index. This example is getting the index for a region in Germany.
+德国[联邦辐射防护局（Bundesamt für Strahlenschutz）](https://www.bfs.de/)发布了有关光学辐射的各种详细信息，包括 UV 指数。此示例获取德国某个地区的指数。
 
 ```yaml
 # Example configuration.yaml entry
@@ -244,9 +254,9 @@ scrape:
         unit_of_measurement: "UV Index"
 ```
 
-### IFTTT status
+### IFTTT 状态
 
-If you make heavy use of the [IFTTT](/home-assistant/integrations/ifttt/) web service for your automations and are curious about the [status of IFTTT](https://status.ifttt.com/) then you can display the current state of IFTTT in your frontend.
+如果你在自动化中大量使用 [IFTTT](/home-assistant/integrations/ifttt/) Web 服务，并且对 [IFTTT 的状态](https://status.ifttt.com/)感到好奇，那么你可以在前端中显示 IFTTT 的当前状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -257,9 +267,9 @@ scrape:
         select: ".component-status"
 ```
 
-### Get the latest podcast episode file URL
+### 获取最新播客单集的文件 URL
 
-If you want to get the file URL for the latest episode of your [favorite podcast](https://hasspodcast.io/), so you can pass it on to a compatible media player.
+如果你想获取你[最喜欢的播客](https://hasspodcast.io/)最新单集的文件 URL，以便将其传递给兼容的媒体播放器。
 
 ```yaml
 # Example configuration.yaml entry
@@ -272,10 +282,9 @@ scrape:
         attribute: url
 ```
 
-### Energy price
+### 能源价格
 
-This example tries to retrieve the price for electricity.
-
+此示例尝试获取电力的价格。
 
 ```yaml
 # Example configuration.yaml entry
@@ -288,5 +297,3 @@ scrape:
         value_template: '{{ value | replace (",", ".") | float }}'
         unit_of_measurement: "öre/kWh"
 ```
-
-

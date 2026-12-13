@@ -1,32 +1,30 @@
 ---
 title: QR Code
-description: 'QR Code 集成可从摄像头画面中识别二维码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Image processing
-ha_iot_class: Calculated
 ha_release: 0.87
 ha_domain: qrcode
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Image recognition
+ha_iot_class: calculated
 ha_quality_scale: legacy
+ha_platforms:
+  - image_processing
+description: 如何将 QR Code 识别集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# QR Code
 
-**QR Code** 集成可从摄像头画面中识别二维码。
+**QR Code** 集成 集成支持从摄像头识别二维码。
 
-要运行此集成，请安装 `zbar-tools`（Ubuntu 18.04）。
+要使其运行，请安装 `zbar-tools`（Ubuntu 18.04）
 
 ## 配置
 
-要启用此集成，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用此功能，请将以下几行添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 image_processing:
   - platform: qrcode
     source:
@@ -35,12 +33,12 @@ image_processing:
 
 ```yaml
 source:
-  description: 图像源列表。
+  description: 图像来源列表。
   required: true
   type: list
   keys:
     entity_id:
-      description: 用于获取图像的摄像头实体 ID。
+      description: 用于获取图片的摄像头实体（entity）ID。
       required: true
       type: string
     name:
@@ -51,11 +49,11 @@ source:
 
 ## 基本示例
 
-使用此集成的自动化示例如下：
+使用此集成的自动化可能如下所示：
 
 ```yaml
 automation:
-  - alias: "识别二维码并布防报警系统"
+  - alias: "Catch QR code and arm the alarm system"
     triggers:
       - trigger: state
         entity_id: image_processing.qr_front_door

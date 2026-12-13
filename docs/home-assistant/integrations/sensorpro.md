@@ -1,31 +1,49 @@
 ---
 title: SensorPro
-description: 'Integrates SensorPro(https://www.sigmawit.com/) devices into Home Assistant. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
-ha_bluetooth: true
 ha_release: 2022.9
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@bdraco'
 ha_domain: sensorpro
+ha_integration_type: device
+ha_category:
+  - Temperature & humidity
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @bdraco
 ha_platforms:
   - sensor
-ha_integration_type: device
+description: 将 SensorPro 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # SensorPro
 
-Integrates [SensorPro](https://www.sigmawit.com/) devices into Home Assistant.
+将 [SensorPro](https://www.sigmawit.com/) 设备集成到 Home Assistant。
 
-## Supported devices
+## 支持的设备
 
 - T201
 - T301
 
-The SensorPro integration will automatically discover devices once the [Bluetooth](/home-assistant/integrations/bluetooth) integration is enabled and functional.
+启用 [Bluetooth](/home-assistant/integrations/bluetooth) 集成并正常工作后，SensorPro 集成将自动发现设备。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 SensorPro device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sensorpro)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sensorpro) 按钮。
+
+- 搜索 **SensorPro** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>

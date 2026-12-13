@@ -21,9 +21,9 @@ description: '自动化是 Home Assistant 最强大的功能之一，让您可�
 
 ## 高级功能
 
-- [模板](/home-assistant/docs/automation/templating) - 在自动化中使用模板
+- [模板](/home-assistant/docs/templating) - 在自动化中使用模板
 - [使用蓝图](/home-assistant/docs/automation/using_blueprints) - 使用预制的自动化蓝图
-- [服务调用](/home-assistant/docs/automation/services) - 服务调用详解
+- [动作调用](/home-assistant/docs/automation/action) - 调用服务与执行动作
 
 ## 故障排除
 

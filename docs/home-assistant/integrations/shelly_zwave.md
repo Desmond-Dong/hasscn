@@ -1,35 +1,55 @@
 ---
 title: Shelly Z-Wave
-description: 'Shelly(https://shelly.com) 的 Z-Wave 设备可在本地运行，并与 Home Assistant 中的 Z-Wave 集成无缝配合使用（需要 Z-Wave 控制器）。由于所有连接都在本地完成，因此设备状态更新和控制都会立即在 Home Assistant 中生效。'
-ha_release: '2025.6'
+ha_release: 2025.6
 ha_iot_class: Local Push
-ha_category:
-  - Sensor
-  - Switch
-  - Plug
+ha_categories:
+  - plugs_switches
+  - energy.meters_monitoring
 ha_domain: shelly
-ha_integration_type: brand
+ha_integration_type: device
 ha_platforms:
   - binary_sensor
+  - button
+  - camera
+  - climate
+  - cover
+  - diagnostics
+  - event
+  - fan
+  - infrared
+  - light
+  - media_player
+  - number
+  - select
   - sensor
   - switch
+  - text
+  - update
+  - valve
 works_with:
   - zwave
 ha_iot_standard: zwave
 ha_brand: true
+ha_category:
+  - Plugs & switches
+  - Bulbs & lamps
+  - Meters & monitoring
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @bieniu
+  - @thecode
+  - @chemelli74
+  - @bdraco
+description: 使用 Z-Wave 集成连接并控制您的 Shelly Z-Wave 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Shelly Z-Wave
 
-[Shelly](https://shelly.com) 的 Z-Wave 设备可在本地运行，并与 Home Assistant 中的 Z-Wave 集成无缝配合使用（需要 Z-Wave 控制器）。由于所有连接都在本地完成，因此设备状态更新和控制都会立即在 Home Assistant 中生效。
+[Shelly](https://shelly.com) Z-Wave 设备可在本地工作，并与 Home Assistant 中的 Z-Wave 集成无缝协作（需要 Z-Wave 适配器）。由于所有连接均在本地进行，状态更新和设备控制都能在 Home Assistant 中即时完成。
 
-[![Open **Add device** in your Home Assistant instance.](https://my.home-assistant.io/badges/add_zwave_device.svg)](https://my.home-assistant.io/redirect/add_zwave_device/?brand=shelly)
+[![Open **Add device** in your Home Assistant instance.](https://my.home-assistant.io/badges/add_zwave_device.svg)](https://my.home-assistant.io/redirect/add_zwave_device/?domain=shelly)
 
-[进一步了解 Home Assistant 中的 Z-Wave。](/home-assistant/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/home-assistant/integrations/zwave_js/)
 
-## 支持的设备
-
-- [Shelly Wave PM Mini](https://www.shelly.com/products/shelly-qubino-wave-pm-mini)
-- [Shelly Wave i4](https://www.shelly.com/products/shelly-qubino-wave-i4)
-- [Shelly Wave 1PM Mini](https://www.shelly.com/products/shelly-qubino-wave-1pm-mini)
-- [Shelly Wave 2PM](https://www.shelly.com/products/shelly-qubino-wave-2pm)
-- [Shelly Wave Pro 1PM](https://www.shelly.com/products/shelly-wave-pro-1-pm)
+## 支持 Home Assistant 的认证设备

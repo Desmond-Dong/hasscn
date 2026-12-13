@@ -1,25 +1,25 @@
 ---
 title: VeSync
-description: 'VeSync 集成让您可以控制连接到 VeSync App 的多种 Levoit 设备。目前，此集成支持大多数灯泡、风扇、空气净化器、开关、插座、加湿器，以及部分空气炸锅。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Fan
-  - Light
-  - Number
-  - Switch
-  - Update
 ha_release: 0.66
+ha_domain: vesync
+ha_integration_type: hub
+ha_category:
+  - Air purifiers & humidifiers
+  - Plugs & switches
+  - Cooking
 ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - '@markperdue'
-  - '@webdjoe'
-  - '@thegardenmonkey'
-  - '@cdnninja'
-  - '@iprak'
-  - '@sapuseven'
-ha_domain: vesync
+  - @markperdue
+  - @webdjoe
+  - @thegardenmonkey
+  - @cdnninja
+  - @iprak
+  - @sapuseven
 ha_platforms:
   - binary_sensor
+  - button
   - diagnostics
   - fan
   - humidifier
@@ -29,200 +29,415 @@ ha_platforms:
   - sensor
   - switch
   - update
-ha_integration_type: hub
-ha_quality_scale: bronze
-ha_dhcp: true
+description: 如何在 Home Assistant 中设置 VeSync 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # VeSync
 
-**VeSync** 集成让您可以控制连接到 VeSync App 的多种 Levoit 设备。目前，此集成支持大多数灯泡、风扇、空气净化器、开关、插座、加湿器，以及部分空气炸锅。
+**VeSync** 集成 集成可让您控制已添加到 VeSync 应用中的 Etekcity、Levoit 和 Cosori 设备。
+包括智能灯泡、墙壁开关、插座、空气净化器、风扇、加湿器和空气炸锅。
 
-设备必须先添加到 VeSync App，此集成才能发现它们。
+在此 集成 集成发现设备之前，必须先将设备添加到 VeSync 应用中。
 
 支持以下平台：
 
 - **binary sensor**
+- **button**
 - **fan**
 - **humidifier**
 - **light**
 - **number**
+- **select**
 - **sensor**
 - **switch**
 - **update**
 
 ## 支持的设备
 
-此集成支持通过 VeSync App 控制的设备。以下列出了受支持的设备，但由于同类设备可能存在多个型号，因此该列表可能并不完整。
+以下设备已知可被该集成支持。
+许多产品以多个地区型号销售。
+括号中的型号标识每个产品的特定地区版本。
 
-### Bulbs
-- Etekcity WiFi Dimmable LED Bulb (ESL100)
-- Etekcity WiFi Dimmable and Tunable White LED Bulb (ESL100CW)
+### 灯泡
 
-### Wall switches
+- Etekcity Soft White Dimmable Bulb (ESL100)
+- Etekcity Cool-to-Warm White Bulb (ESL100CW)
+- Etekcity Multicolor Bulb (ESL100MC)
+- Valceno WiFi Bulb (XYD0001)
 
-- Etekcity In Wall Smart Switch (EWSL01-USA)
-- Etekcity Wifi Dimmer Switch (ESD16)
-- Etekcity Wifi Dimmer Switch (ESWD16)
+### 墙壁开关
 
-### Outlet plugs
+- Etekcity Light Switch (ESWL01)
+- Etekcity 3-Way Light Switch (ESWL03)
+- Etekcity Dimmer Switch (ESWD16)
 
-- Etekcity 7 Amp US outlet - ESW01-USA (Round)
-- Etekcity 10 Amp US outlet - ESW10-USA (Round)
-- Etekcity 10 Amp EU outlet - ESW10-EU (Round)
-- Etekcity 15 Amp US outlet - ESW15-USA (Rectangular)
-- Etekcity 2 Plug Outdoor Outlet - ESO15-TB
+### 插座
 
-### Fans
+- Etekcity 7A WiFi Outlet (ESW01-USA, 圆形)
+- Etekcity 10A WiFi Outlet (ESW01-EU, ESW03-USA, ESW03-EU, ESW10-USA, ESW10-EU)
+- Etekcity 15A WiFi Outlet (ESW15-USA, 长方形)
+- Etekcity Outdoor Plug (ESO15-TB)
+- 其他使用 VeSync 应用的智能插头 (BSDOG01, BSDOG02, FY-PLUG, HWPLUG16, HWPLUG16A, JXUK13APLUG, WHOGPLUG, WM-PLUG, WYLDR16A1081, WYSMTOD16A, WYZYOGMINIPLUG)
 
-- Core 200S: Smart True HEPA Air Purifier
-- Core 300S: Smart True HEPA Air Purifier
-- Core 400S: Smart True HEPA Air Purifier
-- Core 600S: Smart True HEPA Air Purifier
-- EverestAir: Smart Air Purifier
-- Vital 100S Smart True HEPA Air Purifier (LAP-V102S-WUS) 
-- Vital 200S Smart True HEPA Air Purifier (LAP-V201S-WUS)
-- LEVOIT Smart Wifi Air Purifier (LV-PUR131S)
-- LEVOIT Smart Tower Fan (LTF-F422S-WUS)
+### 空气净化器
 
-### Humidifiers
+- Levoit Core 200S (LAP-C201S, LAP-C202S)
+- Levoit Core 300S (LAP-C301S, LAP-C302S)
+- Levoit Core 400S (LAP-C401S)
+- Levoit Core 600S (LAP-C601S)
+- Levoit Vital 100S (LAP-V102S)
+- Levoit Vital 200S (LAP-V201S)
+- Levoit EverestAir (LAP-EL551S)
+- Levoit Sprout Air (LAP-B851S)
+- Levoit LV-PUR131S
+- Levoit LV-RH131S
 
-- Classic200S: Classic 200S Smart Ultrasonic Cool Mist Humidifier
-- Classic300S: Classic 300S Ultrasonic Smart Humidifier
-- OasisMist 1000S Smart Ultrasonic Cool Mist Tower Humidifier (LUH-M101S-WUS)
-- Superior6000S: Superior 6000S Smart Evaporative Humidifier
+### 风扇
 
-### Air Fryers
+- Levoit Classic 42-Inch Tower Fan (LTF-F422S)
+- Levoit Pedestal Fan (LPF-R432S)
 
-- Cosori 3.7 and 5.8 Quart Air Fryer
+### 加湿器
+
+- Levoit Classic 200S
+- Levoit Classic 300S (LUH-A601S)
+- Levoit Dual 200S (LUH-D301S)
+- Levoit LV600S (LUH-A602S, LUH-A603S)
+- Levoit OasisMist 4.5L (LUH-O451S)
+- Levoit OasisMist 1000S (LUH-M101S)
+- Levoit Superior 6000S (LEH-S601S, LEH-S602S)
+- Levoit Sprout Humidifier (LEH-B381S)
+
+### 空气炸锅
+
+- Cosori Smart 3.7 and 5.8 Qt. Air Fryer (CS137-AF, CS158-AF)
+- Cosori TurboBlaze 6 Qt. Air Fryer (CAF-DC601S)
+- Cosori Dual Blaze 6.8 Qt. Air Fryer (CAF-P583S)
+- Cosori Twinfry Dual Air Fryer (CAF-TF101S, CAF-TF102S)
+- Cosori Turbo Tower Pro Smart Air Fryer (CAF-DC111S)
+
+## 不支持的设备
+
+以下设备不受该集成支持：
+
+- Levoit Aura Thermostat (LTM-A401S)
+- 未在[支持的设备](#supported-devices)下列出的 VeSync 设备，例如体重秤和其他健康产品
 
 ## 前提条件
 
-在使用此集成之前，所有设备都必须先在 VeSync App 中完成注册。注册完成后，请继续按照下面“配置”部分中的步骤操作。
+在使用此 集成 集成之前，所有设备必须已在 VeSync 应用中注册。
+注册完成后，请按照下方配置部分所述的步骤继续操作。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 VeSync hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vesync)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vesync) 按钮。
+
+- 搜索 **VeSync** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Email`**：您的 VeSync 账户的电子邮箱地址。
+- **`Password`**：您的 VeSync 账户的密码。
+
+## 支持的功能
+
+**VeSync** 集成提供以下实体。
+您获得哪些实体取决于设备类型以及您的型号向 VeSync 云报告的功能。
+每个设备的主实体（例如风扇、加湿器、灯或插座开关）使用设备的名称。
+
+### 空气炸锅
+
+每台空气炸锅都会作为一个设备添加，并带有以下实体。
+对于具有两个炸篮的空气炸锅，按钮和传感器实体会为每个炸篮各创建一次，其名称以 **Basket 1** 或 **Basket 2** 开头。
+
+#### 二进制传感器
+
+- **Sync baskets**
+  - **描述**：显示两个炸篮是否使用相同的设置。
+  - **适用于**：具有两个炸篮的空气炸锅。
+
+#### 按钮
+
+- **Stop cooking**
+  - **描述**：停止烹饪或预热。
+  - **适用于**：所有空气炸锅。
+- **Pause cooking** 和 **Resume cooking**
+  - **描述**：暂停烹饪，或以剩余时间恢复已暂停的烹饪。
+  - **适用于**：Smart 3.7 and 5.8 Qt. Air Fryer 和 Turbo Tower Pro Smart Air Fryer。
+
+#### 传感器
+
+- **Cooking status**
+  - **描述**：空气炸锅的当前状态。
+  - **值**：Appointing, Cooking, Cooking finished, Cooking stopped, Drawer pulled out, Hold, Preheating, Preheating finished, Preheating stopped, Ready, Standby
+- **Current temperature**
+  - **Description**: The current temperature inside the air fryer. The value is unknown when the air fryer is off.
+  - **Remarks**: The Dual Blaze TwinFry 10-liter air fryer does not report its current temperature. Its **Current temperature** sensors remain unknown, even while cooking. Use **Cooking set temperature** to see the target temperature.
+- **Cooking set temperature**
+  - **描述**：目标烹饪温度。
+- **Cooking set time**
+  - **描述**：为当前程序设置的烹饪时间。
+- **Cooking end**
+  - **描述**：当前程序完成的时间，包括预热。当烹饪暂停或停止时，该值未知。
+- **Preheating set time**
+  - **描述**：为当前程序设置的预热时间。
+  - **适用于**：Smart 3.7 and 5.8 Qt. Air Fryer 和 TurboBlaze 6 Qt. Air Fryer。
+
+### 空气净化器
+
+每台空气净化器都会作为一个设备添加，并带有以下实体。
+
+#### 风扇
+
+- **Fan**
+  - **描述**：打开或关闭空气净化器，并设置风扇速度和预设模式。当您设置速度时，空气净化器会切换到手动模式。
+  - **预设模式**：取决于型号，包括 Auto、Pet、Sleep 和 Turbo。
+  - **备注**：如果设备报告以下属性，风扇实体也会具有这些属性：`mode`、`active_time`、`display_status`、`child_lock` 和 `night_light`。
+
+#### 按钮
+
+- **Reset filter**
+  - **描述**：将滤网寿命重置为 100%。更换滤网后请按下它。
+  - **适用于**：Core 200S。
+
+#### 选择器
+
+- **Auto mode preference**
+  - **描述**：设置空气净化器在自动模式下的行为方式。
+  - **选项**：Default、Efficient、Quiet
+  - **适用于**：Core 系列、Vital 系列、EverestAir 和 Sprout Air。
+- **Night light level**
+  - **描述**：设置夜灯的亮度。
+  - **选项**：Off、Dim、On
+  - **适用于**：Core 200S 和 Sprout Air。
+
+#### 传感器
+
+- **Filter lifetime**
+  - **描述**：剩余滤网寿命，以百分比表示。
+  - **适用于**：报告此值的空气净化器。
+- **Air quality**
+  - **描述**：当前空气质量等级。
+  - **值**：Excellent、Good、Moderate、Poor
+  - **适用于**：带有空气质量传感器的空气净化器。
+- **PM1**、**PM2.5** 和 **PM10**
+  - **描述**：当前颗粒物浓度，单位为 µg/m³。
+  - **适用于**：测量这些值的空气净化器。PM1 和 PM10 在 EverestAir 和 Sprout Air 等型号上可用。
+- **Carbon dioxide**
+  - **描述**：当前二氧化碳水平，单位为 ppm。
+  - **适用于**：Sprout Air。
+- **Volatile organic compounds**
+  - **描述**：当前挥发性有机化合物水平。
+  - **适用于**：Sprout Air。
+
+#### 开关
+
+- **Display**
+  - **描述**：打开或关闭显示屏。
+  - **适用于**：报告其显示屏状态的空气净化器。
+- **Child lock**
+  - **描述**：锁定或解锁设备上的按钮。
+  - **适用于**：报告其童锁状态的空气净化器。
+- **Light detection**
+  - **描述**：开启后，空气净化器会对房间内的光线水平做出响应。
+  - **适用于**：Vital 200S 和 EverestAir。
+
+### 风扇
+
+每台风扇都会作为一个设备添加，并带有以下实体。
+
+#### 风扇
+
+- **Fan**
+  - **描述**：打开或关闭风扇，并设置风扇速度、预设模式和摆动。当您设置速度时，风扇会切换到普通模式。
+  - **预设模式**：取决于型号，包括 Auto、Eco、Normal、Sleep 和 Turbo。
+  - **备注**：在 Pedestal Fan 上，开启或关闭摆动会同时控制水平和垂直摆动。
+
+#### 传感器
+
+- **Temperature**
+  - **描述**：当前室温。
+  - **适用于**：Pedestal Fan。
+
+#### 开关
+
+- **Display**
+  - **描述**：打开或关闭显示屏。
+  - **适用于**：报告其显示屏状态的风扇。
+- **Child lock**
+  - **描述**：锁定或解锁设备上的按钮。
+  - **适用于**：报告其童锁状态的风扇。
+- **Mute**
+  - **描述**：使设备发出的声音静音。
+  - **适用于**：Classic 42-Inch Tower Fan。
+
+### 加湿器
+
+每台加湿器都会作为一个设备添加，并带有以下实体。
+
+#### 加湿器
+
+- **Humidifier**
+  - **描述**：打开或关闭加湿器，并设置目标湿度和模式。当您选择睡眠模式时，显示屏也会关闭。
+  - **模式**：取决于型号，包括 Auto、Humidity、Normal 和 Sleep。
+
+#### 二进制传感器
+
+- **Low water**
+  - **描述**：显示水箱是否需要加水。
+- **Water tank lifted**
+  - **描述**：显示水箱是否已从底座上取下。
+  - **适用于**：报告此值的加湿器。
+
+#### 灯
+
+- **Night light**
+  - **描述**：打开或关闭彩色夜灯，并设置其亮度和颜色。在雾化输出关闭时，您也可以控制夜灯。
+  - **适用于**：OasisMist 4.5L (LUH-O451S-WEU)。
+
+#### 数字输入
+
+- **Mist level**
+  - **描述**：设置雾化级别。范围取决于型号。
+  - **备注**：设备仅在手动模式下使用此值。
+- **Warm mist level**
+  - **描述**：设置暖雾级别。将其设置为 0 可关闭暖雾。
+  - **适用于**：LV600S 和 OasisMist 4.5L。
+
+#### 选择器
+
+- **Night light level**
+  - **描述**：设置夜灯的亮度。
+  - **选项**：Off、Dim、Bright
+  - **适用于**：Classic 300S、OasisMist 1000S (LUH-M101S-WEUR) 和 Sprout Humidifier。
+
+#### 传感器
+
+- **Humidity**
+  - **描述**：当前湿度，以百分比表示。
+- **Temperature**
+  - **描述**：当前室温。
+  - **适用于**：测量此值的加湿器，例如 Superior 6000S。
+- **Filter lifetime**
+  - **描述**：剩余滤网寿命，以百分比表示。
+  - **适用于**：报告此值的加湿器。
+- **HEPA filter lifetime**
+  - **描述**：剩余 HEPA 滤网寿命，以百分比表示。
+  - **适用于**：带有 HEPA 滤网且报告此值的加湿器。
+
+#### 开关
+
+- **Display**
+  - **描述**：打开或关闭显示屏。
+  - **适用于**：报告其显示屏状态的加湿器。
+- **Child lock**
+  - **描述**：锁定或解锁设备上的按钮。
+  - **适用于**：报告其童锁状态的加湿器。
+- **Auto Off**
+  - **描述**：开启后，加湿器在达到目标湿度时会停止，并在湿度低于目标时重新启动。
+  - **适用于**：报告此设置的加湿器。
+- **Enable drying mode while power is off**
+  - **描述**：开启后，加湿器在您关闭它后会运行干燥模式，以干燥设备内部。
+  - **适用于**：Superior 6000S 和 Sprout Humidifier。
+
+### 灯和墙壁开关
+
+- **Light**
+  - **描述**：打开或关闭灯并设置亮度。在 Cool-to-Warm White Bulb 和 Valceno WiFi Bulb 上，您还可以设置色温。
+  - **适用于**：所有灯泡和 Dimmer Switch。
+- **Switch**
+  - **描述**：打开或关闭所连接的灯。
+  - **适用于**：Light Switch 和 3-Way Light Switch。
+
+### 插座
+
+每个插座都会作为一个设备添加，并带有以下实体。
+
+#### 选择器
+
+- **Night light level**
+  - **描述**：设置夜灯模式。
+  - **选项**：Off、On、Auto
+  - **适用于**：15A WiFi Outlet。
+
+#### 传感器
+
+功率和能耗传感器会为所有插座创建。
+它们仅在具有能耗监测功能的插座上显示数值。
+您可以在[能源仪表盘](/home-assistant/docs/energy/)中使用这些能耗传感器。
+
+- **Current power**
+  - **描述**：当前功率，单位为 W。
+- **Current voltage**
+  - **描述**：当前电压，单位为 V。
+- **Energy use today**
+  - **描述**：今日能耗，单位为 kWh。
+- **Energy use weekly**
+  - **描述**：本周能耗，单位为 kWh，从周一开始计算。
+- **Energy use monthly**
+  - **描述**：本月能耗，单位为 kWh，从每月第一天开始计算。
+- **Energy use yearly**
+  - **描述**：今年能耗，单位为 kWh，从 1 月 1 日开始计算。
+
+#### 开关
+
+- **Switch**
+  - **描述**：打开或关闭插座。
+
+### 固件更新
+
+- **Firmware**
+  - **描述**：显示已安装的固件版本以及是否有更新版本可用。要安装更新，请使用 VeSync 应用。
+  - **适用于**：所有设备。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 数据更新
+
+该集成每 60 秒轮询一次 VeSync 云。
+插座的每周、每月和每年能耗数据每 6 小时获取一次，固件信息每 24 小时检查一次。
+
+## 已知限制
+
+- 不支持双因素身份验证。在设置该集成之前，请为您的 VeSync 账户关闭此功能。
+- Multicolor Bulb (ESL100MC) 仅支持亮度，Valceno WiFi Bulb (XYD0001) 仅支持亮度和色温。两者均不支持颜色控制。
+- 10A WiFi Outlet (ESW10) 没有能耗监测功能。
+- WYLDR Smart Plug (WYLDR16A1081) 没有能耗历史记录，因此其每周、每月和每年能耗传感器不会显示数值。
+- OasisMist 4.5L 的夜灯亮度无法调低至 40% 以下。
 
 ## 移除集成
 
-此集成遵循标准的集成移除流程，无需额外步骤。
+此集成遵循标准的集成移除流程。无需执行额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
-
-## 操作
-
-| Action | Description |
-|---------|-------------|
-| `update_devices` | 轮询 VeSync 服务器以查找并添加新设备 |
-
-## 功率与能耗传感器
-
-许多 VeSync 插座支持功率与能耗监测。这些数据会以传感器实体的形式提供，与插座实体并列显示。请注意，旧版本集成会将这些数据作为插座开关实体的状态属性提供。
-
-| Sensor                                    | Description                                                             | Example |
-| ------------------------------------------|-------------------------------------------------------------------------|---------|
-| `sensor.<outlet name>_current_power`      | 开关当前功耗，单位为瓦特 | 7.89    |
-| `sensor.<outlet name>_energy_use_today`   | 过去 24 小时内开关消耗的千瓦时数 | 0.12    |
-| `sensor.<outlet name>_voltage`            | 开关当前电压，单位为伏特，作为诊断传感器提供 | 120.32  |
-| `sensor.<outlet name>_energy_use_weekly`  | 从周一 12:01AM 开始计算的本周总用电量，单位为 kWh | 14.74   |
-| `sensor.<outlet name>_energy_use_monthly` | 从每月 1 日 12:01AM 开始计算的本月总用电量，单位为 kWh | 52.30   |
-| `sensor.<outlet name>_energy_use_yearly`  | 从 1 月 1 日 12:01AM 开始计算的本年总用电量，单位为 kWh | 105.25  |
-
-## 风扇与空气质量传感器
-所有 VeSync 空气净化器都会提供滤芯剩余寿命，其中部分设备还会提供空气质量测量值。
-
-| Sensor                  | Description                                                                            | Example   |
-| ----------------------- | -------------------------------------------------------------------------------------- | --------- |
-| `filter_life`           | 滤芯剩余百分比。（LV-PUR131S、Core200S/300s/400s/600s/EverestAir） | 142       |
-| `air_quality`           | 当前空气质量读数。（LV-PUR131S、Core300s/400s/600s） | excellent |
-| `pm2_5`                 | 当前空气质量读数。（Core300s/400s/600s/EverestAir） | 8         |
-
-| Switch                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `display`               | 显示屏开或关 | On        |
-
-## 风扇公开属性
-
-VeSync 空气净化器会根据型号支持的功能公开以下详细信息：
-
-| Attribute               | Description                                                                       | Example         |
-| ----------------------- | --------------------------------------------------------------------------------- | --------------- |
-| `mode`                  | 设备当前模式。（LV-PUR131S、Core200S/300s/400s） | manual          |
-| `speed`                 | 设备当前速度设置。（LV-PUR131S、Core200S/300s/400s） | high            |
-| `speed_list`            | 设备支持的可用速度列表。（LV-PUR131S） | high            |
-| `oscillating`           | 风扇当前是否正在摆动 | True            |
-| `active_time`           | 设备处于非关闭模式后的累计秒数。（LV-PUR131S） | 1598            |
-| `screen_status`         | 屏幕当前状态。（LV-PUR131S） | on              |
-| `night_light`           | 小夜灯当前状态。（Core200S/Core400s） | off             |
-| `child_lock`            | 儿童锁当前状态。（Core200S/300s/400s） | off             |
-
-| Select                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `night_light_level`     | 小夜灯亮度级别（取值：off、dim、on） | off       |
-
-## 加湿器
-
-VeSync 加湿器公开的传感器和设置。
-
-| Sensor                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `humidity`              | 当前湿度（百分比） | 35        |
-
-| Number                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `mist_level`            | 雾量强度（范围：1-9，步长：1）。仅在手动模式下可用。 | 1         |
-
-| Select                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `night_light_level`     | 小夜灯亮度级别（取值：off、dim、bright） | off       |
-
-| Switch                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `display`               | 显示屏开或关 | On        |
-| `auto_off_config`       | 当湿度超过目标值时自动关闭，低于目标值时恢复运行 | On        |
-
-
-## 二进制传感器
-
-| Binary Sensor           | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `water_lacks`           | 指示设备是否需要加水 | false     |
-| `water_tank_lifted`     | 水箱是否被提起 | false     |
-
-## 空气炸锅
-
-VeSync 空气炸锅公开的传感器和设置。
-
-| Sensor                  | Description                                                                            | Example   |
-| ----------------------- | -------------------------------------------------------------------------------------- | --------- |
-| `cook_status`           | 炸锅当前状态 | cooking   |
-| `current_temp`          | 炸锅当前内部温度；关闭时为 Unknown。 | 150C      |
-| `cook_set_temp`         | 目标烹饪温度 | 165C      |
-| `cook_set_time`         | 烹饪分钟数 | 15        |
-| `remaining_time`        | 烹饪或预热剩余分钟数 | 8         |
-| `preheat_set_time`      | 预热分钟数 | 10        |
-
-
-## 提取属性数据
-
-如果您想获取受支持设备的属性读数，比如插座电压或风扇属性，则需要创建一个 [template sensor](/home-assistant/integrations/template#state-based-template-sensors/)。
-
-在下面的示例中，请将所有 `vesync_switch` 替换为您自己设备的实体 ID。
-
-示例改编自 [TP-Link 集成](https://www.home-assistant.io/integrations/tplink/#plugs)。
-
-
-```yaml
-template:
-  - sensor:
-    - name: "Vesync voltage"
-      state: "{{ state_attr('switch.vesync_switch', 'voltage') | float(default=0) }}"
-      unit_of_measurement: "V"
-```
-
-
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

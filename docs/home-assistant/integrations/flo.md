@@ -1,53 +1,54 @@
 ---
 title: Flo
-description: 'Flo 集成集成了 Flo by Moen smart water shutoff valves(https://www.moen.com/flo) 进入家庭助理。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_domain: flo
+ha_release: 0.115
+ha_integration_type: hub
 ha_category:
-  - Binary sensor
-  - Sensor
-  - Switch
-  - Water management
+  - Meters & leak detection
+ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@dmulcahey'
-ha_domain: flo
-ha_iot_class: Cloud Polling
-ha_release: 0.115
+  - @dmulcahey
 ha_platforms:
   - binary_sensor
   - sensor
   - switch
-ha_integration_type: hub
+description: 如何将 Flo by Moen 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Flo
 
-**Flo** 集成集成了
-[Flo by Moen smart water shutoff valves](https://www.moen.com/flo) 进入家庭助理。
+**Flo** 集成 将 [Flo by Moen 智能断水阀](https://www.moen.com/flo) 集成到 Home Assistant 中。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 中支持以下设备类型：
 
-- **二进制传感器**：报告是否有任何警报。
+- **二进制传感器**：报告是否存在任何警报。
 - **传感器**：报告设备的系统模式、水流量、温度、水压和每日用水量。
-- **开关**：允许您打开和关闭断水装置上的阀门。
+- **开关**：允许您打开和关闭断水设备上的阀门。
 
+## 配置
 
-:::注意配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Flo hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 行动
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=flo)
 
-### `flo.run_health_test`
+<details>
+<summary>手动配置步骤</summary>
 
-为 Flo 设备运行运行状况测试。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-### `flo.set_away_mode`
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-将 Flo 设备设置为离开模式。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=flo) 按钮。
 
-### `flo.set_home_mode`
+- 搜索 **Flo** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-将 Flo 设备设置为家庭模式。
+</details>
 
-### `flo.set_sleep_mode`
+## 动作列表
 
-将 Flo 设备设置为睡眠模式。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

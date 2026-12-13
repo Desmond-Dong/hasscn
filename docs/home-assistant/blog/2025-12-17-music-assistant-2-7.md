@@ -1,14 +1,16 @@
 ---
-title: Music Assistant 2.7 - 接管整个音浪
-description: '<img src=''/home-assistant/images/blog/2025-12-music-assistant-2-7/art.webp'' style=''border: 0;box-shadow: none;'' alt="Music Assistant is taking over the。'
+title: Music Assistant 2.7 —— 接管电波
+description: 界面全面焕新，新增功能与服务提供方，并带来自研流媒体协议——这是我们迄今为止最大的一次更新！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Music Assistant 2.7 - 接管整个音浪
+
+# Music Assistant 2.7 —— 接管电波
 
 <img src='/home-assistant/images/blog/2025-12-music-assistant-2-7/art.webp' style='border: 0;box-shadow: none;' alt="Music Assistant is taking over the airwaves">
 
-过去几个月里，我们一直在幕后忙着“编曲”，为这次盛大的高潮做准备。今天，[Music Assistant](https://www.music-assistant.io/) 迎来了迄今最大的一次更新，节奏终于彻底落下。随着 **2.7 版本** 到来，Music Assistant 将拥有一次全面视觉翻新、一系列重量级新功能与内容提供方，以及一套我们自己亲手打造的全新流媒体协议。
+过去几个月，我们在幕后忙碌创作，为一场盛大的高潮蓄势。今天，[Music Assistant](https://www.music-assistant.io/) 迄今最大的一次更新终于正式登场。在 **2.7 版本**中，Music Assistant 迎来了全面的视觉焕新、一份榜单级的新功能与新提供方阵容，以及我们亲自*打造*的全新流媒体协议。
 
-当然，你也完全可以不读后面内容，直接更新然后亲自体验这些新东西，但那你可能会错过一些隐藏曲目。事实上，这篇博客甚至还无法覆盖全部更新内容（真的就有这么多），所以如果我们漏掉了你喜欢的内容，欢迎去评论区尽情赞美它！<!--more-->
+当然，你可以直接更新并体验所有精彩的新内容，而不必读完本文，但那样你可能会错过一些"深藏的宝藏"。事实上，这篇博客甚至无法涵盖全部内容（真的有这么多），所以如果有什么我们遗漏的，欢迎在评论区为我们高歌一曲！
+<!--more-->
 
 ### 目录
 
@@ -16,50 +18,50 @@ description: '<img src=''/home-assistant/images/blog/2025-12-music-assistant-2-7
 - [视觉焕新](#everything-in-its-right-place)
 - [用户与登录](#bulletproof)
 - [远程音乐串流](#around-the-world)
-- [介绍 Sendspin](#spin-me-right-round)
-- [AirPlay 增强](#aeroplane)
+- [Sendspin 亮相](#spin-me-right-round)
+- [AirPlay 新增功能](#aeroplane)
 - [歌词支持](#sing)
 - [智能淡入淡出](#smooth-operator)
-- [以及更多内容](#all-the-small-things)
-- [加入这场音频革命](#rebel-yell)
+- [还有更多](#all-the-small-things)
+- [加入音频革命](#rebel-yell)
 
-## “With a Little Help from My Friends”
+## "With a Little Help from My Friends"
 
 **Marvin 加入团队**
 
-Music Assistant 终于迎来了 Open Home Foundation 内第一位全职员工。不是我！我的本职工作是领导基金会的 [Ecosystems 部门](https://www.openhomefoundation.org/structure/)（负责基金会中除 Home Assistant 本体之外的所有软件项目）。[Marvin](https://github.com/MarvinSchenkel) 将在新的一年正式加入基金会，全职投入 Music Assistant，负责项目的日常推进。过去三年里，Marvin 一直在为这个项目做贡献，参与了项目中各种不同部分，尤其包括 Apple Music 和 YouTube 提供方相关工作。
+Music Assistant 迎来了 Open Home Foundation 的第一位全职员工。不，不是我！我的本职工作是领导基金会的[生态系统部门](https://www.openhomefoundation.org/structure/)（涵盖基金会所有非 Home Assistant 本体的软件项目）。[Marvin](https://github.com/MarvinSchenkel) 将在新的一年加入基金会，全职投入 Music Assistant 的开发，负责项目的日常运营。Marvin 已经为该项目贡献了三年，参与了项目的方方面面，尤其是 Apple Music 和 YouTube 提供方。
 
-别担心，我对自己的音频系统依然非常痴迷，还会继续折腾这个我珍爱的“小副业” 😁。
+不用担心，我对自己的音频设备相当痴迷，仍会继续捣鼓我的这个小宠物项目 😁。
 
-## “Everything in Its Right Place”
+## "Everything in Its Right Place"
 
 **视觉焕新**
 
 <p class="img">
     <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/overhaul.webp" alt="Screenshot of the Music Assistant app with an overhauled user interface">
-    一次实至名归的视觉刷新
+    一次应得的视觉焕新
 </p>
 
-Music Assistant 加入基金会之后，收获的不只是一个更好的“开放家庭”归宿；它也拥有了更清晰的发展方向和更多专业支持。过去有人觉得 Music Assistant 在 UI 与 UX 上还有欠缺，而在 2.7 版本中，我们终于开始对它进行一次大幅改造，让它看起来能和你的音乐一样出色！
+Music Assistant 加入基金会带给我们的远不止一个美好的*开放之家*；它为项目指明了更清晰的方向，还带来了专家级的帮助。有些人认为 Music Assistant 的短板在于其 UI 和 UX，而在 2.7 版本中，我们开始对其进行大刀阔斧的改造，让它看起来和你的音乐一样动听！
 
-这还只是一个长期过程的开始，所以未来每一次更新你都可以期待更多打磨。你最先注意到的，可能是左侧现在可折叠的导航栏——它看起来是不是有点像另一个 Assistant 😉。整体交互现在更直观，特别是对新用户更友好。设置页面也通过面包屑导航变得更容易浏览。
+这只是漫长进程的开端，因此请期待每次更新都带来更多打磨。你可能首先注意到的是屏幕左侧可折叠的导航栏，它看起来与另一位"助手"颇为相似 😉。现在它直观多了，尤其是对新用户而言。设置页面也通过面包屑导航变得更容易浏览。
 
-本次改版的最大明星，是全新的内置播放器，它允许你直接在当前浏览器里试听音乐，帮你挑选下一首歌。非常适合先确认一下接下来那首歌是否适合全家一起听，再把它一键推送到家里的每一个音箱。
+本次更新的最大明星是新的内置播放器，它让你可以在正在用来搜寻下一首曲目的浏览器中直接听音乐。非常适合在把歌曲发送到家中所有音箱之前，先确认一下下一首歌是否适合全家收听。
 
-## “Bulletproof”
+## "Bulletproof"
 
 **用户与登录**
 
 <p class="img">
     <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/login.webp" alt="Screenshot of the Music Assistant app with it's new login functionality">
-    全家都能拥有自己的用户档案！
+    全家共用的用户配置文件！
 </p>
 
-我们这次实现的许多新功能，如果没有某种登录与认证机制，其实根本不可能完成。这也是社区呼声很高的一项能力，因为即便是在家里，安全也不能被忽视。我们知道，偶尔登录一次可能有点麻烦，所以我们尽量把这一过程做得不打扰人，甚至实现了使用 Home Assistant 登录作为“单点登录”的方式。
+我们实现的许多新功能，都离不开某种形式的登录与身份验证。这是一项呼声很高的功能，因为即使是家中的安全也不容忽视。我们知道偶尔登录一次可能有点小麻烦，但我们已尽力让它尽可能不打扰你，甚至实现了一种将你的 Home Assistant 登录用作"单点登录"的方式。
 
-现在，你可以为不同用户配置各自的资料和音乐内容提供方了。终于不用再让四个 Tidal 账号同时堆在播放列表页里，挤得乱七八糟。你甚至还可以指定谁能使用哪些音箱；是时候和孩子们在你绩效评估时用办公室音箱放 Demon Hunters 的日子说再见了 😅。在设置中，前往 User Management 部分，就可以新增和编辑这些用户。
+现在你可以拥有不同的用户配置文件，各自拥有自己的音乐提供方。再也不用让四个 Tidal 账号挤在一起，把"播放列表"标签页弄得杂乱无章。你甚至可以指定谁能访问每个音箱；告别孩子们在你绩效评估时在你的办公室音箱上播放《Demon Hunters》的日子吧 😅。在设置中，前往"用户管理"部分，即可添加和编辑你的新用户。
 
-## “Around the world”
+## "Around the world"
 
 **远程音乐串流**
 
@@ -68,78 +70,78 @@ Music Assistant 加入基金会之后，收获的不只是一个更好的“开�
     无论何地，无论何时
 </p>
 
-在新登录体系支持下实现的一项重要功能，就是远程音乐串流——没错，这意味着只要能联网，你就能随时随地使用 Music Assistant。我们已经创建了一个[全新的 Web 应用](https://app.music-assistant.io/)，让你在外出时也能远程连接。
+新的登录界面带来的功能之一就是远程音乐串流——没错，只要能连上互联网，就能随时随地使用 Music Assistant。我们创建了一个[新的 Web 应用](https://app.music-assistant.io/)，让你在外出时也能远程连接。
 
-它利用了 Home Assistant Cloud 内置的多媒体流能力（WebRTC），帮助把音频从你的 Music Assistant 服务器路由到你所在的任意位置。使用此功能并**不需要**订阅 [Home Assistant Cloud](/home-assistant/cloud/)；在这里要特别感谢 Nabu Casa，免费向我们的用户提供了这些基础设施。而 Home Assistant Cloud 订阅者则还能获得更强的路由能力，在更多环境下改善串流体验。同时，这项订阅也支持了 Music Assistant 的全职开发 🙏。
+它利用 Home Assistant Link（前身为 Home Assistant Cloud）内置的多媒体串流能力（WebRTC），将音频从你的 Music Assistant 服务器路由到你所在的任何地方。使用此功能无需 [Home Assistant Link 订阅](/home-assistant/cloud/)；特别感谢 Nabu Casa 免费向我们的用户提供其基础设施。Home Assistant Link 订阅用户可以获得更强大的路由能力，在更多地方改善串流体验。该订阅同时也支持 Music Assistant 的全职开发 🙏。
 
-这种连接是点对点且端到端加密的，也就是说，没人会知道你是不是正在听 ABBA 😊。我不会说它已经足以完全替代你当前的音乐流媒体服务，但它确实是个在朋友家播放自己 FLAC 收藏的绝佳办法。你甚至可以同时打开两个 Web 应用实例，把同一音频串流到两台设备上，而且它们还会保持同步……*但这到底是怎么做到的？*
+这种连接是点对点且端到端加密的，也就是说没人会知道你在听 ABBA 😊。我不会说它已经准备好取代你现在的音乐流媒体服务，但它是在朋友家播放你的 FLAC 文件的绝佳方式。你甚至可以打开两个 Web 应用实例，串流到两台设备，它们会保持同步……*这到底是怎么做到的？*
 
-## “Spin me right round”
+## "Spin me right round"
 
-**介绍 Sendspin**
+**Sendspin 亮相**
 
-一段时间以来，Music Assistant 团队一直在寻找一种最适合的方式，把音频、专辑封面以及其他音乐可视化内容发送到我们家中的各种设备上。市面上确实有一些项目在音频流传输方面做得很酷，但没有哪个能完全满足我们的需求。所以，当它还不存在时，那就只能自己动手造了。
+一段时间以来，Music Assistant 团队一直在寻找将音频、专辑封面和其他音乐可视化内容串流到家中的各种设备的最佳方式。市面上有一些在音频串流方面做着很酷事情的项目，但没有一个符合我们的需求。所以，既然它不存在，那就该动手建造了。
 
-于是，**Sendspin** 诞生了。这是一种全新的多媒体流与同步协议。它完全开源，而且可免费使用。Sendspin 不仅可以传输高保真音频，还能传输专辑封面和可视化数据，并根据每台设备的能力自动适配。想象一下：电子纸屏幕展示专辑封面，多台音箱同步播放，智能灯光随节奏律动。
+隆重推出 **Sendspin**，一个全新的多媒体串流与同步协议。它完全开源且可免费使用。Sendspin 可以串流高保真音频、专辑封面和可视化数据，并自动适配每台设备的能力。想象一下：电子墨水屏展示专辑封面，多个音箱同步播放，智能灯随节奏脉动。
 
-目前，使用它的最佳方式是在浏览器中，或者在运行测试版固件的 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 上。我们还构建了实验性支持，让 Sendspin 可以在支持 Google Cast 的音箱上运行（也正在研究如何让它在支持 AirPlay 的音箱上工作），从而为大量硬件打开大门。
+目前使用它的最佳方式是通过浏览器，或运行测试版固件的 [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe/)。我们构建了在支持 Google Cast 的音箱上使用 Sendspin 的实验性功能（我们也计划对支持 AirPlay 的音箱做同样的事），这将使 Sendspin 能与大量不同的硬件配合工作。
 
-特别感谢 Open Home Foundation 的 [Maxim](https://github.com/maximmaxim345) 和 [Kevin](https://github.com/kahrendt)，他们在让 Sendspin 成为现实这件事上起到了真正“不可或缺”的作用。尽管它今天已经能做出不少令人印象深刻的事情，但这仍然只是一个技术预览。因此，这次公告其实也是我们向所有**开发者和 DIY 音频爱好者发出的公开召唤**——[我们需要你一起来构建和测试它](https://www.sendspin-audio.com/)。规范已经在那里了，现在就开始基于它动手吧！
+特别感谢 Open Home Foundation 的 [Maxim](https://github.com/maximmaxim345) 和 [Kevin](https://github.com/kahrendt)，他们为 Sendspin 的实现发挥了*关键*作用。尽管它今天已经能做一些令人印象深刻的事情，但它仍是一个技术预览版，而这次公告是我们**向所有开发者和 DIY 音频爱好者的召集令**——[我们需要你的帮助来构建和测试它](https://www.sendspin-audio.com/)。规范就在这里，开始用它构建吧！
 
-生活中最好的东西都值得分享，而你的音乐也理应像我们热爱的自由软件一样自由开放。那就转起唱片 💿，落下唱针，把音乐送到你整个家里吧。
+人生中最美好的事物都值得分享，你的音乐也应该像我们所热爱的软件一样自由开放。所以，转动那张唱片 💿，放下唱针，让音乐传遍你的整个家。
 
-## “Aeroplane”
+## "Aeroplane"
 
-**AirPlay 增强**
+**AirPlay 新增功能**
 
-我们最近已经加入了对外部音频输入源的支持，第一个就是 Spotify Connect。这让你可以把 Spotify app 中的音频传到 Music Assistant 服务器，再由它分发到你家里的所有音箱上，即便这些音箱本身不支持 Spotify Connect。现在，我们又进一步加入了将 AirPlay 音频送入 Music Assistant 的能力，接下来你就能把它再发送到家中的任意位置。
+我们最近增加了对外部音源的支持，首先是 Spotify Connect。这让你可以从 Spotify 应用串流音频到你的 Music Assistant 服务器，再由它发送到你所有的音箱，即使它们不支持 Spotify Connect。我们现在增加了向 Music Assistant 发送 AirPlay 音频的能力，然后你可以把它发送到家中的任何地方。
 
-我们现在也支持把 AirPlay 2 音箱作为播放器提供方使用，这意味着你可以在所有支持 AirPlay 2 的音箱（比如 HomePods）之间实现完美同步播放。我们建议你仔细阅读文档中的限制说明，因为并不是所有 AirPlay 2 设备都一样靠谱 🤦‍♂️。
+我们现在还支持将 AirPlay 2 音箱作为播放器提供方，这意味着所有支持 AirPlay 2 的音箱（如 HomePod）之间可以实现完美同步的音频。我们建议阅读文档中的限制说明，因为并非所有 AirPlay 2 设备都是生而平等的 🤦‍♂️。
 
-## “Sing”
+## "Sing"
 
 **歌词支持**
 
 <p class="img">
     <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/lyrics.webp" alt="Screenshot of the Music Assistant player with lyrics alongside album art">
-    是时候开启卡拉 OK 模式了！
+    卡拉 OK 时间到！
 </p>
 
-以后再也不用靠猜来听懂 Kurt 在《Smells Like Teen Spirit》里到底唱了什么了。从 Music Assistant 2.6 开始，你已经可以看到当前播放歌曲的歌词。如果歌词提供方支持，还能实现逐句时间同步，效果就更像卡拉 OK。打开播放队列菜单后，你会看到“lyrics”标签页（只有当歌曲名、歌手和专辑能正确匹配到歌词提供方时，这个标签页才会显示）。我们最初支持的是 LRCLIB，之后又加入了 Tidal 歌词同步、Genius 歌词以及本地 LRC 文件。
+再也不用猜测 Kurt 在《Smells Like Teen Spirit》里唱的是什么了。从 Music Assistant 2.6 开始，你可以看到正在播放歌曲的歌词。如果歌词提供方支持，还可以让歌词与时间同步，更像卡拉 OK。打开队列菜单即可找到歌词，它位于"歌词"标签页中（只有当曲目名称、艺术家和专辑与歌词提供方匹配时，该标签页才会出现）。我们从支持 LRCLIB 开始，之后又增加了 Tidal 歌词同步、Genius 歌词以及本地 LRC 文件。
 
-## “Smooth operator”
+## "Smooth operator"
 
 **智能淡入淡出**
 
 <p class="img">
     <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/crossfade.webp" alt="Screenshot of the Music Assistant app showing the smart fades setting">
-    让你的播放列表无缝衔接
+    让你的播放列表天衣无缝
 </p>
 
-现在，Music Assistant 可以成为你家里的私人 DJ，在不同歌曲之间进行自然衔接，而且和真正的 DJ 不同，它永远会接你的点歌 😎。这次更新新增了 *Smart fading*，它会考虑每首歌的 BPM，使歌曲之间的 crossfade 听起来更自然。启用方式也很简单：进入你想设置的播放器，向下滚动到 Audio 部分，然后选择“Enable Smart Fades”。
+Music Assistant 现在是你的私人驻家 DJ，能将一首歌完美地过渡到下一首，而且与 DJ 不同的是，它总是接受你的点歌 😎。本次最新更新加入了*智能淡入淡出*，它会考虑每首歌的 BPM，让歌曲之间的交叉淡入淡出听起来更自然。要开启它，请前往你选择的播放器，向下滚动到"音频"部分，选择"启用智能淡入淡出"。
 
-## “All the small things”
+## "All the small things"
 
-**以及更多内容**
+**还有更多**
 
-这些更新其实一点都不“小”，但我实在写不下了，所以这里快速列一下剩余热榜：
+这些更新没有一个是*小事*，但篇幅有限，以下是其余的热门榜单：
 
-- 现在加入了 DSP 预设，让你能快速保存并应用自定义配置。
-- 通过新增 scrobbling，你现在可以追踪并分享自己的收听历史，支持 LastFM、ListenBrainz 和 Subsonic。
-- 新增了多个播放器提供方，包括 Yamaha MusicCast，以及运行 Media Assistant 的 Roku 设备。
-- 新增 VBAN 作为输入提供方。
-- 新增的电台和播客提供方包括 Radio Paradise、Podcast Index、BBC Sounds、gPodder、iTunes Podcasts、Dl.fm 和 ARD Audiothek。
-- 没法跟着 Phish 一起巡演？好在新增的 Phish.in 提供方能帮到你。如果你想听更多现场演出，还有 Nugs.net。
-- 另一个很有意思的“音频杂货铺”是 Internet Archive，现在也能作为一个内容提供方添加进来。
-- 日本最大的流媒体平台之一 Niconico 现在也加入为音频提供方了 ㊗️。
+- 现在有 DSP 预设，可以快速保存和应用自定义配置。
+- 可以记录和分享你的收听历史，新增了 scrobbling 功能，支持 LastFM、ListenBrainz 和 Subsonic。
+- 新增了多个播放器提供方，包括 Yamaha MusicCast 以及运行 Media Assistant 的 Roku 设备。
+- 新增 VBAN 作为新的输入提供方。
+- 新的电台和播客提供方包括 Radio Paradise、Podcast Index、BBC Sounds、gPodder、iTunes Podcasts、Dl.fm 和 ARD Audiothek。
+- 无法追随 Phish 的巡演？幸运的是，新的 Phish.in 提供方帮你搞定。如果你想要更多现场音乐，还有 Nugs.net。
+- 另一个很酷的音频大杂烩是 Internet Archive，它现在可以作为提供方添加。
+- 日本最大的流媒体平台之一 Niconico 已作为音频提供方加入 ㊗️。
 
-## “Rebel yell”
+## "Rebel yell"
 
 **加入音频革命**
 
 <p class="img">
     <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/playing.webp" alt="Google Nest Hub playing Music Assistant alongside a Home Assistant Voice Preview Edition">
-    Music Assistant 现在也兼容 Cast！
+    Music Assistant 也支持投屏！
 </p>
 
-你的音乐，你的播放器——是时候重新夺回对音乐以及播放设备的掌控权了。如果你还不熟悉 Music Assistant，可以先看看[这里的入门指南](https://www.music-assistant.io/)。虽然我们对这次的新功能非常兴奋，但我们可完全没有打算按下暂停键。欢迎在评论区或 [Discord](https://discord.com/invite/kaVm8hGpne) 告诉我们你的想法。
+你的音乐，你的播放器——是时候夺回对你音乐以及你想播放它的设备的控制权了。如果你是 Music Assistant 的新手，请查看[如何开始使用](https://www.music-assistant.io/)。虽然我们对这些新功能感到兴奋，但我们不会按下暂停键。我们期待在评论区或 [Discord](https://discord.com/invite/kaVm8hGpne) 上听到你的反馈。

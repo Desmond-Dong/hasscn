@@ -1,30 +1,27 @@
 ---
-title: Manual Alarm 控制面板
-description: 'Manual Alarm 控制面板集成可让你在 Home Assistant 中创建报警系统。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Alarm
-  - Helper
+title: Manual alarm control panel
 ha_release: 0.7.6
-ha_quality_scale: internal
 ha_domain: manual
-ha_iot_class: Calculated
-ha_platforms:
-  - alarm_control_panel
-ha_integration_type: helper
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_integration_type: helper
+ha_category:
+  - Helpers
+  - Alarm systems
+ha_iot_class: calculated
+ha_quality_scale: internal
+ha_platforms:
+  - alarm_control_panel
+description: 将手动报警集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Manual Alarm 控制面板
 
-**Manual Alarm 控制面板**集成可让你在 Home Assistant 中创建报警系统。
+**手动报警控制面板**（Manual Alarm control panel）集成 让您能够在 Home Assistant 中创建报警系统。
 
 ## 配置
 
-要启用此集成，请将以下内容添加到你的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要启用此 集成，请将以下几行添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Example configuration.yaml entry
@@ -34,49 +31,49 @@ alarm_control_panel:
 
 ```yaml
 name:
-  description: 报警器的名称。
+  description: 报警的名称。
   required: false
   type: string
   default: HA Alarm
 unique_id:
-  description: 为实体创建唯一 ID。
+  description: 为实体（entity）创建唯一 ID。
   required: false
   type: string
 code:
   description: >
-    如果定义了此项，则在前端启用或停用报警时需要输入该代码。
-    **code** 和 **code_template** 只能二选一。
+    如果定义了此项，则指定在前端启用或禁用报警所需的代码。
+    **code** 和 **code_template** 只能指定其中一个。
   required: exclusive
   type: string
 code_template:
   description: >
-    如果定义了此项，则返回一个用于在前端启用或停用报警的代码；空字符串表示不校验代码。
-    在模板中，变量 **from_state** 和 **to_state** 分别表示当前状态和目标状态。
-    **code** 和 **code_template** 只能二选一。
+    如果定义了此项，则返回在前端启用或禁用报警所需的代码；空字符串表示不检查代码。
+    在模板内部，变量 **from_state** 和 **to_state** 分别标识当前状态和目标状态。
+    **code** 和 **code_template** 只能指定其中一个。
   required: exclusive
   type: string
 code_arm_required:
-  description: 如果为 true，启用报警时需要代码。
+  description: 如果为 true，则布防报警时需要输入代码。
   required: false
   type: boolean
   default: true
 delay_time:
-  description: 报警触发前，`pending` 状态持续的秒数。
+  description: 触发报警之前“pending”（待触发）状态的持续时间（秒）。
   required: false
   type: integer
   default: 60
 arming_time:
-  description: 状态变更前，`arming` 状态持续的秒数。
+  description: 状态实际改变之前“arming”（布防中）状态的持续时间（秒）。
   required: false
   type: integer
   default: 60
 trigger_time:
-  description: 报警响起时，`triggered` 状态持续的秒数。
+  description: 报警处于“triggered”（已触发）状态并正在报警的持续时间（秒）。
   required: false
   type: integer
   default: 120
 disarm_after_trigger:
-  description: 如果为 true，报警触发后会自动撤防，而不是返回到之前的状态。
+  description: 如果为 true，报警在触发后将自动撤防，而不是返回到之前的状态。
   required: false
   type: boolean
   default: false
@@ -86,33 +83,33 @@ arming_states:
   type: list
   default: armed_away, armed_home, armed_night, armed_vacation, armed_custom_bypass
 armed_custom_bypass/armed_home/armed_away/armed_night/armed_vacation/disarmed/triggered:
-  description: 各状态专属设置
+  description: 特定状态的设置
   required: false
   type: list
   keys:
     delay_time:
-      description: **delay_time** 的状态专属设置（**triggered** 除外）
+      description: "**delay_time** 的特定状态设置（除 **triggered** 外的所有状态）"
       required: false
       type: integer
     arming_time:
-      description: **arming_time** 的状态专属设置（**disarmed** 和 **triggered** 除外）
+      description: "**arming_time** 的特定状态设置（除 **disarmed** 和 **triggered** 外的所有状态）"
       required: false
       type: integer
     trigger_time:
-      description: **trigger_time** 的状态专属设置（**triggered** 除外）
+      description: "**trigger_time** 的特定状态设置（除 **triggered** 外的所有状态）"
       required: false
       type: integer
 ```
 
-### 事件：Manual alarm bad code attempt
+### 事件：手动报警代码错误尝试
 
-当尝试更改手动报警控制面板状态（比如布防或撤防）且因输入了无效代码而失败时，会触发 `manual_alarm_bad_code_attempt` 事件。
+当更改手动报警控制面板状态的尝试（例如布防或撤防）因输入了无效代码而失败时，将触发 `manual_alarm_bad_code_attempt` 事件。
 
 #### 事件数据
 
-- **entity_id** (string): 报警控制面板的实体 ID（例如 `alarm_control_panel.my_alarm`）。
-- **target_state** (string): 尝试切换到的目标状态（例如 `disarmed`、`armed_away`、`armed_home`）。
-- **user_id** (string): 发起服务调用的用户 ID（如果可用）。
+- **entity_id**（string）：报警控制面板的实体 ID（例如 `alarm_control_panel.my_alarm`）。
+- **target_state**（string）：尝试的目标状态（例如 `disarmed`、`armed_away`、`armed_home`）。
+- **user_id**（string）：发起该操作的用户 ID（如果可用）。
 
 自动化触发器示例：
 
@@ -120,7 +117,7 @@ armed_custom_bypass/armed_home/armed_away/armed_night/armed_vacation/disarmed/tr
 automation:
   - alias: "Notify on invalid manual alarm code attempt"
     trigger:
-      - platform: event
+      - trigger: event
         event_type: manual_alarm_bad_code_attempt
     actions:
       - action: notify.your_notification_service # Replace with your actual notification service
@@ -133,28 +130,28 @@ automation:
 
 ## 状态机
 
-Manual Alarm 集成的状态机较复杂，但功能强大。状态转换由三个值控制：**delay_time**、**arming_time** 和 **trigger_time**。这些值可以来自默认配置，也可以来自特定状态的覆盖配置。
+手动报警集成的状态机复杂但功能强大。状态转换根据三个值进行计时：**delay_time**、**arming_time** 和 **trigger_time**。这些值可以来自默认配置变量，也可以来自特定状态的覆盖设置。
 
-当报警进入布防时，状态会先进入 **arming**，持续目标状态的 **arming_time** 秒，然后再切换到对应的 “armed” 状态。请注意，**code_template** 的 **to_state** 变量不会收到 “arming”；**to_state** 始终是用户请求的目标状态。不过 **from_state** *可能* 为 “arming”。
+当报警被布防时，其状态首先进入 **arming**（布防中），持续秒数等于目标状态的 **arming_time**，然后转换为某个“armed”（已布防）状态。请注意，**code_template** 在 **to_state** 变量中永远不会接收到“arming”；相反，**to_state** 包含用户请求的状态。不过，**from_state** *可以* 包含“arming”。
 
-当报警被触发时，状态会先进入 **pending**，持续前一个状态的 **delay_time** 秒，然后切换到 “triggered” 状态。触发报警时不会校验代码，因此 **code_template** 的 **to_state** 也不会是 “triggered”；同样地，**from_state** *可能* 为 “triggered”。
+当报警被触发时，其状态首先进入 **pending**（待触发），持续秒数等于之前状态的 **delay_time**。然后报警转换为“triggered”（已触发）状态。触发报警时从不检查代码，因此 **code_template** 的 **to_state** 变量也永远不会包含“triggered”；同样，**from_state** *可以* 包含“triggered”。
 
-报警会在 “triggered” 状态停留前一状态 **trigger_time** 指定的秒数。随后根据 **disarm_after_trigger** 的设置，返回前一状态或切换到 **disarmed**。如果前一状态的 **trigger_time** 为 0，则不会进入 “triggered”，报警会保持在布防状态。
+报警在“triggered”状态下保持的秒数等于之前状态的 **trigger_time**。然后，根据 **disarm_after_trigger** 的设置，它会返回到之前的状态或 **disarmed**（已撤防）。如果之前状态的 **trigger_time** 为零，则到“triggered”的转换将被完全阻止，报警保持已布防状态。
 
-每个设置都适用于不同场景。**arming_time** 可以在进入 “armed” 状态前给你留出离开建筑物的时间。
+每项设置在不同的场景中都有用。**arming_time** 给您留出离开建筑物的时间（针对“armed”状态）。
 
-**delay_time** 可用于给撤防留出缓冲时间，并且很灵活。比如，你可以为 “armed away” 设置延迟，以避免车库门开启时立即触发报警，而 “armed home” 则不设置延迟。
+**delay_time** 可以灵活地用于留出撤防报警的时间。例如，您可以为“armed away”（离家布防）状态指定延迟时间，以避免在车库门打开时触发报警，但不为“armed home”（在家布防）状态指定。
 
-**trigger_time** 可用于在撤防状态下禁用报警触发，也可以用于夜间仅让警报器短时鸣响。
+**trigger_time** 可用于在撤防时禁用报警，但也可以用于例如在夜间让警笛响较短的时间。
 
 ## 示例
 
 在下面的配置示例中：
 
-- 只允许 `armed_away` 和 `armed_home` 两种布防状态
-- `disarmed` 状态不会触发报警
-- `armed_home` 状态下不会给你留离开或撤防时间
-- 其他状态会给你 30 秒离开时间，回家后有 20 秒可用于撤防
+- 允许的布防状态只有 `armed_away` 和 `armed_home`。
+- `disarmed` 状态从不触发报警。
+- `armed_home` 状态不会留出离开建筑物或撤防报警的时间。
+- 其他状态将给出 30 秒的时间在触发报警前离开建筑物，以及 20 秒的时间在返回后撤防报警。
 
 ```yaml
 # Example configuration.yaml entry
@@ -176,7 +173,7 @@ alarm_control_panel:
       delay_time: 0
 ```
 
-本节其余部分提供了一些在真实场景中使用该面板的示例。
+在本节的其余部分，您将找到一些关于如何使用此面板的实际示例。
 
 ### 传感器
 
@@ -223,7 +220,7 @@ automation:
           message: "ALARM! The alarm has been triggered"
 ```
 
-当门被正确解锁时撤防。
+在门被正确解锁时撤防报警。
 
 ```yaml
 automation:
@@ -239,8 +236,7 @@ automation:
           entity_id: alarm_control_panel.home_alarm
 ```
 
-在报警布防（Away/Home）、撤防和 Pending 状态时发送通知
-
+在报警布防（离家/在家）、撤防和处于待触发状态时发送通知
 
 ```yaml
 - alias: 'Send notification when alarm is Disarmed'
@@ -291,5 +287,3 @@ automation:
         message: >
           ALARM! The alarm is armed in Home mode {{ states('sensor.date_time') }}
 ```
-
-

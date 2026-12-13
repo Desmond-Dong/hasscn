@@ -32,8 +32,6 @@ description: '这是由社区整理的常见问题列表，涵盖 Home Assistant
 ### 其他问题
 
 - [404 错误](/home-assistant/faq/404)
-- [pip 安装问题](/home-assistant/faq/pip)
-- [libyaml 问题](/home-assistant/faq/libyaml)
 
 ## 获取更多帮助
 

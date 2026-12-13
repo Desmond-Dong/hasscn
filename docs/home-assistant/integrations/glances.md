@@ -1,75 +1,96 @@
 ---
 title: Glances
-description: 'Glances 集成允许您监控由 Glances(https://github.com/nicolargo/glances) API 提供的系统信息。这使得可以跟踪远程主机并在 Home Assistant 中显示其统计信息。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - System monitor
-ha_iot_class: Local Polling
 ha_release: 0.7.3
+ha_domain: glances
+ha_integration_type: service
+ha_category:
+  - Monitoring
+ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@engrbm87'
-ha_domain: glances
+  - @engrbm87
 ha_platforms:
+  - diagnostics
   - sensor
-ha_integration_type: service
+description: 将 Glances 传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Glances
 
-**Glances** 集成允许您监控由 [Glances](https://github.com/nicolargo/glances) API 提供的系统信息。这使得可以跟踪远程主机并在 Home Assistant 中显示其统计信息。
+**Glances** 集成 集成允许您监控由 [Glances](https://github.com/nicolargo/glances) API 提供的系统信息。这使您能够跟踪远程主机并在 Home Assistant 中显示其统计数据。
 
 ## 设置
 
 :::important
-对 Glances api 版本 2 的支持已弃用。建议将您的 Glances 服务器升级到版本 3。升级后，重新加载集成以重新连接。
-
+对 Glances API 版本 2 的支持已被弃用。建议将您的 Glances 服务器升级到版本 3。升级后，请重新加载集成以重新连接。
 :::
-这些传感器需要在主机上运行 [Web 服务器模式](https://glances.readthedocs.io/en/latest/quickstart.html#web-server-mode) 的 `glances` 实例。支持的最低 `glances` 版本为 2.3。
 
-有关自动启动 `glances` 的详细信息，请参阅[通过 Systemd 启动 Glances](https://github.com/nicolargo/glances/wiki/Start-Glances-through-Systemd)。  
+这些传感器需要在主机上以 [Web 服务器模式](https://glances.readthedocs.io/en/latest/quickstart.html#web-server-mode) 运行一个 `glances` 实例。支持的最低 `glances` 版本为 2.3。
 
+有关自动启动 `glances` 的详细信息，请参阅 [通过 Systemd 启动 Glances](https://github.com/nicolargo/glances/wiki/Start-Glances-through-Systemd)。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
+
+要将 Glances service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=glances)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=glances) 按钮。
+
+- 搜索 **Glances** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 集成实体
 
-如果平台可用，Glances 集成将添加以下传感器：
+如果平台中可用，Glances 集成将添加以下传感器：
 
 - 对于每个检测到的磁盘（或挂载点），将创建以下传感器：
-  - disk_use_percent：已使用的磁盘空间百分比。
-  - disk_use：已使用的磁盘空间。
-  - disk_free：空闲磁盘空间。
+  - disk_use_percent：已用磁盘空间的百分比。
+  - disk_use：已用磁盘空间。
+  - disk_free：可用磁盘空间。
+  - disk_size：磁盘总大小。
 - 对于每个检测到的物理磁盘，将创建以下传感器：
-  - diskio_read：从设备读取数据的平均速率（兆字节/秒）。
-  - diskio_write：向设备写入数据的平均速率（兆字节/秒）。
-- memory_use_percent：已使用的内存百分比。
-- memory_use：已使用的内存。
-- memory_free：空闲内存。
-- swap_use_percent：已使用的交换空间百分比。
-- swap_use：已使用的交换空间。
-- swap_free：空闲交换空间。
+  - diskio_read：从设备读取数据的平均速率，单位为每秒兆字节。
+  - diskio_write：写入设备数据的平均速率，单位为每秒兆字节。
+- memory_use_percent：已用内存的百分比。
+- memory_use：已用内存。
+- memory_free：可用内存。
+- swap_use_percent：已用交换空间的百分比。
+- swap_use：已用交换空间。
+- swap_free：可用交换空间。
 - processor_load：负载。
-- process_running：运行中的进程数。
+- process_running：正在运行的进程数。
 - process_total：进程总数。
 - process_thread：线程数。
-- process_sleeping：休眠中的进程数。
-- cpu_use_percent：已使用的 CPU 百分比。
-- sensor_temp：每个提供温度的设备的温度传感器（取决于平台）。
-- docker_active：活动 Docker 容器的数量。
-- docker_cpu_use：Docker 容器的总 CPU 使用百分比。
+- process_sleeping：处于休眠状态的进程数。
+- cpu_use_percent：已用 CPU 的百分比。
+- sensor_temp：为每个提供温度的设备创建的温度传感器（取决于平台）。
+- docker_active：活跃 Docker 容器的数量。
+- docker_cpu_use：Docker 容器的总 CPU 使用率百分比。
 - docker_memory_use：Docker 容器使用的总内存。
 - 对于每个检测到的 RAID，将创建以下传感器：
-  - raid_available：RAID 可用的设备数量。
-  - raid_used：RAID 使用的设备数量。
+  - raid_available：RAID 可用设备的数量。
+  - raid_used：RAID 已使用设备的数量。
 - 对于每个检测到的网络接口，将创建以下传感器：
-  - network_rx：自上次更新以来接收数据的平均速率（兆比特/秒）。
-  - network_tx：自上次更新以来发送数据的平均速率（兆比特/秒）。
+  - network_rx：自上次更新以来接收数据的平均速率，单位为每秒兆比特。
+  - network_tx：自上次更新以来发送数据的平均速率，单位为每秒兆比特。
 - 对于每个检测到的 GPU（显卡），将创建以下传感器：
-  - memory_use：已使用的可用显存百分比。
-  - processor_use：GPU 处理器负载百分比。
-  - temperature：GPU 报告的温度，单位摄氏度。
-  - fan_speed：GPU 风扇速度，百分比。
+  - memory_use：已用可用 VRAM 的百分比。
+  - processor_use：GPU 处理器的负载百分比。
+  - temperature：GPU 报告的温度，单位为摄氏度。
+  - fan_speed：GPU 风扇的转速百分比。
 - uptime：服务器运行时间。
 
-并非所有平台都能提供所有指标。例如，GPU 传感器需要安装 py3nvml Python 包，而 CPU 温度传感器需要在 Ubuntu 中安装和配置 `lmsensors`，在其他平台可能完全不可用。
+并非所有平台都能提供所有指标。例如，GPU 传感器需要安装 py3nvml Python 包，CPU 温度传感器需要在 Ubuntu 中安装并配置 `lmsensors`，并且在其他平台上可能完全不可用。

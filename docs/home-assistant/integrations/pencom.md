@@ -1,32 +1,29 @@
 ---
 title: Pencom
-description: 'Pencom Design(https://www.pencomdesign.com/) 是一家面向商业和工业应用制造计算机控制继电器、I/O 和定制板卡的厂商。这个面向 Pencom 继电器控制板(https://www.pencomdesign.com/relay-boards)的接口设计为通过以太网转串。'
-ha_category:
-  - Switch
 ha_release: 0.85
-ha_iot_class: Local Polling
 ha_domain: pencom
-ha_platforms:
-  - switch
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Boards & hardware interfaces
+  - Plugs & switches
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - switch
+description: 如何使用 Pencom Designs 8 通道继电器板。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Pencom
 
-[Pencom Design](https://www.pencomdesign.com/) 是一家面向商业和工业应用制造计算机控制继电器、I/O 和定制板卡的厂商。这个面向 [Pencom 继电器控制板](https://www.pencomdesign.com/relay-boards)的接口设计为通过以太网转串口适配器（NPort）工作。每个开关（继电器）都可以打开或关闭，并且可以读取继电器状态。
+[Pencom Design](https://www.pencomdesign.com/) 是一家为商业和工业应用生产计算机控制的继电器、I/O 和定制电路板的制造商。此与 [Pencom 继电器控制板](https://www.pencomdesign.com/relay-boards) 的接口设计为通过以太网转串口适配器（NPort）工作。每个开关（继电器）都可以被打开/关闭，并且可以读取继电器的状态。
 
 ## 配置
 
-Pencom 继电器可以串接，最多支持 8 块板卡。要在您的安装中启用 Pencom，请将其添加到您的 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+Pencom 继电器可以菊花链方式连接，最多支持 8 块板。要在你的安装中启用 Pencom，请将其添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
-```yaml
-# `configuration.yaml` 配置示例
+``` yaml
+# Example configuration.yaml entry
 switch:
   - platform: pencom
     host: host.domain.com
@@ -44,7 +41,7 @@ switch:
 
 ```yaml
 host:
-  description: 以太网转串口适配器的 IP 地址。假定该适配器已预先配置完成。
+  description: 以太网转串口适配器的 IP 地址。假定该适配器已预先配置好。
   required: true
   type: string
 port:
@@ -52,7 +49,7 @@ port:
   required: true
   type: integer
 boards:
-  description: 串接在一起的板卡数量（默认为 1）。
+  description: 以菊花链方式连接的板数（默认为 1）。
   required: false
   type: integer
 relays:
@@ -65,11 +62,11 @@ relays:
       required: true
       type: string
     addr:
-      description: 板卡上的继电器编号，从 0 开始。
+      description: 板上的继电器，从 0 开始。
       required: true
       type: integer
     board:
-      description: 板卡编号（默认为 1）。
+      description: 板编号（默认为 1）。
       required: false
       type: integer
 ```

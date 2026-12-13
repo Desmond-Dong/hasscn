@@ -1,27 +1,28 @@
 ---
 title: 参与 Hacktoberfest
-description: '今年 Home Assistant 将参加 Hacktoberfest。这是由 DigitalOcean 和 GitHub 组织、旨在支持并庆祝开源的活动。活动思路很简单：像 Home Assistant 这样的开源项目会整理一批适合入门的 bug、功能与文档改进任务。'
+description: Home Assistant 将参与 Hacktoberfest，帮助人们入门开源。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
+
 # 参与 Hacktoberfest
 
-今年 Home Assistant 将参加 [Hacktoberfest]。这是由 DigitalOcean 和 GitHub 组织、旨在支持并庆祝开源的活动。活动思路很简单：像 Home Assistant 这样的开源项目会整理一批适合入门的 bug、功能与文档改进任务，而你（现在或未来的贡献者）可以来完成它们。只要你在 10 月提交 4 个 pull request，就能获得一件限量版 Hacktoberfest T 恤！
+Home Assistant 将参加今年的 [Hacktoberfest]，这是由 DigitalOcean 和 GitHub 组织的一项活动，旨在支持和庆祝开源。这个活动的想法是：像 Home Assistant 这样的开源项目会收集一批入门级的缺陷、功能和文档改进，而作为现在或未来的贡献者，你将去修复它们。如果你在十月份提交了四个 pull request，你就能赢得一件限量版 Hacktoberfest T 恤！
 
-为什么要为 Home Assistant 做贡献：
+为什么为 Home Assistant 做贡献：
 
-  - 使用 Python 3 开发，测试覆盖率达 94%
-  - 社区活跃且乐于助人
-  - 对新贡献者非常友好
+ - 使用 Python3 编写，测试覆盖率达 94%
+ - 活跃且乐于助人的社区
+ - 对新贡献者友好
 
 入门资源：
 
-  - [注册 Hacktoberfest][Hacktoberfest-reg]
-  - [Home Assistant 入门级 issue 列表][issues]
-  - [开发环境配置说明][dev-env]
-  - [Home Assistant 开发者聊天室][dev-chat]
-  - [Home Assistant 开发论坛][dev-forum]
-  - [Hacktoberfest 官网][Hacktoberfest]
+ - [注册参加 Hacktoberfest][Hacktoberfest-reg]
+ - [Home Assistant 入门级议题列表][issues]
+ - [搭建开发环境的说明][dev-env]
+ - [Home Assistant 开发聊天][dev-chat]
+ - [Home Assistant 开发论坛][dev-forum]
+ - [Hacktoberfest 网站][Hacktoberfest]
 
-你不是程序员但也想为 Home Assistant 贡献？可以看看 [Home Assistant 网站的入门级 issue 列表][issues-doc]。
+你不是程序员，但仍想为 Home Assistant 做贡献？请查看我们的 [Home Assistant 网站入门级议题列表][issues-doc]。
 
 [![Hacktober fest logo][logo]][Hacktoberfest]
 

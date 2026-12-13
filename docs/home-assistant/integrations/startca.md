@@ -1,33 +1,29 @@
 ---
 title: Start.ca
-description: 'Integrate your Start.ca(https://www.start.ca/) account information into Home Assistant. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Network
 ha_release: 0.64
-ha_iot_class: Cloud Polling
 ha_domain: startca
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Monitoring
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - sensor
+description: 关于如何在 Home Assistant 中集成 Start.ca 数据使用情况的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Start.ca
 
-Integrate your [Start.ca](https://www.start.ca/) account information into Home Assistant.
+将您的 [Start.ca](https://www.start.ca/) 账户信息集成到 Home Assistant 中。
 
-## Setup
+## 设置
 
-You can get your API key from: [Start.ca Usage API](https://portal.start.ca/account/usage/api)
+您可以从以下地址获取 API 密钥：[Start.ca Usage API](https://portal.start.ca/account/usage/api)
 
-## Configuration
+## 配置
 
-To use your Start.ca integration in your installation, add the following to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中使用 Start.ca 集成，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -52,40 +48,40 @@ sensor:
 
 ```yaml
 api_key:
-  description: The Start.ca API key to access the service.
+  description: 用于访问该服务的 Start.ca API 密钥。
   required: true
   type: string
 total_bandwidth:
-  description: Your data limit in gigabytes. Set to `0` for unlimited plans without a cap.
+  description: 您的数据流量上限（以 GB 为单位）。对于无上限的套餐，请设置为 `0`。
   required: true
   type: string
 monitored_conditions:
-  description: Conditions to display in the frontend.
+  description: 要在前端显示的条件。
   required: true
   type: list
   keys:
     usage:
-      description: Data usage (percentage). This sensor is not supported for unlimited plans.
+      description: 数据使用量（百分比）。无限流量套餐不支持此传感器。
     usage_gb:
-      description: Data usage (gigabytes).
+      description: 数据使用量（以 GB 为单位）。
     limit:
-      description: Monthly data limit (gigabytes). This sensor is not supported for unlimited plans.
+      description: 每月数据流量上限（以 GB 为单位）。无限流量套餐不支持此传感器。
     used_download:
-      description: Data used by download outside the grace period (gigabytes).
+      description: 宽限期外下载所使用的数据量（以 GB 为单位）。
     used_upload:
-      description: Data used by upload outside the grace period (gigabytes).
+      description: 宽限期外上传所使用的数据量（以 GB 为单位）。
     used_total:
-      description: Total data (download and upload sum calculation) used outside the grace period (gigabytes).
+      description: 宽限期外使用的总数据量（下载与上传之和）（以 GB 为单位）。
     grace_download:
-      description: Data used by download during the grace period (gigabytes).
+      description: 宽限期内下载所使用的数据量（以 GB 为单位）。
     grace_upload:
-      description: Data used by upload during the grace period (gigabytes).
+      description: 宽限期内上传所使用的数据量（以 GB 为单位）。
     grace_total:
-      description: Total data (download and upload sum calculation) used during the unlimited period (gigabytes).
+      description: 无限流量期间使用的总数据量（下载与上传之和）（以 GB 为单位）。
     total_download:
-      description: Total data download (Grace + Used) (gigabytes).
+      description: 总下载数据量（宽限期 + 已使用）（以 GB 为单位）。
     total_upload:
-      description: Total data upload (Grace + Used) (gigabytes).
+      description: 总上传数据量（宽限期 + 已使用）（以 GB 为单位）。
     used_remaining:
-      description: Remaining bandwidth calculated from used and supplied total bandwidth (gigabytes). This sensor is not supported for unlimited plans.
+      description: 根据已使用量和提供的总带宽计算出的剩余带宽（以 GB 为单位）。无限流量套餐不支持此传感器。
 ```

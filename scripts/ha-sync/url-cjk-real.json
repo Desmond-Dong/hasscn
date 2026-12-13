@@ -1,0 +1,149 @@
+[
+  [
+    "common-tasks/general/backups.md",
+    [
+      {
+        "line": 297,
+        "url": "`（添加了"
+      }
+    ]
+  ],
+  [
+    "docs/locked_out.md",
+    [
+      {
+        "line": 161,
+        "url": "www.diskinternals.com/linux-reader/>（对"
+      }
+    ]
+  ],
+  [
+    "installation/alternative.md",
+    [
+      {
+        "line": 49,
+        "url": "X.X.X.X`（将"
+      }
+    ]
+  ],
+  [
+    "installation/linux.md",
+    [
+      {
+        "line": 47,
+        "url": "X.X.X.X`（将"
+      }
+    ]
+  ],
+  [
+    "installation/macos.md",
+    [
+      {
+        "line": 45,
+        "url": "X.X.X.X`（将"
+      }
+    ]
+  ],
+  [
+    "installation/raspberrypi.md",
+    [
+      {
+        "line": 64,
+        "url": "X.X.X.X`（将"
+      }
+    ]
+  ],
+  [
+    "installation/windows.md",
+    [
+      {
+        "line": 45,
+        "url": "X.X.X.X`（将"
+      }
+    ]
+  ],
+  [
+    "integrations/alexa.smart_home.md",
+    [
+      {
+        "line": 262,
+        "url": "alexa.amazon.co.jp/`（尚未验证"
+      }
+    ]
+  ],
+  [
+    "integrations/arest.md",
+    [
+      {
+        "line": 214,
+        "url": "192.168.1.10`（末尾不带斜杠"
+      }
+    ]
+  ],
+  [
+    "integrations/egardia.md",
+    [
+      {
+        "line": 108,
+        "url": "[控制面板的"
+      }
+    ]
+  ],
+  [
+    "integrations/emoncms.md",
+    [
+      {
+        "line": 54,
+        "url": "emoncms.org>（末尾斜杠可选"
+      }
+    ]
+  ],
+  [
+    "integrations/habitica.md",
+    [
+      {
+        "line": 89,
+        "url": "habitica.com`（*参见[前提条件](#prerequisites-for-habitica-integration"
+      }
+    ]
+  ],
+  [
+    "integrations/index.md",
+    [
+      {
+        "line": 13,
+        "url": "#热门集成"
+      },
+      {
+        "line": 14,
+        "url": "#常用实体类型"
+      },
+      {
+        "line": 15,
+        "url": "#完整集成清单按字母"
+      }
+    ]
+  ],
+  [
+    "integrations/oasa_telematics.md",
+    [
+      {
+        "line": 38,
+        "url": "telematics.oasa.gr/api/?act=webGetRoutes&p1=LINE_CODE`（将"
+      },
+      {
+        "line": 42,
+        "url": "telematics.oasa.gr/api/?act=webGetStops&p1=ROUTE_CODE`（将"
+      }
+    ]
+  ],
+  [
+    "integrations/system_bridge.md",
+    [
+      {
+        "line": 439,
+        "url": "YOUR_COMPUTER:9170`（如果你更改了端口"
+      }
+    ]
+  ]
+]

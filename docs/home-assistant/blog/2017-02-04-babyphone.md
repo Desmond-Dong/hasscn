@@ -1,26 +1,27 @@
 ---
-title: 智能婴儿监护器
-description: '作为父母，最难的事情之一就是时刻留意宝宝，确保宝宝一切安好。因此，婴儿监护器成为增长最快的婴儿用品类别之一也就不足为奇了。不过，市面上许多婴儿监护器都比较“笨”，需要你一直盯着视频画面或者持续听音频。本教程将帮助你以较低预算打造一个智能婴儿监护器，并将其集成到 Home Assistant 中。'
+title: 智能婴儿监视器
+description: 如何构建你自己的智能婴儿监视器 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 智能婴儿监护器
 
-作为父母，最难的事情之一就是时刻留意宝宝，确保宝宝一切安好。因此，婴儿监护器成为增长最快的婴儿用品类别之一也就不足为奇了。不过，市面上许多婴儿监护器都比较“笨”，需要你一直盯着视频画面或者持续听音频。本教程将帮助你以较低预算打造一个智能婴儿监护器，并将其集成到 Home Assistant 中。我们不再依赖婴儿监护器自带的低质量扬声器，而是使用家里现有的音箱，比如 Sonos。我们还可以发送通知（附带图片），避免你一直盯着监控画面。
+# 智能婴儿监视器
 
-当然，你也可以把这套配置当作通用监控系统，用来监听整个房屋中的噪音。
+为人父母最困难的事情之一就是时刻盯着宝宝，确保宝宝一切安好。因此，婴儿监视器成为增长最快的婴儿产品类别之一也就不足为奇了。然而，市面上许多婴儿监视器都相当"笨"，需要父母一直盯着视频画面或收听音频。本教程将帮助你在预算有限的情况下打造一个智能婴儿监视器，并将其与 Home Assistant 集成。我们不再依赖质量较差的婴儿监视器扬声器，而是使用现有的扬声器（例如 Sonos）。我们还可以发送通知（带图片），从而避免持续盯着监控画面。
+
+显然，你也可以将这套配置用作通用的监控系统，来监测整个房屋内的噪音。
 
 <!--more-->
 
-### 配置
+### 安装配置
 
-我们需要一台能够采集声音的 IP 摄像头，放在宝宝的房间里。你也可以使用接入麦克风的树莓派，并通过组播把音频发送到 Home Assistant：`ffmpeg -f alsa -i hw:1,0 -vn -f rtp rtp://236.0.0.1:2000`。在同一网络中，Home Assistant 侧的 `input` 选项可以设置为 `rtp://236.0.0.1:2000`。
+我们需要一个能够采集婴儿房内声音的 IP 摄像头。也可以使用带有麦克风的 Raspberry Pi，并通过组播使用 `ffmpeg -f alsa -i hw:1,0 -vn -f rtp rtp://236.0.0.1:2000` 将音频发送到 Home Assistant。在同一网络中，我们可以将 Home Assistant 端的 `input` 选项设置为 `rtp://236.0.0.1:2000`。
 
-接下来，我们为这台 IP 摄像头添加一个 `ffmpeg_noise` 二元传感器。这个传感器提供了一个输出 `option`，可以把输出发送到 [icecast2](http://icecast.org/) 服务器，从而通过已集成到 Home Assistant 的音箱进行播放。我们还可以在自动化中使用这个二元传感器。如果你不想在噪音传感器触发后播放音频，可以忽略 icecast2 相关配置。
+接下来，我们为 IP 摄像头添加一个 `ffmpeg_noise` 二进制传感器（binary sensor）。该传感器有一个输出 `option`，允许我们将输出发送到 [icecast2](http://icecast.org/) 服务器，以便通过与 Home Assistant 集成的扬声器播放。我们可以在自动化（automation）中使用这个二进制传感器。如果你不想在噪音传感器触发后播放音频，可以忽略 icecast2 的设置。
 
 :::note
-在 0.38 版本中，我们将二元传感器的平台名称从 `ffmpeg` 改为 `ffmpeg_noise`。此外，所有服务都迁移到了组件下，并从 `binary_sensor.ffmpeg_xy` 重命名为 `ffmpeg.xy`。
+在 0.38 版本中，我们将二进制传感器的平台名称从 `ffmpeg` 改为 `ffmpeg_noise`。同时所有服务（service）都移到了组件中，并从 `binary_sensor.ffmpeg_xy` 重命名为 `ffmpeg.xy`。
 :::
 
-在 Raspbian Jessie 上，你可以按下面的方式配置 [FFmpeg](/home-assistant/integrations/ffmpeg) 并安装 [icecast2](http://icecast.org/) 服务器：
+在 Raspbian Jessie 上，你可以使用以下命令安装 [FFmpeg](/home-assistant/integrations/ffmpeg) 和 [icecast2](http://icecast.org/) 服务器：
 
 ```bash
 sudo echo "deb http://ftp.debian.org/debian jessie-backports main" >> /etc/apt/sources.list
@@ -29,7 +30,7 @@ sudo apt-get -t jessie-backports install ffmpeg
 sudo apt-get install icecast2
 ```
 
-我们为 babyphone 配置一个 icecast 挂载点，并更新 `/etc/icecast2/icecast.xml`：
+我们为婴儿监视器设置一个 icecast 挂载点，并更新 `/etc/icecast2/icecast.xml`：
 
 ```xml
 <mount>
@@ -41,9 +42,9 @@ sudo apt-get install icecast2
 </mount>
 ```
 
-现在我们可以将噪音传感器添加到 Home Assistant 中。通过 `duration` 选项，我们把传感器的灵敏度调整为 2 秒，这样就不会因为宝宝每一次轻咳都收到大量通知。传感器会在恢复前等待 60 秒，这样可以避免短暂的哭闹间歇再次触发新的警报。
+现在我们可以将噪音传感器添加到 Home Assistant。我们使用 `duration` 选项将传感器的灵敏度降低到 2 秒（这样就不会因为宝宝的每一声咳嗽都被通知轰炸）。传感器在恢复前应等待 60 秒，这可以防止宝宝哭闹的短暂停歇触发新的警报。
 
-我们可以使用 300 Hz 的高通滤波器和 2500 Hz 的低通滤波器来针对人声优化音频流。这样可以滤除背景噪音等非人声声音。如果麦克风音量太低，还可以加入音量放大器（如果不需要，可以从 `extra_arguments` 中移除）。对于 icecast2，我们将音频流转换为采样率 16000 的 mp3，这也是 Sonos 音箱支持的最低采样率。我们使用 `peak` 来设置噪音检测阈值，其中 0 dB 表示非常响，-100 dB 表示很低。
+我们可以通过使用 300 Hz 的高通滤波器和 2500 Hz 的低通滤波器来针对人声优化音频流。这会滤除所有非人声的声音，例如背景噪音。如果麦克风音量太低，我们甚至可以添加音量放大器（你可以从 `extra_arguments` 中将其移除）。对于 icecast2，我们将音频流转换为采样率为 16000 的 mp3（这是 Sonos 扬声器的最低要求）。我们使用 `peak` 来设置噪音检测的阈值，其中 0 dB 非常响亮，-100 dB 则很低。
 
 ```yaml
 binary_sensor:
@@ -57,7 +58,7 @@ binary_sensor:
     peak: -32
 ```
 
-我们使用 `initial_state` 选项，防止 FFmpeg 进程在 Home Assistant 启动时自动运行，而只在需要时才启动。下面的自动化通过 `input_boolean` 来控制 FFmpeg 服务的状态。
+我们使用 `initial_state` 选项来防止 FFmpeg 进程随 Home Assistant 一起启动，只在需要时才启动。我们使用一个 `input_boolean` 通过以下自动化来控制 FFmpeg 服务的状态。
 
 ```yaml
 input_boolean:
@@ -91,7 +92,7 @@ automation:
 
 ### 触发警报
 
-现在我们可以实现很多玩法。下面是一个简单的自动化示例，展示如何配合 Sonos 音箱使用。
+现在我们可以做很多事情了。下面是一个简单的自动化示例，使用 Sonos 扬声器应该可以实现。
 
 ```yaml
 automation:

@@ -1,33 +1,41 @@
 ---
-title: 为语音计划做出贡献
-description: 'Home Assistant Voice 依赖多种技术、模型和数据来源，来处理各种语言中的唤醒词和命令。我们以及其他社区的项目，都依赖志愿者贡献时间、声音样本或语言知识来不断改进。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 为语音计划做贡献
+related:
+  - docs: /voice_control/best_practices/
+  - title: Assist 最佳实践
+  - docs: /voice_control/builtin_sentences/
+  - title: 句子入门套件
+  - url: https://www.nabucasa.com/config/
+  - title: Home Assistant Link
+description: Home Assistant Voice 依赖不同的技术、模型和数据源来处理各种语言的唤醒词和命令。我们和其他社区的项目都依靠志愿者贡献他们的时间、声音或语言知识来不断改进。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 为语音计划做出贡献
 
-Home Assistant Voice 依赖多种技术、模型和数据来源，来处理各种语言中的唤醒词和命令。我们以及其他社区的项目，都依赖志愿者贡献时间、声音样本或语言知识来不断改进。
+# 为语音计划做贡献
 
-请注意，模型是基于大量数据训练的，因此你做出的贡献可能需要一段时间后才能看到效果。
+Home Assistant Voice 依赖不同的技术、模型和数据源来处理各种语言的唤醒词和命令。我们和其他社区的项目都依靠志愿者贡献他们的时间、声音或语言知识来不断改进。
+
+请注意，模型需要大量数据进行训练，因此您的贡献可能需要一段时间才能看到效果。
 
 ### 向 Wake Word Collective 贡献样本
 
-花一分钟时间，使用[你自己的样本](https://ohf-voice.github.io/wake-word-collective/)帮助我们改进样本数据库。
+请花一分钟时间，[用您自己的样本](https://ohf-voice.github.io/wake-word-collective/)来改进样本数据库。
 
-### 向 Piper 捐赠你的声音
+### 向 Piper 捐赠您的声音
 
-要创建一个 Piper 声音，并不需要一大群志愿者。你只需要一位该语言的母语者来创建数据集，随后将其训练成 Piper 模型，并再次由该母语者进行验证。[查看训练指南](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/TRAINING.md)。
+创建一个 Piper 语音并不需要大量志愿者。您只需要一位母语人士来创建数据集，然后将其训练成 Piper 模型，并由该母语人士再次验证。[查看训练指南](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/TRAINING.md)。
 
-缺少你所使用的语言吗？如果你愿意帮忙，请给我们发邮件！为了方便有兴趣的人参与语言贡献，我们开放了邮箱地址 [voice@nabucasa.com](mailto:voice@nabucasa.com)。
+缺少您使用的语言？如果您想提供帮助，请给我们发邮件！为了帮助有兴趣的人贡献语言，我们开放了邮箱地址 [voice@nabucasa.com](mailto:voice@nabucasa.com)。
 
-### 其他通过样本参与贡献的方式
+### 其他贡献样本的方式
 
-你也可以参与公共数据集项目。许多语音转文本项目都会使用 Common Voice 和 Librivox 来训练模型。
+您也可以参与公开数据集。Commonvoice 和 Librivox 被许多语音转文本（speech-to-text）项目用来训练模型。
 
-- [Contribute samples to Mozilla Commonvoice](https://commonvoice.mozilla.org/en)
-- [Contribute samples to Librivox](https://librivox.org/)
+- [向 Mozilla Commonvoice 贡献样本](https://commonvoice.mozilla.org/en)
+- [向 Librivox 贡献样本](https://librivox.org/)
 
-### 成为活跃贡献者
+### 成为活跃的贡献者
 
-你还可以通过以下几种方式积极参与语音计划的开发：
-- [Contribute sentence intents in your language](https://开发者.home-assistant.io/docs/voice/intent-recognition/contributing/)
-- [Become a language leader](https://开发者.home-assistant.io/docs/voice/language-leaders)
-- [Contribute code to Assist](https://github.com/home-assistant/核心/tree/dev/homeassistant/components/assist_pipeline)
+还有几种方式可以积极参与语音计划的开发：
+- [用您的语言贡献句子意图（intent）](https://contributors.home-assistant.io/translate/voice/contributing/)
+- [成为语言负责人](https://contributors.home-assistant.io/translate/voice/language-leaders/)
+- [为 Assist 贡献代码](https://github.com/home-assistant/core/tree/dev/homeassistant/components/assist_pipeline)

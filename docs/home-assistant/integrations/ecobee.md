@@ -1,272 +1,170 @@
 ---
 title: ecobee
-description: 'ecobee integration 允许您控制和查看来自 ecobee(https://ecobee.com) 恒温器的传感器数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Climate
-  - Humidifier
-  - Notifications
-  - Number
-  - Sensor
-  - Switch
-  - Weather
 ha_release: 0.9
+ha_domain: ecobee
+ha_integration_type: hub
+ha_category:
+  - Thermostats & heating
 ha_iot_class: Cloud Polling
 ha_config_flow: true
-ha_domain: ecobee
 ha_platforms:
   - binary_sensor
   - climate
+  - diagnostics
   - humidifier
   - notify
   - number
   - sensor
   - switch
   - weather
-ha_zeroconf: true
-ha_homekit: true
-ha_integration_type: hub
+description: 关于如何在 Home Assistant 中集成 ecobee 温控器和传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # ecobee
 
-**ecobee** integration 允许您控制和查看来自 [ecobee](https://ecobee.com) 恒温器的传感器数据。
-
-## 前提步骤
-
-您需要从 ecobee 的[开发者网站](https://www.ecobee.com/developers/)获取 API 密钥才能使用此集成。要获取密钥，您的恒温器必须在 ecobee 网站上注册（您在安装恒温器时可能已经完成了此操作）。完成这些后，请执行以下步骤。
-
-:::warning
-自 2024 年 3 月 28 日起，ecobee 不再接受新的开发者订阅，现有的开发者账户也无法创建新的 API 密钥。何时会再次允许尚无 ETA。现有的 API 密钥将继续运行。
-
-在此期间，您可以使用 [HomeKit Device](/home-assistant/integrations/homekit_controller/) 集成作为功能完整的替代方案。
-
-:::
-1. 在[开发者网站](https://www.ecobee.com/home/developer/loginDeveloper.jsp)上点击 **Become a developer** 链接。
-2. 使用您的 ecobee 凭据登录。（确保已禁用多重身份验证以满足开发者登录表单的限制。如果您已启用 MFA，Web 门户不支持禁用它。iOS 和 Android 应用程序可以在 Account > Account Security 下禁用。成为开发者后您可以重新启用 MFA。）
-3. 接受 SDK 协议。
-4. 填写字段。
-5. 点击 **save**。
-
-登录常规消费者门户，点击右上角的溢出菜单按钮。您将看到一个名为 **Developer** 的新选项。现在可以创建应用程序以与 Home Assistant 集成。
-
-1. 从右上角的汉堡菜单中选择 **Developer** 选项。
-2. 选择 **Create New**。
-3. 完成右侧的表单。（这两个字段都不会被 Home Assistant 引用）
-    - Name：必须在所有 ecobee 用户中唯一。
-    - Summary：不需要唯一。
-4. 点击 *Authorization method* 并选择 **ecobee PIN**。
-5. 点击 **Create**。
-
-您的新应用程序现在将显示在左侧。点击应用程序后，API 密钥将显示在右侧。复制此密钥并在下面的配置部分中使用。点击 **X** 关闭 Developer 部分。
-
-## 配置
-
-1. 在 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/) 菜单中，点击 **+**，然后在弹出菜单中选择 "ecobee"。
-2. 在弹出框中，输入您从 ecobee [开发者门户](https://www.ecobee.com/developers)获取的 API 密钥。
-3. 在下一个弹出框中，您将看到一个以破折号分隔的唯一 8 字符代码（格式：XXXX-XXXX），您需要在 [ecobee 消费者门户](https://www.ecobee.com/consumerportal/index.html)中授权它。您可以通过登录，从汉堡菜单中选择 **My Apps**，点击左侧的 **Add Application**，输入来自 Home Assistant 的 PIN 代码，点击 **Validate**，然后点击右下角的 **Add Application** 来完成此操作。
-4. 在 ecobee 授权应用程序后，返回 Home Assistant 并点击 **Submit**。如果授权成功，将创建一个配置条目，您的恒温器、通风设备和传感器将在 Home Assistant 中可用。
-
-## 手动配置
-
-如果您更喜欢在 "`configuration.yaml`" 文件中设置集成，请按如下方式添加您的 API 密钥（和可选参数）（但是，您仍必须通过 **集成** 面板完成授权）。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
-
-```yaml
-# 示例 configuration.yaml 条目
-ecobee:
-  api_key: YOUR_API_KEY
-```
-
-```yaml
-api_key:
-  description: 您的 ecobee API 密钥。这只在集成初始设置时需要。注册后可以将其删除。如果您在 ecobee 门户中撤销了密钥，您需要删除 **集成** 面板中现有的 `ecobee` 配置，更新此项，然后再次配置集成。
-  required: false
-  type: string
-```
+**ecobee** 集成 集成允许您控制并查看来自 [ecobee](https://ecobee.com) 温控器的传感器数据。
 
 <p class='img'>
   <img src='/home-assistant/images/screenshots/ecobee-sensor-badges.png' />
+  <br />
   <img src='/home-assistant/images/screenshots/ecobee-thermostat-card.png' />
 </p>
 
-您必须[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-changes)才能使更改生效。重启后，转到 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/) 并选择该集成。然后，选择 **配置** 并继续按照上述 **自动配置** 授权应用程序，从第 2 步开始。
+## 前提条件
+
+- 您在 [ecobee.com](https://ecobee.com) 的用户名和密码，或现有的开发者 API 密钥。
+
+在设置集成之前，先将设备注册到您的 ecobee 账户，有助于您确认 Home Assistant 能够检测到它们，但您也可以在之后注册。
+
+:::note
+自 2026.3 版本起，使用此集成不再需要获取[开发者 API 密钥](https://www.ecobee.com/developers/)。现有的 API 密钥将继续有效。如果您在 ecobee 门户中撤销了现有密钥，集成将失败，您需要在 Home Assistant 中移除该服务并重新设置。
+:::
+
+## 配置
+
+要将 ecobee hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ecobee)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ecobee) 按钮。
+
+- 搜索 **ecobee** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`API key`**：将此字段留空即可使用用户名和密码登录。如果您已有开发者 API 密钥，也可以改为输入密钥，并将用户名和密码字段留空。
+- **`Username`**：您用于登录 [ecobee.com](https://ecobee.com) 的电子邮件地址。
+- **`Password`**：您的 ecobee 账户密码。
+
+## 多因素认证（MFA）
+
+当您使用 ecobee 用户名和密码登录时，如果您的账户启用了多因素认证，Home Assistant 会要求输入 MFA 验证码。该集成支持以下方式：
+
+- 身份验证器应用：输入您的身份验证器应用中当前的六位基于时间的一次性密码（TOTP）。
+- 短信：输入 ecobee 发送到您账户中注册用于 MFA 的电话号码的验证码。
+
+在 **MFA code** 中输入验证码并选择 **Submit**。如果 ecobee 不接受该验证码，请使用身份验证器应用或短信中的最新验证码重试。
+
+登录后，Home Assistant 会存储一个刷新令牌。常规的令牌刷新不需要您再次输入 MFA 验证码。
+
+如果 ecobee 要求您重新登录，Home Assistant 会要求您重新进行身份验证。请输入您当前的 ecobee 密码，并在提示时输入新的 MFA 验证码。例如，在更改 ecobee 密码后，您可能需要重新进行身份验证。
+
+不支持推送通知和电子邮件验证码。
 
 ## 通知
 
-`ecobee` 通知平台允许您向 ecobee 恒温器发送通知。对于发现的每个恒温器，将添加一个 `notify` 实体。
+`ecobee` 通知平台允许您向 ecobee 温控器发送通知。对于找到的每个温控器，都会添加一个 `notify` 实体。
 
-示例动作：
+动作示例：
 
 ```yaml
 action: notify.send_message
 data:
-  message: "你好，这是你的恒温器。"
+  message: "Hello, this is your thermostat."
   entity_id: notify.ecobee
 ```
 
-要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
+要使用通知功能，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
-## 恒温器
+## 温控器
 
 ### 概念
 
-ecobee 恒温器支持以下关键概念。
+ecobee 温控器支持以下关键概念。
 
-_目标温度_ 是设备试图达到的温度。目标温度由当前活动的气候确定，或者可能被保持设置覆盖。当恒温器不处于自动模式时，只有一个目标温度。当恒温器处于自动 HVAC 模式时，有一对目标温度：较低的目标温度确定最低所需温度，而较高的目标温度确定最高所需温度（恒温器将在制热和制冷之间切换以将温度保持在这些限制内）。
+_目标温度_ 是设备试图达到的温度。目标温度要么由当前激活的气候模式决定，要么可能被保持（hold）所覆盖。当温控器不处于自动模式时，只有一个目标温度。当温控器处于自动 HVAC 模式时，则有一对目标温度：较低的目标温度决定了期望的最低温度，而较高的目标温度决定了期望的最高温度（温控器将在制热和制冷之间切换，以将温度保持在这些范围内）。
 
-_气候_ 是恒温器旨在达到的预定义或用户定义的预设集合。ecobee 恒温器提供三种预定义气候：Home、Away 和 Sleep。Ecobee 将这些称为_舒适设置_。用户可以定义额外的气候。
+_气候模式_ 是温控器试图达到的一组预定义或用户定义的预设。ecobee 温控器提供三种预定义气候模式：Home（在家）、Away（离家）和 Sleep（睡眠）。Ecobee 将这些称为_舒适设置_。用户可以定义其他气候模式。
 
-_预设_ 是对当前活动气候中定义的目标温度的覆盖。预设模式中目标的温度可能是明确设置的（温度预设），可能来自参考气候（home、away、sleep 等），也可能来自恒温器定义的假期。所有保持都是临时的。温度和气候保持在其程序中定义的下一个气候转换时过期。假期保持从定义的假期期间开始时开始，在假期期间结束时过期。
+_预设_ 是对当前激活气候模式中定义的目标温度的覆盖。预设模式下的目标温度可以显式设置（温度预设），可以从参考气候模式（如 home、away 或 sleep）派生，也可以从温控器定义的度假计划派生。所有保持都是临时的。温度保持和气候模式保持会在温控器切换到其程序中定义的下一个气候模式时过期。度假保持从定义的度假期开始时启动，并在度假期结束时过期。
 
-当处于_外出预设_时，目标温度被外出气候定义的目标温度永久覆盖。外出预设是模拟假期模式的简单方法。
+在_离家预设_下，目标温度会被为离家气候模式定义的目标温度永久覆盖。离家预设是模拟度假模式的一种简单方式。
 
-设备的 _HVAC 模式_ 是 ecobee 恒温器提供的当前活动操作模式：制热、制冷、自动和关闭。
+设备的 _HVAC 模式_ 是 ecobee 温控器提供的当前激活的运行模式：制热、制冷、自动和关闭。
 
-_目标湿度_ 是当连接加湿器并处于手动控制或"开"模式时恒温器的湿度设定点。
+_目标湿度_ 是当连接加湿器并处于手动控制或“开启”模式时，温控器的湿度设定点。
 
-在配置了辅助加热的恒温器上，将出现一个 aux_heat_only 开关。当此开关打开时，ecobee 恒温器 HVAC 模式将更改为"Aux"。但是，Home Assistant 将反映恒温器处于"制热"模式。关闭 aux_heat_only 开关将使恒温器恢复到上次活动的 HVAC 模式（制热、自动等）。
+在配置了辅助制热的温控器上，会出现一个 aux_heat_only 开关。当此开关打开时，ecobee 温控器的 HVAC 模式将更改为“Aux”。不过，Home Assistant 会显示温控器处于“制热”模式。关闭 aux_heat_only 开关会将温控器恢复到上一个激活的 HVAC 模式（制热、自动等）。
 
 ### 属性
 
-ecobee 气候实体有一些额外的属性来表示恒温器的状态。
+ecobee 气候实体具有一些额外的属性来表示温控器的状态。
 
 | 名称                | 描述                                                                                                                                                                                       |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fan`               | 风扇当前是开还是关：`on` / `off`。                                                                                                                                                  |
-| `climate_mode`      | 这是活动的气候模式，或者如果没有覆盖活动则将是活动的气候模式。                                                                                                             |
-| `equipment_running` | 这是当前运行的设备的逗号分隔列表。                                                                                                                            |
-| `fan_min_on_time`   | 风扇每小时运行的最短时间（分钟）。这由最小风扇运行时间设置确定，可以在 ecobee 应用程序或恒温器本身上更改。 |
+| `fan`               | 风扇当前是开启还是关闭：`on` / `off`。                                                                                                                                                  |
+| `climate_mode`      | 当前激活的气候模式，或者在没有覆盖激活时将会激活的气候模式。                                                                                                             |
+| `equipment_running` | 当前正在运行的设备的逗号分隔列表。                                                                                                                            |
+| `fan_min_on_time`   | 风扇每小时运行的最短时间（以分钟为单位）。这由最短风扇运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
 
-
-## 通风设备
+## 新风机
 
 ### 概念
 
-ecobee 恒温器支持添加附件。如果您有空气交换器（通风设备、HRV 或 ERV），您可以通过最小在家时间和最小外出时间数字来控制它。
+ecobee 温控器支持添加附件。如果您有空气交换机（新风机、HRV 或 ERV），可以通过“在家最短时间”和“离家最短时间”数字来控制它。
 
 ### 开关
 
-`ventilator 20 min` 开关的行为类似于物理 ecobee 设备中的开关。打开时，通风设备运行 20 分钟。关闭时，它停止通风设备。
+`ventilator 20 min` 开关的行为类似于物理 ecobee 设备上的开关。打开时，新风机将运行 20 分钟。关闭时，它会停止新风机。
 
-*注意：这不与 `ventilator min time` 交互*
+*注意：此开关不会与 `ventilator min time` 交互*
 
 ### 数字
 
 | 名称                          | 描述                                                                                                                                                                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ventilator_min_on_time_home` | 您在家时通风设备每小时运行的最短时间（分钟）。这由最小通风设备运行时间设置确定，可以在 ecobee 应用程序或恒温器本身上更改。 |
-| `ventilator_min_on_time_away` | 您外出时通风设备每小时运行的最短时间（分钟）。这由最小通风设备运行时间设置确定，可以在 ecobee 应用程序或恒温器本身上更改。 |
+| `ventilator_min_on_time_home` | 您在家时，新风机每小时运行的最短时间（以分钟为单位）。这由最短新风运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
+| `ventilator_min_on_time_away` | 您离家时，新风机每小时运行的最短时间（以分钟为单位）。这由最短新风运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
 
-
-## 辅助加热
+## 辅助制热
 
 ### 概念
 
-当 HVAC 系统配备热泵时，通常包含某种形式的辅助加热。这也可能被称为"紧急加热"。您可以控制恒温器是否仅请求辅助加热，并调整热泵压缩机不再使用的室外温度，例如，响应于混合系统中的公用事业成本或太阳能发电。混合系统指的是不使用电力作为辅助加热的系统（天然气、丙烷等）。这更多适用于空气源热泵而不是地热。
+当 HVAC 系统配备热泵时，通常会包含某种形式的辅助制热。这也可能被称为“紧急制热”。您可以控制温控器是否仅请求辅助制热，并调整热泵压缩机不再使用的室外温度，例如，以应对混合系统中的公用事业费用或太阳能发电。混合系统指的是辅助制热不使用电力（如天然气或丙烷）的系统。这更适用于空气源热泵，而非地源热泵。
 
 ### 开关
 
-提供 `Auxiliary heat only` 开关以禁用压缩机（热泵）的使用，仅使用辅助加热器。请谨慎使用此设置，因为使用效率较低的加热源可能会产生额外的公用事业费用。
+提供 `Auxiliary heat only` 开关用于禁用压缩机（热泵）的使用，仅使用辅助加热器。请谨慎使用此设置，因为使用效率较低的热源可能会产生额外的公用事业费用。
 
 ### 数字
 
-`Compressor minimum temperature` 数字表示压缩机（热泵）不运行的室外温度。这以您在 Home Assistant 中选择的温度单位表示；但是，ecobee 仅允许以 5 华氏度为增量进行配置。这也显示在恒温器用户界面中。当室外温度低于此值时，将仅使用辅助加热。请谨慎使用此设置，因为使用效率较低的加热源可能会产生额外的公用事业费用。
+`Compressor minimum temperature` 数字表示压缩机（热泵）不会运行的室外温度。它以您在 Home Assistant 中选择的温度单位表示；不过，ecobee 仅允许以 5 华氏度的增量进行配置。这也会显示在温控器用户界面中。当室外温度低于此值时，将仅使用辅助制热。请谨慎使用此设置，因为使用效率较低的热源可能会产生额外的公用事业费用。
 
-在调整此值之前检查您的热泵用户手册；不要将其调整到低于热泵的额定最低工作温度。**未能遵守额定最低工作温度可能会导致系统损坏**
+在调整此值之前，请查阅您的热泵用户手册；不要将其调整到低于热泵额定最低运行温度。**不遵守额定最低运行温度可能会损坏系统**
 
-## 动作
+## 动作列表
 
-除了 Home Assistant [Climate](/home-assistant/integrations/climate/) 集成提供的标准动作外，ecobee 集成还提供以下额外动作：
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-- `ecobee.create_vacation`
-- `ecobee.delete_vacation`
-- `ecobee.resume_program`
-- `ecobee.set_fan_min_on_time`
-- `ecobee.set_dst_mode`
-- `ecobee.set_mic_mode`
-- `ecobee.set_occupancy_modes`
-- `ecobee.set_sensors_in_climate`
-
-### 动作：创建假期
-
-`ecobee.create_vacation` 动作允许您在选定的 ecobee 恒温器上创建假期。
-
-| 数据属性 | 可选 | 描述                                                                                          |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要在其上创建假期的 ecobee 恒温器                                                    |
-| `vacation_name`        | 否       | 要创建的假期名称。在恒温器上必须唯一                                     |
-| `cool_temp`            | 否       | 假期期间的制冷温度                                                              |
-| `heat_temp`            | 否       | 假期期间的制热温度                                                              |
-| `start_date`           | 是      | 假期开始的日期，格式为 YYYY-MM-DD                                                        |
-| `start_time`           | 是      | 假期开始的时间，本地时区。必须为 24 小时格式 (HH:MM:SS)                |
-| `end_date`             | 是      | 假期结束的日期，格式为 YYYY-MM-DD（如果未提供，则为从现在起 14 天）                       |
-| `end_time`             | 是      | 假期结束的时间，本地时区。必须为 24 小时格式 (HH:MM:SS)                  |
-| `fan_mode`             | 是      | 假期期间恒温器的风扇模式（auto 或 on）（如果未提供则为 auto）                   |
-| `fan_min_on_time`      | 是      | 假期期间每小时运行风扇的最小分钟数（0 到 60）（如果未提供则为 0） |
-
-### 动作：删除假期
-
-`ecobee.delete_vacation` 动作允许您在选定的 ecobee 恒温器上删除假期。
-
-| 数据属性 | 可选 | 描述                                       |
-| ---------------------- | -------- | ------------------------------------------------- |
-| `entity_id`            | 否       | 要在其上删除假期的 ecobee 恒温器 |
-| `vacation_name`        | 否       | 要删除的假期名称                    |
-
-### 动作：恢复程序
-
-`ecobee.resume_program` 动作允许您恢复预设的标准活动日程。这将取消任何手动温度设置或选定的预设。这不会取消假期事件，请使用 `delete_vacation`。
-
-| 数据属性 | 可选 | 描述                                                                                                                |
-| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 是      | 指向要控制的气候设备 `entity_id` 的字符串或字符串列表。省略以针对所有 ecobee 恒温器。 |
-| `resume_all`           | 否       | `true` 将恢复标准日程。`false` 将仅取消最新的活动事件，这不常用。       |
-
-### 动作：设置风扇最短运行时间
-
-`ecobee.set_fan_min_on_time` 动作允许您设置风扇每小时运行的最短时间。
-
-| 数据属性 | 可选 | 描述                                                                                                                 |
-| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 是      | 指向要控制的气候设备 `entity_id` 的字符串或字符串列表。省略以针对所有 ecobee 恒温器。 |
-| `fan_min_on_time`      | 否       | 整数（例如  5）                                                                                                          |
-
-### 动作：设置夏令时模式
-
-`ecobee.set_dst_mode` 动作允许您启用/禁用自动夏令时。
-
-| 数据属性 | 可选 | 描述                                                                                          |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 是      | 要在其上设置夏令时模式的 ecobee 恒温器。省略以针对所有 ecobee 恒温器。 |
-| `dst_enabled`          | 否       | true 或 false                                                                                        |
-
-### 动作：设置麦克风模式
-
-`ecobee.set_mic_mode` 动作允许您启用/禁用 Alexa 麦克风（仅适用于 ecobee 4）。
-
-| 数据属性 | 可选 | 描述                                                                            |
-| ---------------------- | -------- | -------------------------------------------------------------------------------------- |
-| `entity_id`            | 是      | 要在其上设置麦克风模式的 ecobee 恒温器。省略以针对所有 ecobee 恒温器。 |
-| `mic_enabled`          | 否       | true 或 false                                                                          |
-
-### 动作：设置占用模式
-
-`ecobee.set_occupancy_modes` 动作允许您启用/禁用智能家居/外出和跟随我模式。
-
-| 数据属性 | 可选 | 描述                                                                               |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `entity_id`            | 是      | 要在其上设置占用模式的 ecobee 恒温器。省略以针对所有 ecobee 恒温器。 |
-| `auto_away`            | 是      | true 或 false                                                                             |
-| `follow_me`            | 是      | true 或 false                                                                             |
-
-### 动作：在气候中设置传感器
-
-`ecobee.set_sensors_in_climate` 动作允许您设置特定气候程序中恒温器上哪些传感器处于活动状态。
-
-| 服务数据属性 | 可选 | 描述                                                                                                                                         |
-| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要在其上设置活动传感器的 ecobee 恒温器。                                                                                                |
-| `preset_mode`          | 是      | 要设置传感器活动的气候程序名称（默认为当前活动程序）。                                                     |
-| `sensors`              | 否       | 要设置为参与气候的传感器。这是传感器/恒温器的设备 ID。这些可以在 available_sensors 属性中找到。 |
+除了这些动作之外，ecobee 温控器还支持标准的[气候（Climate）](/home-assistant/integrations/climate/)动作。

@@ -1,118 +1,119 @@
 ---
 title: Foscam
-description: 'Foscam 集成允许您在 Home Assistant 中观看 Foscam(https://www.foscam.com) IP 摄像头的实时流。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Camera
-ha_iot_class: Local Polling
 ha_release: 0.7.3
-ha_codeowners:
-  - '@Foscam-wangzhengyu'
 ha_domain: foscam
+ha_integration_type: device
+ha_category:
+  - Cameras
+ha_iot_class: Local Polling
 ha_config_flow: true
+ha_codeowners:
+  - @Foscam-wangzhengyu
 ha_platforms:
   - camera
   - number
   - switch
-ha_integration_type: device
+description: 关于如何在 Home Assistant 中集成 Foscam IP 摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Foscam
 
-**Foscam** 集成允许您在 Home Assistant 中观看 [Foscam](https://www.foscam.com) IP 摄像头的实时流。
+**Foscam** 集成 集成允许您在 Home Assistant 中观看 [Foscam](https://www.foscam.com) IP 摄像头的实时视频流。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Foscam device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=foscam)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=foscam) 按钮。
+
+- 搜索 **Foscam** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::note
-Foscam 似乎存在一些关于长密码和包含某些符号的密码的问题。请务必检查您摄像头的文档。
-
+Foscam 在处理较长密码以及包含某些特殊符号的密码时似乎存在一些问题。请务必查阅您摄像头的文档。
 :::
+
 ## 支持的功能
 
-### 实体
+### 实体（entity）
 Foscam 集成提供以下实体。
 
 #### 摄像头
-- **流**
-  - **描述**：大多数 Foscam IP 摄像头支持两个视频流，默认情况下，`Main` 流是高质量流，而 `Sub` 流是较低质量流。这些流可以在您的摄像头偏好设置中配置。
-  - **适用机型**：所有。
-    
+- **视频流**
+  - **描述**：大多数 Foscam IP 摄像头支持两路视频流，默认情况下 `Main` 流为高质量流，而 `Sub` 流为较低质量的流。这些视频流可以在摄像头偏好设置中进行配置。
+  - **适用设备**：全部。
+
 #### 开关
 - **红外**
-  - **描述**：控制摄像头的红外照明灯。
-  - **适用机型**：所有。
+  - **描述**：控制摄像头的红外补光灯。
+  - **适用设备**：全部。
 
 - **设备指示灯**
   - **描述**：控制摄像头的状态指示灯。
-  - **适用机型**：所有。
+  - **适用设备**：全部。
 
 - **白光**
-  - **描述**：控制摄像头的白光照明灯。
-  - **适用机型**：配备白光照明的摄像头。
-  - **备注**：由于目前没有机制来确定设备能力以有条件地显示白光开关，不支持的型号仍会显示该开关——但处于禁用状态。这将在未来的更新中进行优化。
+  - **描述**：控制摄像头的白光补光灯。
+  - **适用设备**：配备白光照明的摄像头。
+  - **备注**：由于目前尚无确定设备能力以条件性显示白光开关的机制，不支持的型号仍会显示该开关——但处于禁用状态。这将在未来的更新中改进。
 
-- **警报器**
-  - **描述**：控制设备的警报器。
-  - **适用机型**：所有。
+- **警笛警报**
+  - **描述**：控制设备的警报。
+  - **适用设备**：全部。
 
 - **图像翻转/镜像**
   - **描述**：切换设备上的图像翻转/镜像。
-  - **适用机型**：所有。
+  - **适用设备**：全部。
 
-- **睡眠**
-  - **描述**：切换睡眠模式，启用时，设备进入睡眠状态。
-  - **适用机型**：所有。
+- **休眠**
+  - **描述**：切换休眠模式，启用后设备将进入休眠状态。
+  - **适用设备**：全部。
 
 - **HDR**
-  - **描述**：切换摄像头的 HDR，启用时，图像将在阴影和高光中显示更多细节。
-  - **适用机型**：所有。
+  - **描述**：切换摄像头的 HDR，启用后图像将在阴影和高光部分呈现更多细节。
+  - **适用设备**：全部。
 
 - **WDR**
-  - **描述**：切换摄像头的 WDR，启用时，图像将在阴影和高光中显示更多细节。
-  - **适用机型**：所有。
-    
-#### 数字
+  - **描述**：切换摄像头的 WDR，启用后图像将在阴影和高光部分呈现更多细节。
+  - **适用设备**：全部。
+
+#### 数字（number）
 - **设备音量**
-  - **描述**：调整设备警报声音的音量，如警报和开机/关机提示音。
-  - **适用机型**：所有。
+  - **描述**：调整设备提示音的音量，例如警报声和开/关机提示音。
+  - **适用设备**：全部。
 
-- **通话音量**
+- **对讲音量**
   - **描述**：调整设备的对讲音量。
-  - **适用机型**：所有。
+  - **适用设备**：全部。
 
-#### 动作 `foscam.ptz`
-- **控制设备的 PTZ 功能**
-  - **描述**：如果您的 Foscam 摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>（平移、倾斜和变焦），您将能够平移或倾斜您的摄像头。
-    
-| 数据属性 | 描述 |
-| -----------------------| ----------- |
-| `entity_id` | 指向摄像头 `entity_id` 的字符串或字符串列表。使用 `entity_id: all` 来定位所有。 |
-| `movement` | 	移动方向。允许的值：`up`、`down`、`left`、`right`、`top_left`、`top_right`、`bottom_left`、`bottom_right` |
-| `travel_time` | （可选）移动时间（秒）。允许的值：0 到 1 之间的浮点数。默认值：0.125 |
+## 动作列表
 
-- **适用机型**：具有 PTZ 功能的设备。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-#### 动作 `foscam.ptz_preset`
-- **将设备指向指定的预设位置。**
-  - **描述**：如果您的 Foscam 摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr> 预设，您将能够使用预设名称将摄像头移动到预定义的预设位置。
+## 示例
 
-| 数据属性 | 描述 |
-| -----------------------| ----------- |
-| `entity_id` | 指向摄像头 `entity_id` 的字符串或字符串列表。使用 `entity_id: all` 来定位所有。 |
-| `preset_name` | 要移动到的预设名称。预设可以从官方 Foscam 应用程序中创建。 |
-
-- **适用机型**：具有 PTZ 功能的设备。
-
-#### 带有控制功能的示例卡片
+### 带控制功能的示例卡片
 
 <p class='img'>
   <img src='/home-assistant/images/integrations/foscam/example-card.png' alt='Screenshot showing a foscam camera using a picture-elements with PTZ controls.'>
-  显示带有平移和倾斜控制的 Foscam 摄像头的示例。
+  示例展示了一个带有水平旋转（Pan）和垂直俯仰（Tilt）控制功能的 Foscam 摄像头。
 </p>
 
-
-使用以下卡片代码，您可以实现一个显示 Foscam 摄像头实时视频流的卡片，并在右下角带有移动摄像头的控制按钮。
+使用以下卡片代码，您可以实现一个卡片，显示 Foscam 摄像头的实时视频画面，并在右下角提供移动摄像头的控制按钮。
 
 ```yaml
 type: picture-elements
@@ -226,6 +227,6 @@ elements:
         movement: bottom_right
 ```
 
-### 额外 CGI 命令
+## 额外的 CGI 命令
 
 支持 CGI 命令的 Foscam 网络摄像头可以由 Home Assistant 控制（[来源](https://community.jeedom.com/uploads/short-url/2A5aSBcCyoVZOdpiFC8HRDAOxqG.pdf)）。

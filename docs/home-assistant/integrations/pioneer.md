@@ -1,27 +1,23 @@
 ---
 title: Pioneer
-description: 'The Pioneer integration allows you to control Pioneer Network Receivers. Please note, however, that the more recent Pioneer models work with。'
-ha_category:
-  - Media player
 ha_release: 0.19
-ha_iot_class: Local Polling
 ha_domain: pioneer
-ha_platforms:
-  - media_player
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Speakers & audio
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - media_player
+description: 将 Pioneer 网络接收机集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Pioneer
 
-The **Pioneer** integration allows you to control Pioneer Network Receivers. Please note, however, that the more recent Pioneer models work with [Onkyo](/home-assistant/integrations/onkyo) platform instead.
+**Pioneer** 集成 集成允许你控制 Pioneer 网络接收机。不过，较新的 Pioneer 型号请改用 [Onkyo](/home-assistant/integrations/onkyo) 平台。
 
-To add a Pioneer receiver to your installation, add the following to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将 Pioneer 接收机添加到你的安装中，请在你的 `configuration.yaml` 文件中添加以下内容。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -32,40 +28,40 @@ media_player:
 
 ```yaml
 host:
-  description: The IP of the Pioneer device, e.g., `192.168.0.10`.
+  description: Pioneer 设备的 IP 地址，例如 `192.168.0.10`。
   required: true
   type: string
 name:
-  description: The name you would like to give to the receiver.
+  description: 你想给接收机起的名称。
   required: false
   default: Pioneer AVR
   type: string
 port:
-  description: The port on which the Pioneer device listens, e.g., `23` or `8102`.
+  description: Pioneer 设备监听的端口，例如 `23` 或 `8102`。
   required: false
   default: 23
   type: integer
 timeout:
-  description: Number of seconds (float) to wait for blocking operations like connect, write and read.
+  description: 连接、写入和读取等阻塞操作的等待秒数（浮点数）。
   required: false
   type: float
 sources:
-  description: A list of mappings from source friendly name to the source code (e.g.,  `TV:'05'`). Valid source codes depend on the receiver (some known codes can be found below). Codes must be defined as strings (between single or double quotation marks) so that `05` is not implicitly transformed to `5`, which wouldn't be valid source code.
+  description: 从来源友好名称到来源代码的映射列表（例如 `TV:'05'`）。有效的来源代码取决于接收机（一些已知的代码可在下方找到）。代码必须定义为字符串（用单引号或双引号括起来），以免 `05` 被隐式转换为 `5`，那样就不是有效的来源代码了。
   required: false
-  default: Empty list (i.e., no source selection will be possible)
+  default: 空列表（即无法选择来源）
   type: list
 ```
 
-Notes:
+注意：
 
-- Some Pioneer AVRs use the port 23 default and some are reported to use 8102. Depending on the model you may be able to configure the port setting through the receiver's HTTP interface, e.g. `http://192.168.0.10/1000/port_number.asp`. On models that can listen to multiple ports you could consider leaving the default port for use by hardcoded tools, and open another port for configurable tools such as Home Assistant.
-- `timeout` is a socket level option and should only be configured if you know what you are doing.
+- 一些 Pioneer AVR 使用默认端口 23，据报道也有一些使用 8102。根据型号，你也许可以通过接收机的 HTTP 界面配置端口设置，例如 `http://192.168.0.10/1000/port_number.asp`。对于可以监听多个端口的型号，你可以考虑保留默认端口供硬编码的工具使用，并为 Home Assistant 这类可配置的工具开放另一个端口。
+- `timeout` 是套接字级别的选项，只有在你清楚自己在做什么时才应配置它。
 
-### Source codes
+### 来源代码
 
-Under these lines, you can find some sample `sources` lists per receiver model. Here we use the source names as shown on the remote as key for each code. However these are for display purposes only, so you could rename inputs to better match your set-up (e.g.,  `HDMI: '19'` to `Kodi: '19'`.
+在以下各行中，你可以找到每种接收机型号的一些 `sources` 列表示例。这里我们使用遥控器上显示的来源名称作为每个代码的键。不过这些仅用于显示，因此你可以重命名输入以更好地匹配你的设置（例如，将 `HDMI: '19'` 改为 `Kodi: '19'`。
 
-Codes must be defined as strings (between single or double quotation marks) so that `05` is not implicitly transformed to `5`, which wouldn't be valid source code.
+代码必须定义为字符串（用单引号或双引号括起来），以免 `05` 被隐式转换为 `5`，那样就不是有效的来源代码了。
 
 #### VSX-930
 
@@ -89,11 +85,11 @@ sources:
   'Spotify': '53'
 ```
 
-Note that some other functionalities are available, but may not be relevant to use from this integration. A non exhaustive list of them are:
+请注意，还有一些其他功能可用，但从该集成中使用可能并不相关。非详尽列表如下：
 ```yaml
 sources:
 #  Correspond to the HDMI button on the remote, which loops over `HDMI3`, `HDMI4`, `HDMI5` and `HDMI6 - MHL`
-  'HDMI': '31' 
+  'HDMI': '31'
 # Correspond to the NET button the remote, which loops over `Internet Radio`, `Media Server`, `Favourites` and `Spotify`
   'NET': '26'
 ```

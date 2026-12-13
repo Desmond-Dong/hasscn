@@ -1,146 +1,155 @@
 ---
 title: NuHeat
-description: 'The NuHeat integration lets control your connected NuHeat Signature(https://www.nuheat.com/products/thermostats/signature-thermostat) floor heating。'
-
-ha_category:
-  - Climate
 ha_release: 0.61
-ha_iot_class: Cloud Polling
 ha_domain: nuheat
+ha_integration_type: device
+ha_category:
+  - Thermostats & heating
+ha_iot_class: Cloud Polling
 ha_config_flow: true
-ha_dhcp: true
+ha_codeowners:
+  - @tstabrawa
 ha_platforms:
   - climate
-ha_integration_type: device
-ha_codeowners:
-  - '@tstabrawa'
+description: 有关如何将您的 NuHeat Signature 温控器集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # NuHeat
 
-The **NuHeat** integration lets control your connected [NuHeat Signature](https://www.nuheat.com/products/thermostats/signature-thermostat) floor heating thermostats from [NuHeat](https://www.nuheat.com/).
+**NuHeat** 集成 让您可以从 [NuHeat](https://www.nuheat.com/) 控制您已连接的 [NuHeat Signature](https://www.nuheat.com/products/thermostats/signature-thermostat) 地暖温控器。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- Climate
+- Climate（温控）
 
-## Prerequisites
+## 前提条件
 
-首先，您需要通过登录 [MyNuHeat.com](https://mynuheat.com/) 并选择您的恒温器来获取恒温器的数字序列号或 ID。
+首先，您需要登录 [MyNuHeat.com](https://mynuheat.com/) 并选择您的温控器，以获取温控器的数字序列号或 ID。
 
-## Configuration
+## 配置
 
-To add the **NuHeat** device to your Home Assistant instance, use this My button:
+要将 NuHeat device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nuheat)
 
-NuHeat can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=nuheat).
-- From the list, select **NuHeat**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nuheat) 按钮。
+
+- 搜索 **NuHeat** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Concepts
+## 概念
 
-NuHeat 恒温器支持以下关键概念。
+NuHeat 温控器支持以下关键概念。
 
-“目标温度”是设备试图达到的温度。目标温度要么由编程到恒温器中的时间表确定（“自动模式”），要么可以被覆盖。当家庭助理设置目标温度时，恒温器将保持该温度，直到恢复计划。
+`target temperature`（目标温度）是设备试图达到的温度。目标温度要么由温控器中编程的时间表（`auto mode`，自动模式）决定，也可以被覆盖。当目标温度由 Home Assistant 设置时，温控器将保持该温度，直到恢复时间表。
 
-## Attributes
+## 属性
 
-NuHeat 恒温器提供以下属性：“名称”、“温度单位”、“当前温度”、“目标温度”、“当前保持模式”、“当前操作”、“操作列表”、“最小温度”和“最大温度”。
+NuHeat 温控器提供以下属性：`name`、`temperature_unit`、`current_temperature`、`target_temperature`、`current_hold_mode`、`current_operation`、`operation_list`、`min_temp` 和 `max_temp`。
 
-### Attribute `name`
+### 属性 `name`
 
-返回 NuHeat 恒温器的名称。
+返回 NuHeat 温控器的名称。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | Name of the thermostat
+| 字符串 | 温控器的名称
 
-### 属性`温度单位`
+### 属性 `temperature_unit`
 
-返回恒温器用于温度的测量单位。
+返回温控器使用的温度单位。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | Name of the temperature unit
+| 字符串 | 温度单位的名称
 
-### 属性`当前温度`
+### 属性 `current_temperature`
 
-返回恒温器测量的当前温度。
+返回温控器测量的当前温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Currently measured temperature
+| 整数 | 当前测量的温度
 
-### 属性`目标温度`
+### 属性 `target_temperature`
 
-当恒温器处于工作状态时，返回恒温器的目标温度
-不在自动操作模式下。
+当温控器不处于自动运行模式时，返回温控器的目标温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Target temperature
+| 整数 | 目标温度
 
-### Attribute `preset_mode`
+### 属性 `preset_mode`
 
-返回当前保持的温度（如果有）。
+返回当前的温度保持状态（如果有）。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | 'temperature', 'temporary_temperature', 'auto', etc.
+| 字符串 | 例如 'temperature'、'temporary_temperature' 或 'auto'
 
-### Attribute `hvac_action`
+### 属性 `hvac_action`
 
-返回恒温器当前的 HVAC 模式。
+返回温控器当前的 HVAC 模式。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | 'heat', 'idle'
+| 字符串 | 'heat'、'idle'
 
-### Attribute `preset_modes`
+### 属性 `preset_modes`
 
 返回可用预设模式的列表。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| List of String | Available preset modes
+| 字符串列表 | 可用的预设模式
 
-### Attribute `min_temp`
+### 属性 `min_temp`
 
-返回恒温器支持的最低温度
+返回温控器支持的最低温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Minimum supported temperature
+| 整数 | 支持的最低温度
 
-### Attribute `max_temp`
+### 属性 `max_temp`
 
-返回恒温器支持的最高温度
+返回温控器支持的最高温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Maximum supported temperature
+| 整数 | 支持的最高温度
 
-## Actions
+## 在自动化中使用温控器
 
-NuHeat 恒温器提供以下操作：“set_temper”、“set_hvac_mode”、“set_preset_mode”。
+要通过自动化或脚本控制 NuHeat 温控器，请使用 climate 动作，并选择您的 NuHeat climate 实体（entity）作为目标。
 
-### Action: Set HVAC mode
+可用动作包括：
 
-`climate.set_hvac_mode` 操作（[气候集成](/home-assistant/integrations/climate/)）设置 NuHeat 恒温器的 HVAC 模式。 NuHeat 恒温器没有关闭概念。将温度设置为“min_temp”并将模式更改为“加热”将导致设备进入“永久保持”预设，并阻止恒温器打开，除非您碰巧生活在寒冷的气候中。
+- [**设置温控器 HVAC 模式**](/home-assistant/actions/climate.set_hvac_mode/)：将温控器设置为 `auto` 或 `heat` 模式。
+- [**设置温控器预设模式**](/home-assistant/actions/climate.set_preset_mode/)：设置时间表保持模式。可用的预设模式有 `Run Schedule`、`Temporary Hold` 和 `Permanent Hold`。
+- [**设置温控器目标温度**](/home-assistant/actions/climate.set_temperature/)：设置目标地面温度。
 
-### Action: Set temperature
+要在自动化或脚本中使用这些动作：
 
-`climate.set_Temperature` 操作（[气候集成](/home-assistant/integrations/climate/)）设置 NuHeat 恒温器的温度。如果恒温器处于自动模式，它会将恒温器暂时保持在给定温度。如果恒温器处于加热模式，则会将恒温器永久保持在给定温度。
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下，选择您的 NuHeat climate 实体。
+6. 从该目标显示的动作中，选择您要使用的温控器动作。
+7. 设置必填字段。
+8. 选择 **Save**。
 
-### Action: Set preset mode
-
-`climate.set_preset_mode` 操作（[气候集成](/home-assistant/integrations/climate/)）设置 NuHeat 恒温器的预设模式。可以使用以下预设：“运行计划”、“临时保留”、“永久保留”。
+NuHeat 温控器没有关闭模式。要停止主动加热，请将温控器设置为其最低温度并使用 `heat` HVAC 模式。这会使温控器进入 `Permanent Hold`（永久保持）状态，除非需要防冻保护，否则将停止加热。

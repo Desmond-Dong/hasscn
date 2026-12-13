@@ -1,38 +1,58 @@
 ---
 title: AprilAire
-description: 'AprilAire 集成允许您控制 AprilAire 恒温器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Climate
-ha_iot_class: Local Push
 ha_release: 2024.3
 ha_domain: aprilaire
-ha_codeowners:
-  - '@chamberlain2007'
+ha_integration_type: device
+ha_category:
+  - Thermostats & heating
+  - Air purifiers & humidifiers
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @chamberlain2007
 ha_platforms:
   - climate
   - humidifier
   - select
   - sensor
-ha_integration_type: device
+description: 将 AprilAire 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # AprilAire
 
-**AprilAire** 集成允许您控制 AprilAire 恒温器。
+**AprilAire** 集成 允许您控制 AprilAire 温控器。
 
 ## 支持的型号
 
-此集成支持 AprilAire [8800 系列家庭自动化 Wi-Fi 恒温器](https://www.aprilaire.com/whole-house-products/thermostats/home-automation)和 [6000 系列 Wi-Fi 区域控制设备](https://www.aprilaire.com/whole-house-products/zone-control)，它们支持将恒温器设置为自动化模式。已知有一些型号被宣传为支持家庭自动化，但不支持自动化模式，因此不受支持。
+本集成支持 AprilAire [8800 系列家庭自动化 Wi-Fi 温控器](https://www.aprilaire.com/whole-house-products/thermostats/home-automation)和 [6000 系列 Wi-Fi 区域控制设备](https://www.aprilaire.com/whole-house-products/zone-control)，这些设备支持将温控器设置为自动化模式。已知有一些型号虽然以支持家庭自动化为卖点销售，但并不支持自动化模式，因此不受支持。
 
 ## 前提条件
 
-为了连接到恒温器，您需要启用自动化模式。这涉及进入恒温器的承包商菜单并将连接类型更改为自动化。由于具体说明可能因型号而异，请参阅您特定型号的手册。
+要连接温控器，您需要启用自动化模式。这需要进入温控器上的承包商菜单（Contractor Menu），并将连接类型（Connection Type）更改为自动化（Automation）。由于具体操作步骤因型号而异，请查阅您所用型号的说明书。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 AprilAire device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=aprilaire)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=aprilaire) 按钮。
+
+- 搜索 **AprilAire** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 关于设备限制的注意事项
 
-由于恒温器的限制，一次只允许一个自动化连接到设备（AprilAire 应用程序不包括在此限制中，因为它使用单独的协议）。尝试同时多次连接到同一恒温器可能会导致各种问题，包括恒温器无响应和关闭。如果确实发生这种情况，重新启动恒温器应该可以恢复功能。
+由于温控器的限制，同一设备一次只允许一个自动化连接（AprilAire 应用程序不受此限制，因为它使用单独的协议）。尝试同时多次连接同一温控器可能会导致各种问题，包括温控器失去响应并关机。如果发生这种情况，将温控器断电重启应可恢复其功能。

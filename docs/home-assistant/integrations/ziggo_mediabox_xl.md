@@ -1,27 +1,23 @@
 ---
 title: Ziggo Mediabox XL
-description: 'The Ziggo Mediabox XL integration allows you to control a Ziggo(https://www.ziggo.nl/) Mediabox XL from Home Assistant. 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Media player
-ha_iot_class: Local Polling
-ha_release: '0.60'
+ha_release: 0.60
 ha_domain: ziggo_mediabox_xl
-ha_platforms:
-  - media_player
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - TV & streaming
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
+ha_platforms:
+  - media_player
+description: 将 Ziggo Mediabox XL 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Ziggo Mediabox XL
 
-The **Ziggo Mediabox XL** integration allows you to control a [Ziggo](https://www.ziggo.nl/) Mediabox XL from Home Assistant.
+**Ziggo Mediabox XL** 集成 允许您从 Home Assistant 控制 [Ziggo](https://www.ziggo.nl/) Mediabox XL。
 
-To add a Ziggo Mediabox XL to your installation, add the following to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将 Ziggo Mediabox XL 添加到您的安装中，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -32,18 +28,18 @@ media_player:
 ```
 
 ```yaml
-  host:
-    description: The hostname or address of the device.
+host:
+    description: 设备的主机名或地址。
     required: true
     type: string
   name:
-    description: The name of the device used in the frontend.
+    description: 在前端中使用的设备名称。
     required: false
     type: string
 ```
 
-The channel information (numbers and names) are downloaded from ziggo.nl on startup.
+频道信息（编号和名称）会在启动时从 ziggo.nl 下载。
 
-#### Preparation of the Mediabox
+#### 媒体盒的准备工作
 
-Makes sure to enable the Home Network ("mijn thuisnetwerk") service in the settings menu of the media box. Once you have set up the Media Library ("mediabiblotheek"), we can determine whether the device is turned on or off. Without this, the integration will fail to start.
+请确保在媒体盒的设置菜单中启用家庭网络（"mijn thuisnetwerk"）服务。设置好媒体库（"mediabiblotheek"）后，我们就可以判断设备是开启还是关闭状态。否则，该 集成 将无法启动。

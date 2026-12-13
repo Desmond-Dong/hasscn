@@ -1,72 +1,91 @@
 ---
 title: SolarEdge
-description: 'The SolarEdge integration allows you to get details from your SolarEdge solar power setup and integrate these in your Home Assistant installation. It。'
-ha_category:
-  - Energy
-  - Sensor
 ha_release: 0.85
+ha_domain: solaredge
+ha_integration_type: device
+ha_category:
+  - Solar & batteries
 ha_iot_class: Cloud Polling
 ha_config_flow: true
-ha_domain: solaredge
-ha_dhcp: true
-ha_platforms:
-  - sensor
 ha_codeowners:
-  - '@frenck'
-  - '@bdraco'
-  - '@tronikos'
-ha_integration_type: device
+  - @bdraco
+  - @tronikos
+ha_platforms:
+  - diagnostics
+  - sensor
+description: 在 Home Assistant 中集成 SolarEdge 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # SolarEdge
 
-The **SolarEdge** integration allows you to get details from your SolarEdge solar power setup and integrate these in your Home Assistant installation.
-It provides two main features:
+**SolarEdge** 集成 集成允许您从 SolarEdge 太阳能发电系统中获取详细信息，并将其集成到您的 Home Assistant 安装中。
+它提供两大主要功能：
 
-1.  Site sensors: Provide real-time energy data for your entire site. For example, current power, energy today, and lifetime energy. This requires a site ID and an API key.
-2.  Module-level statistics: Retrieves energy production data per inverter, string, and module, and inserts it into Home Assistant statistics. This is useful for identifying underperforming modules. This requires a site ID, username, and password.
+1.  站点传感器：为您的整个站点提供实时能源数据。例如，当前功率、今日发电量和累计发电量。如果您的站点包含一个或多个 SolarEdge 电池，还会创建用于电池电量状态、功率以及每日充/放电能量的额外传感器。这需要站点 ID 和 API 密钥。
+2.  组件级统计数据：检索每个逆变器、组串和组件的发电数据，并将其插入 Home Assistant 统计数据中。这对于识别性能不佳的组件非常有用。这需要站点 ID、用户名和密码。
 
-You can configure either feature individually or both at the same time for the same site.
+您可以单独配置其中一项功能，也可以为同一站点同时配置两项功能。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 SolarEdge device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Site sensors (API key)
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=solaredge)
 
-To get sensors for your installation, you need your installation's site ID and an API key. You can get these by logging in to your [SolarEdge web portal](https://monitoring.solaredge.com/). Note: if your portal is not in English, the labels will be different.
+<details>
+<summary>手动配置步骤</summary>
 
-- Click on Admin and scroll down to API Access
-- Click on "Generate key"
-- Click on Save
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-Sensor data is updated every 15 minutes to stay within the daily rate limit of 300 requests per day.
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-## Module-level statistics (username & password)
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=solaredge) 按钮。
 
-To get detailed per-module production data, you need:
-- A username and password with access to the [SolarEdge web portal](https://monitoring.solaredge.com/) and the **Layout** tab there. If not, you will have to ask your installer to grant you access.
-- Your site ID, which you can get from the URL once you log in (for example, `1234` from `https://monitoring.solaredge.com/solaredge-web/p/site/1234/`).
+- 搜索 **SolarEdge** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-The integration fetches energy production for the past 7 days every 12 hours and inserts the data into statistics.
+</details>
 
-You can find the created statistics under [**Settings** > **Developer tools** > **Statistics**](https://my.home-assistant.io/redirect/developer_statistics/), searching for `solaredge:`.
+## 站点传感器（API 密钥）
 
-You can show them in the UI using the [`Statistic card`](/home-assistant/dashboards/statistic/) or [`Statistics graph card`](/home-assistant/dashboards/statistics-graph/).
-You can use them in automations using the [`SQL`](/home-assistant/integrations/sql/) integration.
+要获取安装的传感器，您需要安装的站点 ID 和 API 密钥。您可以登录 [SolarEdge 网页门户](https://monitoring.solaredge.com/) 获取这些信息。注意：如果您的门户不是英文界面，标签名称会有所不同。
 
-### Module statistics examples
+1. 前往 **Admin** > **Site Access** > **Access Control** > **API Access**。
+2. 选择 **Generate key**。
+3. 选择 **Save**。
 
-#### Statistics graph
+**API Access** 的访问权限取决于您的 SolarEdge 账户所分配的权限。如果 **Admin** 不可用，请联系您的安装商或 SolarEdge 站点管理员以获取访问权限或 API 密钥。
 
-An example of a Statistics graph that shows hourly production per module for the past 7 days.
+传感器数据每 15 分钟更新一次，以保持在每天 300 次请求的每日速率限制之内。
 
-![Screenshot of hourly production per module graph](/home-assistant/images/integrations/solaredge/hourly_production.png)
+## 组件级统计数据（用户名和密码）
+
+要获取详细的每个组件的发电数据，您需要：
+- 一个可以访问 [SolarEdge 网页门户](https://monitoring.solaredge.com/) 及其中 **Layout** 标签页的用户名和密码。如果没有，您需要请安装商为您授予访问权限。
+- 您的站点 ID，登录后可以从 URL 中获取（例如，从 `https://monitoring.solaredge.com/solaredge-web/p/site/1234/` 中获取 `1234`）。
+
+该集成每 12 小时获取过去 7 天的发电数据，并将数据插入到统计数据中。
+
+您可以在 [![Open **Settings** > **Tools** > **Statistics** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_statistics.svg)](https://my.home-assistant.io/redirect/tools_statistics/) 下找到创建的统计数据，搜索 `solaredge:`。
+
+您可以使用 [`Statistic card`](/home-assistant/dashboards/statistic/) 或 [`Statistics graph card`](/home-assistant/dashboards/statistics-graph/) 在 UI 中显示它们。
+您可以在自动化中使用 [`SQL`](/home-assistant/integrations/sql/) 集成来使用它们。
+
+### 组件统计示例
+
+#### 统计图表
+
+一个统计图表示例，显示过去 7 天每个组件的每小时发电量。
+
+![每个组件每小时发电量图表截图](/home-assistant/images/integrations/solaredge/hourly_production.png)
 
 :::note
-The statistic IDs below are examples. It's recommended to use **SHOW VISUAL EDITOR** to select the statistics by name instead.
-
+下面的统计 ID 仅为示例。建议改用 **SHOW VISUAL EDITOR** 按名称选择统计数据。
 :::
+
 ```yaml
 chart_type: line
 period: hour
@@ -82,10 +101,10 @@ days_to_show: 7
 title: Hourly production per module on east side
 ```
 
-Another example of a Statistics graph that shows daily production per module for the past 30 days.
-It's easier here to identify any problematic modules.
+另一个统计图表示例，显示过去 30 天每个组件的每日发电量。
+在这里更容易识别有问题的组件。
 
-![Screenshot of daily production per module graph](/home-assistant/images/integrations/solaredge/daily_production.png)
+![每个组件每日发电量图表截图](/home-assistant/images/integrations/solaredge/daily_production.png)
 
 ```yaml
 chart_type: line
@@ -102,19 +121,19 @@ title: Daily production per module on east side
 days_to_show: 30
 ```
 
-#### SQL sensor for low production
+#### 用于低发电量的 SQL 传感器
 
-To identify problematic modules, you could set up the [`SQL`](/home-assistant/integrations/sql/) integration with the following:
+要识别有问题的组件，您可以使用以下内容设置 [`SQL`](/home-assistant/integrations/sql/) 集成：
 
 :::note
-The SQL code contains a couple of TODO items for you to adjust the threshold and to select the proper modules based on your solar installation. In the example, the panels on the east side contain "1.1." in their name while the ones on the west contain "1.2.".
-
+SQL 代码中包含几个 TODO 项，供您调整阈值并根据您的太阳能安装情况选择相应的组件。在示例中，东侧的面板名称中包含 "1.1."，而西侧的面板包含 "1.2."。
 :::
-Name: SolarEdge low production modules (East)
 
-Column: `problematic_modules`
+名称：SolarEdge low production modules (East)
 
-Query:
+列：`problematic_modules`
+
+查询：
 
 ```sql
 SELECT * FROM (
@@ -168,15 +187,14 @@ WHERE
 ) AS result
 ```
 
-This will result in a sensor with a state. For example, `SolarEdge 1.1.13 (94.7%), SolarEdge 1.1.14 (94.2%)`
+这将生成一个带有状态的传感器。例如，`SolarEdge 1.1.13 (94.7%), SolarEdge 1.1.14 (94.2%)`
 
-Because this SQL sensor will unnecessarily be updating every 30 seconds, in the [SQL integration entries page](https://my.home-assistant.io/redirect/integration/?domain=sql), select 3 dots, **System options**, uncheck **Enable polling for changes**, and select **UPDATE**.
+由于此 SQL 传感器会不必要地每 30 秒更新一次，请在 [SQL 集成条目页面](https://my.home-assistant.io/redirect/integration/?domain=sql) 中选择三个点，**System options**，取消勾选 **Enable polling for changes**，然后选择 **UPDATE**。
 
-Finally, create an automation that updates the sensors and notifies you. Example:
+最后，创建一个自动化来更新传感器并通知您。示例：
 
 :::note
-Update the SQL sensor entity IDs to match your setup.
-
+请更新 SQL 传感器实体 ID 以匹配您的设置。
 :::
 
 ```yaml
@@ -210,19 +228,27 @@ actions:
 mode: single
 ```
 
+## 已知限制
 
-## Known limitations
+特别是针对组件统计数据：
 
-Specifically for the module statistics:
+- 该集成有意不为组件数据创建任何实体/传感器。所有数据仅在统计数据中可用。这是因为数据通常会延迟几个小时。
+- 统计数据有意不频繁更新（每 12 小时一次）。如果您希望更频繁地更新，可以在自动化中调用 [`homeassistant.reload_config_entry`](/home-assistant/integrations/homeassistant/#action-reload-config-entry) 动作。
 
-- The integration intentionally doesn't create any entities/sensors for module data. All data is only available in statistics. This is because data is often delayed by a couple of hours.
-- The statistics are intentionally updated infrequently (every 12 hours). If you want more frequent updates, you can call the [`homeassistant.reload_config_entry`](/home-assistant/integrations/homeassistant/#action-homeassistantreload_config_entry) action from an automation.
-- The API provides data at a 15-minute interval, but Home Assistant long-term statistics are limited to a 1-hour interval. The integration aggregates the 15-minute data into hourly statistics.
+## 移除集成
 
-## Removing the integration
+### 从 Home Assistant 中移除集成实例
 
-### To remove an integration instance from Home Assistant
-
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

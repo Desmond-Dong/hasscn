@@ -1,39 +1,37 @@
 ---
 title: Repairs
-description: 'Home Assistant Repairs 集成会通知您在 Home Assistant 实例中发现的问题，这些问题应当被修复，以确保您的实例现在和未来都能保持健康稳定运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2022.8
-ha_category:
-  - Other
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: repairs
 ha_integration_type: system
 ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: Home Assistant Repairs（修复）会告知您在 Home Assistant 安装中发现的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Repairs
 
-**Home Assistant Repairs** 集成会通知您在 Home Assistant 实例中发现的问题，这些问题应当被修复，以确保您的实例现在和未来都能保持健康稳定运行。
+**Home Assistant Repairs**（修复）集成 会告知您在 Home Assistant 实例中发现的问题，这些问题应当被修复，以确保您的实例现在和将来都能保持健康并持续运行。
 
 ## 配置
 
-Repairs 集成默认启用，无需执行任何额外操作即可使用。您可以在
-[**Settings** > **System** > **Repairs**](https://my.home-assistant.io/redirect/repairs/).
+repairs 集成默认已启用，无需任何操作即可启用。您可以在 [![Open **Settings** > **System** > **Repairs** in your Home Assistant instance.](https://my.home-assistant.io/badges/repairs.svg)](https://my.home-assistant.io/redirect/repairs/) 中找到 Home Assistant Repairs 仪表盘。
 
 [![Open **Settings** > **System** > **Repairs** in your Home Assistant instance.](https://my.home-assistant.io/badges/repairs.svg)](https://my.home-assistant.io/redirect/repairs/)
 
-## 使用方式
+## 如何使用
 
-如果 Home Assistant 在您的实例中发现需要您介入修复的问题，它会在 Repairs 仪表板中创建一个新的问题项。
+如果 Home Assistant 在您的 Home Assistant 实例中发现需要您介入修复的问题，它会在 repairs 仪表盘中创建一个新问题。
 
-与 [updates](/home-assistant/integrations/update/) 类似，Repairs 仪表板中的待处理问题数量会显示在侧边栏的“Settings”菜单项上。
+就像[更新](/home-assistant/integrations/update/)一样，repairs 仪表盘中待处理问题的数量会显示在侧边栏的“Settings”菜单项上。
 
 <p class='img'>
 <img class="no-shadow" src='/home-assistant/images/integrations/repairs/number-of-repairs.png' alt='Screenshot showing the number of updates and repairs pending on the settings menu item in the sidebar'>
-设置菜单项会显示待处理更新和可修复问题的数量。
+设置菜单项会显示待处理的更新数量和可修复的问题数量。
 </p>
 
-前往 [**Settings** > **System** > **Repairs**](https://my.home-assistant.io/redirect/repairs/) 查看需要您处理的问题列表。
+前往 [![Open **Settings** > **System** > **Repairs** in your Home Assistant instance.](https://my.home-assistant.io/badges/repairs.svg)](https://my.home-assistant.io/redirect/repairs/) 查看需要您关注的问题列表。
 
-每个列出的问题要么允许您直接在仪表板中修复，要么会提供解决该问题所需的信息。
+列表中列出的每个问题，要么让您可以直接在仪表盘中修复该问题，要么为您提供如何解决所报告问题的相关信息。
 
-保持系统更新并及时清理问题，有助于让您的系统更加稳定，并具备更好的长期兼容性。
+保持系统更新且没有问题，将有助于您维护系统，使其保持稳定并面向未来。

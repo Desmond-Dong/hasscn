@@ -1,30 +1,27 @@
 ---
 title: Norwegian Institute for Air Research (NILU)
-description: 'The NILU integration shows measurements of current air quality from NILU (Norsk Institutt for luftforskning/Norwegian Institute for Air Research) sensor。'
-
-ha_category:
-  - Health
-ha_iot_class: Cloud Polling
 ha_release: 0.87
-ha_codeowners:
-  - '@hfurubotten'
 ha_domain: nilu
-ha_platforms:
-  - air_quality
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Air quality & pollen
+ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
+ha_codeowners:
+  - @hfurubotten
+ha_platforms:
+  - air_quality
+description: 关于如何在 Home Assistant 中集成 NILU 空气污染数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Norwegian Institute for Air Research (NILU)
 
-The **NILU** integration shows measurements of current air quality from NILU (Norsk Institutt for luftforskning/Norwegian Institute for Air Research) sensor stations within Norway. Makes data from the open API at [luftkvalitet.info](https://www.luftkvalitet.info) and [nilu.no](https://nilu.no/) available in Home Assistant.
+**NILU** 集成 集成显示来自挪威境内 NILU（挪威空气研究所/Norsk Institutt for luftforskning）传感器站的当前空气质量测量数据。它将来自 [luftkvalitet.info](https://www.luftkvalitet.info) 和 [nilu.no](https://nilu.no/) 开放 API 的数据提供给 Home Assistant 使用。
 
-## Configuration
+## 配置
 
-To enable this integration, add the following lines to your `configuration.yaml` file.
-After changing the `configuration.yaml` file, [restart Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. The integration is shown on the integrations page under [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/). Its entities are listed on the integration card itself and on the [**Entities**](https://my.home-assistant.io/redirect/entities/) tab.
+要启用此 集成 集成，请在您的 `configuration.yaml` 文件中添加以下几行代码。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -34,100 +31,100 @@ air_quality:
 
 ```yaml
 latitude:
-  description: Manually specify latitude. By default, the value will be taken from the Home Assistant configuration.
+  description: 手动指定纬度。默认情况下，该值将从 Home Assistant 配置中获取。
   required: false
   type: float
-  default: Provided by Home Assistant configuration.
+  default: 由 Home Assistant 配置提供。
 longitude:
-  description: Manually specify longitude. By default, the value will be taken from the Home Assistant configuration.
+  description: 手动指定经度。默认情况下，该值将从 Home Assistant 配置中获取。
   required: false
   type: float
-  default: Provided by Home Assistant configuration.
+  default: 由 Home Assistant 配置提供。
 name:
-  description: Name of the sensor to use in the frontend.
+  description: 在前端使用的传感器名称。
   required: false
   default: NILU
   type: string
 area:
-  description: Name of an area to get sensor stations from. See available areas below.
+  description: 用于获取传感器站的区域名称。请参阅下方可用区域列表。
   required: exclusive
   type: string
 stations:
-  description: Name of a specific station to get measurements from.
+  description: 用于获取测量数据的特定站点名称。
   required: exclusive
   type: string
 show_on_map:
-  description: Option to show the position of the sensor station on the map.
+  description: 在地图上显示传感器站位置的选项。
   required: false
   default: false
   type: boolean
 ```
 
-## 健康风险指数解释
+## 健康风险指数说明
 
-在尼鲁站的属性下，会有一个“尼鲁污染指数”。这表明传感器站周围区域的空气污染程度。以下是对索引含义的详细解释。
+在 NILU 站点的属性中，会有一个 `nilu pollution index`（NILU 污染指数）。它表示传感器站周围区域的空气污染程度。以下是这些指数含义的详细说明。
 
-### Low
+### 低
 
-与测量到的空气污染相关的健康风险较低或没有。建议户外活动。
+与所测空气污染相关的健康风险较低或没有健康风险。建议进行户外活动。
 
-### Moderate
+### 中等
 
-一些哮喘患者和患有其他呼吸系统疾病以及严重心血管疾病的人可能会受到健康影响。可以建议绝大多数人进行户外活动，但有些人应该考虑在人流量大或排放量大的地区进行活动。
+部分哮喘患者、患有其他呼吸系统疾病以及严重心血管疾病的人群可能会出现健康影响。绝大多数人可以进行户外活动，但有些人应考虑在高交通流量或高排放区域的自身活动。
 
-### High
+### 高
 
-哮喘患者和患有其他呼吸系统疾病以及严重心血管疾病的人可能会对健康产生影响。患有呼吸窘迫（哮喘、支气管炎）的儿童和患有严重心脏或呼吸窘迫的成人应减少户外活动，不要留在污染最严重的地区。
+哮喘患者、患有其他呼吸系统疾病以及严重心血管疾病的人群可能会出现健康影响。有呼吸系统不适（哮喘、支气管炎）的儿童以及患有严重心脏或呼吸系统疾病的成人应减少户外活动，并避免停留在污染最严重的区域。
 
-### Extremely high
+### 极高
 
-人口中的敏感群体可能会对健康产生影响。健康受试者可能会出现呼吸道刺激和不适。患有心脏或呼吸困难的人应减少户外活动，不要留在污染最严重的地区。
+人群中的敏感群体可能出现健康影响。健康人群也可能出现呼吸道刺激和不适。有心脏或呼吸系统不适的人群应减少户外活动，并避免停留在污染最严重的区域。
 
-资料来源：[健康建议和污染等级](https://luftkvalitet.miljodirektoratet.no/artikkel/en/articles/health-recommendations-and-pollution-classes/)
+来源：[健康建议与污染等级](https://luftkvalitet.miljodirektoratet.no/artikkel/en/articles/health-recommendations-and-pollution-classes/)
 
-## Available areas
+## 可用区域
 
-“区域”配置仅限于 NILU 定义的区域。以下是可用区域的列表：
+`area` 配置仅限于 NILU 定义的区域。以下是可用区域列表：
 
-- “卑尔根”
--`勃肯鞋`
--`博德`
--“布鲁蒙达尔”
--“巴鲁姆”
--“德拉门”
+- `Bergen`
+- `Birkenes`
+- `Bodø`
+- `Brumunddal`
+- `Bærum`
+- `Drammen`
 - `Elverum`
--“腓特烈斯塔”
--`约维克`
-- “格伦兰”
--“哈尔登”
--“哈马尔”
--“哈尔斯塔”
-- “胡达尔”
-- “卡拉绍克”
-- “克里斯蒂安桑”
+- `Fredrikstad`
+- `Gjøvik`
+- `Grenland`
+- `Halden`
+- `Hamar`
+- `Harstad`
+- `Hurdal`
+- `Karasjok`
+- `Kristiansand`
 - `Kårvatn`
--“利勒哈默尔”
-- “利勒桑”
-- “利勒斯特罗姆”
-- `洛伦斯科格`
-- 《摩伊拉纳》
--`苔藓`
--“纳尔维克”
--“奥斯陆”
-- “普雷斯特巴克”
--“桑德维”
--“萨普斯堡”
--“斯塔万格”
-- “南瓦朗厄尔”
-- “特罗姆瑟”
--“特隆赫姆”
-- “塔斯特湖”
-- “齐柏林飞艇”
-- “奥勒松”
+- `Lillehammer`
+- `Lillesand`
+- `Lillestrøm`
+- `Lørenskog`
+- `Mo i Rana`
+- `Moss`
+- `Narvik`
+- `Oslo`
+- `Prestebakke`
+- `Sandve`
+- `Sarpsborg`
+- `Stavanger`
+- `Sør-Varanger`
+- `Tromsø`
+- `Trondheim`
+- `Tustervatn`
+- `Zeppelinfjellet`
+- `Ålesund`
 
-## Configuration examples
+## 配置示例
 
-从 Home Assistant 位置周围的传感器站添加健康风险监控的示例。
+从 Home Assistant 位置周围的传感器站添加健康风险监测的示例。
 
 ```yaml
 # Example configuration.yaml entry
@@ -136,7 +133,7 @@ air_quality:
   - platform: nilu
 ```
 
-传感器也添加到地图中的示例。
+将传感器同时添加到地图上的示例。
 
 ```yaml
 # Example configuration.yaml entry
@@ -144,10 +141,10 @@ air_quality:
 # Additionally adds the sensors to the map.
 air_quality:
   - platform: nilu
-    show_on_map: True
+    show_on_map: true
 ```
 
-特定电台的示例。
+特定站点的示例。
 
 ```yaml
 # Example configuration.yaml entry

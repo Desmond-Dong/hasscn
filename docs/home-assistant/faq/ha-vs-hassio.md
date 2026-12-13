@@ -1,13 +1,19 @@
 ---
-title: Home Assistant 与 Home Assistant Core 的区别
-description: '简单来说，Home Assistant Core 是一个 Python 程序。它可以在各种操作系统上运行，并提供跟踪、控制和自动化设备的能力。 当人们谈论 Home Assistant Core 时，通常指的是独立安装类型(/home-assistant/docs/installation/)。'
+title: Home Assistant Operating System 和 Home Assistant Container 有什么区别？
+description: Home Assistant Operating System 是推荐的一体化安装方式。Home Assistant Container 适合已经在自己的 Linux 系统上运行 Docker 并希望自行管理的人。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Home Assistant 与 Home Assistant Core 的区别
 
-简单来说，Home Assistant Core 是一个 Python 程序。它可以在各种操作系统上运行，并提供跟踪、控制和自动化设备的能力。
-当人们谈论 Home Assistant Core 时，通常指的是独立[安装类型](/home-assistant/docs/installation/)。
+# Home Assistant Operating System 和 Home Assistant Container 有什么区别？
 
-[Home Assistant](/home-assistant/hassio/) 是 Home Assistant Core 和工具的组合，可以让您轻松地在树莓派和其他平台上运行，无需先设置操作系统。
-Home Assistant 是一个一体化解决方案，具有可从 Home Assistant 前端访问的管理用户界面。此界面在 Home Assistant Core 设置中不存在。
+Home Assistant 提供两种安装方式：Home Assistant Operating System 和 Home Assistant Container。两者运行相同的 Home Assistant 软件，因此选择主要取决于您想自行管理多少底层系统。
 
-请注意，应用程序仅在常规 Home Assistant 安装中可用。
+[Home Assistant Operating System](/home-assistant/installation/#about-installation-types) 是为几乎所有人推荐的安装方式。它是一体化解决方案，包含操作系统、Home Assistant 本身以及一个管理用户界面。它支持 应用，会为您处理所有升级，并为 [Home Assistant Green](https://www.home-assistant.io/green/) 等官方硬件提供支持。
+
+[Home Assistant Container](/home-assistant/installation/linux/#install-home-assistant-container) 将 Home Assistant 作为 Docker 容器运行在您自己提供和维护的 Linux 系统上。它面向已经在运行 Docker 并希望将 Home Assistant 集成到现有环境中的人。Home Assistant Container 不支持应用（apps），更新和主机操作系统由您自行负责。
+
+在较旧的文章中，您可能仍会看到对 "Home Assistant Core" 或 "Home Assistant Supervised" 的引用。这些是早期不再提供或不再支持的安装方式。如今推荐的路径是 Home Assistant Operating System。
+
+了解更多：
+
+- [关于安装类型](/home-assistant/installation/#about-installation-types)
+- [Home Assistant Green](https://www.home-assistant.io/green/)

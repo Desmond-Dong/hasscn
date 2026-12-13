@@ -1,46 +1,40 @@
 ---
 title: Amcrest
-description: 'Amcrest 集成允许您将 Amcrest(https://amcrest.com/) 或 Dahua IP 摄像头或门铃集成到 Home Assistant 中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Camera
-  - Hub
-  - Sensor
-ha_iot_class: Local Polling
 ha_release: 0.49
 ha_domain: amcrest
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Cameras
+  - Doorbells & intercoms
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @flacjacket
 ha_platforms:
   - binary_sensor
   - camera
   - sensor
   - switch
-ha_codeowners:
-  - '@flacjacket'
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 如何在 Home Assistant 中集成 Amcrest（或大华）IP 摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Amcrest
 
-**Amcrest** 集成允许您将 [Amcrest](https://amcrest.com/) 或 Dahua IP 摄像头或门铃集成到 Home Assistant 中。
+**Amcrest** 集成 允许你将 [Amcrest](https://amcrest.com/) 或大华 IP 摄像头或门铃集成到 Home Assistant 中。
 
-目前 Home Assistant 支持以下设备类型：
+目前 Home Assistant 支持以下 设备 类型：
 
-- 二值传感器
+- 二元传感器
 - 摄像头
 - 传感器
 
 ## 配置
 
-要在您的系统中启用摄像头，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在你的安装中启用摄像头，请将以下内容添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 amcrest:
   - host: IP_ADDRESS_CAMERA
     username: YOUR_USERNAME
@@ -52,21 +46,21 @@ amcrest:
 host:
   description: >
     摄像头的 IP 地址或主机名。
-    如果使用主机名，请确保 DNS 正常工作。
+    如果使用主机名，请确保 DNS 按预期工作。
   required: true
   type: string
 username:
-  description: 访问摄像头的用户名。大多数 Amcrest 设备使用 "admin" 作为用户名，即使在应用程序中配置了其他用户名。
+  description: 用于访问摄像头的用户名。大多数 Amcrest 设备使用“admin”作为用户名，即使你已在它们的应用中配置了其他用户名。
   required: true
   type: string
 password:
-  description: 访问摄像头的密码。
+  description: 用于访问摄像头的密码。
   required: true
   type: string
 name:
   description: >
-    此参数允许您覆盖摄像头的名称。在多摄像头设置中，
-    强烈建议使用此参数，因为如果没有分配名称，摄像头 ID 号将在每次重启时随机更改。
+    此参数允许你覆盖摄像头的名称。在有多摄像头设置的情况下，
+    强烈建议设置此项，因为如果未分配名称，摄像头 ID 编号将在每次重启时随机更改。
   required: false
   type: string
   default: Amcrest Camera
@@ -77,30 +71,31 @@ port:
   default: 80
 resolution:
   description: >
-    此参数允许您指定摄像头分辨率。
-    对于高分辨率（1080/720p），指定选项 `high`。
-    对于 VGA 分辨率（640x480p），指定选项 `low`。
+    此参数允许你指定摄像头分辨率。
+    对于高分辨率（1080/720p），请指定选项 `high`。
+    对于 VGA 分辨率（640x480p），请指定选项 `low`。
   required: false
   type: string
   default: high
 stream_source:
   description: >
-    实时流的数据源。`mjpeg` 将使用摄像头的原生 MJPEG 流，
-    而 `snapshot` 将使用摄像头的快照 API 从静态图像创建流。
-    您也可以设置 `rtsp` 选项以通过 RTSP 协议生成流。
+    实时流的数据源。`mjpeg` 将使用摄像头原生的
+    MJPEG 流，而 `snapshot` 将使用摄像头的快照 API
+    从静态图像创建流。你也可以设置 `rtsp` 选项以
+    通过 RTSP 协议生成流。
   required: false
   type: string
   default: snapshot
 ffmpeg_arguments:
   description: >
     传递给 FFmpeg 的额外选项，例如
-    图像质量或视频过滤选项。
+    图像质量或视频滤镜选项。
   required: false
   type: string
   default: -pred 1
 authentication:
   description: >
-    定义仅当 `stream_source` 为 `mjpeg` 时使用的身份验证方法。
+    定义仅在 `stream_source` 为 `mjpeg` 时使用的身份验证方法。
     目前，`aiohttp` 仅支持 `basic`。
   required: false
   type: string
@@ -113,29 +108,29 @@ scan_interval:
 binary_sensors:
   description: >
     要在前端显示的条件。
-    可以监控以下条件：
+    可以监视以下条件：
   required: false
   type: list
   default: None
   keys:
     audio_detected:
-      description: "检测到音频时返回 `on`，未检测到时返回 `off`。要使用此功能，您必须在摄像头界面中的设置 > 事件 > 音频检测下启用它。使用流式传输方法（见[下文](#streaming-vs-polled-binary-sensors)）。"
+      description: "检测到音频时返回 `on`，未检测到时返回 `off`。要使用此功能，你必须在摄像头界面中的 设置 > 事件 > 音频检测 下启用它。使用流式方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     audio_detected_polled:
-      description: "检测到音频时返回 `on`，未检测到时返回 `off`。要使用此功能，您必须在摄像头界面中的设置 > 事件 > 音频检测下启用它。使用轮询方法（见[下文](#streaming-vs-polled-binary-sensors)）。"
+      description: "检测到音频时返回 `on`，未检测到时返回 `off`。要使用此功能，你必须在摄像头界面中的 设置 > 事件 > 音频检测 下启用它。使用轮询方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     motion_detected:
-      description: "检测到移动时返回 `on`，未检测到时返回 `off`。大多数摄像头默认启用移动检测，如果此功能不工作，请检查设置 > 事件 > 视频检测中是否已启用。使用流式传输方法（见[下文](#streaming-vs-polled-binary-sensors)）。"
+      description: "检测到移动时返回 `on`，未检测到时返回 `off`。大多数摄像头默认启用移动检测，如果此功能不工作，请检查是否在 设置 > 事件 > 视频检测 中启用了它。使用流式方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     motion_detected_polled:
-      description: "检测到移动时返回 `on`，未检测到时返回 `off`。大多数摄像头默认启用移动检测，如果此功能不工作，请检查设置 > 事件 > 视频检测中是否已启用。使用轮询方法（见[下文](#streaming-vs-polled-binary-sensors)）。"
+      description: "检测到移动时返回 `on`，未检测到时返回 `off`。大多数摄像头默认启用移动检测，如果此功能不工作，请检查是否在 设置 > 事件 > 视频检测 中启用了它。使用轮询方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     crossline_detected:
-      description: "检测到越线时返回 `on`，未检测到时返回 `off`。使用流式传输方法（见[下文](#streaming-vs-polled-binary-sensors)）。"
+      description: "检测到绊线触发时返回 `on`，未检测到时返回 `off`。使用流式方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     crossline_detected_polled:
-      description: "检测到越线时返回 `on`，未检测到时返回 `off`。使用轮询方法（见[下文](#streaming-vs-polled-binary-sensors)）。"
+      description: "检测到绊线触发时返回 `on`，未检测到时返回 `off`。使用轮询方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     online:
-      description: "摄像头可用（即响应命令）时返回 `on`，不可用时返回 `off`。"
+      description: "当摄像头可用时（即响应命令时）返回 `on`，不可用时返回 `off`。"
 sensors:
   description: >
     要在前端显示的条件。
-    可以监控以下条件：
+    可以监视以下条件：
   required: false
   type: list
   default: None
@@ -144,140 +139,80 @@ sensors:
       description: 通过报告总空间和已用空间来返回 SD 卡使用情况。
     ptz_preset:
       description: >
-        返回为给定摄像头配置的 PTZ 预设位置数量。
+        返回为给定摄像头配置的
+        PTZ 预置位数量。
 switches:
-  description: 控制摄像头某些方面的开关。
+  description: 用于控制摄像头某些方面的开关。
   required: false
   type: list
   default: None
   keys:
     privacy_mode:
-      description: 控制摄像头的隐私模式功能（如果支持）。
+      description: 如果支持，则控制摄像头的隐私模式功能。
 control_light:
   description: >
-    自动控制摄像头的指示灯，如果音频或视频流启用则打开，如果两个流都禁用则关闭。
+    自动控制摄像头的指示灯，如果音频或视频流已启用则将其打开，如果两个流均已禁用则将其关闭。
   required: false
   type: boolean
   default: true
 ```
 
-**注意：** 使用较新固件的 Amcrest 摄像头已不再支持通过 MJPEG 编码传输 `high` 高清视频。您可能需要改用 `low` 分辨率视频流，或使用 `snapshot` 作为流来源。如果画质看起来太差，请在摄像头配置管理器中降低 `Frame Rate (FPS)`，并尽量调高 `Bit Rate` 设置。如果您将 `stream_source` 设为 `mjpeg`，请确认您的摄像头支持 `Basic` HTTP 身份验证。较新的 Amcrest 固件可能无法正常工作，此时建议改用 `rtsp`。
+**注意：** 使用较新固件的 Amcrest 摄像头不再能够
+使用 MJPEG 编码传输 `high` 清晰度视频。你可能需要使用 `low`
+分辨率流或 `snapshot` 流源。如果质量看起来
+太差，请降低摄像头配置管理器中的 `Frame Rate (FPS)` 并将 `Bit Rate` 设置调到最大。
+如果你将 `stream_source` 定义为
+`mjpeg`，请确保你的摄像头支持 `Basic` HTTP 身份验证。
+较新的 Amcrest 固件可能无法工作，此时建议改用 `rtsp`。
 
-**注意：** 如果您将 `stream_source` 选项设为 `rtsp`，请确保按照 [FFmpeg](/home-assistant/integrations/ffmpeg/) 文档中的步骤安装 `ffmpeg`。
+**注意：** 如果你将 `stream_source` 选项设置为 `rtsp`，
+请确保按照 [FFmpeg](/home-assistant/integrations/ffmpeg/)
+文档中提到的步骤安装 `ffmpeg`。
 
-<a id="streaming-vs-polled-binary-sensors"></a>
+### 流式与轮询二元传感器
 
-### 流式与轮询式二值传感器
-
-某些二值传感器提供两种工作方式可选：流式或轮询式。流式方式响应更快，且网络流量更少，因为摄像头会在传感器状态变化时主动通知 Home Assistant。轮询模式则会定期查询摄像头（每五秒一次）以检查传感器状态。因此，流式通常是更好的选择。不过，某些摄像头型号和固件版本似乎没有正确实现流式方式，因此也提供了轮询模式。建议您先尝试流式模式（如 `motion_detected`）；如果无法正常工作，比如持续报错，再改用轮询模式（如 `motion_detected_polled`）。
+一些二元传感器提供两种操作方式选择：流式或轮询。流式响应更及时且产生更少的网络流量，因为摄像头会在传感器状态发生变化时告知 Home Assistant。轮询模式会定期（每五秒）查询摄像头以检查传感器状态。因此，流式是更好的选择。然而，某些摄像头型号和摄像头固件版本似乎没有正确实现流式方法。因此也提供了轮询模式。建议先使用流式模式（例如 `motion_detected`），如果这不起作用（例如导致持续错误），则改用轮询模式（例如 `motion_detected_polled`）。
 
 ## 事件
 
-加载后，当 Amcrest 集成从摄像头发送的视频流中接收到事件通知时，它会生成对应的 Home Assistant 事件。只有当摄像头型号和固件实现了流式方式时，这才可用（参见[上文](#streaming-vs-polled-binary-sensors)）。事件类型为 `amcrest`，数据如下：
+加载后，Amcrest 集成会在收到摄像头发送的流中的事件通知时生成（Home Assistant）事件。这仅在摄像头型号和固件实现了流式方法时才有可能（参见[上文](#streaming-vs-polled-binary-sensors)）。事件类型为 `amcrest`，数据如下：
 
 ```json
 {
-  "camera": "<触发事件的摄像头名称>",
-  "event": "<Amcrest 特定的事件代码>",
+  "camera": "<name of the camera that triggered the event>",
+  "event": "<amcrest-specific code of the event>",
   "payload": {
-    <设备通过流式协议发送的 JSON 编码内容>
+    <json-encoded content sent by the device
+     through the streaming protocol>
   }
  }
 ```
 
-事件代码由 Amcrest 或 Dahua 设备通过负载中的 `Code` 成员发送。为了便于在自动化中匹配事件，这个代码也会复制到 `data` 中更上层的 `event` 成员。
+事件代码由 Amcrest 或大华设备在负载中作为 “Code” 成员发送。为了便于在自动化中匹配事件，此代码会在 `data` 中更顶层的 `event` 成员中复制一份。
 
-## 动作
+## 动作列表
 
-加载后，`amcrest` 集成会公开可调用的动作，以执行多种操作。动作属性 `entity_id` 可指定一个或多个摄像头实体，也可以使用 `all` 指定所有已配置的 Amcrest 摄像头。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-可用动作：
-`enable_audio`, `disable_audio`,
-`enable_motion_recording`, `disable_motion_recording`,
-`enable_recording`, `disable_recording`,
-`goto_preset`, `set_color_bw`,
-`start_tour`, `stop_tour`，以及
-`ptz_control`
+## 备注
 
-### 动作：启用音频 / 禁用音频
+- PTZ 变焦能力不控制 VariFocal 镜头调节。
+- 视频（快照或实时）反映摄像头移动之前可能会有数秒延迟。
 
-`amcrest.enable_audio` 和 `amcrest.disable_audio` 动作允许您启用或禁用摄像头的音频流。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-
-### 动作：启用移动录像 / 禁用移动录像
-
-`amcrest.enable_motion_recording` 和 `amcrest.disable_motion_recording` 动作允许您启用或禁用摄像头在检测到移动时录制片段到已配置的存储位置。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-
-### 动作：启用录像 / 禁用录像
-
-`amcrest.enable_recording` 和 `amcrest.disable_recording` 动作允许您启用或禁用摄像头持续录制到已配置存储位置的功能。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-
-### 动作：转到预设位
-
-`amcrest.goto_preset` 动作允许您将摄像头移动到设备中配置的某个 <abbr title="pan, tilt, and zoom">PTZ</abbr> 预设位置。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-| `preset`               | 否       | 预设位编号，从 1 开始。 |
-
-### 动作：设置彩色 / 黑白模式
-
-`amcrest.set_color_bw` 动作允许您设置摄像头的颜色模式。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-| `color_bw`             | 否       | 可选值之一：`auto`、`bw` 或 `color`。 |
-
-### 动作：开始巡航 / 停止巡航
-
-`amcrest.start_tour` 和 `amcrest.stop_tour` 动作允许您启动或停止摄像头的 <abbr title="pan, tilt, and zoom">PTZ</abbr> 巡航功能。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-
-### 动作：PTZ 控制
-
-如果您的 Amcrest 或 Dahua 摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>，`amcrest.ptz_control` 动作允许您控制摄像头进行水平转动、俯仰或缩放。
-
-| 数据属性 | 可选 | 描述 |
-| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | 否       | 要控制的摄像头实体 ID。可以是多个实体 ID 的列表。若要控制所有摄像头，请将实体 ID 设为 `all`。 |
-| `movement`             | 否       | 移动方向。可用值：`zoom_in`、`zoom_out`、`up`、`down`、`left`、`right`、`right_up`、`right_down`、`left_up`、`left_down` |
-| `travel_time`          | 是       | 移动持续时间，单位为秒，可使用小数。可用范围：`0` 到 `1`。默认值：`0.2`。 |
-
-## 注意事项
-
-- PTZ 缩放功能不能控制可变焦镜头的调节
-- 视频画面（快照或实时画面）反映摄像头移动可能会有几秒延迟
-
-## 带控制按钮的示例卡片
+## 带控制项的示例卡片
 
 <p class='img'>
-  <img src='/home-assistant/images/integrations/amcrest/amcrest_ptz.jpg' alt='使用带 PTZ 控件的 picture-elements 卡片的截图。'>
-  示例展示了一台 Amcrest IP2M-841 PT 摄像头，以及用于水平和俯仰控制的按钮。
+  <img src='/home-assistant/images/integrations/amcrest/amcrest_ptz.jpg' alt='使用 picture-elements 和 PTZ 控制的截图。'>
+  示例展示了一台 Amcrest IP2M-841 PT 摄像头以及平移和倾斜控制项。
 </p>
 
-使用以下 picture-elements 卡片代码，您可以显示 Amcrest 摄像头的实时视频流，并提供移动或缩放摄像头的控制按钮。
+使用以下 picture-elements 卡片代码，你可以显示来自 Amcrest 摄像头的实时视频画面，并带有移动或缩放摄像头的控制项。
 
 ```yaml
 type: picture-elements
 entity: camera.lakehouse
 camera_image: camera.lakehouse
-camera_view: live   # 或使用 auto 显示快照视图
+camera_view: live   # or auto for snapshot view
 elements:
   - type: icon
     icon: "mdi:arrow-up"
@@ -397,10 +332,10 @@ elements:
 
 ## 高级配置
 
-您也可以使用以下更高级的配置示例：
+你也可以使用这个更高级的配置示例：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 amcrest:
   - host: IP_ADDRESS_CAMERA_1
     username: YOUR_USERNAME
@@ -412,7 +347,7 @@ amcrest:
     sensors:
       - sdcard
 
-  # 添加第二个摄像头
+  # Add second camera
   - host: IP_ADDRESS_CAMERA_2
     username: YOUR_USERNAME
     password: YOUR_PASSWORD
@@ -423,14 +358,14 @@ amcrest:
       - ptz_preset
 ```
 
-## 检测 AD110 和 AD410 门铃按钮按下的自动化示例
+## 用于检测 AD110 和 AD410 门铃按钮按下的示例自动化
 
-在自动化中使用此触发器，可以检测门铃呼叫按钮被按下，并基于此创建自动化。
+在 自动化 中使用此 触发器 可以让你检测门铃呼叫按钮的按下，并基于此创建自动化。
 
 ```yaml
-# 示例 automations.yaml 条目
+# Example automations.yaml entry
 alias: "Doorbell Pressed"
-description: "当 Amcrest 按钮按下事件触发时执行"
+description: "Trigger when Amcrest Button Press Event Fires"
 triggers:
   - trigger: event
     event_type: amcrest
@@ -444,4 +379,4 @@ actions:
     domain: light
 ```
 
-要检查您的 Amcrest 摄像头是否受支持或已测试，请访问 `python-amcrest` 项目的[支持矩阵](https://github.com/tchellomello/python-amcrest#supportability-matrix)。
+要检查你的 Amcrest 摄像头是否受支持/已测试，请访问 `python-amcrest` 项目中的[支持性矩阵](https://github.com/tchellomello/python-amcrest#supportability-matrix)链接。

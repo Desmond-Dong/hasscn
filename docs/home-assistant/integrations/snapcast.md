@@ -1,52 +1,54 @@
 ---
 title: Snapcast
-description: 'Snapcast 集成允许您在 Home Assistant 中控制 Snapcast(https://github.com/badaix/snapcast)。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media player
 ha_release: 0.13
-ha_iot_class: Local Push
 ha_domain: snapcast
+ha_integration_type: hub
+ha_category:
+  - Speakers & audio
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @luar123
 ha_platforms:
   - media_player
-ha_integration_type: hub
-ha_codeowners:
-  - '@luar123'
+description: 将 Snapcast 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Snapcast
 
-**Snapcast** 集成允许您在 Home Assistant 中控制 [Snapcast](https://github.com/badaix/snapcast)。
+**Snapcast** 集成 集成允许你从 Home Assistant 控制 [Snapcast](https://github.com/badaix/snapcast)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Snapcast hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 操作
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snapcast)
 
-Snapcast 集成提供了一些注册在 `media_player` 集成下的操作。
+<details>
+<summary>手动配置步骤</summary>
 
-### 操作：Snapshot
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-`snapcast.snapshot` 操作用于保存一个或多个扬声器当前播放内容的快照。如果您想播放门铃声或通知音，并在之后恢复播放，此操作以及下面的操作会很有用。
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 要保存快照的扬声器。 |
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snapcast) 按钮。
 
-### 操作：Restore
+- 搜索 **Snapcast** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-`snapcast.restore` 操作用于恢复先前为一个或多个扬声器保存的快照。
+</details>
 
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 否 | 需要恢复快照的 `entity_id` 字符串或列表。 |
+## 播放控制
 
-### 操作：Set latency
+Snapcast 媒体播放器实体可以为提供当前所选 Snapcast 流的播放器公开播放控制。
 
-`snapcast.set_latency` 操作用于设置扬声器的延迟。
+当流配置了 Snapcast 控制插件（例如 `meta_mopidy.py` 或 `meta_mpd.py`）时，Home Assistant 可以提供该流所支持的播放控制。根据播放器的不同，这些控制可能包括播放、暂停、停止、下一曲和上一曲。
 
-| 数据属性 | 可选 | 说明 |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | 是 | 需要调整延迟的 `entity_id` 字符串或列表。 |
-| `latency` | 否 | 延迟值，单位为毫秒。 |
+不支持播放控制的流将继续提供标准的 Snapcast 音量、音源选择和分组控制。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

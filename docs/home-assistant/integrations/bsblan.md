@@ -1,142 +1,146 @@
 ---
 title: BSB-LAN
-description: 'BSB-Lan 集成将 BSBLan(https://github.com/fredlcore/BSB-LAN) 设备集成到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+ha_release: 0.110
+ha_domain: bsblan
+ha_integration_type: device
 ha_category:
-  - Button 
-  - Climate
-  - Sensor
-  - Water heater
-ha_release: '0.110'
+  - Thermostats & heating
+  - Boards & hardware interfaces
 ha_iot_class: Local Polling
+ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - '@liudger'
-ha_domain: bsblan
+  - @liudger
 ha_platforms:
   - button
   - climate
   - diagnostics
+  - number
   - sensor
   - water_heater
-ha_integration_type: device
-ha_zeroconf: true
-ha_quality_scale: silver
+description: 将 BSBLan 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # BSB-LAN
 
-**BSB-Lan** 集成将 [BSBLan](https://github.com/fredlcore/BSB-LAN) 设备集成到 Home Assistant。
+**BSB-LAN** 集成 集成可将 [BSB-LAN](https://github.com/fredlcore/BSB-LAN) 设备集成到 Home Assistant 中。
 
-BSBLan 是由 `Frederik Holst` 在许多其他贡献者的帮助下制造的设备。板 v3 专为 Arduino Due 设计，配有以太网扩展板，用于基于 Web 控制供暖系统，如 `Elco Thision`、`Brötje` 和类似系统。还提供 ESP32 版本的板。
+BSBLan 是一款由 `Frederik Holst` 在众多其他贡献者的帮助下制造的设备。v3 版开发板专为 Arduino Due 配合 Ethernet-Shield 设计，用于通过网页控制供暖系统，例如 `Elco Thision`、`Brötje` 及类似系统。此外还有 ESP32 版本的开发板。
 
-它可以通过 Boiler-System-Bus、Local Process Bus 和 <abbr title="Punkt-zu-Punkt Schnittstelle">PPS</abbr> 与供暖系统通信。有关它支持哪些系统的更多信息，请查看他们的[文档](https://docs.bsb-lan.de)。
+它可以通过 Boiler-System-Bus（锅炉系统总线）、Local Process Bus（本地过程总线）以及 <abbr title="Punkt-zu-Punkt Schnittstelle">PPS</abbr>（点对点接口）与供暖系统通信。有关它支持哪些系统的更多信息，请查看其[文档](https://docs.bsb-lan.de)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 BSB-LAN device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-对于身份验证，支持使用用户名和密码的 HTTP 身份验证或使用密钥。使用其中之一。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=bsblan)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=bsblan) 按钮。
+
+- 搜索 **BSB-LAN** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+对于身份验证，支持使用用户名和密码的 HTTP 身份验证，或使用 passkey。请任选其一。
+
+如果您的供暖系统包含多个供暖回路，Home Assistant 会在设置过程中自动发现可用的回路。该集成会创建一个用于共享实体的主 BSB-LAN 设备，并将每个检测到的供暖回路添加为独立设备，通过主 BSB-LAN 设备连接，这样您就可以独立控制每个区域。
+
+如果您的供暖系统之后发生了变化，例如您在控制器中启用了额外的回路，请运行该集成的重新配置流程，让 Home Assistant 发现更新后的回路列表。
 
 ## 支持的功能
 
-根据您的系统，以下实体可用：
+根据您的系统和可用的供暖回路，以下实体可用：
 
 - 按钮
-- 气候
+- 空调（climate）
 - 诊断
+- 数字（number）
 - 传感器
 - 热水器
 
+### 设备结构
+
+该集成在 Home Assistant 中按设备对实体进行分组：
+
+- 主 BSB-LAN 设备包含共享实体，例如**同步时间**按钮和室外温度传感器。
+- 每个检测到的供暖回路都会显示为独立设备，通过主 BSB-LAN 设备连接，并带有其空调实体和温度传感器。
+- 如果您的系统支持生活热水，它也可以显示为独立设备，通过主 BSB-LAN 设备连接。
+
 ### 按钮
 
-- **同步时间**：将 BSB-Lan 设备时间与当前 Home Assistant 时间同步。当您的设备时间漂移或与 Home Assistant 时间不匹配时使用它。
+- **同步时间**：将 BSB-LAN 设备的时间与当前的 Home Assistant 时间同步。当您设备的时间出现偏差或与 Home Assistant 的时间不一致时，可以使用它。
 
-**同步时间**按钮出现在设备页面的**配置**部分下，默认不在您的仪表板上。您也可以使用 `bsblan.sync_time` 动作以编程方式触发相同的同步，例如在每日自动化中。
+**同步时间**按钮显示在设备页面的**配置**部分下，默认不会显示在您的仪表盘上。您也可以通过 `bsblan.sync_time` 动作以编程方式触发相同的同步操作，例如在每日自动化中使用。
+
+### 空调（climate）
+
+- Home Assistant 会为每个检测到的供暖回路创建一个空调实体。
+- 它们在 Home Assistant 中显示为**供暖回路 1** 和**供暖回路 2**，具体取决于您的系统提供了哪些回路。
+- 每个供暖回路都有自己的设备，通过主 BSB-LAN 设备连接。
+
+目标温度是控制器当前使用的设定值。模式和预设决定了它是哪个设定值：
+
+- **自动**：供暖回路遵循其时间程序。预设会显示当前生效的是舒适档还是节能档。
+- **制热**并选择**舒适**预设：供暖回路加热到舒适设定值，直到您更改模式或预设。
+- **制热**并选择**节能**预设：供暖回路加热到节能设定值，直到您更改模式或预设。
+- **关闭**：供暖回路仅在防冻保护时加热。选择预设会将其切换为**制热**。
+
+在**自动**模式下，选择预设会覆盖时间程序，直到其下一个切换点。
+
+在**制热**模式下，更改目标温度会更改舒适设定值，或者在**节能**预设激活时更改节能设定值。在**自动**和**关闭**模式下，设定值由控制器决定，因此更改目标温度不会产生任何效果。要更改**自动**模式使用的温度，请更改供暖回路的[舒适温度和节能温度](#numbers)。
+
+通过 PPS 连接的控制器不支持预设。
+
+### 热水器
+
+- 如果您的供暖系统提供生活热水控制，Home Assistant 会为其创建一个热水器实体。
+- 热水器实体有自己的设备，通过主 BSB-LAN 设备连接。
+- 目标温度是控制器当前使用的热水设定值，根据其释放程序的不同，可能是标称设定值或节能设定值。更改它会更改该设定值。
+- 当热水器关闭时，目标温度显示防冻保护设定值，更改它不会产生任何效果。
+
+### 数字（number）
+
+Home Assistant 会为每个供暖回路和生活热水的设定值创建数字实体。它们显示在供暖回路或生活热水设备页面的**配置**部分下。
+
+- **舒适温度**和**节能温度**：供暖回路在其时间程序的舒适时段和节能时段使用的设定值。
+- **标称温度**和**节能温度**：生活热水的设定值。
+
+您可以随时更改设定值，即使控制器当前并未使用它。节能设定值不能高于舒适或标称设定值，因此 Home Assistant 会拒绝会破坏此顺序的更改。
+
+只有当您的控制器提供该设定值时，才会显示对应的数字实体。
 
 ### 传感器
 
 根据您的供暖系统，以下传感器可用：
 
-- 室内温度
+- 温度，每个供暖回路一个
 - 室外温度
-- 总能量（默认禁用）
+- 总能耗（默认禁用）
 
-要使用**总能量**传感器，请在 Home Assistant 中[启用该实体](/home-assistant/common-tasks/general/#enabling-or-disabling-entities)。
+要使用**总能耗**传感器，请在 Home Assistant 中[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 :::note
-**总能量**传感器不是实时的。它以 1 kWh 步长更新，因此只有在再使用 1 kWh 后值才会改变。
-
+**总能耗**传感器不是实时的。它以 1 kWh 为步长更新，因此只有在又消耗了 1 kWh 之后数值才会变化。
 :::
-## 动作
 
-集成提供以下动作。
+## 动作列表
 
-### 动作：设置热水计划
-
-`bsblan.set_hot_water_schedule` 动作允许您为 BSB-Lan 设备设置热水加热计划。一周中的每一天可以有一个或多个热水加热应处于活动状态的时间段。
-
-- **目标**：`device_id`
-  - **描述**：要配置的 BSB-Lan 设备。
-  - **必需**：是
-- **数据属性**：
-  - **`monday_slots`**：周一的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`tuesday_slots`**：周二的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`wednesday_slots`**：周三的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`thursday_slots`**：周四的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`friday_slots`**：周五的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`saturday_slots`**：周六的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`sunday_slots`**：周日的时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-  - **`standard_values_slots`**：标准/默认时间段列表。每个时间段包含 `start_time` 和 `end_time`。
-    - **可选**：是
-
-时间段使用时间选择器定义，便于配置而无需手动格式化。您只需指定要配置的日期。
-
-### 动作 `bsblan.sync_time`
-
-将 Home Assistant 时间同步到 BSB-Lan 设备。仅在设备时间与 Home Assistant 时间不同时更新。
-
-- **目标**：`device_id`
-  - **描述**：要同步时间的 BSB-LAN 设备。
-  - **必需**：是
-
-#### 示例
-
-同步所有 BSB-Lan 设备的时间：
-
-```yaml
-action: bsblan.sync_time
-```
-
-同步特定设备的时间：
-
-```yaml
-action: bsblan.sync_time
-target:
-  device_id: "your_device_id"
-```
-
-在自动化中使用以每日同步时间：
-
-```yaml
-automation:
-  - alias: "每日同步 BSB-Lan 时间"
-    triggers:
-      - trigger: time
-        at: "03:00:00"
-    actions:
-      - action: bsblan.sync_time
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 示例
 
-以下示例展示如何在 Home Assistant 自动化中使用 BSB-Lan 集成动作。
+以下示例展示了如何在 Home Assistant 自动化中使用 BSB-LAN 集成的动作。
 
 ### 设置工作日和周末计划
 
@@ -184,10 +188,9 @@ data:
 
 此示例根据季节自动调整热水计划。
 
-
 ```yaml
 automation:
-  - alias: "设置热水计划 - 冬季"
+  - alias: "Set hot water schedule - winter"
     triggers:
       - trigger: state
         entity_id: sensor.season
@@ -229,7 +232,7 @@ automation:
             - start_time: "07:00:00"
               end_time: "23:00:00"
 
-  - alias: "设置热水计划 - 夏季"
+  - alias: "Set hot water schedule - summer"
     triggers:
       - trigger: state
         entity_id: sensor.season
@@ -272,12 +275,14 @@ automation:
               end_time: "21:00:00"
 ```
 
-
 有关 BSBLan 设备的更多文档，请查看[手册](https://docs.bsb-lan.de)。
 
-要查看成功使用 BSB-LAN 的报告系统的更详细列表，请访问相应链接：
+要查看已成功与 BSB-LAN 配合使用的系统的更详细列表，请访问相应的链接：
 
 [支持的供暖系统](https://docs.bsb-lan.de/supported_heating_systems.html)
 
-该集成已使用稳定固件版本 `5.0.16-20250525002819` 进行测试。较新的固件版本可能无法工作，因为 API 可能已更改。对于自动发现，请使用最新版本：[release 5.0](https://github.com/fredlcore/BSB-LAN/releases/tag/v5.0)。
+该集成已使用稳定固件版本 `5.0.16-20250525002819` 进行测试。较新的固件版本可能无法工作，因为 API 可能已发生变化。对于自动发现，请使用最新版本：[release 5.0](https://github.com/fredlcore/bsb-lan/releases/tag/v5.0)。
 
+## 数据更新
+
+该集成每 12 秒轮询一次 BSB-LAN 设备以获取状态和传感器数值，每 5 分钟轮询一次生活热水设置。每个计划在启动时读取一次，并在 Home Assistant 写入该计划后再次读取。

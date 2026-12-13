@@ -1,25 +1,66 @@
 ---
 title: Recovery mode
-description: 'Recovery mode 集成是 Home Assistant Core 使用的内部集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category: []
 ha_release: 0.105
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: recovery_mode
-ha_quality_scale: internal
-ha_integration_type: system
 related:
   - docs: /docs/troubleshooting_general/
-    title: General troubleshooting
+  - title: 常规故障排除
+  - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
+  - title: 调试日志和诊断
+ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 当配置无法加载时，Home Assistant 如何以恢复模式启动。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Recovery mode
 
-**Recovery mode** 集成是 Home Assistant Core 使用的内部集成。
+**恢复模式（Recovery mode）**集成是一个内部集成，在极少数情况下，当某些意外情况导致 Home Assistant 无法正常启动时，它会自动激活。它是一道安全网。Home Assistant 的设计使其能够在无需恢复模式的情况下处理更新、配置更改和日常运行，因此在实际使用中，您几乎不太可能见到它。
 
-您无需配置它，因为当 Home Assistant 需要时，它会自动可用。
+当需要时，恢复模式会为您提供一个精简但可正常工作的 Home Assistant，让您可以排查并修复问题，而无需直接编辑磁盘上的文件。
 
-如果 Home Assistant 在启动期间读取配置时遇到问题，它仍会继续启动，并使用上一次成功启动时的部分配置。
+您无需安装或配置此集成。Home Assistant 会在需要时自动为您启动它。
 
-发生这种情况时，Home Assistant 会借助此集成以 **Recovery mode** 启动。在此模式下，不会加载用户配置的集成，但您仍可访问 Home Assistant 的前端、设置和应用。
+:::important
+恢复模式不会删除、重置或修改您的配置、实体或历史记录。您的数据是安全的。恢复模式仅以最小的一组集成启动，以便您可以访问 UI 并修复出现的问题。
+:::
 
-这样，您就可以修复问题并重新启动 Home Assistant 以再次尝试。
+## Home Assistant 何时以恢复模式启动
+
+恢复模式很少被用到。只有当某些意外情况导致无法正常启动时，Home Assistant 才会回退到恢复模式，例如：
+
+- `configuration.yaml` 文件因 YAML 语法错误而无法解析。
+- 手动编辑的配置文件包含已失效的选项。
+- 一个或多个核心集成（如前端）由于意外的环境问题而无法加载。
+- 配置存储损坏，例如在突然断电之后。
+
+当恢复模式处于活动状态时，Home Assistant 仅加载一组最小的系统集成（如前端、备份和云），并跳过所有用户配置的集成。当您登录时，会在仪表盘上看到一条 **Recovery Mode**（恢复模式）通知。
+
+## 处于恢复模式时该怎么做
+
+1. 打开 [![Open **Settings** > **System** > **Logs in your Home Assistant instance.](https://my.home-assistant.io/badges/logs.svg)](https://my.home-assistant.io/redirect/logs/)，查找导致问题的错误。日志条目通常会指向 `configuration.yaml` 中的确切行，或指出加载失败的集成。
+2. 修复报告的问题。这通常意味着：
+   - 修正 `configuration.yaml` 中的 YAML 语法错误。
+   - 删除或更新已更改的配置选项。如果问题是在更新后出现的，请查看最近版本的[不向后兼容的更改](https://www.home-assistant.io/blog/categories/core/)。
+   - 恢复问题出现之前的[备份](/home-assistant/integrations/backup/)。
+3. 从 [![Open **Settings** > **System** in your Home Assistant instance.](https://my.home-assistant.io/badges/general.svg)](https://my.home-assistant.io/redirect/general/) 中选择 **Restart Home Assistant** 重启 Home Assistant，或者重启您的主机。
+4. 如果 Home Assistant 正常启动，则问题已解决。如果恢复模式再次激活，则说明根本问题仍然存在。请再次查看日志以获取当前的错误。
+
+:::tip
+如果您不确定如何修复该错误，可以复制相关的日志行，并在 [Home Assistant 社区论坛](https://community.home-assistant.io/)中搜索。许多恢复模式错误，尤其是更新后出现的错误，已被其他用户报告并解决。
+:::
+
+## 常见原因
+
+当恢复模式确实发生时，以下是最常见的原因：
+
+- **YAML 语法错误**：`configuration.yaml` 或任何被包含的 YAML 文件中存在错误的缩进、缺少冒号或引号不匹配。
+- **缺少被包含的文件**：`configuration.yaml` 中的 `!include` 引用指向一个已不存在的文件。
+- **更新后的不向后兼容更改**：某个手动配置的选项在某个版本中被更改或移除。请查看您升级到版本的发行说明中的[不向后兼容的更改](https://www.home-assistant.io/blog/categories/core/)部分。
+- **配置存储损坏**：可能在写入过程中突然断电后发生。
+
+## 已知的限制
+
+- 在恢复模式下，您的集成、设备、自动化和脚本均未激活。恢复模式仅用于修复问题，而不是用于继续运行 Home Assistant。
+- 一旦 Home Assistant 再次正常启动，恢复模式通知就会消失。

@@ -1,97 +1,136 @@
 ---
 title: Droplet
-description: 'Droplet 集成将您的 Home Assistant 设置无缝连接到 Droplet(https://shop.hydrificwater.com/pages/buy-droplet)——一款先进的智能家居一体式水传感器。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Sensor
-ha_config_flow: true
-ha_release: '2025.10'
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@sarahseidman'
+ha_release: 2025.10
 ha_domain: droplet
-ha_platforms:
-  - sensor
 ha_integration_type: device
-ha_zeroconf: true
+ha_category:
+  - Meters & leak detection
+ha_iot_class: Local Push
 ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @sarahseidman
+ha_platforms:
+  - binary_sensor
+  - sensor
+description: 如何在 Home Assistant 中设置 Droplet 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Droplet
 
-**Droplet** 集成将您的 Home Assistant 设置无缝连接到 [Droplet](https://shop.hydrificwater.com/pages/buy-droplet)——一款先进的智能家居一体式水传感器。
+**Droplet** 集成 可将您的 Home Assistant 设置无缝连接到 [Droplet](https://shop.hydrificwater.com/pages/buy-droplet)——一款先进的一体化智能家居用水传感器。
 
-利用尖端超声波传感技术，Droplet 准确实时监控您家的用水量。它可以保护您的财产免受潜在的水损害，使您能够就节水做出明智的决定，并及早发现异常。
+Droplet 采用前沿的超声波传感技术，能够实时准确地监测您家中的用水量。它可以保护您的财产免受潜在的漏水损害，并帮助您就节水做出明智的决策，及早发现异常情况。
 
-通过 Droplet 和 Home Assistant 高效智能地控制您家的水系统。
+借助 Droplet 和 Home Assistant，您可以高效、智能地掌控家中的用水系统。
 
-## 先决条件
+## 前提条件
 
-在连接到 Home Assistant 之前，需要在您的 Droplet 上启用集成。
+在连接到 Home Assistant 之前，您需要在您的 Droplet 上启用该集成。
 
-在 Droplet 应用程序中，前往 **设置** > **智能家居集成** > **Home Assistant**。启用集成并复制屏幕上显示的令牌。您需要在配置步骤中输入此令牌。
+在 Droplet 应用中，依次进入 **Settings** > **Smart Home Integrations** > **Home Assistant**。启用该集成，并复制屏幕上显示的令牌。您需要在配置步骤中输入该令牌。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Droplet device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-IP address:
-  description: "如果您的 Droplet 有固定 IP 地址，您可以使用它进行手动配置。自动发现不需要此字段。"
-Pairing code:
-  description: "用于与 Droplet 设备进行身份验证的配对码。您可以在 Droplet 应用程序的 **设置** > **智能家居集成** > **Home Assistant** 下找到它。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=droplet)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=droplet) 按钮。
+
+- 搜索 **Droplet** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`IP address`**：如果您的 Droplet 具有固定 IP 地址，您可以使用它进行手动配置。自动发现时不需要填写此字段。
+- **`Pairing code`**：用于与 Droplet 设备进行身份验证的配对码。您可以在 Droplet 应用的 **Settings** > **Smart Home Integrations** > **Home Assistant** 下找到它。
 
 ## 支持的功能
 
 ### 传感器
 
-以下传感器值可用：
-
 - 流量
-- 体积
-- 服务器连接
+- 水量
+- 服务器连接状态
 - 信号质量
+
+### 二元传感器
+
+- 高流量
+- 异常流量
 
 ## 数据更新
 
-集成连接后，Droplet 将在数据点可用时立即推送数据。在活动增加期间，这可能每 5 秒一次。在非活动期间，可能每 30 秒一次。
+集成连接后，Droplet 会在传感器数据点可用时立即推送。在活动频繁的时段，推送频率可能高达每 5 秒一次。在无活动的时段，可能低至每 30 秒一次。
 
-## 使用案例
+高流量和异常流量状态至少每分钟报告一次。在初始设置后，这些值可能需要长达一分钟的时间才能从未知状态发生变化。
 
-### 将 Droplet 添加到能源仪表板
+:::note
+为了报告高流量和异常流量，Droplet 必须连接到 Hydrific 服务器，并且固件版本为 v1.4.0 或更高。
+:::
 
-1. 打开能源仪表板的编辑菜单。
-2. 选择用水量磁贴。
-![用水量磁贴截图](/home-assistant/images/integrations/droplet/water_consumption.png)
-3. 选择 Droplet 的体积传感器之一。可选跟踪您的费用。
-![用水量源选择器截图](/home-assistant/images/integrations/droplet/configure_water_consumption.png)
-4. Droplet 记录的用水量现在将纳入您的能源仪表板。
-![能源仪表板上的水传感器截图](/home-assistant/images/integrations/droplet/energy_dashboard.png)
+## 使用场景
+
+### 将 Droplet 添加到您的能源仪表盘
+
+1. 打开能源仪表盘的编辑菜单。
+2. 选择用水量卡片。
+![用水量卡片截图](/home-assistant/images/integrations/droplet/water_consumption.png)
+3. 选择 Droplet 的水量传感器。您也可以选择跟踪您的费用。
+![用水量来源选择器截图](/home-assistant/images/integrations/droplet/configure_water_consumption.png)
+4. Droplet 记录的用水量现在将纳入您的能源仪表盘。
+![能源仪表盘上水量传感器的截图](/home-assistant/images/integrations/droplet/energy_dashboard.png)
 
 ## 移除集成
 
 此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
-4. 为防止 Droplet 在移除后显示为已发现设备，请在 Droplet 应用程序的 **设置** > **智能家居集成** > **Home Assistant** 下禁用本地 API。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+4. 为防止 Droplet 在移除后作为已发现设备出现，请在 Droplet 应用的 **Settings** > **Smart Home Integrations** > **Home Assistant** 下禁用本地 API。
 
 ## 故障排除
 
-如果您在将 Droplet 连接到 Home Assistant 时遇到问题，可以采取以下步骤。
+如果您在将 Droplet 连接到 Home Assistant 时遇到问题，可以尝试以下步骤。
 
-- 确保您输入的 Droplet 应用程序代码没有空格且全部为大写。
-- 在应用程序中启用 Home Assistant 或重新生成代码后，尝试等待 1-2 分钟。Droplet 可能需要一点时间才能准备好接受连接。
+- 确保您输入的 Droplet 应用中的代码没有空格，并且全部为大写字母。
+- 尝试在启用 Home Assistant 或在应用中重新生成代码后等待 1-2 分钟。Droplet 可能需要片刻才能准备好接受连接。
 
 ## 常见问题
 
-### 问：为什么 Droplet 的体积传感器有时显示负值？
+### 问：为什么 Droplet 的水量传感器有时会显示负值？
 
-**答**：即使您不使用家中的电器，管道中仍可能有活动。Droplet 试图非常准确，对微小流量敏感，这可能包括来回晃动的水，或压力差导致的轻微移动。小的负值是预期会出现的，并被报告出来，以便 Home Assistant（或其他 API 消费者）中报告的累积统计完全准确。
+**答**：即使您家中没有使用电器，管道中仍可能有活动。Droplet 力求非常精确，并且对小流量很敏感，这可能包括水来回晃动，或因压力差而产生的轻微移动。出现小的负值是正常的，报告这些值是为了让 Home Assistant（或 API 的其他使用者）中的累计统计数据完全准确。
 
-### 问：为什么 Droplet 的体积传感器值这么小？
+### 问：为什么 Droplet 的水量传感器值这么小？
 
-**答**：Droplet 通过本地 API 报告的体积是点对点的，意味着每个新值代表自上次发送此数据以来记录的体积差异。这些数据可以聚合以生成日、周或月等期间的累积体积。
+**答**：Droplet 通过本地 API 报告的水量是点对点的，这意味着每个新值代表自上次发送数据以来记录的体积差值。这些数据可以聚合起来，生成按天、按周或按月计算的累计水量。
+
+### 问：为什么高流量和异常流量传感器没有更新？
+
+**答**：初始设置后，这些传感器可能需要长达一分钟的时间才能更新。如果它们仍显示为未知，请确保您的 Droplet 已连接到服务器，并且运行的固件版本为 v1.4.0 或更高。高流量和异常流量状态需要 Hydrific 服务器连接。

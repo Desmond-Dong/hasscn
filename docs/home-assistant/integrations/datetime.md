@@ -1,52 +1,39 @@
 ---
 title: Date/Time
-description: 'Date/Time 集成用于控制和监控设备上的日期时间戳。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Date/Time
-ha_release: '2023.6'
+ha_release: 2023.6
 ha_domain: datetime
+ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
+  - @home-assistant/core
+description: 在 Home Assistant 中设置日期/时间实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Date/Time
 
-**Date/Time** 集成用于控制和监控设备上的日期时间戳。
+**日期/时间**（Date/Time）集成 用于控制和监控设备上的时间戳。
 
-:::note Building block integration
-This date/time is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this date/time building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the date/time building block offers.
+:::note
+**构建块集成**
+
+此 date/time 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 date/time 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 date/time 构建块所提供的功能。
 :::
 
-如果您想创建 Date/Time 实体，请参阅 [Date/Time 助手](/home-assistant/integrations/input_datetime)。
+如果您正在寻找创建日期/时间实体的方法，请查看[日期/时间辅助元素](/home-assistant/integrations/input_datetime)。
 
-## 日期/时间实体的状态
+## 日期/时间状态
 
-日期/时间实体的状态就是实际的日期和时间值。
+日期/时间实体的状态是实际的日期和时间值。状态值采用 UTC 格式 YYYY-MM-DDTHH:MM:SS+00:00。例如，`2020-01-01T12:00:00+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示日期和时间。
 
-<p class='img'>
-<img src='/home-assistant/images/integrations/datetime/state_datetime.png' alt='开发者工具中显示日期/时间实体状态的截图' />
-截图显示了开发者工具中的日期/时间实体状态。在此示例中，状态为 2020 年 1 月 1 日 12:00，格式为 YYYY-MM-DD T HH:MM:SS。
-</p>
+此外，该实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-此外，该实体还可能具有以下状态：
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-- **Unavailable**：实体当前不可用。
-- **Unknown**：状态尚未知晓。
+## 动作列表
 
-## 操作
-
-### datetime 操作
-
-可用操作：`datetime.set_value`
-
-### 操作：设置值
-
-`datetime.set_value` 操作用于为 datetime 实体设置新值。
-
-| 数据属性 | 可选 | 说明 |
-| -------- | ---- | ---- |
-| `entity_id` | 否 | 指向要控制的 datetime 实体 `entity_id` 的字符串或字符串列表。 |
-| `datetime` | 否 | 要设置的新日期时间值。如果未包含时区，则会使用 Home Assistant 实例的时区。 |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

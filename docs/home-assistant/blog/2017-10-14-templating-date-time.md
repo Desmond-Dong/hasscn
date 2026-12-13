@@ -1,32 +1,32 @@
 ---
-title: 模板、日期与时间
-description: '这个 拉取请求(https://github.com/home-assistant/home-assistant/pull/9868) 很清楚地展示了：如果文档写得不够好，会发生什么。简而言之，这篇文章讲的是 模板(/home-assistant/docs/configuration/templating/)。'
+title: 模板、日期和时间
+description: 在 Home Assistant 中使用模板获取秒和年份。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 模板、日期与时间
 
-这个 [拉取请求](https://github.com/home-assistant/home-assistant/pull/9868) 很清楚地展示了：如果文档写得不够好，会发生什么。简而言之，这篇文章讲的是 [模板](/home-assistant/docs/configuration/templating/)，以及当相关内容没有被记录下来时，人们会如何开始想出各种有创意的方法来解决问题。假设我们想获取当前年份，可以使用下面几种方法：
+# 模板、日期和时间
 
-- 使用 [`rest` 传感器](/home-assistant/integrations/rest) 和 `value_template:` 去查询 [JSON Test](http://date.jsontest.com/)。
-- 使用 [`time_date` 传感器](/home-assistant/integrations/time_date) 和模板 ``。
-- 用任意语言写一个脚本，然后配合 [`command` 传感器](/home-assistant/integrations/sensor.command_line/) 使用，或者直接把 `date +"%Y"` 作为 `command:`。
+这个 [Pull Request](https://github.com/home-assistant/home-assistant/pull/9868) 清楚地展示了当文档不够完善时会发生什么。简而言之，它涉及[模板](/home-assistant/docs/templating/)，以及当功能没有文档说明时，人们会如何开始想出各种有创意的解决办法。假设我们想要当前的年份，有几种可选的方法：
+
+- 使用 [`rest` 传感器](/home-assistant/integrations/rest) 和 `value_template:` 查询 [JSON Test](http://date.jsontest.com/)。
+- 使用 [`time_date` 传感器](/home-assistant/integrations/time_date) 和模板 `{{ strptime(states('sensor.date'), '%Y-%m-%d').year }}`。
+- 用某种语言 X 编写一个脚本，并通过 [`command` 传感器](/home-assistant/integrations/command_line/) 使用它，或者将 `date +"%Y"` 用作 `command:`。
 
 <!--more-->
 
-我们当然希望事情更简单，对吧？[模板](/home-assistant/docs/configuration/templating/) 提供了 `now()` 和 `utcnow()`。这篇博客里我们用 `now()` 举例，但同样也适用于 `utcnow()`。我们的文档当时是这样写的：
+我们想要更简单的方式，对吧？[模板](/home-assistant/docs/templating/)提供了 `now()` 和 `utcnow()`。在这篇博文中我们将使用 `now()`，但同样适用于 `utcnow()`。我们的文档中写道：
 
 <blockquote>
-  `now()` 会渲染为你所在时区的当前时间。
+  `now()` 将渲染为您所在时区的当前时间。
 </blockquote>
 
-嗯，......好吧，算是个开始。那要怎么拿到年份呢？`` 会返回 `2017-10-14 20:27:23.700401+02:00`，这比我们真正想要的内容多得多。作为用户，你并不想一头扎进代码里，但答案其实就在那里。`` 返回的是一个 [Python `datetime` 对象](https://docs.python.org/3.6/library/datetime.html#datetime.datetime)。这意味着你在模板里可以访问到比想象中更多的内容：
+嗯……好吧，这是个开始。那如何获取年份呢？`{{ now() }}` 会给你 `2017-10-14 20:27:23.700401+02:00`，这远远超出了我们想要的内容。作为用户，你不想深入代码，但解决方案恰恰就在代码里。`{{ now() }}` 会返回一个 [Python `datetime` 对象](https://docs.python.org/3.6/library/datetime.html#datetime.datetime)。这意味着你可以在模板中访问的内容比想象中更多：
 
 - 时间相关：`now().microsecond`、`now().second`、`now().minute` 和 `now().hour`
 - 日期相关：`now().day`、`now().month` 和 `now().year`
 - 其他：`now().weekday()` 和 `now().isoweekday()`
 
-如果是年份，就可以写成：``。我猜 `now().resolution`、`now().min` 和 `now().max` 也会有一些比较少见的使用场景。
+获取年份可以写成：`{{ now().year }}`。我想 `now().resolution`、`now().min` 和 `now().max` 应该也很少有用到的情况。
 
-[Hacktoberfest](/home-assistant/blog/2017/09/29/hacktoberfest/) 还在进行中。参与文档工作其实很简单。如果你知道什么不错的[技巧](/home-assistant/examples/)，想帮忙改进某个平台页面，或者只是修正一个拼写错误，都欢迎参与。我们的[网站和文档部分](/home-assistant/developers/docs/)里列出了一些要求，这些要求定义在[文档规范](/home-assistant/developers/docs/standards/)中，而「[创建页面](/home-assistant/developers/docs/create_page/)」文档里还有其他有用的细节。
+[Hacktoberfest](/home-assistant/blog/2017/09/29/hacktoberfest/) 仍在进行中。为文档做贡献非常简单。如果你知道一个不错的[技巧](https://www.home-assistant.io/examples/)，想帮助改进某个平台的页面，或者只是想修复一个错别字，那就请动手吧。我们的[网站/文档部分](https://www.home-assistant.io/developers/documentation/)包含一些要求，这些要求定义在[文档标准](https://www.home-assistant.io/developers/documentation/standards/)和"[创建页面](https://www.home-assistant.io/developers/documentation/create_page/)"文档中，其中还有其他有用的细节。
 
 感谢 [Egor Tsinko](https://github.com/etsinko) 让我们注意到这个问题。
-

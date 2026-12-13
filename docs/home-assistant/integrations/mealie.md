@@ -1,255 +1,152 @@
 ---
 title: Mealie
-description: 'Mealie(https://mealie.io/) is an open source, self-hosted recipe manager, meal planner, and shopping list. The Mealie integration will fetch and allow you。'
-ha_category:
-  - Calendar
-  - To-do list
-ha_config_flow: true
 ha_release: 2024.7
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@joostlek'
-  - '@andrew-codechimp'
 ha_domain: mealie
+ha_integration_type: service
+ha_category:
+  - Productivity & information
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @joostlek
+  - @andrew-codechimp
 ha_platforms:
   - calendar
   - diagnostics
   - sensor
   - todo
-ha_integration_type: service
-ha_quality_scale: platinum
+description: 关于如何在 Home Assistant 中设置 Mealie 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Mealie
 
-[Mealie](https://mealie.io/) is an open source, self-hosted recipe manager, meal planner, and shopping list. The Mealie integration will fetch and allow you to create and update data held in your Mealie instance.
+[Mealie](https://mealie.io/) 是一个开源、自托管的食谱管理器、膳食计划器和购物清单。Mealie 集成 将获取并允许您创建和更新 Mealie 实例中保存的数据。
 
 ## 使用场景
 
-- View your upcoming meal plans in the calendars.
-- Use automations or your voice assistant to add items to a shopping list.
-- Use [zone presence-detection](/home-assistant/getting-started/presence-detection/) to remind you when you approach a store that you have items on your shopping list to pick up.
-- Search for a recipe by ingredient.
+- 在日历中查看您即将到来的膳食计划。
+- 使用自动化或语音助手将物品添加到购物清单。
+- 使用[地理围栏存在检测](/home-assistant/getting-started/presence-detection/)，当您接近商店时提醒您购物清单中还有物品需要取货。
+- 按食材搜索食谱。
 
 ## 支持的版本
 
-Mealie instances version 2 and later are supported.
+支持 Mealie 3.2.0 及更高版本的实例。
 
 ## 前提条件
 
-You create your API token on your Mealie installation:
+您需要在 Mealie 安装中创建 API 令牌：
 
-1. Sign in to Mealie.
-2. Go to your user (profile).
-3. Go to **Manage Your API Tokens** under (`/user/profile/api-tokens`).
-4. Enter a meaningful token name, such as 'Home Assistant'.
-5. Select **Generate**.
-6. Copy the token that now appears so that you can later paste it into Home Assistant.
+1. 登录 Mealie。
+2. 进入您的用户（个人资料）页面。
+3. 在（`/user/profile/api-tokens`）下进入 **Manage Your API Tokens**。
+4. 输入一个有意义的令牌名称，例如 'Home Assistant'。
+5. 选择 **Generate**。
+6. 复制现在显示的令牌，以便稍后粘贴到 Home Assistant 中。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Mealie service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-URL:
-  description: The URL of your Mealie installation.
-API token:
-  description: The API token for your Mealie installation you generated in the prerequisites.
-Verify SSL certificate:
-  description: Enable this unless you are using a self-signed certificate on your Mealie installation.
-```
-
-## 可用日历
-
-The integration will create a calendar for every type of meal plan, which are updated once an hour:
-
-- Breakfast
-- Lunch
-- Dinner
-- Side
-- Dessert
-- Drink
-- Snack
-
-## 购物清单
-
-The integration will create a to-do list for every Mealie shopping list, which are updated every 5 minutes.
-
-## 传感器
-
-The integration provides the following sensors for the statistics, which are updated every 15 minutes:
-
-- number of recipes
-- categories (such as beverage, dessert, Italian, seafood)
-- tags (such as alcohol)
-- tools (such as instant pot, air fryer, or BBQ)
-- users
-
-## 操作
-
-All Mealie actions require the integration `config_entry_id`. To find it, go to **Developer tools** > **Actions**. Choose the desired action and select your integration from dropdown. Then switch to YAML mode to see `config_entry_id`.
-
-### 操作：获取餐食计划
-
-The `mealie.get_mealplan` action gets the meal plan for a specified range.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the Mealie config entry to get data from.
-  - **Optional**: No
-
-- **Data attribute**: `start_date`
-  - **Description**: The start date of the meal plan. (today if not supplied)
-  - **Optional**: Yes
-
-- **Data attribute**: `end_date`
-  - **Description**: The end date of the meal plan. (today if not supplied)
-  - **Optional**: Yes
-
-### 操作：获取菜谱
-
-The `mealie.get_recipe` action gets the recipe for a specified recipe ID or slug.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the Mealie config entry to get data from.
-  - **Optional**: No
-
-- **Data attribute**: `recipe_id`
-  - **Description**: The ID or the slug of the recipe to get.
-  - **Optional**: No
-
-### 操作：获取菜谱列表
-
-The `mealie.get_recipes` action gets a list of recipes that match your search terms. You can use this action to find the recipe ID or slug. The response includes a brief description of each recipe. To view full details and steps for a specific recipe, use the `mealie.get_recipe` action afterwards.
-
-Please note the behavior of the search function depends on the backend used for Mealie (see [documentation](https://docs.mealie.io/documentation/getting-started/faq/#what-is-fuzzy-search-and-how-do-i-use-it)). In the case of postgresql backend, the search will be fuzzy, otherwise it will be literal.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the Mealie config entry to get data from.
-  - **Optional**: No
-
-- **Data attribute**: `search_terms`
-  - **Description**: Search terms on which all the properties of recipes are searched.
-  - **Optional**: Yes
-
-- **Data attribute**: `result_limit`
-  - **Description**: The maximum number of recipes to return.
-  - **Optional**: Yes
-
-### 操作：导入菜谱
-
-The `mealie.import_recipe` action imports a recipe into Mealie from a URL.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the Mealie config entry to get data from.
-  - **Optional**: No
-
-- **Data attribute**: `url`
-  - **Description**: The URL of the recipe.
-  - **Optional**: No
-
-- **Data attribute**: `include_tags`
-  - **Description**: Include tags from the website to the recipe. (false by default)
-  - **Optional**: Yes
-
-### 操作：设置餐食计划
-
-The `mealie.set_mealplan` action sets a meal plan on a specific date.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the Mealie config entry to get data from.
-  - **Optional**: No
-
-- **Data attribute**: `date`
-  - **Description**: The date that should be filled. 
-  - **Optional**: No
-
-- **Data attribute**: `entry_type`
-  - **Description**: One of "breakfast", "lunch", "dinner", "side", "drink", "dessert", or "snack".
-  - **Optional**: No
-
-- **Data attribute**: `recipe_id`
-  - **Description**: The recipe to plan.
-  - **Optional**: Yes
-
-- **Data attribute**: `note_title`
-  - **Description**: The title of the meal note.
-  - **Optional**: Yes
-
-- **Data attribute**: `note_text`
-  - **Description**: The description of the meal note.
-  - **Optional**: Yes
-
-### 操作：设置随机餐食计划
-
-The `mealie.set_random_mealplan` action sets a random meal plan on a specific date.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the Mealie config entry to get data from.
-  - **Optional**: No
-
-- **Data attribute**: `date`
-  - **Description**: The date that should be filled. 
-  - **Optional**: No
-
-- **Data attribute**: `entry_type`
-  - **Description**: One of "breakfast", "lunch", "dinner", "side", "drink", "dessert", or "snack".
-  - **Optional**: No
-
-### 操作：获取购物清单项目
-
-The `mealie.get_shopping_list_items` action gets the shopping list items for a shopping list, including structured data for labels, units, and food.
-
-- **Data attribute**: `entity_id`
-  - **Description**: The ID of the Mealie ToDo list entity. May be a list of multiple entity IDs.
-
-## 示例
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mealie)
 
 <details>
-<summary>使用 get_mealplan 的模板传感器示例</summary>
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-Example template sensor that contains today's dinner meal plan entries:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mealie) 按钮。
 
-```yaml
-template:
-  - triggers:
-      - trigger: time_pattern
-        hours: /1
-    actions:
-      - action: mealie.get_mealplan
-        data:
-          config_entry_id: YOUR_MEALIE_CONFIG_ENTITY_ID
-        response_variable: result
-    sensor:
-      - name: "Dinner today"
-        unique_id: mealie_dinner_today
-        state: >
-          {% for meal in result.mealplan if meal.entry_type == "dinner" -%}
-          {{ meal.recipe['name'] if meal.recipe is not none else meal.title -}}
-          {{ ", " if not loop.last }}
-          {%- endfor %}
-```
-
+- 搜索 **Mealie** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
+- **`URL`**：您的 Mealie 安装的 URL。
+- **`API token`**：您在前提条件中为 Mealie 安装生成的 API 令牌。
+- **`Verify SSL certificate`**：除非您的 Mealie 安装使用自签名证书，否则请启用此选项。
+
+## 选项
+
+要为 Mealie 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Mealie 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+- **`Recognize food in new items`**：启用后，Mealie 会检查新的待办清单项，以在您的食材中查找匹配项并识别数量和单位。如果找到确定的匹配项，Mealie 会将食材、单位和数量分别添加。否则，该项目将作为备注添加。默认启用。
+- **`Recognize food in edited items`**：启用后，Mealie 会检查已编辑的待办清单项，以在您的食材中查找匹配项并识别数量和单位。如果找到确定的匹配项，Mealie 会更新食材、单位和数量。如果禁用，该项目将按输入内容更新。默认启用。
+- **`Recognition method`**：用于处理待办清单项的方法。可用方法为 **Brute force**、**Natural language processing** 和 **OpenAI**。默认为 **Natural language processing**。如果您选择 **OpenAI**，则必须在 Mealie 中设置 API 密钥。
+
+## 可用日历
+
+该集成将为每种膳食计划类型创建一个 日历，每小时更新一次：
+
+- 早餐
+- 午餐
+- 晚餐
+- 配菜
+- 甜点
+- 饮品
+- 小吃
+
+## 购物清单
+
+该集成将为每个 Mealie 购物清单创建一个待办清单，每 5 分钟更新一次。
+
+在选项中启用后，添加到待办清单或在待办清单中编辑的项目将由 Mealie 解析。如果找到与现有食材的确定匹配项，该项目将作为带有单独数量和单位的 Mealie 食材添加或更新。
+
+## 传感器
+
+该集成为统计数据提供以下传感器，每 15 分钟更新一次：
+
+- 食谱数量
+- 分类（例如饮料、甜点、意大利菜、海鲜）
+- 标签（例如酒精）
+- 工具（例如电压力锅、空气炸锅或烧烤架）
+- 用户
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
 ## 已知限制
 
-- When editing a food item within the shopping list the item will be converted to a note style item.
+- 当您编辑购物清单中的食材时，如果解析未找到确定的匹配项，或者 **Parse edited to-do list items** 已禁用，它将被转换为备注。
 
 ## 故障排除
 
-If you are using the Mealie app for Home Assistant (formerly known as Mealie add-on), use the direct URL with port number (default 9090) for the Mealie web page. Do not use the ingress URL that ends with /xxx_mealie.
+如果您使用的是适用于 Home Assistant 的 Mealie 应用（以前称为 Mealie 附加组件），请使用带有端口号（默认 9090）的直接 URL 访问 Mealie 网页。不要使用以 /xxx_mealie 结尾的 ingress URL。
 
-Before reporting an issue, enable [debug logging](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) and restart the integration. As soon as the issue re-occurs, stop the debug logging again (_download of debug log file will start automatically_). Further, _if still possible_, download the diagnostics data. If you have collected the debug log and the diagnostics data, include them in the issue report.
+在报告问题之前，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启集成。一旦问题再次出现，请再次停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请下载 diagnostics 数据。如果您已收集调试日志和诊断数据，请将它们包含在问题报告中。
 
-## 删除集成
+## 移除集成
 
-This integration follows standard integration removal, once the integration is removed you can remove the API token (assuming it was only used by this integration) by going to your Account in the Mealie web interface, then to **Manage Your API Tokens** and deleting the token you created for Home Assistant.
+此集成遵循标准的集成移除流程。移除集成后，您可以通过进入 Mealie 网页界面中的您的账户，然后进入 **Manage Your API Tokens**，删除您为 Home Assistant 创建的令牌（假设它仅被此集成使用）。
 
-### 从 Home Assistant 中删除集成实例
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

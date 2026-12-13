@@ -1,47 +1,48 @@
 ---
-title: Report the temperature with ESP8266 to MQTT
-description: '{::options coderaylinenumbers="table" /}。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'
+title: 使用 ESP8266 将温度上报到 MQTT
+description: 使用 ESP8266 和 HDC1008 的分步教程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Report the temperature with ESP8266 to MQTT
+
+# 使用 ESP8266 将温度上报到 MQTT
 
 {::options coderay_line_numbers="table" /}
 
-我最近接触了 ESP8266，这是一颗仅需 5 美元、内置 WiFi 且兼容 Arduino 的芯片。这意味着你现在可以用更低成本完成各种 DIY 项目。
+我最近了解到了 ESP8266，这是一款售价 5 美元、自带 WiFi 且与 Arduino 兼容的芯片。这意味着你所有的 DIY 项目现在都可以用极低的价格完成。
 
-在这篇教程中，我会带你一步步上手 ESP8266，读取温度和湿度数据，并上报到 MQTT，让 Home Assistant 可以接收这些数据。
+在本教程中，我将介绍如何上手 ESP8266，获取温度和湿度，并将其上报到 MQTT，以便 Home Assistant 读取。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2015-10-esp8266-temp/setup.png' />
-最终搭建效果图（额外加了 2 个 LED 做装饰）
+最终搭建完成的照片（外加 2 个 LED 作装饰）
 </p>
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2015-10-esp8266-temp/ha-sensor.png' />
-Home Assistant 会记录历史数值，并允许你将其用于自动化。
+Home Assistant 会记录历史数值，并允许你将其集成到自动化中。
 </p>
 
 <!--more-->
 
-### Components
+### 组件
 
-我这次使用的是 Adafruit 的配件：
+我的采购都是在 Adafruit 完成的：
 
- - [Adafruit HUZZAH ESP8266 Breakout](http://www.adafruit.com/product/2471) ([assembly instructions](https://learn.adafruit.com/adafruit-huzzah-esp8266-breakout/assembly))
- - [Adafruit HDC1008 Temperature & Humidity 传感器 Breakout Board](http://www.adafruit.com/product/2635) ([assembly instructions](https://learn.adafruit.com/adafruit-hdc1008-temperature-and-humidity-sensor-breakout/assembly))
- - [MQTT server](/home-assistant/integrations/MQTT/#picking-a-broker)
+ - [Adafruit HUZZAH ESP8266 Breakout](http://www.adafruit.com/product/2471)（[组装说明](https://learn.adafruit.com/adafruit-huzzah-esp8266-breakout/assembly)）
+ - [Adafruit HDC1008 温湿度传感器扩展板](http://www.adafruit.com/product/2635)（[组装说明](https://learn.adafruit.com/adafruit-hdc1008-temperature-and-humidity-sensor-breakout/assembly)）
+ - [MQTT 服务器](/home-assistant/integrations/mqtt/#picking-a-broker)
 
-_除此之外，你还需要常见的硬件原型工具：面包板、若干导线、电烙铁和焊锡丝、串口 USB 线。_
+_除此之外，你还需要常用的硬件原型设备：面包板、一些导线、电烙铁 + 焊锡、串口 USB 线。_
 
-### Alternatives
+### 替代方案
 
-这篇文章发布后，HDC1008 已停产。你可以使用下面这些替代方案以及更新后的示例代码：
+自本文发布以来，HDC1008 已经停产。以下是替代方案的更新版 sketch：
 
- - [DHT22 传感器](https://www.adafruit.com/product/385) and [updated sketch](https://gist.github.com/balloob/1176b6d87c2816bd07919ce6e29a19e9).
- - [BME280 传感器](https://www.adafruit.com/product/2652) and [updated sketch](https://gist.github.com/mtl010957/9ee85fb404f65e15c440b08c659c0419).
+ - [DHT22 传感器](https://www.adafruit.com/product/385)及[更新版 sketch](https://gist.github.com/balloob/1176b6d87c2816bd07919ce6e29a19e9)。
+ - [BME280 传感器](https://www.adafruit.com/product/2652)及[更新版 sketch](https://gist.github.com/mtl010957/9ee85fb404f65e15c440b08c659c0419)。
 
-### Connections
+### 连接
 
-在面包板上，将 ESP8266 与 HDC1008 按如下方式连接：
+在面包板上，将 ESP8266 与 HDC1008 按以下方式连接：
 
 | ESP8266 | HDC1008 |
 | ------- | ------- |
@@ -50,30 +51,30 @@ _除此之外，你还需要常见的硬件原型工具：面包板、若干导�
 | 14 | SCL
 | #2 | SDA
 
-_我这里使用的是 `#2` 和 `14`，你也可以在示例代码中自行配置。_
+_`#2` 和 `14` 是我自己选的，你可以在 sketch 中进行配置。_
 
-### Preparing your IDE
+### 准备你的 IDE
 
-按照[这些说明](https://github.com/esp8266/Arduino#installing-with-boards-manager)安装并准备 Arduino IDE，以便进行 ESP8266 开发。
+按照[这些说明](https://github.com/esp8266/Arduino#installing-with-boards-manager)安装并配置用于 ESP8266 开发的 Arduino IDE。
 
-安装完成后，打开 Arduino IDE，在菜单中选择 `sketch` -> `include library` -> `manage libraries`，安装以下库：
+安装完成后，打开 Arduino IDE，在菜单中点击 `sketch` -> `include library` -> `manage libraries`，并安装以下库：
 
 - PubSubClient by Nick 'O Leary
 - Adafruit HDC1000
 
 ### Sketch
 
-完成上面的步骤后，你就可以开始了。
+如果你已经完成了前面的步骤，那么一切就绪了。
 
  - 打开 Arduino IDE 并新建一个 sketch（`File` -> `New`）
- - 将下面的 sketch 复制粘贴到 Arduino IDE
- - 调整第 6 到 14 行的参数，使其符合你的设置
- - 可选：如果你要连接不需要用户名或密码的 MQTT 服务器，请调整第 62 行
- - 为了让 ESP8266 接收新 sketch，需要进入上传模式。在 ESP8266 设备上按住 GPIO0 按钮，同时按下 reset 按钮。红色 LED 会半亮，表示已进入上传模式
- - 在 Arduino IDE 中按下上传按钮
- - 打开串口监视器（`Tools` -> `Serial Monitor`）查看设备输出
+ - 将下面的 sketch 复制粘贴到 Arduino IDE 中
+ - 调整第 6 - 14 行的值以匹配你的设置
+ - 可选：如果你想连接没有用户名或密码的 MQTT 服务器，请调整第 62 行。
+ - 要让 ESP8266 接受我们的新 sketch，必须将其置于上传模式。在 ESP8266 设备上，按住 GPIO0 按钮的同时按下复位按钮。红色 LED 将以半亮度发光，表示已进入上传模式。
+ - 按下 Arduino IDE 中的上传按钮
+ - 打开串口监视器（`Tools` -> `Serial Monitor`）查看设备的输出
 
-这个 sketch 会连接到你的 WiFi 网络和 MQTT broker。它每秒读取一次传感器的温度与湿度数据；当与上次上报值的差值大于 1 时，就会发送到 MQTT 服务器。发送到 MQTT broker 的消息会将 retain 设为 `True`，这意味着任何订阅该 MQTT 主题的客户端都会自动收到最近一次上报的数据。
+这个 sketch 会连接到你的 WiFi 网络和 MQTT 代理（broker）。它每秒从传感器读取一次温度和湿度。如果与上次上报的值相差大于 1，就会将其上报到 MQTT 服务器。上报到 MQTT 代理的消息会以 retain 设置为 `True` 的方式发送。这意味着任何连接到该 MQTT 主题的客户端都会自动收到最后上报的值。
 
 ```cpp
 #include <ESP8266WiFi.h>
@@ -189,9 +190,9 @@ void loop() {
 }
 ```
 
-### Configuring Home Assistant
+### 配置 Home Assistant
 
-最后一步是把传感器数值接入 Home Assistant。你只需要让 Home Assistant 连接到 MQTT broker，并订阅对应的传感器主题。
+最后一步是将传感器数值集成到 Home Assistant 中。这可以通过设置 Home Assistant 连接到 MQTT 代理并订阅传感器主题来实现。
 
 ```yaml
 mqtt:

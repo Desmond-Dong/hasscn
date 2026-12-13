@@ -1,32 +1,18 @@
 ---
 title: KNX
-description: 'KNX(https://www.knx.org) 集成可将 Home Assistant 连接到您的 KNX 安装，使您能够控制 KNX 设备、响应报文，并将其他集成实体的状态变化转发到 KNX 总线。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 featured: true
-ha_category:
-  - Binary sensor
-  - Button
-  - Climate
-  - Cover
-  - Date
-  - Fan
-  - Hub
-  - Light
-  - Notifications
-  - Number
-  - Scene
-  - Select
-  - Sensor
-  - Switch
-  - Text
-  - Time
-  - Weather
 ha_release: 0.24
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Julius2342'
-  - '@farmio'
-  - '@marvin-w'
 ha_domain: knx
+ha_integration_type: hub
+ha_category:
+  - Building automation
+ha_iot_class: Local Push
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @Julius2342
+  - @farmio
+  - @marvin-w
 ha_platforms:
   - binary_sensor
   - button
@@ -46,135 +32,150 @@ ha_platforms:
   - text
   - time
   - weather
-ha_config_flow: true
-ha_integration_type: hub
-ha_quality_scale: platinum
+description: 将 KNX 组件与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# KNX
 
-[KNX](https://www.knx.org) 集成可将 Home Assistant 连接到您的 KNX 安装，使您能够控制 KNX 设备、响应报文，并将其他集成实体的状态变化转发到 KNX 总线。
+[KNX](https://www.knx.org) 集成将 Home Assistant 连接到您的 KNX 安装，让您可以控制 KNX 设备、响应报文，并将其他集成的实体状态变化转发到您的 KNX 总线。
 
-此集成需要本地 KNX/IP 接口或路由器，以建立 Home Assistant 与 KNX 总线之间的连接。
+此集成需要一个本地 KNX/IP 接口或路由器来建立 Home Assistant 与您的 KNX 总线之间的连接。
 
-目前在 Home Assistant 中支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
 - [二进制传感器](#binary-sensor)
 - [按钮](#button)
-- [温控](#climate)
-- [遮罩](#cover)
+- [气候](#climate)
+- [卷帘](#cover)
 - [日期](#date)
 - [日期时间](#datetime)
 - [风扇](#fan)
 - [灯光](#light)
 - [通知](#notify)
-- [数值](#number)
+- [数字](#number)
 - [场景](#scene)
-- [选择项](#select)
+- [选择](#select)
 - [传感器](#sensor)
 - [开关](#switch)
 - [文本](#text)
 - [时间](#time)
 - [天气](#weather)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 KNX hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-### KNX 连接方式 {#knx-connection}
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=knx)
 
-请选择连接到 KNX 总线的方式。此集成支持以下连接方法：
+<details>
+<summary>手动配置步骤</summary>
 
-- `Automatic` 会在启动时扫描网关，以查找 KNX IP 接口，并通过隧道连接。当初始化设置时网关扫描未成功时，此选项不可用。
-- `Tunneling` 会通过隧道连接到指定的 KNX IP 接口。
-- `Routing` 会使用 Multicast 与 KNX IP 路由器通信。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-有关 KNX 连接类型的更多信息，请参阅 [连接设置](#connection)。
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-### 隧道专用设置
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=knx) 按钮。
 
-如果在设置期间发现了多个隧道设备，您可以选择其中一个特定设备。如果未发现任何设备，也可以手动配置连接信息。
+- 搜索 **KNX** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-```yaml
-KNX tunneling type:
-  description: "`UDP`、`TCP` 或 `Secure Tunneling`"
-Host:
-  description: "KNX/IP 隧道设备的 IP 地址或主机名。"
-Port:
-  description: "KNX/IP 隧道设备使用的端口。"
-Route back / NAT mode:
-  description: "如果您的 KNXnet/IP 隧道服务器位于 NAT 后面，请启用此项。仅适用于 UDP 连接。"
-Local IP interface:
-  description: "Home Assistant 发起连接时使用的本地 IP 或接口名称。留空则使用自动发现。"
-```
+</details>
+
+### KNX 连接
+
+选择连接到 KNX 总线的连接类型。此集成支持以下连接方式：
+
+- “自动”会在启动时执行网关扫描，以查找 KNX IP 接口，并通过隧道进行连接。如果在设置开始时网关扫描未成功，则此选项不可用。
+- “隧道”将通过隧道连接到特定的 KNX IP 接口。
+- “路由”将使用组播与 KNX IP 路由器通信。
+
+有关 KNX 连接类型的更多信息，请参阅[连接](#connection)。
+
+### 隧道特定设置
+
+如果在设置过程中发现了多个隧道设备，您可以选择特定的隧道设备。如果没有发现任何设备，您可以手动配置连接信息。
+
+- **`KNX tunneling type`**：`UDP`、`TCP` 或 `Secure Tunneling`
+- **`Host`**：KNX/IP 隧道设备的 IP 地址或主机名。
+- **`Port`**：KNX/IP 隧道设备使用的端口。
+- **`Route back / NAT mode`**：如果您的 KNXnet/IP 隧道服务器位于 NAT 之后，请启用此选项。仅适用于 UDP 连接。
+- **`Local IP interface`**：用于 Home Assistant 连接的本地 IP 或接口名称。留空以使用自动发现。
 
 #### 隧道端点
 
-请选择用于连接的隧道端点。此步骤仅适用于 `TCP` 或 `Secure Tunneling` 连接类型。
+选择用于连接的隧道端点。此步骤仅适用于 `TCP` 或 `Secure Tunneling` 连接类型。
 
-### 路由专用设置
+### 路由特定设置
 
-```yaml
-Individual address:
-  description: "Home Assistant 用于发送报文的 KNX individual address。该地址不应被您安装中的任何其他设备使用。"
-KNX IP Secure Routing:
-  description: "如果您的安装使用符合 KNX IP Secure 标准的加密通信，请选择此项。该设置需要兼容的设备和正确配置。下一步会提示您输入凭据。"
-Multicast group:
-  description: "安装中使用的 Multicast 组。默认值为 `224.0.23.12`"
-Multicast port:
-  description: "安装中使用的 Multicast 端口。默认值为 `3671`"
-Local IP interface:
-  description: "Home Assistant 发起连接时使用的本地 IP 或接口名称。留空则使用自动发现。"
-```
+- **`Individual address`**：Home Assistant 用于发送报文的 KNX 个体地址。此地址不应被您安装中的任何其他设备使用。
+- **`KNX IP Secure Routing`**：如果您的安装使用符合 KNX IP Secure 标准的加密通信，请选择此项。此设置需要兼容的设备和配置。下一步将提示您输入凭据。
+- **`Multicast group`**：您的安装所使用的组播组。默认为 `224.0.23.12`
+- **`Multicast port`**：您的安装所使用的组播端口。默认为 `3671`
+- **`Local IP interface`**：用于 Home Assistant 连接的本地 IP 或接口名称。留空以使用自动发现。
 
-### KNX IP Secure 专用设置 {#knx-ip-secure-specific-settings}
+### KNX IP Secure 特定设置
 
-有关如何获取此配置步骤所需文件或密钥，请参阅 [Connection](#connection)。
+有关如何获取此配置步骤所需的文件或密钥，请参阅[连接](#connection)。
 
-## 重新配置 {#reconfiguration}
+## 重新配置
 
-您可以随时通过集成设置更改 KNX 连接配置。这在您需要更新 Keyring 文件或切换到其他连接类型时非常有用。
+您可以随时通过集成设置更改 KNX 连接配置。当您需要更新钥匙串（Keyring）文件或切换到其他连接类型时，这非常有用。
 
-1. 前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/)。
+1. 前往 [![Open **设置** > **设备与服务** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 2. 选择 **KNX**。
-3. 点击三点菜单 `[mdi:dots-vertical]`，然后选择 **重新配置**。
+3. 点击三点 [mdi:dots-vertical] 菜单，然后选择 **重新配置**。
 
-### 配置 KNX 接口 {#configure-knx-interface}
+### 配置 KNX 接口
 
-重新配置连接设置。更多信息请参阅上文。
+重新配置您的连接设置。更多信息请参见上文。
 
-### 导入 KNX Keyring {#import-knx-keyring}
+### 导入 KNX 钥匙串
 
-提供一个供集成使用的新 keyring 文件。有关如何获取该文件，请参阅 [KNX Secure](#knx-secure)。
+提供一个新的钥匙串文件供集成使用。有关如何获取此文件，请参阅 [KNX Secure](#knx-secure)。
 
-## 选项 {#options}
+## 选项
 
-如需配置 KNX 选项，请按以下步骤操作：
+要为 KNX 定义选项，请按照以下步骤操作：
 
-1. 在 Home Assistant 中，前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/)。
-2. 如果已配置多个 KNX 实例，请选择要配置的实例。
-3. 在卡片上选择齿轮图标 `[mdi:cog-outline]`。
-   - 如果卡片上没有齿轮图标，说明该集成不支持此设备的选项设置。
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 KNX 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
 4. 编辑选项，然后选择 **提交** 以保存更改。
 
-```yaml
-State updater:
-  description: "设置定期从 KNX 总线读取状态地址时的默认行为。"
-Rate limit:
-  description: "每秒最大发送报文数。`0` 表示禁用限制 - 这是推荐设置。"
-Telegram history limit:
-  description: "为 KNX 面板组监视器保留在内存中的报文数量。"
-```
+- **`State updater`**：设置定期从 KNX 总线读取状态地址的默认行为。
+- **`Rate limit`**：每秒发出的最大报文数。`0` 表示禁用限制——这是推荐设置。
+- **`Group monitor history`**：打开组监视器时加载的报文历史小时数。
+- **`Retention period`**：保留报文历史的天数。较旧的报文会在夜间清理期间自动删除。将其设置为 `0` 可在每晚删除所有报文历史。
+- **`Telegram storage backend`**：KNX 报文的存储位置。选择 **Internal storage (Default)** 将其保存在内部 SQLite 报文存储中，或选择 **PostgreSQL (External)** 将其存储在单独的 PostgreSQL 数据库中。详情请参阅 [PostgreSQL 报文存储](#postgresql-telegram-store)。
+
+### PostgreSQL 报文存储
+
+默认情况下，Home Assistant 将 KNX 报文历史存储在内部 SQLite 报文存储中。如果您希望将此历史保存在外部数据库中，请选择 **PostgreSQL (External)** 存储后端。当您想在专用的时间序列数据库中长期保存报文历史、使用其他工具查询它，或与分析工具共享它时，这会非常有用。
+
+PostgreSQL 后端可与任何 PostgreSQL 服务器配合使用。当 [TimescaleDB](https://www.timescale.com/) 扩展可用时，会自动使用它：报文存储在超表（hypertable）中，较旧的数据会被压缩。如果没有该扩展，报文将存储在功能完全相同的常规 PostgreSQL 表中。Home Assistant 首次连接时会创建所需的表（并在可用时启用 TimescaleDB 扩展）。数据库必须已经存在，并且您提供的账户需要具有在其中创建表的权限。
+
+当您选择 **PostgreSQL (External)** 并继续时，Home Assistant 会询问连接详情，并在保存之前检查它是否可以访问该服务器：
+
+- **`Host`**：PostgreSQL 服务器的主机名或 IP 地址。
+- **`Port`**：PostgreSQL 服务器监听的端口。默认为 `5432`。
+- **`Username`**：用于连接 PostgreSQL 服务器的用户名。
+- **`Password`**：账户的密码。留空以保留当前密码。
+- **`Database name`**：用于存储报文的现有数据库的名称。
+- **`Use TLS`**：使用 TLS 加密与 PostgreSQL 服务器的连接。
+
+:::note
+连接检查会确认 Home Assistant 可以访问该服务器并登录。TimescaleDB 会被自动检测，并非必需。
+:::
 
 ## 基本配置
 
-要使用 KNX 集成提供的各种平台，您需要通过 KNX 面板进行设置，或将相应的 YAML 配置添加到 `configuration.yaml` 中。如果您希望将 YAML 部分拆分到专用文件中，请参阅[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要使用 KNX 集成提供的各种平台，您需要通过 KNX 面板进行设置，您可以从 **设置** > **连接** > **KNX** 打开该面板，或者将相应的配置 yaml 添加到您的 `configuration.yaml` 中。如果您希望将 YAML 部分安排在专用文件中，请参阅[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 knx:
@@ -187,17 +188,31 @@ knx:
   sensor: !include knx_sensor.yaml
 ```
 
-有关如何正确配置，请参阅下方各平台的专门章节。
+请参阅下文各平台的专门章节，了解如何正确配置它们。
+
+### 实体建议
+
+您无需手动设置每个实体，可以让 KNX 面板为您的安装建议实体。建议基于[项目数据](#project-data)。如果 KNX 集成还没有项目数据，请先在 KNX 面板中上传您的 ETS 项目文件。
+
+要查看建议，请前往 KNX 面板中的 **实体** 并添加一个实体。在您选择实体类型的页面上，选择 **显示建议**。您可以调整建议的名称，选择您想要的建议，并一次性创建所有实体。
+
+建议来自三个来源：
+
+- **现有实体**：您已在 KNX 面板中设置的某个实体的配置，针对在同一设备上以及以相同方式编程的设备上以相同方式接线的通道进行建议。
+- **功能块**：较新的 KNX 应用程序所提供的设备通道信息。
+- **建筑功能**：您在 ETS 中添加到建筑结构房间中的功能，例如灯光、遮阳、供暖和插座。
+
+如果某个建议使用了您的某个实体已经使用的组地址，面板会对其进行标记并指明该实体。
 
 ### 组地址
 
-组地址可配置为字符串或整数。3 级组地址结构使用 `1/2/3` 格式，2 级组地址结构使用 `1/2` 格式，自由组地址结构则使用 `1` 格式。
+组地址以字符串或整数形式配置，格式为三级 GA 结构的 "1/2/3"、两级 GA 结构的 "1/2" 或自由 GA 结构的 "1"。
 
-HA KNX 集成使用已配置的 `state_address` 或 `*_state_address` 来更新某项功能的状态。这些地址会在启动时，以及在一小时内没有收到传入报文时（默认 `sync_state`）通过 GroupValueRead 请求读取。
+Home Assistant KNX 集成使用配置的 `state_address` 或 `*_state_address` 来更新功能的状态。这些地址会在启动时以及一小时内没有收到报文时（默认 `sync_state`）通过 GroupValueRead 请求进行读取。
 
-可以为每个 KNX 平台的所有功能（`expose` 和 `notify` 除外）配置被动/监听组地址。这样便可以使用多个组地址来更新对应功能的状态（例如灯光亮度）。当组地址配置为字符串列表时，第一个条目是主动发送或读取状态的地址，其余条目则注册为被动地址。这种模式与 ETS 配置类似，即第一个是“发送”地址，其余地址仅用于更新组对象。
+可以为每个 KNX 平台的所有功能（`expose` 和 `notify` 除外）配置被动/监听组地址。这允许使用多个组地址来更新其功能的状态（例如，灯光的亮度）。当组地址配置为字符串列表时，第一项是主动发送或状态读取地址，其余项被注册为被动地址。此模式的行为与 ETS 配置中类似，其中第一个是“发送”地址，其他仅用于更新组对象。
 
-如果您的 KNX 设备提供主动状态组对象，建议使用 `*_state_address` 而不是被动地址，因为这样可以降低配置复杂度，并避免错误状态（例如通道被逻辑锁定时）。
+如果您的 KNX 设备提供主动状态组对象，建议使用 `*_state_address` 而不是被动地址，因为它可以降低配置复杂性并避免错误状态（例如，当通道被逻辑锁定时）。
 
 ```yaml
 knx:
@@ -206,153 +221,178 @@ knx:
       address: "1/1/1" # this is the address that will be sent to
       state_address: "8/8/8"  # this is the address GroupValueRead requests are sent to
     - name: "Switch with passive addresses"
-      address: 
+      address:
         - "1/1/1" # this is the address that will be sent to
         - "1/1/2" # this and following are passive addresses
         - "1/1/3"
-      state_address: 
+      state_address:
         - "8/8/8" # this is the address GroupValueRead requests are sent to
         - "8/8/2" # this and following are passive addresses
         - "8/8/3"
 ```
 
-## 连接设置 {#connection}
+## 连接
 
-连接参数会在集成设置过程中完成配置，并可在之后的集成设置中修改。
+连接参数在集成设置期间配置，之后可以在集成设置中进行修改。
 
-### KNX 安全功能 {#knx-secure}
+### KNX Secure
 
 KNX 集成同时支持 IP Secure 和 Data Secure。
 
-#### IP Secure {#ip-secure}
+#### IP Secure
 
-IP Secure 凭据可通过两种方式提供：
+IP Secure 凭据可以通过两种方式提供：
 
-1. 使用 `.knxkeys` 文件：该文件可从 ETS 导出，并导入到集成设置中。
-2. 手动配置：如果您未使用 Data Secure，可以在集成设置中手动输入所需的 IP Secure 凭据。
+1. 使用 `.knxkeys` 文件：此文件可以从 ETS 导出并导入到集成设置中。
+2. 手动配置：如果您不使用 Data Secure，可以在集成设置中手动输入所需的 IP Secure 凭据。
 
-#### Data Secure {#data-secure}
+#### Data Secure
 
-Data Secure 凭据始终来自 `.knxkeys` 文件。您可以在集成设置中导入或更新 Keyring 文件。
+Data Secure 凭据始终来自 `.knxkeys` 文件。您可以从集成设置中导入或更新钥匙串文件。
 
 :::important
-在导出 Keyring 文件之前，请先在 ETS 中将 Home Assistant 会使用的所有受保护组地址分配给接口的隧道端点，或分配给一个虚拟设备（dummy device）。
-
-
+在导出钥匙串文件之前，请将 Home Assistant 将使用的所有受保护组地址分配给接口的隧道端点或 ETS 中的虚拟设备。
 :::
-在更新安全组时，请确保所有参与的设备、路由器和耦合器应用也一并更新。完成更改后，请将更新后的 Keyring 文件重新加载到 Home Assistant 中。
+
+更新受保护的组时，请确保所有参与的设备、路由器和耦合器的应用程序也已更新。进行更改后，将更新后的钥匙串文件加载到 Home Assistant 中。
 
 ### 隧道
 
-隧道连接（Tunneling）使用 KNX IP Interface 连接到 KNX 总线。大多数 KNX IP Router 也支持隧道连接。这是推荐的连接类型，也是您在集成设置中选择 `Automatic` 连接时所使用的方式。
+隧道使用 KNX IP 接口连接到 KNX 总线。大多数 KNX IP 路由器也支持隧道连接。这是推荐的连接类型，在集成设置中选择“自动”连接时也会使用此类型。
 
-对于较新的接口（支持 TCP 或 IP Secure），您可以选择要使用的特定隧道端点。请确保 Home Assistant 是唯一连接到该隧道端点的客户端。
+对于现代接口（支持 TCP 或 IP Secure），您可以选择要使用的特定隧道端点。请确保 Home Assistant 是连接到此隧道端点的唯一客户端。
+在 ETS 中，建议将您要使用的组地址连接到 Home Assistant 所使用的隧道端点。对于受保护的组地址，这是强制性的。
 
-在 ETS 中，建议将您要使用的组地址连接到 Home Assistant 所使用的隧道端点。对于受保护组地址，这是强制要求。
+如果您使用 KNX IP Secure 隧道或 Data Secure，请从 ETS 导出钥匙串文件，并在 KNX 集成设置中导入。
 
-如果您使用 KNX IP Secure Tunneling 或 Data Secure，请从 ETS 导出 Keyring 文件，并将其导入 KNX 集成设置中。
-
-![Tunnel endpoint setup in ETS 6](/home-assistant/images/integrations/knx/knx_ets_tunnel.png)
+![在 ETS 6 中设置隧道端点](/home-assistant/images/integrations/knx/knx_ets_tunnel.png)
 
 :::note
-如果您希望 Home Assistant 使用特定的 individual address，可以在 ETS 中修改所用隧道端点的地址。
-
-
+如果您希望 Home Assistant 使用特定的个体地址，可以在 ETS 中更改所使用的隧道端点的地址。
 :::
+
 <details>
-<summary>手动配置 IP Secure 隧道凭据</summary>
+<summary>手动 IP Secure 隧道凭据</summary>
 
+如果您选择手动配置 IP Secure 隧道，您将需要以下内容：
 
-如果您选择手动配置 IP Secure 隧道连接，则需要以下信息：
-
-1. 用户 ID：请使用 2 或更高的用户 ID。（0 和 1 保留不用。）
-   ETS 中第一个隧道端点通常使用用户 ID `2`，第二个使用 `3`，以此类推。
+1. User-ID：使用 2 或更高的 User-ID。（ID 0 和 1 为保留）。
+ETS 中的第一个隧道端点通常使用 User-ID `2`，第二个使用 `3`，依此类推。
 2. 用户密码。
 3. 设备认证码（可选）。
 
-![Obtain the tunnel User-ID and password in ETS](/home-assistant/images/integrations/knx/knx_ets_tunnel_password.png)
+![在 ETS 中获取隧道 User-ID 和密码](/home-assistant/images/integrations/knx/knx_ets_tunnel_password.png)
 
-下图展示了如何在 ETS 中找到设备认证码。
+以下截图将展示如何在 ETS 中找到设备认证码。
 
-![Obtain device authentication code in ETS](/home-assistant/images/integrations/knx/knx_ets_authentication_code.png)
-
+![在 ETS 中获取设备认证码](/home-assistant/images/integrations/knx/knx_ets_authentication_code.png)
 
 </details>
 
 ### 路由
 
-路由连接（Routing）通过 IP Multicast 与 KNXnet/IP 路由器通信。
+路由通过 IP 组播与 KNXnet/IP 路由器通信。
 
-使用 routing 时：
+使用路由时：
 
-1. 在 ETS 中与路由器同一拓扑层级添加一个虚拟设备（dummy device）。
-2. 为该虚拟设备分配与 KNX 集成设置中相同的 individual address。
-3. 将 Home Assistant 会使用的所有组地址连接到该虚拟设备。
-这样可确保路由器和耦合器的过滤表保持最新，并支持 Home Assistant 使用安全组地址。
-4. 如果您使用 KNX IP Secure routing 或 Data Secure 组，请从 ETS 导出 Keyring 文件并在 KNX 集成设置中导入。
+1. 在 ETS 中与您的路由器相同的拓扑层级添加一个虚拟设备。
+2. 为该虚拟设备分配在 KNX 集成设置中配置的相同个体地址。
+3. 将 Home Assistant 将使用的所有组地址连接到该虚拟设备。
+这可确保路由器和耦合器保持更新的过滤表，并支持在 Home Assistant 中使用受保护的组地址。
+4. 如果您使用 KNX IP Secure 路由或 Data Secure 组，请从 ETS 导出钥匙串文件，并在 KNX 集成设置中导入。
 
-![Routing dummy setup in ETS 6](/home-assistant/images/integrations/knx/knx_ets_dummy.png)
+![在 ETS 6 中设置路由虚拟设备](/home-assistant/images/integrations/knx/knx_ets_dummy.png)
 
 <details>
-<summary>手动配置 IP Secure 路由凭据</summary>
+<summary>手动 IP Secure 路由凭据</summary>
 
+如果您选择手动配置 IP Secure 路由，您将需要骨干密钥（backbone key）。可以在 ETS 的“项目安全”报告中找到它。
 
-如果您选择手动配置 IP Secure 路由，则需要主干密钥（backbone key）。您可以在 ETS 的 "Project Security" 报告中找到它。
-
-![Backbone key in ETS Project Security report](/home-assistant/images/integrations/knx/knx_ets_backbone_key.png)
-
+![ETS 项目安全报告中的骨干密钥](/home-assistant/images/integrations/knx/knx_ets_backbone_key.png)
 
 </details>
 
 ## 数据更新
 
-此集成使用 KNX/IP 协议实时接收总线上的报文（telegram）。集成加载后，会主动请求初始化已配置实体所需的数据。更多信息请参阅 [组地址](#group-addresses)。
+此集成使用 KNX/IP 协议实时接收总线上出现的报文。当集成加载时，它会主动请求初始化已配置实体所需的数据。更多详情请参阅[组地址](#group-addresses)。
 
-`KNX Interface` 设备中的诊断实体状态会每 10 秒轮询一次。
+“KNX 接口”设备的诊断实体的状态每 10 秒轮询一次。
+
+## 项目数据
+
+项目数据包含您安装中的组地址及其名称和数据点类型、其设备以及其建筑结构。借助它，KNX 集成可以解码报文、在组监视器和触发器数据中为组地址命名，并[建议实体](#entity-suggestions)。您可以在 KNX 面板中上传项目文件。
+
+### 从其他程序提供项目数据
+其他集成和工具可以替换项目数据，替换为已解析为 [xknxproject](https://github.com/XKNX/xknxproject) 格式的数据，该库是 KNX 集成用于读取项目文件的库。例如一个项目编辑器，可以在您编辑项目时让 Home Assistant 保持最新。
+
+- 集成调用 `homeassistant.components.knx.async_set_project(hass, project)`。
+- 外部工具发送 WebSocket 命令 `knx/set_knx_project`，并在 `project` 中携带数据。这需要管理员账户。
+
+```json
+{
+  "id": 1,
+  "type": "knx/set_knx_project",
+  "project": {
+    "info": {
+      "xknxproject_version": "3.11.1",
+      "group_address_style": "ThreeLevel",
+      "...": "..."
+    },
+    "group_addresses": { "...": "..." },
+    "...": "..."
+  }
+}
+```
+
+数据必须符合随 Home Assistant 安装的 xknxproject 版本的格式，精确到其次要版本。在存储任何内容之前都会进行验证。无效或不兼容的数据会被拒绝并报错，当前项目保持不变。有效的数据会被存储，并像上传的项目文件一样使用。
+
+每次调用都会存储整个项目。在项目编辑期间更新它的工具应该在更改短暂停顿后发送，而不是在每次单独更改后都发送。
+
+WebSocket 命令在一条消息中发送整个项目，该消息限制为 4&nbsp;MiB。更大的消息会关闭连接。更大的项目数据可以通过 Python 使用 `async_set_project` 提供。
 
 ## 触发器
 
-KNX 集成提供了可在自动化中使用的专用触发器平台。
+KNX 集成提供了自己的触发器平台，可用于自动化中。
 
-### 报文触发器
+### Telegram 触发器
 
-`knx.telegram` 触发器可用于在收到入站或出站 KNX telegram 时触发自动化。
+`knx.telegram` 触发器可用于在收到或发送 KNX telegram 时触发自动化。
 
 :::note
-`KNX Interface` 设备也提供了该触发器作为设备触发器。它支持在自动化构建器 UI 中设置选项，但不支持设置特定 <abbr title="data point type">DPT</abbr>（`type`）来解码负载，因为它始终依赖项目数据。
-
+此触发器也由 `KNX Interface` 设备作为设备触发器提供。它支持在自动化构建器 UI 中设置选项，但不支持设置特定的 <abbr title="data point type">DPT</abbr>（`type`）来解码有效载荷，因为它始终依赖于项目数据。
 :::
+
 ```yaml
 destination:
-  description: 触发器要监听的组地址，或组地址列表。未设置或设置为空列表时，将监听所有组地址。
+  description: 触发器应监听的组地址或组地址列表。如果未设置或为空列表，触发器将监听所有组地址。
   type: [string, list]
   required: false
 type:
-  description: 设置后，负载会在触发器数据中按指定 DPT 解码。未设置时，DPT 来自项目数据。可用值为 [KNX Sensor](#sensor) 中的 KNX 传感器类型（如 "2byte_float" 或 "percent"）。
+  description: 如果设置，有效载荷将按触发器数据中给定的 DPT 进行解码。未设置时，DPT 来自项目数据。KNX 传感器类型是有效值，参见 [KNX Sensor](#sensor)（例如 "2byte_float" 或 "percent"）。
   type: [string, integer]
   required: false
 group_value_write:
-  description: 设为 `false` 时，不会因 GroupValueWrite telegram 触发。
+  description: 如果设置为 `false`，触发器不会在 GroupValueWrite telegram 上触发。
   type: boolean
   default: true
   required: false
 group_value_response:
-  description: 设为 `false` 时，不会因 GroupValueResponse telegram 触发。
+  description: 如果设置为 `false`，触发器不会在 GroupValueResponse telegram 上触发。
   type: boolean
   default: true
   required: false
 group_value_read:
-  description: 设为 `false` 时，不会因 GroupValueRead telegram 触发。
+  description: 如果设置为 `false`，触发器不会在 GroupValueRead telegram 上触发。
   type: boolean
   default: true
   required: false
 incoming:
-  description: 设为 `false` 时，不会因入站 telegram 触发。
+  description: 如果设置为 `false`，触发器不会在收到的 telegram 上触发。
   type: boolean
   default: true
   required: false
 outgoing:
-  description: 设为 `false` 时，不会因出站 telegram 触发。
+  description: 如果设置为 `false`，触发器不会在发送的 telegram 上触发。
   type: boolean
   default: true
   required: false
@@ -360,23 +400,23 @@ outgoing:
 
 #### 可用的触发器数据
 
-除了[标准自动化触发器数据](/home-assistant/docs/automation/templating/#all)外，`knx.telegram` 触发器平台还提供以下额外触发器数据。
+除了[标准自动化触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)之外，`knx.telegram` 触发器平台还有额外的触发器数据可供使用。
 
 - `trigger.destination` 目标组地址
 - `trigger.destination_name` 目标组地址名称
 - `trigger.direction` Telegram 方向
 - `trigger.dpt_main` 目标组地址主数据点类型编号
 - `trigger.dpt_sub` 目标组地址子数据点类型编号
-- `trigger.dpt_name` DPT 值类型名称，参见传感器值类型
-- `trigger.payload` 原始 telegram 负载。DPT 1、2、3 为 0..255 整数，其他 DPT 为 0..255 整数列表
-- `trigger.source` 源 individual address
+- `trigger.dpt_name` DPT 值类型名称 - 参见传感器值类型
+- `trigger.payload` 原始 telegram 有效载荷。DPT 1、2 和 3 产生 0..255 的整数；其他 DPT 产生 0..255 整数的列表
+- `trigger.source` 源个体地址
 - `trigger.source_name` 源名称
-- `trigger.telegramtype` telegram 的 APCI 类型
+- `trigger.telegramtype` Telegram 的 APCI 类型
 - `trigger.timestamp` 时间戳
-- `trigger.unit` 按组地址 DPT 解析出的单位
-- `trigger.value` 按 DPT 解码后的 telegram 负载
+- `trigger.unit` 根据组地址 DPT 得出的单位
+- `trigger.value` 根据 DPT 解码的 telegram 有效载荷
 
-| 模板变量                   | 类型                        | 是否需要项目数据      |
+| 模板变量                   | 类型                        | 需要项目数据           |
 |----------------------------|-----------------------------|-----------------------|
 | `trigger.destination`      | string                      | 否                    |
 | `trigger.destination_name` | string                      | 是                    |
@@ -392,12 +432,11 @@ outgoing:
 | `trigger.unit`             | string                      | 是                    |
 | `trigger.value`            | any                         | 是                    |
 
-对于需要项目数据的值：如果未找到相关信息，或未提供项目文件，该数据将设为 `null`。
+对于需要项目数据的值：如果未找到相关信息，或者未提供项目文件，数据将被设置为 `null`。
 
 #### 示例
 
 自动化配置示例
-
 
 ```yaml
 - alias: "Single group address trigger"
@@ -409,7 +448,6 @@ outgoing:
   conditions: "{{ trigger.value == 0 }}"
   actions: []
 ```
-
 
 触发器数据示例
 
@@ -439,9 +477,9 @@ context: null
 ## 事件
 
 :::tip
-对于自动化触发，建议使用 [knx.telegram](#telegram-trigger) 触发器，而不是 `knx_event`。
-
+对于自动化触发器，建议使用 [knx.telegram](#telegram-trigger) 触发器而不是 `knx_event`。
 :::
+
 ```yaml
 knx:
   event:
@@ -458,162 +496,126 @@ knx:
 
 ```yaml
 address:
-  description: 定义用于匹配 KNX 组地址的模式列表。目标地址匹配任一模式的 telegram 会作为 `knx_event` 发送到 Home Assistant 事件总线。
+  description: 定义用于匹配 KNX 组地址的模式列表。目标地址与其中任一模式匹配的 telegram 将作为 `knx_event` 发送到 Home Assistant 事件总线。
   required: true
   type: [list, string]
 type:
-  description: `knx_event` 事件中的 telegram 负载会按同一配置块中地址设置的类型（DPT）进行解码。解码值会写入事件数据的 `value` 键。若未配置，`value` 为 `None`，`data` 键仍保留原始负载（适用于 DPT 1、2、3）。所有传感器类型都可用，参见 [KNX Sensor](#sensor)（例如 "2byte_float" 或 "1byte_signed"）。
+  description: "`knx_event` 事件中的 telegram 有效载荷将使用同一块中为地址配置的类型（DPT）进行解码。解码后的值将写入事件数据的 `value` 键。如果未配置，`value` 键将为 `None` - `data` 键仍将保存原始有效载荷（对 DPT 1、2、3 使用此方式）。所有传感器类型都是有效类型 - 参见 [KNX Sensor](#sensor)（例如 \"2byte_float\" 或 \"1byte_signed\"）。"
   type: [string, integer]
   required: false
 ```
 
-凡是其目标地址匹配上述模式的 telegram，都会在事件总线上作为 `knx_event` 发布，并包含以下数据属性：
+每个目标字段与地址模式匹配的 telegram 都将作为包含以下数据属性的 `knx_event` 事件在事件总线上发布
 
-- `data` 包含原始负载数据（例如 `1` 或 `"[12, 55]"`）
-- `destination` 为 telegram 发送到的 KNX 组地址字符串（例如 `"1/2/3"`）
-- `direction` 为 telegram 方向字符串（`"Incoming"` / `"Outgoing"`）
-- `source` 为发送方 KNX individual address 字符串（例如 `"1.2.3"`）
-- `telegramtype` 为 telegram 的 APCI 服务类型。`"GroupValueWrite"`、`"GroupValueRead"` 或 `"GroupValueResponse"` 会生成 knx_event
-- `value` 在地址配置了 `type` 时包含解码后的负载值。对于 `"GroupValueRead"` telegram，该值为 `None`
+- `data` 包含原始有效载荷数据（例如 1 或 "[12, 55]"）。
+- `destination` telegram 发送到的 KNX 组地址，以字符串表示（例如 "1/2/3"）。
+- `direction` telegram 的方向，以字符串表示（"Incoming" / "Outgoing"）。
+- `source` 发送者的 KNX 个体地址，以字符串表示（例如 "1.2.3"）。
+- `telegramtype` telegram 的 APCI 服务。"GroupValueWrite"、"GroupValueRead" 或 "GroupValueResponse" 会生成 knx_event。
+- `value` 如果为该地址配置了 `type`，则包含解码后的有效载荷值。对于 "GroupValueRead" telegram 将为 `None`。
 
-## 操作
+## 动作列表
 
-如需直接与 KNX 总线交互，您可以使用以下动作：
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-### 发送
+## 用于 AI 对话代理的 KNX 工具
 
-```text
-Domain: knx
-Action: send
-Data: {"address": "1/0/15", "payload": 0, "type": "temperature"}
-```
+KNX 集成注册了一个名为 **KNX** 的 <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr>。它为对话代理提供了一组工具，用于检查您的 KNX 安装、与总线交互以及创建和管理 KNX 实体；通过 [Model Context Protocol](/home-assistant/integrations/mcp_server/)，外部 <abbr title="Model Context Protocol">MCP</abbr> 客户端也可以使用这些工具。
 
-```yaml
-address:
-  description: KNX 组地址。
-  type: string
-payload:
-  description: 要发送到总线的负载。未设置 `type` 时会发送原始字节。整数会按 DPT 1/2/3 负载处理。对于大于 6 位的 DPT，请发送列表。每个值表示 1 个字节（0-255），并用 `0` 填充到 DPT 的字节长度。
-  type: [integer, list]
-type:
-  description: 设置后，负载不会以原始字节发送，而是按给定 DPT 编码。可用值为 KNX 传感器类型，参见 [KNX Sensor](#sensor) 中的表格。
-  type: [string, integer, float]
-response:
-  description: 设为 `true` 时，telegram 会以 `GroupValueResponse` 发送，而不是 `GroupValueWrite`。
-  type: boolean
-  default: false
-```
+借助这些工具，代理可以回答诸如“哪个设备向 1/2/3 发送了最后一个 telegram？”、“1.1 线路上连接了什么？”或“4/0/1 上的当前温度是多少？”之类的问题。这些都不需要为相关组地址配置 Home Assistant 实体。代理还可以为您设置实体，例如“为客厅中的所有调光通道创建灯”。
 
+### 启用 KNX 工具
 
-```yaml
-# 示例脚本：发送固定值和实体状态
-alias: "My Script"
-sequence:
-  - action: knx.send
-    data:
-      address: 1/1/1
-      type: percent
-      payload: 50
-      response: false
-  - action: knx.send
-    data:
-      address: 1/1/1
-      payload: [128]  # 50 % as 1-byte raw value
-      response: false
-  - action: knx.send
-    data:
-      address: 3/3/3
-      type: temperature
-      payload: "{{ states('sensor.dew_point') }}"
-      response: false
-```
+:::important
+只有管理员才能使用 KNX 工具。
+来自其他用户的请求无法使用它们。
+对于未与用户关联的请求（例如来自语音卫星的请求）也是如此。
+这些工具包括向总线写入的工具，以及创建、更改和删除实体与设备的工具。
 
+仅在您信任其可以向 KNX 总线写入以及在 Home Assistant 中添加、更改和移除 KNX 实体和设备的代理上启用 KNX API。
+:::
 
-### 读取
+KNX API 默认不使用。请在提供您的对话代理的 集成 上选择它，例如 [Anthropic](/home-assistant/integrations/anthropic/)、[Google Generative AI](/home-assistant/integrations/google_generative_ai_conversation/)、[OpenAI](/home-assistant/integrations/openai_conversation/) 或 [Ollama](/home-assistant/integrations/ollama/)：
 
-您可以调用 `homeassistant.update_entity` 动作，对某个实体的全部 `*state_address` 发起 GroupValueRead 请求。
-如需手动发送 GroupValueRead 请求，请使用 `knx.read` 动作。响应可通过 `knx.telegram` 触发器用于自动化，也会由 KNX 实体处理。
+1. 转到 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择对话代理集成，然后选择**配置**。
+3. 将 **KNX** 添加到 **AI tools**。
 
-```text
-Domain: knx
-Action: read
-Data: {"address": "1/0/15"}
-```
+要改为从外部 MCP 客户端使用这些工具，请使用 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 集成。当**Expose all AI tools**开启或在 **AI tools** 中选择了 **KNX** 时，其主 URL 会暴露 **KNX**。您也可以将客户端指向 `/api/mcp/knx`，这需要管理员账户。
 
-```yaml
-address:
-  description: 要发送读取请求的组地址。传入列表时会读取多个组地址。
-  type: [string, list]
-```
+### 可用的工具
 
-```yaml
-# 示例自动化：启动移动 10 秒后更新 cover 位置
-automation:
-  - triggers:
-      - trigger: knx.telegram
-        # Cover 移动触发地址
-        destination: "0/4/20"
-    actions:
-      - delay: 0:0:10
-      - action: knx.read
-        data:
-          # Cover 位置地址
-          address: "0/4/21"
+这些工具按组组织。如果某个工具无法运行，它会向代理报告原因，例如未加载 ETS 项目或 telegram 存储不可用。
 
-  - triggers:
-      - trigger: homeassistant
-        event: start
-    actions:
-      # 注册组地址以触发 knx_event
-      - action: knx.event_register
-        data:
-          # Cover 移动触发地址
-          address: "0/4/20"
-```
+#### Telegram 历史
 
-### 注册事件
+`query_telegrams`、`get_last_values`、`count_telegrams`、`get_store_stats` 和 `get_store_capabilities` 搜索并汇总集成记录的 telegram。它们需要存在 telegram 历史。参见[集成选项](#reconfiguration)中的**Retention period**。
 
-`knx.event_register` 动作可用于注册（或取消注册）触发 `knx_event` 事件的组地址。在 "`configuration.yaml`" 的 `event` 键中配置的组地址无法取消注册。请参见 [knx_event](#events)
+#### ETS 项目
 
-```yaml
-address:
-  description: 要添加或移除的组地址。
-  required: true
-  type: [string, list]
-remove:
-  description: 设为 `true` 时会移除该组地址。
-  required: false
-  type: boolean
-  default: false
-type:
-  description: 设置后，负载会按指定 DPT 解码，并写入事件数据的 `value` 键。可用值为 [KNX Sensor](#sensor) 中的 KNX 传感器类型（如 "2byte_float" 或 "1byte_signed"）。
-  type: [string, integer]
-  required: false
-```
+`get_project_info`、`list_group_addresses`、`describe_group_address`、`list_devices`、`list_communication_objects`、`list_functions`、`describe_function` 和 `get_topology` 回答有关您安装的问题：组地址及其名称、设备及其通信对象、功能块，以及区域和线路拓扑。
+`list_channels`、`describe_channel` 和 `find_similar_channels` 查看设备的通道，例如开关执行器的一个输出。
+它们显示哪些通信对象和组地址属于某个通道，并在整个安装中查找同类通道。
+所有这些工具都需要在 KNX 面板中上传项目文件。
 
-### 注册暴露
+#### 数据点类型
 
-`knx.exposure_register` 动作可用于注册（或取消注册）到 KNX 总线的 exposure。在 "`configuration.yaml`" 中定义的 exposure 无法取消注册。每个地址只能注册一个 exposure。请参见 [expose](#exposing-entity-states-entity-attributes-or-time-to-knx-bus)
+`list_dpts`、`describe_dpt`、`encode_value` 和 `decode_payload` 查找 <abbr title="data point types">DPT</abbr> 并在本机值和原始有效载荷之间进行转换。它们既不需要项目也不需要总线连接。
 
-```yaml
-remove:
-  description: 在 [expose](#exposing-entity-states-entity-attributes-or-time-to-knx-bus) 的配置变量基础上，可设置 `remove: true` 来移除 exposure。移除时仅需 `address`。
-  required: false
-  type: boolean
-  default: false
-```
+#### 实时总线访问
 
-## 将实体状态、实体属性或时间暴露到 KNX 总线
+`get_connection_status`、`read_group_value`、`send_group_value_read` 和 `send_group_value_write` 报告连接状态，并从总线上的组地址读取或向其写入。`send_group_value_write` 会向您的安装发送 telegram，就像组监视器所做的那样。
 
-将 Home Assistant 的实体状态和属性公开到 KNX 总线，以便其他 KNX 设备响应变化或读取最新值。您还可以广播当前时间与日期。
+#### 实体和设备
+
+这些工具以与 KNX 面板相同的方式设置和管理 KNX 实体。
+
+`list_entity_suggestions`、`get_entity_schema`、`validate_entity`、`create_entity` 和 `create_device` 创建实体。
+代理可以根据建议创建实体。
+[建议](#entity-suggestions)基于您的项目文件以及您已有的 KNX 实体。
+代理也可以根据您安装中的组地址组合配置，或调整建议。
+`validate_entity` 检查配置而不创建任何内容。
+`create_device` 添加一个新的 Home Assistant 设备，代理可以将实体分配给它，从而将相关的实体分组。
+这不是来自您 ETS 项目的 KNX 设备。
+
+`list_entities`、`get_entity_config`、`update_entity`、`delete_entity` 和 `delete_device` 管理您已有的实体。
+它们都只适用于在 KNX 面板中配置的实体。
+它们无法列出、读取、更改或删除在 YAML 中配置的实体。
+`list_entities` 列出您的实体及其使用的组地址。
+`get_entity_config` 返回一个实体的配置。
+`update_entity` 替换一个实体的配置。
+它无法更改实体的类型，例如从开关更改为灯。
+`delete_entity` 移除一个实体及其配置。
+`delete_device` 移除一个 Home Assistant 设备及其所属的实体，就像在 UI 中移除设备一样。
+它无法移除仍有在 YAML 中配置的实体的设备。
+
+由代理创建的实体会显示在 KNX 面板中。
+您可以在那里像编辑其他实体一样编辑或删除它们。
+这些工具本身不会发送 telegram。
+新实体像任何其他具有状态地址的 KNX 实体一样，会从总线请求其状态。
+
+### MCP 客户端的只读访问
+
+当 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 集成中开启了**Read-only**时，其主 URL 只暴露不进行任何更改的工具。
+它会排除以下 KNX 工具：
+
+- `read_group_value` 和 `send_group_value_read`，因为它们会向总线发送 telegram
+- `send_group_value_write`
+- `create_entity` 和 `create_device`
+- `update_entity`、`delete_entity` 和 `delete_device`
+
+`/api/mcp/knx` URL 会忽略此选项，并始终暴露所有 KNX 工具。
+
+## 向 KNX 总线暴露实体状态、实体属性或时间
+
+将 Home Assistant 的实体状态和属性暴露给 KNX 总线，以便其他 KNX 设备可以对更改做出反应或读取最新值。您还可以广播当前的时间和日期。
 
 ### 提供当前时间
 
-您可以每小时向 KNX 总线广播当前本地时间、日期，或日期时间组合值。可在 KNX 面板前端中配置，也可通过 YAML 配置。
+您可以每小时向 KNX 总线广播当前的本地时间、日期或日期与时间的组合。可以在前端的 KNX 面板中或通过 YAML 进行配置。
 
 <details>
 <summary>通过 YAML 配置时间暴露</summary>
-
 
 ```yaml
 knx:
@@ -624,22 +626,22 @@ knx:
 
 ```yaml
 address:
-  description: 发送时间信息的 KNX 组地址。其他 KNX 设备可从该地址读取当前时间。
+  description: 发送时间信息的 KNX 组地址。其他 KNX 设备可以从此地址读取当前时间。
   type: string
   required: true
 type:
-  description: 选择 `time`（DPT 10.001）仅发送时间，`date`（DPT 11.001）仅发送日期，或 `datetime`（DPT 19.001）发送日期和时间。
+  description: 选择 `time`（DPT 10.001）表示仅时间，`date`（DPT 11.001）表示仅日期，或 `datetime`（DPT 19.001）表示日期和时间的组合。
   type: string
   required: true
 ```
 
-
 </details>
 
 ### 实体暴露
+将 Home Assistant 实体（entity）暴露出去，以便与 KNX 总线共享其状态或属性。每当值发生变化时，Home Assistant 会自动发送当前值，并响应 KNX 总线上的读取请求。可以在前端的 KNX 面板中或通过 YAML 进行配置。
 
-公开 Home Assistant 实体，以便与 KNX 总线共享其状态或属性。每当值变化时，Home Assistant 会自动发送当前值，并响应 KNX 总线上的读取请求。
-
+<details>
+<summary>通过 YAML 配置实体暴露</summary>
 
 ```yaml
 knx:
@@ -647,21 +649,22 @@ knx:
     - type: binary
       entity_id: binary_sensor.kitchen_window
       address: "0/6/5"
+      send_on_init: true
 
-    # 带默认值的实体状态
+    # state of an entity with default value
     - type: binary
       entity_id: light.office
       address: "0/3/0"
       default: false
 
-    # 带默认值的实体属性
+    # attribute of an entity with default value
     - type: percent
       entity_id: light.office
       attribute: brightness
       default: 0
       address: "0/3/1"
 
-    # 限制更新频率并周期发送
+    # limit updates and send periodically
     - type: temperature
       entity_id: sensor.kitchen_temperature
       address: "0/0/2"
@@ -670,64 +673,72 @@ knx:
       periodic_send:
         hours: 1
 
-    # value_template 示例
+    # value_template examples
     - type: percent
       address: "1/1/1"
       entity_id: cover.office
       attribute: current_position
-      value_template: "{{ 100 - value }}"  # 反转数值
-      cooldown: 2  # 秒
+      value_template: "{{ 100 - value }}"  # invert the value
+      cooldown: 2  # seconds
     - type: percent
       address: "2/2/2"
       entity_id: media_player.kitchen
       attribute: volume_level
-      value_template: "{{ value * 100 }}"  # 将 0..1 转换为百分比
+      value_template: "{{ value * 100 }}"  # convert from 0..1 to percent
 ```
-
 
 ```yaml
 address:
-  description: 发送状态更新的 KNX 组地址。其他设备可从该地址读取值，Home Assistant 也会在此响应读取请求。
+  description: 发送状态更新的 KNX 组地址。其他设备可以从该地址读取值，Home Assistant 会在此响应读取请求。
   type: string
   required: true
 type:
-  description: 数据类型。对开/关状态或布尔值使用 `binary`（DPT 1），或使用 [KNX Sensor](#sensor) 中任意值类型，如 `temperature`、`humidity`、`percent`、`string`。
+  description: 数据类型。对于开/关状态或布尔值使用 `binary`（DPT 1），或使用 [KNX 传感器](#sensor) 中的任意值类型，例如 `temperature`、`humidity`、`percent` 或 `string`。
   type: [string, integer]
   required: true
 entity_id:
-  description: 要公开的实体 ID。
+  description: 要暴露的实体 ID。
   type: string
   required: false
 attribute:
-  description: 公开指定实体属性而非主状态。例如可使用 `brightness` 公开灯光亮度，而不是开关状态。
+  description: 暴露特定的实体属性而不是主状态。例如，使用 `brightness` 来暴露灯光的亮度级别，而不是其开或关的状态。
   type: string
   required: false
 default:
-  description: 当实体状态不可用或未知，或属性未设置时发送的值。若省略 `default`，这些情况下不会发送任何内容，但最后一次已知值仍可用于读取请求。
+  description: 当实体状态不可用或未知，或属性未设置时发送的值。如果省略 `default`，在这些情况下不会发送任何内容，但最后已知的值仍可用于读取请求。
   type: [boolean, string, integer, float]
   default: None
   required: false
 value_template:
-  description: 在发送前转换值的 Jinja2 模板。在模板中通过 `value` 访问实体状态或属性值。
+  description: 一个 Jinja2 模板，用于在发送前转换值。在模板中通过 `value` 访问实体状态或属性值。
   required: false
   default: None
   type: template
 cooldown:
-  description: 连续两次发送之间的最小时间（秒或时间段）。可用于在值高频变化时减少 KNX 总线流量。冷却期内仅发送最新值。
+  description: 连续发送之间的最短时间（以秒为单位或时间段）。可用于防止值频繁变化时 KNX 总线上的高流量。在冷却期间只发送最新的值。
   type: [time, float]
   required: false
   default: 0
 periodic_send:
-  description: 自动将当前值重新发送到 KNX 总线的时间间隔（秒或时间段），即使值未变化也会发送。`0` 表示禁用周期发送。
+  description: 自动向 KNX 总线重新发送当前值的时间间隔（以秒为单位或时间段），即使值未发生变化。`0` 表示禁用周期性发送。
   type: [time, float]
   required: false
   default: 0
 respond_to_read:
-  description: 响应发送到已配置 `address` 的 GroupValueRead telegram。
+  description: 响应发送到所配置 `address` 的 GroupValueRead 报文。
   required: false
   type: boolean
   default: true
+send_on_init:
+  description: 将实体暴露所获知的第一个有效值发送到 KNX 总线。
+    禁用时，Home Assistant 会在本地初始化第一个有效值而不发送报文。
+    该值仍可用于读取响应和 `periodic_send`。后续的值变化会正常发送。
+  required: false
+  type: boolean
+  default: false
 ```
+
+</details>
 
 ## 实体平台
 
@@ -738,31 +749,100 @@ respond_to_read:
 ```yaml
 name:
   description: 此实体的初始名称。
-    实体创建后，将不再使用该配置项。
-    您可以在 Home Assistant UI 中更改名称。
+    实体创建后，此配置设置将不再使用。
+    你可以在 Home Assistant UI 中更改名称。
+  required: false
+  type: string
+default_entity_id:
+  description: 设置首选的初始实体 ID，而不是从名称派生。
+    例如，`sensor.my_awesome_sensor`。
+    如果该实体 ID 已存在，则会在末尾加上数字来创建实体 ID。
+    `default_entity_id` 仅在首次添加实体时使用。
+    实体创建后，此配置设置将不再使用。
+    你可以在 Home Assistant UI 中更改实体 ID。
+  required: false
+  type: string
+unique_id:
+  description: 此实体的自定义唯一 ID。默认情况下，唯一 ID 由实体的组地址派生。将其设置为你选择的稳定值，以便即使组地址发生变化，实体也能保持其身份。当你为已存在的实体添加此选项时，其历史记录、区域和其他自定义设置会迁移到新的唯一 ID。再次删除或更改该选项无法恢复之前的身份。该值在同一平台的所有实体中必须唯一。
   required: false
   type: string
 entity_category:
-  description: 实体的[分类](https://developers.home-assistant.io/docs/core/entity#generic-properties)。
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
   default: None
+device:
+  description: 将此实体分配给一个设备。共享相同 `id` 的实体会被归组到一个设备中。
+  required: false
+  type: map
+  keys:
+    id:
+      description: 设备的标识符。对于要归组到同一设备的每个实体，使用相同的值。值会被规范化，因此 `Living room` 和 `living room` 会解析为同一个设备。要将实体添加到你在 UI 中创建的设备，请改用该设备的标识符。它会按给定的内容原样保留。
+      required: true
+      type: string
+    name:
+      description: 为设备显示的名称。省略它以保留你通过其标识符引用的设备的名称。
+      required: false
+      type: string
+      default: None
 ```
 
-### 二进制传感器 {#binary-sensor}
+```yaml
+# Example configuration.yaml entry fragment for common entity configuration options
+knx:
+  sensor:
+    - name: Awesome sensor
+      default_entity_id: "sensor.awesome_entity_id"
+      unique_id: "never_change_me_1a2b3c4d"
+      entity_category: diagnostic
+      device:
+        id: my_awesome_device
+        name: My awesome device 🌸
+      ...
+```
 
-KNX binary sensor 平台可用于监控 [KNX](https://www.knx.org/) 二进制传感器，如门窗磁、运动探测器和报警器等。
+分配设备会将实体归组到设备页面上，并按照你在 UI 中创建的实体的命名方式进行命名：设备名称显示在实体名称之前。请给实体一个相对于其设备的名称。例如，在名为 `Kitchen` 的设备上，将实体命名为 `Ceiling light` 而不是 `Kitchen ceiling light`，这样它会显示为 `Kitchen Ceiling light` 而不是 `Kitchen Kitchen ceiling light`。如果省略实体的 `name`，它将仅显示为设备的名称，这对于设备的主实体很有用。
+
+要将 YAML 实体添加到你在 UI 中创建的设备，请将 `id` 设置为该设备的标识符，例如 `knx_vdev_01KDXKXV66XBVCY8KVYSDAV1H5`，并省略 `name`：
+
+```yaml
+# Example configuration.yaml entry fragment adding a YAML entity to a UI-created device
+knx:
+  switch:
+    - name: Ceiling light
+      address: "1/1/1"
+      device:
+        id: knx_vdev_01KDXKXV66XBVCY8KVYSDAV1H5
+```
+
+你在 UI 中创建的设备有两个不同的值。不要混淆它们：
+
+- **Home Assistant 设备 ID**：一个内部 ID，例如 `1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d`。你只需要用它来查找 KNX 标识符。
+- **KNX 设备标识符**：以 `knx_vdev_` 开头的值。这就是你在 `device` 下设置为 `id` 的值。
+
+要查找 KNX 设备标识符：
+
+1. 前往 **设置** > **设备与服务** > **设备** 并打开该设备。Home Assistant 设备 ID 是页面 URL 的最后一部分。
+2. 前往 **工具** > **模板** 并渲染以下内容，将 `HA_DEVICE_ID` 替换为该 ID：
+
+   ```text
+   {{ device_attr('HA_DEVICE_ID', 'identifiers') }}
+   ```
+
+   KNX 设备标识符是返回的以 `knx_vdev_` 开头的值。
+
+### 二进制传感器
+
+KNX 二进制传感器平台允许你监控 [KNX](https://www.knx.org/) 二进制传感器，例如门窗触点、移动探测器或警报器。
 
 :::note
-二进制传感器是只读实体。若要写入 KNX 总线，请配置 [KNX Switch 实体](#switch) 或使用 [`knx.send` 动作](#send)。
-
-
+二进制传感器是只读实体。要写入 KNX 总线，请配置 [KNX 开关实体](#switch) 或使用 [`knx.send` 动作](/home-assistant/actions/knx.send/)。
 :::
-Binary sensor 实体可在 KNX 面板前端中创建，也可通过 YAML 创建。
+
+二进制传感器实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
 <summary>通过 YAML 配置 KNX binary sensor 实体</summary>
-
 
 ```yaml
 knx:
@@ -771,63 +851,56 @@ knx:
       state_address: "6/0/2"
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 state_address:
-  description: binary sensor 的 KNX 组地址。*DPT 1*
+  description: 二进制传感器的 KNX 组地址。*DPT 1*
   required: true
   type: [string, list]
 sync_state:
-  description: 主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。可用值如下
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
     - `true` 等同于 "expire 60"（默认）
-
-    - `false` 不向总线发送 GroupValueRead telegram
-
+    - `false` 不会向总线发送 GroupValueRead 报文
     - `every <minutes>` 每 \<minutes\> 定期更新
-
-    - `expire <minutes>` 在 \<minutes\> 内未收到 telegram 时从 KNX 总线读取状态
-
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
     - `<minutes>` 等同于 "expire \<minutes\>"
-
     - `init` 仅在启动时初始化状态
-
   required: false
   type: [boolean, string, integer]
   default: true
 device_class:
-  description: 设置[设备类别](/home-assistant/integrations/binary_sensor/)，从而改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 reset_after:
-  description: 在指定秒数后重置为 "off" 状态。
+  description: 在指定的秒数后重置回 "off" 状态。
   required: false
   type: float
 invert:
-  description: 在处理前反转 telegram 负载。该处理先于 `context_timeout` 或 `reset_after` 的判断。
+  description: 在处理前反转报文的有效载荷。这会在评估 `context_timeout` 或 `reset_after` 之前应用。
   required: false
   type: boolean
   default: false
 ignore_internal_state:
-  description: 指定 telegram 是否忽略内部状态，并始终触发 Home Assistant 状态更新。
+  description: 指定报文是否应忽略内部状态并始终触发 Home Assistant 状态更新。
   required: false
   type: boolean
   default: false
 context_timeout:
-  description: 多个相同 telegram 负载在该秒数内会计入可用于自动化的内部计数器。该设置定义第二个 telegram 计入同一次状态变化的时间窗口。例如设置为 `3.0` 时，您可在 3 秒内触发第二次按键；若只有一次按键，则会在 3 秒后触发 Home Assistant 状态更新。设置此项后，内部会将 `ignore_internal_state` 设为 `true`。最大值为 `10.0`。
+  description: 多个相同报文有效载荷之间的时间（以秒为单位）将计入一个可用于自动化的内部计数器。此设置定义了第二个报文计入单次状态变化的时间窗口。因此，如果你将其设置为 3.0，你可以有最多 3 秒的时间触发第二次按钮按下，而单次按下则需要 3 秒才能触发 Home Assistant 状态更新。如果设置了此项，`ignore_internal_state` 将在内部被设置为 `true`。最大值为 10.0。
   required: false
   type: float
   default: None
 ```
 
-
 </details>
 
-#### 自动化示例 {#automation-example}
+#### 自动化示例
 
-假设您已配置一个名为 `Livingroom Switch` 的 binary sensor，并希望按钮按一次切换一盏灯、按两次切换另一盏灯。
-要实现此功能，需要配置 `context_timeout`，并确保开关每次按下都发送相同负载（在时间窗口内 `on` - `on`）。
+假设你已配置了一个名为 `Livingroom Switch` 的二进制传感器，你想在按钮被按下一次时切换一盏灯，在按钮被按下两次时切换另一盏灯。
+为此必须配置 `context_timeout`，并且开关必须在每次按下时发送相同的有效载荷（在时间窗口内的 `on` - `on`）。
 
 ```yaml
 automation:
@@ -849,20 +922,20 @@ automation:
     actions:
       - action: light.toggle
         target:
-          entity_id: 
+          entity_id:
             - light.livingroom_floor_lamp
 ```
 
-### 按钮 {#button}
+### 按钮
 
-KNX button 平台允许通过前端或动作发送预定义值。用户按下按钮时，会将指定的通用原始负载发送到 KNX 总线。
+KNX 按钮平台允许你通过前端或动作发送并发的预定义值。当用户按下按钮时，分配的通用原始有效载荷会被发送到 KNX 总线。
 
 :::tip
-KNX 总线上发往该按钮组地址的 telegram 不会反映为新的按钮状态。如果您要基于某个组地址接收到的特定负载进行自动化，请使用 `knx.telegram` 触发器。
-
+在 KNX 总线上接收到按钮组地址的报文不会反映在新的按钮状态中。如果你想针对在组地址上接收到的特定有效载荷进行自动化，请使用 `knx.telegram` 触发器。
 :::
+
 ```yaml
-# configuration.yaml 配置示例
+# Example configuration.yaml entry
 knx:
   button:
     - name: "DPT 1 - True button"
@@ -878,11 +951,11 @@ knx:
 ```
 
 :::important
-使用 `type` 时必须提供 `value`，`payload` 无效。
+使用 `type` 时，`value` 为必填，`payload` 无效。
 使用 `payload_length` 时，`value` 无效。
-
 :::
-See also the [common entity configuration options](#common-entity-configuration-options).
+
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
@@ -890,36 +963,35 @@ address:
   required: true
   type: string
 payload:
-  description: 要发送的原始负载。
+  description: 要发送的原始有效载荷。
   required: false
   type: integer
   default: 1
 payload_length:
-  description: telegram 中负载数据的长度。DPT 1、2、3 使用 `0`。
+  description: 报文中有效载荷数据的长度。对于 DPT 1、2 或 3 使用 `0`。
   required: false
   type: integer
   default: 0
 value:
-  description: 通过 `type` 编码后要发送的值。
+  description: 要发送的值，由 `type` 编码。
   required: false
   type: [integer, float, string]
 type:
-  description: 使用[value 类型表](/home-assistant/integrations/knx/#value-types)中的类型对已配置的 `value` 进行编码。
+  description: "[值类型表](/home-assistant/integrations/knx/#value-types)中的一种类型，用于编码所配置的 `value`。"
   required: false
   type: [string, integer]
 ```
 
-### 温控 {#climate}
+### 空调（Climate）
 
-KNX climate 平台用作 KNX 恒温器和房间控制器的接口。
+KNX 空调平台用作 KNX 恒温器和房间控制器的接口。
 
-Climate 实体可在 KNX 面板前端中创建，也可通过 YAML 创建。
+空调实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
 <summary>通过 YAML 配置 KNX climate 实体</summary>
 
-
-要在您的安装中使用 KNX 恒温器，请将以下内容添加到 "`configuration.yaml`" 顶层的 [KNX Integration](/home-assistant/integrations/knx) 配置键中：
+要在你的安装中使用 KNX 恒温器，请将以下行添加到 `configuration.yaml` 中顶层的 [KNX 集成](/home-assistant/integrations/knx) 配置键：
 
 ```yaml
 # Example configuration.yaml entry
@@ -934,7 +1006,7 @@ knx:
       operation_mode_state_address: "5/1/6"
 ```
 
-或者，如果您的设备为防冻/夜间/舒适模式提供了专用的二进制组地址：
+或者，如果你的设备具有专用的防冻/夜间/舒适模式二进制组地址：
 
 ```yaml
 # Example configuration.yaml entry
@@ -951,8 +1023,7 @@ knx:
       operation_mode_state_address: "5/1/8"
 ```
 
-如果您的设备不支持 `setpoint_shift` 计算（即未提供 `setpoint_shift_address` 值），请设置 climate 设备的 `min_temp` 和 `max_temp` 属性，
-以避免前端出现超过有效温度范围的问题。在这种情况下，也请确保在配置中添加 `target_temperature_address`：
+如果你的设备不支持 setpoint_shift 计算（即，如果你不提供 `setpoint_shift_address` 值），请设置空调设备的 `min_temp` 和 `max_temp` 属性，以避免在前端超出有效温度值的问题。在这种情况下，也请确保将 `target_temperature_address` 添加到配置中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -973,7 +1044,7 @@ knx:
 
 `setpoint_shift_mode` 允许使用以下两种 DPT：
 
-- DPT6010（用于带比例因子的 1 字节有符号整数）
+- DPT6010（用于带缩放因子的 1 字节有符号整数）
 - DPT9002（用于 2 字节浮点数）
 
 示例：
@@ -992,14 +1063,14 @@ knx:
       operation_mode_state_address: "5/1/6"
 ```
 
-如果已指定 `operation_mode_address`，则无需设置 `operation_mode_frost_protection_address` / `operation_mode_night_address` / `operation_mode_comfort_address` / `operation_mode_standby_address`。
+如果指定了 `operation_mode_address`，则不需要 `operation_mode_frost_protection_address` / `operation_mode_night_address` / `operation_mode_comfort_address` / `operation_mode_standby_address`。
 
-`heat_cool_address` 和 `heat_cool_state_address` 支持以下值：
+以下值对 `heat_cool_address` 和 `heat_cool_state_address` 有效：
 
 - `0`（制冷）
 - `1`（制热）
 
-系统会自动识别您的 KNX 恒温器支持的 HVAC 模式。您也可以使用 `controller_modes` 配置变量进行覆盖。支持的控制器模式如下：
+你的 KNX 恒温器支持的 HVAC 模式会自动找到。可以通过使用 `controller_modes` 配置变量来覆盖。以下控制器模式值有效：
 
 - `off`
 - `auto`
@@ -1008,7 +1079,7 @@ knx:
 - `fan_only`
 - `dehumidification`
 
-系统会自动识别您的 KNX 恒温器支持的预设模式。您也可以使用 `operation_modes` 配置变量进行覆盖。支持的运行模式如下：
+你的 KNX 恒温器支持的预设模式会自动找到。可以通过使用 `operation_modes` 配置变量来覆盖。以下操作模式值有效：
 
 - `auto`
 - `comfort`
@@ -1020,11 +1091,11 @@ knx:
 
 ```yaml
 temperature_address:
-  description: 用于从 KNX 总线读取当前室温的 KNX 组地址。*DPT 9.001*
+  description: 用于从 KNX 总线读取当前房间温度的 KNX 组地址。*DPT 9.001*
   required: true
   type: [string, list]
 temperature_step:
-  description: 定义 `setpoint_shift` 每一步（比例因子）的开尔文步进值。对于未使用 setpoint shift 的配置，此值用于设置 UI 中温度滑块的步进。
+  description: 定义 setpoint_shift 每步的步长（以开尔文为单位，即缩放因子）。对于非 setpoint-shift 配置，它用于设置 UI 中温度滑块的步长。
   required: false
   type: float
   default: 0.1
@@ -1037,34 +1108,34 @@ target_temperature_state_address:
   required: true
   type: [string, list]
 setpoint_shift_address:
-  description: `setpoint_shift` 的 KNX 地址。*DPT 6.010 或 DPT 9.002，取决于 setpoint_shift_mode*
+  description: 用于 setpoint_shift 的 KNX 地址。*根据 setpoint_shift_mode 为 DPT 6.010 或 DPT 9.002*
   required: false
   type: [string, list]
 setpoint_shift_state_address:
-  description: 用于读取 `setpoint_shift` 的 KNX 地址。*DPT 6.010 或 DPT 9.002，取决于 setpoint_shift_mode*
+  description: 用于读取 setpoint_shift 的 KNX 地址。*根据 setpoint_shift_mode 为 DPT 6.010 或 DPT 9.002*
   required: false
   type: [string, list]
 setpoint_shift_mode:
-  description: 定义设备内部使用的 DPT。可设为 `DPT6010`、`DPT9002` 或 `None`。当为 `None` 或省略时，DPT 会根据第一条入站报文自动分配。
+  description: 定义所使用的设备内部 DPT。可以是 'DPT6010'、'DPT9002' 或 None。当为 `None` 或省略时，DPT 会根据第一个收到的报文自动分配。
   required: false
   type: string
   default: None
 setpoint_shift_min:
-  description: Setpoint shift 的最小值。
+  description: 设定值偏移的最小值。
   required: false
   default: -6
   type: float
 setpoint_shift_max:
-  description: Setpoint shift 的最大值。
+  description: 设定值偏移的最大值。
   required: false
   default: 6
   type: float
 active_state_address:
-  description: 用于读取当前活动状态的 KNX 地址。`0` 表示空闲，`1` 表示活动。*DPT 1*
+  description: 用于读取当前活动状态的 KNX 地址。`0` 为空闲，`1` 为活动。*DPT 1*
   required: false
   type: [string, list]
 command_value_state_address:
-  description: 用于读取当前命令值（百分比）的 KNX 地址。若未设置 `active_state_address`，则 `0` 会将 climate 实体设为空闲。*DPT 5.001*
+  description: 用于读取当前命令值（百分比）的 KNX 地址。如果未设置 `active_state_address`，`0` 会将空调实体设置为空闲。*DPT 5.001*
   required: false
   type: [string, list]
 humidity_state_address:
@@ -1072,11 +1143,11 @@ humidity_state_address:
   required: false
   type: [string, list]
 operation_mode_address:
-  description: 用于设置运行模式（auto / building protection / economy / standby / comfort）的 KNX 地址。*DPT 20.102*
+  description: 用于设置操作模式（auto / building protection / economy / standby / comfort）的 KNX 地址。*DPT 20.102*
   required: false
   type: [string, list]
 operation_mode_state_address:
-  description: 用于读取运行模式的 KNX 地址。*DPT 20.102*
+  description: 用于读取操作模式的 KNX 地址。*DPT 20.102*
   required: false
   type: [string, list]
 controller_status_address:
@@ -1096,7 +1167,7 @@ controller_mode_state_address:
   required: false
   type: [string, list]
 heat_cool_address:
-  description: 用于切换制热/制冷模式的 KNX 地址。*DPT 1.100*
+  description: 用于在制热/制冷模式之间切换的 KNX 地址。*DPT 1.100*
   required: false
   type: [string, list]
 heat_cool_state_address:
@@ -1104,53 +1175,53 @@ heat_cool_state_address:
   required: false
   type: [string, list]
 operation_mode_frost_protection_address:
-  description: 用于开关防冻/防热保护模式的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭防冻/防热模式的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 operation_mode_night_address:
-  description: 用于开关经济模式的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭经济模式的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 operation_mode_comfort_address:
-  description: 用于开关舒适模式的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭舒适模式的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 operation_mode_standby_address:
-  description: 用于开关待机模式的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭待机模式的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 operation_modes:
-  description: 覆盖自动识别的运行模式。请提供设备支持的 `preset_modes` 值。
+  description: 覆盖支持的操作模式。请提供你的设备支持的 `preset_modes` 值。
   required: false
   type: list
 controller_modes:
-  description: 覆盖自动识别的控制器模式。请提供设备支持的 `hvac_modes` 值。
+  description: 覆盖支持的控制器模式。请提供你的设备支持的 `hvac_modes` 值。
   required: false
   type: list
 default_controller_mode:
-  description: 覆盖默认控制器模式。可配置任意 Home Assistant `hvac_mode`。例如，仅制冷设备可设置为 `cool`。
+  description: 覆盖默认控制器模式。可以配置任何 Home Assistant `hvac_mode`。例如，对于仅制冷的设备，可以将其设置为 "cool"。
   required: false
   default: "heat"
   type: string
 on_off_address:
-  description: 用于开关 climate 设备的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭空调设备的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 on_off_invert:
-  description: 开关 climate 设备的值取反。
+  description: 开启/关闭空调设备的值被反转。
   required: false
   default: false
   type: boolean
 on_off_state_address:
-  description: 用于获取 climate 设备当前状态（开/关）的 KNX 地址。*DPT 1*
+  description: 用于获取空调设备当前状态（开/关）的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 min_temp:
-  description: 覆盖最小温度。
+  description: 覆盖最低温度。
   required: false
   type: float
 max_temp:
-  description: 覆盖最大温度。
+  description: 覆盖最高温度。
   required: false
   type: float
 fan_speed_address:
@@ -1158,7 +1229,7 @@ fan_speed_address:
   required: false
   type: [string, list]
 fan_speed_state_address:
-  description: 用于读取风扇百分比或档位的 KNX 组地址。*DPT 5.001* 或 *DPT 5.010*
+  description: 用于获取风扇百分比或档位的 KNX 组地址。*DPT 5.001* 或 *DPT 5.010*
   required: false
   type: [string, list]
 fan_max_step:
@@ -1167,17 +1238,17 @@ fan_max_step:
   type: integer
   default: 3
 fan_speed_mode:
-  description: 风扇速度组地址的数据类型。`percent` 对应 *DPT 5.001*，`step` 对应 *DPT 5.010*。
+  description: 风扇速度组地址的数据类型。*DPT 5.001* 使用 `percent`，*DPT 5.010* 使用 `step`。
   required: false
   type: string
   default: percent
 fan_zero_mode:
-  description: 零速时的风扇模式，可选 `off` 或 `auto`。这会影响 UI 中显示的风扇模式。
+  description: 零速时的风扇模式，可以是 `off` 或 `auto`。这会影响 UI 中显示的风扇模式。
   required: false
   type: string
   default: "off"
 swing_address:
-  description: 用于开关（垂直）摆风的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭（垂直）摆风的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 swing_state_address:
@@ -1185,35 +1256,49 @@ swing_state_address:
   required: false
   type: [string, list]
 swing_horizontal_address:
-  description: 用于开关水平摆风的 KNX 地址。*DPT 1*
+  description: 用于开启/关闭水平摆风的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
 swing_horizontal_state_address:
   description: 用于获取水平摆风当前状态（开/关）的 KNX 地址。*DPT 1*
   required: false
   type: [string, list]
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+    - 此平台不支持 `false`。如果你不想从总线读取值，请不要配置状态地址。
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
-
 
 </details>
 
-### 遮罩 {#cover}
+### 窗帘（Cover）
 
-The KNX cover platform is used as an interface to KNX covers.
+KNX 窗帘平台用作 KNX 窗帘的接口。窗帘的中间位置在移动时每秒根据配置的 `travelling_time_down` 和 `travelling_time_up` 值计算一次。从 KNX 总线接收到的位置优先于计算出的位置。
 
 :::note
-Unlike most KNX devices, Home Assistant defines 0% as closed and 100% as fully open in regards to covers. The corresponding value inversion is done internally by the KNX integration.
+与大多数 KNX 设备不同，Home Assistant 在窗帘方面将 0% 定义为关闭，100% 定义为完全打开。相应的数值反转由 KNX 集成在内部完成。
 
-Home Assistant will, by default, `close` a cover by moving it in the `DOWN` direction in the KNX nomenclature, and `open` a cover by moving it in the `UP` direction.
-
+默认情况下，Home Assistant 会按照 KNX 命名法通过向 `DOWN` 方向移动来 `关闭` 窗帘，通过向 `UP` 方向移动来 `打开` 窗帘。
 :::
-Cover entities can be created from the frontend in the KNX panel or via YAML.
+
+窗帘实体在 Home Assistant 重启后会恢复其最后已知的位置和倾斜角度。配置了 `position_state_address` 或 `angle_state_address` 的窗帘会根据其状态更新器配置从 KNX 总线请求其当前状态。
+
+恢复的位置在窗帘从 KNX 总线接收到位置或被移动之前，会被报告为假定状态。
+
+窗帘实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX cover 实体</summary>
+<summary>通过 YAML 配置 KNX 窗帘实体</summary>
 
-
-To use your KNX covers in your installation, add the following lines to your top level [KNX Integration](/home-assistant/integrations/knx) configuration key in your "`configuration.yaml`":
+要在您的安装中使用 KNX 窗帘，请将以下行添加到 `configuration.yaml` 中顶层的 [KNX 集成](/home-assistant/integrations/knx) 配置键：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1237,90 +1322,96 @@ knx:
       travelling_time_up: 40
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 move_long_address:
-  description: KNX group address for moving the cover full up or down. *DPT 1*
+  description: 用于将窗帘完全向上或向下移动的 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 move_short_address:
-  description: KNX group address for moving the cover stepwise up or down. Used by some covers also as the means to stop the cover. Stepwise moves are only mapped to tilt angle functions in Home Assistant, as no stepwise move of cover position is generally supported by the architecture. If tilt angle is not supported, prefer the use of a `stop_address`. *DPT 1*
+  description: 用于逐步向上或向下移动窗帘的 KNX 组地址。某些窗帘也用它来停止窗帘。由于架构通常不支持逐步移动窗帘位置，逐步移动在 Home Assistant 中仅映射到倾斜角度功能。如果不支持倾斜角度，建议使用 `stop_address`。*DPT 1*
   required: false
   type: [string, list]
 stop_address:
-  description: KNX group address for stopping the current movement of the cover. *DPT 1*
+  description: 用于停止窗帘当前移动的 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 position_address:
-  description: KNX group address for moving the cover to the dedicated position. *DPT 5.001*
+  description: 用于将窗帘移动到指定位置的 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 position_state_address:
-  description: Separate KNX group address for requesting the current position of the cover. *DPT 5.001*
+  description: 用于请求窗帘当前位置的单独 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 angle_address:
-  description: KNX group address for tilting the cover to the dedicated angle. *DPT 5.001*
+  description: 用于将窗帘倾斜到指定角度的 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 angle_state_address:
-  description: Separate KNX group address for requesting the current tilt angle of the cover. *DPT 5.001*
+  description: 用于请求窗帘当前倾斜角度的单独 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 travelling_time_down:
-  description: Time cover needs to travel down in seconds. Needed to calculate the intermediate positions of cover while traveling.
+  description: 窗帘向下移动所需的时间（秒）。用于计算窗帘移动过程中的中间位置。
   required: false
   default: 25
   type: integer
 travelling_time_up:
-  description: Time cover needs to travel up in seconds. Needed to calculate the intermediate positions of cover while traveling.
+  description: 窗帘向上移动所需的时间（秒）。用于计算窗帘移动过程中的中间位置。
   required: false
   default: 25
   type: integer
 invert_updown:
-  description: Set this to `true` to invert the up/down commands from/to your KNX actuator. Default is to consider `UP` (0) as opening of a cover and `DOWN` (1) as closing of a cover.
+  description: 将此设置为 `true` 以反转与 KNX 执行器之间收发的上/下命令。默认将 `UP`（0）视为打开窗帘，将 `DOWN`（1）视为关闭窗帘。
   required: false
   default: false
   type: boolean
 invert_position:
-  description: Set this to `true` if your actuator reports fully down position as 0% in KNX.
+  description: 如果您的执行器在 KNX 中将完全向下的位置报告为 0%，请将此设置为 `true`。
   required: false
   default: false
   type: boolean
 invert_angle:
-  description: Set this to `true` if your actuator reports fully closed tilt as 0% in KNX.
+  description: 如果您的执行器在 KNX 中将完全关闭的倾斜角度报告为 0%，请将此设置为 `true`。
   required: false
   default: false
   type: boolean
 device_class:
-  description: Sets the [class of the device](/home-assistant/integrations/cover/), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备的类别](/home-assistant/integrations/cover/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 在 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+    - `false` 此平台不支持。如果不想从总线读取值，请不要配置状态地址。
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
-
 
 </details>
 
-### 日期 {#date}
+### 日期（Date）
 
-The KNX date platform allows to send date values to the KNX bus and update its state from received telegrams. It can optionally respond to read requests from the KNX bus.
+KNX 日期平台允许您向 KNX 总线发送日期值，并根据接收到的报文更新其状态。它还可以选择响应来自 KNX 总线的读取请求。
+
+日期实体在 Home Assistant 重启后会恢复其最后已知状态。配置了 `state_address` 的日期会根据其状态更新器配置从 KNX 总线请求其当前状态。
 
 :::note
-Date entities without a `state_address` will restore their last known state after Home Assistant was restarted.
-
-Dates that have a `state_address` configured request their current state from the KNX bus.
-
+DPT 11.001 涵盖 1990 至 2089 的范围。不允许超出此范围的年份值。
 :::
-:::note
-DPT 11.001 covers the range 1990 to 2089. Year values outside of this range are not allowed.
 
-:::
-Date entities can be created from the frontend in the KNX panel or via YAML.
+日期实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX date 实体</summary>
-
+<summary>通过 YAML 配置 KNX 日期实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -1331,65 +1422,53 @@ knx:
       state_address: "0/0/2"
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: The group address to which new values will be sent. *DPT 11.001*
+  description: 新值将发送到的组地址。*DPT 11.001*
   required: true
   type: [string, list]
 state_address:
-  description: Group address for retrieving the state from the KNX bus. *DPT 11.001*
+  description: 用于从 KNX 总线获取状态的组地址。*DPT 11.001*
   required: false
   type: [string, list]
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常在 Home Assistant 充当 KNX 总线的状态提供者时使用。在这种情况下，仅配置 `address`，而不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 sync_state:
-  description: Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid
-
-    - `true` equivalent to "expire 60" (default)
-
-    - `false` no GroupValueRead telegrams will be sent to the bus
-
-    - `every <minutes>` to update it regularly every \<minutes\>
-
-    - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\>
-
-    - `<minutes>` equivalent to "expire \<minutes\>"
-
-    - `init` to just initialize the state on startup
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 在 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
   required: false
   type: [boolean, string, integer]
   default: true
 ```
 
-
 </details>
 
-### 日期时间 {#datetime}
+### 日期时间（DateTime）
 
-The KNX datetime platform allows to send datetime values to the KNX bus and update its state from received telegrams. It can optionally respond to read requests from the KNX bus.
+KNX 日期时间平台允许您向 KNX 总线发送日期时间值，并根据接收到的报文更新其状态。它还可以选择响应来自 KNX 总线的读取请求。
+
+DateTime 实体在 Home Assistant 重启后会恢复其最后已知状态。配置了 `state_address` 的 DateTime 会根据其状态更新器配置从 KNX 总线请求其当前状态。
 
 :::note
-Date entities without a `state_address` will restore their last known state after Home Assistant was restarted.
-
-DateTimes that have a `state_address` configured request their current state from the KNX bus.
-
+由于 DPT 19.001 不提供时区信息，因此使用系统时区。
+超出 1900 至 2155 范围的年份值无效。
 :::
-:::note
-System timezone is used as DPT 19.001 doesn't provide timezone information.
-Year values outside of the range 1900 to 2155 are invalid.
 
-:::
-Datetime entities can be created from the frontend in the KNX panel or via YAML.
+日期时间实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX datetime 实体</summary>
-
+<summary>通过 YAML 配置 KNX 日期时间实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -1400,59 +1479,51 @@ knx:
       state_address: "0/0/4"
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: The group address to which new values will be sent. *DPT 19.001*
+  description: 新值将发送到的组地址。*DPT 19.001*
   required: true
   type: [string, list]
 state_address:
-  description: Group address for retrieving the state from the KNX bus. *DPT 19.001*
+  description: 用于从 KNX 总线获取状态的组地址。*DPT 19.001*
   required: false
   type: [string, list]
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常在 Home Assistant 充当 KNX 总线的状态提供者时使用。在这种情况下，仅配置 `address`，而不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 sync_state:
-  description: Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid
-
-    - `true` equivalent to "expire 60" (default)
-
-    - `false` no GroupValueRead telegrams will be sent to the bus
-
-    - `every <minutes>` to update it regularly every \<minutes\>
-
-    - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\>
-
-    - `<minutes>` equivalent to "expire \<minutes\>"
-
-    - `init` to just initialize the state on startup
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 在 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
   required: false
   type: [boolean, string, integer]
   default: true
 ```
 
-
 </details>
 
-### 风扇 {#fan}
+### 风扇（Fan）
 
-The KNX fan integration is used to control KNX fans. Following control types are supported:
+KNX 风扇集成用于控制 KNX 风扇。支持以下控制类型：
 
-- Percentage controlled: Fans that set the percentage directly from 0-100%.
-- Step controlled: Fans which have a fixed amount of steps to set. The integration will convert percentage to step automatically. The `max_step` attribute is set to the number of steps of the fan, not counting the `off`-step. Example: A fan supports the steps 0 to 3. To use this fan the `max_step` attribute has to be set to `3`. The integration will convert the percentage `66 %` to the step `2` when sending data to KNX.
+- 百分比控制：直接设置 0-100% 百分比的风扇。
+- 步进控制：具有固定步数可设置的风扇。集成会自动将百分比转换为步数。`max_step` 属性设置为风扇的步数，不包括 `off` 步。例如：一个风扇支持 0 到 3 的步数。要使用此风扇，`max_step` 属性必须设置为 `3`。集成在向 KNX 发送数据时会将百分比 `66 %` 转换为步数 `2`。
 
-Fan entities can be created from the frontend in the KNX panel or via YAML.
+风扇实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX fan 实体</summary>
+<summary>通过 YAML 配置 KNX 风扇实体</summary>
 
-
-To use your KNX fan in your installation, add the following lines to your top-level [KNX Integration](/home-assistant/integrations/knx) configuration key in your "`configuration.yaml`":
+要在您的安装中使用 KNX 风扇，请将以下行添加到 `configuration.yaml` 中顶层的 [KNX 集成](/home-assistant/integrations/knx) 配置键：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1464,185 +1535,212 @@ knx:
 ```
 
 :::note
-At least one of `address` or `switch_address` must be provided. If you set only `address`, Home Assistant also uses this address to switch the fan on and off by sending 0 to turn the fan off.
-
+必须提供 `address` 或 `switch_address` 中的至少一个。如果仅设置 `address`，Home Assistant 也会使用此地址来开关风扇，发送 0 以关闭风扇。
 :::
-See also the [common entity configuration options](#common-entity-configuration-options).
+
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: KNX group address for setting the percentage or step of the fan. *DPT 5.001* or *DPT 5.010*
+  description: 用于设置风扇百分比或步数的 KNX 组地址。*DPT 5.001* 或 *DPT 5.010*
   required: false
   type: [string, list]
 state_address:
-  description: KNX group address for retrieving the percentage or step of the fan. *DPT 5.001* or *DPT 5.010*
+  description: 用于获取风扇百分比或步数的 KNX 组地址。*DPT 5.001* 或 *DPT 5.010*
   required: false
   type: [string, list]
 switch_address:
-  description: KNX group address for switching the fan on/off. *DPT 1*
+  description: 用于开关风扇的 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 switch_state_address:
-  description: KNX group address for retrieving the on/off state of the fan. *DPT 1*
+  description: 用于获取风扇开/关状态的 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 oscillation_address:
-  description: KNX group address for switching the fan oscillation on or off. *DPT 1*
+  description: 用于开关风扇摆动的 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 oscillation_state_address:
-  description: KNX group address for retrieving the state of the fan oscillation. *DPT 1*
+  description: 用于获取风扇摆动状态的 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 max_step:
-  description: The maximum amount of steps for a step-controlled fan. If set, the integration will convert percentages to steps automatically.
+  description: 步进控制风扇的最大步数。如果设置，集成会自动将百分比转换为步数。
   required: false
   type: integer
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 在 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
-
 
 </details>
 
-### 灯光 {#light}
+### 灯（Light）
 
-The KNX light integration is used as an interface to control KNX actuators for lighting applications such as:
+KNX 灯集成用作控制照明应用 KNX 执行器的接口，例如：
 
-- Switching actuators
-- Dimming actuators
-- LED controllers
-- DALI gateways
+- 开关执行器
+- 调光执行器
+- LED 控制器
+- DALI 网关
 
-Light entities can be created from the frontend in the KNX panel or via YAML.
+灯实体可以在前端的 KNX 面板中或通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX light 实体</summary>
+<summary>通过 YAML 配置 KNX 灯实体</summary>
 
-
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: KNX group address for switching the light on and off. *DPT 1.001*
+  description: 用于开关灯的 KNX 组地址。*DPT 1.001*
   required: true
   type: [string, list]
 state_address:
-  description: KNX group address for retrieving the switch state of the light. *DPT 1.001*
+  description: 用于获取灯开关状态的 KNX 组地址。*DPT 1.001*
   required: false
   type: [string, list]
 brightness_address:
-  description: KNX group address for setting the brightness of the light in percent (absolute dimming). *DPT 5.001*
+  description: 用于以百分比设置灯亮度的 KNX 组地址（绝对调光）。*DPT 5.001*
   required: false
   type: [string, list]
 brightness_state_address:
-  description: KNX group address for retrieving the brightness of the light in percent. *DPT 5.001*
+  description: 用于以百分比获取灯亮度的 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 color_address:
-  description: KNX group address for setting the RGB color of the light. *DPT 232.600*
+  description: 用于设置灯 RGB 颜色的 KNX 组地址。*DPT 232.600*
   required: false
   type: [string, list]
 color_state_address:
-  description: KNX group address for retrieving the RGB color of the light. *DPT 232.600*
+  description: 用于获取灯 RGB 颜色的 KNX 组地址。*DPT 232.600*
   required: false
   type: [string, list]
 rgbw_address:
-  description: KNX group address for setting the RGBW color of the light. *DPT 251.600*
+  description: 用于设置灯 RGBW 颜色的 KNX 组地址。*DPT 251.600*
   required: false
   type: [string, list]
 rgbw_state_address:
-  description: KNX group address for retrieving the RGBW color of the light. *DPT 251.600*
+  description: 用于获取灯 RGBW 颜色的 KNX 组地址。*DPT 251.600*
   required: false
   type: [string, list]
 hue_address:
-  description: KNX group address for setting the hue of the light color in degrees. *DPT 5.003*
+  description: 用于以度数设置灯颜色色调的 KNX 组地址。*DPT 5.003*
   required: false
   type: [string, list]
 hue_state_address:
-  description: KNX group address for retrieving the hue of the light color in degrees. *DPT 5.003*
+  description: 用于以度数获取灯颜色色调的 KNX 组地址。*DPT 5.003*
   required: false
   type: [string, list]
 saturation_address:
-  description: KNX group address for setting the saturation of the light color in percent. *DPT 5.001*
+  description: 用于以百分比设置灯颜色饱和度的 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 saturation_state_address:
-  description: KNX group address for retrieving the saturation of the light color in percent. *DPT 5.001*
+  description: 用于以百分比获取灯颜色饱和度的 KNX 组地址。*DPT 5.001*
   required: false
   type: [string, list]
 xyy_address:
-  description: KNX group address for setting the xyY color of the light. *DPT 242.600*
+  description: 用于设置灯 xyY 颜色的 KNX 组地址。*DPT 242.600*
   required: false
   type: [string, list]
 xyy_state_address:
-  description: KNX group address for retrieving the xyY color of the light. *DPT 242.600*
+  description: 用于获取灯 xyY 颜色的 KNX 组地址。*DPT 242.600*
   required: false
   type: [string, list]
 individual_colors:
-  description: Used when the actuator only supports individual group addresses for colors. When `individual_colors` is used the root `address` key may be omitted.
+  description: 当执行器仅支持各颜色的单独组地址时使用。使用 `individual_colors` 时可以省略根 `address` 键。
   required: false
   type: map
   keys:
     red:
-      description: Group addresses for the red component.
+      description: 红色分量的组地址。
       type: map
       required: true
       keys:
         address:
-          description: KNX group address to switch the red component. *DPT 1.001*
+          description: 用于开关红色分量的 KNX 组地址。*DPT 1.001*
           type: [string, list]
           required: false
         state_address:
-          description: KNX group address for the state of the red component. *DPT 1.001*
+          description: 红色分量状态的 KNX 组地址。*DPT 1.001*
           type: [string, list]
           required: false
         brightness_address:
-          description: KNX group address to set the brightness of the red component. *DPT 5.001*
+          description: 用于设置红色分量亮度的 KNX 组地址。*DPT 5.001*
           type: [string, list]
           required: true
         brightness_state_address:
-          description: KNX group address for the current brightness of the red component. *DPT 5.001*
+          description: 红色分量当前亮度的 KNX 组地址。*DPT 5.001*
           type: [string, list]
           required: false
     green:
-      description: Group addresses for the green component. Same keys available as for red component above.
+      description: 绿色分量的组地址。可用键与上面的红色分量相同。
       type: map
       required: true
     blue:
-      description: Group addresses for the blue component. Same keys available as for red component above.
+      description: 蓝色分量的组地址。可用键与上面的红色分量相同。
       type: map
       required: true
     white:
-      description: Group addresses for the white component. Same keys available as for red component above.
+      description: 白色分量的组地址。可用键与上面的红色分量相同。
       type: map
       required: false
 color_temperature_address:
-  description: KNX group address for setting the color temperature of the light. *DPT 5.001, 7.600 or 9 based on color_temperature_mode*
+  description: 用于设置灯色温的 KNX 组地址。*DPT 5.001、7.600 或 9，取决于 color_temperature_mode*
   required: false
   type: [string, list]
 color_temperature_state_address:
-  description: KNX group address for retrieving the color temperature of the light. *DPT 5.001, 7.600 or 9 based on color_temperature_mode*
+  description: 用于获取灯色温的 KNX 组地址。*DPT 5.001、7.600 或 9，取决于 color_temperature_mode*
   required: false
   type: [string, list]
 color_temperature_mode:
-  description: Color temperature group address data type. `absolute` for color temperature in Kelvin (2 byte unsigned integer). *color_temperature_address -> DPT 7.600*. `absolute_float` for color temperature represented in 2 byte float. *color_temperature_address -> DPT 9*. `relative` color temperature in percent cold white (0% warmest; 100% coldest). *color_temperature_address -> DPT 5.001*
+  description: |
+    色温组地址的数据类型：
+
+    - `absolute` 表示以开尔文为单位的色温（2 字节无符号整数）。*color_temperature_address -> DPT 7.600*。
+    - `absolute_float` 表示以 2 字节浮点数表示的色温。*color_temperature_address -> DPT 9*。
+    - `relative` 表示以冷白百分比表示的色温（0% 最暖；100% 最冷）。*color_temperature_address -> DPT 5.001*
   required: false
   type: string
   default: absolute
 min_kelvin:
-  description: Warmest possible color temperature in Kelvin. Used in combination with `color_temperature_address`.
+  description: 以开尔文为单位的最暖可能色温。与 `color_temperature_address` 结合使用。
   required: false
   type: integer
   default: 2700
 max_kelvin:
-  description: Coldest possible color temperature in Kelvin. Used in combination with `color_temperature_address`.
+  description: 以开尔文为单位的最冷可能色温。与 `color_temperature_address` 结合使用。
   required: false
   type: integer
   default: 6000
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 在 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+    - `false` 此平台不支持。如果不想从总线读取值，请不要配置状态地址。
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
 
-Many KNX devices can change their state internally without a message to the switch address on the KNX bus, e.g., if you configure a scene or a timer on a channel. The optional `state_address` can be used to inform Home Assistant about these state changes. If a KNX message is seen on the bus addressed to the given `state_address` (in most cases from the light actuator), it will overwrite the state of the object.
+许多 KNX 设备可以在内部改变其状态而无需向 KNX 总线上的开关地址发送消息，例如，如果您在某个通道上配置了场景或定时器。可选的 `state_address` 可用于将这些状态变化告知 Home Assistant。如果在总线上看到发送到给定 `state_address` 的 KNX 消息（在大多数情况下来自灯执行器），它将覆盖该对象的状态。
 
-For switching/light actuators that are only controlled by a single group address and don't have dedicated state group objects you can set `state_address` to the same value as `address` if it is readable from the bus.
+对于仅由单个组地址控制且没有专用状态组对象的开关/灯执行器，如果该地址可从总线读取，您可以将 `state_address` 设置为与 `address` 相同的值。
 
 #### YAML 配置示例
 
@@ -1730,12 +1828,15 @@ knx:
       state_address: "1/0/5"
 ```
 
-
 </details>
 
-### 通知 {#notify}
+### 通知（Notify）
+KNX 通知（notify）平台允许您以 DPT16 字符串的形式向 [KNX](https://www.knx.org/) 设备发送通知。
 
-The KNX notify platform allows you to send notifications to [KNX](https://www.knx.org/) devices as DPT16 strings.
+通知实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
+
+<details>
+<summary>通过 YAML 配置 KNX 通知实体</summary>
 
 ```yaml
 knx:
@@ -1744,21 +1845,23 @@ knx:
       address: "5/1/10"
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: KNX group address the notification will be sent to. *DPT 16*
+  description: 通知将发送到的 KNX 组地址。*DPT 16*
   required: true
   type: [string, list]
 type:
-  description: A DPT identifier representing a text value ("string" or "latin_1" - see [KNX Sensor](#sensor)) used to encode the notification.
+  description: 表示文本值的 DPT 标识符（"string" 或 "latin_1" - 参见 [KNX 传感器](#sensor)），用于对通知进行编码。
   required: false
   default: "latin_1"
   type: string
 ```
 
-#### 操作示例
+</details>
+
+#### 动作示例
 
 ```yaml
 action: notify.send_message
@@ -1767,21 +1870,16 @@ data:
   entity_id: notify.alarm
 ```
 
-### 数值 {#number}
+### 数字（Number）
 
-The KNX number platform allows to send generic numeric values to the KNX bus and update its state from received telegrams. It can optionally respond to read requests from the KNX bus.
+KNX 数字（number）平台允许您向 KNX 总线发送通用数值，并根据接收到的报文更新其状态。它还可以选择响应来自 KNX 总线的读取请求。
 
-:::note
-Number entities without a `state_address` will restore their last known state after Home Assistant was restarted.
+在 Home Assistant 重启后，数字实体会恢复其最后已知的状态。配置了 `state_address` 的数字会从 KNX 总线请求其当前状态。
 
-Numbers that have a `state_address` configured request their current state from the KNX bus.
-
-:::
-Number entities can be created from the frontend in the KNX panel or via YAML.
+数字实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX number 实体</summary>
-
+<summary>通过 YAML 配置 KNX 数字实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -1804,57 +1902,77 @@ knx:
       mode: slider
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: The group address to which new values will be sent.
+  description: 新值将发送到的组地址。
   required: true
   type: [string, list]
 state_address:
-  description: Group address for retrieving the state from the KNX bus.
+  description: 用于从 KNX 总线获取状态的组地址。
   required: false
   type: [string, list]
 type:
-  description: Any supported type of [KNX Sensor](#sensor) representing a numeric value (e.g., "percent" or "temperature").
+  description: 任何表示数值的受支持的 [KNX 传感器](#sensor)类型（例如 "percent" 或 "temperature"）。
   required: true
   type: [string, integer]
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常用于 Home Assistant 作为 KNX 总线的状态提供者的情况。在这种情况下，只配置 `address`，不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 min:
-  description: Minimum value that can be sent. Defaults to the `type` DPT minimum value.
+  description: 可发送的最小值。默认为 `type` 对应 DPT 的最小值。
   required: false
   type: float
 max:
-  description: Maximum value that can be sent. Defaults to the `type` DPT maximum value.
+  description: 可发送的最大值。默认为 `type` 对应 DPT 的最大值。
   required: false
   type: float
 step:
-  description: Step value. Defaults to the step size defined for the DPT in the KNX specifications.
+  description: 步进值。默认为 KNX 规范中为该 DPT 定义的步长。
   required: false
   type: float
 mode:
-  description: Specifies the mode used in the UI. `auto`, `box` or `slider` are valid.
+  description: 指定 UI 中使用的模式。有效值为 `auto`、`box` 或 `slider`。
   required: false
   type: string
   default: auto
+device_class:
+  description: 覆盖 DPT 的默认[设备类别](/home-assistant/integrations/number#device-class)，从而改变前端显示的设备状态和图标。
+  required: false
+  type: string
+unit_of_measurement:
+  description: 覆盖 DPT 的默认原生计量单位。该单位必须是[所选设备类别列出的单位](/home-assistant/integrations/number/#list-of-available-device-classes)之一。
+  required: false
+  type: string
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+    - 此平台不支持 `false`。如果不希望从总线读取值，请不要配置状态地址。
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
-
 
 </details>
 
-### 场景 {#scene}
+### 场景（Scene）
 
-The KNX scene platform allows you to activate KNX scenes and updates scene entities when the corresponding scene number is received on the KNX bus.
+KNX 场景平台允许您激活 KNX 场景，并在 KNX 总线上收到相应场景编号时更新场景实体。
 
-Scene entities can be created from the frontend in the KNX panel or via YAML.
+要将执行器的当前状态存储到 KNX 场景中，请使用 [`knx.save_scene` 动作](/home-assistant/actions/knx.save_scene/)。
+
+场景实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX scene 实体</summary>
-
+<summary>通过 YAML 配置 KNX 场景实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -1865,32 +1983,27 @@ knx:
       scene_number: 23
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: KNX group address for the scene. *DPT 17.001*
+  description: 场景的 KNX 组地址。*DPT 17.001 或 DPT 18.001*
   required: true
   type: [string, list]
 scene_number:
-  description: KNX scene number to be activated (range 1..64 ).
+  description: 要激活的 KNX 场景编号（范围 1..64）。
   required: true
   type: integer
 ```
 
-
 </details>
 
-### 选择项 {#select}
+### 选择（Select）
 
-The KNX select platform allows the user to define a list of values that can be selected via the frontend and can be used within conditions of automation. When a user selects a new item, the assigned generic raw payload is sent to the KNX bus. A received telegram updates the state of the select entity. It can optionally respond to read requests from the KNX bus.
+KNX 选择（select）平台允许用户定义一个可通过前端选择的值列表，并可在自动化的条件中使用。当用户选择新项目时，分配的通用原始负载会被发送到 KNX 总线。接收到的报文会更新选择实体的状态。它还可以选择响应来自 KNX 总线的读取请求。
 
-:::note
-Select entities without a `state_address` will restore their last known state after Home Assistant was restarted.
+在 Home Assistant 重启后，选择实体会恢复其最后已知的状态。配置了 `state_address` 的选择项会根据其状态更新器配置从 KNX 总线请求其当前状态。
 
-Selects that have a `state_address` configured request their current state from the KNX bus.
-
-:::
 ```yaml
 # Example configuration.yaml entry
 knx:
@@ -1922,73 +2035,65 @@ knx:
           payload: 4
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: The group address to which new values will be sent.
+  description: 新值将发送到的组地址。
   required: true
   type: [string, list]
 state_address:
-  description: Group address for retrieving the state from the KNX bus.
+  description: 用于从 KNX 总线获取状态的组地址。
   required: false
   type: [string, list]
 payload_length:
-  description: The length of the payload expected for the DPT. Use `0` for DPT 1, 2 or 3.
+  description: DPT 预期的负载长度。DPT 1、2 或 3 请使用 `0`。
   required: true
   type: integer
 options:
-  description: List of options to choose from. Each `option` and `payload` have to be unique.
+  description: 可供选择的选项列表。每个 `option` 和 `payload` 必须唯一。
   type: list
   required: true
   keys:
     option:
-      description: The name of the option used to trigger the assigned `payload`.
+      description: 用于触发所分配 `payload` 的选项名称。
       required: true
       type: string
     payload:
-      description: The raw payload assigned to the `option`.
+      description: 分配给 `option` 的原始负载。
       required: true
       type: integer
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常用于 Home Assistant 作为 KNX 总线的状态提供者的情况。在这种情况下，只配置 `address`，不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 sync_state:
-  description: Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid
-
-    - `true` equivalent to "expire 60" (default)
-
-    - `false` no GroupValueRead telegrams will be sent to the bus
-
-    - `every <minutes>` to update it regularly every \<minutes\>
-
-    - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\>
-
-    - `<minutes>` equivalent to "expire \<minutes\>"
-
-    - `init` to just initialize the state on startup
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
   required: false
   type: [boolean, string, integer]
   default: true
 ```
 
-### 传感器 {#sensor}
+### 传感器（Sensor）
 
-The KNX sensor platform allows you to monitor [KNX](https://www.knx.org/) sensors.
+KNX 传感器平台允许您监控 [KNX](https://www.knx.org/) 传感器。
 
 :::note
-Sensors are read-only entities. To write to the KNX bus, configure a [KNX Number entity](#number) or use the [`knx.send` action](#send).
-
-
+传感器是只读实体。要写入 KNX 总线，请配置 [KNX 数字实体](#number)或使用 [`knx.send` 动作](/home-assistant/actions/knx.send/)。
 :::
-Sensor entities can be created from the frontend in the KNX panel or via YAML.
+
+传感器实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX sensor 实体</summary>
-
+<summary>通过 YAML 配置 KNX 传感器实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -1999,7 +2104,7 @@ knx:
       type: percent
 ```
 
-In order to actively read the sensor data from the bus every 30 minutes you can add the following lines to your "`configuration.yaml`":
+要每 30 分钟主动从总线读取一次传感器数据，您可以在 `configuration.yaml` 中添加以下行：
 
 ```yaml
 # Example configuration.yaml entry
@@ -2011,46 +2116,44 @@ knx:
       sync_state: every 30
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 state_address:
-  description: KNX group address of the sensor.
+  description: 传感器的 KNX 组地址。
   required: true
   type: [string, list]
 type:
-  description: A type from the [value types table](/home-assistant/integrations/knx/#value-types) below must be defined. The DPT of the group address should match the expected KNX DPT to be parsed correctly.
+  description: 必须定义下方[值类型表](/home-assistant/integrations/knx/#value-types)中的一种类型。组地址的 DPT 应与预期的 KNX DPT 匹配，以便正确解析。
   required: true
   type: [string, integer]
 sync_state:
-  description: Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid
-
-    - `true` equivalent to "expire 60" (default)
-
-    - `false` no GroupValueRead telegrams will be sent to the bus
-
-    - `every <minutes>` to update it regularly every \<minutes\>
-
-    - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\>
-
-    - `<minutes>` equivalent to "expire \<minutes\>"
-
-    - `init` to just initialize the state on startup
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
   required: false
   type: [boolean, string, integer]
   default: true
 always_callback:
-  description: Defines if telegrams with equal payload as the previously received telegram should trigger a state update within Home Assistant.
+  description: 定义与先前收到的报文负载相同的报文是否应在 Home Assistant 中触发状态更新。
   required: false
   type: boolean
   default: false
 state_class:
-  description: Overrides the DPT's default [state_class](https://developers.home-assistant.io/docs/core/entity/sensor#available-state-classes).
+  description: 覆盖 DPT 的默认 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 device_class:
-  description: Overrides the DPT's default [class of the device](/home-assistant/integrations/sensor/), changing the device state and icon that is displayed on the frontend.
+  description: 覆盖 DPT 的默认[设备类别](/home-assistant/integrations/sensor#device-class)，从而改变前端显示的设备状态和图标。
+  required: false
+  type: string
+unit_of_measurement:
+  description: 覆盖 DPT 的默认原生计量单位。该单位必须是[所选设备类别列出的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 ```
@@ -2072,21 +2175,18 @@ knx:
       state_class: measurement
 ```
 
-
 </details>
 
-### 开关 {#switch}
+### 开关（Switch）
 
-The KNX switch platform is used as an interface to switching actuators.
+KNX 开关平台用作开关执行器的接口。
 
-Switch entities can be created from the frontend in the KNX panel or via YAML.
+开关实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
-Switch entities without a `state_address` will restore their last known state after Home Assistant was restarted.
-Switches that have a `state_address` configured request their current state from the KNX bus.
+在 Home Assistant 重启后，开关会恢复其最后已知的状态。配置了 `state_address` 的开关会根据其状态更新器配置从 KNX 总线请求其当前状态。在总线响应或状态恢复之前，如果不存在先前状态，则状态为未知。
 
 <details>
-<summary>通过 YAML 配置 KNX switch 实体</summary>
-
+<summary>通过 YAML 配置 KNX 开关实体</summary>
 
 ```yaml
 knx:
@@ -2095,53 +2195,59 @@ knx:
       address: "1/1/6"
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: KNX group address for switching the switch on/off. *DPT 1*
+  description: 用于打开/关闭开关的 KNX 组地址。*DPT 1*
   required: true
   type: [string, list]
 state_address:
-  description: Separate KNX group address for retrieving the switch state. *DPT 1*
+  description: 用于获取开关状态的独立 KNX 组地址。*DPT 1*
   required: false
   type: [string, list]
 invert:
-  description: Invert the telegrams payload before processing or sending.
+  description: 在处理或发送之前反转报文的负载。
   required: false
   type: boolean
   default: false
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常用于 Home Assistant 作为 KNX 总线的状态提供者的情况。在这种情况下，只配置 `address`，不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 device_class:
-  description: Sets the [class of the device](/home-assistant/integrations/switch/), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备类别](/home-assistant/integrations/switch/#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+    - 此平台不支持 `false`。如果不希望从总线读取值，请不要配置状态地址。
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
 
-The optional `state_address` can be used to inform Home Assistant about state changes not triggered by a telegram to the `address` e.g., if you configure a timer on a channel. If a KNX message is seen on the bus addressed to the given state address, this will overwrite the state of the switch object.
-
+可选的 `state_address` 可用于向 Home Assistant 通报并非由发送到 `address` 的报文触发的状态变化，例如，如果您在某个通道上配置了定时器。如果在总线上看到发送到给定状态地址的 KNX 消息，这将覆盖开关对象的状态。
 
 </details>
 
-### 文本 {#text}
+### 文本（Text）
 
-The KNX text platform allows to send text values to the KNX bus and update its state from received telegrams. It can optionally respond to read requests from the KNX bus.
+KNX 文本平台允许您向 KNX 总线发送文本值，并根据接收到的报文更新其状态。它还可以选择响应来自 KNX 总线的读取请求。
 
-:::note
-Text entities without a `state_address` will restore their last known state after Home Assistant was restarted.
+在 Home Assistant 重启后，文本实体会恢复其最后已知的状态。配置了 `state_address` 的文本会从 KNX 总线请求其当前状态。
 
-Texts that have a `state_address` configured request their current state from the KNX bus.
-
-:::
-Text entities can be created from the frontend in the KNX panel or via YAML.
+文本实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX text 实体</summary>
-
+<summary>通过 YAML 配置 KNX 文本实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -2158,56 +2264,61 @@ knx:
       respond_to_read: true
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: The group address to which new values will be sent.
+  description: 新值将发送到的组地址。
   required: true
   type: [string, list]
 state_address:
-  description: Group address for retrieving the state from the KNX bus.
+  description: 用于从 KNX 总线获取状态的组地址。
   required: false
   type: [string, list]
 type:
-  description: Either `latin_1` for DPT 16.001 or `string` for DPT 16.000 (ASCII).
+  description: DPT 16.001 使用 `latin_1`，DPT 16.000（ASCII）使用 `string`。
   required: false
   type: [string, integer]
   default: latin_1
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常用于 Home Assistant 作为 KNX 总线的状态提供者的情况。在这种情况下，只配置 `address`，不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 mode:
-  description: Specifies the mode used in the UI. `text` or `password` are valid.
+  description: 指定 UI 中使用的模式。有效值为 `text` 或 `password`。
   required: false
   type: string
   default: text
+sync_state:
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `every <minutes>` 每 \<minutes\> 定期更新
+    - `expire <minutes>` 当 \<minutes\> 内未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
+    - 此平台不支持 `false`。如果不希望从总线读取值，请不要配置状态地址。
+  required: false
+  type: [boolean, string, integer]
+  default: true
 ```
-
 
 </details>
 
-### 时间 {#time}
+### 时间（Time）
+KNX 时间平台允许您向 KNX 总线发送时间值，并根据接收到的报文更新其状态。它还可以选择响应来自 KNX 总线的读取请求。
 
-The KNX time platform allows to send time values to the KNX bus and update its state from received telegrams. It can optionally respond to read requests from the KNX bus.
+时间实体在 Home Assistant 重启后会恢复其最后已知的状态。配置了 `state_address` 的时间实体会根据其状态更新器配置从 KNX 总线请求其当前状态。
 
 :::note
-Time entities without a `state_address` will restore their last known state after Home Assistant was restarted.
-
-Times that have a `state_address` configured request their current state from the KNX bus.
-
+时间报文中的 `day` 字段将始终设置为 0（`no day`）。
 :::
-:::note
-The `day` field of the time telegram will always be set to 0 (`no day`).
 
-:::
-Time entities can be created from the frontend in the KNX panel or via YAML.
+时间实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
 <details>
-<summary>通过 YAML 配置 KNX time 实体</summary>
-
+<summary>通过 YAML 配置 KNX 时间实体</summary>
 
 ```yaml
 # Example configuration.yaml entry
@@ -2218,50 +2329,48 @@ knx:
       state_address: "0/0/2"
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address:
-  description: The group address to which new values will be sent. *DPT 10.001*
+  description: 新值将发送到的组地址。*DPT 10.001*
   required: true
   type: [string, list]
 state_address:
-  description: Group address for retrieving the state from the KNX bus. *DPT 10.001*
+  description: 用于从 KNX 总线获取状态的组地址。*DPT 10.001*
   required: false
   type: [string, list]
 respond_to_read:
-  description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+  description: 如果为 `true`，实体将响应在配置的 `address` 上收到的 GroupValueRead 报文，向同一 `address` 发送 GroupValueResponse。这通常在 Home Assistant 作为 KNX 总线的状态提供者时使用。在这种情况下，只配置 `address`，而不设置 `state_address`。对被动地址或状态地址的读取请求不会触发响应。
   required: false
   type: boolean
   default: false
 sync_state:
-  description: Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid
-
-    - `true` equivalent to "expire 60" (default)
-
-    - `false` no GroupValueRead telegrams will be sent to the bus
-
-    - `every <minutes>` to update it regularly every \<minutes\>
-
-    - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\>
-
-    - `<minutes>` equivalent to "expire \<minutes\>"
-
-    - `init` to just initialize the state on startup
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每隔 \<minutes\> 定期更新
+    - `expire <minutes>` 当超过 \<minutes\> 未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
   required: false
   type: [boolean, string, integer]
   default: true
 ```
 
-
 </details>
 
-### 天气 {#weather}
+### 天气
 
-The KNX weather platform is used as an interface to KNX weather stations.
+KNX 天气平台用作 KNX 气象站的接口。
 
-To use your KNX weather station in your installation, add the following lines to your top-level [KNX Integration](/home-assistant/integrations/knx) configuration key in your "`configuration.yaml`":
+天气实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
+
+<details>
+<summary>通过 YAML 配置 KNX 天气实体</summary>
+
+要在您的安装中使用 KNX 气象站，请将以下行添加到 `configuration.yaml` 中的顶层 [KNX 集成](/home-assistant/integrations/knx) 配置键中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -2283,84 +2392,80 @@ knx:
       sync_state: true
 ```
 
-See also the [common entity configuration options](#common-entity-configuration-options).
+另请参阅[通用实体配置选项](#common-entity-configuration-options)。
 
 ```yaml
 address_temperature:
-  description: KNX group address for reading current outside temperature from KNX bus. *DPT 9.001*
+  description: 用于从 KNX 总线读取当前室外温度的 KNX 组地址。*DPT 9.001*
   required: true
   type: [string, list]
 address_brightness_south:
-  description: KNX group address for reading current brightness to south coordinate from KNX bus. *DPT 9.004*
+  description: 用于从 KNX 总线读取朝南方向当前亮度的 KNX 组地址。*DPT 9.004*
   required: false
   type: [string, list]
 address_brightness_west:
-  description: KNX group address for reading current brightness to west coordinate from KNX bus. *DPT 9.004*
+  description: 用于从 KNX 总线读取朝西方向当前亮度的 KNX 组地址。*DPT 9.004*
   required: false
   type: [string, list]
 address_brightness_east:
-  description: KNX group address for reading current brightness to east coordinate from KNX bus. *DPT 9.004*
+  description: 用于从 KNX 总线读取朝东方向当前亮度的 KNX 组地址。*DPT 9.004*
   required: false
   type: [string, list]
 address_brightness_north:
-  description: KNX group address for reading current brightness to north coordinate from KNX bus. *DPT 9.004*
+  description: 用于从 KNX 总线读取朝北方向当前亮度的 KNX 组地址。*DPT 9.004*
   required: false
   type: [string, list]
 address_wind_bearing:
-  description: KNX group address for reading current wind bearing from KNX bus. *DPT 5.003*
+  description: 用于从 KNX 总线读取当前风向的 KNX 组地址。*DPT 5.003*
   required: false
   type: [string, list]
 address_wind_speed:
-  description: KNX group address for reading current wind speed from KNX bus. *DPT 9.005*
+  description: 用于从 KNX 总线读取当前风速的 KNX 组地址。*DPT 9.005*
   required: false
   type: [string, list]
 address_rain_alarm:
-  description: KNX group address for reading if rain alarm is on/off.
+  description: 用于从 KNX 总线读取下雨报警开/关状态的 KNX 组地址。
   required: false
   type: [string, list]
 address_frost_alarm:
-  description: KNX group address for reading if frost alarm is on/off.
+  description: 用于从 KNX 总线读取结霜报警开/关状态的 KNX 组地址。
   required: false
   type: [string, list]
 address_wind_alarm:
-  description: KNX group address for reading if wind alarm is on/off.
+  description: 用于从 KNX 总线读取大风报警开/关状态的 KNX 组地址。
   required: false
   type: [string, list]
 address_day_night:
-  description: KNX group address for reading if it's day/night.
+  description: 用于从 KNX 总线读取白天/夜晚状态的 KNX 组地址。
   required: false
   type: [string, list]
 address_air_pressure:
-  description: KNX address reading current air pressure. *DPT 9.006 or 14.058*
+  description: 用于读取当前气压的 KNX 地址。*DPT 9.006 或 14.058*
   required: false
   type: [string, list]
 address_humidity:
-  description: KNX address for reading current humidity. *DPT 9.007*
+  description: 用于读取当前湿度的 KNX 地址。*DPT 9.007*
   required: false
   type: [string, list]
 sync_state:
-  description: Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid
-
-    - `true` equivalent to "expire 60" (default)
-
-    - `false` no GroupValueRead telegrams will be sent to the bus
-
-    - `every <minutes>` to update it regularly every \<minutes\>
-
-    - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\>
-
-    - `<minutes>` equivalent to "expire \<minutes\>"
-
-    - `init` to just initialize the state on startup
-
+  description: >
+    主动从总线读取值。最大时间间隔（`<minutes>`）为 1440。以下值有效：
+    - `true` 等同于 "expire 60"（默认）
+    - `false` 不会向总线发送 GroupValueRead 报文
+    - `every <minutes>` 每隔 \<minutes\> 定期更新
+    - `expire <minutes>` 当超过 \<minutes\> 未收到报文时从 KNX 总线读取状态
+    - `<minutes>` 等同于 "expire \<minutes\>"
+    - `init` 仅在启动时初始化状态
   required: false
   type: [boolean, string, integer]
   default: true
 ```
 
-## 数值类型 {#value-types}
+</details>
 
-The following table lists the supported numeric Data Point Types (DPT). You can use either the `type` field or the DPT number as a string in your YAML configuration to specify the data type for your entities.
+## 数值类型
+
+下表列出了支持的数值数据点类型（DPT）。您可以在 YAML 配置中使用 `type` 字段或以字符串形式使用 DPT 编号来指定实体的数据类型。
 
 | KNX DPT | type                          | size in byte |           range            | unit           |
 | ------: | ----------------------------- | -----------: | :------------------------: | -------------- |
@@ -2532,19 +2637,22 @@ The following table lists the supported numeric Data Point Types (DPT). You can 
 |  29.010 | active_energy_8byte           |            8 |    ±9223372036854775807    | Wh             |
 |  29.011 | apparant_energy_8byte         |            8 |    ±9223372036854775807    | VAh            |
 |  29.012 | reactive_energy_8byte         |            8 |    ±9223372036854775807    | VARh           |
-
 ## 已知限制
 
-- The integration aims to be compatible with a wide variety of KNX devices from different manufacturers and eras. However, there are some devices that use non-standard <abbr title="data point type">DPT</abbr> or use telegrams in a proprietary way. In these cases, you might not be able to configure entities directly through this integration. However, you may still use [Template entities](/home-assistant/integrations/template/) with the [KNX telegram trigger](#telegram-trigger) to work around this.
+- 该集成旨在兼容来自不同制造商和不同年代的多种 KNX 设备。然而，有些设备使用非标准的 <abbr title="data point type">DPT</abbr>（数据点类型），或以专有方式使用报文。在这些情况下，您可能无法直接通过该集成配置 实体。不过，您仍然可以使用 [Template 实体](/home-assistant/integrations/template/) 配合 [KNX 报文触发器](#telegram-trigger) 来解决此问题。
 
-- USB bus interfaces are not directly supported by the underlying [`xknx` library](https://github.com/XKNX/xknx). However, you could try to run a software KNX router such as `Calimero` or `knxd` alongside Home Assistant to serve as a USB to IP bridge. For best reliability, using a certified KNX IP interface or router is recommended.
+- [面向 AI 对话代理的 KNX 工具](#knx-tools-for-ai-conversation-agents) 每次调用最多返回 1000 条记录。代理可以分页浏览其余内容，但需要在单个回答中获取整个项目或完整报文历史的问题可能无法得到完整回答。
+
+- KNX 工具处理的是原始 KNX 数据：组地址、个体地址和 <abbr title="data point types">DPT</abbr>（数据点类型）。它们并不知道您根据这些组地址创建的 Home Assistant 实体。要让代理也能控制这些实体，请在选择 **KNX** 的同时保持选中 **Device control**。
+
+- 底层的 [`xknx` 库](https://github.com/XKNX/xknx) 不直接支持 USB 总线接口。不过，您可以尝试在 Home Assistant 旁边运行一个软件 KNX 路由器（如 `Calimero` 或 `knxd`），作为 USB 到 IP 的桥接。为了获得最佳可靠性，建议使用经过认证的 KNX IP 接口或路由器。
 
 ## 故障排除 / 常见问题
 
 ### KNX 集成的日志
 
-The [`xknx` library](https://github.com/XKNX/xknx) is used for KNX communication. It provides various logging handlers for monitoring and debug purposes.
-Add the following lines to your Home Assistant "`configuration.yaml`" to activate them:
+KNX 通信使用 [`xknx` 库](https://github.com/XKNX/xknx)。它提供了多种日志处理器，用于监控和调试目的。
+在您的 Home Assistant `configuration.yaml` 中添加以下几行以启用它们：
 
 ```yaml
 logger:
@@ -2565,69 +2673,77 @@ logger:
     xknx.state_updater: warning  # provides information about the state updater
 ```
 
-You can use the `logger.set_level` action to change the log level of a handler on a running instance.
-[![Open **Settings** > **Developer tools** > **Actions** in your Home Assistant instance.](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=logger.set_level)
+您可以使用 `logger.set_level` 动作在运行中的实例上更改某个处理器的日志级别。
+[![Open **Settings** > **Developer tools** > **Actions** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_perform_action.svg)](https://my.home-assistant.io/redirect/tools_perform_action/)
 
 ### 组地址无法读取
 
-Every `*_state_address` is read on startup sequentially if not configured differently. If you see the following errors in your log, a group address could not be read by a GroupValueRead request from Home Assistant in time.
+每个 `*_state_address` 在启动时会按顺序读取，除非配置了其他方式。如果您在日志中看到以下错误，说明某个组地址未能在 Home Assistant 发出的 GroupValueRead 请求的时限内被读取。
 
 ```log
 > Could not sync group address '1/2/3' (Entity name - Feature)
 > Error: KNX bus did not respond in time (2.0 secs) to GroupValueRead request for: '1/2/3'
 ```
 
-#### ETS 中没有为该组地址（GA）分配启用读取标志的组对象（GO） {#no-group-object-go-assigned-to-the-group-address-ga-has-the-read-flag-set-in-ets}
+#### ETS 中没有分配给该组地址（GA）的组对象（GO）设置了读取标志（Read-Flag）
 
-- Enable the read flag for *one* GO assigned to the GA. Use the one most likely to hold the current state (e.g., for a light entity's `brightness_state_address` the according GO of the dimming actuator).
+- 为分配给该 GA 的*一个* GO 启用读取标志。选择最可能保存当前状态的那个（例如，对于灯实体的 `brightness_state_address`，选择调光执行器对应的 GO）。
 
-#### 响应报文未通过安装中的线路耦合器、路由器或其他过滤器 {#response-telegrams-are-not-passing-a-line-coupler-router-or-other-filter-in-the-installation}
+#### 响应报文未经过安装中的线路耦合器、路由器或其他过滤器
 
-- Assign the group addresses used by Home Assistant to the used interface in ETS if your interface application supports that. ETS will generate filter tables that are applied to your line couplers after updating their application.
-- If your interface application doesn't support that, use a dummy device in ETS for Home Assistant. These can be found in the ETS online catalog. Assign it to the line your interface connects Home Assistant to and link its group objects to the group addresses you are using in Home Assistant.
+- 如果您的接口应用程序支持，请在 ETS 中将 Home Assistant 使用的组地址分配给所使用的接口。ETS 会生成过滤表，在更新线路耦合器的应用程序后应用到它们。
+- 如果您的接口应用程序不支持该功能，请在 ETS 中为 Home Assistant 使用一个虚拟设备。这些设备可以在 ETS 在线目录中找到。将其分配到您的接口连接 Home Assistant 的线路上，并将其组对象链接到您在 Home Assistant 中使用的组地址。
 
-#### 系统无响应 {#unresponsive-system}
+### 系统无响应
 
-- The timeout for logging the errors (2 seconds) is started when the GroupValueRead request is scheduled to be sent. On systems experiencing high loads sending can be delayed (e.g., Raspberry Pi running lots of integrations at startup).
-Incoming response telegrams are always processed, so no information gets lost.
+- 记录错误的超时时间（2 秒）是在 GroupValueRead 请求计划发送时启动的。在高负载的系统上，发送可能会延迟（例如，Raspberry Pi 在启动时运行大量集成）。
+传入的响应报文始终会被处理，因此不会丢失任何信息。
 
 ### 重复的实体
 
-If you find following error in your log you seem to have a duplicated entity in your configuration.
+如果您在日志中发现以下错误，说明您的配置中似乎存在重复的实体。
 
 ```log
 Platform knx does not generate unique IDs. ID 1/2/3 already exists - ignoring platform.name
 ```
 
-The `unique_id` for KNX entities is generated based on required configuration values.
+KNX 实体的 `unique_id` 是根据必需的配置值生成的。
 
-- binary_sensor: `state_address`
-- climate: `temperature_address` `target_temperature_state_address` `target_temperature_address` `setpoint_shift_address`
-- cover: `move_long_address` `position_address`
-- fan: `address`
-- light: `address` or all combined `brightness_address` if only `individual_colors` is used
-- notify: `address`
-- scene: `address` and `scene_number`
-- sensor: `state_address`
-- switch: `address`
-- weather: `address_temperature`
+- binary_sensor：`state_address`
+- climate：`temperature_address` `target_temperature_state_address` `target_temperature_address` `setpoint_shift_address`
+- cover：`move_long_address` `position_address`
+- fan：`address`
+- light：`address`，或当仅使用 `individual_colors` 时所有 `brightness_address` 的组合
+- notify：`address`
+- scene：`address` 和 `scene_number`
+- sensor：`state_address`
+- switch：`address`
+- weather：`address_temperature`
 
-There can not be multiple entities on the same platform sharing these exact group addresses, even if they differ in other configuration.
+同一平台上不能有多个实体共享这些完全相同的组地址，即使它们在其他配置上有所不同。
 
-## 删除集成
+## 移除集成
 
-This integration can be removed by following these steps:
+可以通过以下步骤移除该集成：
 
-### 从 Home Assistant 中移除集成实例 {#to-remove-an-integration-instance-from-home-assistant}
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-In addition, remove `knx:` from your "`configuration.yaml`".
+此外，请从您的 `configuration.yaml` 中移除 `knx:`。
 
 :::warning
-Removing the integration will delete an uploaded keyring file, ETS project information, telegram history, and all entity configuration done via the UI panel.
-
-
+移除集成将删除已上传的钥匙串文件、ETS 项目信息、报文历史记录，以及通过 UI 面板完成的所有实体配置。
 :::

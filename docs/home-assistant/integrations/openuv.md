@@ -1,93 +1,109 @@
 ---
 title: OpenUV
-description: 'OpenUV 集成会显示来自 openuv.io(https://www.openuv.io/) 的紫外线和臭氧数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Health
-  - Sensor
 ha_release: 0.76
+ha_domain: openuv
+ha_integration_type: service
+ha_category:
+  - Weather & alerts
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@bachya'
-ha_domain: openuv
+  - @bachya
 ha_platforms:
   - binary_sensor
   - diagnostics
   - sensor
-ha_integration_type: service
+description: 如何在 Home Assistant 中集成 OpenUV 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # OpenUV
 
-**OpenUV** 集成会显示来自 [openuv.io](https://www.openuv.io/) 的紫外线和臭氧数据。
+**OpenUV** 集成 集成显示来自 [openuv.io](https://www.openuv.io/) 的紫外线（UV）和臭氧数据。
 
 :::warning
-本文档中的指导信息仅为估算值，旨在帮助您做出更明智的判断。它们不应替代经过专业训练的医疗人员提供的分析、建议或诊断。
-
+本文档中的指南仅为估算值，旨在帮助做出明智的决策。它们不能替代受过专业训练的医疗人员的分析、建议或诊断。
 :::
+
 ## 生成 API 密钥
 
 要生成 API 密钥，请登录 [OpenUV 网站](https://www.openuv.io/)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 OpenUV service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=openuv)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=openuv) 按钮。
+
+- 搜索 **OpenUV** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 传感器
 
-| Name                           | Type          | Value                                                                                                                       |
+| 名称                           | 类型          | 值                                                                                                                       |
 | ------------------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Current Ozone Level            | Sensor        | ozone level in du (Dobson Units)                                                                                            |
-| Current UV Index               | Sensor        | UV Index (numerical value)                                                                                                  |
-| Current UV Level               | Sensor        | UV Level (as literal)                                                                                                       |
-| Max UV Index                   | Sensor        | max UV Index for the day (at solar noon)                                                                                    |
-| Protection window              | Binary sensor | whether sunblock protection should be used                                                                                  |
-| Skin Type 1 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 1](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 2 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 2](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 3 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 3](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 4 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 4](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 5 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 5](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 6 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 6](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
+| 当前臭氧水平            | 传感器        | 臭氧水平（单位：du，多布森单位）                                                                                            |
+| 当前紫外线指数               | 传感器        | 紫外线指数（数值）                                                                                                  |
+| 当前紫外线水平               | 传感器        | 紫外线水平（文字形式）                                                                                                       |
+| 最大紫外线指数                   | 传感器        | 当天最大紫外线指数（太阳正午时）                                                                                    |
+| 防护窗口              | 二元传感器 | 是否应使用防晒保护                                                                                  |
+| 皮肤类型 1 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 1](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 2 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 2](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 3 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 3](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 4 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 4](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 5 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 5](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 6 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 6](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
 
 ## 更新数据
 
 :::important
-OpenUV _不会_自动更新其实体的数据！您必须通过 `homeassistant.update_entity` 动作手动更新数据。
-
+OpenUV _不会_ 自动更新其实体的数据！用户必须通过 `homeassistant.update_entity` 动作手动更新数据。
 :::
-自 2019 年 2 月 1 日起，“Limited” 方案（也是新用户默认获得的方案）每天最多只能发起 50 次 API 请求。由于不同 API 套餐和不同地理位置的需求并不相同，OpenUV 集成在首次加载后不会自动查询 API 以获取新数据。若要请求新数据，应使用 `homeassistant.update_entity` 动作。
 
-请注意，对于 UV 和臭氧数据，只要选择以下任意一个实体：
+自 2019 年 2 月 1 日起，“Limited” 套餐（新用户默认获得的套餐）每天限制 50 次 API 请求。由于不同的 API 套餐和位置会有不同的需求，OpenUV 集成在初次加载后不会自动查询 API 获取新数据。要请求新数据，应使用 `homeassistant.update_entity` 动作。
 
-- Current Ozone Level
-- Current UV Index
-- Current UV Level
-- Max UV Index
-- Skin Type 1 Safe Exposure Time
-- Skin Type 2 Safe Exposure Time
-- Skin Type 3 Safe Exposure Time
-- Skin Type 4 Safe Exposure Time
-- Skin Type 5 Safe Exposure Time
-- Skin Type 6 Safe Exposure Time
+请注意，对于紫外线和臭氧数据，选择以下任意一项：
 
-……作为 `homeassistant.update_entity` 动作的目标，就会更新这些实体中 _全部_ 的数据。
+- 当前臭氧水平
+- 当前紫外线指数
+- 当前紫外线水平
+- 最大紫外线指数
+- 皮肤类型 1 安全暴露时间
+- 皮肤类型 2 安全暴露时间
+- 皮肤类型 3 安全暴露时间
+- 皮肤类型 4 安全暴露时间
+- 皮肤类型 5 安全暴露时间
+- 皮肤类型 6 安全暴露时间
 
-为避免浪费 API 调用次数，所有引用 OpenUV 实体的 `homeassistant.update_entity` 调用都被限制为至少间隔 15 分钟。
+...作为 `homeassistant.update_entity` 动作的目标，将会更新 _所有_ 这些实体的数据。
 
-### 防护时段
+为防止可能的 API 调用浪费，所有引用 OpenUV 实体的 `homeassistant.update_entity` 调用都被限速，两次调用之间至少间隔 15 分钟。
 
-当应当使用防晒保护时，Protection Window 二进制传感器会变为 `on`。
+### 防护窗口
 
-默认情况下，只要 UV 指数高于 3.5，就会进入该状态。您可以在 UI 中通过配置条目选项来调整此行为，相关参数有两个：
+当应使用防晒保护时，防护窗口二元传感器将处于 `on` 状态。
 
-- `Starting UV index for the protection window`：当 UV 指数超过该值时，表示应启用防护。
-- `Ending UV index for the protection window`：当 UV 指数低于该值时，表示不再需要防护。
+默认情况下，只要紫外线指数高于 3.5 就会出现这种情况。此行为可以通过 UI 中的配置条目选项进行配置。提供了两个参数：
 
-## 更新数据示例
+- `Starting UV index for the protection window`：当超过该紫外线指数时，表示应采取防护措施
+- `Ending UV index for the protection window`：当超过该紫外线指数时，表示不再需要防护措施
 
-当太阳高度至少高于地平线 10 度时，每 20 分钟更新一次 UV 指数数据：
+## 更新数据的示例
 
+在太阳位于地平线上方至少 10 度时，每 20 分钟更新一次紫外线指数数据：
 
 ```yaml
 automation:
@@ -106,8 +122,7 @@ automation:
           entity_id: sensor.LATITUDE_LONGITUDE_current_uv_index
 ```
 
-
-每天中午 12:00 更新一次防护时段：
+每天 12:00 更新一次防护窗口：
 
 ```yaml
 automation:
@@ -121,57 +136,18 @@ automation:
           entity_id: binary_sensor.LATITUDE_LONGITUDE_protection_window
 ```
 
-如果您所在地区的白昼时长变化较大，并希望更合理地安排 API 调用次数，就需要知道一年中白昼最长那一天的总日照时数。例如，如果最长日照为 17 小时，那么您可以大约每 45 分钟调用 2 次，而不会触及每天 50 次的 API 限额：
+如需一个将更新限制在白天时段的可复用计划，请使用以下蓝图。它支持 15、30、45 或 60 分钟的刷新间隔，并允许在日落后不久进行最后一次刷新。
 
-
-```yaml
-automation:
-  - alias: "Update OpenUV"
-    triggers:
-      # Time pattern of /45 will not work as expected, as it will sometimes be true
-      # twice per hour (on the whole hour and on the whole hour + 45 minutes); use a
-      # more frequent time pattern and a condition to get the intended behavior:
-      - trigger: time_pattern
-        minutes: "/15"
-    conditions:
-      - condition: sun
-        after: sunrise
-        before: sunset
-        # The last call will most likely fall before the sunset, leaving the UV index at
-        # something other than 0 for the remainder of the night; to fix this, we allow
-        # one more action after the sun has set:
-        before_offset: "+00:45:00"
-      - condition: template
-        # We check if the last trigger has been 40 minutes or more ago so we don't run
-        # into timing issues; by checking for 40 minutes or greater, we ensure this is
-        # only true at the 45 minute mark:
-        value_template: >- 
-          {{
-            state_attr('automation.update_openuv', 'last_triggered') == None
-            or (
-              now() - state_attr('automation.update_openuv', 'last_triggered')
-            ) >= timedelta(hours = 0, minutes = 40)
-          }}
-    actions:
-      - action: homeassistant.update_entity
-        target:
-          entity_id:
-            # Update both UV and protection window data:
-            - binary_sensor.LATITUDE_LONGITUDE_protection_window
-            - sensor.LATITUDE_LONGITUDE_current_uv_index
-```
-
-
-## API 密钥过期与重新验证
+## API 密钥过期与重新认证
 
 在 OpenUV 中，`HTTP 403` 响应表示以下两种情况之一：
 
-1. API 密钥无效。
-2. API 密钥已达到每日或每月调用上限。
+1. 无效的 API 密钥
+2. API 密钥已达到每日/每月限额
 
-遗憾的是，集成无法根据 OpenUV 提供的 API 数据区分具体属于哪一种情况。因此会采用以下处理策略：
+遗憾的是，集成无法从 OpenUV 提供的 API 数据中判断具体是哪种情况。因此，采用以下策略：
 
-1. 任何 `HTTP 403` 响应都会创建一条持久通知，提示您重新验证 OpenUV 集成。
-2. 如果只是 API 调用次数超限，那么一旦 `homeassistant.update_entity` 服务调用再次成功，已有的重新验证通知就会自动移除。
+1. 任何 `HTTP 403` 响应都会创建一条持久通知，要求您重新认证 OpenUV 集成。
+2. 如果是超出 API 调用限额的情况，一旦 `homeassistant.update_entity` 动作再次成功，现有的重新认证通知将自动被移除。
 
-如果您收到重新验证通知，并且确定只是密钥达到了每日调用上限，那么可以放心忽略该通知。
+如果您收到重新认证通知，并且确定您的密钥只是达到了每日调用限额，则可以放心地忽略它。

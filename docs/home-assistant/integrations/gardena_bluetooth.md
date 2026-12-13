@@ -1,75 +1,114 @@
 ---
 title: Gardena Bluetooth
-description: 'Gardena Bluetooth 集成可让用户将 Gardena 蓝牙设备接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Number
-  - Sensor
-  - Switch
-ha_release: '2023.8'
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@elupus'
+ha_release: 2023.8
 ha_domain: gardena_bluetooth
+ha_integration_type: device
+ha_category:
+  - Garden & plants
+ha_iot_class: Local Polling
 ha_config_flow: true
+ha_codeowners:
+  - @elupus
 ha_platforms:
   - binary_sensor
   - button
+  - image
   - number
+  - select
   - sensor
   - switch
+  - text
   - valve
-ha_integration_type: device
+description: 有关如何在 Home Assistant 中集成 Gardena Bluetooth 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Gardena Bluetooth
 
-**Gardena Bluetooth** 集成可让用户将 Gardena 蓝牙设备接入 Home Assistant。
+**Gardena Bluetooth** 集成 集成允许用户将其 Gardena Bluetooth 设备集成到 Home Assistant 中。
 
-有关支持信息，请参阅各设备章节：[water control](#water-control)、[irrigation valves](#irrigation-valves)、[lawn mowers](#lawn-mowers)、[garden pumps](#garden-pumps)
+请参阅设备章节了解支持信息：[水控](#water-control)、[灌溉阀](#irrigation-valves)、[割草机](#lawn-mowers)、[花园水泵](#gard-pumps)、[压力罐装置](#pressure-tank-units)、[Aqua Contours](#aqua-contours)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Gardena Bluetooth device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Water control
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=gardena_bluetooth)
 
-- Water Control Bluetooth ([01889-20](https://www.gardena.com/int/products/watering/water-controls/water-control-bluetooth/970481101.html))
-- Soil Moisture Sensors ([1867-20](https://www.gardena.com/int/products/watering/water-controls/soil-moisture-sensor/967926801.html))
+<details>
+<summary>手动配置步骤</summary>
 
-设备配对前可能需要先执行[恢复出厂设置](#factory-reset)，之后才能建立连接。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=gardena_bluetooth) 按钮。
+
+- 搜索 **Gardena Bluetooth** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 配对
+
+Gardena 设备会记住之前配对过的蓝牙适配器，最多可记住 10 个，并且只允许来自这些适配器的连接。如果您更换了适配器，或使用多个蓝牙代理（proxy），则必须先将设备与该代理或适配器配对，设备才会连接。否则，设备会静默忽略连接尝试。在 Home Assistant 中，这通常表现为超时错误。
+
+如果遇到连接问题，请将设备重新置于配对模式，以便其学习新的代理或蓝牙适配器。对于某些设备（例如水控），需要先进行恢复出厂设置。
+
+## 水控
+
+- Water Control Bluetooth（[01889-20](https://www.gardena.com/int/products/watering/water-controls/water-control-bluetooth/970481101.html)）
+- 土壤湿度传感器（[1867-20](https://www.gardena.com/int/products/watering/water-controls/soil-moisture-sensor/967926801.html)）
+
+设备配对前可能需要先[恢复出厂设置](#factory-reset)，否则不允许连接。
 
 ### 限制
 
-- 不支持控制离线计划设置。
-- 使用官方 Android 应用有时会导致设备无法访问，直到执行[恢复出厂设置](#factory-reset)或在 Android 设备上禁用蓝牙为止。
+- 不支持离线计划设置的控制。
+- 使用官方 Android 应用有时会锁定对设备的访问，直到执行[恢复出厂设置](#factory-reset)或在 Android 设备上禁用蓝牙。
 
 ### 恢复出厂设置
 
 1. 取出电池。
-2. 按住 `Man.` 按钮并重新装入电池。
-3. 持续按住按钮约 10 秒。
+2. 按住 Man. 按钮并重新装入电池。
+3. 按住按钮约 10 秒钟。
 
-## Irrigation valves
+## 灌溉阀
 
-- Irrigation Valve 9 V Bluetooth ([1285-20](https://www.gardena.com/int/products/watering/sprinklersystem/irrigation-valve-9-v-bluetooth/970480401/))
-
-### 限制
-
-- 灌溉阀目前尚未经过测试，但预计可以工作。
-- Irrigation Valve 9 V Bluetooth 需要固件版本 `1.7.23.29` 或更高版本（可通过 Gardena Bluetooth App 更新）。
-
-## Lawn mowers
+- Irrigation Valve 9 V Bluetooth（[1285-20](https://www.gardena.com/int/products/watering/sprinklersystem/irrigation-valve-9-v-bluetooth/970480401/)）
 
 ### 限制
 
-由于在蓝牙之上使用了自定义协议，Gardena 蓝牙割草机目前不受支持。
+- 灌溉阀目前尚未经过测试，但预计可以正常工作。
+- Irrigation Valve 9 V Bluetooth 需要固件版本 1.7.23.29 或更新版本（请通过 Gardena Bluetooth 应用更新）。
 
-## Garden pumps
-
-- Garden Pump ([9058-61](https://www.gardena.com/de/produkte/bewasserung/pumpen/gartenpumpe-6300-silentcomfort/970645401/))
-- Garden Pump ([9059-61](https://www.gardena.com/de/produkte/bewasserung/pumpen/gartenpumpe-6500-silentcomfort/970645601/))
+## 割草机
 
 ### 限制
 
-花园水泵目前尚未经过测试，但预计可以工作。
+由于 Gardena Bluetooth 割草机在蓝牙之上使用了自定义协议，目前不受支持。
+
+## Gard 水泵
+
+- Garden Pump（[9058-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pump-6300-silentcomfort/970645301.html)）
+- Garden Pump（[9059-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pump-6500-silentcomfort/970645501.html)）
+
+## 压力罐装置
+
+- Pressure Tank Unit 5600 SilentComfort（[9067-20](https://www.gardena.com/int/products/pumps/domestic-water-supply-pumps/pressure-tank-unit-5600-silentcomfort/970646301.html)）
+- Pressure Tank Unit 6300 SilentComfort（[9068-20](https://www.gardena.com/int/products/pumps/domestic-water-supply-pumps/pressure-tank-unit-6300-silentcomfort/970646501.html)）
+
+除了水泵控制之外，压力罐装置还提供当前罐内压力和水温的传感器。
+
+## Aqua Contours
+
+- Aqua Precise Overground（[16000-20](https://www.gardena.com/int/products/watering/sprinklersystem/aquaprecise-solar-powered-lawn-irrigation-system/970746801.html)）
+- Aqua Precise Underground（[16001-20](https://www.gardena.com/int/products/watering/sprinklersystem/aquaprecise-solar-powered-lawn-pipeline-irrigation-system/970746901.html)）
+
+对于这些设备，该集成提供流量诊断传感器，并允许您配置位置和名称。浇水轮廓以图像实体（entity）的形式呈现。
+
+### 限制
+
+不支持轮廓的配置，必须使用官方应用程序进行设置。

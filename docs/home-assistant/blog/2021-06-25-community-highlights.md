@@ -1,99 +1,91 @@
 ---
-title: 'Community Highlights: 27th edition'
-description: Know when a 设备 is no longer connected to your network with a blueprint,
-  lock your cards with a card and get started with statistics in Home Assistant.
+title: 社区亮点：第27期
+description: 通过蓝图了解设备何时与网络断开连接，用一张卡片锁定你的卡片，并开始在 Home Assistant 中使用统计功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Community Highlights: 27th edition
 
-The 27th edition of the Home Assistant Community Highlights! Some interesting
-things popped up around our community, which we thought was worth sharing.
+# 社区亮点：第27期
 
-But first I have one more announcement. My internship is (almost) over and I'm
-happy to say that I passed and completed it with a good grade. That also means that
-this community highlight is the last one from me as an intern, time will tell
-when the next one will appear.
+Home Assistant 社区精选第 27 期！我们的社区里出现了一些有趣的东西，我们认为值得分享。
 
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+但首先我还有一条公告。我的实习（即将）结束，我很高兴地宣布我顺利通过并以良好的成绩完成了实习。这也意味着本期社区精选是我作为实习生发布的最后一期，下一期何时发布，让我们拭目以待。
+
+你想为下一期分享一些内容吗？
+请参阅[如何分享](#got-a-tip-for-the-next-edition)的信息。
 
 ./Klaas <br>
-*Intern on Home Assistant Energy*
+*Home Assistant Energy 实习生*
 
-## Blueprint of the week
+## 本周蓝图
 ------
 
-This week's blueprint is that of [bfranke1973](https://community.home-assistant.io/u/bfranke1973),
-who has 创建 a blueprint with which you can receive a 通知 when
-a 设备 loses connection with the network. Try it out! Read more about it
-on the [community forum][week_blueprint] or 安装 this 自动化 in your
-instance with a click on the My button!
+[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/)
 
-## Love 门锁 卡片
+本周的蓝图来自 [bfranke1973](https://community.home-assistant.io/u/bfranke1973)，
+他创建了一个蓝图，当设备与网络失去连接时，你可以收到通知。试试看吧！
+在[社区论坛][week_blueprint]上了解更多信息，或者点击 My 按钮将这个自动化安装到你的实例中！
+
+## Love Lock 卡片
 ------
 
 <div style="margin:0 auto; text-align:center">
-    <a href="https://github.com/CyrisXD/love-门锁-卡片" target="_blank">
+    <a href="https://github.com/CyrisXD/love-lock-card" target="_blank">
         <img
             src='/home-assistant/images/blog/2021-06-25-community-highlights/lock.gif'
-            alt="Preview of the love 门锁 卡片"
+            alt="Preview of the love lock card"
             style='border: 0;box-shadow: none;width:100%;margin-bottom:15px;'
         />
     </a>
 </div>
 
-Do you ever accidentally 打开 a 灯光 or 开关? Then try the
-[love 门锁 卡片](https://github.com/CyrisXD/love-门锁-卡片) made by
-[CyrisXD](https://github.com/CyrisXD). With this, you can create a 卡片
-that is locked and you can unlock it with, for example, a pin code or a
-simple click on the 卡片.
+你是否曾经不小心打开过灯或开关？那就试试由
+[CyrisXD](https://github.com/CyrisXD) 制作的
+[love lock 卡片](https://github.com/CyrisXD/love-lock-card)。借助它，你可以创建一个
+锁定的卡片，然后通过例如 PIN 码或简单地点击卡片来解锁。
 
-<a href="https://github.com/CyrisXD/love-门锁-卡片"><img style="border: 0;" src="https://gh-卡片.dev/repos/CyrisXD/love-门锁-卡片.svg"></a>
+<a href="https://github.com/CyrisXD/love-lock-card"><img style="border: 0;" src="https://gh-card.dev/repos/CyrisXD/love-lock-card.svg"></a>
 
 ## Lovelace 仪表盘
 ------
 
-This week again we have a new Lovelace 仪表盘 for the necessary portion
-of inspiration 😄 This time the one from [swake88](https://www.reddit.com/user/swake88/)
-who is improving his [仪表盘](https://www.reddit.com/r/homeassistant/comments/o2za2z/slowly_redesigning_my_ha_dashboards_for_mobile/)
-for use on a mobile 设备. If you want to know more about it, check out
-the comment part on Reddit.
+本周我们再次带来一个新的 Lovelace 仪表盘，为你提供必要的灵感 😄 这次是
+[swake88](https://www.reddit.com/user/swake88/) 的作品，他正在改进他的
+[仪表盘](https://www.reddit.com/r/homeassistant/comments/o2za2z/slowly_redesigning_my_ha_dashboards_for_mobile/)，
+以便在移动设备上使用。如果你想了解更多，请查看 Reddit 上的评论区。
 
 <div style="margin:0 auto; text-align:center; margin-bottom:15px">
-    <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/o2za2z/slowly_redesigning_my_ha_dashboards_for_mobile/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-脚本 allow-same-origin allow-popups" style="border: none;" height="639" width="640" scrolling="no"></iframe>
+    <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/o2za2z/slowly_redesigning_my_ha_dashboards_for_mobile/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-scripts allow-same-origin allow-popups" style="border: none;" height="639" width="640" scrolling="no"></iframe>
 </div>
 
-Would you also like your 仪表盘 to be in the community highlight? Drop it
-on [Reddit][reddit] and maybe I'll pick it out for the next edition.
+你也想让自己的仪表盘出现在社区精选中吗？把它发布到
+[Reddit][reddit] 上，也许我会为下一期挑选它。
 
-## Statistic Tools
+## 统计工具
 ------
 
 <div style="margin:0 auto; text-align:center; margin-bottom:15px">
-    <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/o6co3v/mini_graph_card_that_displays_a_dynamic_color/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-脚本 allow-same-origin allow-popups" style="border: none;" height="426" width="640" scrolling="no"></iframe>
+    <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/o6co3v/mini_graph_card_that_displays_a_dynamic_color/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-scripts allow-same-origin allow-popups" style="border: none;" height="426" width="640" scrolling="no"></iframe>
 </div>
 
-Home Assistant has a number of tools for working with statistics, but the
-question is how can you best approach this. [Carlos](https://www.reddit.com/user/cgomesu/)
-has written a very good [guide](https://cgomesu.com/博客/smarter-hass/) on
-how to get started and how to make 卡片 that use this data.
+Home Assistant 提供了许多处理统计数据的工具，但问题是如何最好地使用它们。
+[Carlos](https://www.reddit.com/user/cgomesu/) 撰写了一篇非常出色的
+[指南](https://cgomesu.com/blog/smarter-hass/)，介绍了如何入门以及如何制作使用这些数据的卡片。
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 ------
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否使用 Home Assistant 做过一些很棒、有趣、独特、惊艳、鼓舞人心、不寻常或有趣的东西（或看到过别人做的）？
 
-[Click here to send us your Community Highlight suggestion](/home-assistant/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](https://www.home-assistant.io/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group] 上分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 [#lounge at Discord][chat] 给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant
@@ -103,4 +95,4 @@ See you next edition!
 [blueprints]: https://community.home-assistant.io/c/blueprints-exchange
 [community]: https://community.home-assistant.io
 [esphome]: https://esphome.io
-[week_blueprint]: https://community.home-assistant.io/t/send-通知-if-and-when-a-network-devices-loses-connectivity/317323 
+[week_blueprint]: https://community.home-assistant.io/t/send-notification-if-and-when-a-network-device-loses-connectivity/317323

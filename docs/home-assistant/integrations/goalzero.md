@@ -1,58 +1,76 @@
 ---
 title: Goal Zero Yeti
-description: 'Goal Zero Yeti 集成会从支持 Wi-Fi 的 Goal Zero Yeti(https://www.goalzero.com) 设备中获取数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Energy
-ha_iot_class: Local Polling
 ha_release: 0.116
-ha_config_flow: true
-ha_dhcp: true
 ha_domain: goalzero
+ha_integration_type: device
+ha_category:
+  - Backup power
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @tkdrob
 ha_platforms:
   - binary_sensor
   - sensor
   - switch
-ha_codeowners:
-  - '@tkdrob'
-ha_integration_type: device
+description: 将 Goal Zero Yeti 集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Goal Zero Yeti
 
-**Goal Zero Yeti** 集成会从支持 Wi-Fi 的 [Goal Zero Yeti](https://www.goalzero.com) 设备中获取数据。
+这个 **Goal Zero Yeti** 集成 会从支持 Wi-Fi 的 [Goal Zero Yeti](https://www.goalzero.com) 拉取数据。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Goal Zero Yeti device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=goalzero)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=goalzero) 按钮。
+
+- 搜索 **Goal Zero Yeti** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 集成实体
 
-每个添加的配置条目都会创建以下二进制传感器：
+每个添加的配置条目都会创建以下二进制传感器（binary sensor）：
 
-- **Backlight**：指示背光当前是否开启。
-- **App Online**：指示移动应用当前是否正在被使用。
-- **Charging**：显示电池当前是否正在充电。
-- **Input Detected**：显示设备是否检测到电源输入。
+- **Backlight（背光）**：指示背光当前是否开启。
+- **App Online（应用在线）**：指示移动应用是否正在被使用。
+- **Charging（充电中）**：显示电池当前是否正在充电。
+- **Input Detected（检测到输入）**：显示设备是否检测到电源输入。
 
-还会创建以下开关：
+还会创建以下开关（switch）：
 
-- **12V Port Status**：指示 12V 电源端口当前是否开启。
-- **USB Port Status**：指示 USB 电源端口当前是否开启。
-- **AC Port Status**：指示 AC 电源端口当前是否开启。
+- **12V Port Status（12V 端口状态）**：指示 12V 电源端口当前是否开启。
+- **USB Port Status（USB 端口状态）**：指示 USB 电源端口当前是否开启。
+- **AC Port Status（AC 端口状态）**：指示 AC 电源端口当前是否开启。
 
-还会创建以下传感器：
+还会创建以下传感器（sensor）：
 
-- **Watts In**：显示输入功率。
-- **Amps In**：显示输入电流。（默认禁用）
-- **Watts Out**：显示输出功率。
-- **Amps Out**：显示输出电流。（默认禁用）
-- **WH Out**：显示输出电量（瓦时）。（默认禁用）
-- **WH Stored**：显示当前存储的电量（瓦时）。
-- **Volts**：显示电池电压。（默认禁用）
-- **State of Charge Percent**：显示当前电池电量百分比。
-- **Temperature**：显示电池温度。
-- **Time to Empty/Full**：根据当前使用情况显示距离耗尽或充满还剩多少分钟。没有电池活动时显示为 `-1`。
-- **Wi-Fi Strength**：显示设备与已连接接入点之间的 Wi-Fi 信号强度。
-- **Total Run Time**：设备总运行时长。（默认禁用）
-- **Wi-Fi SSID**：设备连接的 Wi-Fi 网络。（默认禁用）
-- **IP Address**：设备的 IP 地址。（默认禁用）
+- **Watts In（输入功率）**：显示输入的瓦数。
+- **Amps In（输入电流）**：显示输入的安培数。([默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
+- **Watts Out（输出功率）**：显示输出的瓦数。
+- **Amps Out（输出电流）**：显示输出的安培数。(默认禁用)
+- **WH Out（输出瓦时）**：显示输出的瓦时数。(默认禁用)
+- **WH Stored（已存储瓦时）**：显示当前存储的瓦时数。
+- **Volts（电压）**：显示电池的电压。(默认禁用)
+- **State of Charge Percent（电量百分比）**：显示当前的电池电量百分比。
+- **Temperature（温度）**：显示电池温度。
+- **Time to Empty/Full（充满/耗尽时间）**：根据当前使用情况，以分钟为单位显示耗尽或充满所需的剩余时间。当电池没有活动时显示 -1。
+- **Wi-fi Strength（Wi-Fi 信号强度）**：显示设备与所连接接入点之间的 Wi-Fi 信号强度。
+- **Total Run Time（总运行时间）**：设备的总运行时间。(默认禁用)
+- **Wi-Fi SSID**：设备所连接的 Wi-Fi 网络。(默认禁用)
+- **IP Address（IP 地址）**：设备的 IP 地址。(默认禁用)

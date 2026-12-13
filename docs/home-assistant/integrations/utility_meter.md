@@ -1,84 +1,74 @@
 ---
 title: Utility Meter
-description: 'Utility Meter 集成可用于跟踪各种公共事业消耗（如电、燃气、水、供暖）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Helper
-  - Sensor
 ha_release: 0.87
+ha_domain: utility_meter
+ha_integration_type: helper
+ha_category:
+  - Calculate a value
+  - Meters & monitoring
 ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - '@dgomes'
-ha_domain: utility_meter
+  - @dgomes
 ha_platforms:
   - diagnostics
   - select
   - sensor
-ha_integration_type: helper
+description: 将公用事业表（Utility Meter）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Utility Meter
 
-**Utility Meter** 集成可用于跟踪各种公共事业消耗（如电、燃气、水、供暖）。
+**公用事业表（Utility Meter）**集成提供跟踪各类公用事业（如电、燃气、水、供暖）消耗的功能。
 
-从使用角度看，公用事业计量通常按周期（一般为每月）运行以用于计费。该传感器会跟踪来源传感器的值，并按配置周期自动重置计量值。每次重置时，会在属性中保存上一个计量值，便于比较（例如“这个月花费比上个月多还是少？”）或估算账单（例如通过模板传感器将计量值乘以单价）。
+从用户角度来看，公用事业表按周期（通常为每月）运行以用于计费。此传感器会跟踪源传感器的数值，并根据配置的周期自动重置表计。重置时会有一个属性存储上一个表计数值，从而支持比较操作（例如，“我这个月花得更多还是更少了？”）或计费估算（例如，通过一个将计量值乘以单位收费金额的模板传感器）。
 
-一些服务商会根据时间、资源可用性等提供不同费率。Utility Meter 允许你定义多个费率并分别统计用量。定义费率后，会新增一个实体显示当前费率。要切换费率，需要执行一个动作，通常通过自动化完成，触发条件可以是时间或其他外部来源（例如 REST 传感器）。
+一些公用事业供应商根据时间或资源可用性采用不同的费率。公用事业表允许您定义公用事业供应商支持的各种费率，并相应地统计您的消耗。当定义了费率后，会出现一个新的实体，指示当前费率。要更改费率，用户必须执行一个动作，通常通过一个可以基于时间或其他外部来源（例如 REST 传感器）的自动化来实现。
 
 :::note
-此集成创建的传感器是持久化的，因此 Home Assistant 重启后数值会保留。每个传感器的第一个周期都不完整；按日统计的传感器会在启用集成后的第二天开始准确。按月统计的传感器会在添加到 Home Assistant 后下个月 1 日开始提供准确数据。
-
+使用此集成创建的传感器是持久化的，因此数值在 Home Assistant 重启后会保留。每个传感器的第一个周期将不完整；跟踪每日用量的传感器会在集成启用后的第二天开始变得准确。跟踪每月用量的传感器会在添加到 Home Assistant 后的下个月一号开始呈现准确数据。
 :::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
-```yaml
-Name:
-  description: 传感器名称。之后可再次修改。
-Input sensor:
-  description: 提供公用事业读数（电、水、燃气、供暖）的传感器实体。
-Meter reset cycle:
-  description: >
-    计数器重置频率。如果提供的重置周期不符合你的场景，
-    可考虑使用下方 YAML 配置，支持创建 CRON 风格模式。
-Meter reset offset:
-  description: >
-    周期重置发生在每个周期开始时。此选项可按天偏移
-    这些开始时间。如果你需要更细粒度偏移，
-    可考虑使用下方 YAML 配置。
-Supported tariffs:
-  description: >
-    支持的费率列表。若只需单一费率可留空。
-Net consumption:
-  description: >
-    若希望将来源视为净计量器，请启用。
-    启用后计数器可为正值或负值。
-Delta values:
-  description: >
-    若来源值表示自上次读取以来的增量而非绝对值，请启用。
-    启用后，收到的新值会原样加入 utility meter，
-    而不是计算新旧值的_差值_后再累加。
-Periodically resetting:
-  description: >
-    如果来源传感器状态预期会重置为 0（例如开机就重置的智能插座），请启用。
-    若禁用（例如来源传感器是设备生命周期内从不重置的家庭公用事业计量器），
-    utility meter 会累加新值与上一个有效值之间的_差值_，
-    这可避免来源传感器短暂不可用后恢复时丢失读数。
-Sensor always available:
-  description: >
-    启用后，即使来源实体不可用或未知，传感器也始终可用并显示最后一次累计值。
-    你需要了解：当来源实体不可用时，utility meter 传感器会保持最后累计值，
-    直到来源实体恢复为有效状态才会继续更新。
-```
 
-如果重置周期和重置偏移对你的场景限制较大，
-可使用下方 YAML 配置。它支持 CRON 风格模式，
-可提供更高灵活性。
+## 配置
 
-## YAML 配置
+要将 Utility Meter helper 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-你也可以改用 YAML 手动配置此集成。要在系统中启用 Utility Meter 传感器，
-请将以下内容添加到 `configuration.yaml` 文件：
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_meter)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在屏幕顶部，选择标签页：[![Open **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)。
+- 在右下角，选择
+  [![Open Create helper in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=utility_meter) 按钮。
+
+- 搜索 **Utility Meter** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Name`**：传感器应使用的名称。之后可以再次更改。
+- **`Input sensor`**：提供公用事业读数（电、水、燃气、供暖）的传感器实体。
+- **`Meter reset cycle`**：重置计数器的频率。如果提供的重置周期不符合您的使用场景，请考虑使用下方的 YAML 配置，它支持创建 CRON 风格的模式。
+- **`Meter reset offset`**：周期重置发生在周期开始时。此选项允许对这些开始时间进行偏移，以天为单位计算。如果您需要更细粒度的偏移，请考虑使用下方的 YAML 配置，它支持这种设置。
+- **`Supported tariffs`**：支持的费率列表，如果只需要单一费率则留空。
+- **`Net consumption`**：如果您希望将源视为净计量表，请启用此项。这将允许您的计数器同时出现正值和负值。
+- **`Delta values`**：如果源数值是自上次读数以来的增量值而非绝对值，请启用此项。启用此选项后，每个接收到的新值将按原样添加到公用事业表中，而不是添加新值与上一个值之间的_差值_。
+- **`Periodically resetting`**：如果源传感器可能会重置，例如启动时重置的智能插头，请启用此项。重置不一定是重置到 `0`；当**净消耗**被禁用时，源数值的减少会被忽略。当**净消耗**被启用时，负差值将被视为有效消耗。当此选项被禁用时，新值与上一个有效值之间的_差值_会被添加到公用事业表中。
+- **`Sensor always available`**：如果启用，即使源实体不可用或未知，传感器也将始终以最后一次累计的值保持可用。 您需要了解，启用此选项后，当源实体变为不可用时，公用事业表传感器将保持最后一次累计的值，直到源实体恢复到有效状态为止。
+
+如果表计重置周期和重置偏移对您的使用场景来说过于受限，
+请考虑使用下方的 YAML 配置，它支持 CRON 风格的模式，
+提供更大的灵活性。
+
+## YAML configuration
+
+或者，也可以通过 YAML 手动配置和设置此集成。要在您的安装中启用 Integration 传感器，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -94,49 +84,49 @@ source:
   required: true
   type: string
 name:
-  description: GUI 中显示的友好名称。
+  description: 在 GUI 中使用的友好名称。
   required: false
   type: string
 unique_id:
-    description: 唯一标识 utility_meter 的 ID。设置唯一值后可在 UI 中自定义。
+    description: 唯一标识 utility_meter 的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
     required: false
     type: string
 cycle:
-  description: 重置计数器的频率。可选值为 `quarter-hourly`、`hourly`、`daily`、`weekly`、`monthly`、`bimonthly`、`quarterly` 和 `yearly`。`bimonthly` 表示每两个月重置一次。
+  description: 重置计数器的频率。有效值为 `quarter-hourly`、`hourly`、`daily`、`weekly`、`monthly`、`bimonthly`、`quarterly` 和 `yearly`。周期值 `bimonthly` 将每两个月重置一次计数器。
   required: false
   type: string
 offset:
-  description: "周期重置发生在每个周期开始时（0 分钟、0:00、周一、每月 1 日、1 月）。此选项允许偏移这些开始时间。支持格式：`offset: 'HH:MM:SS'`、`offset: 'HH:MM'` 和时间段字典（见下方示例）。"
+  description: "周期重置发生在周期开始时（0 分钟、0h00 小时、星期一、第 1 天、一月）。此选项允许对这些开始时间进行偏移。支持的格式：`offset: 'HH:MM:SS'`、`offset: 'HH:MM'` 以及时间段字典（参见下方示例）。"
   required: false
   default: 0
   type: time
   type: integer
 cron:
-  description: 该选项与 `cycle` 和 `offset` *互斥*。它提供高级方式定义计数器何时重置。语法基于常见的 [crontab 语法](https://crontab.guru)，并扩展支持更高级调度。详见 [croniter](https://github.com/kiorky/croniter) 库。
+  description: 此选项与 `cycle` 和 `offset` *互斥*。它提供了一种定义何时重置计数器的高级方法。它遵循常见的 [crontab 语法](https://crontab.guru)，但进行了扩展以支持更高级的调度。参见 [croniter](https://github.com/kiorky/croniter) 库。
   required: true
   type: string
 delta_values:
-  description: 若来源值是自上次读取以来的增量而非绝对值，请设为 True。启用后，收到的新值会原样加入 utility meter，而不是累加新旧值的_差值_。例如来源传感器返回 "1"、"0.5"、"0.75" 时应启用；若返回 "1"、"1.5"、"2.25" 则不应启用。
+  description: 如果源数值是自上次读数以来的增量值而非绝对值，请将此项设置为 True。启用此选项后，每个接收到的新值将按原样添加到公用事业表中，而不是添加新值与上一个值之间的_差值_。例如，当源传感器返回的读数是 "1"、"0.5"、"0.75" 而不是 "1"、"1.5"、"2.25" 时，您应该启用此项。
   required: false
   default: false
   type: boolean
 net_consumption:
-  description: 如果希望将来源视为净计量器，请设为 True。启用后计数器可为正值或负值。
+  description: 如果您希望将源视为净计量表，请将此项设置为 True。这将允许您的计数器同时出现正值和负值。
   required: false
   default: false
   type: boolean
 tariffs:
-  description: utility meter 支持的费率列表。
+  description: 公用事业表支持的费率列表。
   required: false
   default: []
   type: list
 periodically_resetting:
-  description: 如果来源传感器状态预期会重置为 0（例如开机就重置的智能插座），请启用。若禁用（例如来源传感器是设备生命周期内从不重置的家庭公用事业计量器），utility meter 会累加新值与上一个有效值的_差值_，避免来源传感器从不可用恢复后丢失读数。
+  description: 如果源传感器可能会重置，例如启动时重置的智能插头，请启用此项。重置不一定是重置到 `0`；当 `net_consumption` 被禁用时，源数值的减少会被忽略。当 `net_consumption` 被启用时，负差值将被视为有效消耗。当此选项被禁用时，新值与上一个有效值之间的_差值_会被添加到公用事业表中。
   required: false
   default: true
   type: boolean
 always_available:
-  description: 启用后，即使来源实体不可用或未知，传感器也始终可用并显示最后一次累计值。
+  description: 如果启用，即使源实体不可用或未知，传感器也将始终以最后一次累计的值保持可用。
   required: false
   default: false
   type: boolean
@@ -144,9 +134,9 @@ always_available:
 
 :::important
 使用 `offset` 配置参数时，定义的周期不得超过 28 天。
-
 :::
-### 时间段字典示例
+
+### Time period dictionary example
 
 ```yaml
 offset:
@@ -156,37 +146,22 @@ offset:
   minutes: 0
 ```
 
-## 动作
+某些动作只有在您为表计配置了费率后才可用。
 
-部分动作仅在已配置费率时可用。
+## 动作列表
 
-### 动作：Reset
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-`utility_meter.reset` 动作会重置 Utility Meter。所有按费率跟踪的传感器都会被重置为 0。
+## Advanced configuration
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | 指向 utility_meter 的 `entity_id` 字符串或字符串列表。
+以下配置展示了一个示例，其中 2 个 utility_meter（`daily_energy` 和 `monthly_energy`）分别跟踪每日和每月的电能消耗。
 
-### 动作：Calibrate
+两者都跟踪同一个传感器（`sensor.energy`），该传感器持续监测消耗的电能。
 
-`utility_meter.calibrate` 动作用于校准 Utility Meter，通过修改指定传感器的值实现。
+将创建 4 个不同的传感器，每个公用事业表 2 个，分别对应每个费率。
+传感器 `sensor.daily_energy_peak`、`sensor.daily_energy_offpeak`、`sensor.monthly_energy_peak` 和 `sensor.monthly_energy_offpeak` 将被自动创建，用于在给定周期内跟踪每个费率下的消耗。
 
-| Data attribute | Optional | Description |
-| ---------------------- | -------- | ----------- |
-| `entity_id` | no | 指向 utility_meter 的 `entity_id` 字符串或字符串列表。
-| `value` | no | Number | 用于校准传感器的值 |
-
-## 高级配置
-
-以下配置示例中，2 个 utility_meter（`daily_energy` 和 `monthly_energy`）分别跟踪每日和每月能耗。
-
-两者都跟踪同一个持续更新能耗的传感器（`sensor.energy`）。
-
-将创建 4 个不同传感器：每个 utility meter 对应 2 个费率传感器。
-会自动创建 `sensor.daily_energy_peak`、`sensor.daily_energy_offpeak`、`sensor.monthly_energy_peak` 和 `sensor.monthly_energy_offpeak`，用于在给定周期内跟踪各费率下的消耗。
-
-`select.daily_energy` 和 `select.monthly_energy` 这两个选择实体会跟踪当前费率，并允许切换费率。
+`select.daily_energy` 和 `select.monthly_energy` 选择实体将跟踪当前费率，并允许更改费率。
 
 ```yaml
 utility_meter:
@@ -206,13 +181,12 @@ utility_meter:
       - offpeak
 ```
 
-假设你的电力供应商费率按时间划分如下：
+假设您的电力供应商的费率基于时间：
 
-- *peak*：9:00 到 21:00
-- *offpeak*：21:00 到次日 9:00
+- *peak*（高峰）：从 9h00 到 21h00
+- *offpeak*（低谷）：从 21h00 到次日 9h00
 
 可以使用基于时间的自动化：
-
 
 ```yaml
 automation:
@@ -238,12 +212,11 @@ automation:
         option: "{{ tariff }}"
 ```
 
+假设您的公用事业供应商的周期与当月最后一天存在偏移
 
-假设你的服务商计费周期是“每月最后一天偏移”：
+- 在当月最后一天的 17h00 进行周期重置
 
-- 每月最后一天 17:00 切换周期
-
-可以使用基于 cron（扩展语法支持“每月最后一天”）的 utility meter：
+可以使用基于 cron（用于当月最后一天的扩展语法）的公用事业表：
 
 ```yaml
 utility_meter:
@@ -253,17 +226,17 @@ utility_meter:
     cron: "0 17 L * *"
 ```
 
-## 面向 DSMR 用户的高级配置
+## Advanced configuration for DSMR users
 
-当你使用 [DSMR 集成](/home-assistant/integrations/dsmr) 获取公用事业计量数据时，每个费率（高峰和低谷）都有独立传感器，燃气消耗也有独立传感器。计量器会自动切换费率，因此通常不需要自动化。但在这种情况下，你需要额外配置多个 `utility_meter` 实例。
+当使用 [DSMR 集成](/home-assistant/integrations/dsmr)从公用事业表获取数据时，每个费率（高峰和低谷）都有一个单独的传感器。此外，燃气消耗也有一个单独的传感器。表计会自动在费率之间切换，因此在这种情况下不需要自动化。但是，您确实需要设置更多 `utility_meter` 集成的实例。
 
-如果你想为每个费率创建每日和每月传感器，需要分别跟踪以下传感器：
+如果您想为每个费率创建每日和每月传感器，则必须跟踪单独的传感器：
 
-- `sensor.energy_consumption_tarif_1`：费率 1 用电（例如低谷）
-- `sensor.energy_consumption_tarif_2`：费率 2 用电（例如高峰）
-- `sensor.gas_consumption`：燃气消耗
+- `sensor.energy_consumption_tarif_1` 用于费率 1 的电力（例如低谷）
+- `sensor.energy_consumption_tarif_2` 用于费率 2 的电力（例如高峰）
+- `sensor.gas_consumption` 用于燃气消耗
 
-因此，要跟踪每个传感器的每日与每月用量，需要在 `utility_meter` 下配置 6 个条目。
+因此，跟踪每个传感器的每日和每月消耗，需要在 `utility_meter` 集成下设置 6 个条目。
 
 ```yaml
 utility_meter:
@@ -293,10 +266,8 @@ utility_meter:
     cycle: monthly
 ```
 
-此外，你还可以添加模板传感器来计算每日与每月总用量。请注意，在以下示例中，
-我们使用 `is_number()` [函数](/home-assistant/docs/configuration/templating/#numeric-functions-and-filters)
-验证传感器返回值是否为数值。若结果为 false，则返回 `None`。
-
+此外，您可以添加模板传感器来计算每日和每月的总用量。重要提示，在这些示例中，
+我们使用 `is_number()` [函数](/home-assistant/docs/templating/patterns/)来验证从传感器返回的值是否为数值。如果结果为 false，则返回 `None`。
 
 ```yaml
 template:
@@ -322,4 +293,6 @@ template:
         {% endif %}
 ```
 
-
+:::caution
+不要将上面类似 `Daily Energy Total` 的传感器添加到能源仪表盘中。由于两个底层的公用事业表传感器可能不会在完全相同的时刻重置，将它们相加可能会在您的长期统计中短暂记录一个错误值，需要手动修正。请改为将每个公用事业表传感器分别添加到仪表盘中。详情请参见[能源仪表盘常见问题](/home-assistant/docs/energy/faq/#why-is-my-energy-dashboard-showing-inflated-totals)。
+:::

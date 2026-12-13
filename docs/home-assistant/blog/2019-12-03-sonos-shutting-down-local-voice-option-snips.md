@@ -1,47 +1,48 @@
 ---
-title: Sonos 关闭本地语音方案 Snips
-description: '又到了一年中的这个时间：外面很冷，屋里温暖，大家和家人朋友共度时光，同时也是一些大公司放弃本地可访问技术的时候（2015(/home-assistant/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)、2018(/home-assistant/blog。'
+title: Sonos 将关停本地语音选项 Snips
+description: 在收购 Snips 之后，Sonos 决定关停构建本地语音控制的选项。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Sonos 关闭本地语音方案 Snips
 
-又到了一年中的这个时间：外面很冷，屋里温暖，大家和家人朋友共度时光，同时也是一些大公司放弃本地可访问技术的时候（[2015](/home-assistant/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)、[2018](/home-assistant/blog/2018/12/17/logitech-harmony-removes-local-api/)）。
+# Sonos 将关停本地语音选项 Snips
 
-2019 年 11 月 20 日，Sonos [宣布](https://investors.sonos.com/news-and-events/investor-news/latest-news/2019/Sonos-Announces-Acquisition-of-Snips/default.aspx)其在当月早些时候收购了 Snips。Snips 曾是很多人在家中实现本地语音控制的热门方案。
+又到了一年中的这个时候。外面寒冷，屋里温馨，我们与朋友和家人共度时光，也是大公司放弃本地可访问技术的时候（[2015](/home-assistant/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)、[2018](/home-assistant/blog/2018/12/17/logitech-harmony-removes-local-api/)）。
 
-在收购发生的同一个月，Snips 宣布将关闭面向用户的控制台。这个控制台允许用户使用自定义句子和意图来训练系统。关闭后，你将无法再对本地 Snips 系统做任何修改。
+2019 年 11 月 20 日，Sonos [宣布](https://investors.sonos.com/news-and-events/investor-news/latest-news/2019/Sonos-Announces-Acquisition-of-Snips/default.aspx)已于当月早些时候收购了 Snips。Snips 曾是许多人在家中实现本地语音控制的热门选择。
+
+在收购的同一月份，Snips 宣布将关闭面向用户的控制台。该控制台允许用户使用自定义句子和意图来训练他们的系统。关闭之后，用户将无法再对本地 Snips 系统进行任何更改。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2019-12-sonos-shutting-down-snips/snips-post-1.png' alt='Screenshot of the post to announce shutting it down.'>
-  来自 <a href="https://forum.snips.ai/t/important-message-regarding-the-snips-console/4145">Snips 论坛</a> 的公告。
+  <a href="https://forum.snips.ai/t/important-message-regarding-the-snips-console/4145">Snips 论坛上的公告</a>。
 </p>
 
-更糟的是，看起来他们并非完全关闭控制台，而是仅关闭了公开访问。他们有能力继续支持用户，却选择不这么做。而且他们后来还编辑了论坛公告，似乎不希望大家注意到这一点。
+更糟糕的是，他们似乎并不是完全关闭控制台，只是关闭了公开访问。他们本可以继续支持用户，却主动决定不这样做。他们似乎不想让我们知道这一点，因为他们已经编辑了论坛上的公告。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2019-12-sonos-shutting-down-snips/post-history-screenshot.png' alt='Edit history shows they removed the word public access.'>
-  公告编辑历史显示，他们删除了 “public access to” 这几个词。
+  公告的编辑历史显示，他们删除了"public access to"（公开访问）这几个词。
 </p>
 
-由 Snips 驱动的语音控制，也许会出现在未来的 Sonos 设备中。但 Sonos 本身并不对很多人友好。根据 Sonos CEO Patrick Spence 在接受 [Variety 采访](https://variety.com/2019/digital/news/sonos-snips-acquisition-q4-2019-earnings-1203410771/)时的说法，自定义能力也会消失：
+由 Snips 提供支持的语音控制可能会出现在未来的 Sonos 设备中。然而，Sonos 对许多人来说并不开放。据 Sonos 首席执行官 Patrick Spence 在[接受 Variety 采访时](https://variety.com/2019/digital/news/sonos-snips-acquisition-q4-2019-earnings-1203410771/)表示，自定义功能也将不复存在：
 
 <blockquote>
-“我们并不是在打造一个‘什么都能问’的助手，”Spence 说道。“这次收购的目标，是做一个更聚焦音乐场景的产品。”
+"我们不会打造一个可以回答任何问题的助手，"Spence 说。相反，此次收购的目标是打造一个更加专注于音乐的产品。
 </blockquote>
 
-## Sonos 的糟糕决定
+## Sonos 的糟糕之举
 
-这是 Sonos 的一个糟糕决定。这不是 Sonos 对 Google 对 Amazon 的三方竞争，也不只是智能音箱之争，而是关于我们家中音频系统是否可以本地运行、是否具备隐私。
+Sonos 这一步走得很糟糕。这并不是一个 Sonos 对抗 Google、对抗 Amazon 的世界。这甚至不仅仅是一场关于智能音箱的竞争，而是一场关于我们家中的音频系统是否本地化、是否私密的竞争。
 
-Snips 被拿掉后，本地语音控制就少了一个选项。这些用户接下来会寻找替代方案，而其中很可能包含云端方案。
+随着 Snips 退出舞台，本地语音控制的选择又少了一个。这些用户现在将寻找替代方案，其中会包括云端方案。
 
-技术领域常常走向“赢家通吃”。Sonos 这次又一次在客观上帮了竞争对手，[再次如此](https://jpmens.net/2018/09/11/upset-at-sonos/)。
+技术领域往往最终是赢家通吃。Sonos 刚刚又一次为其竞争对手提供了更好的理由（[再次](https://jpmens.net/2018/09/11/upset-at-sonos/)）。
 
-## 本地化家庭真正需要什么
+## 本地家庭需要什么
 
-音频是家庭体验中的关键部分。我们希望播放音乐、接收事件提醒（比如门铃），并能用语音控制设备。要做到这一点，系统就应该本地运行，并提供开放 API。
+音频是我们家庭中不可或缺的一部分。我们想播放音乐，想收到事件通知（例如门铃），也想用语音控制我们的设备。提供这些功能的系统需要在本地运行，并通过开放的 API 进行访问。
 
-Sonos 本可以成为这样的系统。他们有出色且协同良好的硬件，但他们把 API 控制得过于封闭，使用户无法在其之上进行构建。
+Sonos 本可以成为这样的系统，他们拥有出色的硬件，彼此配合良好。然而，他们对 API 严加控制，使用户无法在其基础上进行开发。
 
-这其实是一个选择题。他们可以继续向公众开放 Snips 控制台，开放现代本地 API，并拥抱重视本地控制的社区。但他们选择了相反的方向。
+这是一种选择。他们本可以继续向公众开放 Snips 控制台，开放他们现代化的本地 API，并拥抱关心本地控制的社区。然而，他们却选择了背道而驰。
 
-所以 Sonos，你们为什么要这样做？
+那么 Sonos，你们为什么要这样做呢？

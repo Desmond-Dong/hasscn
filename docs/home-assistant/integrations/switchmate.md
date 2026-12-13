@@ -1,26 +1,26 @@
 ---
 title: Switchmate SimplySmart Home
-description: 'The Switchmate SimplySmart Home integration allows you to control Switchmate devices(https://www.mysimplysmarthome.com/products/switchmate-switches/).。'
-ha_category:
-  - Switch
 ha_release: 0.78
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@danielhiversen'
-  - '@qiz-li'
 ha_domain: switchmate
+ha_category:
+  - Plugs & switches
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @danielhiversen
+  - @qiz-li
 ha_platforms:
   - switch
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 设置 Switchmate 开关的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Switchmate SimplySmart Home
 
-The **Switchmate SimplySmart Home** integration allows you to control Switchmate [devices](https://www.mysimplysmarthome.com/products/switchmate-switches/).
+**Switchmate SimplySmart Home** 集成 允许您控制 Switchmate [设备](https://www.mysimplysmarthome.com/products/switchmate-switches/)。
 
-## Configuration
+## 配置
 
-To enable it, add the following lines to your "`configuration.yaml`":
+要启用它，请将以下几行添加到您的 `configuration.yaml` 中：
 
 ```yaml
 switch:
@@ -30,18 +30,18 @@ switch:
 
 ```yaml
 mac:
-  description: Device MAC address.
+  description: 设备 MAC 地址。
   required: true
   type: string
 name:
-  description: The name used to display the switch in the frontend.
+  description: 用于在前端显示该开关的名称。
   required: false
   type: string
 flip_on_off:
-  description: Option to flip the on/off state.
+  description: 用于翻转开/关状态的选项。
   required: false
   type: boolean
   default: false
 ```
 
-The integration is tested with SwitchMate Lighting Control Rocker and SwitchMate Lighting Control Toggle.
+该集成已通过 SwitchMate Lighting Control Rocker 和 SwitchMate Lighting Control Toggle 测试。

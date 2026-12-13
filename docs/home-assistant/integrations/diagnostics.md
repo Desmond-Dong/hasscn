@@ -1,26 +1,54 @@
 ---
 title: Diagnostics
-description: 'Diagnostics 集成提供了一种从设备或集成下载诊断数据以在问题报告中分享的方法。在报告问题时分享诊断数据可以让开发者更快地诊断和修复您报告的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Other
 ha_release: 2022.2
-ha_quality_scale: internal
 ha_domain: diagnostics
-ha_codeowners:
-  - '@home-assistant/core'
+related:
+  - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
+  - title: 调试日志和诊断
 ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 诊断（diagnostics）集成允许您下载集成和设备的诊断信息，用于调试。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Diagnostics
 
-**Diagnostics** 集成提供了一种从设备或集成下载诊断数据以在问题报告中分享的方法。在报告问题时分享诊断数据可以让开发者更快地诊断和修复您报告的问题。
+**诊断（Diagnostics）**集成允许您为特定的集成或设备下载诊断文件。在报告问题时分享此文件，可以帮助开发者更快地诊断和修复问题，因为它包含了相关的状态、配置和上下文信息，无需您手动描述每一个细节。
+
+此集成始终处于启用状态，无需任何设置。但是，并非每个集成都会提供诊断数据。当没有可用数据时，下载选项将不会显示。
+
+:::important
+**关于诊断文件中的敏感信息**
+
+在公开分享诊断文件之前（例如，在 GitHub issue 中），请先在任意文本编辑器中打开它，检查其内容。集成必须对敏感信息进行脱敏处理，例如 API 密钥、令牌和密码。脱敏后的值在文件中显示为 `**REDACTED**`，但在分享之前进行确认总是好的做法。
+:::
+
+## 下载诊断信息
+
+您可以在 Home Assistant 中的两个位置下载诊断信息。
+
+### 从集成页面
+
+1. 前往[![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择您想要获取诊断信息的集成。
+3. 打开三点[mdi:dots-vertical]菜单，选择 **Download diagnostics**。
+
+下载的文件包含该集成整体及其所有设备的信息。
+
+### 从设备页面
+
+1. 前往[![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择集成，然后选择您想要获取诊断信息的设备。
+3. 打开三点[mdi:dots-vertical]菜单，选择 **Download diagnostics**。
+
+下载的文件仅包含该设备特定的信息，这在报告设备相关问题时非常有用。
 
 <p class='img'>
-<img class="no-shadow" src='/home-assistant/images/blog/2022-02/diagnostics.png' alt='Sonos 设备页面中“下载诊断”按钮的截图'>
-设备页面上下载诊断按钮的截图
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/diagnostics.png' alt='Screenshot showing the Download Diagnostics button on a Sonos device page'>
+设备页面上 Download diagnostics 按钮的截图。
 </p>
 
-诊断数据由集成提供，可以在设备页面和集成仪表板上下载为文本文件。
+## 相关内容
 
-集成需要从诊断数据中删除敏感信息，您可以在发送到公共问题之前打开文本文件进行检查。
-
-诊断集成默认启用，无需任何操作来启用它。但是，并非所有集成都提供下载诊断数据的功能。
+有关在报告问题时收集故障排除信息的更多通用指导，请参阅[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。

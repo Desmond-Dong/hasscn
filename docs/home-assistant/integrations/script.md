@@ -1,185 +1,232 @@
 ---
 title: Scripts
-description: 'Scripts 集成允许你定义一系列由 Home Assistant 执行的操作。当你启用脚本时，这些操作会被执行。脚本集成会为每个脚本创建一个实体，并允许你通过动作来控制它们。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Automation
 ha_release: 0.7
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: script
 ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 在 Home Assistant 中创建脚本，通过字段请求输入，选择模式，并从仪表盘、Assist 和自动化中启动脚本。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Scripts
 
-**Scripts** 集成允许你定义一系列由 Home Assistant 执行的操作。当你启用脚本时，这些操作会被执行。脚本集成会为每个脚本创建一个实体，并允许你通过动作来控制它们。
+**脚本**（Scripts）集成 让您可以在 Home Assistant 中使用脚本。脚本是一组已保存的步骤，当您启动它时 Home Assistant 会运行这些步骤，例如从仪表盘、通过 Assist 或从自动化中启动。
 
-脚本既可以通过 YAML 配置创建（见下文），也可以通过 [UI](https://my.home-assistant.io/redirect/scripts/) 创建。
+每个脚本都是一个实体，例如 `script.wake_up`，同时也可作为一个动作使用。该集成还提供了一些用于整体控制脚本的动作，例如启动或停止脚本。这些动作列在[动作列表](#list-of-actions)中。
 
-[![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/scripts.svg)](https://my.home-assistant.io/redirect/scripts/)
+要创建和运行脚本，并了解何时使用它们，请参阅[脚本](/home-assistant/docs/script/)。
 
-## 配置
+[![Open **Scripts** in your Home Assistant instance.](https://my.home-assistant.io/badges/scripts.svg)](https://my.home-assistant.io/redirect/scripts/)
 
-操作序列使用 [Home Assistant 脚本语法](/home-assistant/getting-started/scripts/)定义。
+## 脚本实体
 
+每个脚本都有一个实体，例如 `script.wake_up`。脚本运行时其状态为 `on`，否则为 `off`。您可以像使用其他实体一样使用它：
+
+- 要在脚本开始或结束时做出反应，请在该脚本实体上使用[**状态改变**](/home-assistant/triggers/state/)触发器。
+- 要检查脚本是否正在运行，请使用**状态**条件。
+
+该实体具有以下属性：
+
+- `last_triggered`：脚本上次启动的时间。
+- `mode`：脚本的[模式](/home-assistant/docs/script/#script-modes)。
+- `current`：当前有多少次运行。在**排队**（Queued）模式下，这包括在队列中等待的运行。
+- `max`：可以同时进行的最大运行次数，包括等待中的运行。仅适用于**排队**和**并行**（Parallel）模式。
+- `last_action`：最近开始的步骤的名称。仅在脚本运行时存在。
+
+<a id="configuration"></a>
+<a id="fields"></a>
+<a id="script-modes"></a>
+
+## YAML 中的脚本
+
+在编辑器中创建的脚本存储在 `scripts.yaml` 文件中。您也可以自己用 YAML 编写脚本。只有 `scripts.yaml` 中的脚本才能在编辑器中编辑。您可以查看来自其他文件的脚本，例如直接在您的 configuration.yaml 文件中定义的脚本，它们会显示在编辑器中，但无法在那里修改。
+
+在 YAML 中，每个脚本都有一个键，例如下面示例中的 `message_temperature`。该键也是脚本动作的名称，例如 `script.message_temperature`。
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# `configuration.yaml` 配置示例
-script:
+script: |
   message_temperature:
     sequence:
-      # 这是 Home Assistant 脚本语法
       - action: notify.notify
         data:
           message: "Current temperature is {{ states('sensor.temperature') }}"
 ```
 
+</details>
 
 :::important
-脚本名称（例如上例中的 `message_temperature`）不能包含大写字母，也不能包含短横线（减号）字符 `-`。为了提升可读性，建议使用下划线（`_`）分隔单词。
-
+脚本键只能包含小写字母、数字和下划线（`_`）。不能是 `reload`、`turn_on`、`turn_off` 或 `toggle`，因为这些是脚本动作的名称。
 :::
+
 ```yaml
 alias:
-  description: 脚本的友好名称。
+  description: 脚本的名称。
   required: false
   type: string
 icon:
-  description: 脚本图标。
+  description: 脚本的图标。
   required: false
-  type: string
+  type: icon
 description:
-  description: 脚本描述，会显示在 **开发者工具** 下的 **动作** 标签页中。
+  description: 脚本的描述。它显示在编辑器中，以及当您将该脚本选为动作时显示。
   required: false
   default: ''
   type: string
 variables:
-  description: 可在模板中使用的变量
+  description: 在脚本的模板中可用的变量。
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: 变量的值。可使用任意有效 YAML，也可用模板传入变量值。
+      description: 变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。
       type: any
 fields:
-  description: "脚本字段参数信息；请参阅下方[向脚本传递变量](#passing-variables-to-scripts)部分。"
+  description: "脚本的输入字段。详情请参阅[关于脚本中的字段](/home-assistant/docs/script/#fields)。"
   required: false
   default: {}
   type: map
   keys:
     FIELD_NAME:
-      description: 此脚本使用的参数字段。所有子选项仅用于在 UI 中展示此脚本。
+      description: 脚本的一个字段。该键是模板中变量的名称。这些选项由编辑器和 UI 的其他部分使用。
       type: map
       keys:
         name:
-          description: 此脚本参数字段的名称。
+          description: 字段的名称。
           type: string
         description:
-          description: 此脚本参数的描述。
+          description: 字段的描述。
           type: string
-        advanced:
-          description: 将此字段标记为高级参数。只有在用户启用高级模式时，才会在 UI 中显示。
+        required:
+          description: 在 UI 中将该字段标记为必填。Home Assistant 在脚本运行时不会检查它。
           type: boolean
           default: false
-        required:
-          description: 标记该字段是否必填。此功能仅影响 UI。
+        advanced:
+          description: 仅当您的用户配置文件中开启了**高级模式**时才显示该字段。只能在 YAML 中设置。
           type: boolean
           default: false
         example:
-          description: 示例值。仅显示在 **开发者工具** 的 **动作** 标签页中的可选项表格里。
+          description: 一个示例值，显示在开发者工具中。只能在 YAML 中设置。
           type: string
         default:
-          description: 此字段在 UI 中显示的默认值。
+          description: 该字段在 UI 中的默认值。Home Assistant 在脚本运行时不会使用它。
           type: any
         selector:
           description: >
-            此输入使用的 [selector](/home-assistant/docs/blueprint/selectors/)。
-            selector 用于定义该输入在前端 UI 中的显示方式。
+            用于此字段的[选择器](/home-assistant/docs/blueprint/selectors/)。
+            选择器定义了输入在 UI 中的显示方式。
           type: selector
           required: false
 mode:
-  description: "控制脚本在已有一个或多个运行实例尚未结束时再次被调用时的行为。参见[脚本模式](#script-modes)。"
+  description: "当脚本仍在运行时再次启动会发生什么：`single`、`restart`、`queued` 或 `parallel`。详情请参阅[关于脚本模式](/home-assistant/docs/script/#script-modes)。"
   required: false
   type: string
   default: single
 max:
-  description: "控制同时执行和/或排队等待执行的最大运行数量。仅对 `queued` 和 `parallel` 模式有效。"
+  description: "可以同时运行或等待的最大运行次数。仅适用于 `queued` 和 `parallel` 模式。最小值为 `2`。"
   required: false
   type: integer
   default: 10
 max_exceeded:
-  description: "当超过 `max`（在 `single` 模式下等效为 1）时，会记录日志提示该情况。此选项用于控制该日志的严重级别。有效值列表见[日志级别](/home-assistant/integrations/logger/#log-levels)。也可以设置为 `silent` 以不输出该日志。"
+  description: "当超过 `max` 时（对于 `single` 模式实际上为 1），Home Assistant 会记录一条消息。此选项设置该消息的级别。有效级别请参阅[日志级别](/home-assistant/integrations/logger/#log-levels)。要关闭该消息，请使用 `silent`。"
   required: false
   type: string
   default: warning
 sequence:
-  description: 脚本中要执行的操作序列。
+  description: 脚本的步骤。
   required: true
   type: list
 ```
 
-### Script modes
+<a id="full-configuration"></a>
+<a id="example-with-all-options"></a>
 
-模式 | 说明
--|-
-`single` | 不启动新的运行，并输出警告。
-`restart` | 先停止之前的运行，再启动新的运行。
-`queued` | 在之前所有运行结束后再启动新的运行。运行会按入队顺序执行。
-`parallel` | 与之前运行并行启动一个新的独立运行。
+### 包含字段、变量和模式的示例
 
-<p class='img'>
-  <img src='/home-assistant/images/integrations/script/script_modes.jpg'>
-</p>
+此脚本打开卧室的灯，等待 `minutes` 字段要求的分钟数，然后打开客厅的灯。如果在等待期间再次启动，它会重新开始。
 
-### Passing variables to scripts
+- **脚本**：Wake up
+  - **字段**：Minutes，一个 0 到 60 的数字，**默认值**为 5
+  - **模式**：Restart
+- **动作**：Activity: Log activity
+  - **名称**：`Wake up`
+  - **消息**：`started`
+  - **实体 ID**：Wake up script
+- **动作**：Turn on light
+  - **目标**：Bedroom light (`light.bedroom`)
+- **动作**：Wait for time to pass (delay)
+  - **时长**：**Minutes** 字段的值
+- **动作**：Turn on light
+  - **目标**：`turn_on_entity` 变量中的灯，此处为客厅的灯（`light.living_room`）
 
-在调用动作时，可以向脚本传递变量，这些变量会在该脚本的模板中可用。
+时长和目标来自模板，而 `turn_on_entity` 变量是为整个脚本设置的。这些部分只能在 YAML 中设置。
 
-如果要通过 UI 配置脚本接收变量，可在脚本编辑器中把变量添加为字段。
-1. 在脚本编辑器中，打开三点菜单，选择 **添加字段**。
-2. 在基本信息和 **序列** 之间会新增一个名为 **字段** 的区域。
-3. 输入字段名称，并为每个字段选择类型和选项。
-4. 这里配置的字段会显示在其他 UI 编辑器中，例如在自动化里调用该脚本时，会根据字段类型显示对应输入项。
-5. 使用字段数据时，请使用添加字段时的 **字段键名** 作为模板变量，参考下方示例。
-
-在脚本中使用这些变量时，需要使用模板：
-
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# `configuration.yaml` 配置示例
-script:
-  notify_pushover:
-    description: "Send a pushover notification"
+script: |
+  wake_up:
+    alias: "Wake up"
+    icon: "mdi:party-popper"
+    description: >
+      Turns on the bedroom lights and then the living room lights after a delay
+    variables:
+      turn_on_entity: light.living_room
     fields:
-      title:
-        description: "The title of the notification"
-        example: "State change"
-      message:
-        description: "The message content"
-        example: "The light is on!"
+      minutes:
+        name: "Minutes"
+        description: >
+          The amount of time to wait before turning on the living room lights
+        default: 5
+        selector:
+          number:
+            min: 0
+            max: 60
+            step: 1
+            unit_of_measurement: minutes
+            mode: slider
+    # If started again while it's still running, start over
+    mode: restart
     sequence:
-      - condition: state
-        entity_id: switch.pushover_notifications
-        state: "on"
-      - action: notify.pushover
+      - action: logbook.log
         data:
-          title: "{{ title }}"
-          message: "{{ message }}"
+          name: "Wake up"
+          message: "started"
+          entity_id: script.wake_up
+      - alias: "Bedroom lights on"
+        action: light.turn_on
+        target:
+          entity_id: light.bedroom
+        data:
+          brightness: 100
+      - delay:
+          minutes: "{{ minutes | default(5) }}"
+      - alias: "Living room lights on"
+        action: light.turn_on
+        target:
+          entity_id: "{{ turn_on_entity }}"
 ```
 
+</details>
 
-除了自动化编辑器 UI 外，也可以在动作数据中向脚本传递变量。你既可以直接调用脚本，也可以使用通用 `script.turn_on` 动作。两者差异见[等待脚本完成](#waiting-for-script-to-complete)。所有动作数据都会作为模板变量可用，即使它们没有在脚本中定义为字段。下面示例展示了如何直接调用脚本：
+### 在 YAML 中向脚本传递值
 
+在 YAML 中，当您运行脚本本身时，动作 `data` 中的每个值都会成为脚本中的一个变量，即使脚本没有为它定义字段：
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# `configuration.yaml` 配置示例
-automation:
+automation: |
   triggers:
-    - trigger: state
-      entity_id: light.bedroom
-      from: "off"
-      to: "on"
+    - trigger: light.turned_on
+      target:
+        entity_id: light.bedroom
   actions:
     - action: script.notify_pushover
       data:
@@ -187,18 +234,19 @@ automation:
         message: "The light is on!"
 ```
 
+</details>
 
-下面示例展示了使用 `script.turn_on` 动作：
+使用[**Turn on script**](/home-assistant/actions/script.turn_on/)时，请将值放在 `variables` 下：
 
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-# `configuration.yaml` 配置示例
-automation:
+automation: |
   triggers:
-    - trigger: state
-      entity_id: light.bedroom
-      from: "off"
-      to: "on"
+    - trigger: light.turned_on
+      target:
+        entity_id: light.bedroom
   actions:
     - action: script.turn_on
       target:
@@ -209,98 +257,158 @@ automation:
           message: "The light is on!"
 ```
 
+</details>
 
-:::note
-可在模板中使用的脚本变量包括：
-- 在配置中通过字段提供的变量
-- 启动脚本时在动作数据中传入的变量
-- `this` 变量，其值是当前脚本状态的字典
+<a id="waiting-for-a-script-to-complete"></a>
 
+### 在 YAML 中等待脚本完成
 
-:::
-### Waiting for Script to Complete
+要在脚本运行时执行其他步骤，同时稍后仍等待它完成，请使用[**Turn on script**](/home-assistant/actions/script.turn_on/)启动它，并等待其实体再次变为 off。这样，如果第二个脚本失败，第一个脚本也不会被停止：
 
-当“直接”调用脚本（如 `script.NAME`）时，调用方脚本会等待被调用脚本执行结束。
-如果被调用脚本发生错误并中止，调用方脚本也会中止。
-
-当通过 `script.turn_on` 动作调用一个或多个脚本时，调用方脚本_不会_等待。它会按列出的顺序依次启动脚本，并在最后一个脚本启动后立即继续执行。
-被调用脚本中的错误导致其中止时，_不会_影响调用方脚本。
-
-<p class='img'>
-  <img src='/home-assistant/images/integrations/script/script_wait.jpg'>
-</p>
-
-下面示例展示了调用方脚本不等待的场景。它会在被调用脚本“后台运行”时执行其他操作，然后再通过 `wait_template` 等待其完成。
-这种方式还可用于让调用方脚本等待被调用脚本结束，但在被调用脚本因错误中止时，调用方脚本_不会_被中止。
-
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-script:
+script: |
   script_1:
     sequence:
       - action: script.turn_on
         target:
           entity_id: script.script_2
-      # 在第二个脚本运行期间执行其他步骤...
-      # 现在等待被调用脚本完成。
+      # Perform some other steps here while the second script runs
+      # Now wait for the second script to finish
       - wait_template: "{{ is_state('script.script_2', 'off') }}"
-      # 然后继续做其他事情...
+      # Now do some other things
   script_2:
     sequence:
-      # 与第一个脚本同时执行一些操作...
+      # Do some things at the same time as the first script
+      - delay: 5
 ```
 
+</details>
 
-### 完整配置
+## 动作列表
 
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 启动和停止脚本的示例
+
+脚本与自动化配合得很好。自动化可以在发生某些事情时启动脚本、为脚本的字段赋值，或停止仍在运行的脚本。这些示例是使用[包含字段、变量和模式的示例](#example-with-fields-variables-and-a-mode)中 Wake up 脚本的自动化。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：每天早上运行唤醒脚本
+
+每天早上 7:00，此自动化运行 Wake up 脚本，并填写其 **Minutes** 字段。因为自动化运行的是脚本本身，所以该字段在动作中显示为输入项。
+
+- **触发器**：Time，在 07:00
+- **动作**：Wake up（脚本）
+  - **Minutes**：10
+
+<details>
+<summary>YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-script: 
-  wakeup:
-    alias: "起床"
-    icon: "mdi:party-popper"
-    description: "先打开卧室灯，延迟后再打开客厅灯"
-    variables:
-      turn_on_entity: group.living_room
-    fields:
-      minutes:
-        name: 分钟
-        description: "打开客厅灯前需要等待的时间"
-        selector:
-          number:
-            min: 0
-            max: 60
-            step: 1
-            unit_of_measurement: 分钟
-            mode: slider
-    # 如果脚本运行中再次被调用（通常处于 delay 阶段），则从头开始执行。
-    mode: restart
-    sequence:
-      # 这是 Home Assistant 脚本语法
-      - event: LOGBOOK_ENTRY
-        event_data:
-          name: Paulus
-          message: 起床中
-          entity_id: device_tracker.paulus
-          domain: light
-      - alias: "打开卧室灯"
-        action: light.turn_on
-        target:
-          entity_id: group.bedroom
-        data:
-          brightness: 100
-      - delay:
-          # 支持 seconds、milliseconds、minutes、hours
-          minutes: "{{ minutes }}"
-      - alias: "打开客厅灯"
-        action: light.turn_on
-        target:
-          entity_id: "{{ turn_on_entity }}"
+automation: |
+  alias: "Run the wake-up script every morning"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: script.wake_up
+      data:
+        minutes: 10
 ```
 
+</details>
 
-## 视频教程
+</details>
 
-本视频教程讲解了脚本的工作方式、如何在脚本中使用字段，以及如何在脚本中使用响应变量。
+### 自动化：当您关闭卧室灯时停止唤醒脚本
 
-<lite-youtube videoid="vD_xckjQxRk" videotitle="掌握 Home Assistant 脚本：完整指南" posterquality="maxresdefault"></lite-youtube>
+如果在 Wake up 脚本仍在等待时关闭卧室灯，此自动化会停止该脚本，这样客厅的灯就不会打开。
+
+- **触发器**：Light turned off
+  - **目标**：Bedroom light (`light.bedroom`)
+- **条件**：State
+  - **实体**：Wake up (`script.wake_up`)
+  - **状态**：On
+- **动作**：Script: Turn off script
+  - **目标**：Wake up (`script.wake_up`)
+
+<details>
+<summary>YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Stop the wake-up script when the bedroom light turns off"
+  triggers:
+    - trigger: light.turned_off
+      target:
+        entity_id: light.bedroom
+  conditions:
+    - condition: state
+      entity_id: script.wake_up
+      state: "on"
+  actions:
+    - action: script.turn_off
+      target:
+        entity_id: script.wake_up
+```
+
+</details>
+
+</details>
+
+## 故障排除
+
+<a id="script-cant-be-edited-in-the-editor"></a>
+
+<details>
+<summary>无法在编辑器中编辑脚本</summary>
+
+### 症状
+
+当您打开脚本时，编辑器显示“此脚本无法从 UI 编辑，因为它未存储在 'scripts.yaml' 文件中。”
+
+#### 描述
+
+该脚本不在 `scripts.yaml` 文件中，例如因为它直接写在您的 `configuration.yaml` 文件中。编辑器只能修改 `scripts.yaml` 中的脚本。
+
+#### 解决方法
+
+1. 打开脚本，选择**菜单** [mdi:dots-vertical] > **迁移**。
+2. 选择**保存**。
+   - 该脚本现在已存储在 `scripts.yaml` 中。
+3. 从原来所在的 YAML 文件中删除旧脚本。
+4. 要加载更改，请运行[**Reload scripts**](/home-assistant/actions/script.reload/)动作，或重启 Home Assistant。
+
+</details>
+
+<a id="script-is-unavailable"></a>
+
+<details>
+<summary>脚本不可用</summary>
+
+### 症状
+
+脚本实体显示为**不可用**，并且脚本不运行。
+
+#### 描述
+
+脚本的配置无效，例如由于 YAML 中的拼写错误。Home Assistant 会为此创建一个修复项。
+
+#### 解决方法
+
+1. 前往 [![Open **Settings** > **System** > **Repairs** in your Home Assistant instance.](https://my.home-assistant.io/badges/repairs.svg)](https://my.home-assistant.io/redirect/repairs/)，打开该脚本的修复项。
+2. 修复脚本的配置并保存。
+
+</details>

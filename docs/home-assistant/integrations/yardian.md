@@ -1,35 +1,53 @@
 ---
 title: Yardian
-description: 'Yardian 集成可让您控制 Yardian 智能喷灌控制器(https://yardian.com/products/yardian-pro-smart-sprinkler-controller/)。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Irrigation
-  - Sensor
-  - Switch
-ha_config_flow: true
 ha_release: 2023.9
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@h3l1o5'
 ha_domain: yardian
+ha_integration_type: device
+ha_category:
+  - Garden & plants
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @aeon-matrix
 ha_platforms:
   - binary_sensor
+  - button
   - sensor
   - switch
-ha_integration_type: device
+description: 如何在 Home Assistant 中集成 Yardian 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Yardian
 
-**Yardian** 集成可让您控制 [Yardian 智能喷灌控制器](https://yardian.com/products/yardian-pro-smart-sprinkler-controller/)。
+**Yardian** 集成 允许您控制 [Yardian 智能洒水控制器](https://yardian.com/products/yardian-pro-smart-sprinkler-controller/)。
 
-Home Assistant 目前支持以下平台：
+目前 Home Assistant 支持以下平台：
 
-- Switch - 可查看各分区状态并进行控制。
-- Binary sensor - 显示浇灌状态，以及待机和防冻相关诊断信息。还会按分区提供启用状态诊断，但默认禁用。
+- 开关（Switch）- 允许您查看区域（zone）的状态并进行控制。
+- 二元传感器（Binary sensor）- 显示洒水状态以及待机和防冻诊断信息。提供按区域启用的诊断信息，但[默认为禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Yardian device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yardian)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yardian) 按钮。
+
+- 搜索 **Yardian** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 在配置过程中，您需要手动设置 **Host** 和 **Access Token**。您可以在 [Yardian App](https://yardian.com/app/) 中找到它们。
 
@@ -39,21 +57,49 @@ Home Assistant 目前支持以下平台：
 
 **Yardian** 集成提供以下实体。
 
-### 二进制传感器
+### 二元传感器
 
-- **Watering running**：当某个分区正在浇灌时为 `on`。
+- **Watering running**：当某个区域正在灌溉时为 `on`。
 - **Standby**：当控制器处于待机模式时为 `on`。
-- **Freeze prevent**：当控制器启用防冻保护时开启。
-- **Zone enabled**：如果某个分区已启用，则为 `on`。这些实体会按分区创建，且默认禁用。
+- **Freeze prevent**：当控制器启用防冻功能时开启。
+- **Zone enabled**：如果某个区域已启用则为 `On`。这些实体默认为禁用状态，并按区域创建。
 
+### 按钮
 
-## 操作
+- **Stop all irrigation**：默认启用。按下此按钮实体会立即停止所有当前活跃的区域。
 
-### yardian.start_irrigation
+## 动作
 
-按指定分钟数启动一个分区。此操作接受一个 Yardian 分区开关实体，并允许指定持续时间。
+## 动作列表
 
-| 数据属性 | 可选 | 说明 |
-| -------- | ---- | ---- |
-| `entity_id` | yes | 要开启的 Yardian 分区开关 |
-| `duration` | no | 此分区保持开启的分钟数 |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 故障排除
+
+### 更新访问令牌
+
+如果 Home Assistant 报告身份验证错误，请前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，选择 **Yardian**，并按照重新身份验证提示操作。输入来自 [Yardian app](https://yardian.com/app/) 的当前访问令牌。
+
+Home Assistant 会为同一控制器验证令牌，并保留您现有的设备、实体和设置。
+
+如果您更改了访问令牌但没有出现提示，请重新加载 Yardian 集成以再次检查令牌。临时连接故障会自动重试，无需重新进行身份验证。
+
+## 移除集成
+
+要从 Home Assistant 中移除 Yardian，请删除其集成条目。您仍可以在 Yardian app 中继续使用您的控制器。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

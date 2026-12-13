@@ -1,55 +1,62 @@
 ---
 title: Ondilo ICO
-description: 'Ondilo(https://ondilo.com/en/) 的 ICO 是一个小型连接设备，您只需将其放入泳池或水疗中心即可。 ICO 持续分析您的泳池/水疗中心的水质并通过其应用程序通知您。 ICO提供个性化推荐，以便您在正确的时间以正确的比例使用正确的产品。'
-
-ha_category:
-  - Sensor
 ha_release: 2021.2
+ha_domain: ondilo_ico
+ha_integration_type: hub
+ha_category:
+  - Pools & spas
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@JeromeHXP'
-ha_domain: ondilo_ico
+  - @JeromeHXP
 ha_platforms:
   - sensor
-ha_integration_type: hub
+description: 有关如何配置 Ondilo ICO 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Ondilo ICO
 
-[Ondilo](https://ondilo.com/en/) 的 ICO 是一个小型连接设备，您只需将其放入泳池或水疗中心即可。 ICO 持续分析您的泳池/水疗中心的水质并通过其应用程序通知您。 ICO提供个性化推荐，以便您在正确的时间以正确的比例使用正确的产品。
+[Ondilo](https://ondilo.com/en/) 的 ICO 是一个小型联网设备，只需将其放入泳池或水疗池中即可。ICO 会持续分析您泳池/水疗池的水质，并通过其应用程序通知您。ICO 提供个性化建议，让您在合适的时间以合适的比例使用合适的产品。
 
-Home Assistant 目前支持以下信息：
+目前 Home Assistant 支持以下信息：
 
 - 水温
-- 氧化还原电位（ORP/氧化还原）
-- 酸碱度
-- TDS（总溶解固体）或盐
+- 氧化还原电位（ORP/Redox）
+- pH
+- TDS（总溶解固体）或盐度
 - 电池
-- 接收信号强度指示
+- RSSI
 
-将为所有这些数据创建传感器。
+系统将为上述所有数据创建传感器实体。
 
-## Prerequisites
+## 前提条件
 
-- Password from the **Ondilo mobile app**.
-   - The password used to log in to the Ondilo website usually does not work for the Home Assistant/API authentication, as it is not linked to the API.
-## Configuration
+- **Ondilo 移动应用**的密码。
+   - 用于登录 Ondilo 网站的密码通常无法用于 Home Assistant/API 身份验证，因为它未与 API 关联。
 
-To add the **Ondilo ICO** hub to your Home Assistant instance, use this My button:
+## 配置
+
+要将 Ondilo ICO hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ondilo_ico)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=ondilo_ico).
-- From the list, select **Ondilo ICO**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ondilo_ico) 按钮。
+
+- 搜索 **Ondilo ICO** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## Known limitations
+## 已知限制
 
-- 尚不支持推荐。
+- 尚不支持建议功能。

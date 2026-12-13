@@ -1,21 +1,22 @@
 ---
-title: Home Assistant Cast（预览版）
-description: '今天是我的生日。我33岁了。为了庆祝，我想分享一个我一直在开发的项目预览：Home Assistant Cast。这是 Home Assistant Lovelace 界面，但是专为支持 Cast 的设备设计的，比如 Chromecast 或带有屏幕的 Google Assistant 设备。'
+title: Home Assistant Cast (preview)
+description: Home Assistant Cast 首次抢先预览，这一全新用户界面将运行在支持 Cast 的设备上。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant Cast（预览版）
 
-今天是我的生日。我33岁了。为了庆祝，我想分享一个我一直在开发的项目预览：Home Assistant Cast。这是 Home Assistant Lovelace 界面，但是专为支持 Cast 的设备设计的，比如 Chromecast 或带有屏幕的 Google Assistant 设备。
+# Home Assistant Cast (preview)
+
+今天是我的生日。我 33 岁了。为了庆祝，我想分享一个我一直在开发的项目预览：Home Assistant Cast。它是 Home Assistant 的 Lovelace 界面，但面向支持 Cast 的设备，例如 Chromecast 或带屏幕的 Google Assistant 设备。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.jpg' alt='Photo of a Google Nest Hub running the Home Assistant Cast interface.'>
 运行 Home Assistant Cast 界面的 Google Nest Hub 照片。
 </p>
 
-它可以在任何支持 Cast 的设备上运行，如果可用，还允许用户使用触摸屏与界面进行交互。该界面基于 Lovelace 构建，因此它具有您现在所习惯的同样强大的功能和实时交互体验。
+它适用于任何支持 Cast 的设备，如果设备配备触摸屏，用户还可以通过触摸屏与界面进行交互。该界面基于 Lovelace 构建，因此具备你如今已经习惯的同样强大的功能和实时交互体验。
 
-Chromecast 应用通常从浏览器或 Android/iOS 移动应用启动。但如果只有一种解决方案，那就不是 Home Assistant 了。Home Assistant 与 Chromecast 的集成已有5年多的历史。这意味着您将能够作为自动化的一部分启动 Home Assistant Cast。例如，当检测到前门有访客时，您可以在电视上显示信息。太棒了！
+Chromecast 应用通常从浏览器或 Android 或 iOS 上的移动应用启动。但如果只有一种解决方案，那就不像 Home Assistant 了。Home Assistant 与 Chromecast 的集成已经超过 5 年。这意味着你将能够在自动化中启动 Home Assistant Cast。例如，当前门检测到访客时，你可以在电视上显示信息。很棒吧！
 
-有关其工作原理的完整演示，请观看以下视频：
+有关其工作原理的完整演示讲解，请观看下面的视频：
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/Y1IcFukTuPY" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>

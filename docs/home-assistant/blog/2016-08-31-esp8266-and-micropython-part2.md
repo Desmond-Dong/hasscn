@@ -1,25 +1,24 @@
 ---
 title: ESP8266 与 MicroPython - 第 2 部分
-description: '<img src=''/home-assistant/images/blog/2016-07-micropython/micropython.png'' style=''clear: right; border:none; box-shadow: none; float: right。'
+description: 在基于 ESP8266 的设备上使用 MicroPython 和 MQTT，并配合 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# ESP8266 与 MicroPython - 第 2 部分
 
 <img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-那么，[ESP8266 与 MicroPython](/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分是不是有点不过瘾？这次我们更进一步：不再只是从 Home Assistant 取数据，而是创建我们自己的传感器，把它的状态详情主动发送到 Home Assistant 实例。
+好吧，[ESP8266 与 MicroPython](/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
 
 <!--more-->
 
-除了 [HTTP POST](https://en.wikipedia.org/wiki/POST_(HTTP)) 请求，从作者视角看，MQTT 是 DIY 设备发布信息最快捷的方式。
+除了 [HTTP POST](https://en.wikipedia.org/wiki/POST_(HTTP)) 请求之外，MQTT 是（从作者的角度来看）使用 DIY 设备发布信息的最快方式。
 
-你需要做一个选择：传感器数据是由系统去拉取，还是通过 [轮询](https://en.wikipedia.org/wiki/Polling_(computer_science)) 获取？对于温度这种变化较慢的值，隔几秒读取一次完全没问题。但如果是人体移动传感器，状态变化就应该立刻在 Home Assistant 中可见，否则可能会漏掉事件。这意味着传感器必须主动把数据发送给 Home Assistant。
+你必须做出一个决定：你是想拉取还是[轮询](https://en.wikipedia.org/wiki/Polling_(computer_science))传感器的信息？对于像温度这样变化缓慢的数值，等待几秒钟来获取数值完全没有问题。但如果是运动探测器，状态变化就应该立即在 Home Assistant 中可用，否则可能会被错过。这意味着传感器必须主动将数据发送到 Home Assistant。
 
-“拉取”模式的一个示例是 [aREST](/home-assistant/integrations/arest#sensor)。这是一种让 ESP8266 设备配合 Arduino IDE 工作的好方法。
+拉取的一个例子是 [aREST](/home-assistant/integrations/arest#sensor)。这是使用基于 ESP8266 的设备和 Arduino IDE 的一种绝佳方式。
 
 ## MQTT
 
-你可以在 [MicroPython](https://github.com/micropython/micropython-lib) 库概览中的 [umqtt](https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple) 章节找到 MQTT 发布与订阅的简单示例。
+你可以在 [MicroPython](https://github.com/micropython/micropython-lib) 库概览的 [umqtt](https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple) 部分找到使用 MQTT 进行发布和订阅的简单示例。
 
-下面的示例改编自 [@davea](https://github.com/davea) 的工作成果，我们不想重复造轮子。这个配置方案很巧妙：通过 `/config.json` 文件保存配置细节，从而简化代码。ESP8266 设备会每 5 秒发送一次某个引脚的值。
+下面的示例改编自 [@davea](https://github.com/davea) 的成果，因为我们不想重复造轮子。其配置功能非常巧妙，通过使用一个名为 `/config.json` 的文件来存储配置细节，从而简化了代码。ESP8266 设备将每 5 秒发送一次引脚的值。
 
 ```python
 import machine
@@ -82,7 +81,7 @@ if __name__ == '__main__':
     main()
 ```
 
-订阅 `home/#` 主题，或者创建一个 [MQTT sensor](/home-assistant/integrations/sensor.MQTT/)，即可检查传感器值是否已发布。
+订阅主题 `home/#` 或创建一个 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)，以检查传感器数值是否已发布。
 
 ```bash
 mosquitto_sub -h 192.168.1.19 -v -t "home/#"
@@ -95,4 +94,4 @@ sensor:
     name: "MicroPython"
 ```
 
-[@davea](https://github.com/davea) 还创建了 [sonoff-MQTT](https://github.com/davea/sonoff-MQTT)。这份代码同样适用于基于 ESP8622 的设备，并展示了如何用按钮控制继电器。
+[@davea](https://github.com/davea) 创建了 [sonoff-mqtt](https://github.com/davea/sonoff-mqtt)。这段代码同样可以在基于 ESP8622 的设备上运行，并展示了如何使用按钮来控制继电器。

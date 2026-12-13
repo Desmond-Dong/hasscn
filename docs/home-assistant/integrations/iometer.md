@@ -1,75 +1,100 @@
 ---
 title: IOmeter
-description: 'The IOmeter integration fetches data from your IOmeter(https://iometer.de/produkt/) device, by using the local HTTP API. 本页属于 Home Assistant 中文文档。'
 ha_release: 2025.3
-ha_category:
-  - Energy
-  - Sensor
-ha_codeowners:
-  - '@jukrebs'
-ha_quality_scale: bronze
 ha_domain: iometer
 ha_integration_type: device
-ha_iot_class: Local Polling
+ha_category:
+  - Meters & monitoring
+ha_iot_class: Local Push
+ha_quality_scale: bronze
 ha_config_flow: true
-ha_zeroconf: true
+ha_codeowners:
+  - @jukrebs
 ha_platforms:
   - binary_sensor
   - sensor
+description: 将 IOmeter 集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # IOmeter
 
-The **IOmeter** integration fetches data from your [IOmeter](https://iometer.de/produkt/) device, by using the local HTTP API.
+**IOmeter** 集成 集成通过本地 HTTP API 从您的 [IOmeter](https://iometer.de/produkt/) 设备获取数据。
 
-IOmeter is a German company that provides the IOmeter device for reading electricity meters.
+IOmeter 是一家德国公司，提供用于读取电表的 IOmeter 设备。
 
 :::important
-In order for the IOmeter to be used by Home Assistant, the Core/Bridge firmware version should be at least 62/69.
-
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+要让 Home Assistant 使用 IOmeter，Core/Bridge 固件版本应至少为 62/69。
 :::
 
-### Configuration parameters
+## 配置
 
-```yaml
-IP address:
-  description: The IP address of your IOmeter.
-```
+要将 IOmeter device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Data updates
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=iometer)
 
-The integration will update its sensors by polling the IOmeter Bridge every ten seconds for new values. We recommend using USB-C power for the IOmeter Core instead of batteries.
+<details>
+<summary>手动配置步骤</summary>
 
-## Available sensors
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-The following sensors are supported:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-- Power (W): Active power
-- Total energy usage (kWh): How much energy the meter used
-- Total energy usage T1 (kWh): How much energy the meter used on tariff T1
-- Total energy usage T2 (kWh): How much energy the meter used on tariff T2
-- Total energy returned (kWh): How much energy the meter returned to the grid
-- Meter number: Electricity meter number
-- Pin status: Electricity meter pin status
-- Core battery level: Battery level of the IOmeter Core in percent
-- Core power status: Battery or USB-C power for the IOmeter Core
-- Signal strength WiFi: WiFi connection strength of the Bridge
-- Signal strength Core/Bridge: Sub-GHz connection strength between Core and Bridge
-- Core/Bridge connection status: If Core and Bridge are connected
-- Core attachment status: If the IOmeter Core is attached to the electricity meter
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=iometer) 按钮。
 
-## Troubleshooting
+- 搜索 **IOmeter** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-There are no commonly known issues with this integration.
+</details>
 
-## Removing the integration
+### 配置参数
 
-This integration follows standard integration removal. No extra steps are required.
+- **`IP address`**：您的 IOmeter 的 IP 地址。
 
-### To remove an integration instance from Home Assistant
+## 数据更新
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+该集成将每十秒轮询一次 IOmeter Bridge 以获取新值，从而更新其传感器。我们建议为 IOmeter Core 使用 USB-C 供电，而不是电池。
+
+## 可用传感器
+
+支持以下传感器：
+
+- Power (W)：有功功率
+- Total energy usage (kWh)：电表使用了多少电能
+- Total energy usage T1 (kWh)：电表在费率 T1 下使用了多少电能
+- Total energy usage T2 (kWh)：电表在费率 T2 下使用了多少电能
+- Total energy returned (kWh)：电表向电网回馈了多少电能
+- Meter number：电表编号
+- Pin status：电表 PIN 状态
+- Core battery level：IOmeter Core 的电池电量（百分比）
+- Core power status：IOmeter Core 使用电池还是 USB-C 供电
+- Signal strength WiFi：Bridge 的 WiFi 连接强度
+- Signal strength Core/Bridge：Core 与 Bridge 之间的 Sub-GHz 连接强度
+- Core/Bridge connection status：Core 与 Bridge 是否已连接
+- Core attachment status：IOmeter Core 是否已安装到电表上
+
+## 故障排除
+
+此集成没有常见的已知问题。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

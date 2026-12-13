@@ -1,43 +1,44 @@
 ---
-title: 面向所有人的 Home Assistant
-description: '通过 Home Assistant，我们希望在后台默默提供帮助，让人们更自在地生活。2016 年我写过一篇关于理想家庭自动化(https://www.home-assistant.io/博客/2016/01/19/perfect-home-automation/)的文章，详细说明了这一观点。'
+title: 人人可用的 Home Assistant
+description: 让它更简单。我们正在让 Home Assistant 更易于使用、配置和参与贡献。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 面向所有人的 Home Assistant
 
-通过 Home Assistant，我们希望在后台默默提供帮助，让人们更自在地生活。2016 年我写过一篇关于[理想家庭自动化](https://www.home-assistant.io/博客/2016/01/19/perfect-home-automation/)的文章，详细说明了这一观点。从那以后我们一直在朝这个方向努力。
+# 人人可用的 Home Assistant
 
-2019 年我们的重点是“Make It Easier”（[State of the Union 详见此处](https://youtu.be/tc17q1Zn0Xs?t=1271)）。我们让 Home Assistant 在使用、配置和贡献方面都更简单。每简化一步，就能让更多人用得上。还有很多事情可以继续简化，而这正好，因为 2020 近在眼前，我们还有很多要做的事 :-)
+借助 Home Assistant，我们希望帮助人们更好地生活，同时在后台默默提供协助。我在 2016 年曾写过一篇关于[完美家庭自动化](https://www.home-assistant.io/blog/2016/01/19/perfect-home-automation/)的文章，阐述了我的看法。从那时起，我们一直在朝这个方向努力。
 
-在感恩节期间，Home Assistant 登上了 [Hacker News](https://news.ycombinator.com/item?id=21665125) 热门第一。这个网站聚焦计算机科学与创业。评论区有很多用户分享了正面体验，其中一条留言让我印象深刻，想分享给大家：
+2019 年，我们专注于"让它更简单"（[详见 State of the Union](https://youtu.be/tc17q1Zn0Xs?t=1271)）。我们让 Home Assistant 更易于使用、配置和参与贡献。每当我们让它变得更简单，就会有更多人能够使用它。仍有许多地方可以变得更简单，这很好，因为 2020 年即将到来，我们正需要事情做 :-)
 
-<blockquote style='font-size:1em'>
-我只想说一句：如果没有 Home Assistant，作为一名四肢瘫痪患者，我的生活会糟糕 1340 万个百分点。身体受限但能拥有像 Home Assistant 这样开放的系统，真的太不可思议了。我几乎把家里所有东西都自动化了，而 Home Assistant 一次都没掉链子。
-<br><br>
-再加上这是我这些年来见过对新手最友好的社区之一，这就成了一件非常了不起的事。
-<br><br>
-我已经用了它好几年。我试过所有其他开源替代方案，但对我来说都无法接近它的体验。事实上，我现在还正在折腾我的安装。
-<br><br>
-显然我没法自己给手机插线充电，所以我写了一个小自动化：当手机电量低于 20% 时，它会检查家里有谁在，通过音箱播报“我的手机需要充电”，或者在有号码的情况下直接发短信提醒。
-<br><br>
-这真的太酷了。我非常认真地说，它极大地改善了我作为四肢瘫痪患者的生活。
-<br><br>
-– <a href="https://news.ycombinator.com/item?id=21666909">escapologybb on Hacker News</a>
-</blockquote>
-
-这真的太棒了。我很喜欢看到这位用户因此过上更舒适的生活，这非常鼓舞人心。
-
-我也很喜欢上面那条评论的第一条回复。它提醒我们：我们常常用自己的视角评判事物，而这个视角并不一定完整。
+感恩节期间，Home Assistant 登上了专注于计算机科学和创业的社交新闻网站 [Hacker News](https://news.ycombinator.com/item?id=21665125) 的第一名。评论中有许多用户分享了他们的积极体验。有一条评论让我印象深刻，我想分享给大家：
 
 <blockquote style='font-size:1em'>
-感谢你的评论。说实话，我带着偏见来到这场讨论里，先入为主地觉得我的世界里不需要那么多自动化。而你给出了非常具体的证据，说明一个人眼中的“没必要”，可以被这类系统带来的巨大好处（确实是 1340 万）彻底改写。
+只想说，如果没有 Home Assistant，我这个四肢瘫痪者的生活会糟糕 1340 万个百分点。作为一个四肢瘫痪的人，能拥有像 Home Assistant 这样开放的东西真是太棒了，我已经把家里的所有东西都自动化了，而 Home Assistant 从未出过问题。
 <br><br>
-谢谢你让我反思并拓宽了视角。有时候，更多技术确实能带来实实在在的帮助。
+再加上这是我很长时间以来遇到的对新手最友好的社区之一，你就得到了一件真正了不起的东西。
 <br><br>
-附言：你使用它的方式既有创意又很棒！
+我已经用了好几年，也试过所有其他开源替代品，但对我来说没有一个能真正与之相比。事实上，我现在正在摆弄我的安装。
 <br><br>
-– <a href="https://news.ycombinator.com/item?id=21667056">cmroanirgo on Hacker News</a>
+显然，我自己无法把手机插上充电，所以我正在写一个小自动化：当我的手机电量低于 20% 时，它会检查谁在家里，并通过扬声器播报我的手机需要充电，或者如果我有对方的电话号码，就给他们发一条短信。
+<br><br>
+这真是太酷了，我是非常认真地说明这让四肢瘫痪的我的生活变得多么轻松。
+<br><br>
+– <a href="https://news.ycombinator.com/item?id=21666909">escapologybb，来自 Hacker News</a>
 </blockquote>
 
-随着 Home Assistant 持续成长与演进，希望我们不要只从自己的需求和视角评判新增功能与变化。也请想想它如何帮助其他（潜在）Home Assistant 用户。我们的目标是：让注重隐私的家庭自动化平台，真正对所有人可及，无论背景、地域或收入如何。
+这真是太棒了。我很高兴这位用户能够过上更舒适的生活。这真的非常鼓舞人心。
+
+我也很喜欢上面那条评论的第一条回复。它揭示了我们往往从自己的角度去评判事物，而我们的视角可能无法呈现全貌。
+
+<blockquote style='font-size:1em'>
+感谢你的评论。可以说，我是带着偏见来参与这场讨论的，预先认定我的世界里不需要那么多自动化，而你给出了具体的证据，说明这种系统带来的巨大优势（事实上是 1340 万个百分点）可以平衡掉某些人眼中的"无所谓"。
+<br><br>
+感谢你让我心悦诚服地认错，并拓宽了我的视野。有时候，更多的技术确实是有帮助的。
+<br><br>
+另外：你应用它的方式也很有创意、非常棒！
+<br><br>
+– <a href="https://news.ycombinator.com/item?id=21667056">cmroanirgo，来自 Hacker News</a>
+</blockquote>
+
+随着 Home Assistant 的成长和演进，让我们确保不要仅从自己的视角和需求来评判新增功能和变更。想一想它能如何帮助其他（潜在的）Home Assistant 用户。我们的目标是让一个注重隐私的家庭自动化平台触手可及，无论背景、地域或收入如何。
 
 Paulus

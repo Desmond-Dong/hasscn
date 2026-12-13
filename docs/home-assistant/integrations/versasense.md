@@ -1,35 +1,30 @@
 ---
 title: VersaSense
-description: 'The VersaSense integration supports the VersaSense Edge Gateway. The gateway is able to control hubs and their peripherals (sensors and actuators) in the。'
-date: 2019-11-19 14:00
+date: '2019-11-19 14:00'
 ha_release: 0.103
-ha_category:
-  - Hub
-  - Sensor
-  - Switch
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@imstevenxyz'
 ha_domain: versasense
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Sensors
+  - Wireless protocols
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
+ha_codeowners:
+  - @imstevenxyz
 ha_platforms:
   - sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 集成您的 VersaSense MicroPnP 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# VersaSense
 
-The **VersaSense** integration supports the VersaSense Edge Gateway. The gateway is able to control hubs and their peripherals (sensors and actuators) in the mesh network.
+**VersaSense** 集成 支持 VersaSense Edge Gateway。该网关可以控制网状网络中的集线器及其外设（传感器和执行器）。
 
-## Configuration
+## 配置
 
-To enable VersaSense in your installation, add it to your "`configuration.yaml`" file.
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中启用 VersaSense，请将其添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -39,21 +34,21 @@ versasense:
 
 ```yaml
 host:
-  description: "The IP address or hostname of the VersaSense gateway. Including *protocol* and *port*, e.g., `https://gateway.versasense.com:8889`"
+  description: "VersaSense 网关的 IP 地址或主机名。包括 *协议* 和 *端口*，例如 `https://gateway.versasense.com:8889`"
   required: true
   type: string
 ```
 
-## Supported hardware
+## 支持的硬件
 
-All VersaSense gateways with software version >= 1.0.2.10
+所有软件版本 >= 1.0.2.10 的 VersaSense 网关
 
-The integration is tested with following peripherals and devices:
+该集成已使用以下外设和设备进行测试：
 
-- S03 S04: Temperature and Humidity sensor
-- S06: Barometric Pressure sensor
-- S10: Light sensor
-- S17: Object detection sensor
-- S19: Buzzer actuator
-- Pxx: SmartMesh IP Hub
-- M01: SmartMesh Edge Gateway
+- S03 S04：温度和湿度传感器
+- S06：气压传感器
+- S10：光照传感器
+- S17：物体检测传感器
+- S19：蜂鸣器执行器
+- Pxx：SmartMesh IP 集线器
+- M01：SmartMesh Edge Gateway

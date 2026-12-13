@@ -1,167 +1,199 @@
 ---
 title: Liebherr
-description: 'Liebherr 集成可让您通过云端 SmartDevice HomeAPI(https://developer.liebherr.com/apis/smartdevice-homeapi/) 控制和监控 Liebherr(https://home.liebherr.com/) SmartDevice。'
 ha_release: 2026.3
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@mettolen'
 ha_domain: liebherr
-ha_integration_type: hub
-ha_zeroconf: true
-ha_config_flow: true
-ha_quality_scale: silver
 related:
   - url: https://home.liebherr.com/
-    title: Liebherr
+  - title: Liebherr
   - url: https://www.liebherr.com/en-us/refrigerators-freezers/smartdevice-3033395
-    title: Liebherr SmartDevice appliances
+  - title: Liebherr SmartDevice 家电
   - url: https://developer.liebherr.com/apis/smartdevice-homeapi/
-    title: Liebherr SmartDevice HomeAPI
-  - docs: /common-tasks/general/#defining-a-custom-polling-interval
-    title: Defining a custom polling interval
+  - title: Liebherr SmartDevice HomeAPI
+ha_integration_type: hub
 ha_category:
-  - Number
-  - Select
-  - Sensor
-  - Switch
+  - Cooking
+ha_iot_class: Cloud Push
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @mettolen
 ha_platforms:
+  - cover
   - diagnostics
+  - light
   - number
   - select
   - sensor
   - switch
+description: 将 Liebherr SmartDevice 家电集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Liebherr
 
-**Liebherr** 集成可让您通过云端 [SmartDevice HomeAPI](https://developer.liebherr.com/apis/smartdevice-homeapi/) 控制和监控 [Liebherr](https://home.liebherr.com/) SmartDevice 冰箱和冷柜。借助此集成，您可以监控温度、调整制冷设置，并创建自动化，以便在温度超过食品安全储存阈值时收到提醒。
+**Liebherr** 集成 集成允许您通过基于云的 [SmartDevice HomeAPI](https://developer.liebherr.com/apis/smartdevice-homeapi/) 控制和监控 [Liebherr](https://home.liebherr.com/) SmartDevice 冰箱和冷冻柜。通过此集成，您可以监控温度、调整制冷设置，并创建自动化，在温度超过安全食品储存阈值时向您发出警报。
 
-用例：监控食品储存温度、在超过阈值时发送提醒、优化能耗，并在您离家时自动调整制冷设置。
+使用场景：监控食品储存温度、在超过阈值时发送警报、优化能耗，以及在外出时自动调整制冷设置。
 
 ## 支持的设备
 
-此集成支持以下设备：
+此集成支持以下家电：
 
-- 支持 Wi-Fi 连接的 Liebherr SmartDevice 冰箱和冷柜
+- 具备 Wi-Fi 连接功能的 Liebherr SmartDevice 冰箱和冷冻柜
 
 ## 前提条件
 
-在设置集成之前，您需要从 Liebherr SmartDevice 应用中获取 API key：
+在设置此集成之前，您需要从 Liebherr SmartDevice 应用获取 API 密钥：
 
-1. 连接设备：下载 [SmartDevice 应用](https://smartdevice.onelink.me/OrY5/8neax8lp)，并将您的 Liebherr 设备连接到家庭 Wi-Fi 网络。按照[设置说明](https://go.liebherr.com/cb2ct1)完成初始配置。
+1. 连接您的家电：下载 [SmartDevice 应用](https://smartdevice.onelink.me/OrY5/8neax8lp)，并将您的 Liebherr 家电连接到家庭 WiFi 网络。按照[设置说明](https://go.liebherr.com/cb2ct1)完成初始配置。
 
-2. 获取 API key：
-   - 打开 SmartDevice 应用
-   - 前往 **Settings**
-   - 选择 **Become a beta tester**
-   - 启用 **Beta testing HomeAPI**
-   - 选择 **Generate new key**
-   - 复制 API key。该 API key 只能在应用中复制一次。
+2. 获取您的 API 密钥：
+   - 打开 SmartDevice 应用。
+   - 前往 **Settings**（设置）。
+   - 选择 **Become a beta tester**（成为 Beta 测试员）。
+   - 激活 **Beta testing HomeAPI**。
+   - 选择 **Generate new key**（生成新密钥）。
+   - 复制 API 密钥。API 密钥只能从应用中复制一次。
 
-3. 验证连接状态：只有通过 SmartDevice 应用连接到互联网的设备，才能通过 HomeAPI 访问。仅注册但未实际联网的设备不会显示在 Home Assistant 中。
+3. 验证连接：只有通过 SmartDevice 应用连接到互联网的家电才能通过 HomeAPI 访问。仅注册但未主动连接的家电不会出现在 Home Assistant 中。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Liebherr hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-当您的设备位于同一网络中时，此集成可被自动发现。如果自动发现无效，您也可以手动添加该集成。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=liebherr)
 
-```yaml
-API key:
-    description: "来自 Liebherr SmartDevice 应用的 API key（**Settings** > **Become a beta tester**）。注意：API key 只能在应用中复制一次。"
-```
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=liebherr) 按钮。
+
+- 搜索 **Liebherr** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+当您的家电处于同一网络时，可以自动发现此集成。如果自动发现不起作用，您可以手动添加该集成。
+
+- **`API key`**：来自 Liebherr SmartDevice 应用的 API 密钥（**Settings** > **Become a beta tester**）。注意：API 密钥只能从应用中复制一次。
 
 <details>
 <summary>更改温度单位</summary>
 
-
-Home Assistant 中显示的温度单位由 Home Assistant 系统设置控制，而不是由该集成或设备设置控制。
+Home Assistant 中显示的温度单位由您的 Home Assistant 系统设置控制，而不是由集成或家电设置控制。
 
 要在摄氏度和华氏度之间切换：
 
-1. Go to [**Settings** > **System** > **General**](https://my.home-assistant.io/redirect/general/).
-2. 在 **Unit system** 下选择：
-   - **Metric** 表示摄氏度 (°C)
-   - **Imperial** 表示华氏度 (°F)
-3. 温度实体会自动更新为您所选的单位显示。
+1. 前往 [![Open **Settings** > **System** > **General** in your Home Assistant instance.](https://my.home-assistant.io/badges/general.svg)](https://my.home-assistant.io/redirect/general/)。
+2. 在 **Unit system**（单位系统）下，选择以下之一：
+   - **Metric**（公制）对应摄氏度（°C）
+   - **Imperial**（英制）对应华氏度（°F）
+3. 温度实体将自动更新为您选择的单位显示。
 
-Liebherr 设备会根据设备自身设置的温度单位运行。Home Assistant 则会按照您在 Home Assistant 设置中配置的单位系统显示温度，并在需要时自动在摄氏度和华氏度之间转换。
-
+Liebherr 家电根据设备本身选择的温度单位运行。Home Assistant 以您在 Home Assistant 设置中配置的单位系统显示温度，并根据需要自动在摄氏度和华氏度之间转换。
 
 </details>
 
 ## 支持的功能
 
-**Liebherr** 集成为您的 SmartDevice 冰箱和冷柜分区提供温度监控与控制功能。
+**Liebherr** 集成为 SmartDevice 家电中的冰箱和冷冻柜区域提供温度监控、设定点控制、门控制（AutoDoor）、展示照明以及特殊功能管理。
 
-### 数值实体
+### 遮罩（Cover）
 
-此集成会为每个冷却分区创建用于控制设定温度的 number 实体。
+此集成为配备 AutoDoor 功能的家电创建遮罩实体。AutoDoor 允许您远程打开和关闭家电门。
 
-- **Setpoint**：冷却分区的目标温度。调整该值即可更改期望温度。
+- **AutoDoor**：控制自动门。支持打开和关闭门。
 
-温度范围和单位取决于您设备的能力和设置。
+对于具有多个制冷区域的家电，每个具有 AutoDoor 的区域都会创建一个单独的遮罩实体：
 
-对于具有多个冷却分区的设备（例如冷藏冷冻组合机型），每个分区都会创建独立的 number 实体：
+- **顶部区域 AutoDoor**：控制最上层隔间的自动门。
+- **中部区域 AutoDoor**：控制中间隔间的自动门（如存在）。
+- **底部区域 AutoDoor**：控制最下层隔间的自动门（如存在）。
 
-- **Top zone setpoint**：最上层分区的目标温度
-- **Middle zone setpoint**：中间分区的目标温度（如果存在）
-- **Bottom zone setpoint**：最下层分区的目标温度（如果存在）
+### 灯（Light）
 
-### 传感器
+此集成创建灯实体，用于控制家电的内部照明。
 
-此集成会为设备中的每个冷却分区创建温度传感器。
+- **展示灯（Presentation light）**：控制家电内部的展示灯，具有 5 个亮度级别。该灯可以打开、关闭或调暗到任何可用的亮度级别。
 
-- **Zone temperature**：当前在冷却分区内部测得的温度。
+### 数字（Number）
 
-对于具有多个冷却分区的设备（例如冷藏冷冻组合机型），每个分区都会创建独立的传感器：
+此集成创建数字实体，用于控制每个制冷区域的设定点温度。
 
-- **Top zone**：最上层冷却分区
-- **Middle zone**：中间分区（如果存在）
-- **Bottom zone**：最下层冷却分区（如果存在）
+- **设定点（Setpoint）**：制冷区域的目标温度。调整此值以更改所需温度。
 
-### 选择实体
+温度范围和单位取决于您家电的功能和设置。
 
-此集成会为设备上的特殊功能创建 select 实体。根据设备型号和能力的不同，并非所有 select 都可用。对于具有多个冷却分区的设备，每个分区都会创建独立的 select 实体。
+对于具有多个制冷区域的家电（如冰箱冷冻柜组合），每个区域都会创建一个单独的数字实体：
 
-- **IceMaker**：控制自动制冰机。可选项为 Off、On 和 MaxIce（如果设备支持）。MaxIce 会临时提高制冰量，适合您需要更多冰块的场景。
-- **HydroBreeze**：控制 HydroBreeze 喷雾系统，该系统会定期喷出细雾以保持果蔬新鲜。可选项为 Off、Low、Medium 和 High。
-- **BioFresh-Plus**：控制 BioFresh-Plus 分区的温度设置。可选项表示两个 BioFresh-Plus 抽屉的温度组合（例如 0|0、0|-2、-2|-2、-2|0），可帮助您为不同类型的新鲜食材优化储存条件。
+- **顶部区域设定点**：最上层隔间的目标温度
+- **中部区域设定点**：中间隔间的目标温度（如存在）
+- **底部区域设定点**：最下层隔间的目标温度（如存在）
 
-### 开关
+### 传感器（Sensor）
 
-此集成会为设备上的特殊运行模式创建 switch 实体。根据设备型号和能力的不同，并非所有 switch 都可用。
+此集成为家电中的每个制冷区域创建温度传感器。
 
-#### 分区级开关
+- **区域温度**：制冷区域内部测得的当前温度。
 
-这些开关作用于单个冷却分区。对于具有多个分区的设备，每个分区都会创建独立的开关：
+对于具有多个制冷区域的家电（如冰箱冷冻柜组合），每个区域都会创建一个单独的传感器：
 
-- **SuperCool**：可在最长 12 小时内将冷藏室温度快速降至 +2°C。适合快速冷却大量新放入的食物或饮料，防止内部温度升高并确保更佳保鲜效果。
-- **SuperFrost**：可将冷冻室温度快速降至 -32°C (-26°F)，形成低温储备，以利于保留维生素的冷冻过程。冻结完成后，此功能会自动恢复为正常模式，最长不超过 65 小时，有助于节省电力。
+- **顶部区域**：最上层的制冷隔间
+- **中部区域**：中间隔间（如存在）
+- **底部区域**：最下层的制冷隔间（如存在）
 
-#### 整机开关
+### 选择（Select）
 
-这些开关作用于整台设备：
+此集成为家电上可用的特殊功能创建选择实体。并非所有选择项都可用，具体取决于您的家电型号及其功能。对于具有多个制冷区域的家电，每个区域都会创建一个单独的选择实体。
 
-- **PartyMode**：一种持续 24 小时的便捷模式，通过最大化制冷性能，让设备为聚会场景做好准备。它会自动启用 SuperCool 来快速冰镇饮料，并启用 SuperFrost 来冷冻食物，同时在支持时提高制冰量。
-- **NightMode**：通过关闭所有设备提示音、暂停 IceMaker，并将内部 LED 灯光调暗为柔和亮度，营造更安静的厨房环境。
+- **IceMaker**：控制自动制冰机。选项为 Off（关闭）、On（开启）和 MaxIce（如果家电支持）。MaxIce 可在您需要更多冰块时临时增加产冰量。
+- **HydroBreeze**：控制 HydroBreeze 喷雾系统，通过定期喷洒细雾保持水果和蔬菜新鲜。选项为 Off（关闭）、Low（低）、Medium（中）和 High（高）。
+- **BioFresh-Plus**：控制 BioFresh-Plus 隔间的温度设置。选项代表两个 BioFresh-Plus 抽屉的温度组合（例如 0|0、0|-2、-2|-2、-2|0），让您可以为不同类型的新鲜食品优化储存条件。
+
+### 开关（Switch）
+
+此集成为家电上可用的特殊运行模式创建开关实体。并非所有开关都可用，具体取决于您的家电型号及其功能。
+
+#### 基于区域的开关
+
+这些开关适用于单个制冷区域。对于具有多个区域的家电，每个区域都会创建一个单独的开关：
+
+- **SuperCool**：将冷藏室温度快速降至 +2°C，持续长达 12 小时。旨在快速冷却大量新存放的食品或饮料，防止内部温度升高，确保食品的最佳保存。
+- **SuperFrost**：将冷冻室温度快速降至 -32°C（-26°F），为保留维生素的冷冻创建冷储备。该功能会在冷冻过程完成后自动恢复正常模式，最多 65 小时，有助于节省电力。
+
+#### 设备级开关
+
+这些开关适用于整个家电：
+
+- **PartyMode**：一项 24 小时的便捷设置，通过最大化制冷性能为聚会做准备。它会自动激活 SuperCool 以快速冷却饮料，激活 SuperFrost 以冷冻食品，并在可用时提高产冰量。
+- **NightMode**：通过静音所有家电声音、停止制冰机并将内部 LED 照明调暗至柔和的光线，优化厨房的安静环境。
 
 ## 自动化
 
-以下是一些您可以使用 Liebherr 集成创建的自动化示例。
+使用 Liebherr 集成可以创建的自动化示例。
 
 ### 夜间模式计划
 
-让您的 Liebherr 设备在睡觉时自动启用夜间模式，并在早晨自动关闭，以实现更安静的夜间运行。
+为您的 Liebherr 家电设置计划，在就寝时自动启用夜间模式，并在早晨禁用，以实现更安静的夜间运行。
+
+<!-- markdownlint-disable MD034 -->
+[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/)
+<!-- markdownlint-enable MD034 -->
 
 <details>
 <summary>YAML 配置示例</summary>
 
-
 ```yaml
-alias: "Liebherr 夜间模式计划"
+alias: "Liebherr Night Mode Schedule"
 description: >-
-  在睡觉时自动启用夜间模式，并在早晨关闭，以获得更安静的夜间运行体验。
+  Automatically enable night mode at bedtime and disable it in the morning for
+  quieter overnight operation.
 triggers:
   - trigger: time
     at: "22:00:00"
@@ -188,155 +220,133 @@ actions:
 mode: single
 ```
 
-
 </details>
 
 ## 数据更新
 
-**Liebherr** 集成会每 1 分钟从 SmartDevice HomeAPI 云服务中 polls 一次数据。
-
-如果您有超过 2 台设备，建议增大轮询间隔，以避免触发 API 速率限制。
-
-<details>
-<summary>定义自定义轮询间隔</summary>
-
-
-If you want to define a specific interval at which your device is polled for data, you can disable the default polling interval and create your own polling automation.
-
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/), and select your integration.
-2. On the integration entry, select `[mdi:dots-vertical]`.
-   - Then, select **System options** and toggle the button to disable polling.
-   ![Disable polling for updates](/home-assistant/images/screenshots/custom_polling_01.png)
-3. To define your custom polling interval, create an automation.
-   - Go to [**Settings** > **Automations & scenes**](https://my.home-assistant.io/redirect/automations/) and create a new automation.
-   - Define any trigger and condition you like.
-   - Select **Add action**, then select **Other actions**.
-   - Select **Perform action**, and from the list, select the [`homeassistant.update_entity` action](/home-assistant/integrations/homeassistant/#action-homeassistantupdate_entity).
-   - Choose your targets by selecting the **Choose area**, **Choose device**, **Choose entity**, or **Choose label** buttons.
-   ![Update entity](/home-assistant/images/screenshots/custom_polling_02.png)
-4. Save your new automation to poll for data.
-
-
-</details>
+**Liebherr** 集成每 5 分钟刷新一次家电列表，以发现新增或移除的家电。家电状态更新（如温度和运行模式）由 SmartDevice HomeAPI 云服务实时独立推送。
 
 ## 已知限制
 
-- 云依赖：该集成需要互联网连接才能与 Liebherr SmartDevice HomeAPI 云服务通信。如果您的网络中断，将无法通过 Home Assistant 控制设备。
-- Beta API：SmartDevice HomeAPI 当前仍处于 beta 阶段。随着 Liebherr 持续开发该 API，功能和行为可能发生变化。
-- API key 限制：API key 只能在 SmartDevice 应用中复制一次。如果丢失，您需要重新生成一个新的 key。
-- 仅显示已连接设备：只有通过 Wi-Fi 主动连接到互联网的设备才会出现在 Home Assistant 中。已注册但已断开的设备无法访问。
+- 云依赖：此集成需要互联网连接才能与 Liebherr SmartDevice HomeAPI 云服务通信。如果您的互联网连接中断，您将无法通过 Home Assistant 控制您的家电。
+- Beta API：SmartDevice HomeAPI 目前处于 Beta 阶段。随着 Liebherr 持续开发该 API，功能可能会发生变化。
+- API 密钥限制：API 密钥只能从 SmartDevice 应用中复制一次。如果丢失，您需要生成一个新的密钥。
+- 仅限已连接的设备：只有通过 Wi-Fi 主动连接到互联网的家电才会出现在 Home Assistant 中。已注册但未连接的家电无法访问。
 
 ## 故障排除
 
 <details>
 <summary>设置期间出现连接错误</summary>
 
+**症状：** 配置流程显示连接错误
 
-**现象：** 配置流程显示连接错误
-
-在尝试设置集成时，Home Assistant 无法与 Liebherr SmartDevice HomeAPI 云服务建立连接。
+在尝试设置集成时，Home Assistant 无法建立与 Liebherr SmartDevice HomeAPI 云服务的连接。
 
 要解决此问题，请尝试以下步骤：
 
 1. 检查互联网连接：
-   - 确保您的 Home Assistant 实例具有可用的互联网连接。
-   - 确认您可以从当前网络访问 `https://home-api.smartdevice.liebherr.com`。
+   - 确保您的 Home Assistant 实例具有有效的互联网连接。
+   - 验证您可以从您的网络访问 `https://home-api.smartdevice.liebherr.com`。
 
-2. 验证 API key：
-   - 再次确认您从 SmartDevice 应用中完整复制了 API key。
-   - 确保其中没有多余空格或字符。
+2. 验证 API 密钥：
+   - 仔细检查您是否从 SmartDevice 应用复制了完整的 API 密钥。
+   - 确保没有多余的空格或字符。
 
 3. 检查 API 状态：
-   - SmartDevice HomeAPI 属于 beta 服务，偶尔可能不可用。
+   - SmartDevice HomeAPI 是一项 Beta 服务，偶尔可能不可用。
    - 等待几分钟后再试。
 
-4. 重新生成 API key（如有需要）：
-   - 如果您怀疑 API key 无效，请在 SmartDevice 应用中重新生成一个新的 key（**Settings** > **Become a beta tester** > **Generate new key**）。
-
+4. 重新生成 API 密钥（如有需要）：
+   - 如果您怀疑 API 密钥无效，请在 SmartDevice 应用中生成一个新密钥（**Settings** > **Become a beta tester** > **Generate new key**）。
 
 </details>
 
 <details>
-<summary>API key 无效或已过期</summary>
+<summary>API 密钥无效或已过期</summary>
 
+**症状：** 设置期间出现“身份验证无效”错误，或集成显示“需要重新配置”状态
 
-**现象：** 设置期间出现 “Invalid authentication” 错误，或集成显示 “Requires reconfiguration” 状态
+API 密钥不正确、已过期，或已在 SmartDevice 应用中重新生成。如果服务端发生更改导致您的凭据失效，也可能出现这种情况。
 
-API key 可能不正确、已过期，或已在 SmartDevice 应用中重新生成。如果服务端发生变更并使您的凭据失效，也可能出现这种情况。
-
-要解决此问题，请生成新的 API key 并更新集成：
+要解决此问题，请生成新的 API 密钥并更新集成：
 
 1. 在 SmartDevice 应用中，前往 **Settings** > **Become a beta tester** > **Generate new key**。
-2. 立即复制新的 API key（只能复制一次）。
-3. 前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/)。
-4. 找到 **Liebherr** 集成并选择 **Reconfigure**。
-5. 输入新的 API key，然后选择 **Submit**。
+2. 立即复制新的 API 密钥（只能复制一次）。
+3. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+4. 找到 **Liebherr** 集成并选择 **Reconfigure**（重新配置）。
+5. 输入新的 API 密钥并选择 **Submit**（提交）。
 
 :::note
-在 SmartDevice 应用中生成新的 API key 后，旧 key 会立即失效。请务必在生成新 key 后立刻更新 Home Assistant。
-
+在 SmartDevice 应用中生成新的 API 密钥将使您之前的密钥失效。生成新密钥后，请立即更新 Home Assistant。
 :::
+
 </details>
 
 <details>
-<summary>设置完成后未找到任何设备</summary>
+<summary>设置后未找到设备</summary>
 
+**症状：** 设置完成但未出现任何设备
 
-**现象：** 设置已完成，但没有任何设备显示出来
+API 密钥有效，但目前没有家电连接到 Liebherr SmartDevice 云服务。
 
-API key 有效，但当前没有任何设备连接到 Liebherr SmartDevice 云服务。
+1. 检查家电连接：
+   - 打开 SmartDevice 应用，验证您的家电显示为已连接（而不仅仅是已注册）。
+   - 确保您的家电具有有效的 WiFi 连接。
 
-1. 检查设备连接状态：
-   - 打开 SmartDevice 应用，确认您的设备显示为已连接，而不只是已注册。
-   - 确保设备具有有效的 Wi-Fi 连接。
-
-2. 重新连接设备：
-   - 如果应用中显示设备已断开，请将其重新连接到 Wi-Fi 网络。
-   - 按照[设置说明](https://go.liebherr.com/cb2ct1)完成重新连接。
+2. 重新连接家电：
+   - 如果您的家电在应用中显示为已断开连接，请将其重新连接到您的 WiFi 网络。
+   - 按照[设置说明](https://go.liebherr.com/cb2ct1)重新连接。
 
 3. 等待同步：
-   - 重新连接设备后，请等待几分钟，让设备与云服务完成同步。
-   - 然后再次尝试设置集成。
-
+   - 重新连接家电后，等待几分钟让其与云服务同步。
+   - 再次尝试设置集成。
 
 </details>
 
 <details>
-<summary>设备变为不可用</summary>
+<summary>家电变为不可用</summary>
 
+**症状：** 实体显示为不可用
 
-**现象：** 实体显示为 unavailable
+集成与 Liebherr 云服务的连接丢失。这可能是由于互联网连接问题、API 服务中断或家电离线状态导致的。
 
-集成失去了与 Liebherr 云服务的连接。这可能由互联网连接问题、API 服务中断，或设备离线状态导致。
-
-1. 检查是否触发 API 速率限制：
-   - 如果您在短时间内执行了很多操作，API 可能会暂时限制请求速率。
-   - 等待几分钟让限制重置，设备通常会重新恢复可用。
+1. 检查 API 速率限制：
+   - 如果您在短时间内执行了大量操作，API 可能会临时对您的请求进行速率限制。
+   - 等待几分钟让速率限制重置，家电应会重新变为可用。
 
 2. 检查互联网连接：
    - 确保您的 Home Assistant 实例具有稳定的互联网连接。
-   - 确认您的设备已连接到 Wi-Fi，并且在 SmartDevice 应用中显示为在线。
+   - 验证您的家电已连接到 Wi-Fi，并在 SmartDevice 应用中显示为在线。
 
 3. 检查 API 服务状态：
-   - SmartDevice HomeAPI 是 beta 服务，偶尔可能不可用。
+   - SmartDevice HomeAPI 是一项 Beta 服务，偶尔可能不可用。
    - 等待几分钟让服务恢复。
 
 4. 重启集成：
-   - 前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/)。
+   - 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
    - 选择 **Liebherr** 集成。
-   - 选择右侧三点菜单 `[mdi:dots-vertical]`，然后选择 **Reload**。
-
+   - 选择三点菜单 [mdi:dots-vertical] 并选择 **Reload**（重新加载）。
 
 </details>
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准集成删除流程，无需额外步骤。
+此集成遵循标准的集成移除流程，无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-移除集成后，您的 API key 在 SmartDevice 应用中仍然保持有效。若要撤销访问权限，请在应用中生成新的 API key，这会使旧 key 失效。
+移除集成后，您的 API 密钥在 SmartDevice 应用中仍然有效。要撤销访问权限，请在应用中生成一个新的 API 密钥，这将使旧密钥失效。

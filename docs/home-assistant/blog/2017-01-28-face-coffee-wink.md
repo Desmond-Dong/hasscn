@@ -1,157 +1,157 @@
 ---
-title: '0.37: Face detection, Coffee, Wink'
-description: Governance, Face recognition, improved 摄像头 security, and a coffee
-  maker
+title: 0.37：人脸检测、咖啡、Wink
+description: 治理、人脸识别、改进的摄像头安全性，以及一台咖啡机 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 0.37: Face detection, Coffee, Wink
 
-这次没有统计数字，也没有各种数据总结。好吧，其实还是有一个数字：0.37。我们已经回到了双周发布的节奏上。除了若干组织层面的变化，这次发布也再次带来了不少酷炫的新功能和新集成。也请留意“Backward-incompatible changes”部分，因为其中还包含了一些针对特定平台和组件的重要改进。
+# 0.37：人脸检测、咖啡、Wink
 
-### Governance
-正如之前宣布的那样，新的 [Governance][gov] 要求开发者签署 CLA。[Code of Conduct][coc]、[Contributor License Agreement][cla]，以及合适的 [Licensing][license]，将帮助保护 Home Assistant 生态系统中的所有参与者，从用户、社区成员，到贡献者。
+这次没有统计数据，也没有各种数字。好吧，只有一个数字：0.37。我们恢复了双周发布周期。除了一些组织上的变化之外，本次发布再次带来了很酷的功能和新的集成。请留意"不向后兼容的变更"部分，因为一些平台和组件也有重大改进。
 
-### Face recognition using the Microsoft Face API
-[@pvizeli] 最近在图像处理集成方面持续高产，这一次带来的是 [Microsoft Face API][face]。这意味着你现在可以用想要识别的人来训练这个 API，并将摄像头拍摄的图像发送给它，作为自动化的另一个输入来源。
+### 治理
+正如之前宣布的，新的[治理][gov]要求开发者签署 CLA。[行为准则][coc]、[贡献者许可协议][cla]以及适当的[许可][license]将保护 Home Assistant 生态系统中所有相关方，从用户、社区成员到贡献者。
 
-想在有人进门时播放一段专属音乐吗？现在已经可以了 😎
+### 使用 Microsoft Face API 进行人脸识别
+[@pvizeli] 在图像处理集成方面一直进展顺利。这次是 [Microsoft Face API][face]。这意味着现在可以用你想要识别的人来训练该 API，并将摄像头拍摄的图像发送到该 API，作为自动化的另一种来源。
 
-### Improved 摄像头 security
+想在有人进屋时播放个性化的音乐吗？现在可以了 😎
 
-在 Stephen O'Conner 进行安全审计后，他发现我们用于生成摄像头视频流访问令牌的随机源其实有一定可预测性，理论上可能在 2.5 周内被暴力破解。本次发布已经包含修复：改为使用系统提供的随机数生成器，以获得更高的随机性，并且每 10 分钟轮换一次密钥，从而缩小暴力攻击可能成功的时间窗口。
+### 改进的摄像头安全性
 
-虽然旧方法并不能说是不安全，但新方法显然安全得多。我们建议你升级到最新版本。
+在 Stephen O'Conner 进行安全审计后，他发现我们为摄像头画面随机生成的访问令牌相当容易被预测，可以在 2.5 周内被暴力破解。本次发布包含了一个修复，使用系统提供的随机数生成器以获得最大程度的随机性，并每 10 分钟轮换一次密钥，以缩短暴力破解可能发生的时间窗口。
 
-### New customization options
-[@Andrey-git] 为 customize 功能加入了一些非常实用的新选项。你现在可以通过通配符为实体设置自定义内容，也可以针对某个特定 domain 进行自定义。
+虽然旧方法并非不安全，但新方法要安全得多。建议升级到最新版本。
 
-### Major Wink and HDMI-CEC improvements
-[@w1ll1am23] 在修复 Wink 集成的大量错误和问题方面做了非常出色的工作。其中最大的改进是，现在它已经能够自动刷新认证令牌。这意味着，如果你已经在 `configuration.yaml` 中填写了邮箱地址和密码，就不再需要 `client_id`、`client_secret`，以及通过 [Wink][wink] 文档中生成器生成的令牌了。
+### 新的自定义选项
+[@Andrey-git] 为自定义功能添加了一些很棒的新选项。现在可以为实体（entity）指定通配符自定义，或为特定域（domain）指定自定义。
 
-新的 Wink 支持会导致所有二元传感器被重新命名，同时也会为那些在旧版本中未被发现或不受支持的设备创建新的传感器。
+### Wink 和 HDMI-CEC 的重大改进
+[@w1ll1am23] 做了非常出色的工作，修复了 Wink 集成中的大量错误和问题。最大的改进是它现在能够自动刷新身份验证令牌。这意味着，如果你的 `configuration.yaml` 文件中已有电子邮件地址和密码，则不再需要 `client_id` 和 `client_secret`，也不需要使用 [Wink][wink] 文档中生成器生成的令牌。
 
-多亏了 [@konikvranik]，[HDMI-CEC][cec] 集成迎来了一次重大更新，并包含大量改进。这次更新会让 HDMI-CEC 更易于使用，也能带来更强的控制能力。
+新的 Wink 支持将导致所有二进制传感器重命名，并且还会为旧版本中未检测到或不支持的设备创建新的传感器。
 
-### First Coffee Maker supported
-[@stu-gott] 为 Home Assistant 添加了首个咖啡机支持：[Mr. Coffee Smart Optimal Brew][coffee]。祝你冲煮愉快！
+感谢 [@konikvranik]，[HDMI-CEC][cec] 集成得到了包含大量改进的重大更新。此更新应使 HDMI-CEC 更易于使用，并为你提供更多控制。
 
-### All changes
-#### New platforms/components
+### 首款受支持的咖啡机
+[@stu-gott] 为 Home Assistant 添加了首款咖啡机的支持：[Mr. Coffee Smart Optimal Brew][coffee]。祝您冲泡愉快！
 
-- Netatmo: [Netatmo][netatmo] 在场 support ([@gieljnssns])
-- 传感器: [Amcrest][amcrest] 摄像头 传感器 ([@tchellomello])
-- 通知: New [Discord][discord] 通知 component ([@Deinara])
-- 设备 tracker: [Tado][tado] 设备 tracker support ([@jmvermeulen])
-- 传感器: Add [Skybeacon][skybeacon] BLE temperature/humidity 传感器 ([@anpetrov])
-- New [Zabbix][zabbix] component ([@Whytey])
-- Media  player: New platform [Anthemav][anthem] Media player ([@nugget])
-- 灯光: Add support for [Avion][avion] 蓝牙 dimmer 开关 ([@mjg59])
-- 二元sensor: [Beaglebone Black][bb-bin] 二元sensor ([@MatoKafkac])
-- 灯光: [Piglow][piglow] support ([@xarnze])
-- [Face][face] recognition for 自动化 ([@pvizeli])
-- 传感器: New [Washington 状态 DOT][wsdot] 传感器 ([@partofthething])
-- Support for Wemo CoffeeMaker 设备 ([@stu-gott])
-- 设备 tracker: [Sky hub][sky] support ([@alexmogavero])
-- Support for [Lutron][lutron] RadioRA 2 ([@thecynic])
-- TTS: Amazon [Polly TTS][polly] platform ([@robbiet480])
-- 设备 tracker: Support for Linksys Access Points ([@lukas-hetzenecker])
-- 通知: Make calls with [Twilio][twilio] ([@fakezeta])
+### 所有变更
+#### 新平台/组件
 
-#### Improvements
+- Netatmo：[Netatmo][netatmo] Presence 支持（[@gieljnssns]）
+- 传感器：[Amcrest][amcrest] 摄像头传感器（[@tchellomello]）
+- 通知：新的 [Discord][discord] 通知组件（[@Deinara]）
+- 设备追踪器：[Tado][tado] 设备追踪器支持（[@jmvermeulen]）
+- 传感器：添加 [Skybeacon][skybeacon] BLE 温度/湿度传感器（[@anpetrov]）
+- 新的 [Zabbix][zabbix] 组件（[@Whytey]）
+- 媒体播放器：新平台 [Anthemav][anthem] 媒体播放器（[@nugget]）
+- 灯光：添加对 [Avion][avion] 蓝牙调光开关的支持（[@mjg59]）
+- 二进制传感器：[Beaglebone Black][bb-bin] 二进制传感器（[@MatoKafkac]）
+- 灯光：[Piglow][piglow] 支持（[@xarnze]）
+- 用于自动化的人脸识别 [Face][face]（[@pvizeli]）
+- 传感器：新的 [Washington State DOT][wsdot] 传感器（[@partofthething]）
+- 支持 Wemo CoffeeMaker 设备（[@stu-gott]）
+- 设备追踪器：[Sky hub][sky] 支持（[@alexmogavero]）
+- 支持 [Lutron][lutron] RadioRA 2（[@thecynic]）
+- TTS：Amazon [Polly TTS][polly] 平台（[@robbiet480]）
+- 设备追踪器：支持 Linksys 接入点（[@lukas-hetzenecker]）
+- 通知：使用 [Twilio][twilio] 拨打电话（[@fakezeta]）
 
-- 脚本: Fix 脚本 发布 ([@balloob])
-- 摄像头 - Amcrest: Add support for direct MJPEG streams from Amcrest 摄像头 ([@colinodell])
-- 传感器 - Miflora: Removing throttle decorator ([@freol35241])
-- 通知 - Lannouncer: Fix `get_service` method ([@mKeRix])
-- 传感器 - WAQI: Add station parameter to waqi 传感器 ([@whhsw])
-- 传感器 - USPS: Absolute path to save cookie used by USPS 传感器 ([@tchellomello])
-- Nest: Fix python-nest 发布 number ([@Danielhiversen])
-- Keyboard 遥控器: Improve support ([@MrMep])
-- 设备 tracker - VolvoOnCall: Fix timedelta ([@pvizeli])
-- 温控 - eq3btsmart: Expose away 属性 ([@rytilahti])
-- 遥控器: Reserve a test port for broken API to fix race ([@armills])
-- 温控 - Ecobee: Made target temperature sensitive to auto mode ([@Duoxilian])
-- 配置: Fix load_yaml default value ([@balloob])
-- 通知 - Facebook: Fix encoding 错误 ([@Danielhiversen])
-- Emulated_hue: Add `upnp_bind_multicast` option, default type to Google, and persist emulated hue IDs ([@hoopty], [@balloob])
-- Docker: 安装 phantomjs in Docker 容器 ([@jnewland])
-- Media player - MPD: Add listing and selection of available MPD playlists ([@partofthething])
-- Media player - Denon AVR: Denon improvements ([@glance-])
-- 灯光 - x10.py: Improved x10 状态 monitoring ([@martst])
-- 传感器 - DSMR: TCP, reconnecting and V4 CRC support ([@aequitas])
-- Media player - Yamaha.py: Fix Yamaha doing I/O in event loop ([@balloob])
-- 设备 tracker UPC: Make upc more robust ([@pvizeli])
-- 温控 - Generic thermostat: 更新 ([@MrMep])
-- 设备 tracker - Xiaomi.py: Xiaomi Mi Router token refresh ([@RiRomain])
-- 摄像头 - MJPEG: Support still 图像 for thumbmail ([@pvizeli])
-- 传感器 - ZAMG: Updated valid station id list ([@HerrHofrat])
-- 灯光 - ISY994: Not overwrite `state_attributes` ([@rmkraus])[emul-hue]
-- 灯光 - Zwave: Use only supported features for 设备 ([@turbokongen])
-- Media player - Kodi: Support for volume stepping ([@armills])
-- Media player- roku: Use `is_screensaver`, 更新 IDLE 状态, and use 设备 name ([@robbiet480], [@xhostplus])
-- 开关 - HDMI-CEC: Support for 设备 and commands ([@konikvranik])
-- 门锁 - Zwave: Improvements to Zwave 门锁 platform ([@turbokongen])
-- TTS: Invalidate broken file cache entries ([@stu-gott])
-- 灯光 - Hue: Improvements ([@robbiet480])
-- TTS - YandexTTS: Added speed and emotion to Yandex TTS ([@lupin-de-mid])
-- 灯光 - tellstick.py: Tellstick 灯光 fix ([@stefan-jonasson])
-- 开关 - insteon_local.py: only check for 设备 when not defined in config ([@craigjmidwinter])
-- 通知 - Twitter: Allow direct messaging to 用户 ([@fabaff])
-- 风扇 - MQTT: Don't set a speed when 风扇 turns on ([@robbiet480])
-- Config: Allow easier customization of whole domain, 实体 lists, globs ([@andrey-git])
-- 传感器 - Homematic: 更新 设备 support ([@danielperna84])
-- 二元sensor - ISS: Add location to 属性 and option to show position on the map ([@fabaff])
-- Media player - Kodi: Add SSL 配置 option ([@ecksun])
-- 传感器 - WAQI: Add missing particle value ([@fabaff])
-- Wink: Support for python-wink 1.0.0 ([@w1ll1am23])
-- 二元sensor - RPi GPIO: Add a small sleep before reading the 传感器 ([@snagytx])
-- 传感器 - USPS: Add name to 配置 ([@happyleavesaoc])
-- 传感器 - Miflora: Remove throttle decorator from miflora platform ([@freol35241])
-- 设备 tracker - asuswrt.py: Add IPv6 support when parsing neighbors ([@leppa])
-- iOS: Discover 通知.ios when iOS component loads ([@robbiet480])
-- Homematic: Add MAX shutter contact class ([@jannau])
-- 传感器 - Darksky: Added forecast support ([@nordlead2005])
-- 开关 - Pilight: Implement echo config option ([@janLo])
-- 核心: Support customize in packages ([@kellerza])
-- 开关 - Flux: Allow disabling setting the brightness ([@rytilahti])
-- Media player - Sonos: Add `is_coordinator`, set coordinator after join/unjoin, and no empty 图像 ([@pvizeli], [@andrey-git], [@robbiet480])
-- 温控: Hold mode ([@Duoxilian])
-- 开关 - TPlink: No longer doing I/O in event bus ([@balloob])
-- 灯光 - Insteon local: Improve Insteon 配置 ([@craigjmidwinter])
-- Emulated Hue: Emulated Hue "host-ip" fails to bind when running in Docker without `--net=host` ([@jeremydk])
-- 温控 - EQ3 BT smart: Add reporting for availability ([@rytilahti])
+#### 改进
 
-Bugfix: [@balloob], [@fabaff], [@freol35241], [@pvizeli], [@Danielhiversen], [@tdickman], [@armills], [@rytilahti], [@EarthlingRich], [@asbach], [@happyleavesaoc], [@robbiet480], [@colinodell], [@joopert], [@dale3h], [@pavoni], [@jaharkes], [@MartinHjelmare], [@mezz64], [@jabesq], and you if you are missing in this list.
+- 脚本：修复脚本发布（[@balloob]）
+- 摄像头 - Amcrest：添加对来自 Amcrest 摄像头的直接 MJPEG 流的支持（[@colinodell]）
+- 传感器 - Miflora：移除节流装饰器（[@freol35241]）
+- 通知 - Lannouncer：修复 `get_service` 方法（[@mKeRix]）
+- 传感器 - WAQI：为 waqi 传感器添加站点参数（[@whhsw]）
+- 传感器 - USPS：使用绝对路径保存 USPS 传感器所用的 cookie（[@tchellomello]）
+- Nest：修复 python-nest 版本号（[@Danielhiversen]）
+- 键盘遥控：改进支持（[@MrMep]）
+- 设备追踪器 - VolvoOnCall：修复 timedelta（[@pvizeli]）
+- 温控 - eq3btsmart：公开 away 属性（[@rytilahti]）
+- 遥控：为损坏的 API 保留测试端口以修复竞态（[@armills]）
+- 温控 - Ecobee：使目标温度对自动模式敏感（[@Duoxilian]）
+- 配置：修复 load_yaml 默认值（[@balloob]）
+- 通知 - Facebook：修复编码错误（[@Danielhiversen]）
+- Emulated_hue：添加 `upnp_bind_multicast` 选项、默认类型设为 Google，并持久化模拟 Hue ID（[@hoopty], [@balloob]）
+- Docker：在 Docker 容器中安装 phantomjs（[@jnewland]）
+- 媒体播放器 - MPD：添加可用 MPD 播放列表的列出和选择（[@partofthething]）
+- 媒体播放器 - Denon AVR：Denon 改进（[@glance-]）
+- 灯光 - x10.py：改进 x10 状态监控（[@martst]）
+- 传感器 - DSMR：TCP、重连和 V4 CRC 支持（[@aequitas]）
+- 媒体播放器 - Yamaha.py：修复 Yamaha 在事件循环中进行 I/O 操作（[@balloob]）
+- 设备追踪器 UPC：使 upc 更加健壮（[@pvizeli]）
+- 温控 - 通用恒温器：更新（[@MrMep]）
+- 设备追踪器 - Xiaomi.py：Xiaomi Mi Router 令牌刷新（[@RiRomain]）
+- 摄像头 - MJPEG：支持缩略图使用静态图像（[@pvizeli]）
+- 传感器 - ZAMG：更新有效站点 ID 列表（[@HerrHofrat]）
+- 灯光 - ISY994：不覆盖 `state_attributes`（[@rmkraus]）[emul-hue]
+- 灯光 - Zwave：仅使用设备支持的功能（[@turbokongen]）
+- 媒体播放器 - Kodi：支持音量步进（[@armills]）
+- 媒体播放器 - roku：使用 `is_screensaver`、更新 IDLE 状态并使用设备名称（[@robbiet480], [@xhostplus]）
+- 开关 - HDMI-CEC：支持设备和命令（[@konikvranik]）
+- 锁 - Zwave：改进 Zwave 锁平台（[@turbokongen]）
+- TTS：使损坏的文件缓存条目失效（[@stu-gott]）
+- 灯光 - Hue：改进（[@robbiet480]）
+- TTS - YandexTTS：为 Yandex TTS 添加速度和情感（[@lupin-de-mid]）
+- 灯光 - tellstick.py：Tellstick 灯光修复（[@stefan-jonasson]）
+- 开关 - insteon_local.py：仅在配置中未定义设备时才检查设备（[@craigjmidwinter]）
+- 通知 - Twitter：允许向用户发送私信（[@fabaff]）
+- 风扇 - MQTT：风扇开启时不设置速度（[@robbiet480]）
+- 配置：允许更轻松地自定义整个域、实体列表、通配符（[@andrey-git]）
+- 传感器 - Homematic：更新设备支持（[@danielperna84]）
+- 二进制传感器 - ISS：在属性中添加位置，并添加在地图上显示位置的选项（[@fabaff]）
+- 媒体播放器 - Kodi：添加 SSL 配置选项（[@ecksun]）
+- 传感器 - WAQI：添加缺失的颗粒物数值（[@fabaff]）
+- Wink：支持 python-wink 1.0.0（[@w1ll1am23]）
+- 二进制传感器 - RPi GPIO：在读取传感器之前添加短暂休眠（[@snagytx]）
+- 传感器 - USPS：在配置中添加名称（[@happyleavesaoc]）
+- 传感器 - Miflora：从 miflora 平台移除节流装饰器（[@freol35241]）
+- 设备追踪器 - asuswrt.py：解析邻居时添加 IPv6 支持（[@leppa]）
+- iOS：iOS 组件加载时发现 notify.ios（[@robbiet480]）
+- Homematic：添加 MAX 窗磁接触类（[@jannau]）
+- 传感器 - Darksky：添加预报支持（[@nordlead2005]）
+- 开关 - Pilight：实现 echo 配置选项（[@janLo]）
+- 核心：支持在包（package）中自定义（[@kellerza]）
+- 开关 - Flux：允许禁用设置亮度（[@rytilahti]）
+- 媒体播放器 - Sonos：添加 `is_coordinator`、在加入/退出后设置协调器，以及不显示空图像（[@pvizeli], [@andrey-git], [@robbiet480]）
+- 温控：保持模式（[@Duoxilian]）
+- 开关 - TPlink：不再在事件总线中进行 I/O 操作（[@balloob]）
+- 灯光 - Insteon local：改进 Insteon 配置（[@craigjmidwinter]）
+- Emulated Hue：在 Docker 中未使用 `--net=host` 运行时，Emulated Hue 的 "host-ip" 绑定失败（[@jeremydk]）
+- 温控 - EQ3 BT smart：添加可用性报告（[@rytilahti]）
 
-### 发布 0.37.1 - February 2
+错误修复：[@balloob], [@fabaff], [@freol35241], [@pvizeli], [@Danielhiversen], [@tdickman], [@armills], [@rytilahti], [@EarthlingRich], [@asbach], [@happyleavesaoc], [@robbiet480], [@colinodell], [@joopert], [@dale3h], [@pavoni], [@jaharkes], [@MartinHjelmare], [@mezz64], [@jabesq]，以及如果这份名单中遗漏了你，也感谢你。
 
-- Do not reject alphanumeric IDs for PiLight ([@DavidLP])
-- Fix broken Hue discovery ([@DanielHiversen])
-- Fix Amcrest ([@tchellomello])
-- Fix Telldus Live dim level 错误 on startup ([@molobrakos])
-- Fix Sonos group coordinators ([@pvizeli])
-- UPC Connect: Parse XML outside event loop ([@pvizeli])
-- Fix Netatmo SSL issue with VPN URL ([@jabesq])
-- Homematic: Fix bug with UNREACH 设备 状态/恢复 and variables not updating ([@pvizeli])
-- Sonos: Prevent duplicate entries in favorite list ([@pvizeli])
-- Fix Schlage Connect deadbolt 集成 via Z-Wave ([@turbokongen])
-- Prevent infinite loop in crossconfigured MQTT event streams ([@aequitas])
-- Fix Hue lightgroups failing on startup (@tboyce1)
+### 0.37.1 版本 - 2 月 2 日
 
-### Backward-incompatible changes
-- A **major** breaking change in the [`emulated_hue`][emul-hue] component means that unless you set `type: alexa` before starting up the newer Home Assistant 版本 you will lose all 设备 that Alexa has discovered and will need to re-add them as well as create new groups.
-- The platform of the [ISS][iss] 集成 was change to `binary_sensor`. Please check the platform 文档.
-- The [Roku][roku] media uses now a new format for the 实体 IDs.
-- [OpenALPR][openalpr] is no longer a component. It's now a platform for [图像 processing][图像].
-- Due to massive improvements of the [Wink][wink] 集成, the names of your 二元sensor will change and new 设备 can show up.
-- The [MySensors][mysensors] component now requires all persistence file paths to be set if any is set by the 用户. This is to avoid name conflicts for the paths. If no path is set Home Assistant will set all paths for you.
-- The [Sonos][sonos] 服务 `sonos_group_players` was removed. Use now `sonos_join` for this function.
-- TTS cache have change for the last time. Files use now also an option hash as part of the name. If you want to use the cache, it need to be renamed or cleared, new 创建. E. g. `HASH_LANG_PLATFORM.xxx` -> `HASH_LANG_OPTIONS_PLATFORM.xxx`, replace *OPTIONS* with `-` on exiting platforms.
+- 不再拒绝 PiLight 的字母数字 ID（[@DavidLP]）
+- 修复损坏的 Hue 发现功能（[@DanielHiversen]）
+- 修复 Amcrest（[@tchellomello]）
+- 修复 Telldus Live 启动时的调光级别错误（[@molobrakos]）
+- 修复 Sonos 组协调器（[@pvizeli]）
+- UPC Connect：在事件循环之外解析 XML（[@pvizeli]）
+- 修复 Netatmo 使用 VPN URL 时的 SSL 问题（[@jabesq]）
+- Homematic：修复 UNREACH 设备状态/恢复以及变量不更新的错误（[@pvizeli]）
+- Sonos：防止收藏列表中出现重复条目（[@pvizeli]）
+- 修复通过 Z-Wave 集成的 Schlage Connect 死锁（[@turbokongen]）
+- 防止交叉配置的 mqtt 事件流中出现无限循环（[@aequitas]）
+- 修复 Hue 灯组启动时失败的问题（@tboyce1）
 
-### If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/c5DvZ4e). The 发布 notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+### 不向后兼容的变更
+- [`emulated_hue`][emul-hue] 组件有一个**重大**破坏性变更：除非在启动较新版本的 Home Assistant 之前设置 `type: alexa`，否则你将丢失 Alexa 已发现的所有设备，并且需要重新添加它们以及创建新的组。
+- [ISS][iss] 集成的平台已更改为 `binary_sensor`。请查看平台文档。
+- [Roku][roku] 媒体播放器现在使用新的实体 ID 格式。
+- [OpenALPR][openalpr] 不再是一个组件。它现在是[图像处理][image]的一个平台。
+- 由于 [Wink][wink] 集成的重大改进，你的二进制传感器名称将会改变，并且可能会出现新设备。
+- [MySensors][mysensors] 组件现在要求：如果用户设置了任何持久化文件路径，则必须设置所有持久化文件路径。这是为了避免路径名称冲突。如果未设置任何路径，Home Assistant 会为你设置所有路径。
+- [Sonos][sonos] 服务 `sonos_group_players` 已被移除。请改用 `sonos_join` 来实现此功能。
+- TTS 缓存最后一次变更。文件名现在也包含一个选项哈希。如果你想使用缓存，需要将其重命名或清除后重新创建。例如 `HASH_LANG_PLATFORM.xxx` -> `HASH_LANG_OPTIONS_PLATFORM.xxx`，将现有平台中的 *OPTIONS* 替换为 `-`。
 
-### Reporting Issues
-Experiencing issues introduced by this 发布? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue 模板.
+### 如果你需要帮助...
+...请随时使用我们的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用上述沟通渠道。谢谢。
+
+### 报告问题
+遇到此版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 [@DavidLP]: https://github.com/DavidLP
 [@molobrakos]: https://github.com/molobrakos
@@ -228,7 +228,7 @@ Experiencing issues introduced by this 发布? Please report them in our [issue 
 [zabbix]: /integrations/zabbix/
 [avion]: /integrations/avion
 [anthem]: /integrations/anthemav
-[bb-bin]: /integrations/bbb_gpio#binary-传感器
+[bb-bin]: /integrations/bbb_gpio#binary-sensor
 [piglow]: /integrations/piglow
 [wsdot]:  /integrations/wsdot
 [skybeacon]: /integrations/skybeacon
@@ -239,12 +239,12 @@ Experiencing issues introduced by this 发布? Please report them in our [issue 
 [face]: /integrations/microsoft_face/
 [iss]: /integrations/iss
 [roku]: /integrations/roku#media-player
-[openalpr]: /integrations/#图像-processing
-[图像]: /integrations/image_processing/
+[openalpr]: /integrations/#image-processing
+[image]: /integrations/image_processing/
 [emul_hue]: https://github.com/home-assistant/home-assistant/pull/5549
 [coc]: /developers/code_of_conduct/
 [cla]: /developers/cla/
-[gov]: /博客/2017/01/21/home-assistant-governance/
+[gov]: /blog/2017/01/21/home-assistant-governance/
 [license]: /developers/license/
 [wink]: /integrations/wink/
 [coffee]: /integrations/wemo

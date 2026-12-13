@@ -1,72 +1,107 @@
 ---
 title: Person
-description: 'Person 集成允许将设备追踪器(/home-assistant/integrations/devicetracker/)实体关联到一个或多个人员实体。关联设备追踪器的状态更新会设置人员状态。使用多个设备追踪器时，人员状态按以下顺序确定：。 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Presence detection
 ha_release: 0.88
-ha_quality_scale: internal
 ha_domain: person
-ha_iot_class: Calculated
+related:
+  - docs: /integrations/device_tracker/
+  - title: 设备追踪器
+  - docs: /integrations/zone/
+  - title: 地理位置区域
 ha_integration_type: system
+ha_iot_class: calculated
+ha_quality_scale: internal
+description: 在 Home Assistant 中设置人员追踪的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Person
 
-**Person** 集成允许将[设备追踪器](/home-assistant/integrations/device_tracker/)实体关联到一个或多个人员实体。关联设备追踪器的状态更新会设置人员状态。使用多个设备追踪器时，人员状态按以下顺序确定：
+**Person**（人员）集成 集成允许将[设备追踪器](/home-assistant/integrations/device_tracker/)实体连接到一个或多个人员实体。你可以将人员实体与[地理位置区域](/home-assistant/integrations/zone/)结合使用，创建在有人进入或离开某个地点时作出反应的自动化。已连接设备追踪器的状态更新会设置人员的状态。当你使用多个设备追踪器时，人员的状态按以下顺序确定：
 
-1. 如果存在状态为 `home` 的静态追踪器（非 GPS 追踪器，例如路由器或蓝牙设备追踪器），则使用最近更新的那个追踪器。
-2. 如果存在 `gps` 类型追踪器，则使用最近更新的那个追踪器。
+1. 如果连接了一个或多个[连接型追踪器](/home-assistant/integrations/device_tracker/#connection-trackers)，则使用最近更新的追踪器。
+2. 如果存在[位置型追踪器](/home-assistant/integrations/device_tracker/#position-trackers)，则使用最近更新的追踪器。
 3. 否则，使用状态为 `not_home` 的最新追踪器。
 
-例如，假设您有三个追踪器：`tracker_gps`、`tracker_router` 和 `tracker_ble`。
+举例来说，假设你有三个追踪器：`tracker_gps`、`tracker_router` 和 `tracker_ble`。
 
-1. 您在家中，三个设备都显示状态 `home`，则您的 Person 实体状态会是 `home`，来源是 `tracker_router` 或 `tracker_ble`（取最近更新者）。
-2. 您刚离开家。`tracker_gps` 显示状态 `not_home`，但另外两个追踪器仍显示 `home`（它们可能因 `consider_home` 设置尚未更新，参见 [device_tracker](/home-assistant/integrations/device_tracker/#configuring-a-device_tracker-platform)）。由于静态追踪器优先，您仍会被视为 `home`。
-3. 一段时间后，两个静态追踪器都显示状态 `not_home`。此时您的 Person 实体状态为 `not_home`，来源为 `tracker_gps`。
-4. 当您离家在外时，Home Assistant 实例重启。在 `tracker_gps` 收到新更新之前，您的状态将由静态追踪器决定，因为重启后它们拥有最近一次更新。显然，此时状态为 `not_home`。
-5. 接着您进入定义为 `zone1` 的区域，`tracker_gps` 发送更新后，您的状态变为 `zone1`，来源为 `tracker_gps`。
-6. 您已回到家，且手机已连接路由器，但 `tracker_gps` 尚未更新。您的状态会是 `home`，来源为 `tracker_router`。
-7. 当 `tracker_gps` 更新后，您的状态仍会是 `home`，来源是 `tracker_router` 或 `tracker_ble`（取最近更新者）。
+1. 你在家，三个设备都显示状态 `home`。你的 Person 实体的状态将是 `home`，来源为 `tracker_router` 或 `tracker_ble`，取决于哪个最近更新过。
+2. 你刚离开家。`tracker_gps` 显示状态 `not_home`，但另外两个追踪器显示状态 `home`（由于它们的 `consider_home` 设置，它们可能尚未更新，参见 [device_tracker](/home-assistant/integrations/device_tracker/)）。由于固定式追踪器具有优先级，你被视为 `home`。
+3. 过了一段时间，两个固定式追踪器都显示状态 `not_home`。现在你的 Person 实体状态为 `not_home`，来源为 `tracker_gps`。
+4. 当你离家在外时，你的 Home Assistant 实例重启了。在 `tracker_gps` 收到更新之前，你的状态将由固定式追踪器决定，因为重启后它们拥有最近的更新。状态将是 `not_home`。
+5. 然后你进入了一个你定义为 `zone1` 的地理位置区域，`tracker_gps` 发送了更新，现在你的状态为 `zone1`，来源为 `tracker_gps`。
+6. 你回到了家，你的移动设备已连接到路由器，但 `tracker_gps` 尚未更新。你的状态将是 `home`，来源为 `tracker_router`。
+7. 在 `tracker_gps` 更新发生后，你的状态仍将是 `home`，来源为 `tracker_router` 或 `tracker_ble`，取决于哪个拥有最近的更新。
 
-简而言之，当您在家时，位置先由静态追踪器（若有）判定，再参考 GPS；当您离家时，位置先由 GPS 判定，再参考静态追踪器。
+简而言之，当你在家时，你的位置首先由连接型追踪器（如果有）决定，然后由位置型追踪器决定。当你不在家时，你的位置首先由位置型追踪器决定，然后由连接型追踪器决定。
 
-**提示**：当您同时使用多个设备追踪器（尤其是静态与 GPS 追踪器）时，建议将静态追踪器的 `consider_home` 设得尽可能小，参见 [device_tracker](/home-assistant/integrations/device_tracker/#configuring-a-device_tracker-platform)。
+除了状态之外，人员还将拥有从来源设备追踪器复制的状态属性 `latitude`、`longitude`、`gps_accuracy` 和 `in_zones`。
 
-您可以 [在配置面板中的人员页面通过 UI 管理人员](https://my.home-assistant.io/redirect/people/)，也可以在 "`configuration.yaml`" 文件中通过 `YAML` 进行管理。
+你可以[![Open 通过配置面板中的人员页面在 UI 中管理 in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/)人员，也可以在 `configuration.yaml` 文件中通过 YAML 进行管理。
+
+## 触发器
+
+人员实体可与[进入地理位置区域](/home-assistant/triggers/zone.entered/)和[离开地理位置区域](/home-assistant/triggers/zone.left/)触发器配合使用，因此你可以在人员进入或离开某个地理位置区域时运行自动化。这对于在场的自动化非常有用，例如到家时开灯，或在有人离开某个地点时发送通知。
+
+你还可以使用[状态改变触发器](/home-assistant/triggers/state/)来响应人员实体的状态，例如 `home`、`not_home` 或某个地理位置区域的名称。
 
 ## 向 Home Assistant 添加人员
 
-如果您拥有管理员权限，可以将其他人员添加到 Home Assistant 并为其创建用户账户。根据授予的权限，他们可以在自己的设备上使用 Home Assistant、拥有自己的仪表板，并在自动化中使用。
+如果你拥有管理员权限，你可以向 Home Assistant 添加其他人员并为他们创建用户账户。根据你授予他们的权限，他们可以在自己的设备上使用 Home Assistant、拥有自己的仪表盘，并被包含在自动化中。
 
-1. 前往 [**设置** > **人员**](https://my.home-assistant.io/redirect/people/)，然后选择 **添加人员**。
-2. 输入其**姓名**。
-3. 如果需要，可添加头像图片。
-4. 在 **允许登录** 下，选择是否允许其登录。
-   - 如果不允许登录，则不会创建用户账户，他们在 Home Assistant 中可执行的操作会很少。
-   - 例如，他们不能拥有自己的仪表板。
-   - 但他们仍可用于设备追踪、在地图上显示，并用于自动化。
-5. 如果允许其登录，请填写用户信息。
-   - 检查用户名是否正确。系统会根据人员姓名给出建议，但二者不必完全一致。
-     - 用户名必须为小写且不含空格。
-     - 登录时必须使用用户名。
-     - 人员姓名是在 UI 中显示的名称。
-    - 输入密码并妥善保管。
-    - 设置是否启用 **仅本地访问**。
-      - 启用后，他们在您的网络外将无法访问 Home Assistant（例如通过手机外网访问）。
-    - 设置是否授予 **管理员** 权限。
-    - 选择 **创建**。
-6. 如果您已设置[presence detection](/home-assistant/getting-started/presence-detection/)设备，请**选择属于该人员的设备**。
+1. 前往 [![Open **Settings** > **People** in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/)，然后选择 **Add person**。
+2. 输入他们的**姓名**。
+3. 如果愿意，可以添加一张图片。
+4. 决定他们是否应该能够登录。
+   - 如果他们无法登录，他们将不会获得用户账户，也无法对 Home Assistant 做太多操作。
+   - 例如，他们不能拥有自己的仪表盘。
+   - 但他们仍然可以用于设备追踪、显示在地图上，并被包含在自动化中。
+5. 如果他们可以登录，请开启 **Allow login**。
+   - 如果存在尚未与人员关联的用户账户，将打开 **Select user account** 对话框。要使用其中一个账户，请选择它并继续执行第 6 步。更多信息请参阅[将现有用户账户关联到人员](#linking-an-existing-user-account-to-a-person)。要创建新账户，请选择 **Create a new username**。
+   - 如果你选择 **Create a new username**，将打开 **Add user** 对话框，你可以在其中填写用户信息。
+   - 检查用户名是否正确。Home Assistant 会根据人员姓名建议一个用户名，但两者不必完全相同。
+     - 用户名必须为小写且不包含空格。详情请参阅[用户名格式](/home-assistant/docs/configuration/user-configuration/#username-format)。
+     - 登录时需要用户名。
+     - 人员姓名是显示在 UI 中的名称。
+   - 输入密码，确认密码，并将其保存在安全的地方。
+   - 定义他们是否应该只有**本地访问权限**。
+     - 如果启用了此选项，当他们在你的网络之外（例如通过手机）时，将无法访问 Home Assistant。
+   - 定义他们是否应该拥有**管理员**权限。
+   - 选择 **Create** 以创建用户账户并返回人员对话框。
+6. 如果你已经为[在场检测](/home-assistant/getting-started/presence-detection/)设置了设备，请选择属于此人员的设备。
+7. 要保存该人员，请选择 **Add**。
 
-### 自定义人员头像
+### 向现有人员添加设备追踪器
 
-您可以在前端轻松上传头像。只需点击某个人员，在输入框中选择或拖放图片，然后进行裁剪。
+如果你在创建人员之后设置了新的在场检测集成，请将新的设备追踪器添加到该人员。
+
+1. 前往 [![Open **Settings** > **People** in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/)，然后选择该人员。
+2. 在 **Select the devices that belong to this person** 下，选择 **Add entity**。
+3. 选择你要添加的设备追踪器实体。
+4. 选择 **Save**。
+
+### 将现有用户账户关联到人员
+
+如果某人已经拥有用户账户，例如因为你是在 **Users** 标签页中创建的，你可以将该账户关联到人员。这样，该人员可以使用其现有的登录信息登录，而无需创建新的用户账户。
+
+1. 前往 [![Open **Settings** > **People** in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/)。
+2. 选择该人员，或选择 **Add person** 创建新人员。
+3. 开启 **Allow login**。
+4. 在 **Select user account** 对话框中，选择用户账户。
+   - 列表仅显示尚未与人员关联的用户账户。
+   - 如果没有此类账户，将改为打开 **Add user** 对话框，以便你创建新账户。
+5. 如果你正在添加新人员，请选择 **Add** 保存该人员。
+   - 对于现有人员，用户账户会立即关联。
+
+### 自定义人员的图片
+
+要在前端上传图片，请打开人员页面，选择一个图片文件或将其拖放到输入框中，然后进行裁剪。
+
+你也可以从你的用户配置文件中更改自己的图片和姓名。具体步骤请参阅[更改你的姓名和图片](/home-assistant/docs/configuration/user-configuration/#changing-your-name-and-picture)。
 
 <lite-youtube videoid="rOlRnwaaT7Y" videotitle="Changing a profile picture" posterquality="maxresdefault"></lite-youtube>
 
-有关 `www` 文件夹的更多信息，请参阅[托管文件](/home-assistant/integrations/http/#hosting-files)文档。
+有关 `www` 文件夹的更多信息，请参阅关于[托管文件](/home-assistant/integrations/http/#hosting-files)的文档。
 
 ## 通过 Home Assistant 配置面板配置 `person` 集成
 
-此集成默认启用，除非您在配置中禁用了或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 这一行。若是这种情况，以下示例展示了如何手动启用此集成：
+此集成默认启用，除非你已从配置中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，请通过在配置中添加以下内容来手动启用它：
 
 ```yaml
 person:
@@ -74,7 +109,7 @@ person:
 
 ## 通过 YAML 配置 `person` 集成
 
-如果您偏好 YAML，也可以通过 "`configuration.yaml`" 文件配置人员：
+如果你更喜欢 YAML，也可以通过 `configuration.yaml` 文件配置你的人员：
 
 ```yaml
 # Example configuration.yaml entry
@@ -86,25 +121,25 @@ person:
 ```
 
 ```yaml
-  id:
+id:
     description: 人员的唯一 ID。
     required: true
     type: string
   name:
-    description: 人员名称。
+    description: 人员的姓名。
     required: true
     type: string
   user_id:
-    description: 该人员对应的 Home Assistant 用户账户 ID。用户的 `user_id`（即 `ID`）可在配置面板的“用户”/“管理用户”页面查看。
+    description: 该人员的 Home Assistant 用户账户的用户 ID。你可以在 **Settings** > **People** 的 **Users** 标签页中找到 `user_id`（也显示为 `ID`）。
     required: false
     type: string
   device_trackers:
-    description: 要追踪的设备追踪器实体 ID 列表。这些实体将用于表示该人员状态。
+    description: 要追踪的设备追踪器实体 ID 列表。它们将代表该人员的状态。
     required: false
     type: [string, list]
 ```
 
-扩展示例如下：
+下面是一个扩展示例：
 
 ```yaml
 # Example configuration.yaml entry
@@ -121,4 +156,8 @@ person:
       - device_tracker.beacon
 ```
 
-如果您修改了 YAML，可通过调用 `person.reload` 操作重新加载。
+如果你更改了 YAML，可以通过调用 `person.reload` 动作来重新加载它。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

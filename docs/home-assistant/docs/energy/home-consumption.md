@@ -1,0 +1,29 @@
+---
+title: 家庭用电
+description: 在能源仪表盘中配置一个测量您整个家庭总用电量的电表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+---
+
+# 家庭用电
+
+如果您有一个测量整个家庭用电量的电表，例如主配电板能源监测器，您可以将其添加到能源仪表盘中。配置后，它将作为家庭总用电量，而不是根据您的电网、太阳能和电池来源计算出的数值。
+
+## 要求
+
+- 一个 `device_class` 为 `energy`、`state_class` 为 `total` 或 `total_increasing` 的传感器，用于测量您整个家庭的用电量。
+- 可选：一个 `device_class` 为 `power`、`state_class` 为 `measurement` 且使用受支持功率单位（如 `W` 或 `kW`）的传感器。它用于实时功率视图，例如**现在**标签页。
+
+只能配置一个家庭电表。
+
+## 配置家庭电表
+
+1. 前往 [![Open **Settings** > **Dashboards** > **Energy** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)。
+2. 在**家庭用电**部分，选择**添加家庭电表**。
+3. 选择能源传感器，以及可选的功率传感器。
+4. 可选：输入显示名称。如果留空，将使用您家庭的名称。
+5. 选择**保存**。
+
+## 使用方式
+
+- 该电表将替代计算得出的家庭总用电量。
+- [单个设备](/home-assistant/docs/energy/individual-devices/)仍作为此总量的细分展示。未被您的设备覆盖的用电量将显示为未追踪。
+- 电网、太阳能和电池的数值始终来自它们各自的传感器。家庭电表不会改变它们。如果家庭电表的读数高于您的能源来源，差值将显示在能源使用图表中您家庭名称的下方。如果读数较低，能源来源仍按实际测量值显示。

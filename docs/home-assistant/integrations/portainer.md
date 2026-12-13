@@ -1,111 +1,162 @@
 ---
 title: Portainer
-description: 'The Portainer integration is used as an interface to the Portainer API(https://docs.portainer.io/api). Portainer is a lightweight management UI that。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Sensor
-  - Switch
-ha_release: '2025.10'
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@erwindouna'
+ha_release: 2025.10
 ha_domain: portainer
+ha_integration_type: service
+ha_category:
+  - NAS & servers
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
 ha_config_flow: true
+ha_codeowners:
+  - @erwindouna
 ha_platforms:
   - binary_sensor
   - button
   - diagnostics
+  - event
   - sensor
   - switch
-ha_integration_type: hub
-ha_quality_scale: bronze
+  - update
+description: 有关如何将 Portainer 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Portainer
 
-The **Portainer** integration is used as an interface to the [Portainer API](https://docs.portainer.io/api).
-Portainer is a lightweight management UI that allows you to easily manage your Docker containers, images, networks, and volumes. It works on every Docker host or Swarm cluster.
+**Portainer** 集成 用作 [Portainer API](https://docs.portainer.io/api) 的接口。
+Portainer 是一个轻量级管理 UI，可让您轻松管理 Docker 容器、镜像、网络和卷。它适用于每个 Docker 主机或 Swarm 集群。
 
-The Portainer API provides a way to manage Docker containers, images, networks, and volumes. It allows you to interact programmatically with your Docker host or Swarm cluster.
+Portainer API 提供了一种管理 Docker 容器、镜像、网络和卷的方式。它允许您以编程方式与 Docker 主机或 Swarm 集群进行交互。
 
-## Prerequisites
+## 前提条件
 
-Before you can configure Portainer within Home Assistant, you need a few things:
+在 Home Assistant 中配置 Portainer 之前，您需要准备以下几项：
 
-- have Portainer installed and a user with administrator rights on Portainer.
-- An access token. 
+- 已安装 Portainer，并拥有一个具有管理员权限的 Portainer 用户。
+- 一个访问令牌（access token）。
 
-Create a Portainer Access Token by following these steps:
+按照以下步骤创建 Portainer 访问令牌：
 
-1. Log in to your Portainer instance.
-2. To create an access token, follow the steps in the [Portainer documentation](https://docs.portainer.io/api/access).
-3. Copy the generated Access Token and store it somewhere safe, you will need it in the next steps.
+1. 登录您的 Portainer 实例。
+2. 按照 [Portainer 文档](https://docs.portainer.io/api/access)中的步骤创建访问令牌。
+3. 复制生成的访问令牌并将其保存在安全的地方，后续步骤中会用到它。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Portainer service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Supported functionality
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=portainer)
 
-There is currently support for the following device types within Home Assistant:
+<details>
+<summary>手动配置步骤</summary>
 
-### Binary sensors
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-- **Status**: Reports whether a container is running.
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-### Buttons
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=portainer) 按钮。
 
-- **Restart container**: Restarts the container.
-- **Prune unused images**: Removes unused Docker images from the endpoint.
+- 搜索 **Portainer** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### Sensors
+</details>
 
-#### Container sensors
+## 支持的功能
 
-- **State**: Current container state (such as `running`, `exited`, `paused`).
-- **Image**: The Docker image the container is based on.
-- **CPU usage total**: Total CPU time consumed by the container.
-- **Memory usage**: Current memory usage of the container.
-- **Memory usage percentage**: Memory usage as a percentage of the container's limit.
-- **Memory limit**: Memory limit configured for the container.
+目前 Home Assistant 中支持以下设备类型：
 
-#### Endpoint sensors
+### 二进制传感器
 
-- **Docker version**: Docker engine version running on the host.
-- **API version**: Docker API version on the host.
-- **Kernel version**: Kernel version of the host operating system.
-- **Operating system**: Operating system running on the host.
-- **Total memory**: Total memory available on the host.
-- **Total CPU**: Total CPU cores available on the host.
-- **Containers running**: Number of currently running containers.
-- **Containers stopped**: Number of stopped containers.
-- **Containers paused**: Number of paused containers.
-- **Container count**: Total number of containers on the endpoint.
-- **Image count**: Total number of Docker images.
-- **Container disk usage total size**: Total disk space used by containers.
-- **Image disk usage total size**: Total disk space used by images.
-- **Volume disk usage total size**: Total disk space used by volumes.
+- **状态**：报告容器是否正在运行。
+- **内存不足**：当容器因内存耗尽而停止时报告问题。容器重新启动时会重置。
 
-#### Stack sensors
+### 按钮
 
-- **Status**: Whether the stack is `active` or `inactive`.
-- **Type**: The stack type: `Compose`, `Swarm`, or `Kubernetes`.
-- **Container count**: Number of containers belonging to the stack.
+- **重启容器**：重启容器。
+- **暂停容器**：暂停容器。
+- **恢复容器**：恢复容器。
+- **重建容器**：通过拉取最新的已标记镜像来重建容器。
+- **拉取镜像**：下载容器配置的镜像，而不重建或重启容器，以便稍后重建时可以使用已下载的镜像。容器会继续运行旧镜像，直到被重建，因此其镜像更新在此之前保持可用。默认禁用。来自私有镜像仓库的镜像无法通过这种方式拉取；请改为重建容器。
+- **清理未使用的镜像**：从端点（endpoint）中移除未使用的 Docker 镜像。
+- **清理未使用的卷**：从端点中移除未使用的 Docker 卷。
+- **清理构建缓存**：从端点中移除未使用的 Docker 构建缓存。
+- **清理未使用的网络**：从端点中移除未被任何容器使用的 Docker 网络。默认的 Docker 网络会被保留。
+- **更新堆栈（stack）**：拉取最新镜像并重新部署堆栈。从 Git 仓库部署的堆栈会从该仓库重新部署。堆栈会保留其环境变量和设置。不适用于 Kubernetes 堆栈。
 
-### Switches
+### 事件
 
-- **Container**: Starts or stops an individual Docker container.
-- **Stack**: Starts or stops all containers in a stack.
+- **Docker 事件**：当 Portainer 报告 Docker 容器生命周期事件（例如 `start`、`stop`、`restart`、`die`、`pause`、`unpause`、`kill`、`oom` 或 `update`），以及容器的健康检查状态发生变化（`health_status_healthy`、`health_status_unhealthy` 或 `health_status_starting`）时触发。
 
-## Examples
+### 传感器
 
-The following examples show how to use the Portainer integration in Home Assistant automations. These examples are just a starting point, and you can use them as inspiration to create your own automations.
+#### 容器传感器
 
-### Notify when a container went down
+- **状态**：当前容器状态（例如 `running`、`exited`、`paused`）。
+- **镜像**：容器所基于的 Docker 镜像。
+- **CPU 使用率总计**：容器消耗的 CPU 总时间。
+- **内存使用量**：容器当前的内存使用量。
+- **内存使用百分比**：内存使用量占容器限制的百分比。
+- **内存限制**：为容器配置的内存限制。
+- **启动时间**：容器上次启动的时间。
+- **重启次数**：Docker 重启容器的次数，例如由于其重启策略。
+- **上次退出代码**：容器上次运行的退出代码，例如被终止时为 `137`。仅在容器未运行时报告，因为容器启动时 Docker 会将其重置为 `0`。默认禁用。
 
-The following example sends a notification to your mobile device when a container went down.
+#### 端点传感器
 
+- **Docker 版本**：主机上运行的 Docker 引擎版本。
+- **API 版本**：主机上的 Docker API 版本。
+- **内核版本**：主机操作系统的内核版本。
+- **操作系统**：主机上运行的操作系统。
+- **总内存**：主机上可用的总内存。
+- **总 CPU**：主机上可用的 CPU 核心总数。
+- **运行中的容器数**：当前正在运行的容器数量。
+- **已停止的容器数**：已停止的容器数量。
+- **已暂停的容器数**：已暂停的容器数量。
+- **容器总数**：端点上的容器总数。
+- **镜像数量**：Docker 镜像总数。
+
+#### 磁盘空间传感器
+
+这些传感器默认禁用，因为在较慢的硬件上计算它们可能需要很长时间（参见[数据更新](#data-updates)）。这也适用于现有安装：升级时，集成会禁用这些传感器。请[启用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)您需要的传感器。已启用的磁盘空间传感器每 30 分钟更新一次。
+
+- **容器磁盘使用总量**：容器使用的磁盘空间总量。
+- **容器磁盘可回收空间**：未运行的容器使用的磁盘空间。
+- **镜像磁盘使用总量**：镜像使用的磁盘空间总量。
+- **镜像磁盘可回收空间**：没有任何容器使用的镜像所占用的磁盘空间。
+- **卷磁盘使用总量**：卷使用的磁盘空间总量。
+- **卷大小**：单个卷使用的磁盘空间。对于其驱动程序不报告大小的卷，此值未知。
+
+#### 堆栈传感器
+
+- **状态**：堆栈是 `active` 还是 `inactive`。
+- **类型**：堆栈类型：`Compose`、`Swarm` 或 `Kubernetes`。
+- **容器数量**：属于该堆栈的容器数量。
+- **上次部署时间**：堆栈上次部署或更新的时间，包括重新部署和 Git 自动更新。对于从未更新过的堆栈，这是其创建时间。
+
+### 开关
+
+- **容器**：启动或停止单个 Docker 容器。
+- **堆栈**：启动或停止堆栈中的所有容器。
+
+### 更新
+
+- **镜像更新可用**：显示容器是否有更新的镜像可用。安装更新会拉取最新镜像（显示其下载进度），然后用它重建容器。对于来自私有镜像仓库的镜像，Portainer 会自行拉取镜像，且不显示进度。
+- **更新**：显示正在运行的 Portainer 版本和最新版本，并带有指向其发行说明的链接。Portainer 本身无法从 Home Assistant 更新。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 示例
+
+以下示例展示了如何在 Home Assistant 自动化中使用 Portainer 集成。这些示例只是一个起点，您可以将其作为灵感来创建自己的自动化。
+
+### 容器宕机时通知
+
+以下示例在容器宕机时向您的移动设备发送通知。
 
 ```yaml
 automation:
@@ -118,82 +169,107 @@ automation:
           - exited
 
     actions:
-      - action: notify.mobile_app_your_device
+      - action: notify.send_message
+        target:
+          entity_id: notify.my_device
         data:
           title: "Container alert"
           message: "Container went down!"
 ```
 
+## 支持的设备
 
-## Actions
+该集成会为 Portainer 服务器创建一个设备，并为每个 Portainer 端点（Docker 主机）创建一个设备。容器和堆栈作为子设备显示在其端点之下。如果容器属于某个堆栈，则它嵌套在该堆栈之下。
 
-Portainer provides the following actions.
+### Portainer 服务器
 
-### Action: Prune images
+Portainer 实例本身是一个设备，为 Portainer 提供**更新**实体。
 
-The `portainer.prune_images` can be used to prune unused images more granually, such as a duration and/or if images are dangling.
+### 端点
 
-- **Data attribute**: `device_id`
-    - **Description**: The ID of the device/endpoint to prune images on.
-    - **Optional**: No
-- **Data attribute**: `until`
-    - **Description**: The duration in time in the past.
-    - **Optional**: Yes
-- **Data attribute**: `dangling`
-    - **Description**: If true, only prune dangling images.
-    - **Optional**: Yes
+由 Portainer 管理的每个 Docker 主机都表示为一个端点设备，提供主机级信息，例如 Docker 版本、内存、CPU 和容器数量。
 
-## Supported devices
+### 容器
 
-The integration creates one device per Portainer endpoint (Docker host). Containers and stacks appear as child devices under their endpoint. If a container belongs to a stack, it is nested under that stack instead.
+每个 Docker 容器都是其端点或堆栈下的子设备。容器设备提供资源使用传感器、状态二进制传感器、重启按钮以及用于启动或停止容器的开关。
 
-### Endpoints
+### 堆栈
 
-Each Docker host managed by Portainer is represented as an endpoint device, exposing host-level information such as Docker version, memory, CPU, and container counts.
+每个 Docker Compose 或 Swarm 堆栈都是其端点下的子设备。堆栈设备提供状态传感器、类型传感器、容器数量传感器、上次部署时间传感器、用于启动或停止整个堆栈的开关，以及用于更新它的按钮。
 
-### Containers
+Docker API 引擎版本需要等于或高于 1.44。旧版本已被[弃用](https://docs.docker.com/reference/api/engine/#deprecated-api-versions)。
 
-Each Docker container is a child device under its endpoint or stack. Container devices expose resource usage sensors, a status binary sensor, a restart button, and a switch to start or stop the container.
+## 数据更新
 
-### Stacks
+该集成通常每 60 秒更新一次。Portainer 版本每 6 小时检查一次，因为 Portainer 每次检查都会在 GitHub 上查询最新版本。有关如何定义自定义轮询间隔的更详细步骤，请按照以下步骤操作。
 
-Each Docker Compose or Swarm stack is a child device under its endpoint. Stack devices expose a status sensor, a type sensor, a container count sensor, and a switch to start or stop the entire stack.
+[磁盘空间传感器](#disk-space-sensors)每 30 分钟更新一次，且仅针对至少启用了其中一个传感器的端点进行更新。为了计算它们，Docker 会累加每个卷中的每个文件，这在较慢的硬件上可能需要几分钟。
 
-Docker API Engine needs to be equal to or above version 1.44. Older versions are [deprecated](https://docs.docker.com/reference/api/engine/#deprecated-api-versions). 
+### 定义自定义轮询间隔
 
-## Data updates
+如果您想定义设备轮询数据的特定时间间隔，可以禁用默认的轮询间隔，并创建自己的轮询自动化。
 
-The integration normally updates every 60 seconds. For more detailed steps on how to define a custom polling interval, follow the procedure below.
+要关闭默认轮询并创建自己的轮询自动化，请按照以下步骤操作：
 
-### Defining a custom polling interval
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，并选择您的集成。
+2. 在集成条目上，选择三个点 [mdi:dots-vertical] 菜单，然后选择**系统选项**。
+3. 关闭**启用变更轮询**，然后选择**更新**。
+   - 如果 Home Assistant 要求您重启，请重启它。
+4. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，并选择**创建自动化** > **创建新自动化**。
+5. 添加您希望轮询数据时的触发器和条件。
+6. 选择**添加动作**，选择**按类型**，选择**执行动作**，然后选择**执行动作**旁边的 **+**。
+7. 在**动作**下，搜索并选择[**更新实体**](/home-assistant/actions/homeassistant.update_entity/)动作。
+8. 在**要更新的实体**下，选择您想要轮询的实体。
+   - 您只能选择实体。不支持区域、设备和标签。
+9. 选择**保存**。
 
-If you want to define a specific interval at which your device is polled for data, you can disable the default polling interval and create your own polling automation.
+许多集成最多每 10 秒更新一次数据。如果您更频繁地轮询，Home Assistant 会等到 10 秒过后才会再次更新数据。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/), and select your integration.
-2. On the integration entry, select `[mdi:dots-vertical]`.
-   - Then, select **System options** and toggle the button to disable polling.
-   ![Disable polling for updates](/home-assistant/images/screenshots/custom_polling_01.png)
-3. To define your custom polling interval, create an automation.
-   - Go to [**Settings** > **Automations & scenes**](https://my.home-assistant.io/redirect/automations/) and create a new automation.
-   - Define any trigger and condition you like.
-   - Select **Add action**, then select **Other actions**.
-   - Select **Perform action**, and from the list, select the [`homeassistant.update_entity` action](/home-assistant/integrations/homeassistant/#action-homeassistantupdate_entity).
-   - Choose your targets by selecting the **Choose area**, **Choose device**, **Choose entity**, or **Choose label** buttons.
-   ![Update entity](/home-assistant/images/screenshots/custom_polling_02.png)
-4. Save your new automation to poll for data.
+## 已知限制
 
-## Known limitations
+目前，该集成不支持堆栈或边缘计算（Edge computing）。
 
-Currently, the integration does not support stacks or Edge computing.
+## 故障排除
 
-## Removing the integration
+<details>
+<summary>传感器不可用或集成超时</summary>
 
-This integration follows standard integration removal.
+### 症状：集成更新时超时
 
-### To remove an integration instance from Home Assistant
+集成更新失败，或者您在日志中看到超时错误，例如：
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+- `Timed out fetching DF data for endpoint`
+- `Timeout fetching portainer data`
 
-After removing the integration, consider deleting the Portainer access token.
+#### 描述
+
+Docker 通过累加每个卷中的每个文件来计算磁盘空间传感器。在磁盘较慢的低端硬件（例如 Raspberry Pi）上，这可能耗时过长从而导致超时。
+
+#### 解决方法
+
+1. [禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)该端点的[磁盘空间传感器](#disk-space-sensors)。一旦全部禁用，集成将停止为该端点获取磁盘空间数据。
+2. 如果超时仍然存在，请通过[设置更长的轮询间隔](#defining-a-custom-polling-interval)来减少负载。
+
+</details>
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+移除集成后，请考虑删除 Portainer 访问令牌。

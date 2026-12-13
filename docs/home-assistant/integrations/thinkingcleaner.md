@@ -1,18 +1,17 @@
 ---
 title: Thinking Cleaner
-description: 'Home Assistant 目前支持以下设备类型：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
-  - Switch
-ha_iot_class: Local Polling
 ha_release: 0.18
 ha_domain: thinkingcleaner
+ha_category:
+  - Cleaning
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
 ha_platforms:
   - sensor
   - switch
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 关于如何在 Home Assistant 中集成 ThinkingCleaner 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Thinking Cleaner
 
 Home Assistant 目前支持以下设备类型：
@@ -20,12 +19,11 @@ Home Assistant 目前支持以下设备类型：
 - [传感器](#sensor)
 - [开关](#switch)
 
-<a id="sensor"></a>
 ## 传感器
 
-`thinkingcleaner` 传感器平台会显示您的 [Thinking Cleaner（网站存档）](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) 附加组件的信息。
+`thinkingcleaner` 传感器平台仅显示有关您的 [Thinking Cleaner（存档网站）](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) 附加组件（add-on）的信息。
 
-要在您的安装中启用此传感器，请将以下内容添加到 `configuration.yaml` 文件中：
+要在您的安装中启用此传感器，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 sensor:
@@ -39,15 +37,13 @@ host:
   type: string
 ```
 
+这将自动为网络中的每台 Thinking Cleaner 添加传感器。
 
-这样会自动为您网络中的每个 Thinking Cleaner 添加传感器。
-
-<a id="switch"></a>
 ## 开关
 
-`thinkingcleaner` 开关平台可让您控制您的 [Thinking Cleaner（网站存档）](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) 附加组件。
+`thinkingcleaner` 开关平台允许您控制您的 [Thinking Cleaner（存档网站）](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) 附加组件（add-on）。
 
-要在您的安装中启用此开关，请将以下内容添加到 `configuration.yaml` 文件中：
+要在您的安装中启用此开关，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 switch:
@@ -61,12 +57,11 @@ host:
   type: string
 ```
 
-
-这样会自动为您网络中的每个 Thinking Cleaner 添加开关。
+这将自动为网络中的每台 Thinking Cleaner 添加开关。
 
 ## 使用静态 IP 的 Roomba 配置示例
 
-如果您的 `thinkingcleaner` 设备使用静态 IP 地址，您也可以通过 `host` 参数将其提供给传感器和开关。此项为可选配置，设置后将禁用自动发现。
+如果您的 `thinkingcleaner` 设备具有静态 IP 地址，您也可以通过 host 参数将其提供给传感器和开关。这是可选的，并且会禁用自动查找功能。
 
 ```yaml
 sensor:

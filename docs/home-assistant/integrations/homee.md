@@ -1,28 +1,15 @@
 ---
 title: Homee
-description: 'homee(https://hom.ee) 是一个智能家居系统，可集成 Z-Wave、Zigbee、EnOcean 等多种协议。homee 集成可让您在 Home Assistant 中使用 homee 的设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Button
-  - Climate
-  - Cover
-  - Event
-  - Fan
-  - Light
-  - Lock
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Valve
-ha_config_flow: true
-ha_zeroconf: true
 ha_release: 2025.2
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Taraman17'
 ha_domain: homee
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
+ha_iot_class: Local Push
+ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @Taraman17
 ha_platforms:
   - alarm_control_panel
   - binary_sensor
@@ -40,79 +27,142 @@ ha_platforms:
   - siren
   - switch
   - valve
-ha_integration_type: hub
-ha_quality_scale: silver
+description: 在 Home Assistant 中设置 homee 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Homee
 
-[homee](https://hom.ee) 是一个智能家居系统，可集成 Z-Wave、Zigbee、EnOcean 等多种协议。homee 集成可让您在 Home Assistant 中使用 homee 的设备。
+[homee](https://hom.ee) 是一个智能家居系统，能够集成 Z-Wave、Zigbee、EnOcean 等多种协议。homee 集成 可让您在 Home Assistant 中使用 homee 的 设备。
 
-## Prerequisites
+## 前提条件
 
-您需要在 homee 应用中创建一个新用户。请创建一个仅供 Home Assistant 使用的用户。出于安全考虑，建议您：
+您需要在 homee 应用中创建一个新用户。请创建一个仅供 Home Assistant 使用的用户。出于安全原因，建议您：
 
-- 使用强且唯一的密码。
-- 仅授予该用户在 Home Assistant 中所需的权限。
-- 不要将此账号用于其他用途。
+- 使用强而唯一的密码。
+- 根据您想从 Home Assistant 执行的操作，限制该用户的权限。
+- 不要将此账户用于任何其他用途。
 
-1. 在 homee 应用左上角，选择菜单按钮。
-2. 在展开菜单右上角，选择齿轮 `[mdi:gear-outline]` 图标。
-3. 选择 **Manage users**。
-4. 选择 **Add user** 并按需配置。
+1. 在 homee 应用中，点击左上角的菜单按钮。
+2. 在打开的菜单右上角，点击齿轮 [mdi:gear-outline] 图标。
+3. 选择 **Manage users**（管理用户）。
+4. 选择 **Add user**（添加用户）并配置所需的值。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Homee hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-  description: homee 的 IP 地址。
-User:
-  description: 您在前置条件中设置的用户名。
-Password:
-  description: 该用户的密码。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=homee)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=homee) 按钮。
+
+- 搜索 **Homee** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：您的 homee 的 IP 地址。
+- **`User`**：您在前提条件中选择的用户名。
+- **`Password`**：该用户的密码。
+
+可用设备将自动显示在您的 Home Assistant 安装中。
+您在 homee 中添加的设备会自动出现在 Home Assistant 中。如果您从 homee 中移除设备，它也会从 Home Assistant 中移除。
+
+## 支持的设备
+
+该集成基本上支持所有在 homee 中正常工作的设备。由于开发依赖于一份非官方且过时的接口描述以及逆向工程，设备的部分功能可能无法按预期工作。
+
+已知设备及其状态的列表可以在[旧自定义集成的 wiki](https://github.com/Taraman17/hass-homee/wiki) 中找到。
+如果您认为某个设备未得到正确支持，请参见[下文](#homee-device-not-working-as-expected)。
+
+## 不支持的设备
+
+homee cube 不会将 "Warema WMS Handsender" 遥控器的命令传递给外部 API。因此这些设备会显示在 Home Assistant 中，但没有任何功能。
+
+## Homeegram（自动化）
+
+Homeegram 是 homee 中的 自动化。该集成将它们实现为 switches，用户可以触发它们，并且当 Homeegram 在 homee 中播放时它们会短暂开启，因此它们也可以用作 Home Assistant 中的 触发器。
+虽然用户可以在 HA 中关闭 Homeegram，但这不受支持，并且会引发错误。
+默认情况下，仅启用至少执行两个动作的 Homeegram，以避免在您的 Home Assistant 安装中创建许多低价值的实体。
+
+## 限制
+
+更改的值由 homee 在固定的时间间隔内上报，并不总是实时的。例如，当窗帘移动时，位置每隔几秒才更新一次，中间状态可能会被 Home Assistant 遗漏。
+
+## 示例
+
+### 使用 Homeegram 作为触发器
+
+如果您不想在 Home Assistant 中重新创建自动化，可以将现有的 Homeegram 用作触发器。
+
+```YAML
+triggers:
+  - trigger: state
+    entity_id:
+      - switch.homeegrams_test_hg
+    to:
+      - "on"
+actions:
+  - action: cover.open_cover
+    target:
+      entity_id: cover.rolladen_arbeitszimmer
 ```
 
-可用设备会自动出现在您的 Home Assistant 安装中。
-向 homee 添加新设备后，重启 Home Assistant 即可自动发现。此重启仅在添加新设备时需要，现有设备状态更新不需要重启。
+## 数据更新
 
-## Limitations
+homee 通过 WebSocket 连接将更改的值推送到 Home Assistant，因此该集成不会 轮询。某些值是按固定间隔到达的，而不是在它们更改的那一刻。详情请参见[限制](#limitations)。
 
-数值变化会由 homee 按固定时间间隔上报，而非始终实时上报。例如，当遮罩设备移动时，位置仅每隔几秒更新一次，Home Assistant 可能会错过中间状态。
+## 故障排除
 
-## Troubleshooting
-
-请先查看通用的 [Home Assistant 故障排查指南](/home-assistant/docs/configuration/troubleshooting/)。
+首先，请参阅通用的 [Home Assistant 故障排除指南](/home-assistant/docs/configuration/troubleshooting/)。
 
 **homee** 集成支持[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
-### homee device not working as expected
+### homee 设备未按预期工作
 
-请先确认设备在 homee 中运行正常。
-如果某个 homee 设备已出现在 Home Assistant 中，但运行异常或缺少实体，请提交 [issue](https://github.com/home-assistant/core/issues) 并附上错误日志和设备诊断数据。
+请确保该 设备 在 homee 中按预期工作。
+如果 homee 设备显示在 Home Assistant 中，但未按预期工作或缺少 实体，请打开一个[报告](https://github.com/home-assistant/core/issues)，并附上错误日志和该设备的 diagnostics 数据。
 
-### Integration not loading or homee device not showing up in HA
+### 集成未加载或 homee 设备未显示在 HA 中
 
 请检查用于 Home Assistant 的 homee 用户是否有权限查看该设备。
-如果权限无误，请提交 [issue](https://github.com/home-assistant/core/issues) 并附上错误日志和集成诊断数据。
+如果是这种情况，请打开一个[报告](https://github.com/home-assistant/core/issues)，并附上错误日志和该 集成 的诊断数据。
 
-## Reconfiguration
+## 重新配置
 
-此集成支持重新配置，即使设备已完成设置，您仍可修改 IP 地址。
+此集成支持重新配置，即使在设备已经设置完成后，您也可以更改 IP 地址。
 
-### To start the reconfiguration
+### 开始重新配置
 
-1. 前往 [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/)，并选择 homee 集成卡片。
-2. 在中枢列表中，选择要重新配置的设备。
-3. 在该条目旁选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **Reconfigure**。
+1. 转到 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 homee 集成卡片。
+2. 从集线器列表中，选择您要重新配置的那个。
+3. 在该条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择 **Reconfigure**（重新配置）。
 
-## Removing the integration
+## 移除集成
 
-此集成遵循标准移除流程。移除集成后，您也可以在 homee 中删除该专用用户。
+此集成遵循标准的集成移除流程，集成移除后，您还可以从 homee 中移除该专用用户。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

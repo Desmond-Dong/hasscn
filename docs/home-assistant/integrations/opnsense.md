@@ -1,78 +1,64 @@
 ---
 title: OPNsense
-description: 'OPNsense(https://opnsense.org/) 是一个基于 FreeBSD 的开源防火墙 和路由平台。目前支持以下设备类型 在家庭助理中：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Hub
-  - Presence detection
 ha_release: 0.105
-ha_codeowners:
-  - '@mtreinish'
 ha_domain: opnsense
+ha_integration_type: hub
+ha_category:
+  - Network presence
+  - Routers & network
 ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @HarlemSquirrel
+  - @Snuffy2
 ha_platforms:
   - device_tracker
-ha_integration_type: integration
-ha_quality_scale: legacy
+description: 如何配置 OPNsense 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # OPNsense
 
-[OPNsense](https://opnsense.org/) 是一个基于 FreeBSD 的开源防火墙
-和路由平台。目前支持以下设备类型
-在家庭助理中：
+[OPNsense](https://opnsense.org/) 是一个基于 FreeBSD 的开源防火墙和路由平台。Home Assistant 目前支持以下设备类型：
 
-- [存在检测](#存在检测)
+- [设备存在检测](#presence-detection)
 
-## Configuration
+## 配置
 
-要配置 OPNsense 与 Home Assistant 的集成，请添加以下部分
-到您的configuration.yaml：
+要将 OPNsense hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-opnsense:
-  url: https://router/api
-  api_secret: API_SECRET
-  api_key: API_KEY
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=opnsense)
 
-其中“api_key”和“api_secret”值是从 OPNsense 获取的
-使用网络界面的路由器。有关此过程的更多信息，请参阅
-到 OPNsense [文档](https://docs.opnsense.org/development/how-tos/api.html#creating-keys)。
+<details>
+<summary>手动配置步骤</summary>
 
-拥有 API 密钥的用户需要以下类型的权限：
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-- GUI 名称：诊断：ARP 表
-- GUI 名称：诊断：网络洞察
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-:::important
-OPNsense 25.7 及更高版本要求为 API 用户账户授予 **All Pages** 权限。
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=opnsense) 按钮。
 
-:::
-```yaml
-url:
-  description: 路由器上 OPNsense API 端点的 URL。
-  type: string
-  required: true
-api_key:
-  description: 用于与 OPNsense API 端点进行身份验证的 API 密钥。
-  type: string
-  required: true
-api_secret:
-  description: 用于与 OPNsense API 端点进行身份验证的 API 密钥密文。
-  type: string
-  required: true
-verify_ssl:
-  description: 设为 `true` 以启用 OPNsense API SSL 验证。
-  type: boolean
-  required: false
-  default: false
-tracker_interfaces:
-  description: 用于跟踪设备的 OPNsense 路由器接口列表。
-  type: list
-  required: false
-  default: []
-```
+- 搜索 **OPNsense** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-## 存在检测
+</details>
 
-该平台允许您通过查看连接到 OPNsense 路由器的设备来检测存在。
+- **`URL`**：路由器 API 的完整 URL。例如，`https://router.local:443/api`
+- **`API key`**：API 密钥。
+- **`API secret`**：与您的 API 密钥配对并用于身份验证的密钥。
+- **`Verify SSL`**：是否验证路由器的 SSL 证书。除非您的路由器在可信环境中使用自签名证书，否则请保持启用。禁用证书验证会降低安全性，因为 Home Assistant 将无法再确认其连接的是正确的路由器。
+- **`Tracker interfaces`**：可选择限制用于设备扫描的接口。
+
+API 密钥和 API 密钥值需要通过 Web 界面从您的 OPNsense 路由器获取。有关此过程的更多信息，请参阅 OPNsense [文档](https://docs.opnsense.org/development/how-tos/api.html#creating-keys)。
+
+API 用户需要以下权限：
+
+- GUI Name: Diagnostics: ARP Table
+- GUI Name: Status: Interfaces
+- GUI Name: System: Firmware
+
+## 设备存在检测
+
+此平台通过查看连接到 OPNsense 路由器的设备来检测设备存在。

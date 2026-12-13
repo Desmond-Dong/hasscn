@@ -1,41 +1,47 @@
 ---
 title: Constructa
-description: '此集成由 Home Connect(/home-assistant/integrations/homeconnect/) 集成支持。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Hub
-  - Light
-  - Number
-  - Select
-  - Sensor
-  - Switch
-ha_release: '0.110'
+ha_release: 0.110
 ha_domain: constructa
 ha_integration_type: virtual
 ha_supporting_domain: home_connect
 ha_supporting_integration: Home Connect
-ha_codeowners:
-  - '@DavidMStraub'
-  - '@Diegorro98'
-  - '@MartinHjelmare'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-ha_iot_class: Cloud Push
-ha_dhcp: true
-ha_zeroconf: true
+description: 使用 Home Connect 集成连接并控制您的 Constructa 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Constructa
 
-:::note
-此集成由 [Home Connect](/home-assistant/integrations/home_connect/) 集成支持。
-:::
+Home Assistant 对 Constructa 设备的支持由
+[Home Connect](/home-assistant/integrations/home_connect)
+集成提供。
+
+Constructa 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
+[Home Connect](/home-assistant/integrations/home_connect)
+集成来使用它们。
+
+## 配置
+
+要将 Constructa 集成 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=home_connect)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=home_connect) 按钮。
+
+- 搜索 **Constructa** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 使用信息
+
+有关如何在 Home Assistant 中使用 Constructa 的更多文档，请参阅
+[Home Connect 集成文档页面](/home-assistant/integrations/home_connect)。

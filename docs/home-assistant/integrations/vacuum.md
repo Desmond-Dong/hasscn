@@ -1,116 +1,132 @@
 ---
 title: Vacuum
-description: 'Vacuum 集成让 Home Assistant 能够控制家用清洁机器人。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 0.51
 ha_domain: vacuum
-ha_quality_scale: internal
-ha_category:
-  - Vacuum
-ha_codeowners:
-  - '@home-assistant/core'
 ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 关于如何在 Home Assistant 中设置和使用吸尘器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Vacuum
 
-**Vacuum** 集成让 Home Assistant 能够控制家用清洁机器人。
+**吸尘器**（Vacuum）集成 让您能够在 Home Assistant 中控制家用清洁机器人。
 
-:::note Building block integration
-This vacuum is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this vacuum building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the vacuum building block offers.
+:::note
+**构建块集成**
+
+此 vacuum 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 vacuum 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 vacuum 构建块所提供的功能。
 :::
 
-## Vacuum 实体的状态
+## 吸尘器状态
 
-Vacuum 实体可以具有以下状态：
+吸尘器 实体 可以处于以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，以及 Home Assistant 存储该状态时使用的状态值。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Cleaning**：吸尘器当前正在清扫。
-- **Docked**：吸尘器当前已回到底座。通常也可理解为正在充电。
-- **Error**：吸尘器在清扫过程中遇到错误。
-- **Idle**：吸尘器未暂停、未在底座上，也没有错误。
-- **Paused**：吸尘器原本正在清扫，但在未返回底座的情况下被暂停。
-- **Returning**：吸尘器已完成清扫，当前正在返回底座，但尚未到达。
-- **Unavailable**：实体当前不可用。
-- **Unknown**：当前状态未知。
+- **清扫中**（`cleaning`）：吸尘器正在清扫。
+- **已停靠**（`docked`）：吸尘器当前已停靠在充电座上。假定“已停靠”也可能意味着正在充电。
+- **错误**（`error`）：吸尘器处于错误状态。
+- **空闲**（`idle`）：吸尘器未暂停、未停靠，也没有任何错误。
+- **已暂停**（`paused`）：吸尘器之前在清扫，但被暂停且未返回充电座。
+- **正在返回充电座**（`returning`）：吸尘器正在返回充电座，但尚未停靠。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## 操作
+## 创建自动化以让吸尘器清扫特定区域
 
-可用操作包括：`start`、`pause`、`stop`、`return_to_base`、`locate`、`clean_spot`、`clean_area`、`set_fan_speed` 和 `send_command`。
+当您的吸尘器支持区域清扫时，您可以在 Home Assistant 中创建一个自动化，让吸尘器前往清扫特定区域。例如，您可以设置一个自动化，让吸尘器每天下午 2 点清扫客厅。
 
-调用这些操作之前，请先确认您的 vacuum 平台支持对应功能。
+创建这样的自动化包括两个步骤：
 
-### 操作：启动
+1. [将吸尘器区域映射到 Home Assistant 区域](#mapping-your-vacuum-areas-to-home-assistant-areas)。这是一次性的设置步骤，用于将吸尘器应用中定义的区域与 Home Assistant 中定义的区域关联起来。
+2. [让吸尘器前往清扫特定区域](#sending-your-vacuum-to-clean-specific-areas)。在这一步中，您将创建自动化，根据特定触发器让吸尘器清扫特定区域。
 
-`vacuum.start` 操作用于启动或恢复清扫任务。
+### 将吸尘器区域映射到 Home Assistant 区域
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
+在让吸尘器前往清扫特定区域之前，您需要将吸尘器的区域映射到 Home Assistant 中的区域。
 
-### 操作：暂停
+1. 前往 [![Open **设置** > **设备与服务** > **实体** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/)。
+2. 选择您的吸尘器实体。
+3. 在实体设置中，选择齿轮图标 [mdi:cog-outline]。
+4. 选择 **将吸尘器分区映射到区域**。
+   - 结果：在对话框中，您应该会看到左侧列出了吸尘器区域，右侧列出了 Home Assistant 区域。
+   - 如果您没有看到 **将吸尘器分区映射到区域** 选项，说明您的吸尘器不支持区域清扫。您无法在此吸尘器上使用 `vacuum.clean_area` 动作。
+   - 故障排除：如果左侧没有列出任何区域，请确保已在吸尘器的应用中正确设置区域。您可能需要在应用中重新保存或确认这些区域。
+5. 在 **将吸尘器分区映射到区域** 对话框中，为吸尘器报告的每个区域选择对应的 Home Assistant 区域。
+6. 选择 **保存**。
 
-`vacuum.pause` 操作用于暂停清扫任务。
+### 让吸尘器前往清扫特定区域
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
+完成区域映射后，您可以使用 `vacuum.clean_area` 动作让吸尘器前往清扫特定区域。
 
-### 操作：停止
+1. 前往 [![Open **设置** > **自动化与场景** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 选择 **创建自动化**。
+3. 设置您的触发器。例如，您可以使用时间触发器，让吸尘器每天下午 2 点进行清扫。
+4. 在 **然后执行** 部分，选择 **添加动作**，然后从列表中选择 **使用吸尘器清扫区域** 动作。
+5. 在 **目标** 下，选择您的吸尘器实体。
+6. 在 **区域** 下，选择要清扫的区域。您可以选择多个区域。
+7. 为您的自动化命名，然后选择 **保存**。
+8. 通过选择 **运行动作** 来测试您的自动化。您的吸尘器应该会开始清扫指定的区域。
 
-`vacuum.stop` 操作用于停止吸尘器当前活动。
+## 触发器列表
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
-### 操作：返回底座
+## 条件列表
 
-`vacuum.return_to_base` 操作用于让吸尘器返回底座。
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
+## 动作列表
 
-### 操作：定位
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-`vacuum.locate` 操作用于定位扫地机器人。
+## 吸尘器自动化示例
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
+将吸尘器的触发器、条件和动作结合使用，把自动化创意变成适合您家庭的可靠日常流程。
+从一个小的痛点入手，然后决定由哪个吸尘器信号启动流程、哪个条件保证安全，以及哪个动作完成工作。
 
-### 操作：局部清扫
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-`vacuum.clean_spot` 操作用于让吸尘器执行局部清扫。
+### 自动化：会议期间暂停清扫
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
+当吸尘器在预定的会议期间开始清扫时，自动将其暂停，以保持通话安静，然后给自己发送提醒，稍后恢复清扫任务。
 
-### 操作：区域清扫
+- **触发器**：办公室吸尘器的 `vacuum.started_cleaning`。
+- **条件**：日历或忙碌[传感器](/home-assistant/integrations/binary_sensor/)报告会议正在进行中，并且 `vacuum.is_cleaning` 确认机器人仍在运行。
+- **动作**：使用 `vacuum.pause` 停止清扫，随后发送一条移动通知，说明吸尘器暂停的原因。
 
-`vacuum.clean_area` 操作用于让吸尘器清扫一个或多个 Home Assistant 区域。要使用此操作，必须先将吸尘器的分区映射到区域。
+<details>
+<summary>会议期间暂停清扫的 YAML 示例</summary>
 
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
-| `cleaning_area_id`     | no       | 吸尘器要清扫的区域列表。 |
+```yaml
+automation:
+  alias: "Mute vacuum during meetings"
+  triggers:
+    - trigger: vacuum.started_cleaning
+      target:
+        entity_id: vacuum.office
+  conditions:
+    - condition: state
+      entity_id: binary_sensor.meeting_in_progress
+      state: "on"
+    - condition: vacuum.is_cleaning
+      target:
+        entity_id: vacuum.office
+  actions:
+    - action: vacuum.pause
+      target:
+        entity_id: vacuum.office
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The office vacuum paused because a meeting started. Resume it when the call ends."
+```
 
-### 操作：设置风力档位
-
-`vacuum.set_fan_speed` 操作用于设置吸尘器的风力档位。`fan_speed` 可以是标签值，比如 `balanced` 或 `turbo`，也可以是数字；具体取决于 `vacuum` 平台。
-
-| Data attribute | Optional | Description                                                                                                        |
-| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
-| `fan_speed`            | no       | 平台相关的吸尘器风力档位，可为如 `medium` 这样的档位名称，或 0 到 100 之间的百分比。 |
-
-### 操作：发送命令
-
-`vacuum.send_command` 操作用于向吸尘器发送平台特定命令。
-
-| Data attribute | Optional | Description                                                      |
-| ---------------------- | -------- | ---------------------------------------------------------------- |
-| `entity_id`            | yes      | 仅对指定吸尘器生效。使用 `entity_id: all` 可作用于全部。 |
-| `command`              | no       | 要执行的命令。 |
-| `params`               | yes      | 命令参数。 |
+</details>

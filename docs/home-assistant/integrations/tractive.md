@@ -1,45 +1,372 @@
 ---
 title: Tractive
-description: 'Tractive(https://tractive.com/en/) is an Austrian company that develops real-time location trackers for pets and other animals using GPS and GSM。'
-ha_category:
-  - Presence detection
 ha_release: 2021.9
+ha_domain: tractive
+ha_integration_type: device
+ha_category:
+  - Pets
 ha_iot_class: Cloud Push
+ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - '@Danielhiversen'
-  - '@zhulik'
-  - '@bieniu'
-ha_domain: tractive
+  - @Danielhiversen
+  - @zhulik
+  - @bieniu
 ha_platforms:
   - binary_sensor
   - device_tracker
   - diagnostics
   - sensor
   - switch
-ha_integration_type: device
+description: 如何在 Home Assistant 中集成 Tractive 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Tractive
 
-[Tractive](https://tractive.com/en/) is an Austrian company that develops real-time location trackers for pets and other animals using GPS and GSM technology.
+[Tractive](https://tractive.com/en/) 是一家奥地利公司，利用 GPS 和 GSM 技术为宠物和其他动物开发实时定位追踪器。
 
-The Tractive integration allows you to monitor locations of your pets from within Home Assistant and set up automations based on the information.
+**Tractive** 集成 将您宠物的位置及其 Tractive 追踪器的状态引入 Home Assistant。您可以在地图上查看宠物的位置，并在仪表盘上关注宠物的活动和睡眠。
 
-## Prerequisites
+使用场景：当您的狗离开家时收到通知，并开启实时追踪以便更快找到它。在电池耗尽前收到为追踪器充电的提醒。让追踪器发出蜂鸣声或亮灯，以便在黑暗中找到您的猫。如果您的追踪器提供健康数据，还可以关注宠物是否达到每日活动目标。
 
-To use the integration you must be a premium tractive client.
+## 支持的设备
 
+该集成支持您 Tractive 账户中已分配给宠物的所有 Tractive GPS 追踪器。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+## 不支持的设备
+
+以下追踪器不受该集成支持：
+
+- 从其他 Tractive 账户共享给您的追踪器。详情请参阅[已知限制](#known-limitations)。
+
+## 配置
+
+要将 Tractive device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tractive)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tractive) 按钮。
+
+- 搜索 **Tractive** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Email`**：您 Tractive 账户的电子邮箱地址。
+- **`Password`**：您 Tractive 账户的密码。
+
+## 支持的功能
+
+**Tractive** 集成为您 Tractive 账户中注册的每只宠物提供以下实体。该集成为每只宠物创建两个设备：一个名为 **Tracker** 加上追踪器 ID 的追踪器设备，包含与追踪器硬件相关的实体；以及一个以您的宠物命名的设备，包含活动、休息、睡眠、健康状态和体重传感器。
+
+### 二进制传感器（binary sensor）
+
+- **充电中**
+  - **描述**：追踪器是否正在充电。
+  - **备注**：仅为报告充电状态的追踪器创建。
+- **省电模式**
+  - **描述**：追踪器是否处于省电区域。
+
+### 设备追踪器（device tracker）
+
+- **Tracker**
+  - **描述**：追踪器报告的宠物当前位置。该实体使用追踪器设备的名称。
+  - **备注**：当位置来自附近安装了 Tractive 应用的手机时，实体的来源类型为蓝牙（Bluetooth）而非 GPS。
+
+### 传感器（sensor）
+
+- **活动时间**
+  - **描述**：您的宠物今天的活动时间。
+- **电池**
+  - **描述**：追踪器的电池电量。
+- **每日目标**
+  - **描述**：在 Tractive 应用中为您的宠物设置的每日活动目标。
+- **白天睡眠**
+  - **描述**：您的宠物白天睡眠的时间。
+- **夜间睡眠**
+  - **描述**：您的宠物夜间睡眠的时间。
+- **休息时间**
+  - **描述**：您的宠物今天的休息时间。
+- **静息心率状态**
+  - **描述**：与基线相比，您的宠物静息心率的状态，如 Tractive 应用中所示。
+  - **选项**：升高、正常
+- **静息呼吸频率状态**
+  - **描述**：与基线相比，您的宠物静息呼吸频率的状态，如 Tractive 应用中所示。
+  - **选项**：升高、正常
+- **抓挠状态**
+  - **描述**：与平时水平相比，您的宠物抓挠行为的状态，如 Tractive 应用中所示。
+  - **选项**：不频繁、正常
+- **状态**
+  - **描述**：追踪器的当前状态。
+  - **选项**：位置不准确、未上报、正常运行、用户关机、系统启动
+- **体重**
+  - **描述**：您宠物的体重，存储在 Tractive 应用中您宠物的资料里。
+  - **备注**：如果未为您的宠物设置体重，实体状态为 `unknown`。Home Assistant 每 30 分钟检查一次体重变化。
+
+:::note
+**活动时间**、**每日目标**、**白天睡眠**、**夜间睡眠**、**休息时间**、**静息心率状态**、**静息呼吸频率状态**和**抓挠状态**传感器仅为追踪器提供健康数据的宠物创建。不具备健康功能的追踪器以及订阅已失效的追踪器不提供这些数据。
+在追踪器上传了足够的当天数据之前，健康状态传感器可能会显示前一天的状态。
+在 Tractive 为您的宠物计算基线期间、追踪器同步数据之前，以及数据不足的日子里，健康状态传感器的状态为 `unknown`。
 :::
 
-:::important
-Due to Tractive API limitations, trackers (pets) that are shared from another account to your account are not visible in Home Assistant. You need to configure all Tractive accounts from which trackers (pets) come from with Home Assistant.
+### 开关（switch）
 
+- **蜂鸣器**
+  - **描述**：打开或关闭追踪器的蜂鸣器，例如帮助您找到宠物。
+- **LED**
+  - **描述**：打开或关闭追踪器的 LED 灯。
+- **实时追踪**
+  - **描述**：打开或关闭实时追踪。开启实时追踪后，追踪器会更频繁地报告其位置。
+
+:::note
+当追踪器处于省电区域时，这些开关不可用。
 :::
-## Integration entities
 
-The Tractive integration adds one device tracker and several sensors and switches per registered pet:
+## Tractive 自动化示例
 
-![Tractive device tracker](/home-assistant/images/integrations/tractive/device_tracker.png)
+以下示例展示了如何在 Home Assistant 自动化中使用您的 Tractive 追踪器。它们只是起点，您可以加以调整来创建自己的自动化。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：宠物离开家时通知
+
+当您的宠物离开家庭地理区域（zone）时，此自动化会向您的移动设备发送通知，并开启实时追踪，以便在您寻找宠物时追踪器更频繁地报告其位置。如果您在 Tractive 应用中在家中设置了省电区域，则**实时追踪**开关在追踪器离开该区域之前不可用。请将示例中的实体 ID 替换为您自己的 Tractive 追踪器和移动设备的实体 ID。
+
+- **触发器**：离开地理区域
+  - **目标**：Tracker ABCD1234 (`device_tracker.tracker_abcd1234`)
+  - **地理区域**：Home (`zone.home`)
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：`Your pet has left home. Live tracking is now on.`
+- **动作**：打开开关
+  - **目标**：Tracker ABCD1234 实时追踪 (`switch.tracker_abcd1234_live_tracking`)
+
+<details>
+<summary>宠物离开家时发送通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Notify when the pet leaves home"
+  triggers:
+    - trigger: zone.left
+      target:
+        entity_id: device_tracker.tracker_abcd1234
+      options:
+        zone: zone.home
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Your pet has left home. Live tracking is now on."
+    - action: switch.turn_on
+      target:
+        entity_id: switch.tracker_abcd1234_live_tracking
+```
+
+</details>
+
+</details>
+
+### 自动化：提醒您为追踪器充电
+
+当追踪器的电池电量低于 20% 时，此自动化会向您的移动设备发送通知，以便您在电池耗尽前为其充电。请将示例中的实体 ID 替换为您自己的 Tractive 追踪器和移动设备的实体 ID。
+
+- **触发器**：电池电量越过阈值
+  - **目标**：Tracker ABCD1234 电池 (`sensor.tracker_abcd1234_battery`)
+  - **阈值类型**：低于 20%
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：包含当前电池电量的消息
+
+<details>
+<summary>提醒您为追踪器充电的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Remind me to charge the pet tracker"
+  triggers:
+    - trigger: battery.level_crossed_threshold
+      target:
+        entity_id: sensor.tracker_abcd1234_battery
+      options:
+        threshold:
+          type: below
+          value:
+            number: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          The pet tracker battery is at
+          {{ states('sensor.tracker_abcd1234_battery') }}%.
+          Time to charge it.
+```
+
+</details>
+
+</details>
+
+## 数据更新
+
+**Tractive** 集成从 Tractive API 接收推送更新。集成启动时，会一次性获取您的追踪器和宠物的当前状态。此后，Tractive API 会在状态变化（如新位置、电池电量或活动数据）发生时将其发送到 Home Assistant，因此实体无需 轮询 即可近乎实时地更新。唯一的例外是**体重**传感器：集成每 30 分钟从您宠物的资料中读取一次体重。
+
+## 已知限制
+
+- 该集成需要 Tractive Premium 订阅。
+- 您的 Tractive 账户必须允许使用电子邮箱地址和密码登录。仅支持使用 Google 或 Apple 账户登录的账户不受支持。
+- 从其他账户共享到您账户的追踪器（宠物）在 Home Assistant 中不可见。您需要将拥有追踪器（宠物）的每个 Tractive 账户分别设置为单独的集成条目。
+
+## 故障排除
+
+<details>
+<summary>设置期间无法登录</summary>
+
+### 症状："Invalid authentication"
+
+当您尝试设置集成时，表单显示消息 "Invalid authentication"。
+
+#### 描述
+
+Tractive API 未接受您输入的电子邮箱地址和密码。
+
+#### 解决方法
+
+1. 前往 [Tractive 网页应用](https://my.tractive.com/)，检查您能否使用相同的电子邮箱地址和密码登录。
+2. 如果您通常使用 Google 或 Apple 账户登录，请确保您的 Tractive 账户也设置了密码。该集成仅支持使用电子邮箱地址和密码登录。
+3. 使用在 Tractive 网页应用中有效的电子邮箱地址和密码重新设置集成。
+
+</details>
+
+<details>
+<summary>设置因请求过多而失败</summary>
+
+### 症状："Too many requests. Please try again later."
+
+当您尝试设置集成、重新配置集成或重新登录时，表单显示消息 "Too many requests. Please try again later."。
+
+#### 描述
+
+Tractive API 限制了短时间内接受的请求数量。达到该限制后，它会在一段时间内拒绝新的登录尝试。
+
+#### 解决方法
+
+等待几分钟，然后重试。
+
+</details>
+
+<details>
+<summary>缺少宠物或追踪器</summary>
+
+### 症状：Tractive 应用中的宠物或追踪器未显示在 Home Assistant 中
+
+您在 Tractive 应用中看到某只宠物或追踪器，但 Home Assistant 中没有对应的设备或实体。
+
+#### 描述
+
+该集成仅添加在您用于设置集成的 Tractive 账户中已分配给宠物的追踪器。没有追踪器的宠物，以及其他账户共享给您的追踪器，都会被跳过。集成在启动时查找宠物和追踪器，因此您稍后分配的追踪器只有在重新加载集成后才会显示。
+
+#### 解决方法
+
+1. 在 Tractive 应用中，确保追踪器已分配给一只宠物。
+2. 如果追踪器是从其他账户共享给您的，请使用拥有该追踪器的 Tractive 账户再次添加集成。每个账户都有自己的条目。
+3. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 **Tractive**。在该条目旁边，选择三点 [mdi:dots-vertical] 菜单，然后选择 **重新加载**。
+
+</details>
+
+<details>
+<summary>缺少活动和睡眠传感器</summary>
+
+### 症状：活动时间、每日目标、白天睡眠、夜间睡眠和休息时间传感器缺失
+
+您宠物在 Home Assistant 中的设备有**体重**传感器，但没有活动、休息或睡眠传感器。
+
+#### 描述
+
+该集成仅在追踪器提供健康数据时才创建这些传感器。这取决于追踪器型号和您的订阅。集成在启动时检查健康数据，因此稍后才可用的健康数据（例如在您升级订阅后）对应的传感器只有在重新加载集成后才会显示。
+
+#### 解决方法
+
+1. 在 Tractive 应用中，检查您能否看到宠物的活动和睡眠数据。如果应用未显示这些数据，说明您的追踪器或订阅不提供这些数据。
+2. 如果应用显示了数据，请前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择 **Tractive**。在该条目旁边，选择三点 [mdi:dots-vertical] 菜单，然后选择 **重新加载**。
+
+</details>
+
+<details>
+<summary>开关不可用</summary>
+
+### 症状：蜂鸣器、LED 和实时追踪开关显示为不可用
+
+追踪器的其他实体正常工作，但开关显示为不可用。
+
+#### 描述
+
+追踪器处于省电区域。当追踪器报告其处于省电区域时，开关不可用。
+
+#### 解决方法
+
+等待追踪器离开省电区域。开关会自动恢复可用。要检查追踪器是否处于省电区域，请启用追踪器的**省电模式**二进制传感器，该传感器默认处于禁用状态。
+
+</details>
+
+<details>
+<summary>Home Assistant 要求您重新登录</summary>
+
+### 症状：Home Assistant 要求您重新验证 Tractive 集成
+
+Tractive 实体停止更新，并且 Home Assistant 显示 Tractive 集成需要您的关注。
+
+#### 描述
+
+Tractive API 不再接受已保存的凭据，例如因为您更改了 Tractive 密码。
+
+#### 解决方法
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 在 Tractive 条目上，按照提示重新验证，并输入您当前的 Tractive 电子邮箱地址和密码。
+
+如果 Home Assistant 显示消息 "The login details correspond to a different account"，说明您输入了另一个 Tractive 账户的凭据。请重新开始，并输入您用于设置此集成条目的账户的凭据。要添加其他账户，请改为再次添加集成。
+
+要在 Home Assistant 要求之前更新凭据，请选择 Tractive 条目旁边的三点 [mdi:dots-vertical] 菜单，然后选择 **重新配置**。
+
+</details>
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

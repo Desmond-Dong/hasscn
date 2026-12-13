@@ -1,24 +1,17 @@
 ---
 title: Tessie
-description: 'Tessie 集成会公开与你的 Tessie(https://tessie.com/) 订阅关联的 Tesla 车辆和能源产品中的各种命令与传感器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary Sensor
-  - Button
-  - Car
-  - Climate
-  - Cover
-  - Device Tracker
-  - Lock
-  - Media Player
-  - Number
-  - Sensor
-  - Update
 ha_release: 2024.1
+ha_domain: tessie
+ha_integration_type: hub
+ha_category:
+  - Cars & EVs
+  - Solar & batteries
 ha_iot_class: Cloud Polling
+ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - '@Bre77'
-ha_domain: tessie
+  - @Bre77
+  - @stx
 ha_platforms:
   - binary_sensor
   - button
@@ -32,34 +25,38 @@ ha_platforms:
   - select
   - sensor
   - switch
+  - text
   - update
-ha_integration_type: hub
+description: 如何在 Home Assistant 中集成 Tessie 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Tessie
 
-**Tessie** 集成会公开与你的 [Tessie](https://tessie.com/) 订阅关联的 Tesla 车辆和能源产品中的各种命令与传感器。
+**Tessie** 集成 会公开连接到您 [Tessie](https://tessie.com/) 订阅的 Tesla 车辆和能源产品的各种命令和传感器。
 
-## 你可以如何使用此集成
+## 如何使用此集成
 
-此集成可让你通过 Home Assistant 对 Tesla 车辆和能源产品进行全面控制与监控：
+此集成通过 Home Assistant 为您的 Tesla 车辆和能源产品提供全面的控制和监控：
 
 ### 车辆控制
 
-- 监控电池电量、续航、充电状态和位置
-- 控制空调系统（加热、制冷、座椅加热、方向盘加热）
-- 锁定或解锁车门，并控制车窗、后备箱、前备箱和充电口
-- 开始或停止充电，并设置充电上限
+- 监控电池电量、续航里程、充电状态和位置
+- 控制空调（制热、制冷、座椅加热、方向盘加热）
+- 锁定/解锁车门，控制车窗、后备箱、前备箱和充电口
+- 开始/停止充电并设置充电限制
 - 启用哨兵模式、代客模式和除霜模式
-- 闪灯、鸣笛，以及触发 HomeLink
+- 为 USB 端口和 12V 电源插座保持附件电源开启
+- 闪烁车灯、鸣笛以及触发 HomeLink
 - 跟踪车辆位置和导航目的地
+- 向车辆发送导航目的地
 - 安装软件更新
 
 ### 能源产品监控与控制
 
 - 监控电池功率、电网功率、太阳能功率和负载消耗
 - 查看能源储备和荷电状态
-- 控制备份储备和运行模式
-- 管理电网充电和 Storm Watch 设置
+- 控制备用储备和运行模式
+- 管理从电网充电和风暴观察设置
 - 监控电网服务和虚拟电厂（VPP）参与情况
 
 ## 支持的设备
@@ -78,287 +75,321 @@ ha_integration_type: hub
 
 - Powerwall 2/3
 - Powerwall+
-- Solar Inverters
+- 太阳能逆变器
 
-## 先决条件
+## 前提条件
 
-你必须拥有有效的 [Tessie](https://my.tessie.com/) 订阅，生成一个 [Tessie Access Token](https://my.tessie.com/settings/api)，并通过生成 [Tesla Virtual Key](https://www.tesla.com/_ak/tessie.com) 授予 Tessie 访问你的 Tesla 车辆的权限。
+您必须拥有有效的 [Tessie](https://my.tessie.com/) 订阅，生成一个 [Tessie Access Token](https://my.tessie.com/settings/api)，并通过生成 [Tesla Virtual Key](https://www.tesla.com/_ak/tessie.com) 授予 Tessie 访问您 Tesla 车辆的权限。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Tessie hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tessie)
 
-集成设置完成后，所有已连接的 Tesla 车辆和能源产品都会自动添加到 Home Assistant。请注意，目前不支持通过 UI 重新配置。如果你需要更改 API 令牌或重新连接账户，则需要删除并重新添加此集成。
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tessie) 按钮。
+
+- 搜索 **Tessie** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 数据更新
+
+集成 使用 Tessie 的缓存响应每 10 秒轮询一次车辆数据。
+
+对于能源站点，实时和站点信息每 30 秒刷新一次，能源历史记录每 60 秒刷新一次。
+
+## 故障排除
+
+集成设置完成后，所有已连接的 Tesla 车辆和能源产品将自动添加到 Home Assistant。请注意，目前不支持通过 UI 进行重新配置。如果您需要更改 API 令牌或重新连接账户，则需要移除并重新添加该集成。
 
 ## 车辆实体
 
 ### 二进制传感器
 
-此集成会为与你车辆相关的多项指标创建二进制传感器实体：
+该集成将为与您的车辆相关的各种指标创建二进制传感器实体：
 
 #### 充电状态
 
-- Battery charging
-- Battery heater
-- Preconditioning enabled
-- Scheduled charging enabled
-- Trip charging enabled
+- 电池充电中
+- 电池加热器
+- 已启用预热
+- 已启用预约充电
+- 已启用行程充电
 
 #### 空调状态
 
-- Auto seat climate left
-- Auto seat climate right
-- Auto steering Wheel climate
-- Overheat protection enabled
-- Overheat protection running
+- 左侧座椅自动空调
+- 右侧座椅自动空调
+- 方向盘自动空调
+- 已启用过热保护
+- 过热保护运行中
 
 #### 车辆状态
 
-- Dashcam recording
-- Front driver window
-- Front passenger door
-- Front passenger window
-- Rear driver door
-- Rear driver window
-- Rear passenger door
-- Rear passenger window
-- Tire pressure warning front left
-- Tire pressure warning front right
-- Tire pressure warning rear left
-- Tire pressure warning rear right
-- User present
+- 行车记录仪录制中
+- 前排驾驶员车窗
+- 前排乘客车门
+- 前排乘客车窗
+- 后排驾驶员车门
+- 后排驾驶员车窗
+- 后排乘客车门
+- 后排乘客车窗
+- 左前胎压警告
+- 右前胎压警告
+- 左后胎压警告
+- 右后胎压警告
+- 用户在车内
 
 ### 按钮
 
-此集成会创建按钮实体，用于控制车辆的多个功能：
+该集成将创建按钮实体来控制车辆的各个方面：
 
-- Flash lights
+- 禁用保持附件电源模式
+- 启用保持附件电源模式
+- 闪烁车灯
 - HomeLink
-- Honk horn
-- Keyless driving
-- Play fart
-- Wake
+- 鸣笛
+- 无钥匙驾驶
+- 播放放屁声
+- 唤醒
 
-### 气候
+保持附件电源模式会在车辆停放且车内无人时继续为 USB 端口和 12V 电源插座供电。它需要车辆固件 2025.38 或更高版本，并且即使没有插入任何设备也会增加能耗。
 
-此集成会创建一个气候实体来控制车辆空调系统。该实体可以：
+### 空调
+
+该集成将创建一个空调实体来控制车辆的空调系统。此实体可以：
 
 - 更改驾驶员设定温度
-- 切换到三种保持模式之一：Keep、Dog 和 Camp
-- 打开或关闭
+- 切换到三种保持模式之一：Keep、Pet 和 Camp
+- 开启和关闭
 
-副驾驶设定温度会显示为传感器，但无法通过 Tessie 修改。
+乘客设定温度以传感器形式显示，但无法通过 Tessie 更改。
 
-### Cover
+### 遮罩（cover）
 
-此集成会创建 cover 实体，用于控制车辆的多个部分：
+该集成将创建遮罩实体来控制车辆的各个方面：
 
-- 打开或关闭后备箱
-- 打开或关闭充电口
+- 打开/关闭后备箱
+- 打开/关闭充电口
 - 打开前备箱
-- 通风或关闭车窗
-- 通风或关闭天窗
+- 通风/关闭车窗
+- 通风/关闭天窗
 
-### 设备追踪器
+### 设备跟踪器
 
-此集成会为车辆当前位置和导航目的地创建设备追踪器实体。
+该集成将为车辆的当前位置和导航目的地创建设备跟踪器实体。
 
 ### 锁
 
-此集成会创建锁实体，用于锁定和解锁车辆，以及控制：
+该集成将创建锁实体来锁定和解锁车辆，并控制：
 
-- Charge cable
-- Speed limit
+- 充电线缆
+- 速度限制
 
 ### 媒体播放器
 
-此集成会创建媒体播放器实体，用于显示每辆车当前正在播放的内容。
+该集成将创建媒体播放器实体来显示每辆车当前正在播放的内容。
 
-### 数值实体
+### 数字（number）
 
-此集成会创建数值实体，用于控制：
+该集成将创建数字实体来控制：
 
-- Charge current
-- Charge limit
-- Speed limit
+- 充电电流
+- 充电限制
+- 速度限制
 
-### 选择实体
+### 选择（select）
 
-此集成会创建选择实体，用于控制每个座椅加热器。你可以将每个座椅加热器设置为 Off、Low、Medium 或 High。
+该集成将创建一个选择实体来控制每个座椅加热器。它允许您将每个座椅加热器设置为关闭、低、中或高。
 
-对于配备了通风座椅的车辆，还会额外创建选择实体来控制每个通风座椅。
+对于配备通风座椅的车辆，还将添加一个选择实体来控制每个通风座椅。
 
 加热座椅：
 
-- Front left
-- Front right
-- Rear center (if installed)
-- Rear left (if installed)
-- Rear right (if installed)
-- Third row left (if installed)
-- Third row right (if installed)
+- 前排左侧
+- 前排右侧
+- 后排中央（如已安装）
+- 后排左侧（如已安装）
+- 后排右侧（如已安装）
+- 第三排左侧（如已安装）
+- 第三排右侧（如已安装）
 
 通风座椅：
 
-- Front left
-- Front right
+- 前排左侧
+- 前排右侧
 
 ### 传感器
 
-此集成会为与你车辆相关的多项指标创建传感器实体：
+该集成将为与您的车辆相关的各种指标创建传感器实体：
 
 #### 电池健康状态
 
-- Battery module temperature max
-- Battery module temperature min
-- Battery pack current
-- Battery pack voltage
-- 剩余能量
-- Lifetime energy used
-- Phantom drain
+- 电池模块最高温度
+- 电池模块最低温度
+- 电池组电流
+- 电池组电压
+- 累计使用能量
+- 隐性损耗
 
 #### 充电状态
 
-- Battery charging
-- Battery level
-- Battery range
-- Battery range estimate (disabled)
-- Battery range ideal (disabled)
-- Charge cable (disabled)
-- Charge energy added
-- Charge port latch (disabled)
-- Charge rate
-- Charger current
-- Charger power
-- Charger voltage
+- 电池充电中
+- 电池电量
+- 电池续航里程
+- 电池续航里程估算（已禁用）
+- 电池理想续航里程（已禁用）
+- 充电线缆（已禁用）
+- 已添加充电能量
+- 充电口锁扣（已禁用）
+- 充电速率
+- 充电器电流
+- 充电器功率
+- 充电器电压
 - 剩余能量
 
 #### 空调状态
 
-- Driver temperature setting
-- Inside temperature
-- Outside temperature
-- Passenger temperature setting
+- 驾驶员温度设置
+- 车内温度
+- 车外温度
+- 乘客温度设置
 
-#### 驾驶状态
+#### 行驶状态
 
-- Destination
-- Distance to arrival
-- Power
-- Shift state
-- Speed
-- State of charge at arrival
-- Time to arrival
-- Traffic delay
+- 目的地
+- 距到达距离
+- 功率
+- 挡位状态
+- 速度
+- 到达时荷电状态
+- 到达时间
+- 交通延误
 
 #### 车辆状态
 
-- Odometer
-- Online
-- Tire pressure front left
-- Tire pressure front right
-- Tire pressure rear left
-- Tire pressure rear right
+- 里程表
+- 在线
+- 左前胎压
+- 右前胎压
+- 左后胎压
+- 右后胎压
 
 ### 开关
 
-此集成会创建开关实体，用于控制车辆的多个功能：
+该集成将创建开关实体来控制车辆的各个方面：
 
-- Charge
-- Defrost mode
-- Sentry mode
-- Steering wheel heater
-- Valet mode
+- 充电
+- 除霜模式
+- 哨兵模式
+- 方向盘加热
+- 代客模式
+
+### 文本（text）
+
+该集成将创建一个文本实体来向车辆发送导航目的地：
+
+- 导航目的地
 
 ### 更新
 
-此集成会显示车辆软件更新及其安装进度。更新必须在下载完成后，才能从 Home Assistant 安装。
+该集成将显示车辆软件更新及其安装进度。只有在下载完成后，才能从 Home Assistant 安装更新。
 
 ## 能源实体
 
 ### 二进制传感器
 
-- Backup capable
-- Grid services enabled
-- Grid services active
-- Grid status
-- Storm watch active
+- 具备备用能力
+- 已启用电网服务
+- 电网服务激活中
+- 电网状态
+- 风暴观察激活中
 
-### 数值实体
+### 数字（number）
 
-- Backup reserve
-- Off grid reserve
+- 备用储备
+- 离网储备
 
-### 选择实体
+### 选择（select）
 
-- Allow export
-- Operation mode
+- 允许输出
+- 运行模式
 
 ### 传感器
 
-- Battery power
+- 电池功率
 - 剩余能量
-- Generator power
-- Grid power
-- Grid services power
-- Island status
-- Load power
-- Percentage charged
-- Solar power
-- Total pack energy
-- Version
+- 发电机功率
+- 电网功率
+- 电网服务功率
+- 孤岛状态
+- 负载功率
+- 充电百分比
+- 太阳能功率
+- 电池组总能量
+- 版本
 - 车辆
-- <abbr title="Virtual power plant">VPP</abbr> backup reserve
-- Fault state code
-- Power
-- State code
+- <abbr title="Virtual power plant">VPP</abbr> 备用储备
+- 故障状态代码
+- 功率
+- 状态代码
 
 #### 能源历史
 
-- Battery charged from generator (disabled)
-- Battery charged from grid (disabled)
-- Battery charged from solar (disabled)
-- Battery discharged (disabled)
-- 电池供能消耗（默认禁用）
-- 发电机供能消耗（默认禁用）
-- 电网供能消耗（默认禁用）
-- 太阳能供能消耗（默认禁用）
-- Generator exported (disabled)
-- Grid exported from battery (disabled)
-- Grid exported from generator (disabled)
-- Grid exported from solar (disabled)
-- Grid imported
-- Grid services exported (disabled)
-- Grid services imported (disabled)
-- Solar exported (disabled)
-- Total battery charged
-- Total battery discharged
-- Total grid exported
-- Total home usage
-- Total solar generated
+- 发电机为电池充电（已禁用）
+- 电网为电池充电（已禁用）
+- 太阳能为电池充电（已禁用）
+- 电池放电（已禁用）
+- 电池消耗能量（已禁用）
+- 发电机消耗能量（已禁用）
+- 电网消耗能量（已禁用）
+- 太阳能消耗能量（已禁用）
+- 发电机输出（已禁用）
+- 电池向电网输出（已禁用）
+- 发电机向电网输出（已禁用）
+- 太阳能向电网输出（已禁用）
+- 电网输入
+- 电网服务输出（已禁用）
+- 电网服务输入（已禁用）
+- 太阳能输出（已禁用）
+- 电池总充电量
+- 电池总放电量
+- 电网总输出量
+- 家庭总用电量
+- 太阳能总发电量
 
 ### 开关
 
-- Allow charging from grid
-- Storm watch
+- 允许从电网充电
+- 风暴观察
 
-## 能源仪表板
+## 能源仪表盘
 
-能源历史传感器提供累计能量值（kWh），可直接用于[能源仪表板](/home-assistant/docs/energy/)。
+能源历史传感器提供可直接在[能源仪表盘](/home-assistant/docs/energy/)上使用的累计能量值（kWh）。
 
-另外，你也可以基于 `Battery power` 和 `Grid power` 传感器，通过 [Template Sensor](/home-assistant/integrations/template/) 将正负值拆分为导入和导出值，以此计算能量流向。
-然后，`Load power`、`Solar power` 以及这些模板传感器可以使用 [Riemann Sum](/home-assistant/integrations/integration/) 将瞬时功率值（kW）转换为累计能量值（kWh），
-从而用于能源仪表板。
+或者，可以使用[模板传感器（Template Sensor）](/home-assistant/integrations/template/)从 `Battery power` 和 `Grid power` 传感器计算能量流，将正值和负值分离为正向输入和输出值。
+然后，`Load power`、`Solar power` 和模板传感器可以使用 [Riemann Sum](/home-assistant/integrations/integration/) 将其瞬时功率（kW）值转换为累计能量值（kWh），
+随后即可在能源仪表盘中使用。
 
 ## 示例
 
 以下是一些使用 Tessie 集成的常见自动化示例：
 
-### 出发前预热或预冷车辆
+### 出发前预热车辆
 
-此自动化会在预定出发时间前 15 分钟对你的 Tesla 进行预热或预冷：
+此自动化会在计划出发时间前 15 分钟预热您的 Tesla：
 
 ```yaml
 automation:
@@ -382,7 +413,7 @@ automation:
           temperature: 21
 ```
 
-### 在低谷时段开始充电
+### 在非高峰时段开始充电
 
 此自动化会在电价最低时开始充电：
 
@@ -405,9 +436,9 @@ automation:
           entity_id: switch.my_tesla_charge
 ```
 
-### 电量达到目标时停止充电
+### 自动化：电池达到目标时停止充电
 
-此自动化会在达到目标电量时停止充电：
+此自动化会在达到所需充电电量时停止充电：
 
 ```yaml
 automation:
@@ -428,112 +459,123 @@ automation:
 
 ### 到家时打开车库门
 
-此自动化会在你的 Tesla 到家时打开车库门：
+此自动化会在您的 Tesla 到家时打开车库门：
 
 ```yaml
 automation:
   - alias: "Open garage when Tesla arrives"
     triggers:
-      - trigger: zone
-        entity_id: device_tracker.my_tesla_location
-        zone: zone.home
-        event: enter
+      - trigger: zone.entered
+        target:
+          entity_id: device_tracker.my_tesla_location
+        options:
+          zone: zone.home
     actions:
       - action: cover.open_cover
         target:
           entity_id: cover.garage_door
 ```
 
-### 充电完成时发送通知
+### 自动化：充电完成时通知
 
-此自动化会在车辆充电完成后发送通知：
-
+此示例在车辆充电至至少 80% 荷电状态后停止充电时发送通知。
 
 ```yaml
-automation:
-  - alias: "Notify when Tesla charging complete"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.my_tesla_battery_charging
-        from: "on"
-        to: "off"
-    conditions:
-      - condition: numeric_state
-        entity_id: sensor.my_tesla_battery_level
-        above: 79
-    actions:
-      - action: notify.mobile_app
-        data:
-          message: "Tesla charging is complete at {{ states('sensor.my_tesla_battery_level') }}%"
+alias: "Notify when Tessie charging is complete"
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.my_tesla_battery_charging
+    from: "on"
+    to: "off"
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.my_tesla_battery_level
+    above: 79
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: "Tesla charging is complete at {{ states('sensor.my_tesla_battery_level') }}%."
 ```
-
 
 ## 故障排除
 
 ### 操作返回错误
 
-如果车辆操作在 Home Assistant 中返回错误，你应先尝试在 Tessie 应用中执行相同操作。该应用会引导你修复命令签名或权限范围等常见问题。
+如果车辆操作在 Home Assistant 中返回错误，您应首先尝试在 Tessie 应用中执行相同的操作。该应用将引导您完成修复常见问题（如命令签名或权限范围）的步骤。
 
 ### 命令签名
 
-大多数 2021 年及以后生产的 Tesla 车辆都需要启用命令签名以提升安全性。命令签名可以确保发送到车辆的命令都经过加密签名和验证。
+2021 年及以后制造的大多数 Tesla 车辆出于安全考虑需要命令签名。命令签名确保发送到您车辆的命令经过加密签名和验证。
 
 要启用命令签名：
 
-1. 在移动设备上打开 Tessie 应用。
-2. 前往车辆设置。
+1. 在您的移动设备上打开 Tessie 应用。
+2. 导航到您的车辆设置。
 3. 按照提示设置 [Tesla Virtual Key](https://www.tesla.com/_ak/tessie.com)。
-    - 这会在你的车辆上安装 Tessie 的唯一加密指纹。
+    - 这会在您的车辆上安装 Tessie 的唯一加密指纹。
 
-配置完成后，所有来自 Tessie 的命令（包括通过 Home Assistant 发送的命令）都会使用 Tessie 的私钥进行签名。车辆会在执行前验证每条命令，因此即使你的 API 令牌泄露，也能防止未授权访问。
+配置完成后，来自 Tessie 的所有命令（包括通过 Home Assistant 发送的命令）都将使用 Tessie 的私钥进行签名。车辆在执行前会验证每个命令，即使您的 API 令牌泄露也能防止未经授权的访问。
 
-命令签名兼容以下车型：
+命令签名兼容：
 
-- Model 3 and Model Y (all years)
-- Model S and Model X (2021 or newer)
+- Model 3 和 Model Y（所有年份）
+- Model S 和 Model X（2021 年或更新）
 
-### 缺少权限范围或访问权限
+### 缺少权限范围或权限
 
-Tessie 需要特定的 Tesla 账户权限才能正常工作。如果某些功能无法使用，你可能需要确认账户已授予所需的权限范围：
+Tessie 需要特定的 Tesla 账户权限才能正常运行。如果某些功能无法使用，您可能需要验证您的账户是否已授予必要的权限范围：
 
-- **Vehicle Information** - 获取车辆数据所必需，例如电量、空调状态等
-- **Vehicle Location** - 跟踪车辆位置所必需
-- **Vehicle Commands** - 控制车辆所必需，例如锁定、解锁、空调等
-- **Vehicle Charging Management** - 控制充电所必需
-- **Energy Product Information** - 获取能源产品数据所必需
-- **Energy Product Commands** - 控制能源产品所必需，例如 Powerwall、Solar
+- **车辆信息（Vehicle Information）** - 获取车辆数据（如电池电量或空调状态）所需
+- **车辆位置（Vehicle Location）** - 跟踪车辆位置所需
+- **车辆命令（Vehicle Commands）** - 控制车辆（如锁定/解锁或空调）所需
+- **车辆充电管理（Vehicle Charging Management）** - 控制充电所需
+- **能源产品信息（Energy Product Information）** - 获取能源产品数据所需
+- **能源产品命令（Energy Product Commands）** - 控制能源产品（Powerwall、太阳能）所需
 
 要验证或更新权限：
 
-1. 登录你的 [Tessie 账户](https://my.tessie.com/)
-2. 检查 Tesla 账户连接设置
-3. 如有需要，重新认证以授予缺失权限
+1. 登录您的 [Tessie 账户](https://my.tessie.com/)
+2. 检查您的 Tesla 账户连接设置
+3. 如有必要，重新进行身份验证以授予缺失的权限
 
-如果问题仍然存在，请尝试在 Home Assistant 中删除并重新添加此集成。
+如果您仍然遇到问题，请尝试在 Home Assistant 中移除并重新添加该集成。
 
 ### 数据未更新
 
-如果车辆数据未按预期更新，可能与你的 Tessie 字段配置有关。某些车辆字段的更新频率会受到订阅等级和字段设置影响。你可以在 [Tessie 账户设置](https://my.tessie.com/settings) 中调整这些设置。
+如果车辆数据未按预期更新，这可能与您的 Tessie 字段配置有关。根据您的订阅级别和字段设置，某些车辆字段可能不会频繁更新。您可以在 [Tessie 账户设置](https://my.tessie.com/settings)中调整这些设置。
 
-能源产品数据通常会定期更新，不受这些限制影响。
+能源产品数据应定期更新，不受限制。
 
 ## 已知限制
 
-- **副驾驶温度控制**：副驾驶设定温度会显示为传感器，但无法通过 Tessie 或 Home Assistant 修改。只有驾驶员温度可以控制。
-- **字段更新频率**：某些车辆数据字段的更新频率可能会受到 Tessie 订阅等级和字段配置设置影响。
-- **无法重新配置**：此集成无法通过 UI 重新配置。若要更改 API 令牌或设置，必须删除并重新添加此集成。
-- **软件更新**：车辆软件更新只有在已下载到车辆后，才能从 Home Assistant 安装。
+- **乘客温度控制**：乘客设定温度以传感器形式显示，但无法通过 Tessie 或 Home Assistant 更改。只能控制驾驶员温度。
+- **字段更新频率**：根据您的 Tessie 订阅级别和字段配置设置，某些车辆数据字段可能不会频繁更新。
+- **无法重新配置**：该集成无法通过 UI 重新配置。要更改您的 API 令牌或设置，您必须移除并重新添加该集成。
+- **软件更新**：只有在车辆下载完成后，才能从 Home Assistant 安装车辆软件更新。
+- **保持附件电源状态**：Tessie 不会报告保持附件电源模式当前是否处于活动状态，因此它以单独的启用和禁用按钮而非开关的形式呈现。自动化可以开启或关闭它，但无法检查其当前状态。
 
 ## 诊断
 
-Tessie 集成支持[诊断数据收集](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)，可帮助排查问题。如果你在使用集成时遇到问题，可以下载诊断信息并在报告问题时一并提交。
+Tessie 集成支持[诊断数据收集](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)以帮助排除问题。如果您在使用该集成时遇到问题，可以下载诊断信息以便在报告问题时附上。
 
-诊断数据包含 Tessie 为你的设备返回的全部 API 数据副本。这些信息对开发者调查问题会很有帮助。
+诊断数据包含从 Tessie 接收到的所有设备 API 数据的完整副本。这些信息有助于开发人员调查问题。
 
-## 删除集成
+## 移除集成
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

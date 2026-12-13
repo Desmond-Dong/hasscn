@@ -1,111 +1,126 @@
 ---
 title: Suez Water
-description: 'The Suez Water integration fetches your water consumption data from the French water provider Tout Sur Mon Eau(https://www.toutsurmoneau.fr) website. 本页属于。'
 ha_release: 0.97
+ha_domain: suez_water
+ha_integration_type: service
 ha_category:
-  - Sensor
+  - Meters & leak detection
 ha_iot_class: Cloud Polling
+ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - '@ooii'
-  - '@jb101010-2'
-ha_domain: suez_water
+  - @ooii
+  - @jb101010-2
 ha_platforms:
   - sensor
-ha_integration_type: service
-ha_quality_scale: bronze
+description: 在 Home Assistant 中集成 Suez Water 每日数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Suez Water
 
-The **Suez Water** integration fetches your water consumption data from the French water provider [Tout Sur Mon Eau](https://www.toutsurmoneau.fr) website.
+**Suez Water** 集成 集成会从法国水务公司 [Tout Sur Mon Eau](https://www.toutsurmoneau.fr) 网站获取您的用水数据。
 
-## Sensors
+## 传感器
 
-- The **Water usage yesterday** sensor shows yesterday's water consumption data if that data is available.
-- The **Water price** sensor shows the current water price in euros per cubic meter (€/m3).
+- **Water usage yesterday**（昨日用水量）传感器在数据可用时显示昨日的用水数据。
+- **Water price**（水价）传感器以欧元每立方米（€/m3）显示当前水价。
 
-### Extra attributes
+### 额外属性
 
-Extra attributes of `Water usage yesterday` sensor:
+`Water usage yesterday` 传感器的额外属性：
 
-- Daily consumption for the current month
-- Daily consumption for the previous month
-- Monthly consumption for the last 26 months
-- Highest monthly consumption
-- Last year total consumption
-- Current year total consumption
+- 当前月份的每日用水量
+- 上个月的每日用水量
+- 最近 26 个月的每月用水量
+- 最高月用水量
+- 去年总用水量
+- 今年总用水量
 
-## Energy
+## 能源
 
-The integration provides statistics containing all available data from Suez.
-The data is fetched every 12 hours and is updated once a day by Suez.
+该集成提供包含 Suez 所有可用数据的统计信息。
+数据每 12 小时获取一次，并由 Suez 每天更新一次。
 
-You can find the statistics in [**Settings** > **Developer tools** > **Statistics**](https://my.home-assistant.io/redirect/developer_statistics/) and search for "suez_water".
-**Note: Due to Suez's daily update schedule, data for the current day will not be available, and yesterday's data may be delayed depending on when you check**
+您可以在 [![Open **Settings** > **Tools** > **Statistics** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_statistics.svg)](https://my.home-assistant.io/redirect/tools_statistics/) 中找到这些统计信息，并搜索 "suez_water"。
+**注意：由于 Suez 的每日更新计划，当天的数据将不可用，昨天的数据可能会根据您查看的时间而延迟**
 
-At the initial setup, the integration pulls historical daily usage since the counter installation.
+在初始设置时，该集成会拉取自水表安装以来的历史每日用水数据。
 
 <details>
-<summary>Prerequisites</summary>
+<summary>前提条件</summary>
 
-
-- The Energy dashboard must be enabled in your Home Assistant instance. If you haven't set it up yet, please refer to the [Energy dashboard documentation](/home-assistant/home-assistant-energy/).
-
+- 必须在您的 Home Assistant 实例中启用能源（Energy）仪表盘。如果您尚未设置，请参阅[能源仪表盘文档](/home-assistant/docs/energy/)。
 
 </details>
 
-In the configuration of the energy dashboard ([**Settings** > **Dashboards** > **Energy**](https://my.home-assistant.io/redirect/config_energy/)):
+在能源仪表盘的配置中（[![Open **Settings** > **Dashboards** > **Energy** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)）：
 
-1. Select **Add consumption** for **Water source**.
-2. Select **Suez water Consumption** followed by your counter ID (e.g., "Suez water Consumption 123456789") for the **consumed water**.
-3. Select **Suez water Cost** followed by your counter ID for the **total price**
+1. 为 **Water source**（水源）选择 **Add consumption**（添加消耗）。
+2. 为 **consumed water**（已消耗水）选择 **Suez water Consumption**，后跟您的水表 ID（例如，`Suez water Consumption 1234567890`）。
+3. 为 **total price**（总价）选择 **Suez water Cost**，后跟您的水表 ID。
 
-### Statistics details
+### 统计详情
 
-- **Suez water consumption** (`suez_water_water_consumption_statistics_{counter_id}`):
-  - Contains daily water consumption in liters
-  - Provides both state and sum statistics for each day
+- **Suez water consumption**（`suez_water_water_consumption_statistics_{counter_id}`）：
+  - 包含以升为单位的每日用水量
+  - 为每一天提供状态（state）和总和（sum）统计
 
-- **Suez water cost** (`suez_water_water_cost_statistics_{counter_id}`):
-  - Contains daily cost calculations in euros
-  - Provides both state and sum statistics for each day
-  - **Important**: Historical costs are calculated using the current water price since historical price information is not available. If water prices have changed over time, the calculated historical costs may not match your actual bills.
+- **Suez water cost**（`suez_water_water_cost_statistics_{counter_id}`）：
+  - 包含以欧元为单位的每日费用计算
+  - 为每一天提供状态（state）和总和（sum）统计
+  - **重要**：由于无法获取历史价格信息，历史费用是使用当前水价计算的。如果水价随时间发生了变化，计算出的历史费用可能与您的实际账单不符。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Suez Water service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Counter ID:
-  description: "The water counter ID. It should be found automatically during setup. If it was not found, the ID can be found on your _Tout Sur Mon Eau_ [user account](https://www.toutsurmoneau.fr/mon-compte-en-ligne/historique-de-consommation-tr).
-  You need to be **authenticated** to access the page above.
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=suez_water)
 
-  Follow these steps to find your counter ID:
+<details>
+<summary>手动配置步骤</summary>
 
-   1. Open the browser's developer tools (usually F12 or right-click > **Inspect**).
-   
-   2. Open the **Network** tab in the developer tools.
-   
-   3. Navigate to the page or reload it if already open.
-   
-   4. In the **Network** tab, search for `https://www.toutsurmoneau.fr/public-api/cel-consumption/meters-list`.
-   
-   5. Select the request and open the **Preview** tab.
-   
-   6. Expand the `content > clientCompteursPro > list > compteursPro > list` path.
-   
-   7. Look for the `id_PDS` field - this value is your counter ID.
-   
-  "
-```
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## Removing the integration
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-This integration can be removed by following these steps:
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=suez_water) 按钮。
 
-### To remove an integration instance from Home Assistant
+- 搜索 **Suez Water** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+</details>
+
+- **`Counter ID`**：水表 ID。它应该在设置过程中自动找到。如果未找到，请按照以下步骤查找您的水表 ID：
+
+  1. 前往您的 _Tout Sur Mon Eau_ [用户账户页面](https://www.toutsurmoneau.fr/mon-compte-en-ligne/historique-de-consommation-tr)。您必须经过身份验证才能访问此页面。
+  2. 打开浏览器的开发者工具（按 <kbd>F12</kbd> 或右键点击 > **Inspect**）。
+  3. 在开发者工具中，转到 **Network**（网络）标签页。
+  4. 重新加载页面。
+  5. 在 **Network** 标签页中，搜索 `id_PDS=`。其后的 10 位数字就是您的水表 ID。
+
+## 数据更新
+
+该集成每 12 小时轮询一次您的 Suez 账户。
+
+## 移除集成
+
+此集成可以按照以下步骤移除：
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

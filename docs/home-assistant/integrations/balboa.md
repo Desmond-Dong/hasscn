@@ -1,15 +1,15 @@
 ---
 title: Balboa Spa Client
-description: 'Balboa Spa Client 集成添加了对 Balboa(https://www.balboawatergroup.com/) Spa WiFi 模块在 Home Assistant 中使用的支持。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Climate
-  - Fan
-  - Light
-  - Select
 ha_release: 2021.12
-ha_iot_class: Local Push
 ha_domain: balboa
+ha_integration_type: device
+ha_category:
+  - Pools & spas
+ha_iot_class: Local Push
+ha_config_flow: true
+ha_codeowners:
+  - @garbled1
+  - @natekspencer
 ha_platforms:
   - binary_sensor
   - climate
@@ -19,72 +19,80 @@ ha_platforms:
   - select
   - switch
   - time
-ha_codeowners:
-  - '@garbled1'
-  - '@natekspencer'
-ha_config_flow: true
-ha_integration_type: device
-ha_dhcp: true
+description: 如何在 Home Assistant 中集成 Balboa Spa WiFi 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Balboa Spa Client
 
-**Balboa Spa Client** 集成添加了对 [Balboa](https://www.balboawatergroup.com/) Spa WiFi 模块在 Home Assistant 中使用的支持。
+**Balboa Spa Client** 集成 集成让 [Balboa](https://www.balboawatergroup.com/) Spa WiFi 模块可以在 Home Assistant 中使用。
 
 目前 Home Assistant 支持以下设备类型：
 
-- 二值传感器（过滤周期和循环泵）
-- 气候
-- 事件（最后已知故障，如果有）
-- 风扇（泵/喷头）
-- 灯光
-- 选择（低/高温范围）
-- 开关（启用/禁用过滤周期 2）
-- 时间（设置过滤周期开始/结束时间）
+- 二进制传感器（过滤循环和循环泵）
+- Climate（温控）
+- 事件（最近一次已知故障，如有）
+- 风扇（泵/喷嘴）
+- 灯
+- 选择（低温/高温范围）
+- 开关（启用/禁用过滤循环 2）
+- 时间（设置过滤循环开始/结束时间）
 
 ## 兼容硬件
 
-Balboa Spa Client 集成支持配备 Balboa BP 系统和 bwa™ Wi-Fi 模块 (50350) 的热水浴缸的本地控制。
+Balboa Spa Client 集成支持对配备 Balboa BP 系统和 bwa™ Wi-Fi 模块（50350）的热水浴缸进行本地控制。
 
-Balboa Spa Client 集成与 Balboa ControlMySpa Gateway Ultra (59303) 使用的 ControlMySpa™ 云 API 不兼容。
+Balboa Spa Client 集成不兼容 Balboa ControlMySpa Gateway Ultra（59303）所使用的 ControlMySpa™ 云 API。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Balboa Spa Client device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-host:
-  description: "您的 Balboa Spa Wifi 设备的主机名或 IP 地址，例如 `192.168.1.58`。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=balboa)
 
-## Options
+<details>
+<summary>手动配置步骤</summary>
 
-To define options for Balboa Spa Client, follow these steps:
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Balboa Spa Client are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=balboa) 按钮。
 
-4. Edit the options, then select **Submit** to save the changes.
+- 搜索 **Balboa Spa Client** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-```yaml
-sync_time:
-  description: 每天将 Spa 的内部时钟与 Home Assistant 同步
-```
+</details>
+
+- **`host`**：Balboa Spa WiFi 设备的主机名或 IP 地址，例如 `192.168.1.58`。
+
+## 选项
+
+要为 Balboa Spa Client 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Balboa Spa Client 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+- **`sync_time`**：每天将 Spa 的内部时钟与 Home Assistant 同步
 
 ## 已知限制
 
-- WiFi 模块是直接连接到 spa 控制面板的。由于 spa 的限制，某些设置组合是不可能的。
-- 根据 spa 配置，打开某些泵可能会导致其他泵也上线。
-- spa WiFi 模块最初需要通过手机应用程序进行配置以进行身份验证并在您的网络上获取 IP。
-- WiFi 模块将定期自动断开与 Home Assistant 的连接，然后自动重新连接。断开是内置在硬件中的。
+- WiFi 模块是直接连接到 Spa 的控制面板。由于 Spa 本身的限制，某些设置组合无法实现。
+- 开启某些泵时，取决于 Spa 的配置，可能会导致其他泵也随之启动。
+- Spa WiFi 模块需要先通过手机应用进行初始配置，以完成身份验证并在您的网络中获取 IP 地址。
+- WiFi 模块会定期自动断开与 Home Assistant 的连接，然后自动重新连接。这种断开是硬件内置的行为。
 
 ## 调试集成
 
-如果您在使用 Balboa 或集成时遇到问题，可以将调试打印添加到日志中。
+如果您在使用 Balboa 或该集成时遇到问题，可以在日志中添加调试输出。
 
 ```yaml
 logger:

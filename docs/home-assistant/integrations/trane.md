@@ -1,84 +1,112 @@
 ---
 title: Trane Local
-description: 'The Trane Local integration allows you to locally control Trane(https://www.trane.com/) and American Standard(https://www.americanstandardair.com/)。'
+ha_release: 2026.3
+ha_domain: trane
+related:
+  - docs: /integrations/nexia/
+  - title: Nexia（云端）
+ha_integration_type: hub
 ha_category:
-  - Climate
-  - Switch
+  - Thermostats & heating
 ha_iot_class: Local Push
 ha_quality_scale: bronze
-ha_release: 2026.3
-ha_codeowners:
-  - '@bdraco'
-ha_domain: trane
-ha_integration_type: hub
 ha_config_flow: true
+ha_codeowners:
+  - @bdraco
 ha_platforms:
   - climate
   - switch
-related:
-  - docs: /integrations/nexia/
-    title: Nexia (Cloud)
+description: 通过本地网络在本地控制 Trane 和 American Standard 温控器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Trane Local
 
-The **Trane Local** integration allows you to locally control [Trane](https://www.trane.com/) and [American Standard](https://www.americanstandardair.com/) thermostats over your local network using a direct <abbr title="mutual TLS">mTLS</abbr> connection. No cloud connection is required.
+**Trane Local** 集成 集成允许您通过本地网络，使用直接的 <abbr title="mutual TLS">mTLS</abbr> 连接在本地控制 [Trane](https://www.trane.com/) 和 [American Standard](https://www.americanstandardair.com/) 温控器。无需连接云端。
 
-This is the local counterpart to the [Nexia](/home-assistant/integrations/nexia/) cloud integration. If your thermostat supports local control, this integration provides faster response times and does not depend on internet connectivity.
+这是 [Nexia](/home-assistant/integrations/nexia/) 云端集成的本地对应版本。如果您的温控器支持本地控制，此集成可提供更快的响应速度，且不依赖互联网连接。
 
-## Prerequisites
+## 前提条件
 
-Before setting up this integration, you must:
+在设置此集成之前，您必须：
 
-1. Assign a **static IP address** to your thermostat on your network.
-2. Put the thermostat in _pairing mode_:
-   - In the UI of your thermostat, go to **Menu** > **Settings** > **Network** > **Advanced Setup** > **Remote Connection** > **Pair**.
+1. 在您的网络中为温控器分配一个**静态 IP 地址**。
+2. 将温控器置于_配对模式_：
+   - 在温控器的界面中，前往 **Menu**（菜单）> **Settings**（设置）> **Network**（网络）> **Advanced Setup**（高级设置）> **Remote Connection**（远程连接）> **Pair**（配对）。
 
-## Supported devices
+## 支持的设备
 
-- Trane XL1050 Smart Thermostat (firmware v5.9 or later)
-- American Standard Platinum 1050 Smart Thermostat (firmware v5.9 or later)
+- Trane XL1050 智能温控器（固件 v5.9 或更高版本）
+- American Standard Platinum 1050 智能温控器（固件 v5.9 或更高版本）
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Trane Local hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Supported functionality
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trane)
 
-### Climate
+<details>
+<summary>手动配置步骤</summary>
 
-The integration creates a climate entity for each zone on your thermostat. You can control the HVAC mode, target temperature, and fan mode.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-#### HVAC modes
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-- **Off**: The zone is turned off.
-- **Heat**: The zone heats to the target temperature using a manual hold.
-- **Cool**: The zone cools to the target temperature using a manual hold.
-- **Heat/Cool**: The zone maintains both a heating and cooling setpoint using a manual hold. The thermostat automatically heats or cools to keep the temperature within the range you set.
-- **Auto**: The zone follows the programmed schedule on the thermostat.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trane) 按钮。
 
-The difference between **Heat/Cool** and **Auto** is that **Heat/Cool** uses a manual hold with dual setpoints, while **Auto** follows the thermostat's built-in schedule.
+- 搜索 **Trane Local** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-#### Fan modes
+</details>
 
-- **Auto**: The fan runs only when heating or cooling is active.
-- **On**: The fan runs continuously.
-- **Circulate**: The fan runs periodically to circulate air, even when heating or cooling is not active.
+## 支持的功能
 
-### Switches
+### 气候
 
-The integration provides a **Hold** switch for each zone. When enabled, the thermostat maintains its current setpoints indefinitely (permanent hold). When disabled, the thermostat follows its programmed schedule.
+此集成为温控器上的每个区域创建一个气候实体。您可以控制 HVAC 模式、目标温度和风扇模式。
 
-## Data updates
+#### HVAC 模式
 
-The integration maintains a persistent local TCP connection to the thermostat. State changes are pushed from the thermostat to Home Assistant in real time, so there is no polling interval.
+- **Off**（关闭）：该区域已关闭。
+- **Heat**（制热）：该区域通过手动保持加热至目标温度。
+- **Cool**（制冷）：该区域通过手动保持冷却至目标温度。
+- **Heat/Cool**（制热/制冷）：该区域通过手动保持同时维持制热和制冷设定点。温控器会自动制热或制冷，以将温度保持在您设定的范围内。
+- **Auto**（自动）：该区域遵循温控器上已编程的时间表。
 
-## Removing the integration
+**Heat/Cool** 与 **Auto** 的区别在于，**Heat/Cool** 使用具有双设定点的手动保持，而 **Auto** 遵循温控器内置的时间表。
 
-This integration follows standard integration removal. No extra steps are required.
+#### 风扇模式
 
-### To remove an integration instance from Home Assistant
+- **Auto**（自动）：仅在制热或制冷运行时风扇才运行。
+- **On**（开启）：风扇持续运行。
+- **Circulate**（循环）：风扇周期性运行以循环空气，即使制热或制冷未运行。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+### 开关
+
+此集成为每个区域提供一个 **Hold**（保持）开关。启用后，温控器将无限期地维持其当前设定点（永久保持）。禁用后，温控器将遵循其已编程的时间表。
+
+## 数据更新
+
+此集成与温控器保持持久的本地 TCP 连接。状态变化会从温控器实时推送到 Home Assistant，因此没有轮询间隔。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

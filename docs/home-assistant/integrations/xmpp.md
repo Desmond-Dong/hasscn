@@ -1,32 +1,28 @@
 ---
-title: Jabber (XMPP)
-description: 'Jabber (XMPP) 集成可让您将 Home Assistant 的通知发送到 Jabber (XMPP)(https://xmpp.org/) 账户。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Notifications
+title: XMPP
 ha_release: pre 0.7
-ha_codeowners:
-  - '@fabaff'
-  - '@flowolf'
 ha_domain: xmpp
-ha_iot_class: Cloud Push
-ha_platforms:
-  - notify
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Chat apps
+ha_iot_class: Cloud Push
 ha_quality_scale: legacy
+ha_codeowners:
+  - @fabaff
+  - @flowolf
+ha_platforms:
+  - notify
+description: 有关如何向 Home Assistant 添加 XMPP 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Jabber (XMPP)
 
-**Jabber (XMPP)** 集成可让您将 Home Assistant 的通知发送到 [Jabber (XMPP)](https://xmpp.org/) 账户。
+**XMPP** 集成 集成允许您将通知从 Home Assistant 发送到 [XMPP](https://xmpp.org/) 账户。
 
 ## 配置
 
-要在安装环境中启用 Jabber 通知，请将以下内容添加到您的 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中启用 XMPP 通知，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -42,68 +38,67 @@ notify:
 
 ```yaml
 name:
-   description: "设置可选参数 `name` 后，可以创建多个通知器。默认值为 `notify`。该通知器将绑定到 `notify.NOTIFIER_NAME` 操作。"
+  description: "设置可选参数 `name` 可以创建多个通知器。默认值为 `notify`。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   type: string
   default: notify
 sender:
-   description: "作为消息发送方的 Jabber ID (JID)。请输入包含域名的完整 JID，例如 `your_name@jabber.org`。"
+  description: "作为消息来源的 Jabber ID（JID）。请添加包含域名的 JID，例如 your_name@jabber.org。"
   required: true
   type: string
 resource:
-   description: "JID 的 resource 部分，例如 `your_name@jabber.org/HA-cabin`。"
+  description: "JID 的资源部分，例如 your_name@jabber.org/`HA-cabin`。"
   required: false
   type: string
   default: "`home-assistant`"
 password:
-   description: 您所提供 Jabber 账户的密码。
+  description: 您所提供 Jabber 账户的密码。
   required: true
   type: string
 recipient:
-   description: 默认接收通知的 Jabber ID (JID)。可以是单个 JID，也可以是多个收件人的 JID 列表。<br>当您在操作中未指定 target 时，通知默认会发送到这里。操作的 target 字段中指定的任意 JID 都会覆盖这里的 recipient 内容。
+  description: 接收通知的默认 Jabber ID（JID）。可以是单个 JID，也可以是多个接收者的 JID 列表。<br>这是您默认（在动作中未指定目标时）发送 Jabber 通知的地址。在动作的 target 字段中指定的任何 JID 都会覆盖此接收者内容。
   required: true
   type: [string, list]
 tls:
-   description: 强制使用 TLS。
+  description: 强制使用 TLS。
   required: false
   type: boolean
   default: true
 verify:
-   description: 允许禁用 SSL 证书有效性检查，例如用于自签名证书。
+  description: 允许禁用 SSL 证书有效性检查，例如自签名证书。
   required: false
   type: boolean
   default: true
 room:
-   description: "聊天室名称（例如 `example@conference.jabber.org`）。如果设置了该项，则消息会发送到聊天室，而不是 recipient。"
+  description: "聊天室名称（例如 example@conference.jabber.org）。如果设置了此项，将向聊天室发送消息而不是发送给接收者。"
   required: false
   type: string
 title:
-   description: 默认消息标题。如需留空，请设为 `""`。
+  description: 默认消息标题。若要将其设为空，请设置为 `""`。
   required: false
   type: string
   default: "Home Assistant"
 ```
 
 :::note
-Pre Home Assistant 0.81 `sleekxmpp` was used to connect to XMPP servers. `sleekxmpp` as of version 1.3.2, does not support > TLS v1. If you are running your own XMPP server (e.g., Prosody, ejabberd) make sure to allow using TLS v1.
-Home Assistant after 0.81 uses `slixmpp`, which also supports TLS v1.1 and TLS v1.2.
-
+在 Home Assistant 0.81 之前，使用 `sleekxmpp` 连接 XMPP 服务器。`sleekxmpp` 在 1.3.2 版本时不支持高于 TLS v1 的版本。如果您运行自己的 XMPP 服务器（例如 Prosody、ejabberd），请确保允许使用 TLS v1。
+Home Assistant 0.81 之后使用 `slixmpp`，它还支持 TLS v1.1 和 TLS v1.2。
 :::
-所有 Jabber ID (JID) 都必须包含域名。请确保密码与 sender 提供的账户匹配。
 
-您可以通过 Jabber 发送文本消息、图片以及其他文件。
+所有 Jabber ID（JID）都必须包含域名。请确保密码与作为发送者提供的账户匹配。
 
-### Jabber 文本消息
+您可以通过 Jabber 发送文本消息和图片以及其他文件。
 
-以下示例展示了如何设置可由自动化调用的脚本。
+### XMPP 文本消息
 
-Number 1 shows a classical, text-only message. The Title is optional, although if omitted,
-it will be set to the component's `title` configuration variable. To keep it empty, set it to `""`.
+以下是一些如何设置脚本的示例，这些脚本可以从自动化中运行。
+
+示例 1 展示了一条经典的纯文本消息。标题是可选的，但如果省略，它将被设置为组件的 `title` 配置变量。若要将其保持为空，请设置为 `""`。
 
 ```yaml
 # Example script.yaml entry
 1_send_jabber_message:
-  alias: "Text only Jabber message"
+  alias: "Text only XMPP message"
   sequence:
     - action: notify.jabber  # from notify.NOTIFIER_NAME
       data:
@@ -113,16 +108,16 @@ it will be set to the component's `title` configuration variable. To keep it emp
 
 ### Jabber 图片消息
 
-You can send images or files from locally stored files or remote web locations via Jabber's HTTP Upload feature.
-To send files and images, your jabber server must support [XEP_0363](https://xmpp.org/extensions/xep-0363.html).
+您可以通过 Jabber 的 HTTP 上传功能，从本地存储的文件或远程网络位置发送图片或文件。
+要发送文件和图片，您的 XMPP 服务器必须支持 [XEP_0363](https://xmpp.org/extensions/xep-0363.html)。
 
 :::note
-Be aware that images are uploaded onto the Jabber server of your provider. They reside there un-encrypted and could be accessed by the server admins. Usually images are deleted after a few days.<br>
+请注意，图片会上传到您提供商的 Jabber 服务器上。它们以未加密的形式存放在那里，服务器管理员可以访问。通常图片会在几天后被删除。<br>
 <br>
-Home Assistant supports TLS encryption to ensure transport encryption. TLS is enforced by default. You can disable it  with the [`tls`](#tls) flag -- which is not recommended.
-
+Home Assistant 支持 TLS 加密以确保传输加密。TLS 默认是强制的。您可以使用 [`tls`](#tls) 标志禁用它——但不建议这样做。
 :::
-Number 2 sends only an image, retrieved from the URL. The TLS connection to get the image is also not verified (use with caution).
+
+示例 2 仅发送一张图片，从 URL 获取。获取图片的 TLS 连接也未经验证（请谨慎使用）。
 
 ```yaml
 # Example script.yaml entry
@@ -138,7 +133,7 @@ Number 2 sends only an image, retrieved from the URL. The TLS connection to get 
           verify: false
 ```
 
-Number 3 sends an image from a local path.
+示例 3 从本地路径发送图片。
 
 ```yaml
 # Example script.yaml entry
@@ -155,10 +150,9 @@ Number 3 sends an image from a local path.
 
 ### Jabber 文件消息
 
+示例 4 发送一个从 GitHub 获取的文本文件，并将其重命名为 `Hass_Cheatsheet.txt`，以便在 Android 移动设备上查看，因为大多数设备不提供查看 `.md` 文件的应用程序。您还可以选择为 HTTP 上传添加以秒为单位的超时时间。
 
-Number 4 sends a text-file, retrieved from GitHub, renamed to `Hass_Cheatsheet.txt` to be viewable on a mobile Android device, as most don't offer any application to view `.md` files. Optionally you can add a timeout for the HTTP upload in seconds.
-
-```yaml      
+```yaml
 # Example script.yaml entry
 4_send_jabber_message_with_file:
   alias: "Send text file via Jabber"
@@ -175,8 +169,7 @@ Number 4 sends a text-file, retrieved from GitHub, renamed to `Hass_Cheatsheet.t
 
 ### 模板
 
-Number 5 sends an image retrieved from a URL, and an additional text message with `title` and `message`.
-
+示例 5 发送一张从 URL 获取的图片，以及一条带有 `title` 和 `message` 的附加文本消息。
 
 ```yaml
 # Example script.yaml entry
@@ -191,9 +184,7 @@ Number 5 sends an image retrieved from a URL, and an additional text message wit
           url: "https://github.com/home-assistant/home-assistant.io/raw/next/source/images/favicon-192x192.png"
 ```
 
-
-Number 6 sends an image from a templated URL.
-
+示例 6 从模板化的 URL 发送图片。
 
 ```yaml
 # Example script.yaml entry
@@ -208,7 +199,6 @@ Number 6 sends an image from a templated URL.
           url_template: "https://www.foto-webcam.eu/webcam/dornbirn/{{ now().year }}/{{ '%02d' % now().month }}/{{ '%02d' % now().day }}/{{ '%02d' % now().hour }}{{ (now().minute + 58) % 60 // 10}}0_hd.jpg"
 ```
 
+文件的可能来源是有优先级的，只会选取其中一个。`url_template` 具有最高优先级；其次是 `url`，然后是 `path_template`，最后如果这些都没有定义，则使用 `path`。`path` 将用于消除对未知 URL 下载文件扩展名的猜测。只会保留文件扩展名，因为 Home Assistant 会将文件名更改为随机字符串以增加隐私保护。
 
-文件可能的来源有优先级，且只会选择其中一个。`url_template` 优先级最高；其次是 `url`，然后是 `path_template`，如果这些都未定义，则使用 `path`。对于来自未知 URL 的下载，`path` 可用于避免猜测文件扩展名。出于隐私原因，Home Assistant 会将文件名改为随机字符串，因此只会保留文件扩展名。
-
-如需了解更多通知相关信息，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
+要了解有关通知的更多信息，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

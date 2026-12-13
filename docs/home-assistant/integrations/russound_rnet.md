@@ -1,28 +1,26 @@
 ---
 title: Russound RNET
-description: 'Russound RNET 集成允许您控制使用 RNET 协议的 Russound 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media player
 ha_release: 0.25
-ha_iot_class: Local Polling
 ha_domain: russound_rnet
-ha_platforms:
-  - media_player
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Speakers & audio
+ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - '@noahhusby'
+  - @noahhusby
+ha_platforms:
+  - media_player
+description: 将 Russound RNET 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Russound RNET
 
-**Russound RNET** 集成允许您控制使用 RNET 协议的 Russound 设备。
+**Russound RNET** 集成 允许您控制使用 RNET 协议的 Russound 设备。
 
-该集成最初是在带有 6 个分区和 6 个音源的 Russound CAV6.6 设备上测试的。它同样适用于 Russound CAA66，但请务必使用 null-modem 线缆。如果您通过 RNET link 端口连接了多个控制器，则每增加 6 个分区就映射到对应的控制器 ID。
+此集成最初针对具有六个区域和六个音源的 Russound CAV6.6 主机进行了测试。它也适用于 Russound CAA66，但请务必使用空调制解调器（null-modem）线缆。如果您通过 RNET 链路端口连接了多个控制器，则每增加 6 个区域就对应相应的控制器 ID。
 
-连接 Russound 设备只能通过 TCP 进行；您可以使用诸如 [tcp_serial_redirect](https://github.com/pyserial/pyserial/blob/master/examples/tcp_serial_redirect.py) 之类的 TCP 转串口网关。
+只能通过 TCP 连接到 Russound 设备，您可以使用 TCP 转串口的网关，例如 [tcp_serial_redirect](https://github.com/pyserial/pyserial/blob/master/examples/tcp_serial_redirect.py)
 
 ## 支持的设备
 
@@ -33,13 +31,11 @@ ha_codeowners:
 - Russound CAM6.6
 - Russound CAV6.6
 
-要将此集成添加到您的安装中，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要将 集成 添加到您的安装中，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 media_player:
   - platform: russound_rnet
     host: 192.168.1.10
@@ -76,15 +72,15 @@ port:
   required: true
   type: integer
 name:
-  description: 设备名称。
+  description: 设备的名称。
   required: true
   type: string
 zones:
-  description: 可用分区列表。
+  description: 可用区域的列表。
   required: true
   type: integer
 sources:
-  description: 可用音源列表，顺序必须与它们连接到设备的顺序一致。
+  description: 可用音源的列表，必须按照它们连接到设备的顺序排列。
   required: true
   type: list
 ```

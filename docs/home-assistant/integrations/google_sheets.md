@@ -1,176 +1,128 @@
 ---
 title: Google Sheets
-description: 'Google Sheets 集成允许您将 Google Drive(https://drive.google.com) 连接到 Home Assistant。该集成添加了一个动作，允许您向 Sheets 文档追加行。其思想是您可以在那里存储数据以供进一步处理。'
-ha_category:
-  - Utility
-ha_iot_class: Cloud Polling
-ha_release: '2022.10'
-ha_config_flow: true
+ha_release: 2022.10
 ha_domain: google_sheets
-ha_codeowners:
-  - '@tkdrob'
-ha_integration_type: service
-google_dev_console_link: https://console.developers.google.com/start/api?id=drive
 api: Google Drive API
-api_link: https://console.developers.google.com/start/api?id=drive
+api_link: 'https://console.cloud.google.com/apis/library/drive.googleapis.com'
 api2: Google Sheets API
-api2_link: https://console.cloud.google.com/apis/enableflow?apiid=sheets.googleapis.com
+api2_link: 'https://console.cloud.google.com/apis/library/sheets.googleapis.com'
+ha_integration_type: service
+ha_category:
+  - Documents & photos
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @tkdrob
+description: 在 Home Assistant 中使用 Google Sheets 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Google Sheets
 
-**Google Sheets** 集成允许您将 [Google Drive](https://drive.google.com) 连接到 Home Assistant。该集成添加了一个动作，允许您向 Sheets 文档追加行。其思想是您可以在那里存储数据以供进一步处理。当您设置配置条目时，您的云端硬盘将有一个名为 Home Assistant 的新表格。然后您可以将其重命名为您喜欢的任何名称。
+**Google Sheets** 集成 允许您将 [Google Drive](https://drive.google.com) 连接到 Home Assistant。该集成添加了一个动作，允许您向 Sheets 文档追加行。其理念是您可以在其中存储数据以供进一步处理。当您设置配置条目时，您的云端硬盘中将出现一个名为 Home Assistant 的新表格。您可以随后将其重命名为任意名称。
 
 **注意**：
-该集成目前只能访问在设置期间创建的那一个文档。
+该集成目前只能访问设置过程中创建的那一个文档。
 
 ## 前提条件
 
-您需要配置开发者凭据以允许 Home Assistant 访问您的 Google 账户。
-这些凭据与 [Nest](/home-assistant/integrations/nest)、[YouTube](/home-assistant/integrations/youtube) 和 [Google Mail](/home-assistant/integrations/google_mail) 的凭据相同。
-这些与之前为 [Google Calendar](/home-assistant/integrations/google) 推荐的 *Device Auth* 凭据不同。
-
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
+这些凭据与 [Nest](/home-assistant/integrations/nest)、[YouTube](/home-assistant/integrations/youtube) 和 [Google Mail](/home-assistant/integrations/google_mail) 所使用的凭据相同。
+它们与之前为 [Google Calendar](/home-assistant/integrations/google) 推荐的*设备授权*（Device Auth）凭据不同。
 
 ### 场景 1：您已有凭据
 
-这种情况下，您只需要启用 API：
+在这种情况下，您只需启用 API：
 
-1. 前往 Google Developers Console 中的 [Google Drive API](https://console.developers.google.com/start/api?id=drive) 和 [Google Sheets API](https://console.cloud.google.com/apis/enableflow?apiid=sheets.googleapis.com)。
-2. 确认项目后，为 API 选择 **启用**。
-3. 继续按照[配置](#configuration)部分中的步骤操作。
-
+1. 转到 Google Cloud 控制台的 [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com)  和 [Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) 。
+2. 确认已选择正确的项目，然后选择**启用**。
+3. 按照[配置](#configuration)部分中所述的步骤继续操作。
 ### 场景 2：您尚未设置凭据
 
-这种情况下，您需要先生成客户端密钥：
+在这种情况下，您需要先生成客户端密钥：
 
 <details>
-<summary>生成客户端编号和客户端密钥</summary>
+<summary>生成客户端 ID 和客户端密钥</summary>
 
-本节说明如何在 [Google Developers Console](https://console.developers.google.com/start/api?id=drive) 中生成客户端 ID 和客户端密钥。
+本节介绍如何在 Google Cloud 控制台中生成客户端 ID 和客户端密钥。
 
-1. First, go to the Google Developers Console to enable [Google Drive API](https://console.developers.google.com/start/api?id=drive) and [Google Sheets API](https://console.cloud.google.com/apis/enableflow?apiid=sheets.googleapis.com).
-2. Select **Create project**, enter a project name, and select **Create**.
-3. Enable Google Drive API.
-4. Navigate to **APIs & Services** > [Credentials](https://console.cloud.google.com/apis/credentials).
-5. In the left sidebar, select **OAuth consent screen**.
-6. Complete the app information and create the consent screen.
-7. Under **Publishing status** > **Testing**, select **Publish app**.
-8. In the left sidebar, select **Clients** and create a **Web application** client.
-9. Add `https://my.home-assistant.io/redirect/oauth` to **Authorized redirect URIs** and select **Create**.
-10. Copy the **Client ID** and **Client Secret** before closing the dialog.
+1. 转到 [Google Cloud 控制台](https://console.cloud.google.com/)。
+2. 选择**创建或选择项目**，然后选择**新建项目**，输入项目名称，再选择**创建**。
+3. 项目打开后，请确保它已在顶部的控制台工具栏中被选中。如果没有，请选中它。
+4. 转到 [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com)  和 [Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) ，然后选择**启用**。
+5. 转到 Google Auth Platform 控制台中的[品牌页面](https://console.cloud.google.com/auth/branding)。
+6. 如果尚未配置 Google Auth Platform，请选择**开始使用**：
+   - 在**应用信息**下，输入应用名称（例如 *Home Assistant*），并在**用户支持电子邮件**处选择您的电子邮件地址。然后选择**下一步**。
+   - 在**受众群体**下，选择**外部**，然后选择**下一步**。
+   - 在**联系信息**下，输入您的电子邮件地址，然后选择**下一步**。
+   - 查阅 Google API Services User Data Policy。如果您同意，请勾选复选框，然后选择**继续**和**创建**。
+7. 在左侧边栏中，选择**品牌**：
+   - 在**应用网域**下，为**应用主页**、**应用隐私权政策链接**和**应用服务条款链接**输入 `https://home-assistant.io`。
+   - 在**已获授权的网域**下，添加 `home-assistant.io`。
+8. 在左侧边栏中，选择**受众群体**：
+   - 在**发布状态**下，选择**发布应用**。
+     > 否则，您的凭据将每 7 天过期一次。
+   - 如果您将应用保持在**测试**状态，请在**测试用户**下选择**添加用户**，添加您的 Google 账号电子邮件地址，然后选择**保存**。
+9. 在左侧边栏中，选择**客户端**：
+   - 选择**创建客户端**。
+   - 对于**应用类型**，请选择**Web 应用**，并为客户端指定一个名称（例如 `Home Assistant Client`）。
+   - 在**已获授权的重定向 URI**下，添加 `https://my.home-assistant.io/redirect/oauth`,，然后选择**创建**。
+     > **注意**：这不是占位符。这是必须使用的 URI。
+10. 在随后弹出的对话框中，记下**客户端 ID** 和**客户端密钥**。关闭对话框后，您将_无法_再次获取它们。
+   - 记下这些字符串后，选择**确定**以关闭。
+   - 恭喜！您现在成为了客户端密钥的守护者。请将它珍藏于您的宝箱之中。在大多数情况下，您的新凭据会在几分钟内生效。不过，Google 表示，在某些情况下，激活可能需要长达五个小时。
 
 </details>
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Google Sheets service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-随后，集成设置流程会引导您输入[应用程序凭据](/home-assistant/integrations/application_credentials/)，并授权 Home Assistant 连接到 Google Sheets。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_sheets)
 
 <details>
-<summary>账户授权步骤</summary>
+<summary>手动配置步骤</summary>
 
-1. Continue through the steps of selecting the account you want to authorize.
-2. You may get a message telling you that the app has not been verified and that you need to acknowledge it to proceed.
-3. Review what Home Assistant is requesting access to, then select **Continue**.
-4. When the page displays **Link account to Home Assistant?**, confirm that **Your instance URL** is correct, then select **Link Account**.
-5. You can close the window and return to Home Assistant, where you should see a **Success!** message.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_sheets) 按钮。
+
+- 搜索 **Google Sheets** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
+
+集成设置接下来会指导你输入[应用凭据](/home-assistant/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 连接到 Google Sheets。
+
+<details>
+<summary>OAuth 与设备授权步骤</summary>
+
+1. 继续执行选择你想要授权的账户的步骤。
+
+2. **注意**：你可能会收到一条消息，告知该应用尚未通过验证，你需要确认该消息才能继续。
+
+3. 现在，你可以看到你授权 Home Assistant 访问的内容的详细信息，底部有两个选项。选择**继续**。
+
+4. 页面此时将显示**是否将账户链接到 Home Assistant？**，请记下**你的实例 URL**。如果不正确，请参阅 [My Home Assistant](/home-assistant/integrations/my)。如果一切看起来正常，请选择**链接账户**。
+
+5. 你可以关闭该窗口，然后返回 Home Assistant，此时你应该会看到来自 Home Assistant 的**成功！**消息。
+
+</details>
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 故障排除
 
-如果您的凭据出现错误，可以在[应用程序凭据](/home-assistant/integrations/application_credentials/)用户界面中删除它们。
+如果您的凭据出现错误，可以在[应用凭据](/home-assistant/integrations/application_credentials/)用户界面中删除它们。
 
 ### 视频教程
 
-此视频教程说明了如何设置 Google Sheets 集成以及如何将数据从 Home Assistant 添加到 Google Sheet。
+本视频教程讲解了如何设置 Google Sheets 集成，以及如何将 Home Assistant 中的数据添加到 Google Sheet。
 
 <lite-youtube videoid="hgGMgoxLYwo" videotitle="How to use Google Sheets in Home Assistant - TUTORIAL" posterquality="maxresdefault"></lite-youtube>
-
-### 动作：追加表格
-
-`google_sheets.append_sheet` 动作允许您向设置时创建的 Sheets 文档添加数据行。
-
-<details>
-<summary>动作详情</summary>
-
-
-| 数据属性 | 可选 | 描述 | 示例 |
-| ---------------------- | -------- | ----------- | --------|
-| `config_entry` | 否 | 要使用的配置条目。 |
-| `worksheet` | 是 | 工作表名称。默认为文档中的第一个。 | Sheet1 |
-| `add_created_column` | 是 | 向要追加的数据添加包含日期时间的 `created` 列。默认为 True。 | True |
-| `data` | 否 | 要追加到工作表的数据。这将把数据放在新行中，每列一个值。 | {"hello": world, "cool": True, "count": 5} |
-
-
-```yaml
-# 示例动作
-action: google_sheets.append_sheet
-data:
-  config_entry: 1b4a46c6cba0677bbfb5a8c53e8618b0
-  worksheet: "Car Charging"
-  add_created_column: false
-  data:
-    Date: "{{ now().strftime('%-d-%b-%y') }}"
-    KWh: "{{ states('input_number.car_charging_kwh')|float(0) }}"
-    Cost: "{{ states('input_number.car_charging_cost')|float(0) }}"
-
-# 多行示例动作
-action: google_sheets.append_sheet
-data:
-  config_entry: 1b4a46c6cba0677bbfb5a8c53e8618b0
-  worksheet: "Car Charging"
-  data:
-    - Item: "Car 1 cost"
-      Cost: "{{ states('input_number.car_1_charging_cost')|float(0) }}"
-    - Item: "Car 2 cost"
-      Cost: "{{ states('input_number.car_2_charging_cost')|float(0) }}"
-```
-
-
-</details>
-
-
-### 动作：获取表格
-
-您可以使用 `google_sheets.get_sheet` 动作从 Sheets 文档中检索[数据](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)行。
-
-<details>
-<summary>动作详情</summary>
-
-
-| 数据属性 | 可选 | 描述 | 示例 |
-| ---------------------- | -------- | ----------- | --------|
-| `config_entry` | 否 | 要使用的配置条目。 |
-| `worksheet` | 是 | 工作表名称。默认为文档中的第一个。 | Sheet1 |
-| `rows` | 否 | 从工作表末尾返回的最大行数。  | 2 |
-
-
-```yaml
-# 示例动作
-action: google_sheets.get_sheet
-data:
-  config_entry: 1b4a46c6cba0677bbfb5a8c53e8618b0
-  worksheet: "Car Charging"
-  rows: 2
-```
-
-
-</details>
-
-
-<details>
-<summary>动作响应示例</summary>
-
-
-```yaml
-range:
-  - - 04/07/2024
-    - 9 Kw
-  - - 05/07/2024
-    - 8 Kw
-```
-
-
-</details>

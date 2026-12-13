@@ -1,20 +1,12 @@
 ---
 title: Vera
-description: 'Vera(https://getvera.com/) 集线器是一种主要用于连接 Z-Wave 设备的控制器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Hub
-  - Light
-  - Lock
-  - Scene
-  - Sensor
-  - Switch
 ha_release: pre 0.7
+ha_domain: vera
+ha_integration_type: hub
+ha_category:
+  - Smart home hubs
 ha_iot_class: Local Polling
 ha_config_flow: true
-ha_domain: vera
 ha_platforms:
   - binary_sensor
   - climate
@@ -24,63 +16,82 @@ ha_platforms:
   - scene
   - sensor
   - switch
-ha_integration_type: hub
+description: 关于如何在 Home Assistant 中设置 Vera Z-Wave 网关并配置设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Vera
 
-[Vera](https://getvera.com/) 集线器是一种主要用于连接 Z-Wave 设备的控制器。
+[Vera](https://getvera.com/) 网关是一款主要用于连接 Z-Wave 设备的控制器。
 
-受支持的 Vera 集线器（Edge、Plus 和 Secure）已不再销售，厂商也没有继续积极增强其固件。新的 Z-Wave 设备无法直接获得支持，因此不太容易添加到该平台。
+受支持的 Vera 网关（Edge、Plus 和 Secure）已不再销售，厂商也不再积极更新其固件。新的 Z-Wave 设备无法直接获得支持，因此不容易添加到该平台。
 
-较新的 Ezlo 集线器使用不同的固件，因此不受此集成支持。
+较新的 Ezlo 网关使用不同的固件，不受此集成支持。
 
-[Z-Wave JS](/home-assistant/integrations/zwave_js/) 更适合新的 Z-Wave 用户，或希望支持新款 Z-Wave 设备的用户。
+对于新的 Z-Wave 用户或希望支持新 Z-Wave 设备的用户，[Z-Wave JS](/home-assistant/integrations/zwave_js/) 是更好的选择。
 
 Home Assistant 目前支持以下设备类型：
 
-- Binary sensor
-- Cover
-- Light
-- Lock
-- Scene
-- Sensor
-- Switch
-- Climate
+- 二进制传感器
+- 卷帘
+- 灯
+- 锁
+- 场景
+- 传感器
+- 开关
+- 温控
 
-当 Home Assistant 连接到您的 Vera 控制器后，这些设备类型会被自动添加。
+当 HA 连接到您的 Vera 控制器时，它们会被自动添加。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Vera hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vera)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vera) 按钮。
+
+- 搜索 **Vera** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::important
-请确保 **Controller URL** 中包含协议和端口。例如 `http://192.168.1.1:3480`。
-
+请确保在**控制器 URL** 中包含协议和端口。例如 `http://192.168.1.1:3480`。
 :::
+
 :::tip
-建议为 Vera 控制器分配静态 IP 地址。这样可以确保它不会更换 IP 地址，避免在设备重启后因 IP 改变而需要修改 `vera_controller_url`。有关如何设置，请参阅路由器说明书。如果您需要 Vera 的 MAC 地址，请查看设备底部标签。
-
+建议为您的 Vera 控制器分配一个静态 IP 地址。这样可以确保其 IP 地址不会变化，因此即使它重启后使用了不同的 IP 地址，您也无需更改 `vera_controller_url`。有关如何设置的详细信息，请参阅路由器的说明书。如果您需要 Vera 的 MAC 地址，请查看设备底部的标签。
 :::
+
 ## 选项
 
-配置好 Vera 集成后，您可以在该集成中设置其他选项；请选择齿轮图标。
+配置 Vera 集成后，您可以在该集成中点击齿轮图标来设置其他选项。
 
-- Vera switch device - 默认情况下，您的开关会以开关实体形式添加到 Home Assistant；如果其中一些实际上是灯光开关，您可以提供灯光 ID 列表，让 Home Assistant 将它们识别为灯光。
-- Vera device ids to exclude - Vera 会将详细的 Z-Wave 设备导入 Home Assistant，这其中可能包含系统设备和其他您不使用的设备；您可以提供设备 ID 列表，告诉 Home Assistant 不要加载这些设备。
+- Vera 开关设备 - 默认情况下，您的开关会作为开关（switch）添加到 Home Assistant 中；但如果其中一些是灯具开关，您可以通过提供灯的 id 列表来告知 Home Assistant。
+- 要排除的 Vera 设备 id - Vera 会将详细的 Z-Wave 设备导入 Home Assistant。这可能包括系统设备和其他您不使用的设备；您可以通过提供设备 id 列表来告知 Home Assistant 不要加载这些设备。
 
-您可以在 Vera UI 中通过设备的高级属性查看 Vera device id，也可以在 Home Assistant 中已导入设备的 `Vera Device Id` 属性里找到它（位于开发者工具中）。
+您可以在 Vera UI 中查看设备的高级属性来找到 Vera 设备 id，也可以通过查看导入到 Home Assistant 中的每个设备的 `Vera Device Id` 属性来找到（位于**设置** > **工具**）。
 
 ### 在自动化中使用 Z-Wave 设备
 
-如果您想在 Home Assistant 自动化中使用来自 Vera 控制器的 Z-Wave 设备，您需要对应的实体 ID。在 Home Assistant UI 中，您可以在 [**Settings** > **Developer tools** > **States**](https://my.home-assistant.io/redirect/developer_states/) 找到所有实体。查找属性中包含 `Vera Device Id` 的实体，左侧即可看到其实体 ID。
+如果您想在 Home Assistant 自动化中使用 Vera 控制器上的 Z-Wave 设备，您需要实体 id。在 Home Assistant UI 中，您可以在[![Open **Settings** > **Tools** > **States** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_states.svg)](https://my.home-assistant.io/redirect/tools_states/)下找到所有实体的列表。查找属性中包含 'Vera Device Id' 的实体，您就能在左侧找到实体 id。
 
 ### 传感器
 
-`vera` 平台允许您在 Home Assistant 中获取 [Vera](https://getvera.com/) 传感器的数据。
+`vera` 平台允许您在 Home Assistant 中从 [Vera](https://getvera.com/) 传感器获取数据。
 
-请注意，某些 Vera 传感器（如 _motion_ 和 _flood_ 传感器）是可布防的，也就是说，当它们被布防且状态发生变化时，Vera 会发送告警（电子邮件、短信等）。
+某些 Vera 传感器（例如_移动_和_水浸_传感器）是_可布防的_，这意味着当它们处于_布防_状态并改变状态时，Vera 会发送警报（电子邮件或短信）。
 
-无论这些传感器是否处于 _armed_ 状态，Home Assistant 都会显示其状态。
+无论_布防_状态如何，Home Assistant 都会显示这些传感器的状态。
 
-为了让您可以更改 _armed state_，Home Assistant 会为每个可布防传感器同时创建一个开关和一个传感器实体。
+为了让您能够更改_布防状态_，Home Assistant 会为每个_可布防_传感器同时创建一个开关和一个传感器。

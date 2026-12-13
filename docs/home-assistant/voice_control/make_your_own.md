@@ -1,15 +1,22 @@
 ---
-title: 制作您自己的 Assist 设备
-description: '如果您想自己开发 Assist 设备，可以参考以下建议：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+title: 制作你自己的 Assist 设备
+related:
+  - docs: /voice_control/best_practices/
+  - title: 最佳实践
+description: 如果你想开发自己的 Assist 设备，以下是我们能想到的一些实用建议： 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 制作您自己的 Assist 设备
 
-如果您想自己开发 Assist 设备，可以参考以下建议：
+# 制作你自己的 Assist 设备
 
-1. 请先了解语音助手的工作方式以及相关影响。建议先阅读我们的相关文档，并查看[开发者门户](https://developers.home-assistant.io/docs/voice/overview/)中的资料。
-2. 请确保您的整体设置在加入语音助手后仍能提供足够好的使用体验。
-3. 查看硬件选项。我们在文档中介绍过的一些方案包括：
-   - [ATOM Echo](/home-assistant/voice_control/thirteen-usd-voice-remote/)
-   - [ESP32-S3-BOX 设备](/home-assistant/voice_control/s3_box_voice_assistant/)
-   - 如果您要搭建[固定电话方案](/home-assistant/voice_control/worlds-most-private-voice-assistant/)，请确保使用 [VoIP](/home-assistant/integrations/voip/)
-4. 请同时了解文本转语音和语音转文本所需的相关加载项与组件，例如 [Wyoming 协议](/home-assistant/integrations/wyoming/)。
+如果你想开发自己的 Assist 设备，以下是我们能想到的一些实用建议：
+
+1. 确保你了解语音助手（voice Assistant）的设置及其影响。作为参考，我们强烈建议你查看[贡献者网站](https://contributors.home-assistant.io/core/internals/assist-pipelines/)上的信息。
+
+2. 确保你的设置在添加语音助手后能够以足够好的质量正常工作。
+
+3. 查看硬件选项，文档中介绍的一些选项包括：
+- [ATOM Echo](/home-assistant/voice_control/thirteen-usd-voice-remote/)
+- [ESP32-S3-BOX 设备](/home-assistant/voice_control/s3_box_voice_assistant/)
+- 对于[固定电话设置](/home-assistant/voice_control/worlds-most-private-voice-assistant/)，请确保拥有 [VOIP](/home-assistant/integrations/voip/)
+
+1. 请务必检查文本转语音和语音转文本所涉及的所有加载项（add-on），例如 [Wyoming 协议](/home-assistant/integrations/wyoming/)。

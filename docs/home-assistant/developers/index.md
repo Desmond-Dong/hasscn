@@ -44,7 +44,6 @@ Home Assistant 是一个开源项目，由全球开发者社区共同维护。�
 
 我们感谢每一位贡献者的付出。
 
-- [贡献者名单](/home-assistant/developers/credits) - 查看所有贡献者
 - [许可证](/home-assistant/developers/license) - Apache 2.0 开源许可证
 
 ## 快速链接

@@ -1,22 +1,21 @@
 ---
-title: Using MQTT with Home Assistant
-description: This post describes three different ways to use MQTT with Home Assistant.
+title: 在 Home Assistant 中使用 MQTT
+description: 本文介绍了在 Home Assistant 中使用 MQTT 的三种不同方式。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Using MQTT with Home Assistant
 
 {::options coderay_line_numbers="table" /}
 
-<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='80' /> 最近 Home Assistant 新增了 [MQTT](https://en.wikipedia.org/wiki/MQTT) 支持。[MQTT component](/home-assistant/integrations/MQTT/) 可以让你实现很多功能。最常见的用法是和你的设备通信。但只要支持 MQTT，Home Assistant 并不关心数据来源，也不局限于真实硬件。这意味着数据无论来自人、网络服务，还是设备，都可以使用。
+<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='80' /> [MQTT](https://en.wikipedia.org/wiki/MQTT) 支持最近已被添加到 Home Assistant 中。[MQTT 组件](/home-assistant/integrations/mqtt/)（component）能让你做各种各样的事情。你很可能会用它来与你的设备进行通信。但 Home Assistant 并不关心数据来自哪里，也不局限于真实的硬件，只要支持 MQTT 即可。这意味着无论数据是来自人类、网络服务还是设备，都没有关系。
 
-一个很好的例子是本博客中的 [Laundry automation](/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-MQTT-and-home-assistant/) 文章。
+本博客中的[洗衣自动化](/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/)文章展示了一个很好的例子。
 
-这篇文章会简要介绍一些在 Home Assistant 中使用 MQTT 的其他方式。
+本文将简要介绍在 Home Assistant 中使用 MQTT 的一些其他可能性。
 
 <!--more-->
 
 ## 手动使用
 
-作为人工交互 Home Assistant 传感器，最简单但不算酷的方法就是手动执行命令。我们来创建一个“心情”传感器。为简化演示，Home Assistant 和 MQTT broker 都运行在同一台主机上。需要添加到 `configuration.yaml` 的配置片段分为两部分：一部分用于 broker，另一部分用于传感器。
+作为人类，与 Home Assistant 传感器交互的最简单（但不是最酷）的方式是手动执行一条命令。让我们创建一个"Mood"（心情）传感器。为简单起见，Home Assistant 和 MQTT 代理（broker）都运行在同一台主机上。需要添加到 `configuration.yaml` 文件的配置片段由两部分组成：一部分用于代理，另一部分用于传感器。
 
 ```yaml
 mqtt:
@@ -28,9 +27,9 @@ sensor:
     state_topic: "home-assistant/fabian/mood"
 ```
 
-重启 Home Assistant 后，“心情”传感器就会出现在前端。有关 MQTT 本身和传感器配置的更多细节，请参考 [MQTT component](/home-assistant/integrations/MQTT/) 或 [MQTT sensor](/home-assistant/integrations/sensor.MQTT/) 文档。
+重启 Home Assistant 后，"Mood"传感器将出现在前端界面中。有关 MQTT 本身和传感器配置的更多详细信息，请参阅 [MQTT 组件](/home-assistant/integrations/mqtt/)或 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)文档。
 
-现在我们可以设置心情了。这里使用 `mosquitto` 自带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。
+现在我们可以设定心情了。这里使用随 `mosquitto` 附带的命令行工具（`mosquitto_pub`）来发送 MQTT 消息。
 
 ```bash
 mosquitto_pub  -h 127.0.0.1 -t "home-assistant/fabian/mood" -m "bad"
@@ -38,18 +37,18 @@ mosquitto_pub  -h 127.0.0.1 -t "home-assistant/fabian/mood" -m "bad"
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-mqtt/mood.png' />
-  心情传感器
+  Mood 传感器
 </p>
 
-这是一个很差的示例。实际使用中不要这样做，因为你无法绘制历史数据图表。更好的做法是使用数值。
+这是一个非常糟糕的例子。在现实世界中不要这样做，因为你将无法生成历史数据的图表。最好使用数值。
 
 ## Python MQTT 绑定
 
-上一节确实有点无聊，我知道。桌上有电脑时，没人想手工发 MQTT 消息。如果你买彩票，这一节很适合你；如果不买也可以继续看，因为彩票只是示例 :-)。
+我知道上一节相当无聊。如果桌面上有电脑，没有人愿意手动发送 MQTT 消息。如果你正在买彩票，那么这一节就是为你准备的。即使不买，也请读一读，因为彩票只是一个例子 :-).
 
-这个示例使用 [Paho MQTT Python binding](https://eclipse.org/paho/clients/python/)，因为运行 Home Assistant 的主机上通常可以直接使用它。如果你想在另一台机器上运行这个示例，请先确认已安装该绑定（`pip3 install paho-mqtt`）。
+这个示例使用了 [Paho MQTT Python 绑定](https://eclipse.org/paho/clients/python/)，因为这些绑定应该已经安装在运行 Home Assistant 的主机上。如果你想在另一台机器上使用这个示例，请确保已安装这些绑定（`pip3 install paho-mqtt`）。
 
-第一步是在 `configuration.yaml` 中新增一个 MQTT 传感器。这个传感器命名为“Lottery”，计量单位为“No.”。
+第一步是向 `configuration.yaml` 文件添加一个额外的 MQTT 传感器。该传感器将被称为"Lottery"（彩票），测量单位为"No."。
 
 ```yaml
   - platform: mqtt
@@ -60,7 +59,7 @@ mosquitto_pub  -h 127.0.0.1 -t "home-assistant/fabian/mood" -m "bad"
 
 别忘了重启 Home Assistant 以使配置生效。
 
-要“选号”，我们需要 1 到 49 的数字，并在 Home Assistant 前端显示随机结果。下面这段 Python 脚本是另一个从命令行发送 MQTT 消息的简单示例，这次通过循环持续发送。更多信息和示例请查看 [Paho MQTT](https://eclipse.org/paho/clients/python/docs/) 文档。
+要玩彩票，我们需要 1 到 49 之间可以在彩票上勾选的数字。这些数字应该是随机的，并显示在 Home Assistant 前端界面中。下面的 Python 脚本是另一个关于如何从命令行发送 MQTT 消息的简单示例；这次是在循环中发送。更多信息和示例请查看 [Paho MQTT](https://eclipse.org/paho/clients/python/docs/) 文档。
 
 ```python
 #!/usr/bin/python3
@@ -87,25 +86,25 @@ while True:
     time.sleep(delay)
 ```
 
-每 5 秒会向 broker 发送一条新数字消息，随后由 Home Assistant 接收。顺便说一句，我现在心情好多了。
+每 5 秒就会有一条包含新数字的消息发送到代理，并被 Home Assistant 接收。顺便说一句，我现在的心情好多了。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-mqtt/lottery.png' />
-  彩票传感器
+  Lottery 传感器
 </p>
 
-只需几行 Python 和一个 MQTT broker，你就可以创建自己的“智能设备”，或者把你想到的任意信息发送给 Home Assistant。当然这不限于 Python。只要有可用的 MQTT 库，这个设备就可以和 Home Assistant 配合使用。
+只需几行 Python 代码和一个 MQTT 代理，你就可以创建自己的"智能设备"，或者向 Home Assistant 发送你从未想过的信息。当然，这并不局限于 Python。只要有可用的 MQTT 库，该设备现在就可以与 Home Assistant 一起使用了。
 
 ## Arduino
 
-如果你想从可发送 MQTT 消息的真实硬件入手，Arduino 平台是一个低成本选择。本节使用 Arduino UNO、以太网扩展板和一个光敏电阻。光敏电阻连接到模拟引脚 0（A0），输出范围为 0 到 1024。
+要开始使用能够发送 MQTT 消息的真实硬件，Arduino 平台是一种廉价的方式。本节使用了一块带有以太网扩展板和光敏电阻的 Arduino UNO。光敏电阻连接到模拟引脚 0（A0），输出范围为 0 到 1024。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-mqtt/arduino-shield.png' />
-  带以太网扩展板和光敏电阻的 Arduino UNO
+  带有以太网扩展板和光敏电阻的 Arduino UNO
 </p>
 
-你需要先在 Arduino IDE 中安装可用的 [MQTT client](http://knolleary.github.io/pubsubclient/)。下面这段 sketch 可以作为起点。请按需修改 IP 地址、MAC 地址和引脚，然后将 sketch 上传到你的 Arduino。
+Arduino 的 [MQTT 客户端](http://knolleary.github.io/pubsubclient/)需要在你的 Arduino IDE 中可用。下面你将找到一个可以作为起点的 sketch（程序草图）。请根据需要修改 IP 地址、MAC 地址和引脚，然后将 sketch 上传到你的 Arduino。
 
 ```c
 /*
@@ -178,7 +177,7 @@ void loop() {
 }
 ```
 
-Arduino 会每秒发送一次传感器值。要在 Home Assistant 中使用这些数据，请在 `configuration.yaml` 中再添加一个 MQTT 传感器。
+Arduino 将每秒发送一次传感器的数值。要在 Home Assistant 中使用这些数据，请向 `configuration.yaml` 文件添加一个额外的 MQTT 传感器。
 
 ```yaml
   - platform: mqtt
@@ -187,11 +186,11 @@ Arduino 会每秒发送一次传感器值。要在 Home Assistant 中使用这�
     unit_of_measurement: "cd"
 ```
 
-重启 Home Assistant 后，就可以看到来自 Arduino 的数值。
+重启 Home Assistant 后，你的 Arduino 的数值就可以使用了。
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-mqtt/arduino.png' />
-  亮度传感器
+  Brightness 传感器
 </p>
 
-希望这篇文章能给你一些关于 Home Assistant 与 MQTT 结合使用的灵感。如果你正在做包含 Home Assistant 的有趣项目，欢迎告诉我们。
+我希望这篇文章能给你一些关于 Home Assistant 和 MQTT 用法的启发。如果你正在开发一个包含 Home Assistant 的酷炫项目，请告诉我们。

@@ -1,43 +1,36 @@
 ---
 title: aREST
-description: '目前 Home Assistant 支持以下设备类型：。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - DIY
-  - Sensor
-  - Switch
-ha_iot_class: Local Polling
 ha_release: 0.9
 ha_domain: arest
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Boards & hardware interfaces
+ha_iot_class: Local Polling
+ha_quality_scale: legacy
 ha_platforms:
   - binary_sensor
   - sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 在 Home Assistant 中集成 aREST 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# aREST
 
-目前 Home Assistant 支持以下设备类型：
+Home Assistant 目前支持以下设备类型：
 
-- [二值传感器](#binary-sensor)
+- [二进制传感器](#binary-sensor)
 - [传感器](#sensor)
 - [开关](#switch)
 
-## 二值传感器
+## 二进制传感器
 
-`arest` 二值传感器平台允许您从运行 [aREST](https://arest.io/) RESTful 框架的设备（如带有以太网/Wi-Fi 连接的 Arduino、ESP8266 和 Raspberry Pi）获取所有数据。
+`arest` 二进制传感器平台允许你从运行 [aREST](https://github.com/marcoschwartz/aREST) RESTful 框架的设备（如带有以太网/Wi-Fi 连接的 Arduino、ESP8266 和 Raspberry Pi）获取所有数据。
 
-要在您的安装中使用 aREST 二值传感器，请将以下内容添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在你的安装中使用 aREST 二进制传感器，请将以下内容添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 binary_sensor:
   - platform: arest
     resource: http://IP_ADDRESS
@@ -46,7 +39,7 @@ binary_sensor:
 
 ```yaml
 resource:
-  description: 暴露 aREST API 的设备的 IP 地址和协议，例如 `http://192.168.1.10`。
+  description: 暴露 aREST API 的设备的 IP 地址和协议方案，例如 `http://192.168.1.10`。
   required: true
   type: string
 pin:
@@ -54,22 +47,22 @@ pin:
   required: true
   type: integer
 name:
-  description: 让您覆盖设备的名称。默认使用设备中的 *name*。
+  description: 允许你覆盖设备的名称。默认使用设备中的 *name*。
   required: false
   type: string
 ```
 
-访问 URL `http://IP_ADDRESS/digital/PIN_NUMBER` 应该在 JSON 响应中作为 `return_value` 给您引脚的状态。
+访问 URL `http://IP_ADDRESS/digital/PIN_NUMBER` 应该会在 JSON 响应中以 `return_value` 的形式返回该引脚的状态。
 
 ```bash
 $ curl -X GET http://192.168.0.5/digital/9
 {"return_value": 0, "id": "office1", "name": "Office", "connected": true}
 ```
 
-受上面命令启发的引脚 9 示例如下：
+受上述命令启发，引脚 9 的示例如下所示：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 binary_sensor:
   - platform: arest
     resource: http://192.168.0.5/digital/9
@@ -78,17 +71,17 @@ binary_sensor:
 ```
 
 :::note
-此传感器不适用于快速状态变化，因为在两个更新周期之间发生变化的概率很高。
-
+此传感器不适用于快速的状态变化，因为变化很可能发生在两个更新周期之间。
 :::
+
 ## 传感器
 
-`arest` 传感器平台允许您从运行 [aREST](https://arest.io/) RESTful 框架的设备（如带有以太网/Wi-Fi 连接的 Arduino、ESP8266 和 Raspberry Pi）获取所有数据。
+`arest` 传感器平台允许你从运行 [aREST](https://github.com/marcoschwartz/aREST) RESTful 框架的设备（如带有以太网/Wi-Fi 连接的 Arduino、ESP8266 和 Raspberry Pi）获取所有数据。
 
-要在您的安装中使用启用 aREST 的设备，请将以下内容添加到您的 "`configuration.yaml`" 文件中：
+要在你的安装中使用支持 aREST 的设备，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 sensor:
   - platform: arest
     resource: https://IP_ADDRESS
@@ -102,26 +95,26 @@ sensor:
 
 ```yaml
 resource:
-  description: "暴露 aREST API 的设备的 IP 地址和协议，例如 `https://192.168.1.10`。"
+  description: "暴露 aREST API 的设备的 IP 地址和协议方案，例如 `https://192.168.1.10`。"
   required: true
   type: string
 name:
-  description: 让您覆盖设备的名称。
+  description: 允许你覆盖设备的名称。
   required: false
   default: aREST sensor
   type: string
 pins:
-  description: 要监控的引脚列表。模拟引脚的引脚号需要前导 **A**。
+  description: 要监控的引脚列表。模拟引脚的引脚编号前需要加上 **A**。
   required: false
   type: list
   keys:
     pin:
-      description: 要使用的引脚号。
+      description: 要使用的引脚编号。
       required: true
       type: list
       keys:
         name:
-          description: 您希望监控的变量名称。
+          description: 你希望监控的变量的名称。
           required: true
           type: string
         unit_of_measurement:
@@ -129,21 +122,21 @@ pins:
           required: false
           type: string
         value_template:
-          description: 定义一个[模板](/home-assistant/docs/configuration/templating/#processing-incoming-data)以从负载中提取值。
+          description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于从载荷中提取值。
           required: false
           type: template
 monitored_variables:
-  description: 暴露变量列表。
+  description: 暴露的变量列表。
   required: false
   type: list
   keys:
     variable:
-      description: 要监控的变量名称。
+      description: 要监控的变量的名称。
       required: true
       type: list
       keys:
         name:
-          description: 用于前端的名称。
+          description: 在前端使用的名称。
           required: false
           type: string
         unit_of_measurement:
@@ -151,20 +144,20 @@ monitored_variables:
           required: false
           type: string
         value_template:
-          description: 定义一个[模板](/home-assistant/docs/configuration/templating/#processing-incoming-data)以从负载中提取值。
+          description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于从载荷中提取值。
           required: false
           type: template
 ```
 
-`monitored_variables` 数组中的变量必须在设备的响应中可用。作为起点，您可以使用示例草图之一（例如，带有以太网屏蔽的 Arduino 的 [Ethernet](https://raw.githubusercontent.com/marcoschwartz/aREST/master/examples/Ethernet/Ethernet.ino)）。在这些草图中有两个变量（`temperature` 和 `humidity`）可用，它们将作为端点。
+`monitored_variables` 数组中的变量必须在设备的响应中可用。作为起点，你可以使用其中一个示例草图（例如，带有以太网扩展板的 Arduino 的 [Ethernet](https://raw.githubusercontent.com/marcoschwartz/aREST/master/examples/Ethernet/Ethernet.ino)）。这些草图中有两个变量（`temperature` 和 `humidity`）可用，它们将作为端点。
 
-访问其中一个端点（例如 `http://192.168.1.10/temperature`）将在 JSON 响应中给您值。
+访问其中一个端点（例如 `http://192.168.1.10/temperature`）将在 JSON 响应中返回该值。
 
 ```json
 {"temperature": 23, "id": "sensor01", "name": "livingroom", "connected": true}
 ```
 
-根目录将给您一个 JSON 响应，其中包含所有变量及其当前值以及一些设备详细信息。
+访问根路径将返回一个 JSON 响应，其中包含所有变量及其当前值，以及一些设备详细信息。
 
 ```json
 {
@@ -178,7 +171,7 @@ monitored_variables:
 }
 ```
 
-`return_value` 在给定引脚的 JSON 响应中包含传感器数据（例如 `http://192.168.1.10/analog/2/` 或 `http://192.168.1.10/digital/7/`）。
+`return_value` 在 JSON 响应中包含给定引脚的传感器数据（例如 `http://192.168.1.10/analog/2/` 或 `http://192.168.1.10/digital/7/`）。
 
 ```json
 {"return_value": 34, "id": "sensor02", "name": "livingroom", "connected": true}
@@ -186,12 +179,12 @@ monitored_variables:
 
 ## 开关
 
-`arest` 开关平台允许您切换运行 [aREST](https://arest.io/) RESTful 框架的设备（如带有以太网/Wi-Fi 连接的 Arduino 板、基于 ESP8266 的设备和 Raspberry Pi）的引脚。
+`arest` 开关平台允许你切换运行 [aREST](https://github.com/marcoschwartz/aREST) RESTful 框架的设备（如带有以太网/Wi-Fi 连接的 Arduino 开发板、基于 ESP8266 的设备和 Raspberry Pi）的引脚。
 
-要在您的安装中使用带有引脚的启用 aREST 的设备，请将以下内容添加到您的 "`configuration.yaml`" 文件中：
+要在你的安装中使用带有引脚的支持 aREST 的设备，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 switch:
   - platform: arest
     resource: http://IP_ADDRESS
@@ -203,10 +196,10 @@ switch:
         invert: true
 ```
 
-如果您想使用自定义函数，请将以下内容添加到您的 "`configuration.yaml`" 文件中：
+如果你想使用自定义函数，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
-# 示例 configuration.yaml 条目
+# Example configuration.yaml entry
 switch:
   - platform: arest
     resource: http://IP_ADDRESS
@@ -218,15 +211,15 @@ switch:
 
 ```yaml
 resource:
-  description: 暴露 aREST API 的设备的 IP 地址和协议，例如 `http://192.168.1.10`（无尾随斜杠）
+  description: 暴露 aREST API 的设备的 IP 地址和协议方案，例如 `http://192.168.1.10`（末尾不带斜杠）
   required: true
   type: string
 name:
-  description: 让您覆盖设备的名称。默认使用设备中的 *name*。
+  description: 允许你覆盖设备的名称。默认使用设备中的 *name*。
   required: false
   type: string
 pins:
-  description: 包含所有使用引脚的数组。
+  description: 包含所有已使用引脚的数组。
   required: false
   type: map
   keys:
@@ -240,7 +233,7 @@ pins:
       type: boolean
       default: false
 functions:
-  description: 包含所有使用函数的数组。
+  description: 包含所有已使用函数的数组。
   required: false
   type: map
   keys:
@@ -250,7 +243,7 @@ functions:
       type: string
 ```
 
-您仍然可以使用 Web 浏览器或命令行工具切换您的引脚。使用 URL `http://192.168.1.10/digital/8/1` 将引脚 8 设置为高/开，JSON 响应将给您反馈。
+你仍然可以使用网页浏览器或命令行工具来切换引脚。使用 URL `http://192.168.1.10/digital/8/1` 将引脚 8 设置为高电平/开启，JSON 响应会给你反馈。
 
 ```json
 {"message": "Pin D8 set to 1", "id": "sensor02", "name": "livingroom", "connected": true}

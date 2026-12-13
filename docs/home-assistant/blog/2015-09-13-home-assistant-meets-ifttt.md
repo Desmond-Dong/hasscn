@@ -1,12 +1,11 @@
 ---
-title: Home Assistant meets IFTTT
-description: Announcing new 集成 with IFTTT and some samples to get started.
+title: Home Assistant 与 IFTTT 集成
+description: 宣布与 IFTTT 的全新集成，并提供一些入门示例。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant meets IFTTT
 
-今天我们发布 Home Assistant v0.7.2，其中包含由 [@sfam][github-sfam] 带来的全新 [IFTTT][ifttt] 集成支持。IFTTT 的全称是 If This, Then That，它是一个几乎能连接所有网络服务的 Web 服务。把 Home Assistant 加入这个生态后，Home Assistant 就能通过 IFTTT 与这些服务互联。
+今天我们宣布发布 Home Assistant v0.7.2，其中包含由 [@sfam][github-sfam] 全新提供的与 [IFTTT][ifttt] 集成的支持。IFTTT 代表 If This, Then That，是一项几乎可以与所有现有网络服务集成的网络服务。将 Home Assistant 加入其中，意味着 Home Assistant 可以通过 IFTTT 与所有服务连接。
 
-现在你可以在明天预报多云时禁用灌溉系统，或者在烟雾报警触发时自动发推。
+现在，如果明天是阴天，你可以关闭灌溉系统；或者如果你的烟雾报警器被触发，可以发布推文。
 
 [github-sfam]: https://github.com/sfam
 [ifttt]: https://ifttt.com
@@ -15,34 +14,34 @@ description: Announcing new 集成 with IFTTT and some samples to get started.
   <img src='/home-assistant/images/blog/2015-09-ifttt/splash.png'>
 </p>
 
-前往 [设置说明](/home-assistant/integrations/ifttt/) 即可开始使用 IFTTT。点击“阅读更多”按钮可查看一些示例配方。
+前往[设置说明](/home-assistant/integrations/ifttt/)开始使用 IFTTT。点击"阅读更多"按钮查看一些示例配方。
 
 <!--more-->
 
-在下面每个示例中，请将 URL 里的 XXX 替换为你正确的主机地址和 API 密码。
+在以下每个示例中，请确保将 URL 中的 XXX 替换为你正确的主机地址和 API 密码。
 
-## 不需要时关闭灌溉系统
+## 在不需要时关闭灌溉系统
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-weather.png' />
 </p>
 
-Maker channel 设置：
+Maker 频道设置：
 
-| Field | Value |
+| 字段 | 值 |
 | ----- | ----- |
 | URL   |  `http://xxx.xxx.xxx.xxx:8123/api/services/switch/turn_off?api_password=xxxxxxxx`
 | METHOD | POST
 | CONTENT TYPE | application/json
-| BODY | { "entity_id": "开关.irrigation" }
+| BODY | { "entity_id": "switch.irrigation" }
 
-## 重要事件发生时发推
+## 在发生重要事件时发布推文
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-twitter.png' />
 </p>
 
-当收到表示烟雾报警已触发的 MQTT 消息时，这个配方会发出一条推文。请将 Maker channel 的事件名设置为 `HA_FIRE_ALARM`，并让 Twitter channel 发出 `value1` 中的消息。
+当收到表示烟雾报警器已被触发的 MQTT 消息时，这将发布一条推文。设置 Maker 频道，事件名称为 `HA_FIRE_ALARM`，并设置 Twitter 频道以在 `value1` 中发布消息。
 
 ```yaml
 # Configuration.yaml entry
@@ -58,30 +57,30 @@ automation:
     data: {"event":"HA_FIRE_ALARM", "value1":"The fire alarm just triggered!"}
 ```
 
-## 我回家时打开灯光
+## 到家时打开灯光
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-geo.png' />
 </p>
 
-Maker channel 设置：
+Maker 频道设置：
 
-| Field | Value |
+| 字段 | 值 |
 | ----- | ----- |
 | URL   |  `http://xxx.xxx.xxx.xxx:8123/api/services/light/turn_on?api_password=xxxxxxxx`
 | METHOD | POST
 | CONTENT TYPE | application/json
-| BODY | { "entity_id": "灯光.kitchen" }
+| BODY | { "entity_id": "light.kitchen" }
 
-## Home Assistant 有新 PR 时闪烁灯光
+## 当 Home Assistant 收到新的 PR 时闪烁灯光
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-github.png' />
 </p>
 
-Maker channel 设置：
+Maker 频道设置：
 
-| Field | Value |
+| 字段 | 值 |
 | ----- | ----- |
 | URL   |  `http://xxx.xxx.xxx.xxx:8123/api/services/light/turn_on?api_password=xxxxxxxx`
 | METHOD | POST
@@ -94,9 +93,9 @@ Maker channel 设置：
   <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-do.png' />
 </p>
 
-Maker channel 设置：
+Maker 频道设置：
 
-| Field | Value |
+| 字段 | 值 |
 | ----- | ----- |
 | URL   |  http://xxx.xxx.xxx.xxx:8123/api/events/do_button_pressed?api_password=xxxxxxxx
 | METHOD | POST

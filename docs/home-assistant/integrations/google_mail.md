@@ -1,123 +1,129 @@
 ---
 title: Google Mail
-description: 'Google Mail 集成允许您将 Google Mail(https://mail.google.com) 连接到 Home Assistant。该集成添加了一个动作，允许您设置电子邮件自动回复，用于度假时。还添加了一个 notify 动作，允许您起草或发送纯文本电子邮件。'
-ha_category:
-  - Notifications
-ha_iot_class: Cloud Polling
-ha_release: '2023.2'
-ha_config_flow: true
+ha_release: 2023.2
 ha_domain: google_mail
+api: Gmail API
+api_link: 'https://console.cloud.google.com/apis/library/gmail.googleapis.com'
+ha_integration_type: service
+ha_category:
+  - Email, SMS & calls
+ha_iot_class: Cloud Polling
+ha_config_flow: true
+ha_codeowners:
+  - @tkdrob
 ha_platforms:
   - notify
   - sensor
-ha_codeowners:
-  - '@tkdrob'
-ha_integration_type: service
-google_dev_console_link: https://console.cloud.google.com/apis/library/gmail.googleapis.com
-api: Gmail API
-api_link: https://console.cloud.google.com/apis/library/gmail.googleapis.com
+description: 在 Home Assistant 中使用 Google Mail 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Google Mail
 
-**Google Mail** 集成允许您将 [Google Mail](https://mail.google.com) 连接到 Home Assistant。该集成添加了一个动作，允许您设置电子邮件自动回复，用于度假时。还添加了一个 `notify` 动作，允许您起草或发送纯文本电子邮件。
+**Google Mail** 集成 允许你将 [Google Mail](https://mail.google.com) 连接到 Home Assistant。该集成添加了一个动作，让你可以设置外出度假时的邮件自动回复。同时还添加了一个 `notify` 动作，允许你以纯文本起草或发送邮件。
 
 ## 前提条件
 
-您需要配置开发者凭据以允许 Home Assistant 访问您的 Google 账户。
-这些凭据与 [Nest](/home-assistant/integrations/nest)、[Google Sheets](/home-assistant/integrations/google_sheets) 和 [YouTube](/home-assistant/integrations/youtube) 的凭据相同。
-这些与之前为 [Google Calendar](/home-assistant/integrations/google) 推荐的 *Device Auth* 凭据不同。
+你需要配置开发者凭据，以允许 Home Assistant 访问你的 Google 账户。
+这些凭据与 [Nest](/home-assistant/integrations/nest)、[Google Sheets](/home-assistant/integrations/google_sheets) 和 [YouTube](/home-assistant/integrations/youtube) 所需的凭据相同。
+它们与之前为 [Google Calendar](/home-assistant/integrations/google) 推荐的*设备授权（Device Auth）*凭据不同。
 
-### Scenario 1: You already have credentials
+### 场景 1：您已有凭据
 
-In this case, all you need to do is enable the API:
+在这种情况下，您只需启用 API：
 
-1. Go to the Google Developers Console [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com).
-2. Confirm the project and select **Enable** for the API.
-3. Continue with the steps described in the [Configuration](#configuration) section.
+1. 转到 Google Cloud 控制台的 [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) 。
+2. 确认已选择正确的项目，然后选择**启用**。
+3. 按照[配置](#configuration)部分中所述的步骤继续操作。
+### 场景 2：您尚未设置凭据
 
-### Scenario 2: You do not have credentials set up yet
-
-In this case, you need to generate a client secret first:
+在这种情况下，您需要先生成客户端密钥：
 
 <details>
-<summary>To generate client ID and client secret</summary>
+<summary>生成客户端 ID 和客户端密钥</summary>
 
-This section explains how to generate a client ID and client secret in the [Google Developers Console](https://console.cloud.google.com/apis/library/gmail.googleapis.com).
+本节介绍如何在 Google Cloud 控制台中生成客户端 ID 和客户端密钥。
 
-1. First, go to the Google Developers Console to enable [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com).
-2. Select **Create project**, enter a project name, and select **Create**.
-3. Enable Gmail API.
-4. Navigate to **APIs & Services** > [Credentials](https://console.cloud.google.com/apis/credentials).
-5. In the left sidebar, select **OAuth consent screen**.
-6. Complete the app information and create the consent screen.
-7. Under **Publishing status** > **Testing**, select **Publish app**.
-8. In the left sidebar, select **Clients** and create a **Web application** client.
-9. Add `https://my.home-assistant.io/redirect/oauth` to **Authorized redirect URIs** and select **Create**.
-10. Copy the **Client ID** and **Client Secret** before closing the dialog.
+1. 转到 [Google Cloud 控制台](https://console.cloud.google.com/)。
+2. 选择**创建或选择项目**，然后选择**新建项目**，输入项目名称，再选择**创建**。
+3. 项目打开后，请确保它已在顶部的控制台工具栏中被选中。如果没有，请选中它。
+4. 转到 [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) ，然后选择**启用**。
+5. 转到 Google Auth Platform 控制台中的[品牌页面](https://console.cloud.google.com/auth/branding)。
+6. 如果尚未配置 Google Auth Platform，请选择**开始使用**：
+   - 在**应用信息**下，输入应用名称（例如 *Home Assistant*），并在**用户支持电子邮件**处选择您的电子邮件地址。然后选择**下一步**。
+   - 在**受众群体**下，选择**外部**，然后选择**下一步**。
+   - 在**联系信息**下，输入您的电子邮件地址，然后选择**下一步**。
+   - 查阅 Google API Services User Data Policy。如果您同意，请勾选复选框，然后选择**继续**和**创建**。
+7. 在左侧边栏中，选择**品牌**：
+   - 在**应用网域**下，为**应用主页**、**应用隐私权政策链接**和**应用服务条款链接**输入 `https://home-assistant.io`。
+   - 在**已获授权的网域**下，添加 `home-assistant.io`。
+8. 在左侧边栏中，选择**受众群体**：
+   - 在**发布状态**下，选择**发布应用**。
+     > 否则，您的凭据将每 7 天过期一次。
+   - 如果您将应用保持在**测试**状态，请在**测试用户**下选择**添加用户**，添加您的 Google 账号电子邮件地址，然后选择**保存**。
+9. 在左侧边栏中，选择**客户端**：
+   - 选择**创建客户端**。
+   - 对于**应用类型**，请选择**Web 应用**，并为客户端指定一个名称（例如 `Home Assistant Client`）。
+   - 在**已获授权的重定向 URI**下，添加 `https://my.home-assistant.io/redirect/oauth`,，然后选择**创建**。
+     > **注意**：这不是占位符。这是必须使用的 URI。
+10. 在随后弹出的对话框中，记下**客户端 ID** 和**客户端密钥**。关闭对话框后，您将_无法_再次获取它们。
+   - 记下这些字符串后，选择**确定**以关闭。
+   - 恭喜！您现在成为了客户端密钥的守护者。请将它珍藏于您的宝箱之中。在大多数情况下，您的新凭据会在几分钟内生效。不过，Google 表示，在某些情况下，激活可能需要长达五个小时。
 
 </details>
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Google Mail service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-The integration setup then gives you instructions to enter the [Application Credentials](/home-assistant/integrations/application_credentials/) and authorize Home Assistant to connect to Google Mail.
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_mail)
 
 <details>
-<summary>OAuth and device authorization steps</summary>
+<summary>手动配置步骤</summary>
 
-1. Continue through the steps of selecting the account you want to authorize.
-2. You may get a message telling you that the app has not been verified and that you need to acknowledge it to proceed.
-3. Review what Home Assistant is requesting access to, then select **Continue**.
-4. When the page displays **Link account to Home Assistant?**, confirm that **Your instance URL** is correct, then select **Link Account**.
-5. You can close the window and return to Home Assistant, where you should see a **Success!** message.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_mail) 按钮。
+
+- 搜索 **Google Mail** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-## 故障排除
-
-如果您的凭据出现错误，可以在[应用程序凭据](/home-assistant/integrations/application_credentials/)用户界面中删除它们。
-
-### 动作：设置假期
-
-`google_mail.set_vacation` 动作允许您设置假期选项。
+集成设置接下来会指导你输入[应用凭据](/home-assistant/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 连接到 Google Mail。
 
 <details>
-<summary>创建事件动作详情</summary>
+<summary>OAuth 与设备授权步骤</summary>
 
+1. 继续执行选择你想要授权的账户的步骤。
 
-| 数据属性 | 可选 | 描述 | 示例 |
-| ---------------------- | -------- | ----------- | --------|
-| `enabled` | 是 | 关闭此项以结束假期回复。 | True
-| `title` | 否 | 电子邮件的主题。 | Vacation
-| `message` | 是 | 电子邮件正文。 | I am on vacation.
-| `plain_text` | 否 | 选择以纯文本或 HTML 发送消息。 | True
-| `restrict_contacts` | 否 | 限制自动回复仅发送给联系人。 | True
-| `restrict_domain` | 否 | 限制自动回复仅发送给域内。这仅影响 GSuite 账户。 | False
-| `start` | 否 | 假期第一天。 | 11-20-2022
-| `end` | 否 | 假期最后一天。 | 11-26-2022
+2. **注意**：你可能会收到一条消息，告知该应用尚未通过验证，你需要确认该消息才能继续。
 
+3. 现在，你可以看到你授权 Home Assistant 访问的内容的详细信息，底部有两个选项。选择**继续**。
+
+4. 页面此时将显示**是否将账户链接到 Home Assistant？**，请记下**你的实例 URL**。如果不正确，请参阅 [My Home Assistant](/home-assistant/integrations/my)。如果一切看起来正常，请选择**链接账户**。
+
+5. 你可以关闭该窗口，然后返回 Home Assistant，此时你应该会看到来自 Home Assistant 的**成功！**消息。
 
 </details>
 
-添加的 `notify` 服务将以您在同意屏幕上选择的电子邮件地址命名。例如，名为 "example@gmail.com" 的电子邮件地址将显示为 `notify.example_gmail_com`。
+## 发送邮件
 
-### Google Mail 通知动作数据
+此集成添加的 `notify` 动作以你在同意屏幕上选择的电子邮件地址命名。例如，名为 "example@gmail.com" 的电子邮件地址将显示为 `notify.example_gmail_com`。
 
-以下属性可以放置在动作的 `data` 键中以实现扩展功能：
+以下属性可以放置在动作的 `data` 键中，以实现扩展功能：
 
-| 属性              | 可选 | 描述 |
-| ---------------------- | -------- | ----------- |
-| `cc`               |      是 | 抄送收件人列表。
-| `bcc`                   |      是 | 密送收件人列表。
-| `from`                   |      是 | 默认为当前认证用户。通常仅适用于 GSuite 账户，其中用户具有共享邮箱的代理访问权限。
-| `send`                 |      是 | 默认为 true。设置为 false 以创建草稿。在这种情况下不需要收件人。
-| `alias_from`           |      是 | 将显示给收件人的名称，而不是用户电子邮件。如果要使用此选项，必须设置 `from`。 |
+- `cc`: 抄送收件人列表。
+- `bcc`: 密送收件人列表。
+- `from`: 默认为当前已认证的用户。通常仅适用于用户对共享邮箱具有委托访问权限的 Google Workspace 账户。
+- `send`: 默认为 `true`。将其设置为 `false` 可改为创建草稿。在这种情况下不需要收件人。
+- `alias_from`: 显示给收件人的名称，代替你的电子邮件地址。要使用此选项，你还必须设置 `from`。
 
-### 示例
-
-这是发送电子邮件的完整服务调用：
+以下是发送电子邮件的完整动作：
 
 ```yaml
 action: notify.example_gmail_com
@@ -135,8 +141,16 @@ data:
     alias_from: "Example alias"
 ```
 
-### 视频教程
+## 动作列表
 
-此视频教程说明了如何在 Home Assistant 中设置 Gmail，以及如何创建仪表板和自动化来发送电子邮件和切换您的外出通知。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 视频教程
+
+本视频教程讲解了如何在 Home Assistant 中设置 Gmail，以及如何创建仪表盘和自动化来发送邮件并切换外出自动回复通知。
 
 <lite-youtube videoid="IHKliqSFZvM" videotitle="How To send e-mail PERFECTLY using Gmail in Home Assistant - Tutorial" posterquality="maxresdefault"></lite-youtube>
+
+## 故障排除
+
+如果你的凭据出现错误，可以在[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)用户界面中删除它们。

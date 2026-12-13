@@ -1,16 +1,16 @@
 ---
-title: 'New NetDaemon Release: Use C# to automate Home Assistant'
-description: NetDaemon just released a new version of their .Net platform for Home
-  Assistant
+title: NetDaemon 新版本发布：使用 C# 自动化 Home Assistant
+description: NetDaemon 刚刚发布了其面向 Home Assistant 的 .Net 平台新版本 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# New NetDaemon Release: Use C# to automate Home Assistant
+
+# NetDaemon 新版本发布：使用 C# 自动化 Home Assistant
 
 <img src='/home-assistant/images/blog/2021-11-NetDaemon/NetDaemonLogo.png' style='border: 0;box-shadow: none; width: 25%; height: 25%; float: right;'>
 
-对于偏好使用 C# 开发的 Home Assistant 用户来说，这是个好消息：[NetDaemon](https://netdaemon.xyz/) 刚刚发布了其开源平台的新版本，让你可以使用基于 .NET 6 的 C# 10 来为 Home Assistant 编写应用程序或自动化。
+对于喜欢使用 C# 编码的 Home Assistant 用户来说是个好消息：[NetDaemon](https://netdaemon.xyz/) 刚刚发布了其开源平台的新版本，允许您使用面向 .Net 6 的 C# 10 来编写 Home Assistant 的应用或自动化。
 
-本次发布包含了一个名为 [`HassModel`](https://netdaemon.xyz/docs/hass_model/hass_model) 的新 API，让你可以比以往更轻松地在 .NET 中与 Home Assistant 交互。它会根据你自己 Home Assistant 实例中的实体、它们的属性，以及所有可用服务和对应参数，自动生成强类型接口。你还可以直接在 IDE 中借助 Intellisense 发现所有实体和可用服务。
+此版本包含一个名为 [`HassModel`](https://netdaemon.xyz/docs/hass_model/hass_model) 的新 API，它让从 .Net 与 Home Assistant 交互变得前所未有的简单。它会根据您自己的 Home Assistant 实例中的实体、它们的属性以及所有可用的服务及其参数，生成强类型接口。您可以使用 Intellisense 直接在 IDE 中发现所有实体和可用服务。
 
 [查看文档并了解如何开始使用 NetDaemon](https://netdaemon.xyz/)
 
-_这个项目与 Home Assistant 没有关联，但它使用了我们的[开放 API](https://开发者.home-assistant.io/docs/api/websocket)。_
+_该项目与 Home Assistant 无关联，但使用了我们的[开放 API](https://developers.home-assistant.io/docs/api/websocket)。_

@@ -1,47 +1,48 @@
 ---
-title: Home Assistant T 恤到货了！
-description: '<p class=''img'' <img src=''/home-assistant/images/blog/2017-02-shirts/beard.png'' / 留着胡子、带着纹身的酷哥，穿着全新的蓝色 Home Assistant T 恤blue-us。 </p。'
+title: Home Assistant T恤到货啦！
+description: 你们一再要求，我们终于妥协了：Home Assistant T恤来了！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant T 恤到货了！
+
+# Home Assistant T恤到货啦！
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/beard.png' />
-  留着胡子、带着纹身的酷哥，穿着[全新的蓝色 Home Assistant T 恤][blue-us]。
+  留着胡须和纹身的酷家伙穿着[新款蓝色 Home Assistant T恤][blue-us]。
 </p>
 
-现在是什么时间？没错，T 恤时间到了。今天我们推出首批两款 Home Assistant 设计。一款是上图所示的蓝色 T 恤，另一款则是下图所示、适用于黑色和灰色衣服的设计。
+现在是什么时间？没错，是T恤时间。今天我们发布了前两款 Home Assistant 设计。我们有一件如上图所示的蓝色T恤，以及一款适合黑色/灰色T恤的设计，如下图所示。
 
 [访问 Home Assistant 商店](https://home-assistant-store.creator-spring.com/)
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/family.png' />
-  坐在长椅上的四口之家，穿着全新的黑色 Home Assistant T 恤。
+  一家四口坐在长椅上，穿着新款黑色 Home Assistant T恤。
 </p>
 
-我们使用 [Teespring.com][ts] 来负责这些 T 恤的销售、生产和配送。这也是我们拿到这些精彩图库照片的方式。
+我们使用 [Teespring.com][ts] 来管理T恤的所有销售、生产和配送。我们那些精彩的库存照片也是来自那里。
 
-点开后还有更多照片。
+点击后查看更多照片。
 <!--more-->
 
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/pull-finger.png' />
-   穿着全新蓝色 Home Assistant T 恤，独自演绎“拉我手指”笑话的高光时刻。
+  穿着新款蓝色 Home Assistant T恤，独自上演"拉我手指"玩笑的巅峰时刻。
 </p>
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/group.png' />
-   两位男士扛着两位女士，大家都穿着全新的蓝色 Home Assistant T 恤。
+   两名男子背着两名女子和新款蓝色 Home Assistant T恤。
 </p>
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/lollipop.png' />
-   拿着超大棒棒糖的可爱女孩，穿着全新的黑色 Home Assistant T 恤。
+  拿着巨大棒棒糖的可爱女孩，穿着新款黑色 Home Assistant T恤，帅气十足。
 </p>
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/shout.png' />
-   一位表情沮丧的用户，穿着全新的蓝色 Home Assistant T 恤。
+  穿着新款蓝色 Home Assistant T恤的沮丧用户。
 </p>
 <p class='img'>
   <img src='/home-assistant/images/blog/2017-02-shirts/kids.png' />
-   一个正在听音乐的酷小孩和他的小伙伴，两人都穿着全新的蓝色 Home Assistant T 恤。
+  听音乐的酷小孩 + 小跟班。两人都穿着新款蓝色 Home Assistant T恤。
 </p>
 
 [blue-us]: https://home-assistant-store.creator-spring.com/listing/home-assistant-shirt

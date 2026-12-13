@@ -1,51 +1,47 @@
 ---
 title: FrankEver
-description: '此集成由 Motionblinds(/home-assistant/integrations/motionblinds/) 集成支持。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Energy
-  - Event
-  - Light
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Text
-  - Update
-  - Valve
 ha_release: 0.115
 ha_domain: frankever
 ha_integration_type: virtual
 ha_supporting_domain: shelly
 ha_supporting_integration: Shelly
-ha_codeowners:
-  - '@bieniu'
-  - '@thecode'
-  - '@chemelli74'
-  - '@bdraco'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - event
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-  - text
-  - update
-  - valve
-ha_iot_class: Local Push
-ha_zeroconf: true
+description: 使用 Shelly 集成连接并控制您的 FrankEver 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # FrankEver
 
-:::note
-此集成由 [Motionblinds](/home-assistant/integrations/motion_blinds/) 集成支持。
-:::
+Home Assistant 对 FrankEver 设备的支持由
+[Shelly](/home-assistant/integrations/shelly)
+集成提供。
+
+FrankEver 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
+[Shelly](/home-assistant/integrations/shelly)
+集成来使用它们。
+
+## 配置
+
+要将 FrankEver 集成 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly) 按钮。
+
+- 搜索 **FrankEver** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 使用信息
+
+有关如何在 Home Assistant 中使用 FrankEver 的更多文档，请参阅
+[Shelly 集成文档页面](/home-assistant/integrations/shelly)。

@@ -1,0 +1,250 @@
+---
+title: E3/DC
+ha_categories:
+  - energy.solar_batteries
+ha_release: 2026.12
+ha_iot_class: Local Polling
+ha_codeowners:
+  - @AlCalzone
+ha_domain: e3dc
+ha_config_flow: true
+ha_integration_type: device
+ha_platforms:
+  - binary_sensor
+  - diagnostics
+  - sensor
+ha_quality_scale: silver
+ha_zeroconf: true
+ha_category:
+  - Solar & batteries
+description: 有关如何通过 Modbus TCP 将 E3/DC 家庭电站与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+---
+
+# E3/DC
+
+**E3/DC** 集成 通过 Modbus TCP 将 Home Assistant 连接到 HagerEnergy 的 E3/DC 家庭电站。它会读取太阳能、电池、家庭、电网和壁挂式充电桩之间的功率流。
+
+## 使用场景
+
+- 查看电能流向。太阳能发电、电池充电和放电、家庭用电以及电网取电和馈电都是实时传感器。
+- 利用多余太阳能运行电器。当太阳能功率超过家庭用电量时，启动大功率负载。
+- 了解家庭何时使用备用电源。应急电源传感器显示电站何时在电网故障期间为家庭供电。
+- 注意备用电源何时未就绪。**应急电源就绪**二进制传感器显示电站能否切换到应急电源。切换后能为家庭供电多久取决于电池的荷电状态，这由**电池**传感器显示。
+
+## 支持的设备
+
+该集成支持 Modbus 接口使用 E3/DC 协议（"Simple Mode"）的 E3/DC 家庭电站，例如 S10 E、S10 E PRO、S10 X、S20 X PRO 和 E3/DC one，以及运行 Q10 和 P10 固件系列的系统。
+
+较新的固件版本会增加寄存器：版本 2025_06 引入的故障安全超时，版本 2025_43 引入的逆变器模式，以及版本 2026_04 引入的电池限制和储能电量。SG Ready 状态随 32 位功率表数值提供。集成会在设置期间检查你的固件提供其中哪些寄存器，并只添加匹配的实体。固件更新后，请重新加载集成。
+
+## 不支持的设备
+
+不支持 Modbus 接口的 SunSpec 协议模式。仅能通过 RSCP 协议访问的 E3/DC 系统也不受支持。
+
+## 先决条件
+
+1. 在电站上，转到 **主菜单** > **智能功能** > **智能家居** > **Modbus**。
+2. 开启 **Modbus**，并将 **协议** 设置为 **E3DC**。
+3. 记下端口。默认值为 `502`。
+
+电站只应答来自其自身子网内设备的 Modbus 请求。
+
+## 配置
+
+要将 E3/DC device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=e3dc)
+
+E3/DC 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 **已发现**。然后您就可以立即进行设置。
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=e3dc) 按钮。
+
+- 搜索 **E3/DC** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`主机`**：电站的主机名或 IP 地址。
+- **`端口`**：在电站的智能家居菜单中设置的 Modbus TCP 端口。默认值为 `502`。
+
+发现的电站会在默认端口 `502` 上设置。如果你设置了其他端口，请手动添加集成。
+
+:::note
+Home Assistant 可以在多个集成之间共享 Modbus 连接。如果另一个集成已经与同一电站通信，则会共享该连接，而不是再打开第二个连接。
+:::
+
+## 重新配置
+
+如果电站获得新的 IP 地址，或你更改了它的 Modbus 端口，你可以在不移除集成的情况下更新条目：
+
+1. 转到 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)，然后选择 **E3/DC** 集成。
+2. 在电站条目旁边，选择三点菜单 [mdi:dots-vertical]，然后选择 **重新配置**。
+3. 更新 **主机** 和 **端口**，然后选择 **提交**。
+
+集成会再次读取序列号，并且仅当这些设置指向同一电站时才接受新设置。
+
+当 Home Assistant 在新的 IP 地址发现该电站时，它会自行更新主机。
+
+## 支持的功能
+
+### 传感器
+
+电站设备具有以下传感器：
+
+- **光伏功率**、**电池功率**、**家庭用电功率**和**电网功率**，单位为瓦特。电池功率在放电时为正，在充电时为负。电网功率在从电网取电时为正，在向电网馈电时为负。
+- **电池**：电池的荷电状态。
+- **自给自足率**和**自用电率**，单位为百分比。
+
+这些传感器取决于已安装的硬件：
+
+- **壁挂式充电桩功率**和**壁挂式充电桩太阳能功率**，单位为瓦特，前提是配置了壁挂式充电桩。
+- **附加馈线功率**，单位为瓦特，前提是功率表测量附加馈线，例如第二个光伏逆变器。
+- **应急电源**，前提是电站支持应急电源。它显示应急电源是活动、非活动还是不可用。在 S10 E 和 S10 E PRO 上，**电机开关关闭**表示应急电源电机开关未处于开启位置。
+
+集成在启动时会检查壁挂式充电桩和功率表。添加壁挂式充电桩或功率表后，请重新加载集成。
+
+这些传感器取决于固件：
+
+- **储能电量**、**电池容量**、**最大充电功率**和**最大放电功率**，前提是电站报告其电池容量。最大放电功率为负值。除储能电量外，其余都是诊断传感器。
+- **逆变器模式**，一个诊断传感器。它显示正常运行，或空闲、离网节能模式。
+- **有功功率故障安全超时**和**无功功率故障安全超时**，默认禁用的诊断传感器。它们显示有功功率或无功功率设定值保持多长时间。超时为 0 会关闭故障安全功能。
+- **SG Ready 状态**，默认禁用的诊断传感器。它显示 SG Ready 运行状态：**阻断**、**正常运行**、**建议开启**或**强制开启**。任何其他值都显示为未知。
+
+### 二进制传感器
+
+电站设备具有以下二进制传感器：
+
+- **充电已锁定**和**放电已锁定**：能量管理系统已阻止电池工作。
+- **应急电源就绪**：电池充电后即可使用应急电源。
+- **充电受预测限制**：天气预报会根据预期日照限制充电容量。这显示当前是否正在发生这种情况，并不表示预测设置是否已开启。
+- **馈入受限**：由于达到最大馈入量，输出受到限制。
+- **充电锁定时间段**和**放电锁定时间段**：来自 **Smart Charge** 的锁定时间处于活动状态。默认禁用。
+
+## 数据更新
+
+集成每 5 秒轮询一次电站。
+
+## 示例
+
+### 能源仪表盘
+
+电站报告功率，但不报告电能总量。**能源**仪表盘可以根据功率传感器创建电能传感器。这些传感器在你创建它们时开始计数。
+
+**光伏功率**从不为负，因此仪表盘可以直接使用它：
+
+1. 转到 [![Open **Settings** > **Dashboards** > **Energy** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)。
+2. 在 **太阳能电池板** 下，选择 **添加太阳能发电**。
+3. 选择 **光伏功率** 作为功率传感器，然后选择 **保存**。
+4. 选择 **创建** 以创建电能传感器。
+
+**电网功率**和**电池功率**会随功率流向改变符号。仪表盘需要每个方向一个功率传感器，因此请先将它们各自拆分为两个：
+
+1. 转到 [![Open **Settings** > **Devices & services** > **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)，然后选择 **创建辅助元素** > **模板** > **传感器**。
+2. 为下面的每个模板创建一个传感器。将单位设置为 **W**，设备类别设置为 **功率**，状态类别设置为 **测量**。将实体 ID 替换为你的电站的实体 ID。
+   - 电网取电：`{{ max(states('sensor.e3_dc_s10_x_grid_power') | float(0), 0) }}`
+   - 电网馈电：`{{ max(-(states('sensor.e3_dc_s10_x_grid_power') | float(0)), 0) }}`
+   - 电池充电：`{{ max(-(states('sensor.e3_dc_s10_x_battery_power') | float(0)), 0) }}`
+   - 电池放电：`{{ max(states('sensor.e3_dc_s10_x_battery_power') | float(0), 0) }}`
+3. 在每个表单中，在 **附加选项** 下，将电网传感器的 **可用性** 设置为 `{{ has_value('sensor.e3_dc_s10_x_grid_power') }}`，或将电池传感器的 **可用性** 设置为 `{{ has_value('sensor.e3_dc_s10_x_battery_power') }}`。这样，当电站无法访问时，这些传感器将不可用。否则，电能传感器会将那段时间计为 0 W。
+4. 转到 [![Open **Settings** > **Dashboards** > **Energy** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)。
+5. 在 **电网** 下，选择 **添加电网连接**。将 **功率测量类型** 设置为 **两个传感器**，选择电网取电和馈电传感器，然后选择 **保存**。然后选择 **创建** 以创建电能传感器。
+6. 在 **家庭电池储能** 下，选择 **添加电池系统**。在 **你的电池测量什么？** 下，选择 **仅总输入和输出**。将 **功率测量类型** 设置为 **两个传感器**，选择电池放电和充电传感器，然后选择 **保存**。然后选择 **创建** 以创建电能传感器。
+
+## 已知限制
+
+- 该集成只从电站读取数据。它无法更改电站的设置，也无法控制电池。
+- 电站不报告电能计数器。要跟踪电能，例如在能源仪表盘中，请基于功率传感器创建一个 [Integral](/home-assistant/integrations/integration/) 辅助元素。
+- **壁挂式充电桩功率**和**壁挂式充电桩太阳能功率**是所有壁挂式充电桩的总和。电站不报告每个壁挂式充电桩的功率。
+- 电站只报告 E3/DC 自家的壁挂式充电桩。其他制造商的壁挂式充电桩不会显示。
+- 某些固件（例如 E3/DC One 上的 H20_2026_44）报告的电池容量为 0。此时集成不会创建 **储能电量**、**电池容量**、**最大充电功率**或**最大放电功率**传感器。
+
+## 故障排查
+
+<details>
+<summary>设置提示该设备不是 E3/DC 储能电站</summary>
+
+### 症状："设备已应答，但它不是处于 E3/DC 协议模式的 E3/DC 电站"
+
+添加集成时，表单会显示此错误。已设置的集成会停止，并显示"设备不是处于 E3/DC 协议模式的 E3/DC 电站"。
+
+#### 描述
+
+集成会检查寄存器 40001 中的 E3/DC 标识符。只有当电站的 Modbus 接口使用 E3/DC 协议时，电站才会报告该标识符。
+
+#### 解决方法
+
+1. 在电站上，转到 **主菜单** > **智能功能** > **智能家居** > **Modbus**。
+2. 将 **协议** 设置为 **E3DC**，而不是 **SUN_SPEC**。
+3. 再次添加集成，或重新加载它。
+
+</details>
+
+<details>
+<summary>设置时连接失败</summary>
+
+### 症状："连接失败"
+
+添加集成时，表单会显示此错误。已设置的集成会持续重试，并且其传感器不可用。
+
+#### 描述
+
+Home Assistant 在输入的主机和端口上未收到电站的应答。
+
+#### 解决方法
+
+1. 检查电站的**智能家居**菜单中是否已开启 Modbus，以及端口是否匹配。
+2. 检查 Home Assistant 是否与电站处于同一子网。电站只应答来自其自身子网内设备的 Modbus 请求。
+3. 检查主机是否为电站当前的 IP 地址。如果已更改，请用新地址[重新配置](#reconfiguration)该条目。为防止地址再次变化，请在路由器中为电站分配固定 IP 地址。
+
+</details>
+
+<details>
+<summary>设置提示序列号不同</summary>
+
+### 症状："此地址上的设备序列号为 …，而不是 …"
+
+之前正常工作的集成会因该错误而停止。
+
+#### 描述
+
+Home Assistant 通过添加集成时读取的序列号来识别你的电站。现在，此条目的主机和端口上有另一台电站应答。例如，你的路由器将该 IP 地址分配给了另一台 E3/DC 电站。
+
+#### 解决方法
+
+1. 如果此条目的电站已移至新的 IP 地址，请用该地址[重新配置](#reconfiguration)该条目。在路由器中设置固定 IP 地址可防止它再次移动。
+2. 如果要改用现在应答的电站，请将其添加为新条目，并删除此条目。
+
+</details>
+
+## 移除集成
+
+此集成遵循标准集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
+
+移除集成后，如果没有其他用途，请在电站的**智能家居**菜单中关闭 Modbus。

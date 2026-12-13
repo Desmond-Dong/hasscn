@@ -1,75 +1,211 @@
 ---
 title: TechnoVE
-description: 'The TechnoVE integration provides connectivity with TechnoVE Smart Charging Station through the station local API. 本页属于 Home Assistant 中文文档。'
-ha_category:
-  - Car
 ha_release: 2024.2
-ha_iot_class: Local Polling
 ha_domain: technove
+related:
+  - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
+  - title: 调试日志和诊断
+ha_integration_type: device
+ha_category:
+  - EV charging
+ha_iot_class: Local Polling
+ha_quality_scale: platinum
 ha_config_flow: true
-ha_zeroconf: true
 ha_codeowners:
-  - '@Moustachauve'
+  - @Moustachauve
 ha_platforms:
   - binary_sensor
   - diagnostics
   - number
   - sensor
   - switch
-ha_integration_type: device
+description: 将 TechnoVE 智能电动汽车充电桩与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # TechnoVE
 
-The **TechnoVE** integration provides connectivity with TechnoVE Smart Charging Station through the station local API.
+**TechnoVE** 集成 集成让您可以通过充电桩的本地 API，直接在 Home Assistant 中监控和控制您的 [TechnoVE](https://technove.ca/) 智能电动汽车充电桩。无需云账户或互联网连接，所有通信均在您的本地网络中进行。
 
+使用场景：如果您家中有一台 TechnoVE 充电桩，您可以根据电价、太阳能电池板产量或一天中的时间段来自动化电动汽车充电。例如，您可以在夜间电价较低时自动开始充电，或者在家中的用电量过高时暂停充电。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 支持的设备
 
-## Binary sensors
+该集成支持 TechnoVE 品牌发布的所有支持 Wi-Fi 的电动汽车充电桩。
 
-The integration adds the following binary sensors:
+## 前提条件
 
-- Battery protected - On / Off
-- Charging - Charging / Not charging
-- Conflict with power sharing mode - On / Off
-- Power sharing mode - On / Off
-- Static IP - Connected / Not Connected
-- Update - Up-to-date / Update available
+在设置此集成之前，请确保：
 
-## Number
+1. 您的 TechnoVE 充电桩已通电并连接到本地网络（Wi-Fi）。
+2. 您的 Home Assistant 实例可以通过网络访问该充电桩。
+3. 虽然 Home Assistant 通常会在您的网络上自动发现充电桩，但如果您需要手动添加，请确保您知道 TechnoVE 充电桩的 IP 地址或主机名。您可以在路由器的已连接设备列表中找到这些信息。
 
-The integration adds the following number entity:
+## 配置
 
-| Name        | Description                                                                                                                                                             |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| max current | Determines the maximum current limit that the charging station can provide to the vehicle. Note: this value can only be set when the power-sharing mode is not enabled. |
+要将 TechnoVE device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Sensors
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=technove)
 
-The integration adds the following sensors:
+<details>
+<summary>手动配置步骤</summary>
 
-- Input voltage
-- Output voltage
-- Max station current
-- Current
-- Total energy usage
-- Last session energy usage
-- Wi-Fi signal strength
-- Wi-Fi network name
-- Status, one of the following values:
-  - Unplugged
-  - Plugged, waiting
-  - Plugged, charging
-  - Out of activation period
-  - High tariff period
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## Switch
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-The integration adds the following switch:
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=technove) 按钮。
 
-| Name             | Description                                                                                                                                                                                                                                              |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auto-charge mode | When enabled, vehicles will start charging automatically when plugged in. When turned off, charging will need to be manually started each time a vehicle is plugged in. Note: Disabling auto-charge mode does not interrupt an ongoing charging session. |
-| Charging enabled | When enabled, vehicles will be able to charge. Disable it to stop a vehicle from charging. Note: This switch can only be used when auto-charge mode is disabled.                                                                                         |
+- 搜索 **TechnoVE** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Host`**：您的 TechnoVE 充电桩的 IP 地址或主机名。如果未自动发现，您可以在路由器的已连接设备列表中找到它。
+
+## 支持的功能
+
+**TechnoVE** 集成提供以下实体。
+
+### 二进制传感器
+
+- **电池保护**
+  - **描述**：指示充电桩上的电池保护模式是否处于激活状态。
+
+- **与功率共享模式冲突**
+  - **描述**：指示功率共享模式中存在配置冲突。这通常意味着已连接充电桩之间的功率共享设置不一致。
+
+- **功率共享模式**
+  - **描述**：指示充电桩是否在功率共享模式下运行，即多个充电桩协调共享可用的电力容量。
+
+- **静态 IP**
+  - **描述**：指示充电桩是否配置了静态 IP 地址。
+  - **默认启用**：否
+
+- **有可用更新**
+  - **描述**：指示充电桩是否有可用的固件更新。
+
+### 数字（number）
+
+- **最大电流**
+  - **描述**：设置充电桩允许向车辆输送的最大电流。当充电桩处于功率共享模式时，此值无法更改。
+
+### 传感器
+
+- **状态**
+  - **描述**：充电桩当前的充电状态。
+  - **可能的值**：
+    - <abbr title="Electric Vehicle Supply Equipment">EVSE</abbr> 故障
+    - 接地故障
+    - 高电价时段
+    - 超出激活时段
+    - 导引信号故障
+    - 已插枪（等待中）
+    - 已插枪（充电中）
+    - 未插枪
+    - 需要通风
+
+- **电流**
+  - **描述**：当前输送给车辆的电流。
+
+- **输入电压**
+  - **描述**：在充电桩输入端测得的电压。
+
+- **输出电压**
+  - **描述**：在充电桩输出端（输送给车辆）测得的电压。
+
+- **充电桩最大电流**
+  - **描述**：充电桩硬件的最大电流额定值。
+
+- **总用电量**
+  - **描述**：充电桩自安装以来消耗的总电能。
+
+- **上次会话用电量**
+  - **描述**：最近一次（或当前）充电会话期间消耗的电能。
+
+- **信号强度**
+  - **描述**：充电桩的 Wi-Fi 信号强度（RSSI）。
+  - **默认启用**：否
+
+- **Wi-Fi 网络名称**
+  - **描述**：充电桩所连接的 Wi-Fi 网络的名称（SSID）。
+  - **默认启用**：否
+
+### 开关
+
+- **自动充电**
+  - **描述**：启用后，车辆一插上充电枪就会自动开始充电。关闭后，您需要手动开始每次充电会话。禁用自动充电不会中断正在进行的充电会话。
+
+- **启用充电**
+  - **描述**：控制充电桩是否允许为已连接的车辆充电。您可以禁用它以暂停或停止充电会话。此开关仅在自动充电模式禁用时才能使用。
+
+## 数据更新
+
+**TechnoVE** 集成通过本地网络每 5 秒轮询一次充电桩的数据。这种频繁的轮询间隔可确保状态变化（例如插入或拔出车辆）能及时反映在 Home Assistant 中。
+
+## 示例
+
+### 充电完成时通知
+
+当您的电动汽车在 TechnoVE 充电桩上完成充电时，发送通知或执行自定义动作：
+
+## 已知限制
+
+- 该集成仅通过本地网络与充电桩通信。如果充电桩与 Home Assistant 位于不同的网段或 VLAN，您可能需要配置网络之间的路由。
+- 当充电桩处于功率共享模式时，无法更改最大电流设置。您需要先禁用功率共享。
+- 仅在自动充电模式禁用时才能手动开始或停止充电。
+- 该集成不支持固件更新。固件更新必须通过 TechnoVE 应用程序进行。
+
+## 故障排除
+
+### 设置期间无法连接到充电桩
+
+如果您在尝试添加集成时看到“无法连接”错误：
+
+1. 确保您的 TechnoVE 充电桩已通电且状态指示灯正常工作。
+2. 确认充电桩已连接到您的 Wi-Fi 网络。检查路由器的已连接设备列表以确认它已出现。
+3. 确保您输入的 IP 地址或主机名正确。
+4. 尝试从同一网络中的计算机 ping 充电桩，以验证网络连通性。
+5. 如果充电桩与 Home Assistant 位于不同的 VLAN 或网段，请确保网络之间已配置路由。
+
+### 充电桩间歇性不可用
+
+如果充电桩不断变为不可用又恢复：
+
+1. 检查**信号强度**传感器（如果可用）。此实体可能[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因此您可能需要先启用它。如果您看不到它，请检查您的路由器、接入点或制造商工具，以验证充电桩的 Wi-Fi 信号质量。信号弱可能导致间歇性连接问题。
+2. 考虑将充电桩移近 Wi-Fi 接入点，或添加 Wi-Fi 扩展器。
+3. 确保您的网络没有阻止 Home Assistant 与充电桩之间的本地流量。
+
+### 无法更改最大电流
+
+如果您在尝试更改最大电流时收到错误：
+
+- 确保充电桩未处于功率共享模式。功率共享处于激活状态时，无法更改最大电流。
+
+### 无法启用或禁用充电
+
+如果您在尝试切换充电状态时收到错误：
+
+- 确保自动充电模式已禁用。启用充电开关仅在自动充电模式关闭时有效。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

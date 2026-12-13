@@ -1,31 +1,19 @@
 ---
 title: Group
-description: 'Group 集成可让你将多个实体组合成一个实体。组内成员实体可以作为一个整体进行控制和监控。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Binary sensor
-  - Button
-  - Cover
-  - Event
-  - Fan
-  - Helper
-  - Light
-  - Lock
-  - Media player
-  - Notifications
-  - Organization
-  - Sensor
-  - Switch
-  - Valve
 ha_release: pre 0.7
-ha_iot_class: Calculated
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: group
+ha_integration_type: helper
+ha_category:
+  - Calculate a value
+ha_iot_class: calculated
+ha_quality_scale: internal
 ha_config_flow: true
+ha_codeowners:
+  - @home-assistant/core
 ha_platforms:
   - binary_sensor
   - button
+  - calendar
   - cover
   - event
   - fan
@@ -36,159 +24,196 @@ ha_platforms:
   - sensor
   - switch
   - valve
-ha_integration_type: helper
+description: 有关如何在 Home Assistant 中设置组的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Group
 
-**Group** 集成可让你将多个实体组合成一个实体。组内成员实体可以作为一个整体进行控制和监控。
+**组** 集成 允许您将多个实体合并为一个实体。作为组成员的实体可以作为整体进行控制和监控。
 
-例如，当你想在 Home Assistant 中把一个灯具里的多个灯泡作为单个灯来控制时，这会非常有用。你还可以选择隐藏组内的单个成员实体。
+例如，当您希望将灯具中的多个灯泡作为 Home Assistant 中的单个灯进行控制时，这会很有用。您还可以选择在组中隐藏各个成员实体。
 
 以下实体可以分组：
 
-- [binary sensor (binary sensors)](/home-assistant/integrations/binary_sensor/)
-- [button (buttons)](/home-assistant/integrations/button/)
-- [cover (covers)](/home-assistant/integrations/cover/)
-- [event (events)](/home-assistant/integrations/event/)
-- [fan (fans)](/home-assistant/integrations/fan/)
-- [input_number (input_numbers)](/home-assistant/integrations/input_number/)
-- [light (lights)](/home-assistant/integrations/light/)
-- [lock (locks)](/home-assistant/integrations/lock/)
-- [media player (media players)](/home-assistant/integrations/media_player/)
-- [notify (notifications)](/home-assistant/integrations/notify/)
-- [number (numbers)](/home-assistant/integrations/number/)
-- [sensor (sensors)](/home-assistant/integrations/sensor/)
-- [switch (switches)](/home-assistant/integrations/switch/)
-- [valve (valves)](/home-assistant/integrations/valve/)
+- [二进制传感器（binary sensors）](/home-assistant/integrations/binary_sensor/)
+- [按钮（buttons）](/home-assistant/integrations/button/)
+- [日历（calendars）](/home-assistant/integrations/calendar/)
+- [覆盖物（covers）](/home-assistant/integrations/cover/)
+- [事件（events）](/home-assistant/integrations/event/)
+- [风扇（fans）](/home-assistant/integrations/fan/)
+- [输入数字（input_numbers）](/home-assistant/integrations/input_number/)
+- [灯（lights）](/home-assistant/integrations/light/)
+- [锁（locks）](/home-assistant/integrations/lock/)
+- [媒体播放器（media players）](/home-assistant/integrations/media_player/)
+- [通知（notifications）](/home-assistant/integrations/notify/)
+- [数字（numbers）](/home-assistant/integrations/number/)
+- [传感器（sensors）](/home-assistant/integrations/sensor/)
+- [开关（switches）](/home-assistant/integrations/switch/)
+- [阀门（valves）](/home-assistant/integrations/valve/)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Group helper 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=group)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在屏幕顶部，选择标签页：[![Open **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)。
+- 在右下角，选择
+  [![Open Create helper in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=group) 按钮。
+
+- 搜索 **Group** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::note
 通知实体只能通过 UI 进行分组。
-旧版通知操作只能通过 YAML 配置进行分组。
-
+旧版通知动作只能通过 YAML 配置进行分组。
 :::
+
 ## 组行为
 
-### 二进制传感器、灯光和开关组
+### 二进制传感器、灯和开关组
 
-简而言之，只要组内任意成员实体为 `on`，该组也会显示为 `on`。以下是组行为的完整说明：
+简而言之，当任一组成员实体为 `on` 时，组也将为 `on`。组行为的完整概述：
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，如果所有组成员都为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，如果所有组成员均为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
 - 否则，如果至少有一个组成员为 `on`，则组状态为 `on`。
 - 否则，组状态为 `off`。
 
-二进制传感器、灯光和开关组允许你设置“所有实体”选项。启用后，组行为会反转，只有当组内所有成员都为 `on` 时，组状态才会变为 `on`。启用“所有实体”后的完整行为如下：
+二进制传感器、灯和开关组允许您设置“所有实体”选项。启用后，组行为会反转，组的所有成员都必须为 `on`，组才会也变为 `on`。启用“所有实体”选项时组行为的完整概述：
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
 - 否则，如果至少有一个组成员为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
 - 否则，如果至少有一个组成员为 `off`，则组状态为 `off`。
 - 否则，组状态为 `on`。
 
 :::note
-对于使用 HS 色彩模式的灯光组：当一个灯光组包含两个或更多灯，并且它们的颜色在色环上均匀分布时（例如两个灯相差 180°，三个灯相差 120°），灯光组的平均颜色*可能*会变成 0°（红色）或 180°（浅蓝色）。这是因为色相值在色环上首尾相接，对相对色相求平均时，数学结果可能会得到意料之外的颜色。为避免这种情况，建议为灯具使用 RGB 色彩模式，或避免将颜色正好相对的灯分到同一组中。
-
+对于使用 HS 颜色模式的灯组：当灯组包含两个或更多颜色均匀间隔的灯时（两个灯相隔 180°，三个灯相隔 120°，依此类推），灯组的平均颜色*可能*会默认为 0°（红色）或 180°（浅蓝色）。这是因为在色轮上对相反色相取平均，由于色相值的环绕方式，在数学上可能会导致意外的颜色。为避免此问题，请考虑为您的灯使用 RGB 颜色模式，或避免将颜色完全相反的灯分到一组。
 :::
+
 ### 按钮组
 
-组状态为该按钮组中最后一次被按下的时间。
+组状态是分组按钮上次被按下的时间。
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，组状态为该组按钮最后一次被按下的时间。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，组状态是分组按钮上次被按下的时间。
 
-### 盖板和阀门组
-简而言之，只要组内任意成员实体为 `open`，该组也会显示为 `open`。以下是盖板组和阀门组的完整行为说明：
+### 日历组
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，如果所有组成员都为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
+日历组会一起显示其所有成员日历的事件。
+
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，如果至少有一个组成员有正在进行的事件，则组状态为 `on`。
+- 否则，组状态为 `off`。
+- 组属性显示所有组成员中的当前事件或下一个即将发生的事件。
+- 无法通过日历组创建、编辑或删除事件。请在成员日历中进行这些更改。
+
+### 覆盖物和阀门组
+简而言之，当任一组成员实体为 `open` 时，组也将为 `open`。覆盖物和阀门组行为的完整概述：
+
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，如果所有组成员均为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
 - 否则，如果至少有一个组成员为 `opening`，则组状态为 `opening`。
 - 否则，如果至少有一个组成员为 `closing`，则组状态为 `closing`。
 - 否则，如果至少有一个组成员为 `open`，则组状态为 `open`。
 - 否则，组状态为 `closed`。
 
+覆盖物组提供其至少一个成员提供的每一种速度。
+当您使用 **打开覆盖物**、**关闭覆盖物** 或 **设置覆盖物位置** 动作并指定速度时，提供该速度的成员会以该速度移动。
+所有其他成员会以其自身的默认速度移动，并且该动作不会失败。
+速度名称特定于每个集成，因此对类似速度使用不同名称的成员也会以其默认速度移动。
+
 ### 事件组
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，组状态为任意组成员最近一次接收到的事件。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，组状态是从任一组成员收到的最后一个事件。
 
 ### 风扇组
-简而言之，只要组内任意成员实体为 `on`，该组也会显示为 `on`。以下是风扇组的完整行为说明：
+简而言之，当任一组成员实体为 `on` 时，组也将为 `on`。风扇组行为的完整概述：
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，如果所有组成员都为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，如果所有组成员均为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
 - 否则，如果至少有一个组成员为 `on`，则组状态为 `on`。
 - 否则，组状态为 `off`。
 
 ### 锁组
-简而言之，只要组内任意成员实体为 `unlocked`，该组也会显示为 `unlocked`。以下是锁组的完整行为说明：
+简而言之，当任一组成员实体为 `unlocked` 时，组也将为 `unlocked`。锁组行为的完整概述：
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，如果所有组成员都为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，如果所有组成员均为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
 - 否则，如果至少有一个组成员为 `jammed`，则组状态为 `jammed`。
 - 否则，如果至少有一个组成员为 `opening`，则组状态为 `opening`。
 - 否则，如果至少有一个组成员为 `locking`，则组状态为 `locking`。
 - 否则，如果至少有一个组成员为 `open`，则组状态为 `open`。
 - 否则，如果至少有一个组成员为 `unlocking`，则组状态为 `unlocking`。
-- 否则，如果所有组成员都为 `locked`，则组状态为 `locked`。
+- 否则，如果所有组成员均为 `locked`，则组状态为 `locked`。
 - 否则，组状态为 `unlocked`。
 
 ### 通知实体组
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，组状态为最近一次发送到该组的通知。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，组状态是发送到该组的最后一条通知。
 
 ### 媒体播放器组
 
-- 如果所有组成员都为 `unavailable`，则组状态为 `unavailable`。
-- 否则，如果所有组成员都为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
-- 否则，如果所有组成员都为 `buffering`，则组状态为 `buffering`。
-- 否则，如果所有组成员都为 `idle`，则组状态为 `idle`。
-- 否则，如果所有组成员都为 `paused`，则组状态为 `paused`。
-- 否则，如果所有组成员都为 `playing`，则组状态为 `playing`。
+- 如果所有组成员均为 `unavailable`，则组状态为 `unavailable`。
+- 否则，如果所有组成员均为 `unknown` 或 `unavailable`，则组状态为 `unknown`。
+- 否则，如果所有组成员均为 `buffering`，则组状态为 `buffering`。
+- 否则，如果所有组成员均为 `idle`，则组状态为 `idle`。
+- 否则，如果所有组成员均为 `paused`，则组状态为 `paused`。
+- 否则，如果所有组成员均为 `playing`，则组状态为 `playing`。
 - 否则，如果至少有一个组成员不为 `off`、`unavailable` 或 `unknown`，则组状态为 `on`。
 - 否则，组状态为 `off`。
 
-### 传感器、数字和 input_number 组
+### 传感器、数字和输入数字组
 
-- 组状态会根据所选的 `type` 对收集到的状态进行组合或计算，可用于求最小值、最大值、最新值（last）、首个可用值、平均值、中位数、范围、乘积、标准差或总和。
-- 成员可以是任意状态为数值的 `sensor`、`number` 或 `input_number`。
-- 如果所有组成员都为 `unavailable` 或缺失，则组状态为 `unavailable`
-- 配置变量 `ignore_non_numeric` 用于控制当组状态不为 `unavailable` 时的行为：
-   - 设为 `false`（默认值）时，组状态按以下方式计算：
-      - 如果所有成员都存在于状态机中且状态为数值：按 `type` 进行计算
-      - 否则：设为 `unknown`
-   - 设为 `true` 时，组状态按以下方式计算：
-      - 如果至少有一个成员的状态为数值：按 `type` 进行计算
-      - 否则：设为 `unknown`
-- `ignore_non_numeric` 可与 `first_available` 类型结合使用，以始终获取组中第一个可用的数值状态。
+- 组状态根据所选的 `type` 进行合并/计算，以确定所收集状态的最小值、最大值、最新值（最后一个）、首个可用值、平均值、中位数、范围、乘积、标准差或总和。
+- 成员可以是任何具有数值状态的 `sensor`、`number` 或 `input_number`。
+- 如果所有组成员均为 `unavailable` 或缺失，则组状态为 `unavailable`
+- 配置变量 `ignore_non_numeric` 控制组在组不为 `unavailable` 时的行为：
+   - 当设置为 `false`（默认值）时，组状态按如下方式计算：
+      - 如果所有成员都在状态机中并具有数值状态：根据 `type` 计算
+      - 否则：设置为 `unknown`
+   - 当设置为 `true` 时，组状态按如下方式计算：
+      - 如果至少有一个成员具有数值状态：根据 `type` 计算
+      - 否则：设置为 `unknown`
+- 变量 `ignore_non_numeric` 可以与类型 `first_available` 结合使用，以始终从组中获取首个可用的数值状态。
+- 类型 `stdev` 计算样本标准差，这需要至少两个数值状态。如果少于两个，则不为 `unavailable` 的组将具有状态 `unknown`，无论 `ignore_non_numeric` 设置为何。
 
 ## 管理组
 
-要编辑组，请前往 **[设置 > 设备与服务 > 助手](https://my.home-assistant.io/redirect/helpers/)**。在列表中找到并选择该组。
+要编辑组，请转到 **[![Open **Settings** > **Devices & services** > **Helpers** in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)**。在列表中找到并选择该组。
 
-![Group members](/home-assistant/images/integrations/group/Group_settings.png)
+![组成员](/home-assistant/images/integrations/group/Group_settings.png)
 
 ### 组选项
 
-要在现有组中添加或移除实体，请选择 `Group options`。所有现有实体都会列在 `members` 区域中，你可以在那里增删实体。
+要向现有组添加或移除实体，请点击 `Group options`，所有现有实体都列在 `members` 部分中，您可以在其中添加和移除实体。
 
-![Group members](/home-assistant/images/integrations/group/Group_members.png)
+![组成员](/home-assistant/images/integrations/group/Group_members.png)
+
+要隐藏组的成员，以便只显示组，请打开 **隐藏成员**。保存时，Home Assistant 会隐藏成员实体；关闭该选项时，会再次显示它们。有关隐藏的作用，请参阅 [隐藏实体](/home-assistant/docs/configuration/customizing-entities/#hidden-entities)。
 
 ### 组属性
 
 以下是组可用的属性。
 
-| 属性 | 数据 |
-| --- | --- |
-| `entity_id` | 组内所有 `entity_id` 的列表。 |
+| 属性                            | 数据                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `entity_id`                          | 组中所有 `entity_id` 的列表。                                                                                     |
 
 ## YAML 配置
 
-此外，此集成也可以通过 YAML 手动配置。下面是使用 `configuration.yaml` 文件配置组的示例。
+或者，也可以通过 YAML 手动配置和设置此集成。以下是使用 `configuration.yaml` 文件时如何配置组的示例。
 
 二进制传感器组的 YAML 配置示例：
 
@@ -210,19 +235,31 @@ binary_sensor:
 button:
   - platform: group
     name: "Restart all ESPHome devices"
-    device_class: opening
     entities:
       - button.device_1_restart
       - button.device_2_restart
 ```
 
-盖板组的 YAML 配置示例：
+日历组的 YAML 配置示例：
+
+```yaml
+# Example configuration.yaml entry
+calendar:
+  - platform: group
+    name: "Family"
+    entities:
+      - calendar.work
+      - calendar.school
+```
+
+覆盖物组的 YAML 配置示例：
 
 ```yaml
 # Example configuration.yaml entry
 cover:
   - platform: group
     name: "Window Covers"
+    device_class: window
     entities:
       - cover.hall_window
       - cover.living_room_window
@@ -255,7 +292,7 @@ fan:
       - fan.lanai_east
 ```
 
-灯光组的 YAML 配置示例：
+灯组的 YAML 配置示例：
 
 ```yaml
 # Example configuration.yaml entry
@@ -329,50 +366,50 @@ valve:
 
 ```yaml
 entities:
-  description: A list of entities to be included in the group.
+  description: 要包含在组中的实体列表。
   required: true
   type: [string, list]
 name:
-  description: The name of the group.
+  description: 组的名称。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies this group. If two groups have the same unique ID, Home Assistant will raise an error. Giving the group a unique ID allows the group name, icon and area to be customized via the UI.
+  description: 唯一标识此组的 ID。如果两个组具有相同的唯一 ID，Home Assistant 将引发错误。为组提供唯一 ID 后，可以通过 UI 自定义组名称、图标和区域。
   required: false
   type: string
 all:
-  description: Only available for `binary_sensor`, `light` and `switch` groups. Set this to `true` if the group state should only turn *on* if **all** grouped entities are *on*.
+  description: 仅适用于 `binary_sensor`、`light` 和 `switch` 组。如果只有当**所有**分组实体都为 *on* 时组状态才应变为 *on*，请将此设置为 `true`。
   required: false
   type: boolean
   default: false
 type:
-  description: "Only available for `sensor` group. The type of sensor: `min`, `max`, `last`, `first_available`, `mean`, `median`, `range`, `product`, `stdev`, or `sum`."
+  description: "仅适用于 `sensor` 组。传感器类型：`min`、`max`、`last`、`first_available`、`mean`、`median`、`range`、`product`、`stdev` 或 `sum`。"
   type: string
   required: true
 ignore_non_numeric:
-  description: Only available for `sensor` group. Controls how the [state is calculated when group members have non-numeric state](#sensor-number-and-input_number-groups).
+  description: 仅适用于 `sensor` 组。控制[当组成员具有非数值状态时如何计算状态](#sensor-number-and-input_number-groups)。
   type: boolean
   required: false
   default: false
 unit_of_measurement:
-  description: Only available for `sensor` group. Set the unit of measurement for the sensor.
+  description: 仅适用于 `sensor` 组。设置传感器的测量单位。当设置了 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   type: string
   required: false
 device_class:
-  description: Only available for `binary-sensor` or `sensor` group. Set the device class according to available options for [binary sensors](/home-assistant/integrations/binary_sensor/#device-class) or [sensors](/home-assistant/integrations/sensor/#device-class) respectively.
+  description: 仅适用于 `binary_sensor`、`cover` 和 `sensor` 组。根据[二进制传感器](/home-assistant/integrations/binary_sensor/#device-class)、[覆盖物](/home-assistant/integrations/cover/#list-of-available-device-classes)或[传感器](/home-assistant/integrations/sensor/#device-class)的可用选项设置设备类别。覆盖物组不会从其成员获取设备类别。如果未设置，则覆盖物组没有设备类别。对于在 UI 中创建的覆盖物组，您可以在实体设置中[更改设备类别](/home-assistant/integrations/cover/#changing-the-device-class-of-a-cover)。
   type: string
   required: false
 state_class:
-  description: Only available for `sensor` group. Set the state class for the sensor according to [available options](https://developers.home-assistant.io/docs/core/entity/sensor/#available-state-classes).
+  description: 仅适用于 `sensor` 组。根据[可用选项](/home-assistant/integrations/sensor/#state-class)设置传感器的状态类别。
   type: string
   required: false
 ```
 
-## 通知组
+## 通知动作组
 
-这类组是一个特殊情况，目前只能通过 YAML 配置。
+通知动作组用于将多个通知动作合并为一个。这样，您可以通过执行单个动作向多个设备发送通知。
 
-通知组用于将多个通知操作合并为一个操作。这样你只需执行一次操作，就可以向多个设备发送通知。
+不要将通知动作组与[通知实体组](/home-assistant/integrations/group/#notify-entity-groups)混淆。通知实体组可以通过 UI 使用 **通知组** 辅助元素 创建，而通知动作组目前只能通过 YAML 配置使用。
 
 ```yaml
 # Example configuration.yaml entry
@@ -388,36 +425,36 @@ notify:
 
 ```yaml
 name:
-  description: Setting the parameter `name` sets the name of the group.
+  description: 设置参数 `name` 可设置组的名称。
   required: true
   type: string
 services:
-  description: A list of all the actions to be included in the group.
+  description: 要包含在组中的所有动作的列表。
   required: true
   type: list
   keys:
     action:
-      description: The name part of an entity ID, e.g.,  if you use `notify.html5` normally, just put `html5`. Note that you must put everything in lower case here. Although you might have capitals written in the actual notification actions!
+      description: 实体 ID 的名称部分。例如，如果您通常使用 `notify.html5`，只需填写 `html5`。请注意，这里必须全部使用小写。尽管实际的通知动作中可能包含大写字母！
       required: true
       type: string
     data:
-      description: A dictionary containing parameters to add to all notify payloads. This can be anything that is valid to use in a payload, such as `data`, `message`, `target` or `title`. Parameters specified by the action will override the values configured here.
+      description: 一个字典，包含要添加到所有通知负载中的参数。这可以是负载中有效的任何内容，例如 `data`、`message`、`target` 或 `title`。由动作指定的参数将覆盖此处配置的值。
       required: false
       type: string
 ```
 
 ## 旧式组
 
-这类组是一个特殊情况，只能通过 YAML 配置。
+这种组是组的一种特殊情况，只能通过 YAML 配置使用。
 
-**我们不再推荐使用这些旧式组。** 它们仍然受支持，但更建议使用上文介绍的新式组。
+**我们不再建议使用这些旧式组。** 它们仍受支持，但我们建议使用上文所述的组。
 
-早期的 Home Assistant 会使用组在界面中对实体进行视觉分组；那时这也是判断哪些实体会显示在同一张仪表板卡片中的唯一方式。如今情况已经不同，因为我们已经拥有完善的 UI 编辑器和仪表板功能。
+过去，Home Assistant 使用组在 Home Assistant UI 中对实体进行视觉分组；这是判断哪些实体会显示在仪表盘单张卡片上的唯一方式。现在情况已不再如此，因为我们现在有了出色的 UI 编辑器和仪表盘功能。
 
-不过，旧式组仍然保留在 Home Assistant 中。
-一方面，它们更灵活一些（目前可以使用更多实体类型）；但另一方面，它们也更受限制，而且使用起来更复杂。
+然而，旧式组仍然存在于 Home Assistant 的核心中。
+一方面，它们更灵活（目前可以使用更多实体类型）；但另一方面，它们使用起来也更受限且更复杂。
 
-其局限在于：旧式组被设计成通用组，而上文介绍的新式组则被设计为成员实体的完整替代品（例如上文提到的灯光组会具备完整的灯光功能）。除了只能通过手动 YAML 配置外，它们在自定义方面的 UI 支持也比较有限。
+其使用受限之处在于，这些旧式组被编写为通用形式，而上述新式组旨在完全替代其成员（例如，如上所述的灯组具有所有灯的功能）。除了只能通过手动 YAML 配置使用外，它们在自定义方面的 UI 支持也有限。
 
 旧式组的 YAML 配置示例：
 
@@ -442,25 +479,25 @@ group:
 
 ```yaml
 name:
-  description: Name of the group.
+  description: 组的名称。
   required: false
   type: string
 entities:
-  description: A list of entities to group.
+  description: 要分组的实体列表。
   required: true
   type: list
 all:
-  description: Set this to `true` if the group state should only turn *on* if **all** grouped entities are *on*.
+  description: 如果只有当**所有**分组实体都为 *on* 时组状态才应变为 *on*，请将此设置为 `true`。
   required: false
   type: boolean
   default: false
 icon:
-  description: The icon that shows in the front end.
+  description: 在前端显示的图标。
   required: false
   type: string
 ```
 
-旧式组可对以下域中的实体计算组状态：
+旧式组可以使用以下域的实体来计算组状态：
 
 - `alert`
 - `alarm_control_panel`
@@ -485,12 +522,12 @@ icon:
 - `water_heater`
 
 :::note
-除这些平台域外，旧式组不支持其他域，未来也不会新增支持。
-
+除这些之外的平台域不支持与旧式组一起使用，将来也不会支持其他域。
 :::
-当成员实体都只有单一的 `on` 和 `off` 状态时，组状态将按如下方式计算：
 
-| Domain         | on       | off      |
+当成员实体都具有单一的 `on` 和 `off` 状态时，组状态将按如下方式计算：
+
+| 域         | on       | off      |
 | -------------- | -------- | -------- |
 | device_tracker | home     | not_home |
 | cover          | open     | closed   |
@@ -498,34 +535,22 @@ icon:
 | person         | home     | not_home |
 | media_player   | ok       | problem  |
 
-当组中包含来自具有多个 `on` 状态的域，或仅使用 `on`/`off` 的域的实体时，组状态将为 `on` 或 `off`。
+当组包含来自具有多个 `on` 状态的域或仅使用 `on` 和 `off` 的域的实体时，组状态将为 `on` 或 `off`。
 
-你也可以创建系统无法计算组状态的组。包含不受支持域实体的组，其状态始终会是 `unknown`。
+可以创建系统无法计算组状态的组。包含来自不支持域的实体的组将始终具有未知状态。
 
-不过，这些组仍然可以在模板中通过 `expand()` 指令使用，也可以调用 `homeassistant.turn_on` 和 `homeassistant.turn_off` 等动作。
+这些组仍可以在模板中通过 [`expand()`](/home-assistant/template-functions/expand/) 函数使用，并使用 `homeassistant.turn_on` 和 `homeassistant.turn_off` 动作调用，等等。
 
 ### 属性
 
 以下是旧式组可用的属性。
 
-| 属性 | 数据 |
-| --- | --- |
-| `entity_id` | 组内所有 `entity_id` 的列表。 |
-| `order` | 表示实体创建顺序的整数，从 `0` 开始。 |
-| `auto` | 一个始终为 `true` 的布尔值。仅出现在通过 `set` 动作创建的组中。 |
+| 属性                            | 数据                                                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `entity_id`                          | 组中所有 `entity_id` 的列表。                                                                  |
+| `order`                              | 表示实体创建顺序的整数，从 `0` 开始。                           |
+| `auto`                               | 始终设置为 `true` 的布尔值。仅出现在使用 `set` 动作创建的组中。   |
 
-### 操作
+## 动作列表
 
-以下操作可用于修改组，或在不重启 Home Assistant 的情况下重新加载配置。这些操作仅适用于旧式组，不能用于上文介绍的新式组。
-
-| 动作 | 数据 | 说明 |
-| --- | --- | --- |
-| `set` | `Object ID` | 组 ID，也是实体 ID 的一部分。 |
-|  | `Name` | 组名称。 |
-|  | `Icon` | 组图标名称。 |
-|  | `Entities` | 组内所有成员列表。与 **delta** 不兼容。 |
-|  | `Add Entities` | 要新增到组监听中的成员列表。 |
-|  | `Remove Entities` | 要从组监听中移除的成员列表。 |
-|  | `All` | 若希望仅当所有实体都开启时组才开启，请启用此选项。 |
-| `remove` | `Object ID` | 组 ID，也是实体 ID 的一部分。 |
-| `reload` | `Object ID` | 组 ID，也是实体 ID 的一部分。 |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

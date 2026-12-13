@@ -1,118 +1,75 @@
 ---
 title: VIVOTEK
-description: 'VIVOTEK 集成允许您将 VIVOTEK IP 摄像头接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Camera
 ha_release: 0.99
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@HarlemSquirrel'
 ha_domain: vivotek
+ha_integration_type: device
+ha_category:
+  - Cameras
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - @HarlemSquirrel
 ha_platforms:
   - camera
-ha_integration_type: device
-ha_config_flow: true
+description: 关于如何在 Home Assistant 中集成 VIVOTEK 摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # VIVOTEK
 
-**VIVOTEK** 集成允许您将 VIVOTEK IP 摄像头接入 Home Assistant。
+**VIVOTEK** 集成 允许您将 VIVOTEK 网络摄像头集成到 Home Assistant 中。
 
-Home Assistant 会通过自身服务器提供图像，因此即使您身处外网，也可以查看 IP 摄像头画面。对应端点为 `/api/camera_proxy/camera.[name]`。
+Home Assistant 将通过其服务器提供图像，使您可以在网络外部查看您的网络摄像头。端点为 `/api/camera_proxy/camera.[name]`。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 VIVOTEK device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-ip_address:
-  description: 摄像头的 IP 地址，例如 `192.168.1.2`。
-port:
-  description: 端口号。
-name:
-  description: 摄像头名称。
-username:
-  description: 访问摄像头所用的用户名。
-password:
-  description: 访问摄像头所用的密码。
-authentication:
-  description: "请求认证类型，可选 `basic` 或 `digest`。"
-security_level:
-  description: 访问摄像头用户的安全级别。可为 `admin` 或 `viewer`。
-ssl:
-  description: 启用或禁用 SSL。如果摄像头仅支持 HTTP，请设为 `false`。
-verify_ssl:
-  description: 启用或禁用 SSL 证书验证。如果摄像头仅支持 HTTP，或者您使用的是自签名 SSL 证书且未安装 CA 证书，请设为 `false`。
-framerate:
-  description: 视频流的每秒帧数（FPS）。该设置可能导致较高的网络流量和摄像头负载。
-stream_path:
-  description: 该参数允许您覆盖默认流路径。默认值为 `live.sdp`。
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vivotek)
 
-### 操作
+<details>
+<summary>手动配置步骤</summary>
 
-加载完成后，`camera` 平台会公开可调用的操作，用于执行各种功能。
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-可用操作包括：`enable_motion_detection`、`disable_motion_detection`、`snapshot` 和 `play_stream`。
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-#### 操作：播放视频流
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=vivotek) 按钮。
 
-`play_stream` 操作用于将摄像头的实时视频流播放到选定的媒体播放器上。需要先设置 [`stream`](/home-assistant/integrations/stream) 集成。
+- 搜索 **VIVOTEK** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-| Data attribute | Optional | Description                                                                                            |
-| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| `entity_id`            | no       | 要从中获取视频流的实体名称，例如 `camera.front_door_camera`。 |
-| `media_player`         | no       | 要播放视频流的媒体播放器名称，例如 `media_player.living_room_tv`。 |
-| `format`               | yes      | `stream` 集成和所选 `media_player` 支持的视频流格式。默认值：`hls` |
+</details>
 
-例如，下面的自动化操作会将 `hls` 实时视频流发送到您的 Chromecast。
+- **`ip_address`**：摄像头的 IP 地址，例如 `192.168.1.2`。
+- **`port`**：端口号。
+- **`name`**：摄像头的名称。
+- **`username`**：访问摄像头的用户名。
+- **`password`**：访问摄像头的密码。
+- **`authentication`**：验证请求的类型，使用 `basic` 或 `digest`。
+- **`security_level`**：访问摄像头的用户的安全级别。可以是 `admin` 或 `viewer`。
+- **`ssl`**：启用或禁用 SSL。设置为 false 以使用仅支持 HTTP 的摄像头。
+- **`verify_ssl`**：启用或禁用 SSL 证书验证。设置为 false 以使用仅支持 HTTP 的摄像头，或者您拥有自签名 SSL 证书且尚未安装 CA 证书以启用验证。
+- **`framerate`**：视频流的每秒帧数（FPS）。可能会对网络造成大量流量和/或对摄像头造成沉重负载。
+- **`stream_path`**：此参数允许您覆盖视频流路径。默认值为 `live.sdp`。
 
-```yaml
-actions:
-  - action: camera.play_stream
-    target:
-      entity_id: camera.yourcamera
-    data:
-      media_player: media_player.chromecast
-```
+## 在自动化中使用 VIVOTEK 摄像头
 
-#### 操作 `enable_motion_detection`
+VIVOTEK 提供摄像头实体（entity）。要在自动化或脚本中使用 VIVOTEK 摄像头，请使用共享的摄像头动作之一，并选择您的 VIVOTEK 摄像头作为目标。
 
-启用摄像头的运动侦测。目前，该操作会启用摄像头上配置的第一个事件。
+要在自动化或脚本中使用摄像头动作：
 
-| Data attribute | Optional | Description                                                                       |
-| ---------------------- | -------- | --------------------------------------------------------------------------------- |
-| `entity_id`            | yes      | 要启用运动侦测的实体名称，例如 `camera.front_door_camera`。 |
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的内容。在 **By target** 下，选择您的 VIVOTEK 摄像头。
+6. 从该目标显示的动作中，选择您要使用的摄像头动作。
+7. 设置所需的字段（如有）。
+8. 选择 **Save**。
 
-#### 操作 `disable_motion_detection`
+支持的摄像头动作包括 [**Enable camera motion detection**](/home-assistant/actions/camera.enable_motion_detection/)、[**Disable camera motion detection**](/home-assistant/actions/camera.disable_motion_detection/)、[**Take camera snapshot**](/home-assistant/actions/camera.snapshot/) 和 [**Play camera stream**](/home-assistant/actions/camera.play_stream/)。
 
-禁用摄像头的运动侦测。目前，该操作会禁用摄像头上配置的第一个事件。
-
-| Data attribute | Optional | Description                                                                        |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------- |
-| `entity_id`            | yes      | 要禁用运动侦测的实体名称，例如 `camera.front_door_camera`。 |
-
-#### 操作 `snapshot`
-
-从摄像头拍摄快照。
-
-| Data attribute | Optional | Description                                                                                                   |
-| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| `entity_id`            | no       | 要拍摄快照的实体名称，例如 `camera.front_door_camera`。 |
-| `filename`             | no       | 文件名模板。可使用变量 `entity_id`，例如 `/tmp/snapshot_{{ entity_id }}`。 |
-
-`filename` 中的路径部分必须已添加到 `configuration.yaml` 文件中 [`homeassistant:`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 部分的 `allowlist_external_dirs` 列表里。
-
-例如，下面的自动化操作会从 `front_door_camera` 拍摄快照，并以带时间戳的文件名保存到 `/tmp`。
-
-
-```yaml
-actions:
-  - action: camera.snapshot
-    target:
-      entity_id: camera.front_door_camera
-    data:
-      filename: '/tmp/yourcamera_{{ now().strftime("%Y%m%d-%H%M%S") }}.jpg'
-```
-
-
+对于 VIVOTEK 摄像头，移动侦测动作会启用或禁用摄像头上配置的第一个事件。

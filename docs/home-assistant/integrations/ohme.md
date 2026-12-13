@@ -1,16 +1,15 @@
 ---
 title: Ohme
-description: 'The Ohme integration allows you to connect your Ohme(https://ohme-ev.com/) EV charger to Home Assistant. 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Car
-  - Sensor
 ha_release: 2025.1
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@dan-r'
-ha_config_flow: true
 ha_domain: ohme
+ha_integration_type: device
+ha_category:
+  - EV charging
+ha_iot_class: Cloud Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @dan-r
 ha_platforms:
   - button
   - diagnostics
@@ -19,197 +18,212 @@ ha_platforms:
   - sensor
   - switch
   - time
-ha_quality_scale: platinum
-ha_integration_type: device
+description: 将 Ohme 集成配置到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Ohme
 
-The **Ohme** integration allows you to connect your [Ohme](https://ohme-ev.com/) EV charger to Home Assistant.
+**Ohme** 集成允许您将 [Ohme](https://ohme-ev.com/) 电动汽车充电桩连接到 Home Assistant。
 
-## Prerequisites
+## 前提条件
 
-- 啊奥姆帐户。如果您使用 Google 等第三方帐户注册 Ohme，则在配置此集成之前需要[重置密码](https://api.ohme.io/fleet/index.html#/authentication/forgotten-password)。
+- 一个 Ohme 账户。如果您是通过 Google 等第三方账户注册的 Ohme，则需要在配置此集成之前[重置密码](https://api.ohme.io/fleet/index.html#/authentication/forgotten-password)。
 
-## Supported devices
+## 支持的设备
 
-已知该集成支持以下设备：
-- 欧姆家庭专业版
-- 欧姆之家
-- 奥梅·戈
-- 欧姆 ePod
+以下设备已知可被此集成支持：
+- Ohme Home Pro
+- Ohme Home
+- Ohme Go
+- Ohme ePod
 
-## Configuration
+## 配置
 
-To add the **Ohme** device to your Home Assistant instance, use this My button:
+要将 Ohme device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ohme)
 
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=ohme).
-- From the list, select **Ohme**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ohme) 按钮。
+
+- 搜索 **Ohme** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
-```yaml
-Email:
-    description: "Email to log in to your Ohme account."
-Password:
-    description: "Password to log in to your Ohme account."
-```
 
-## Supported functionality
+- **`Email`**：用于登录 Ohme 账户的电子邮箱。
+- **`Password`**：用于登录 Ohme 账户的密码。
 
-### Entities
+## 支持的功能
+
+### 实体
 
 Ohme 集成提供以下实体。
 
-#### Buttons
+#### 按钮
 
-- **批准收费**
-  - **描述**：如果传感器**状态**为“待批准”，则将批准收费。
-  - **适用于设备**：所有
+- **批准充电**
+  - **描述**：如果传感器 **Status**（状态）为 `Pending approval`（待批准），此操作将批准充电。
+  - **可用设备**：全部
 
-#### Numbers
+#### 数字
 
 - **目标百分比**
-  - **描述**：设置您车辆的充电目标。
-  - **适用于设备**：所有
-- **预处理持续时间**
-  - **描述**：定义在目标时间之前对车辆进行预处理的时间。 “0”表示禁用预处理。
-  - **适用于设备**：所有
+  - **描述**：设置车辆的充电目标。
+  - **可用设备**：全部
+- **预热时长**
+  - **描述**：定义在目标时间之前对车辆进行预热的时长。`0` 表示禁用预热。
+  - **可用设备**：全部
+- **电量输入**
+  - **描述**：用于为非 API 连接的车辆设置当前电量。此功能仅在车辆已连接时有效。更多信息，请参阅相关的 [Ohme 文档](https://ohme-ev.com/support/how-to-set-your-battery-level-when-you-plug-in)。
+  - **可用设备**：全部
+  - **注意**：此输入[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-#### Selects
+#### 选择
 
 - **充电模式**
-  - **描述**：设置充电器的模式。可能的选项：“智能充电”、“最大充电”、“已暂停”。仅当车辆已插入电源时才可用。
-  - **适用于设备**：所有
+  - **描述**：设置充电桩的模式。可选选项：`Smart charge`（智能充电）、`Max charge`（最大充电）、`Paused`（已暂停）。仅在车辆已插入时可用。
+  - **可用设备**：全部
 - **车辆**
-  - **描述**：选择要充电的车辆。这将显示 Ohme 应用程序中配置的车辆。
-  - **适用于设备**：所有
+  - **描述**：选择要充电的车辆。将显示在 Ohme 应用中配置的车辆。
+  - **可用设备**：全部
 
-#### Sensors
+#### 传感器
 
-- **状态**
-  - **描述**：充电器的当前状态。可能的状态：“已拔出”、“待批准”、“已插入”、“正在充电”、“已完成充电”。
-  - **适用于设备**：所有
-- **电源**
-  - **描述**：充电器的功率消耗（以千瓦为单位）。
-  - **适用于设备**：所有
-- **当前**
-  - **描述**：充电器消耗的电流（以安培为单位）。
-  - **适用于设备**：所有
-- **能源**
-  - **描述**：充电器的能耗（以千瓦时为单位）。
-  - **适用于设备**：所有
-- **电压**
-  - **描述**：提供给充电器的电压。仅当连接车辆时才可用。
-  - **适用于设备**：所有
-- **充电槽列表**
-  - **描述**：Ohme 生成的计划的费用槽列表。此功能仅在充电时可用。
-  - **适用于设备**：所有
+- **Status（状态）**
+  - **描述**：充电桩的当前状态。可能的状态：`Unplugged`（未插入）、`Pending approval`（待批准）、`Plugged in`（已插入）、`Charging`（充电中）、`Finished charging`（充电完成）。
+  - **可用设备**：全部
+- **Power（功率）**
+  - **描述**：充电桩的功率消耗，单位为 kW。
+  - **可用设备**：全部
+- **Current（电流）**
+  - **描述**：充电桩的电流，单位为安培。
+  - **可用设备**：全部
+- **Voltage（电压）**
+  - **描述**：提供给充电桩的电压。仅在车辆已连接时可用。
+  - **可用设备**：全部
+- **充电时段列表**
+  - **描述**：由 Ohme 生成的充电计划的充电时段列表。仅在充电进行中时可用。
+  - **可用设备**：全部
 
-#### Switches
+#### 开关
 
 - **价格上限**
-  - **描述**：当电价超过定义的阈值时防止充电。该阈值可以通过服务“ohme.set_price_cap”设置。 ***不适用于某些能源提供商和关税。***
-  - **适用于设备**：所有
+  - **描述**：当电价超过设定的阈值时阻止充电。阈值可通过服务 `ohme.set_price_cap` 设置。***部分能源供应商和资费方案不支持此功能。***
+  - **可用设备**：全部
+- **太阳能增强**
+  - **描述**：在有剩余太阳能电力时加以利用。
+  - **可用设备**：Home Pro（需要 CT 钳）
 - **锁定按钮**
-  - **描述**：禁用设备上的控件。
-  - **适用于设备**：所有
+  - **描述**：禁用设备上的控制功能。
+  - **可用设备**：全部
 - **需要批准**
-  - **说明**：每次插入车辆时都需要批准。
-  - **适用于设备**：Home Pro
-- **不活动时睡觉**
-  - **描述**：几分钟不活动后关闭设备屏幕。
-  - **适用于设备**：Home Pro
+  - **描述**：每次插入车辆时都需要批准。
+  - **可用设备**：Home Pro
+- **不活动时休眠**
+  - **描述**：设备在几分钟不活动后关闭屏幕。
+  - **可用设备**：Home Pro
 
-#### Times
+#### 时间
 
 - **目标时间**
-  - **说明**：设置您需要为车辆充电的时间。
-  - **适用于设备**：所有
+  - **描述**：设置您需要车辆完成充电的时间。
+  - **可用设备**：全部
 
-## Actions
+## 动作列表
 
-该集成提供以下操作。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-### Action: List charge slots
+## 使用场景
 
-`ohme.list_charge_slots` 操作用于从充电器获取充电槽列表。仅当充电正在进行时，充电槽才会被返还。
-
-| Data attribute         | Optional | Description                                                  |
-|------------------------|----------|--------------------------------------------------------------|
-| `config_entry`         | No       | The config entry of the account to get the charge list from. |
-
-### Action: Set price cap
-
-`ohme.set_price_cap` 操作用于设置价格上限阈值。这可以通过开关**价格上限**进行切换。
-
-| Data attribute         | Optional | Description                                                 |
-|------------------------|----------|-------------------------------------------------------------|
-| `config_entry`         | No       | The config entry of the account to apply the price cap to.  |
-| `price_cap`            | No       | Threshold in 1/100ths of your local currency.               |
-
-## Use cases
-
-这种集成使多个用例能够优化太阳能和/或电池存储系统的效率。
+此集成支持多种使用场景，以优化太阳能和/或电池储能系统的效率。
 
 ### 太阳能充电
-使用充电器模式最大限度地提高太阳能消耗：
-- 当太阳能产量较低时将充电器设置为“暂停”
-- 在太阳高峰时段切换到“最大充电”
+使用充电模式以最大化太阳能消耗：
+- 在太阳能产出较低时将充电桩设置为“Paused”（已暂停）
+- 在太阳能高峰时段切换为“Max charge”（最大充电）
 
-### 电池存储
-如果您有家用电池系统：
-- 当电池超过一定容量时为您的电动汽车充电
-- 当电池需要补充时暂停电动汽车充电
+### 电池储能
+如果您拥有家用电池系统：
+- 在电池电量高于一定容量时为电动汽车充电
+- 在电池需要补充电量时暂停电动汽车充电
 
-## Examples
+## 跟踪能耗
 
-### 发送状态更改通知
+Ohme API 不提供能耗读数。要跟踪累计用电量（kWh）并将充电桩添加到能源仪表盘，您可以使用 [Integral](/home-assistant/integrations/integration/) 辅助元素，从 **Power**（功率）传感器推导得出。
 
-要在充电器状态发生变化时收到通知（例如，当车辆插入电源时），您可以使用自动化功能。
+设置方法：
 
+1. 前往 **设置** > **设备与服务** > **辅助元素**。
+2. 选择 **+ 创建辅助元素**，然后选择 **Integration - Riemann sum integral sensor**。
+3. 配置该辅助元素：
+   - **名称**：例如 `Ohme Energy`
+   - **输入传感器**：您的 Ohme `Power` 传感器，例如 `sensor.ohme_home_pro_power`
+   - **公制前缀**：`none` — Power 传感器已以 kW 为单位报告，因此无需额外换算
+   - **时间单位**：`Hours` — 与 kW 输入结合后，结果单位为 kWh
+   - **积分方法**：`Left Riemann sum`
+4. 选择 **提交**。
+
+这将创建一个新的传感器，例如 `sensor.ohme_energy`，以 kWh 为单位报告累计能耗。
+
+## 示例
+
+### 自动化：充电桩状态变化时通知
+
+此示例在充电桩离开 `unplugged` 状态时发送通知。
 
 ```yaml
-# Example automation
+alias: "Ohme charger status changed"
 triggers:
   - trigger: state
-    entity_id:
-      - sensor.ohme_home_pro_status
-    from: unplugged
+    entity_id: sensor.ohme_home_pro_status
+    from: "unplugged"
 actions:
-  - action: notify.mobile_app_iphone
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
     data:
-      message: "Vehicle plugged in"
+      message: "Vehicle plugged in."
 ```
 
-
-## Troubleshooting
+## 故障排除
 
 ### 实体显示为不可用
-您可能需要重新启动充电器。请参阅[制造商指南](https://ohme-ev.com/support/my-charger-is-offline/) 了解该过程。
+您可能需要将充电桩断电重启。请参阅[制造商的指导](https://ohme-ev.com/support/my-charger-is-offline/)了解操作步骤。
 
-## Data updates
+## 数据更新
 
-此集成每 30 秒获取一次数据，但以下情况除外：
-- CT 读数每分钟获取一次。
-- 每 30 分钟获取一次设备设置。
+此集成每 30 秒获取一次数据，设备设置则每 30 分钟获取一次。
 
-## Known limitations
+## 已知限制
 
-该集成不提供管理车辆或例程的功能，可以在制造商的应用程序上进行管理。
+此集成不提供管理车辆或例行程序的功能，这些可以在制造商的应用中管理。它也不直接提供能耗传感器——请参阅[跟踪能耗](#tracking-energy-consumption)了解如何使用 Power 传感器推导得出。
 
-## Removing the integration
+## 移除集成
 
-此集成遵循标准集成删除。不需要额外的步骤。
+此集成遵循标准的集成移除流程，无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

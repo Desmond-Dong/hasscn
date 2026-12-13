@@ -1,247 +1,273 @@
 ---
-title: Model Context Protocol Server
-description: 'Model Context Protocol(https://modelcontextprotocol.io) 是一种开放协议，用于标准化应用程序向 <abbr title="Large Language Models"LLMs</abbr 提供上下文的方式。'
-ha_category:
-  - Voice
+title: Model Context Protocol
+featured: true
 ha_release: 2025.2
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@allenporter'
 ha_domain: mcp_server
-ha_integration_type: service
 related:
   - docs: /integrations/conversation/
-    title: Conversation
+  - title: 对话
+  - docs: /integrations/mcp/
+  - title: Model Context Protocol 客户端
+  - docs: /integrations/llm/
+  - title: LLM
+ha_integration_type: service
+ha_category:
+  - AI models
+  - Other ecosystems
+ha_iot_class: Local Push
 ha_quality_scale: silver
+ha_config_flow: true
+ha_codeowners:
+  - @allenporter
+ha_platforms:
+  - diagnostics
+description: 关于如何将 Model Context Protocol 服务器添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Model Context Protocol Server
 
-[Model Context Protocol](https://modelcontextprotocol.io) 是一种开放协议，用于标准化应用程序向 <abbr title="Large Language Models">LLMs</abbr> 提供上下文的方式。**Model Context Protocol Server**（MCP）集成让你可以使用 Home Assistant 为 <abbr title="Model Context Protocol">MCP</abbr> LLM 客户端应用提供上下文。例如，你可以从 Claude Desktop 控制家中的灯，或将你的 Google Tasks 待办清单作为工具公开。
+# Model Context Protocol
 
-要控制 Home Assistant，需要向 <abbr title="Model Context Protocol">MCP</abbr> 客户端提供 Home Assistant 的 Assist API 访问权限。你可以在 [公开实体页面](https://my.home-assistant.io/redirect/voice_assistants/) 中控制它可访问的设备和实体。
+**Model Context Protocol**（<abbr title="Model Context Protocol">MCP</abbr>）集成让您可以将 AI app（例如 ChatGPT 或 Claude）连接到 Home Assistant。之后，AI 应用就可以控制您的设备并查看您家中的当前状态。
 
-## 先决条件
+使用此集成时，Home Assistant 是 MCP _服务器_。它向 AI 应用提供其 AI 工具。AI 工具按组划分。除非您更改设置，否则 AI 应用可以使用所有组的 AI 工具。Home Assistant 内置了两组 AI 工具：
 
-- 你需要一个 [MCP 客户端](https://modelcontextprotocol.io/clients) LLM 应用，例如 [Claude for Desktop](https://claude.ai/download)。
-- 如果你的客户端不支持远程服务器，则还需要额外的本地 MCP 服务器远程网关。
+- **设备控制**：读取并控制您在 [![Open 已公开实体页面 in your Home Assistant instance.](https://my.home-assistant.io/badges/voice_assistants.svg)](https://my.home-assistant.io/redirect/voice_assistants/) 上公开给语音助手的 实体。
+- **Home Assistant**：查看并管理 Home Assistant 本身。它可以读取所有实体、日志和历史记录，以及您的自动化、脚本和场景。它可以执行任何动作。它还可以添加和更改集成、整理您的区域、楼层、标签、设备和实体、更改您的能源设置，以及修复修复问题。完整列表请参阅 [Home Assistant AI 工具列表](/home-assistant/integrations/llm/#list-of-home-assistant-ai-tools)。只有管理员可以使用它。
 
-有关详细配置说明，请参阅[客户端配置](#client-configuration)部分。
+集成可以添加更多组的 AI 工具。例如，[KNX](/home-assistant/integrations/knx/) 会添加一个 **KNX** 组。
 
+要选择 AI 应用可以使用哪些组的 AI 工具，请参阅[配置选项](#configuration-options)。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+:::tip
+Home Assistant 有两个 MCP 集成，它们的工作方向相反：
+
+- **Model Context Protocol**（本页）：AI 应用（例如 Claude 或 ChatGPT）控制 Home Assistant。
+- [**Model Context Protocol 客户端**](/home-assistant/integrations/mcp/)：您的 Home Assistant 对话代理使用来自其他服务的 AI 工具。
+
+如果您希望 Home Assistant 的 对话代理 使用来自其他服务（例如网页搜索）的 AI 工具，您需要 [Model Context Protocol 客户端](/home-assistant/integrations/mcp/)集成。
 :::
+
+## 前提条件
+
+- 您的 MCP 服务器 URL。获取方法：
+  1. 前往 [![Open **设置** > **系统** > **AI** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_ai.svg)](https://my.home-assistant.io/redirect/config_ai/)。
+  2. 如果 **Model Context Protocol** 卡片显示 **启用** 按钮，请选择它。
+  3. 在您想使用的 URL 旁边，选择 **复制 URL** [mdi:content-copy]。
+     - **主 URL** 公开您在[配置选项](#configuration-options)中选择的 AI 工具 组。
+     - 在 **单独 URL** 下，每组 AI 工具都有自己的 URL。
+- 一个支持 MCP 服务器的 AI app。
+- 如果 AI 应用在云端运行，例如您通过网站使用它，那么您的 Home Assistant 实例必须可以从互联网访问。请使用 [Home Assistant Link](/home-assistant/integrations/cloud/) 或其他[远程访问](/home-assistant/docs/configuration/remote/)方法。
+
+有关详细的配置说明，请参阅[客户端配置](#client-configuration)部分。
+
+## 配置
+
+要将 Model Context Protocol service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mcp_server)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mcp_server) 按钮。
+
+- 搜索 **Model Context Protocol** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+设置集成时，主 URL 会公开所有 AI 工具 组，并且需要管理员账户。要更改此设置，请前往 [![Open **设置** > **系统** > **AI** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_ai.svg)](https://my.home-assistant.io/redirect/config_ai/)，在 **主 URL** 旁边选择 **配置** [mdi:cog]。
 
 ## 配置选项
 
-此集成提供以下配置选项：
+该集成提供以下配置选项。它们仅适用于主 URL（`/api/mcp`），即在 [![Open **设置** > **系统** > **AI** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_ai.svg)](https://my.home-assistant.io/redirect/config_ai/) 中显示为 **主 URL** 的那个。
 
-```yaml
-Control Home Assistant:
-  description: 是否允许 MCP 客户端控制 Home Assistant。客户端只能控制或提供与已向其[公开](/home-assistant/voice_control/voice_remote_expose_devices/)的实体有关的信息。
-```
+每组 AI 工具 也有自己的 URL，列在 **单独 URL** 下。例如，`/api/mcp/assist` 只公开 **设备控制**。这些 URL 会忽略以下选项。它们永远不会是只读的，并且除 **设备控制** URL 外，所有 URL 都需要管理员账户。
 
-## 架构概览
+- **`公开所有 AI 工具`**：如果主 URL 公开每一组 AI 工具，包括集成稍后添加的 AI 工具组。此选项默认开启。如果您在此选项出现之前就设置了集成，它将保持关闭，以便您的客户端保留您选择的 AI 工具组。关闭它可以选择单独的 AI 工具组。
+- **`AI 工具`**：当 **公开所有 AI 工具** 关闭时，主 URL 公开的 AI 工具组。**设备控制** 只访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 访问所有内容，并且需要管理员账户。
+- **`需要管理员账户`**：是否只有管理员账户可以使用主 URL。此选项默认开启。如果您在此选项出现之前就设置了集成，它将保持关闭，以便您的客户端继续正常工作。当主 URL 公开 **Home Assistant** 时（例如在 **公开所有 AI 工具** 的情况下），始终需要管理员账户。
+- **`只读`**：主 URL 是否只公开被标记为不进行任何更改的 AI 工具，例如获取您家中的当前状态。例如，它会排除 **Home Assistant** 组中的 **调用动作** 和 **重新加载配置项**，以及 **设备控制** 中控制您设备的 AI 工具。此选项默认关闭。
 
-此集成可提供与其他基于 LLM 的对话代理类似的功能，例如 [Anthropic](/home-assistant/integrations/anthropic/)、[Google Generative AI](/home-assistant/integrations/google_generative_ai_conversation)、[Ollama](/home-assistant/integrations/ollama/) 和 [Open AI](/home-assistant/integrations/openai_conversation/)。在这些对话代理中，Home Assistant 是客户端，会准备可用工具并通过提示词将其传递给 LLM。
+## 客户端配置
 
-Model Context Protocol 采用不同的模式：LLM 应用充当客户端，并可连接到多个 MCP 服务器来提供上下文。有关更多详细信息，请参阅 [Model Context Protocol 简介](https://modelcontextprotocol.io/introduction#general-architecture)。
+Home Assistant 实现了标准的 Model Context Protocol，包括带 <abbr title="Proof Key for Code Exchange">PKCE</abbr> 的 OAuth 2.0。它支持 [OAuth Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)，因此 AI apps 会自动设置客户端 ID 和回调 URL。
 
-Home Assistant Model Context Protocol Server 集成实现了 [Streamable HTTP 协议](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http)，允许客户端与服务器通过无状态协议通信。有些 MCP 客户端只支持 [stdio](https://modelcontextprotocol.io/docs/concepts/transports#standard-input-output-stdio) 传输，并会将 MCP 服务器作为本地命令行工具直接运行。你可以使用像 [mcp-proxy](https://github.com/sparfenyuk/mcp-proxy) 这样的 MCP 代理服务器，作为访问 Home Assistant MCP SSE 服务器的网关。
+### 示例：Claude
 
-## Client configuration
+开始之前，请按照[前提条件](#prerequisites)中的说明复制您的 MCP 服务器 URL。
 
-Model Context Protocol 规范最近定义了授权和连接远程服务器的标准。这些标准仍在*持续发展中*，因此某些客户端可能还不支持最新功能，规范本身也很可能会继续演进。
+:::note
+Claude 从云端连接到您的 MCP 服务器，即使您使用 Claude Desktop 也是如此。您的 Home Assistant 实例必须可以从互联网访问。
+:::
 
-Home Assistant MCP 服务器通过 `/api/mcp` 提供访问，并要求客户端提供身份验证令牌。
+1. 打开添加连接器的表单：
+   - 在 claude.ai 上，前往 [Claude 连接器页面](https://claude.ai/new#customize/connectors/yours)。在右上角，选择 **添加** > **添加自定义连接器**。
+   - 在 Claude Desktop 中，前往 **设置** > **连接器**，然后选择 **添加** > **添加自定义连接器**。
+2. 输入以下详细信息：
+   - **名称**：`Home Assistant`
+   - **MCP 服务器 URL**：粘贴您的 MCP 服务器 URL。
+3. 选择 **添加**。
+4. Claude 会验证 MCP 服务器并显示一个对话框。输入以下详细信息：
+   - **身份验证**：选择 **立即登录**。
+   - **OAuth 客户端**：选择 **使用 Claude 的公开身份**。
+5. 选择 **添加**。
+6. 在您的新连接器页面上，选择 **连接**。
+7. 登录到您的 Home Assistant 实例。
+   - 结果：现在您可以在与 Claude 聊天时启用来自 Home Assistant 的 AI 工具。这让您可以像使用 Assist 一样控制 Home Assistant。Claude 在使用 AI 工具之前会征求您的许可，除非您选择始终允许。
 
-### 访问控制
+   ![Claude Desktop 向 Home Assistant 待办事项列表添加项目的截图](/home-assistant/images/integrations/mcp_server/claude-todo-list-control.png)
 
-#### OAuth
+### 示例：ChatGPT
 
-Model Context Protocol 支持使用 OAuth 进行[授权](https://spec.modelcontextprotocol.io/specification/2025-03-26/basic/authorization/)，并且 Home Assistant 的[身份验证 API](https://developers.home-assistant.io/docs/auth_api/)已完整支持。支持 OAuth 的 MCP 客户端可以借此获得你授予的 Home Assistant MCP 服务器访问权限。
+开始之前，请按照[前提条件](#prerequisites)中的说明复制您的 MCP 服务器 URL。
 
-Home Assistant 采用了 [IndieAuth](https://indieauth.spec.indieweb.org/)，因此不需要你预先定义 OAuth Client ID。相反，Client ID 就是重定向 URL 的基础地址。
+:::note
+如果您在 chatgpt.com 上使用 ChatGPT，您的 Home Assistant 实例必须可以从互联网访问。
+:::
 
-- *Client ID*：如果你的 redirect-uri 是 `https://www.example.com/mcp/redirect`，那么你的 client ID 应为 `https://www.example.com`。
-- *Client Secret*：Home Assistant 不使用此值，因此可以忽略或随意填写。
-
-#### 长期访问令牌
-
-某些 MCP 客户端可能不支持 OAuth，但支持访问令牌。你可以创建一个[长期访问令牌](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token)，以允许客户端访问 API。
-
-1. 打开你的账户个人资料设置，在 **Security** 选项卡下进行操作。[![Open **User profile** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile.svg)](https://my.home-assistant.io/redirect/profile/)。
-
-2. 创建一个 **Long-lived access token**
-
-3. 复制该访问令牌，并在配置 MCP 客户端 LLM 应用时使用。
-
-有关 Home Assistant 身份验证的更多信息，请参阅[身份验证文档](https://www.home-assistant.io/docs/authentication/#your-account-profile)。
-
-### 示例：Claude for Desktop
-
-Claude for Desktop 现已支持远程 MCP 服务器，因此可以非常轻松地连接到你的 Home Assistant 实例：
-
-1. 下载 [Claude for Desktop](https://claude.ai/download) 并登录。
-2. 选择你的个人资料名称，选择 **Settings**，然后进入 **Connectors**。
-3. 选择 **Add Custom Connector**。
-4. 输入以下信息：
-   - **Name**：`Home Assistant`（或你喜欢的更具描述性的名称）
-   - **Remote MCP Server URL**：`https://<your_home_assistant_url>/api/mcp`
-   - 在高级设置中：
-     - **OAuth Client ID**：`https://claude.ai`
-     - **OAuth Client Secret**：留空
-5. 选择 **OK**。然后在你刚刚创建的条目旁选择 **Connect**。
-6. 登录你的 Home Assistant 实例，并允许重定向返回 Claude Desktop。
-7. 现在你可以在与 Claude 对话时启用来自 Home Assistant 的工具，以类似语音助手的方式控制 Home Assistant。Claude 会在调用任何工具前征求你的许可。
-
-   ![Claude for Desktop 向 Home Assistant 待办清单添加项目的截图](/home-assistant/images/integrations/mcp_server/claude-todo-list-control.png)
+1. 打开添加 MCP 服务器的表单：
+   - 在 chatgpt.com 上，前往 [ChatGPT 插件页面](https://chatgpt.com/plugins)。在右上角，选择 **添加** > **添加自定义 MCP 服务器**。
+   - 在 ChatGPT Desktop 中，前往 **设置** > **插件**，然后选择 **添加** > **添加 MCP 服务器**。
+2. 输入以下详细信息：
+   - **名称**：`Home Assistant`
+   - **连接**：粘贴您的 MCP 服务器 URL。
+   - **身份验证**：选择 **OAuth**。
+3. 选择 **我理解并想继续**。
+4. 选择 **创建为插件**。
+5. ChatGPT 会提示 **连接 Home Assistant**。选择 **继续前往 Home Assistant**。
+6. 登录到您的 Home Assistant 实例。
 
 ### 示例：Claude Code
 
-Claude Code 支持远程 MCP 服务器，因此可以轻松连接到你的 Home Assistant 实例：
+Claude Code 仅通过 HTTPS 连接到 MCP 服务器。请使用您的可远程访问的 Home Assistant 实例的 MCP 服务器 URL，如[前提条件](#prerequisites)中所述。
 
 1. 安装 [Claude Code](https://claude.com/product/claude-code) 并登录。
-2. 在 shell 中运行以下命令：
+2. 在您的终端中，运行以下命令。将 `<your_mcp_server_url>` 替换为您的 MCP 服务器 URL。
 
    ```bash
-   claude mcp add-json "HA" '{
-     "type": "http",
-     "url": "https://<your_home_assistant_url>/api/mcp",
-     "oauth": {
-       "clientId": "http://localhost:12345",
-       "callbackPort": 12345
-     }
-   }' --client-secret
+   claude mcp add --transport http home-assistant <your_mcp_server_url>
    ```
-   名称 `HA`、URL `https://<your_home_assistant_url>` 和回调端口 `12345` 都只是示例；请根据你的实际环境进行调整。
 
-3. 启动 `claude` 并输入 `/mcp`。导航到你的 MCP 列表项（例如 **HA**）并按 Enter。选择 **Authenticate**，在浏览器中打开 Home Assistant 登录页面。
-4. 完成 Home Assistant 服务器身份验证后，Home Assistant 会提示你可以关闭浏览器。
-5. 现在你可以在与 Claude 对话时启用来自 Home Assistant 的工具，以类似语音助手的方式控制 Home Assistant。Claude 会在调用任何工具前征求你的许可。
+3. 运行以下命令：
 
-### 示例：Cursor
-
-1. 下载并安装 [Cursor](https://www.cursor.com)。
-2. 按照 [README](https://github.com/sparfenyuk/mcp-proxy) 中的说明安装 `mcp-proxy`。
-   例如：`uv tool install git+https://github.com/sparfenyuk/mcp-proxy`。
-3. 打开 Cursor 主设置并选择 **MCP**。
-4. 选择 **Add new global MCP server**，然后添加 Home Assistant 服务器配置：
-   ```json
-    {
-      "mcpServers": {
-        "Home Assistant": {
-          "command": "mcp-proxy",
-          "args": [
-            "--transport=streamablehttp",
-            "--stateless",
-            "http://localhost:8123/api/mcp"
-          ],
-          "env": {
-            "API_ACCESS_TOKEN": "<your_access_token_here>"
-          }
-        }
-      }
-    }
+   ```bash
+   claude mcp login home-assistant
    ```
-5. 保存你的 `mcp.json` 文件。你也可以在 `$HOME/.cursor/mcp.json` 目录中找到该文件。
-6. 重启 Cursor 并返回 MCP 设置。你应该能在列表中看到 Home Assistant 服务器，指示器应为绿色。
-7. 在聊天代理模式（Ctrl+I）中，让它控制你的家居，随后应会调用该工具。
 
-![Cursor 控制办公室灯光的截图](/home-assistant/images/integrations/mcp_server/cursor-lights-control.png)
+4. 在您的网页浏览器中，登录到您的 Home Assistant 实例。
+   - 结果：在 Claude Code 中，运行 `/mcp` 并选择 `home-assistant` 以查看已连接的服务器及其可用的 AI 工具。
 
-### 示例：gemini-cli
+### 示例：Codex
 
-1. 如果你尚未安装 `gemini-cli`，请先安装。安装说明见 [https://geminicli.com/](https://geminicli.com/)。
-2. 打开 `gemini-cli` 配置文件，通常位于 `~/.gemini/settings.json`。更多信息请参阅 [gemini-cli MCP server documentation](https://geminicli.com/docs/tools/mcp-server/)。
-3. 将以下内容添加到你的 `mcpServers` 配置中：
+1. 安装 [Codex](https://developers.openai.com/codex/cli/) 并登录。
+2. 在您的终端中，运行以下命令。将 `<your_mcp_server_url>` 替换为您的 MCP 服务器 URL，例如 `http://homeassistant.local:8123/api/mcp`。
 
-    ```json
-    {
-      "mcpServers": {
-        "homeassistant": {
-          "httpUrl": "https://<your_home_assistant_url>/api/mcp",
-          "headers": {
-            "Authorization": "Bearer ${HOMEASSISTANT_TOKEN}"
-          }
-        }
-      }
-    }
-    ```
+   ```bash
+   codex mcp add homeassistant --url <your_mcp_server_url>
+   ```
 
-4. 将 `<your_home_assistant_url>` 替换为你的 Home Assistant 实例 URL。
-5. 将 `HOMEASSISTANT_TOKEN` 环境变量设置为来自你 Home Assistant 实例的[长期访问令牌](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token)。
-6. 保存文件。现在你就可以在 `gemini-cli` 中使用 Home Assistant 工具了。
+3. Codex 会在您的网页浏览器中打开您的 Home Assistant 实例。登录到您的 Home Assistant 实例。
+
+### 示例：OpenCode
+
+1. 安装 [OpenCode](https://opencode.ai)。
+2. 在您的终端中，运行以下命令。将 `<your_mcp_server_url>` 替换为您的 MCP 服务器 URL。
+
+   ```bash
+   opencode mcp add home-assistant --url <your_mcp_server_url>
+   ```
+
+3. 运行以下命令：
+
+   ```bash
+   opencode mcp auth home-assistant
+   ```
+
+4. 在您的网页浏览器中，登录到您的 Home Assistant 实例。
 
 ## 支持的功能
 
 ### 工具
 
-[MCP Tools](https://modelcontextprotocol.io/docs/concepts/tools) 让 LLM 能够通过 Home Assistant 执行动作。已配置的 LLM API 所使用的工具会被公开。
+Home Assistant 将其 AI 工具 作为 [MCP 工具](https://modelcontextprotocol.io/docs/concepts/tools)提供。AI app 可以使用这些 AI 工具来读取信息并控制 Home Assistant。每个 URL 只公开其 AI 工具组中的 AI 工具。**Home Assistant** 组中的 AI 工具请参阅 [Home Assistant AI 工具列表](/home-assistant/integrations/llm/#list-of-home-assistant-ai-tools)。
 
-### 提示词
+### 提示
 
-提供的 [MCP Prompts](https://modelcontextprotocol.io/docs/concepts/prompts) 会告诉 LLM 如何调用这些工具。已配置的 LLM API 所使用的工具会被公开。
+Home Assistant 提供一个默认的 [MCP 提示](https://modelcontextprotocol.io/docs/concepts/prompts)。它告诉 AI app 如何使用 AI 工具。它包含该 URL 公开的 AI 工具组的说明。
+
+### 资源
+
+当 URL 公开 **设备控制** 时，Home Assistant 还提供一个名为 `homeassistant://assist/context-snapshot` 的只读 [MCP 资源](https://modelcontextprotocol.io/docs/concepts/resources)。
+
+此资源返回您公开的 实体 当前状态的纯文本快照。它与 **获取实时上下文** AI tool（`homeassistant__GetLiveContext`）的输出一致。当静态快照就足够时，它很有用。例如，您可以用它来检查 AI app 看到了什么。没有 **设备控制** 时，此资源不可用。
 
 ## 已知限制
 
-Home Assistant Model Context Protocol 集成目前仅支持部分 MCP 功能：
+Home Assistant Model Context Protocol 集成目前仅支持 MCP 功能的一个子集：
 
-| 功能 | Home Assistant 是否支持 |
-| ------- | --------- |
-| Prompts | ✅ |
-| Tools | ✅ |
-| Resources | ❌ |
-| Sampling | ❌ |
-| Notifications | ❌ |
-
+- **提示**：支持
+- **工具**：支持
+- **资源**：支持（仅限 **设备控制**）
+- **采样**：不支持
+- **通知**：不支持
 
 ## 故障排除
 
-由于 Claude for Desktop 是主要客户端，本节提供了针对它的故障排除信息。另请参阅 [Debugging in Claude Desktop](https://modelcontextprotocol.io/docs/tools/debugging#debugging-in-claude-desktop)。
+### 反复出现 OAuth 失败
 
-### LLM 客户端无法连接到 Home Assistant MCP 服务器
+#### 症状：多次登录尝试失败后无法访问 Home Assistant
 
-#### 症状：Failed to start MCP server: Could not start MCP server Home Assistant
-
-当你尝试将 Claude for Desktop 之类的客户端配置为连接 Home Assistant 时，应用会显示类似 “Failed to start MCP server: Could not start MCP server Home Assistant” 的消息。
-
-##### 说明
-
-这表示本地 MCP 服务器 `mcp-proxy` 无法启动。
+如果在 OAuth 设置流程中身份验证一直失败，最可能的原因是一个或多个 OAuth 详细信息不正确，例如客户端 ID 或 Home Assistant URL。
 
 ##### 解决方法
 
-请确认 `claude_desktop_config.json` 中的命令行参数是否正确。你也可以尝试手动运行该命令，以确认系统能够找到它。
+1. 检查客户端中的 OAuth 配置并验证详细信息：
+   - 确保 **客户端 ID** 是 AI app 的基础 URL（例如 Claude 使用 `https://claude.ai`，ChatGPT 使用 `https://chatgpt.com`），而绝不是您的 Home Assistant 实例 URL。IndieAuth 会验证重定向 URI 与客户端 ID 共享相同的协议和域名；将客户端 ID 设置为您的 Home Assistant 实例会导致授权流程失败。
+   - Home Assistant 不使用客户端密钥。如果客户端应用程序要求填写该字段，请输入任意文本；如果它是可选的，请留空。
+   - 确保用于访问 Home Assistant 的 URL 与 [![Open **设置** > **系统** > **网络** in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/) 中配置的 **内部 URL** 或 **外部 URL** 相匹配。
+2. 如果您在 Home Assistant 中明确启用了 IP 封禁，并且反复失败的登录尝试导致了封禁，请检查 Home Assistant 配置目录中的 `ip_bans.yaml` 文件。如果您的计算机 IP 地址或客户端的 IP 地址列在其中，请将其删除，重启 Home Assistant，然后再次尝试进行身份验证。
 
-#### 症状：“MCP server Home Assistant disconnected” 或 “Could not attach to MCP server Home Assistant”
+#### 症状：OAuth 发现失败或授权服务器元数据被拒绝
 
-当你尝试将 Claude Desktop 之类的客户端配置为连接 Home Assistant 时，应用会显示类似 “MCP server Home Assistant disconnected” 或 “Could not attach to MCP server Home Assistant” 的消息。
+当通过隧道、反向代理或自定义域名连接外部客户端（例如 ChatGPT 或 Claude）时，客户端无法完成 OAuth 发现，或者拒绝元数据并报出与 `issuer` 或注册端点相关的错误。
 
-##### 说明
+##### 描述
 
-这表示 MCP 服务器已经启动，但它在与 Home Assistant 通信时遇到了问题，或者 Home Assistant 中的 MCP 服务器尚未配置。
+这可能由两个原因导致：
+
+- **主机名或代理不匹配**：Home Assistant 会根据其配置的内部和外部 URL 检查传入的请求。如果 AI app 使用的主机名与配置的 URL 不匹配，或者反向代理头（`X-Forwarded-Host`、`X-Forwarded-Proto`）缺失或不匹配，Home Assistant 将无法解析 `/.well-known/oauth-authorization-server` 中的 `issuer` 并返回相对路径。符合规范的 OAuth 客户端会拒绝此元数据，因为 RFC 8414 要求 `issuer` 与用于发现它的 URL 相匹配。
+- **不支持动态客户端注册（RFC 7591）**：Home Assistant 使用 `draft-ietf-oauth-client-id-metadata-document` 标准（`client_id_metadata_document_supported: true`），而不是 RFC 7591 动态客户端注册。严格要求 RFC 7591 动态客户端注册的 AI 应用无法自动注册。
 
 ##### 解决方法
 
-要了解根本原因，请先检查客户端中的调试日志。以 Claude for Desktop 为例：
-
-1. 打开 **Settings...**。
-2. 选择 **Developer**。
-3. 选择 `Home Assistant` MCP 服务器。
-4. 选择 **Open Logs Folder**。
-5. 查看 `mcp-server-Home Assistant.log`。以下是已知问题及其解决方法：
-   - `Client error '404 Not Found' for url 'http://localhost:8123/api/mcp'`：这表示 Home Assistant 中尚未配置 MCP Server 集成。
-   - `Client error '401 Unauthorized' for url 'http://localhost:8123/api/mcp'`：这表示长期访问令牌不正确。
-...
+1. 前往 [![Open **设置** > **系统** > **网络** in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)，确保 **外部 URL**（或 **内部 URL**）与 AI 应用访问 Home Assistant 时使用的确切主机名和协议相匹配。
+2. 如果使用反向代理或隧道（例如 Cloudflare Tunnel），请确保 Home Assistant 已配置为信任来自代理的转发头。有关配置 **信任 X-Forwarded-For** 和 **受信任的代理** 的详细信息，请参阅 [HTTP 集成文档中的反向代理](/home-assistant/integrations/http/#reverse-proxies)。
+3. 如果 AI 应用支持手动 OAuth 配置（例如 ChatGPT 的用户自定义 OAuth 客户端），请手动输入授权和令牌端点，而不是依赖自动发现。
+4. 使用 [Home Assistant Link](/home-assistant/integrations/cloud/)（`https://<your-id>.ui.nabu.casa`）可以避免反向代理和隧道配置的陷阱，因为它会自动处理规范主机名和 SSL 终止。
 
 ## 移除集成
 
-你可以按照以下步骤移除此集成：
+此集成可以通过以下步骤移除：
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

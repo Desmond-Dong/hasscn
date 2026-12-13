@@ -1,142 +1,145 @@
 ---
 title: Notifications
-description: 'The Notify integration makes it possible to send notifications to a wide variety of platforms. To use it, you have to set up at least one notification。'
-
-ha_category:
-  - Notifications
 ha_release: 0.7
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: notify
 ha_integration_type: entity
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+description: 关于如何向 Home Assistant 添加用户通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Notifications
 
-The **Notify** integration makes it possible to send notifications to a wide variety of platforms. To use it, you have to set up at least one notification target (notifier). Check the [integrations list](/home-assistant/integrations/#notifications) for one that fits your use case.
+**Notify**（通知）集成 可以向各种平台发送通知。要使用它，你必须至少设置一个通知目标（notifier）。请查看[集成列表](/home-assistant/integrations/#notifications)，找到适合你用例的集成。
 
-如果您想向 Home Assistant 网页界面发送通知，您可以使用[持久通知集成](/home-assistant/integrations/persistent_notification/)。它可以作为自动配置的通知程序使用。有关更多详细信息，请参阅[其文档](/home-assistant/integrations/persistent_notification/)。
+如果你想向 Home Assistant 网页界面发送通知，可以使用[持久通知集成（Persistent Notification）](/home-assistant/integrations/persistent_notification/)。它作为一个自动配置的通知器提供。详情请参阅[其文档](/home-assistant/integrations/persistent_notification/)。
 
-:::note Building block integration
-This notifications is a building block integration that cannot be added to Home Assistant directly, but is used and provided by other integrations.
-A building block integration differs from a typical integration that connects to a device or service. Instead, other integrations use this notifications building block to provide entities, actions, and other functionality that you can use in your automations or dashboards.
-If one of your integrations uses this building block, this page documents the functionality the notifications building block offers.
+:::note
+**构建块集成**
+
+此 notifications 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
+
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 notifications 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
+
+如果您的某个集成具有此构建块，本页面将记录 notifications 构建块所提供的功能。
 :::
 
-## 通知实体的状态
+## Notify 实体状态
 
-通知实体的状态是上次发送消息的日期和时间。
+notify 实体的状态是一个时间戳，显示上次发送消息的日期和时间。Home Assistant 以 UTC 格式存储该时间戳，例如 `2026-01-01T12:00:00.123456+00:00`。Home Assistant 界面会以你本地的日期和时间格式显示它。
 
-<p 类='img'>
-<img src='/home-assistant/images/integrations/notify/state_notify.png' alt='显示开发人员工具中通知实体状态的屏幕截图' />
-显示开发人员工具中通知实体状态的屏幕截图。
-</p>
+此外，该实体还可能具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-此外，实体可以具有以下状态：
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-- **不可用**：该实体当前不可用。
-- **未知**：状态未知。
+## 动作列表
 
-## Action
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-旧的“notify”平台将公开一个通用的“notify”操作，可以调用该操作来发送通知。
+这些通知动作各有不同用途：
 
-| Data attribute | Optional | Description                                                                                                                |
-| -------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `message`      | no       | Body of the notification.                                                                                                  |
-| `title`        | yes      | Title of the notification.                                                                                                 |
-| `target`       | yes      | Some platforms allow specifying a recipient that will receive the notification. See your platform page if it is supported. |
-| `data`         | yes      | On platforms who have extended functionality. See your platform page if it is supported.                                   |
+- **发送通知消息**（`notify.send_message`）：向选定的一个或多个 notify 实体目标发送消息。当通知目的地可作为 notify 实体使用时，请使用此动作。
+- **发送持久通知**（`notify.persistent_notification`）：在 Home Assistant 通知面板中创建一条通知。
+- **发送通知**（`notify.notify`）：Home Assistant 能找到的第一个 notify 动作的简写形式。因此目的地并未被明确选择，消息可能不会发送到你期望的位置。当目的地很重要时，请选择特定的动作或 notify 实体。
 
-## Usage
+## 伴侣应用通知
 
-The different **Notify** integrations you have set up will each show up as a different automation action that you can use.
+一种常见的通知集成方式是通过适用于 Android 或 iOS 的 Home Assistant Companion（伴侣）应用。如果你的手机可作为 notify 实体使用，请使用**发送通知消息**动作并选择该手机作为目标。一些较旧的设置可能仍提供特定于手机的动作，例如 `notify.mobile_app_your_phone_name`。有关许多自定义选项，请参阅 [Companion 应用文档](https://companion.home-assistant.io/docs/notifications/notifications-basic)。
 
-自动包含一个通知集成，即持久通知，它在 Home Assistant Web 界面的侧边栏中创建通知。可以通过名为“通知：发送持久通知”的操作来选择此操作，该操作使用“notify.persistent_notification”操作。
+使用这些集成中的任何一个时，可视化自动化编辑器中的**消息**字段是将要发送的主要文本。其他字段是可选的，一些集成还支持额外的**数据**或**目标**信息来自定义动作。更多详情请参阅其集成文档。
 
-## Notify action
+通知也可以通过 [notify 动作组](/home-assistant/integrations/group/#notify-action-groups)发送。这些组允许你通过单次调用向多个设备发送通知，或者只需在一个地方进行更改即可更新接收通知的设备。
 
-集成还可以实现通知实体平台。实体平台实现将及时取代旧的通知操作。有一个实体平台操作“send_message”，它允许您向多个通知实体发送通知消息。
+## 通知自动化示例
 
-| Data attribute | Optional | Description                |
-| -------------- | -------- | -------------------------- |
-| `message`      | no       | Body of the notification.  |
-| `title`        | yes      | Title of the notification. |
+当 Home Assistant 在恰当的时刻发送通知时，通知最为有用，例如当有事情需要你关注时，或者当你希望消息在界面中保持可见时。下面的示例展示了在自动化中使用通知动作的两种常见方式。
 
-## 配套应用程序通知
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-常见的通知集成是通过适用于 Android 或 iPhone 的 Home Assistant Companion 应用程序进行的。可以通过“通过 mobile_app_your_phone_name 发送通知”操作来选择此操作，该操作使用“notify.mobile_app_your_phone_name”操作。有关大量自定义选项，请参阅[配套应用程序文档](https://companion.home-assistant.io/docs/notifications/notifications-basic)。
+### 自动化：车库门保持打开时发送通知
 
-对于任何这些集成，自动化编辑器中输入的“消息”数据都是将发送的主要文本。其他字段是可选的，并且某些集成支持额外的“数据”或“目标”信息来自定义操作。有关更多详细信息，请参阅他们的集成文档。
+当车库门已打开 10 分钟时，此自动化会向你的手机发送一条消息。
 
-请注意，“notify.notify”操作是系统可以找到的第一个通知操作的简写。它可能无法按预期工作。选择特定操作以确保您的消息到达正确的位置。
+- **触发器**：状态改变
+  - **实体**：车库门（`binary_sensor.garage_door`）
+  - **到**：On
+  - **持续至少**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：车库门已打开 10 分钟。
 
-还可以使用[通知组](https://www.home-assistant.io/integrations/group/#notify-groups)发送通知。这些允许您通过一次调用将通知发送到多个设备，或者仅通过在一个位置更改来更新通知的设备。
+<details>
+<summary>车库门通知的 YAML 示例</summary>
 
-###测试是否有效
-
-After you set up a [notifier](/home-assistant/integrations/#notifications), a simple way to test if you have set up your notify platform correctly is to open [**Settings** > **Developer tools** > **Actions**](https://my.home-assistant.io/redirect/developer_services/) tab from the sidebar. Choose your action from the **Action** dropdown menu depending on the integration you want to test, such as **Notifications: Send a persistent notification** or **Notifications: Send a notification via mobile_app_your_phone_name**. Enter your message into the **message** field, and select the **Perform action** button.
-
-要测试实体平台操作，请选择“notify.send_message”操作，然后选择“entity”、“device”、“area”或“label”中的一项或多项。然后，提供一条“消息”。
-
-### 实体平台通知操作示例
-
-Under [**Settings** > **Developer tools** > **Actions**](https://my.home-assistant.io/redirect/developer_services/), select the **Notifications: Send a notification message** action. Select some target entities using the entity selectors, enter a message and test sending it.
-
-If you switch to view the YAML data under **Developer tools**, it will appear as below. The same action can be chosen in automation. The YAML will appear the same:
-
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-action: notify.send_message
-data:
-  entity_id: notify.my_direct_message_notifier
-  message: "You have an update!"
-  title: "Status changed"
+automation: |
+  alias: "Notify when the garage door stays open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.garage_door
+      to: "on"
+      for: "00:10:00"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          The garage door has been open for 10 minutes.
 ```
 
+</details>
 
-通知集成支持指定[模板](/home-assistant/docs/configuration/templating/)。这将允许您在通知中使用 Home Assistant 中实体的当前状态，或使用更复杂的逻辑来决定发送的消息。
+</details>
 
+### 自动化：检测到漏水时显示持久通知
+
+当漏水传感器检测到水分时，此自动化会在 Home Assistant 界面中显示一条通知。
+
+- **触发器**：状态改变
+  - **实体**：厨房漏水传感器（`binary_sensor.kitchen_leak`）
+  - **到**：On
+- **动作**：发送持久通知
+  - **标题**：检测到漏水
+  - **消息**：厨房漏水传感器检测到水分。
+
+<details>
+<summary>漏水通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-actions:
-  action: notify.send_message
-  data:
-    entity_id: notify.my_direct_message_notifier
-    message: "You have {{ states('todo.shopping_list') }} items on your shopping list."
+automation: |
+  alias: "Show a kitchen leak notification"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.kitchen_leak
+      to: "on"
+  actions:
+    - action: notify.persistent_notification
+      data:
+        title: "Water leak detected"
+        message: "The kitchen leak sensor detected moisture."
 ```
 
+</details>
 
-### 旧通知操作的示例
+</details>
 
-在 **开发人员工具** 的 **操作** 选项卡上，选择 **通知：发送持久通知** 操作。输入消息并测试发送。
+## 测试通知动作
 
-If you switch to view the YAML data under **Developer tools**, it will appear as below. The same action can be chosen in automation actions, whose YAML will appear the same:
+设置好[通知器](/home-assistant/integrations/#notifications)后，在**工具**中测试其动作。
 
-
-```yaml
-action: notify.persistent_notification
-data:
-  message: "Can you hear me now?"
-```
-
-
-通知集成支持指定[模板](/home-assistant/docs/configuration/templating/)。这将允许您在通知中使用 Home Assistant 中实体的当前状态，或使用更复杂的逻辑来决定发送的消息。
-
-
-```yaml
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: "You have {{ states('todo.shopping_list') }} items on your shopping list."
-```
-
-
-```yaml
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: "The sun is {% if is_state('sun.sun', 'above_horizon') %}up{% else %}down{% endif %}!"
-```
-
-
+1. 前往 [![Open **Settings** > **Tools** > **Actions** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_actions.svg)](https://my.home-assistant.io/redirect/tools_actions/)。
+2. 在**动作**下拉菜单中，选择你要测试的动作，例如**发送通知消息**或**发送持久通知**。
+3. 如果你正在测试 `notify.send_message`，请使用**实体**、**设备**、**区域**、**楼层**或**标签**选择一个或多个目标。
+4. 在**消息**中输入通知文本。
+5. 选择**执行动作**。

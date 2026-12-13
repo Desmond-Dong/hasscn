@@ -1,59 +1,75 @@
 ---
 title: Tibber
-description: '如果你是 Tibber(https://tibber.com/) 客户，Tibber 集成会提供一个显示当前电价的传感器。 如果你有 Tibber Pulse(https://tibber.com/no/store/produkt/pulse) 或 Watty(https://tibber.com/se/st。'
-ha_category:
-  - Binary sensor
-  - Energy
-  - Notifications
-  - Sensor
 ha_release: 0.8
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@danielhiversen'
 ha_domain: tibber
+ha_integration_type: hub
+ha_category:
+  - Energy prices
+  - Meters & monitoring
+ha_iot_class: Cloud Polling
 ha_config_flow: true
+ha_codeowners:
+  - @danielhiversen
 ha_platforms:
   - binary_sensor
   - diagnostics
   - notify
   - sensor
-ha_integration_type: hub
+description: 在 Home Assistant 中集成 Tibber 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Tibber
 
-如果你是 [Tibber](https://tibber.com/) 客户，**Tibber** 集成会提供一个显示当前电价的传感器。
-如果你有 [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) 或 [Watty](https://tibber.com/se/store/produkt/watty-smart-energimatare)，还会显示实时用电量。你还会获得月度用电量、月度费用和月度峰值小时的传感器。如果你有实时电表，数据每小时更新一次，否则每天更新一次。系统会生成每小时用电量和费用的统计信息，可在[能源仪表板](/home-assistant/docs/energy/)中使用（ID 为 `tibber:energy_consumption_HOMEID` 和 `tibber:energy_totalcost_HOMEID`）。如果你会发电，还会生成每小时发电量和收益的统计信息，也可在该仪表板中使用（ID 为 `tibber:energy_production_HOMEID` 和 `tibber:energy_profit_HOMEID`）。
+**Tibber** 集成 集成为您提供一个显示当前电价的传感器（前提您是 [Tibber](https://tibber.com/) 客户）。
+如果您拥有 [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) 或 [Watty](https://tibber.com/se/store/produkt/watty-smart-energimatare)，它还会实时显示用电量。您将获得月度用电量、月度费用和月度峰值小时的传感器。如果您有实时电表，它每小时更新一次，否则每天更新一次。系统会生成包含每小时用电量和费用数据的统计数据，可用于[能源仪表盘](/home-assistant/docs/energy/)（其 id 为 `tibber:energy_consumption_HOMEID` 和 `tibber:energy_totalcost_HOMEID`）。如果您有发电，还会生成包含每小时发电量和收益数据的统计数据，同样可在那里使用（其 id 为 `tibber:energy_production_HOMEID` 和 `tibber:energy_profit_HOMEID`）。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Notifications](#notifications)
-- [Sensor](#sensor)
+- [二进制传感器](#binary-sensor)
+- [通知](#notifications)
+- [传感器](#sensor)
 
 ## 设置
 
-前往 [developer.tibber.com/settings/accesstoken](https://developer.tibber.com/settings/accesstoken) 获取你的 API 令牌。
-
+前往 [developer.tibber.com/settings/accesstoken](https://developer.tibber.com/settings/accesstoken) 获取您的 API 令牌。
 
 ## Client ID 和 client secret（Tibber Data API）
 
 1. 前往 Tibber 开发者门户 https://data-api.tibber.com/clients/manage。
-2. 创建一个新的客户端。
+2. 创建一个新客户端。
 3. 为 Home Assistant 添加重定向 URI：
    - `https://my.home-assistant.io/redirect/oauth`
 
-4. 保存应用。
+4. 保存该应用。
 5. 复制 **client ID** 和 **client secret**。
-6. 前往 [**Settings** > **Devices & services** > **Application credentials**](https://my.home-assistant.io/redirect/application_credentials/)，添加 Tibber 凭据，并粘贴你的 client ID 和 client secret。
+6. 前往 [![Open **Settings** > **Devices & services** > **Application credentials** in your Home Assistant instance.](https://my.home-assistant.io/badges/application_credentials.svg)](https://my.home-assistant.io/redirect/application_credentials/)，添加 Tibber 凭据，并粘贴您的 client ID 和 client secret。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Tibber hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tibber)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tibber) 按钮。
+
+- 搜索 **Tibber** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 ## 通知
 
-Tibber 可通过调用 [`notify.send_message` 操作](/home-assistant/integrations/notify/)来发送通知。它会向 Tibber 账户中注册的所有设备发送通知。
+Tibber 可以通过调用 [`notify.send_message` 动作](/home-assistant/integrations/notify/)发送通知。它会向 Tibber 账户中注册的所有设备发送通知。
 
 要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
@@ -70,34 +86,34 @@ actions:
 
 ## 传感器
 
-如果你是 [Tibber](https://tibber.com/) 客户，`tibber` 传感器会提供当前电价。
-你还会获得月度用电量、月度费用和月度峰值小时的传感器。
-如果你有 Tibber Pulse，它还会显示实时用电量。
+如果您是 [Tibber](https://tibber.com/) 客户，`tibber` 传感器会提供当前电价。
+您还会获得月度用电量、月度费用和月度峰值小时的传感器。
+如果您拥有 Tibber Pulse，它还会实时显示用电量。
 
 ## 可用传感器
 
-- 自午夜起累计费用（需要有效的 Tibber 电力套餐）
-- 自午夜起消耗的千瓦时
-- 自午夜起净发电量（千瓦时）
-- 自上一个整点切换以来的净发电量（千瓦时）
+- 自午夜起累计费用（需要有效的 Tibber 电力合约）
+- 自午夜起消耗的 kWh
+- 自午夜起净发电量（kWh）
+- 自上一个整点起净发电量（kWh）
 - L1、L2 和 L3 上的电流
-- 当前小时用电量估算（千瓦时）
-- 自上一个整点切换以来消耗的千瓦时
-- 自午夜起的平均功耗（瓦）
-- 最近一次电表有功输入寄存器状态（千瓦时）
-- 最近一次电表有功输出寄存器状态（千瓦时）
-- 自午夜起峰值功耗（瓦）
-- 自午夜起最低功耗（瓦）
-- 当前用电功耗（瓦）
-- 当前用电功耗（瓦）
-- 当前净发电量（A-，瓦）
-- 总电价（能源费 + 税费）
-- 设备信号强度（Pulse 为 dB；Watty 为百分比）
-- 第 1、2、3 相电压
+- 当前小时用电量估算
+- 自上一个整点起消耗的 kWh
+- 自午夜起平均用电量（瓦特）
+- 电表最近一次正向有功寄存器状态（kWh）
+- 电表最近一次反向有功寄存器状态（kWh）
+- 自午夜起峰值用电量（瓦特）
+- 自午夜起最小用电量（瓦特）
+- 当前用电量（瓦特）
+- 当前用电量（瓦特）
+- 当前净发电量（A-）（瓦特）
+- 总价格（能源 + 税费）
+- 设备信号强度（Pulse - dB；Watty - 百分比）
+- 相位 1、2 和 3 的电压
 - 月度费用
 - 月度净用电量
 - 月度峰值小时
-- 最大每小时用电量发生时间
+- 最大小时用电量的时间
 - 储能荷电状态
 - 储能目标荷电状态
 - 剩余续航里程
@@ -110,73 +126,35 @@ Tibber 集成提供二进制传感器。
 
 ## 可用二进制传感器
 
+### 充电桩传感器
 
-### 充电器传感器
-
-- Charging：表示充电器当前是否正在为车辆充电。
-- Plug：表示是否有车辆已连接到充电器。
+- 充电中：指示充电桩当前是否正在为车辆充电
+- 插头：指示车辆是否已插入充电桩
 
 ### 电动车传感器
 
-- Charging：表示电动车当前是否正在充电。
-- Plug：表示电动车当前是否已连接。
+- 充电中：指示电动车当前是否正在充电
+- 插头：指示电动车是否已插入
 
-### 加热设备
+### 加热器
 
-- Power：表示智能插座或温控器当前是否处于通电状态。
+- 电源：指示智能插座或恒温器是否已通电
 
-## 操作
+## 动作
 
-每小时电价通过[操作](/home-assistant/docs/scripts/perform-actions/)暴露。这些操作会用价格数据填充[响应数据](/home-assistant/docs/scripts/perform-actions#use-templates-to-handle-response-data)。
+电价通过一个返回包含价格数据的[响应数据](/home-assistant/docs/automation/action/#action-response-data)的动作来提供。
 
-### 操作：Get prices
+## 动作列表
 
-`tibber.get_prices` 操作用于获取每小时能源价格。
-
-| Data attribute | Optional | Description                                           | Example             |
-| -------------- | -------- | ----------------------------------------------------- | ------------------- |
-| `start`        | yes      | 获取价格的开始时间。默认为今天 00:00:00              | 2024-01-01 00:00:00 |
-| `end`          | yes      | 获取价格的结束时间。默认为明天 00:00:00              | 2024-01-01 00:00:00 |
-
-#### 响应数据
-
-响应数据是一个字典，包含每个 Home 的能源价格。`start_time` 由 API 以本地时间返回。
-
-```json
-{
-  "prices": {
-    "Nickname_Home":[
-      {
-        "start_time": "2023-12-09 03:00:00+02:00",
-        "price": 0.46914,
-      },
-      {
-        "start_time": "2023-12-09 04:00:00+02:00",
-        "price": 0.46914,
-      }
-    ],
-    "Nickname_Home_2":[
-      {
-        "start_time": "2023-12-09 03:00:00+02:00",
-        "price": 0.46914,
-      },
-      {
-        "start_time": "2023-12-09 04:00:00+02:00",
-        "price": 0.46914,
-      }
-    ]
-  }
-}
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 示例
 
-本节提供一些在实际场景中使用此传感器的示例。
+在本节中，您将找到一些如何使用此传感器的实际示例。
 
 ### 电价
 
-你可以基于电价创建自动化。该传感器带有 `max_price` 和 `min_price` 属性，分别表示当天的最高价和最低价。以下示例会在价格高于当天最高价的 90% 时发送通知：
-
+电价可用于创建自动化。该传感器具有 `max_price` 和 `min_price` 属性，分别表示当天的最高和最低价格。以下示例演示了当价格超过当天最高价格的 90% 时发送通知：
 
 ```yaml
 - alias: "Electricity price"
@@ -194,5 +172,3 @@ Tibber 集成提供二进制传感器。
        target: "device/daniel_telefon_cat"
        message: "The electricity price is now {{ states('sensor.electricity_price_hamretunet_10') }}"
 ```
-
-

@@ -1,62 +1,80 @@
 ---
 title: Chacon DiO
-description: 'Chacon Dio 设备(https://chacon.com/) 是可以通过 RF 433 MHz 或 Wi-Fi 控制的智能家居设备。 此集成让您可以使用 Wi-Fi 连接，使 Home Assistant 可以列出您的 Chacon Dio 设备并实时与它们交互，就像厂商的智能手机应用程序一样。'
-ha_category:
-  - Cover
-  - Switch
 ha_release: 2024.8
+ha_domain: chacon_dio
+ha_category:
+  - Plugs & switches
+  - Blinds & curtains
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - '@cnico'
-ha_domain: chacon_dio
+  - @cnico
 ha_platforms:
   - cover
   - switch
-ha_integration_type: integration
+description: 有关如何在 Home Assistant 中集成 Chacon Dio 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Chacon DiO
 
-[Chacon Dio 设备](https://chacon.com/) 是可以通过 RF 433 MHz 或 Wi-Fi 控制的智能家居设备。
-此集成让您可以使用 Wi-Fi 连接，使 Home Assistant 可以列出您的 Chacon Dio 设备并实时与它们交互，就像厂商的智能手机应用程序一样。
+[Chacon Dio 设备](https://chacon.com/) 是可通过 RF 433 MHz 或 Wi-Fi 控制的联网家居设备。
+此集成让你能够使用 Wi-Fi 连接，使 Home Assistant 可以列出你的 Chacon Dio 设备并与其实时交互，方式与厂商的智能手机应用程序相同。
 
-目前在 Home Assistant 中支持以下设备类型：
+目前 Home Assistant 中支持以下设备类型：
 
-- [遮盖](#cover)
-- [开关](#switch)
+- [Cover](#cover)
+- [Switch](#switch)
 
-## 前提条件
+## 先决条件
 
-您需要使用该设备的独立应用程序来注册用户名和密码。
+你需要使用此设备的独立应用程序来注册用户名和密码。
 
 - [Google](https://play.google.com/store/apps/details?id=com.chacon.dioone)
 - [Apple](https://apps.apple.com/app/id1493503504)
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Chacon DiO integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## 遮盖
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=chacon_dio)
 
-遮盖平台将 Chacon Dio 设备集成到 Home Assistant 中以管理遮盖（如 REV-SHUTTER 型号），可以控制以下内容：
+<details>
+<summary>手动配置步骤</summary>
 
-- 获取遮盖的**状态**（是否连接、位置和当前运动）
-- **打开/关闭/停止**遮盖
-- **设置位置**（0-100%）
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## 开关
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-开关平台将 Chacon Dio 设备集成到 Home Assistant 中以管理开关（如 REV-SWITCH 型号），可以控制以下内容：
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=chacon_dio) 按钮。
 
-- 获取开关的**状态**（是否连接和开/关状态）
-- **打开/关闭**开关
+- 搜索 **Chacon DiO** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## Cover
+
+Cover 平台将 Chacon Dio 设备集成到 Home Assistant 中，以管理 Cover（例如 REV-SHUTTER 型号），从而可以控制以下内容：
+
+- 获取 Cover 的**状态**（是否已连接、位置和当前运动状态）
+- **打开/关闭/停止** Cover
+- **设置 Cover 的位置**（0-100%）
+
+## Switch
+
+Switch 平台将 Chacon Dio 设备集成到 Home Assistant 中，以管理 Switch（例如 REV-SWITCH 型号），从而可以控制以下内容：
+
+- 获取 Switch 的**状态**（是否已连接以及开/关状态）
+- **打开/关闭** Switch
 
 ## 动作
 
-在极少数情况下，如 Wi-Fi 中断，您可能需要手动更新设备状态。您可以使用 `homeassistant.update_entity` 动作手动刷新设备状态。
+在极少数情况下，例如 Wi-Fi 中断时，你可能需要手动更新设备的状态。你可以使用 `homeassistant.update_entity` 动作来手动刷新设备状态。
 
 ## 提示
 
-您可以使用[分组集成](/home-assistant/integrations/group)按应用程序建议的方式对实体进行分组（例如一楼的所有遮盖）。
-您可以使用任何遮盖卡片来获得遮盖的特定显示。
+你可以使用 [group 集成](/home-assistant/integrations/group) 将实体分组，正如应用程序所建议的那样（例如一楼的 Cover）。
+你可以使用任何 Cover 卡片来以特定方式显示 Cover。

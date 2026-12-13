@@ -1,18 +1,15 @@
 ---
 title: Fully Kiosk Browser
-description: 'Fully Kiosk Browser(https://www.fully-kiosk.com) 是一款功能强大的 Android 设备信息亭浏览器。它提供多种用于监控和控制 Android 设备的功能。通过此集成，您可以在 Home Assistant 中控制设备并查看其状态。'
-ha_category:
-  - Binary sensor
-  - Camera
-  - Notifications
-  - Sensor
-  - Switch
 ha_release: 2022.9
+ha_domain: fully_kiosk
+ha_integration_type: device
+ha_category:
+  - Computers & network
 ha_iot_class: Local Polling
+ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - '@cgarwood'
-ha_domain: fully_kiosk
+  - @cgarwood
 ha_platforms:
   - binary_sensor
   - button
@@ -24,151 +21,120 @@ ha_platforms:
   - number
   - sensor
   - switch
-ha_integration_type: device
-ha_dhcp: true
-ha_quality_scale: bronze
+description: 将 Fully Kiosk Browser 与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Fully Kiosk Browser
 
-[Fully Kiosk Browser](https://www.fully-kiosk.com) 是一款功能强大的 Android 设备信息亭浏览器。它提供多种用于监控和控制 Android 设备的功能。通过此集成，您可以在 Home Assistant 中控制设备并查看其状态。
+[Fully Kiosk Browser](https://www.fully-kiosk.com) 是一款适用于 Android 设备的强大 Kiosk 浏览器。它提供了多种用于监控和控制 Android 设备的功能。此集成让您能够在 Home Assistant 中控制您的设备并查看其状态。
 
 ## 要求
 
-此集成要求您在 Fully Kiosk Browser 应用中启用 Fully Remote Admin 功能。该功能需要付费的 Fully Plus 许可证。您可以免费试用，但 Fully Kiosk Browser 会在设备上显示水印。
+此集成要求在 Fully Kiosk Browser 应用中启用 Fully Remote Admin 功能。该功能需要付费的 Fully Plus 许可证。您可以免费试用，但 Fully Kiosk Browser 会在您的设备上显示水印。
 
-您需要知道设备的 IP 地址，以及您在 Fully Kiosk Browser 应用中设置的 Fully Remote Admin 密码。
+您需要设备的 IP 地址，以及在 Fully Kiosk Browser 应用中设置的 Fully Remote Admin 密码。
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+## 配置
 
-```yaml
-Host:
-  description: 您设备的 IP 地址或主机名。
-Password:
-  description: 来自 Fully Kiosk Browser 应用的 Fully Remote Admin 密码。
-Uses an SSL certificate:
-  description: Fully Kiosk Browser 是否已配置为在连接时使用 SSL 证书。
-Verify SSL certificate:
-  description: 连接到 Fully Kiosk Browser 时是否验证 SSL 证书。若使用自签名证书，应关闭此项。
-```
+要将 Fully Kiosk Browser device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fully_kiosk)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fully_kiosk) 按钮。
+
+- 搜索 **Fully Kiosk Browser** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`主机`**：设备的 IP 地址或主机名。
+- **`密码`**：来自 Fully Kiosk Browser 应用的 Fully Remote Admin 密码。
+- **`使用 SSL 证书`**：Fully Kiosk Browser 是否配置为使用 SSL 证书进行连接。
+- **`验证 SSL 证书`**：连接到 Fully Kiosk Browser 时是否验证 SSL 证书。对于自签名证书，此项应关闭。
 
 ## 功能
 
-以下内容可作为传感器使用：
+以下内容以传感器形式提供：
 
-- 设备是否已接通电源
-- 信息亭模式是否启用
+- 设备已插入
+- Kiosk 模式启用/禁用
 - 电池电量
 - 当前页面
 - 当前前台应用
 - 设备可用存储空间
-- 设备可用内存
+- 设备可用 RAM
 
-可用控制项包括：
+以下控件可用：
 
-- 将 Fully Kiosk 切换到前台
-- 将 Fully Kiosk 切换到后台
+- 将 Fully Kiosk 调至前台
+- 将 Fully Kiosk 调至后台
 - 加载起始 URL
 - 重启 Fully Kiosk Browser 应用
-- 重启设备（需要 root）
-- 打开或关闭维护模式
-- 锁定或解锁信息亭模式
-- 打开或关闭移动侦测
-- 打开或关闭屏保
-- 设置屏保计时器
-- 设置屏保亮度
-- 打开或关闭屏幕
-- 设置熄屏计时器
-- 设置屏幕亮度
+- 重启您的设备（需要 root 权限）
+- 维护模式开/关
+- 锁定/解锁 Kiosk 模式
+- 运动检测开/关
+- 屏幕保护程序开/关
+- 屏幕保护程序计时器
+- 屏幕保护程序亮度
+- 屏幕开/关
+- 屏幕关闭计时器
+- 屏幕亮度
 - 播放和停止媒体文件
 - 设置设备音量
 - 清除 Fully Kiosk Browser 缓存
 
-以下内容可作为摄像头实体使用：
+以下内容以摄像头实体形式提供：
 
-- 摄像头（仅当 **Motion detection** 设为 **On** 时，摄像头才能在 Fully Kiosk 中工作）。
+- 摄像头（仅当**运动检测**设置为**开启**时，Fully Kiosk 中的摄像头才起作用）。
 
-以下内容可作为图像实体使用：
+以下内容以图像实体形式提供：
 
-- 屏幕截图
+- 截图
 
-以下通知实体可用于 `notify.send_message` 动作：
+以下通知实体可用，可传递给 `notify.send_message` 动作：
 
 - 文本转语音
 - 覆盖消息
 
 :::note
-Fully Kiosk Browser 应用不会返回设备音量或媒体播放状态，因此我们无法显示当前音量级别或播放状态。
-
+Fully Kiosk Browser 应用不提供有关设备音量或媒体播放状态的反馈，因此我们无法显示当前音量级别或播放状态。
 :::
-## 动作
 
-**动作 `load_url`**
+## 动作列表
 
-您可以使用 `fully_kiosk.load_url` 动作让平板打开指定 URL。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-| 数据属性 | 可选 | 说明 |
-| -------- | ---- | ---- |
-| `device_id` | 是 | 要加载该 URL 的设备 ID（或设备 ID 列表） |
-| `url` | 是 | 要加载的 URL |
+## 数据更新
 
-示例：
-
-```yaml
-action: fully_kiosk.load_url
-data:
-  url: "https://home-assistant.io"
-target:
-  device_id: a674c90eca95eca91f6020415de07713
-```
-
-**动作 `set_config`**
-
-您可以使用 `fully_kiosk.set_config` 动作修改 Fully Kiosk Browser 的多种配置参数。
-
-| 数据属性 | 可选 | 说明 |
-| -------- | ---- | ---- |
-| `device_id` | 否 | 要应用配置的设备 ID（或设备 ID 列表） |
-| `key` | 否 | 配置参数键名。可用键名列表可在 Fully Kiosk Browser 远程管理面板中选择 **Show keys** 查看 |
-| `value` | 否 | 要设置的配置参数值 |
-
-示例：
-
-```yaml
-action: fully_kiosk.set_config
-data:
-  key: "startURL"
-  value: "https://home-assistant.io"
-target:
-  device_id: a674c90eca95eca91f6020415de07713
-```
-
-**动作 `start_application`**
-
-您可以使用 `fully_kiosk.start_application` 动作让平板启动指定应用。
-
-| 数据属性 | 可选 | 说明 |
-| -------- | ---- | ---- |
-| `device_id` | 是 | 要启动应用的设备 ID（或设备 ID 列表） |
-| `application` | 是 | 要启动应用的包名 |
-
-示例：
-
-```yaml
-action: fully_kiosk.start_application
-data:
-  application: "de.ozerov.fully"
-target:
-  device_id: a674c90eca95eca91f6020415de07713
-```
+此集成每 30 秒对每台 Fully Kiosk Browser 设备 轮询 一次。
 
 ## 移除集成
 
-此集成遵循标准的集成移除流程，不需要额外步骤。
+此集成遵循标准的集成移除流程。无需额外步骤。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

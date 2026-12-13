@@ -1,0 +1,5193 @@
+{
+ "apply": false,
+ "sections": {
+  "integrations": {
+   "total": 1646,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 1646,
+   "english": 0,
+   "flagged": 52,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "dashboards": {
+   "total": 56,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 55,
+   "english": 0,
+   "flagged": 1,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "actions": {
+   "total": 1130,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 1130,
+   "english": 0,
+   "flagged": 2,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "conditions": {
+   "total": 173,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 173,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "triggers": {
+   "total": 224,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 224,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "template-functions": {
+   "total": 207,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 207,
+   "english": 0,
+   "flagged": 1,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "building-blocks": {
+   "total": 14,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 14,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "connectivity": {
+   "total": 9,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 9,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "help": {
+   "total": 4,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 4,
+   "english": 0,
+   "flagged": 0,
+   "removed": 0,
+   "removedList": []
+  },
+  "tag": {
+   "total": 1,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 1,
+   "english": 0,
+   "flagged": 0,
+   "removed": 0,
+   "removedList": []
+  },
+  "link": {
+   "total": 3,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 3,
+   "english": 0,
+   "flagged": 0,
+   "removed": 0,
+   "removedList": []
+  },
+  "faq": {
+   "total": 29,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 29,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "common-tasks": {
+   "total": 11,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 11,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "more-info": {
+   "total": 47,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 47,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "voice_control": {
+   "total": 29,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 29,
+   "english": 0,
+   "flagged": 1,
+   "removed": 0,
+   "removedList": []
+  },
+  "getting-started": {
+   "total": 9,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 9,
+   "english": 0,
+   "flagged": 0,
+   "removed": 0,
+   "removedList": []
+  },
+  "installation": {
+   "total": 10,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 10,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "developers": {
+   "total": 2,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 2,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "changelogs": {
+   "total": 59,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 58,
+   "english": 0,
+   "flagged": 0,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  },
+  "docs": {
+   "total": 89,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 89,
+   "english": 0,
+   "flagged": 0,
+   "removed": 12,
+   "removedList": [
+    "authentication/index",
+    "automation/index",
+    "blueprint/index",
+    "configuration/index",
+    "energy/index",
+    "frontend/index",
+    "index",
+    "organizing/index",
+    "scene/index",
+    "scripts/index",
+    "tools/index",
+    "z-wave/index"
+   ]
+  },
+  "blog": {
+   "total": 556,
+   "added": 0,
+   "updated": 0,
+   "unchanged": 556,
+   "english": 0,
+   "flagged": 70,
+   "removed": 1,
+   "removedList": [
+    "index"
+   ]
+  }
+ },
+ "flagged": [
+  {
+   "out": "integrations/aeotec.md",
+   "src": "_integrations/aeotec.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/airgradient.md",
+   "src": "_integrations/airgradient.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/apollo_automation.md",
+   "src": "_integrations/apollo_automation.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/aqara.md",
+   "src": "_integrations/aqara.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/bega.md",
+   "src": "_integrations/bega.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/blebox.md",
+   "src": "_integrations/blebox.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"blebox/close_shutters_at_sunset.yaml\"",
+    "blueprint_example:blueprint=\"blebox/close_gate_on_leave.yaml\"",
+    "blueprint_example:blueprint=\"blebox/close_covers_on_high_wind.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/calendar.md",
+   "src": "_integrations/calendar.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Example: Calendar Event Notification",
+    "summary-en:Example: Calendar Event Light Schedule"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/casper_glow.md",
+   "src": "_integrations/casper_glow.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"casper_glow/bedtime_routine.yaml\"",
+    "blueprint_example:blueprint=\"casper_glow/pause_on_motion.yaml\"",
+    "blueprint_example:blueprint=\"casper_glow/turn_on_pause_nightlight.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/data_grand_lyon.md",
+   "src": "_integrations/data_grand_lyon.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"data_grand_lyon/refresh_during_time_window.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/duco.md",
+   "src": "_integrations/duco.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"duco/co2_ventilation.yaml\"",
+    "blueprint_example:blueprint=\"duco/humidity_ventilation.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/easyenergy.md",
+   "src": "_integrations/easyenergy.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"easyenergy/easyenergy_low_price_notification.yaml\"",
+    "blueprint_example:blueprint=\"easyenergy/easyenergy_low_price_switch.yaml\"",
+    "blueprint_example:blueprint=\"easyenergy/easyenergy_all_in_price_sensor.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/eltako.md",
+   "src": "_integrations/eltako.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/eve.md",
+   "src": "_integrations/eve.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/everything_smart_home.md",
+   "src": "_integrations/everything_smart_home.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/fireavert.md",
+   "src": "_integrations/fireavert.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/frient.md",
+   "src": "_integrations/frient.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/guntamatic.md",
+   "src": "_integrations/guntamatic.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"guntamatic/low-buffer-load.yaml\"",
+    "blueprint_example:blueprint=\"guntamatic/maintenance-reminders.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/heatit.md",
+   "src": "_integrations/heatit.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/heiman.md",
+   "src": "_integrations/heiman.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/homewizard.md",
+   "src": "_integrations/homewizard.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/huum.md",
+   "src": "_integrations/huum.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"huum/sauna_ready.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/hydroquebec_peak.md",
+   "src": "_integrations/hydroquebec_peak.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"hydroquebec_peak/peak_event_actions.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/indevolt.md",
+   "src": "_integrations/indevolt.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"indevolt/manage_auto_emergency_soc.yaml\"",
+    "blueprint_example:blueprint=\"indevolt/smart_discharge.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/iotorero.md",
+   "src": "_integrations/iotorero.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/konnected_esphome.md",
+   "src": "_integrations/konnected_esphome.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/ledvance.md",
+   "src": "_integrations/ledvance.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/leviton_z_wave.md",
+   "src": "_integrations/leviton_z_wave.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/lifx.md",
+   "src": "_integrations/lifx.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"lifx/pulse_on_state_change.yaml\"",
+    "blueprint_example:blueprint=\"lifx/sky_effect_at_sunset.yaml\"",
+    "blueprint_example:blueprint=\"lifx/clean_cycle_overnight.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/litterrobot.md",
+   "src": "_integrations/litterrobot.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"litterrobot/clean_area_on_cycle.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/midea.md",
+   "src": "_integrations/midea.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"midea/midea_turn_off_climate_on_window_open.yaml\"",
+    "blueprint_example:blueprint=\"midea/midea_cool_room_when_too_warm.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/minecraft_server.md",
+   "src": "_integrations/minecraft_server.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"minecraft_server/minecraft_server_offline_alert.yaml\"",
+    "blueprint_example:blueprint=\"minecraft_server/minecraft_server_latency_alert.yaml\"",
+    "blueprint_example:blueprint=\"minecraft_server/minecraft_server_player_count_changed.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/monzo.md",
+   "src": "_integrations/monzo.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"monzo/keep_account_at_target.yaml\"",
+    "blueprint_example:blueprint=\"monzo/reimburse_merchant_from_pot.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/motionblinds_matter.md",
+   "src": "_integrations/motionblinds_matter.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/nest.md",
+   "src": "_integrations/nest.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Google Home App Notification Settings"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/nuki_matter.md",
+   "src": "_integrations/nuki_matter.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/openuv.md",
+   "src": "_integrations/openuv.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"openuv/daylight_refresh.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/reolink.md",
+   "src": "_integrations/reolink.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/sensereo.md",
+   "src": "_integrations/sensereo.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/shelly_zwave.md",
+   "src": "_integrations/shelly_zwave.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/sleep_as_android.md",
+   "src": "_integrations/sleep_as_android.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"sleep_as_android/sleep_as_android_trigger_app_actions.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/solarman.md",
+   "src": "_integrations/solarman.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"solarman/solarman_voltage_threshold_notification.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/switchbot.md",
+   "src": "_integrations/switchbot.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/switchbot_matter.md",
+   "src": "_integrations/switchbot_matter.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/technove.md",
+   "src": "_integrations/technove.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"technove/charging_completed_notification.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/third_reality.md",
+   "src": "_integrations/third_reality.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/traccar_server.md",
+   "src": "_integrations/traccar_server.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"traccar_server/device_enter_geofence.yaml\"",
+    "blueprint_example:blueprint=\"traccar_server/device_speed_limit.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/ubisys.md",
+   "src": "_integrations/ubisys.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/ultraloq.md",
+   "src": "_integrations/ultraloq.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/unifi_access.md",
+   "src": "_integrations/unifi_access.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"unifi_access/doorbell_notification.yaml\"",
+    "blueprint_example:blueprint=\"unifi_access/door_access_notification.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/wiim.md",
+   "src": "_integrations/wiim.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"wiim/play_preset.yaml\""
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/zooz.md",
+   "src": "_integrations/zooz.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "integrations/zunzunbee.md",
+   "src": "_integrations/zunzunbee.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "integrations"
+  },
+  {
+   "out": "dashboards/features.md",
+   "src": "dashboards/features.markdown",
+   "english": false,
+   "flags": [
+    "demo:skipped"
+   ],
+   "section": "dashboards"
+  },
+  {
+   "out": "actions/monzo.deposit_into_pot.md",
+   "src": "_actions/monzo.deposit_into_pot.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"monzo/keep_account_at_target.yaml\""
+   ],
+   "section": "actions"
+  },
+  {
+   "out": "actions/monzo.withdraw_from_pot.md",
+   "src": "_actions/monzo.withdraw_from_pot.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"monzo/keep_account_at_target.yaml\"",
+    "blueprint_example:blueprint=\"monzo/reimburse_merchant_from_pot.yaml\""
+   ],
+   "section": "actions"
+  },
+  {
+   "out": "template-functions/ord.md",
+   "src": "_template_functions/ord.markdown",
+   "english": false,
+   "flags": [
+    "for-empty:page.related_functions"
+   ],
+   "section": "template-functions"
+  },
+  {
+   "out": "voice_control/assist_daily_summary.md",
+   "src": "voice_control/assist_daily_summary.markdown",
+   "english": false,
+   "flags": [
+    "blueprint_example:blueprint=\"conversation/notify_agent_agenda.yaml\""
+   ],
+   "section": "voice_control"
+  },
+  {
+   "out": "blog/2021-03-03-release-20213.md",
+   "src": "_posts/2021-03-03-release-20213.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:HTTP: base_url",
+    "summary-en:Keenetic NDMS2 Routers",
+    "summary-en:Z-Wave JS",
+    "summary-en:Honeywell Total Connect Alarm"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-04-07-release-20214.md",
+   "src": "_posts/2021-04-07-release-20214.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Wake On LAN",
+    "summary-en:Ubiquiti UniFi Video",
+    "summary-en:Z-Wave JS",
+    "summary-en:Plex Media Server"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-05-05-release-20215.md",
+   "src": "_posts/2021-05-05-release-20215.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:AVM FRITZ!SmartHome",
+    "summary-en:Google Travel Time",
+    "summary-en:Swiss Hydrological Data",
+    "summary-en:Waze Travel Time"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-06-02-release-20216.md",
+   "src": "_posts/2021-06-02-release-20216.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:EE Bright Box",
+    "summary-en:Goal Zero Yeti",
+    "summary-en:TP-Link Kasa Smart",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-07-07-release-20217.md",
+   "src": "_posts/2021-07-07-release-20217.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Azure Event Hub",
+    "summary-en:DSMR Slimme Meter",
+    "summary-en:Google Play Music Desktop Player (GPMDP)",
+    "summary-en:Nettigo Air Monitor",
+    "summary-en:Open Z-Wave",
+    "summary-en:Rituals Perfume Genie",
+    "summary-en:Sony Bravia TV"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-08-04-release-20218.md",
+   "src": "_posts/2021-08-04-release-20218.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Ambient Weather Station",
+    "summary-en:AVM FRITZ!Box Net Monitor / AVM FRITZ!Box Tools",
+    "summary-en:AVM FRITZ!SmartHome",
+    "summary-en:Honeywell Total Connect Comfort (US)",
+    "summary-en:Itho Daalderop Spider",
+    "summary-en:Rituals Perfume Genie",
+    "summary-en:TP-Link Kasa Smart",
+    "summary-en:Yale Smart Living",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-09-01-release-20219.md",
+   "src": "_posts/2021-09-01-release-20219.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:IKEA TRÅDFRI",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-10-06-release-202110.md",
+   "src": "_posts/2021-10-06-release-202110.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Material Design Icons (MDI)",
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:DLNA Digital Media Renderer",
+    "summary-en:Modem Caller ID",
+    "summary-en:Network UPS Tools (NUT)",
+    "summary-en:TP-Link Kasa Smart"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-11-03-release-202111.md",
+   "src": "_posts/2021-11-03-release-202111.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:All Service Calls",
+    "summary-en:Amazon Alexa / Google Assistant",
+    "summary-en:Aurora ABB Solar PV",
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:DLNA Digital Media Renderer",
+    "summary-en:Flux LED/MagicLight",
+    "summary-en:Input Select / Dropdown Helper",
+    "summary-en:Itho Daalderop Spider"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2021-12-11-release-202112.md",
+   "src": "_posts/2021-12-11-release-202112.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Add-ons, Backups & Supervisor",
+    "summary-en:Brunt Blind Engine",
+    "summary-en:Material Design Icons (MDI)",
+    "summary-en:Trafikverket Weather Station",
+    "summary-en:Z-Wave JS",
+    "summary-en:homeassistant.const.HTTP_* removed",
+    "summary-en:homeassistant.util.get_local_ip() removed",
+    "summary-en:MQTT/DHCP/ZeroConf/USB/SSDP Discovery"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-02-02-release-20222.md",
+   "src": "_posts/2022-02-02-release-20222.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Fan/Humidifer/Light/Remote/Siren/Switch/Vacuum",
+    "summary-en:Apple Push Notification Service (APNS)",
+    "summary-en:Aurora ABB PowerOne Solar PV",
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:AVM FRITZ!SmartHome",
+    "summary-en:Azure Event Hub",
+    "summary-en:BMW Connected Drive",
+    "summary-en:DLNA Digital Media Renderer",
+    "summary-en:Google Maps Travel Time",
+    "summary-en:Honeywell Total Connect Comfort (US)",
+    "summary-en:Keenetic NDMS2 Router",
+    "summary-en:Media Player Classic Home Cinema (MPC-HC)",
+    "summary-en:Samsung SyncThru Printer",
+    "summary-en:Sensor.Community (previously: Luftdaten)",
+    "summary-en:Templates: Binary Sensors",
+    "summary-en:TP-Link Kasa Smart",
+    "summary-en:Waze Travel Time",
+    "summary-en:WebSocket API / Media Source",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-03-02-release-20223.md",
+   "src": "_posts/2022-03-02-release-20223.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Z-Wave / OpenZWave",
+    "summary-en:AVM FRITZ!Box Call Monitor",
+    "summary-en:IKEA TRÅDFRI",
+    "summary-en:International Space Station (ISS)",
+    "summary-en:Overkiz (by Somfy)",
+    "summary-en:Z-Wave JS",
+    "summary-en:Helper: get_url()",
+    "summary-en:Helper: split_entity_id()"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-04-06-release-20224.md",
+   "src": "_posts/2022-04-06-release-20224.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:BMW Connected Drive",
+    "summary-en:Climacell / Tomorrow.io",
+    "summary-en:Plex Media Server",
+    "summary-en:Trafikverket Weather Station",
+    "summary-en:Yale Smart Alarm",
+    "summary-en:Yamaha Music Cast",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-05-04-release-20225.md",
+   "src": "_posts/2022-05-04-release-20225.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!Box Call Monitor",
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:BMW Connected Drive",
+    "summary-en:IKEA TRÅDFRI",
+    "summary-en:MJPEG IP Camera",
+    "summary-en:text-to-speech (TTS)",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-06-01-release-20226.md",
+   "src": "_posts/2022-06-01-release-20226.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:OAuth2 (re-)authentications",
+    "summary-en:Home Assistant Container",
+    "summary-en:BMW Connected Drive",
+    "summary-en:HERE Travel Time",
+    "summary-en:International Space Station (ISS)",
+    "summary-en:Nexia/American Standard/Trane",
+    "summary-en:Squeezebox (Logitech Media Server)",
+    "summary-en:Universal Devices ISY994",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-07-06-release-20227.md",
+   "src": "_posts/2022-07-06-release-20227.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Hunter Douglas PowerView",
+    "summary-en:Islamic Prayer Times",
+    "summary-en:Mazda Connected Services",
+    "summary-en:Universal Media Player",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-08-03-release-20228.md",
+   "src": "_posts/2022-08-03-release-20228.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:HERE Travel Time",
+    "summary-en:Material Design Icons"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-09-07-release-20229.md",
+   "src": "_posts/2022-09-07-release-20229.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:BMW Connected Drive",
+    "summary-en:International Space Station (ISS)",
+    "summary-en:Open Exchange Rates"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-10-05-release-202210.md",
+   "src": "_posts/2022-10-05-release-202210.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:HERE Travel Time"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-11-02-release-202211.md",
+   "src": "_posts/2022-11-02-release-202211.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Android IP Webcam",
+    "summary-en:Anthem A/V Receivers",
+    "summary-en:APC UPS Daemon",
+    "summary-en:HERE Travel Time",
+    "summary-en:Hunter Douglas PowerView",
+    "summary-en:Open Exchange Rates"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2022-12-07-release-202212.md",
+   "src": "_posts/2022-12-07-release-202212.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:HERE Travel Time",
+    "summary-en:Logitech Harmony Hub"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-01-04-release-20231.md",
+   "src": "_posts/2023-01-04-release-20231.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Image Upload / Default Config",
+    "summary-en:APC UPS Daemon",
+    "summary-en:Universal Devices ISY994"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-02-01-release-20232.md",
+   "src": "_posts/2023-02-01-release-20232.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Nettigo Air Monitor",
+    "summary-en:Sony Bravia TV",
+    "summary-en:Universal Devices ISY/IoX",
+    "summary-en:Yamaha Network Receivers",
+    "summary-en:Zigbee Home Automation"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-04-05-release-20234.md",
+   "src": "_posts/2023-04-05-release-20234.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:Landis+Gyr Heat Meter",
+    "summary-en:Volvo On Call"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-05-03-release-20235.md",
+   "src": "_posts/2023-05-03-release-20235.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Universal Devices ISY/IoX"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-06-07-release-20236.md",
+   "src": "_posts/2023-06-07-release-20236.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:APC UPS Daemon",
+    "summary-en:D-Link Wi-Fi Smart Plugs",
+    "summary-en:IBM Watson TTS",
+    "summary-en:Samsung Smart TV",
+    "summary-en:Universal Devices ISY/IoX"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-07-05-release-20237.md",
+   "src": "_posts/2023-07-05-release-20237.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Home Assistant Container (Docker)",
+    "summary-en:Home Assistant Supervisor"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-09-06-release-20239.md",
+   "src": "_posts/2023-09-06-release-20239.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:BMW Connected Drive",
+    "summary-en:Météo-France"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-11-01-release-202311.md",
+   "src": "_posts/2023-11-01-release-202311.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:World Air Quality Index (WAQI)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2023-12-06-release-202312.md",
+   "src": "_posts/2023-12-06-release-202312.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Home Assistant API",
+    "summary-en:Nibe Heat Pump",
+    "summary-en:Open Exchange Rates",
+    "summary-en:Trafikverket Weather Station"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-02-07-release-20242.md",
+   "src": "_posts/2024-02-07-release-20242.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Cisco Webex Teams",
+    "summary-en:Google Generative AI Conversation",
+    "summary-en:Honeywell Total Connect Comfort (US)",
+    "summary-en:TP-Link Smart Home"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-04-03-release-20244.md",
+   "src": "_posts/2024-04-03-release-20244.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:National Weather Service (NWS)",
+    "summary-en:Waze Travel Time"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-05-01-release-20245.md",
+   "src": "_posts/2024-05-01-release-20245.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM Fritz!SmartHome",
+    "summary-en:Big Ass Fans",
+    "summary-en:Honeywell Total Connect Comfort (US)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-06-05-release-20246.md",
+   "src": "_posts/2024-06-05-release-20246.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!Box Tools",
+    "summary-en:World Air Quality Index (WAQI)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-07-03-release-20247.md",
+   "src": "_posts/2024-07-03-release-20247.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:BMW Connected Drive",
+    "summary-en:ComEd Hourly Pricing",
+    "summary-en:Logitech Harmony Hub",
+    "summary-en:Tami4 Edge / Edge+"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-08-07-release-20248.md",
+   "src": "_posts/2024-08-07-release-20248.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:BMW Connected Drive",
+    "summary-en:National Weather Service (NWS)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-09-03-aqara-joins-works-with-home-assistant.md",
+   "src": "_posts/2024-09-03-aqara-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-09-04-release-20249.md",
+   "src": "_posts/2024-09-04-release-20249.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Asterisk Call Detail Records",
+    "summary-en:TP-Link Smart Home",
+    "summary-en:Zigbee Home Automation"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-10-02-release-202410.md",
+   "src": "_posts/2024-10-02-release-202410.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Honeywell Total Connect Comfort (US)",
+    "summary-en:Squeezebox (Lyrion Music Server)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2024-11-06-release-202411.md",
+   "src": "_posts/2024-11-06-release-202411.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:A. O. Smith"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-02-27-apollo-joins-wwha.md",
+   "src": "_posts/2025-02-27-apollo-joins-wwha.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-03-27-motionblinds-joins-wwha.md",
+   "src": "_posts/2025-03-27-motionblinds-joins-wwha.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-04-17-reolink-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-04-17-reolink-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-04-29-eve-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-04-29-eve-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-05-07-release-20255.md",
+   "src": "_posts/2025-05-07-release-20255.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:AVM FRITZ!SmartHome",
+    "summary-en:Google Maps Travel Time",
+    "summary-en:Network UPS Tools (NUT)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-07-02-release-20257.md",
+   "src": "_posts/2025-07-02-release-20257.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Plex Media Server"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-07-03-nuki-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-07-03-nuki-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-07-15-zooz-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-07-15-zooz-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-07-28-shelly-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-07-28-shelly-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-08-06-release-20258.md",
+   "src": "_posts/2025-08-06-release-20258.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Android Debug Bridge (ADB)"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-08-21-airgradient-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-08-21-airgradient-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-09-02-frient-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-09-02-frient-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-09-03-release-20259.md",
+   "src": "_posts/2025-09-03-release-20259.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Husqvarna Automower BLE",
+    "summary-en:SIA Alarm Systems"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-10-01-release-202510.md",
+   "src": "_posts/2025-10-01-release-202510.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:HERE Travel Time"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-10-07-konnected-joins-works-with-home-assistant.md",
+   "src": "_posts/2025-10-07-konnected-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2025-10-29-eltako-joins-wwha.md",
+   "src": "_posts/2025-10-29-eltako-joins-wwha.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-02-24-heiman-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-02-24-heiman-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-03-24-heatit-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-03-24-heatit-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-04-23-ubisys-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-04-23-ubisys-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-05-19-zunzunbee-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-05-19-zunzunbee-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-05-28-sensereo-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-05-28-sensereo-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-07-01-release-20267.md",
+   "src": "_posts/2026-07-01-release-20267.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-07-09-iotorero-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-07-09-iotorero-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-07-28-fireavert-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-07-28-fireavert-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-08-05-release-20268.md",
+   "src": "_posts/2026-08-05-release-20268.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Volvo On Call"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-09-02-release-20269.md",
+   "src": "_posts/2026-09-02-release-20269.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Flexit Nordic (BACnet)",
+    "summary-en:Z-Wave JS"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-10-07-release-202610.md",
+   "src": "_posts/2026-10-07-release-202610.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:Libre Hardware Monitor"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-11-04-release-202611.md",
+   "src": "_posts/2026-11-04-release-202611.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:General Transit Feed Specification (GTFS)",
+    "summary-en:Honeywell Total Connect Comfort (Europe)",
+    "summary-en:Keenetic NDMS2 Router",
+    "summary-en:Rituals Perfume Genie",
+    "summary-en:Zigbee Home Automation"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-11-18-aeotec-joins-works-with-home-assistant.md",
+   "src": "_posts/2026-11-18-aeotec-joins-works-with-home-assistant.markdown",
+   "english": false,
+   "flags": [
+    "device_list:no-data"
+   ],
+   "section": "blog"
+  },
+  {
+   "out": "blog/2026-12-02-release-202612.md",
+   "src": "_posts/2026-12-02-release-202612.markdown",
+   "english": false,
+   "flags": [
+    "summary-en:GeoNet NZ Quakes",
+    "summary-en:GeoNet NZ Volcano",
+    "summary-en:Home Assistant Supervisor",
+    "summary-en:Météo-France",
+    "summary-en:Zigbee Home Automation"
+   ],
+   "section": "blog"
+  }
+ ],
+ "summaryEnglishTitles": [
+  {
+   "out": "integrations/calendar.md",
+   "titles": [
+    "Example: Calendar Event Notification",
+    "Example: Calendar Event Light Schedule"
+   ]
+  },
+  {
+   "out": "integrations/nest.md",
+   "titles": [
+    "Google Home App Notification Settings"
+   ]
+  },
+  {
+   "out": "blog/2021-03-03-release-20213.md",
+   "titles": [
+    "HTTP: base_url",
+    "Keenetic NDMS2 Routers",
+    "Z-Wave JS",
+    "Honeywell Total Connect Alarm"
+   ]
+  },
+  {
+   "out": "blog/2021-04-07-release-20214.md",
+   "titles": [
+    "Wake On LAN",
+    "Ubiquiti UniFi Video",
+    "Z-Wave JS",
+    "Plex Media Server"
+   ]
+  },
+  {
+   "out": "blog/2021-05-05-release-20215.md",
+   "titles": [
+    "AVM FRITZ!Box Tools",
+    "AVM FRITZ!SmartHome",
+    "Google Travel Time",
+    "Swiss Hydrological Data",
+    "Waze Travel Time"
+   ]
+  },
+  {
+   "out": "blog/2021-06-02-release-20216.md",
+   "titles": [
+    "AVM FRITZ!Box Tools",
+    "EE Bright Box",
+    "Goal Zero Yeti",
+    "TP-Link Kasa Smart",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2021-07-07-release-20217.md",
+   "titles": [
+    "Azure Event Hub",
+    "DSMR Slimme Meter",
+    "Google Play Music Desktop Player (GPMDP)",
+    "Nettigo Air Monitor",
+    "Open Z-Wave",
+    "Rituals Perfume Genie",
+    "Sony Bravia TV"
+   ]
+  },
+  {
+   "out": "blog/2021-08-04-release-20218.md",
+   "titles": [
+    "Ambient Weather Station",
+    "AVM FRITZ!Box Net Monitor / AVM FRITZ!Box Tools",
+    "AVM FRITZ!SmartHome",
+    "Honeywell Total Connect Comfort (US)",
+    "Itho Daalderop Spider",
+    "Rituals Perfume Genie",
+    "TP-Link Kasa Smart",
+    "Yale Smart Living",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2021-09-01-release-20219.md",
+   "titles": [
+    "AVM FRITZ!Box Tools",
+    "IKEA TRÅDFRI",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2021-10-06-release-202110.md",
+   "titles": [
+    "Material Design Icons (MDI)",
+    "AVM FRITZ!Box Tools",
+    "DLNA Digital Media Renderer",
+    "Modem Caller ID",
+    "Network UPS Tools (NUT)",
+    "TP-Link Kasa Smart"
+   ]
+  },
+  {
+   "out": "blog/2021-11-03-release-202111.md",
+   "titles": [
+    "All Service Calls",
+    "Amazon Alexa / Google Assistant",
+    "Aurora ABB Solar PV",
+    "AVM FRITZ!Box Tools",
+    "DLNA Digital Media Renderer",
+    "Flux LED/MagicLight",
+    "Input Select / Dropdown Helper",
+    "Itho Daalderop Spider"
+   ]
+  },
+  {
+   "out": "blog/2021-12-11-release-202112.md",
+   "titles": [
+    "Add-ons, Backups & Supervisor",
+    "Brunt Blind Engine",
+    "Material Design Icons (MDI)",
+    "Trafikverket Weather Station",
+    "Z-Wave JS",
+    "homeassistant.const.HTTP_* removed",
+    "homeassistant.util.get_local_ip() removed",
+    "MQTT/DHCP/ZeroConf/USB/SSDP Discovery"
+   ]
+  },
+  {
+   "out": "blog/2022-02-02-release-20222.md",
+   "titles": [
+    "Fan/Humidifer/Light/Remote/Siren/Switch/Vacuum",
+    "Apple Push Notification Service (APNS)",
+    "Aurora ABB PowerOne Solar PV",
+    "AVM FRITZ!Box Tools",
+    "AVM FRITZ!SmartHome",
+    "Azure Event Hub",
+    "BMW Connected Drive",
+    "DLNA Digital Media Renderer",
+    "Google Maps Travel Time",
+    "Honeywell Total Connect Comfort (US)",
+    "Keenetic NDMS2 Router",
+    "Media Player Classic Home Cinema (MPC-HC)",
+    "Samsung SyncThru Printer",
+    "Sensor.Community (previously: Luftdaten)",
+    "Templates: Binary Sensors",
+    "TP-Link Kasa Smart",
+    "Waze Travel Time",
+    "WebSocket API / Media Source",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2022-03-02-release-20223.md",
+   "titles": [
+    "Z-Wave / OpenZWave",
+    "AVM FRITZ!Box Call Monitor",
+    "IKEA TRÅDFRI",
+    "International Space Station (ISS)",
+    "Overkiz (by Somfy)",
+    "Z-Wave JS",
+    "Helper: get_url()",
+    "Helper: split_entity_id()"
+   ]
+  },
+  {
+   "out": "blog/2022-04-06-release-20224.md",
+   "titles": [
+    "BMW Connected Drive",
+    "Climacell / Tomorrow.io",
+    "Plex Media Server",
+    "Trafikverket Weather Station",
+    "Yale Smart Alarm",
+    "Yamaha Music Cast",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2022-05-04-release-20225.md",
+   "titles": [
+    "AVM FRITZ!Box Call Monitor",
+    "AVM FRITZ!Box Tools",
+    "BMW Connected Drive",
+    "IKEA TRÅDFRI",
+    "MJPEG IP Camera",
+    "text-to-speech (TTS)",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2022-06-01-release-20226.md",
+   "titles": [
+    "OAuth2 (re-)authentications",
+    "Home Assistant Container",
+    "BMW Connected Drive",
+    "HERE Travel Time",
+    "International Space Station (ISS)",
+    "Nexia/American Standard/Trane",
+    "Squeezebox (Logitech Media Server)",
+    "Universal Devices ISY994",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2022-07-06-release-20227.md",
+   "titles": [
+    "Hunter Douglas PowerView",
+    "Islamic Prayer Times",
+    "Mazda Connected Services",
+    "Universal Media Player",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2022-08-03-release-20228.md",
+   "titles": [
+    "HERE Travel Time",
+    "Material Design Icons"
+   ]
+  },
+  {
+   "out": "blog/2022-09-07-release-20229.md",
+   "titles": [
+    "BMW Connected Drive",
+    "International Space Station (ISS)",
+    "Open Exchange Rates"
+   ]
+  },
+  {
+   "out": "blog/2022-10-05-release-202210.md",
+   "titles": [
+    "HERE Travel Time"
+   ]
+  },
+  {
+   "out": "blog/2022-11-02-release-202211.md",
+   "titles": [
+    "Android IP Webcam",
+    "Anthem A/V Receivers",
+    "APC UPS Daemon",
+    "HERE Travel Time",
+    "Hunter Douglas PowerView",
+    "Open Exchange Rates"
+   ]
+  },
+  {
+   "out": "blog/2022-12-07-release-202212.md",
+   "titles": [
+    "HERE Travel Time",
+    "Logitech Harmony Hub"
+   ]
+  },
+  {
+   "out": "blog/2023-01-04-release-20231.md",
+   "titles": [
+    "Image Upload / Default Config",
+    "APC UPS Daemon",
+    "Universal Devices ISY994"
+   ]
+  },
+  {
+   "out": "blog/2023-02-01-release-20232.md",
+   "titles": [
+    "Nettigo Air Monitor",
+    "Sony Bravia TV",
+    "Universal Devices ISY/IoX",
+    "Yamaha Network Receivers",
+    "Zigbee Home Automation"
+   ]
+  },
+  {
+   "out": "blog/2023-04-05-release-20234.md",
+   "titles": [
+    "AVM FRITZ!Box Tools",
+    "Landis+Gyr Heat Meter",
+    "Volvo On Call"
+   ]
+  },
+  {
+   "out": "blog/2023-05-03-release-20235.md",
+   "titles": [
+    "Universal Devices ISY/IoX"
+   ]
+  },
+  {
+   "out": "blog/2023-06-07-release-20236.md",
+   "titles": [
+    "APC UPS Daemon",
+    "D-Link Wi-Fi Smart Plugs",
+    "IBM Watson TTS",
+    "Samsung Smart TV",
+    "Universal Devices ISY/IoX"
+   ]
+  },
+  {
+   "out": "blog/2023-07-05-release-20237.md",
+   "titles": [
+    "Home Assistant Container (Docker)",
+    "Home Assistant Supervisor"
+   ]
+  },
+  {
+   "out": "blog/2023-09-06-release-20239.md",
+   "titles": [
+    "BMW Connected Drive",
+    "Météo-France"
+   ]
+  },
+  {
+   "out": "blog/2023-11-01-release-202311.md",
+   "titles": [
+    "World Air Quality Index (WAQI)"
+   ]
+  },
+  {
+   "out": "blog/2023-12-06-release-202312.md",
+   "titles": [
+    "Home Assistant API",
+    "Nibe Heat Pump",
+    "Open Exchange Rates",
+    "Trafikverket Weather Station"
+   ]
+  },
+  {
+   "out": "blog/2024-02-07-release-20242.md",
+   "titles": [
+    "Cisco Webex Teams",
+    "Google Generative AI Conversation",
+    "Honeywell Total Connect Comfort (US)",
+    "TP-Link Smart Home"
+   ]
+  },
+  {
+   "out": "blog/2024-04-03-release-20244.md",
+   "titles": [
+    "National Weather Service (NWS)",
+    "Waze Travel Time"
+   ]
+  },
+  {
+   "out": "blog/2024-05-01-release-20245.md",
+   "titles": [
+    "AVM Fritz!SmartHome",
+    "Big Ass Fans",
+    "Honeywell Total Connect Comfort (US)"
+   ]
+  },
+  {
+   "out": "blog/2024-06-05-release-20246.md",
+   "titles": [
+    "AVM FRITZ!Box Tools",
+    "World Air Quality Index (WAQI)"
+   ]
+  },
+  {
+   "out": "blog/2024-07-03-release-20247.md",
+   "titles": [
+    "BMW Connected Drive",
+    "ComEd Hourly Pricing",
+    "Logitech Harmony Hub",
+    "Tami4 Edge / Edge+"
+   ]
+  },
+  {
+   "out": "blog/2024-08-07-release-20248.md",
+   "titles": [
+    "BMW Connected Drive",
+    "National Weather Service (NWS)"
+   ]
+  },
+  {
+   "out": "blog/2024-09-04-release-20249.md",
+   "titles": [
+    "Asterisk Call Detail Records",
+    "TP-Link Smart Home",
+    "Zigbee Home Automation"
+   ]
+  },
+  {
+   "out": "blog/2024-10-02-release-202410.md",
+   "titles": [
+    "Honeywell Total Connect Comfort (US)",
+    "Squeezebox (Lyrion Music Server)"
+   ]
+  },
+  {
+   "out": "blog/2024-11-06-release-202411.md",
+   "titles": [
+    "A. O. Smith"
+   ]
+  },
+  {
+   "out": "blog/2025-05-07-release-20255.md",
+   "titles": [
+    "AVM FRITZ!SmartHome",
+    "Google Maps Travel Time",
+    "Network UPS Tools (NUT)"
+   ]
+  },
+  {
+   "out": "blog/2025-07-02-release-20257.md",
+   "titles": [
+    "Plex Media Server"
+   ]
+  },
+  {
+   "out": "blog/2025-08-06-release-20258.md",
+   "titles": [
+    "Android Debug Bridge (ADB)"
+   ]
+  },
+  {
+   "out": "blog/2025-09-03-release-20259.md",
+   "titles": [
+    "Husqvarna Automower BLE",
+    "SIA Alarm Systems"
+   ]
+  },
+  {
+   "out": "blog/2025-10-01-release-202510.md",
+   "titles": [
+    "HERE Travel Time"
+   ]
+  },
+  {
+   "out": "blog/2026-07-01-release-20267.md",
+   "titles": [
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2026-08-05-release-20268.md",
+   "titles": [
+    "Volvo On Call"
+   ]
+  },
+  {
+   "out": "blog/2026-09-02-release-20269.md",
+   "titles": [
+    "Flexit Nordic (BACnet)",
+    "Z-Wave JS"
+   ]
+  },
+  {
+   "out": "blog/2026-10-07-release-202610.md",
+   "titles": [
+    "Libre Hardware Monitor"
+   ]
+  },
+  {
+   "out": "blog/2026-11-04-release-202611.md",
+   "titles": [
+    "General Transit Feed Specification (GTFS)",
+    "Honeywell Total Connect Comfort (Europe)",
+    "Keenetic NDMS2 Router",
+    "Rituals Perfume Genie",
+    "Zigbee Home Automation"
+   ]
+  },
+  {
+   "out": "blog/2026-12-02-release-202612.md",
+   "titles": [
+    "GeoNet NZ Quakes",
+    "GeoNet NZ Volcano",
+    "Home Assistant Supervisor",
+    "Météo-France",
+    "Zigbee Home Automation"
+   ]
+  }
+ ],
+ "englishLines": [
+  {
+   "out": "integrations/accuweather.md",
+   "lines": [
+    "\"The allowed number of requests to the AccuWeather API has been exceeded. You have to wait…"
+   ]
+  },
+  {
+   "out": "integrations/alexa.smart_home.md",
+   "lines": [
+    "_\"Alexa, arm my home in away mode.\"_",
+    "_\"Alexa, turn on the front door alert.\"_",
+    "_\"Alexa, turn off energy saving automations.\"_",
+    "_\"Alexa, is the bedroom window open?\"_",
+    "_\"Alexa, show the front door camera.\"_"
+   ]
+  },
+  {
+   "out": "integrations/analytics.md",
+   "lines": [
+    "****：{'version': '2026.12.0', 'installation_type': 'Home Assistant OS', 'country': 'NO'}"
+   ]
+  },
+  {
+   "out": "integrations/anthemav.md",
+   "lines": [
+    "[MRX 540](https://www.anthemav.com/products-current/type=av-receiver/model=mrx-540/page=ov…",
+    "[MRX 520](https://www.anthemav.com/products-current/series=mrx-series-gen3/model=mrx-520/p…",
+    "[MRX 310](https://www.anthemav.com/products-archived/type=av-receiver/model=mrx-310/page=o…",
+    "[AVM 60](https://www.anthemav.com/products-current/model=avm-60/page=overview)、[AVM 70](ht…",
+    "[MDX 8](https://www.anthemav.com/products-current/type=distribution/model=mdx-8/page=overv…"
+   ]
+  },
+  {
+   "out": "integrations/apple_tv.md",
+   "lines": [
+    "If Home Assistant asks for a pairing PIN but none appears on your TV, see the [PIN trouble…",
+    "| YouTube   | youtube://watch/dQw4w9WgXcQ                                          |",
+    "| Netflix   | https://www.netflix.com/title/80234304                                |",
+    "| Disney+   | https://www.disneyplus.com/series/the-beatles-get-back/7DcWEeWVqrkE   |",
+    "| Apple TV+ | https://tv.apple.com/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx |"
+   ]
+  },
+  {
+   "out": "integrations/atag.md",
+   "lines": [
+    "[](/home-assistant/integrations/climate/#action-set-temperature)",
+    "[](/home-assistant/integrations/climate/#action-set-hvac-mode)",
+    "[](/home-assistant/integrations/climate/#action-set-preset-mode)"
+   ]
+  },
+  {
+   "out": "integrations/azure_data_explorer.md",
+   "lines": [
+    "MS Learn：[https://aka.ms/learn.kql](https://aka.ms/learn.kql)、[https://aka.ms/learn.adx](h…"
+   ]
+  },
+  {
+   "out": "integrations/blebox.md",
+   "lines": [
+    "![Automations page with Create automation button](/home-assistant/images/integrations/bleb…",
+    "![Create automation dialog](/home-assistant/images/integrations/blebox/automation_creation…",
+    "![New automation with webhook trigger](/home-assistant/images/integrations/blebox/webhook_…",
+    "![Webhook settings with GET method enabled](/home-assistant/images/integrations/blebox/web…",
+    "![Automation with action configured](/home-assistant/images/integrations/blebox/automation…"
+   ]
+  },
+  {
+   "out": "integrations/bluetooth.md",
+   "lines": [
+    "The container must run as root on the host. In a rootless container, these capabilities do…",
+    "1. Go to [![Open **Settings** > **About** in your Home Assistant instance.](https://my.hom…",
+    "2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add t…",
+    "3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to ch…"
+   ]
+  },
+  {
+   "out": "integrations/cast.md",
+   "lines": [
+    "### [BBC iPlayer](https://www.bbc.co.uk/iplayer)",
+    "| 2908kbps | dash (mf_cloudfront_dash_https) |",
+    "### [BBC Sounds](https://www.bbc.co.uk/sounds)",
+    "### [NRK Radio](https://radio.nrk.no)",
+    "### [NRK TV](https://tv.nrk.no)"
+   ]
+  },
+  {
+   "out": "integrations/chef_iq.md",
+   "lines": [
+    "Chef iQ Smart Wireless Meat Thermometer (CQ60)"
+   ]
+  },
+  {
+   "out": "integrations/croma_infrared.md",
+   "lines": [
+    "**Croma Infrared** integration lets you control a Croma Google TV using any infrared emitt…",
+    "Use case: Home Assistant can turn the TV off at bedtime, pause it when someone rings the d…",
+    "Because infrared is one-way, the integration cannot read the TV's state. It uses assumed s…",
+    "The integration was verified with the following TV, using the Google TV remote shipped wit…",
+    "Croma 43-inch 4K UHD QLED Google TV, 2026 model (CREL043UGQ024652)"
+   ]
+  },
+  {
+   "out": "integrations/daikin.md",
+   "lines": [
+    "[**set_preset_mode**](/home-assistant/integrations/climate/#action-set-preset-mode)（away、n…"
+   ]
+  },
+  {
+   "out": "integrations/data_grand_lyon.md",
+   "lines": [
+    "![Screenshot of the TCL app showing departures with a green real-time indicator](/home-ass…",
+    "![Screenshot of the TCL app showing departures in gray without real-time data](/home-assis…"
+   ]
+  },
+  {
+   "out": "integrations/default_config.md",
+   "lines": [
+    "[Assist pipeline](/home-assistant/integrations/assist_pipeline/)（）",
+    "[DHCP discovery](/home-assistant/integrations/dhcp/)（）",
+    "[Go2rtc](/home-assistant/integrations/go2rtc/)（）",
+    "[Home Assistant Alerts](/home-assistant/integrations/homeassistant_alerts/)（）",
+    "[Home Assistant Link](/home-assistant/integrations/cloud/)（）"
+   ]
+  },
+  {
+   "out": "integrations/devolo_home_control.md",
+   "lines": [
+    "Danfoss Living Connect Z Radiator Thermostat"
+   ]
+  },
+  {
+   "out": "integrations/dlink.md",
+   "lines": [
+    "# D-Link Wi-Fi Smart Plugs"
+   ]
+  },
+  {
+   "out": "integrations/dsmr.md",
+   "lines": [
+    "Landis+Gyr ZCF110 / ZM F110（DSMR 4.2）"
+   ]
+  },
+  {
+   "out": "integrations/duco.md",
+   "lines": [
+    "This Duco system is not supported by this integration. The integration requires a Duco Con…",
+    "The Duco device has reached its daily write limit. Try again tomorrow."
+   ]
+  },
+  {
+   "out": "integrations/ecoforest.md",
+   "lines": [
+    "![Ecoforest Credentials](/home-assistant/images/integrations/ecoforest/credentials.png)"
+   ]
+  },
+  {
+   "out": "integrations/edl21.md",
+   "lines": [
+    "Iskraemeco MT175（ISKRA MT175-D2A51-V22-K0t）",
+    "2001:raw:0:/dev/ttyUSB0:9600 8DATABITS NONE 1STOPBIT"
+   ]
+  },
+  {
+   "out": "integrations/eheimdigital.md",
+   "lines": [
+    "### [EHEIM classicLEDcontrol+e](https://eheim.com/en_GB/aquatics/technology/lighting-contr…",
+    "### [EHEIM thermocontrol+e](https://eheim.com/en_GB/aquatics/eheim-digital/aquarium-heater…",
+    "### [EHEIM classicVARIO+e](https://eheim.com/en_GB/aquatics/technology/external-filters/cl…",
+    "### [EHEIM professionel5e](https://eheim.com/en_GB/aquatics/technology/external-filters/pr…",
+    "### [EHEIM reeflexUV+e](https://eheim.com/en_GB/aquatics/eheim-digital/uv-sterilizer/)"
+   ]
+  },
+  {
+   "out": "integrations/energyzero.md",
+   "lines": [
+    "**Market periods priced equal or lower**"
+   ]
+  },
+  {
+   "out": "integrations/enphase_envoy.md",
+   "lines": [
+    "| CT Type | Description | entity name exceptions |",
+    "EnvoyAuthenticationError: No session id in Enphase login reply, disable multi-factor authe…"
+   ]
+  },
+  {
+   "out": "integrations/esphome.md",
+   "lines": [
+    "By default, Home Assistant shows each entity of an ESPHome device with the device name, fo…",
+    "The device name is the  from the  block of the device configuration. If  isn't set, Home A…",
+    "The entity name is the  of the component, such as a sensor.",
+    "An entity without a name of its own, such as a component with , is the main entity of the …",
+    "To keep names short, follow the [recommendations on entity naming](/home-assistant/docs/co…"
+   ]
+  },
+  {
+   "out": "integrations/fritzbox.md",
+   "lines": [
+    "[FRITZ!Smart Gateway][fritz_smart_gateway]"
+   ]
+  },
+  {
+   "out": "integrations/frontier_silicon.md",
+   "lines": [
+    "Hama：[IR50]、[IR110]、[DIR3110]、[DIR355BT]"
+   ]
+  },
+  {
+   "out": "integrations/fujitsu_fglair.md",
+   "lines": [
+    "[](/home-assistant/integrations/climate/#action-set-hvac-mode)",
+    "[](/home-assistant/integrations/climate/#action-set-temperature)",
+    "[](/home-assistant/integrations/climate/#action-turn-on)",
+    "[](/home-assistant/integrations/climate/#action-set-fan-mode)",
+    "[](/home-assistant/integrations/climate/#action-set-swing-mode)"
+   ]
+  },
+  {
+   "out": "integrations/gardena_bluetooth.md",
+   "lines": [
+    "Water Control Bluetooth（[01889-20](https://www.gardena.com/int/products/watering/water-con…",
+    "Irrigation Valve 9 V Bluetooth（[1285-20](https://www.gardena.com/int/products/watering/spr…",
+    "Garden Pump（[9058-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pum…",
+    "Garden Pump（[9059-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pum…",
+    "Pressure Tank Unit 5600 SilentComfort（[9067-20](https://www.gardena.com/int/products/pumps…"
+   ]
+  },
+  {
+   "out": "integrations/gdacs.md",
+   "lines": [
+    "# Global Disaster Alert and Coordination System (GDACS)"
+   ]
+  },
+  {
+   "out": "integrations/geo_location.md",
+   "lines": [
+    "[GeoJSON](/home-assistant/integrations/geo_json_events/)：",
+    "[GeoNet NZ Quakes](/home-assistant/integrations/geonetnz_quakes/)：",
+    "[IGN Sismología](/home-assistant/integrations/ign_sismologia/)：",
+    "[NSW Rural Fire Service Incidents](/home-assistant/integrations/nsw_rural_fire_service_fee…",
+    "[Queensland Bushfire Alert](/home-assistant/integrations/qld_bushfire/)："
+   ]
+  },
+  {
+   "out": "integrations/google_assistant_sdk.md",
+   "lines": [
+    "![Screenshot Conversation](/home-assistant/images/integrations/google_assistant_sdk/conver…"
+   ]
+  },
+  {
+   "out": "integrations/google_translate.md",
+   "lines": [
+    "During onboarding, Home Assistant sets up this integration for you, with English () and th…",
+    "To add another language or dialect, [add another service](/home-assistant/common-tasks/gen…",
+    "You can add one service for each combination of language and top-level domain.",
+    "To play a message with Google Translate text-to-speech from an automation or a script, use…"
+   ]
+  },
+  {
+   "out": "integrations/gree.md",
+   "lines": [
+    "[](/home-assistant/integrations/climate/#action-set-hvac-mode)",
+    "[](/home-assistant/integrations/climate/#action-set-temperature)",
+    "[](/home-assistant/integrations/climate/#action-turn-on)",
+    "[](/home-assistant/integrations/climate/#action-set-fan-mode)",
+    "[](/home-assistant/integrations/climate/#action-set-swing-mode)"
+   ]
+  },
+  {
+   "out": "integrations/hegel.md",
+   "lines": [
+    "**H95**：Analog 1、Analog 2、Coaxial、Optical 1-3、USB、Network",
+    "**H190**：Balanced、Analog 1-2、Coaxial、Optical 1-3、USB、Network",
+    "**H190V**：XLR、Analog 1-2、Coaxial、Optical 1-3、USB、Network、Phono",
+    "**H390**：XLR、Analog 1-2、BNC、Coaxial、Optical 1-3、USB、Network",
+    "**H590**：XLR 1-2、Analog 1-2、BNC、Coaxial、Optical 1-3、USB、Network"
+   ]
+  },
+  {
+   "out": "integrations/hikvision.md",
+   "lines": [
+    "N46PCK (Annke H800 4K NVR)"
+   ]
+  },
+  {
+   "out": "integrations/hive.md",
+   "lines": [
+    "Hive Active Light Cool to Warm White"
+   ]
+  },
+  {
+   "out": "integrations/homekit_controller.md",
+   "lines": [
+    "![HomeKit integration](/home-assistant/images/integrations/homekit_controller/homekit_cont…",
+    "![Device configuration page](/home-assistant/images/integrations/homekit_controller/homeki…",
+    "![Thread status](/home-assistant/images/integrations/homekit_controller/homekit_controller…",
+    "### Accessories with several outlets or lights",
+    "Home Assistant adds a separate [child device](/home-assistant/docs/configuration/customizi…"
+   ]
+  },
+  {
+   "out": "integrations/homematicip_cloud.md",
+   "lines": [
+    "The integration works with Homematic IP devices that are paired with a Homematic IP access…",
+    "The door opener is a button entity. If the access authorization has a PIN, use the [](/hom…",
+    "### Symptom: Setup keeps waiting for the access point",
+    "You pressed the button on the access point, but setup doesn't continue.",
+    "If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW…"
+   ]
+  },
+  {
+   "out": "integrations/home_connect.md",
+   "lines": [
+    "OAuth Flow：Authorization Code Grant Flow"
+   ]
+  },
+  {
+   "out": "integrations/hp_printer.md",
+   "lines": [
+    "HP ENVY Photo 7830 All-in-One"
+   ]
+  },
+  {
+   "out": "integrations/hr_energy_qube.md",
+   "lines": [
+    "**Working hours DHW**, **Working hours heating**, **Working hours cooling**",
+    "**Working hours heater 1**, **Working hours heater 2**, **Working hours heater 3**"
+   ]
+  },
+  {
+   "out": "integrations/http.md",
+   "lines": [
+    "| Profile | Chrome | Firefox | Safari | iOS | Android | Edge |"
+   ]
+  },
+  {
+   "out": "integrations/hue_ble.md",
+   "lines": [
+    "| LCA011       | Hue White and Color ambiance 1100                |",
+    "| LCX029       | Hue Festavia globe bulb string lights            |",
+    "| LTO002       | Hue White ambiance filament globe bulb           |"
+   ]
+  },
+  {
+   "out": "integrations/hunterdouglas_powerview.md",
+   "lines": [
+    "| Duette, Top Down Bottom Up (8)            | Top Down Bottom Up              |",
+    "| Duette and Applause SkyLift (10)          | Bottom Up                       |",
+    "| Duette Architella, Top Down Bottom Up (9) | Top Down Bottom Up              |",
+    "| Duette DuoLite, Top Down Bottom Up (9)    | Top Down Bottom Up              |",
+    "| M25T Roller Blind (42)                    | Bottom Up                       |"
+   ]
+  },
+  {
+   "out": "integrations/husqvarna_automower.md",
+   "lines": [
+    "![Create new Application](/home-assistant/images/integrations/husqvarna_automower/create_n…",
+    "![Authentication API*](/home-assistant/images/integrations/husqvarna_automower/connect_aut…",
+    "![Automower Connect API](/home-assistant/images/integrations/husqvarna_automower/connect_a…",
+    "![Application Overview](/home-assistant/images/integrations/husqvarna_automower/applicatio…"
+   ]
+  },
+  {
+   "out": "integrations/hypontech.md",
+   "lines": [
+    "Total power = PV power + Battery power",
+    "Load power = Total power + Grid power"
+   ]
+  },
+  {
+   "out": "integrations/influxdb.md",
+   "lines": [
+    "Each data point is tagged with the  and the  of its entity.",
+    "The  tag holds the part of the entity ID after the dot, such as .",
+    "To find the data of an entity in InfluxDB or in tools like Grafana, filter on both the  an…",
+    "The  changes when you rename the entity or its device, while the entity ID stays the same.",
+    "If you want a readable name of your own that stays the same, add a custom attribute to the…"
+   ]
+  },
+  {
+   "out": "integrations/intellifire.md",
+   "lines": [
+    "![soft_reset.png](/home-assistant/images/integrations/intellifire/soft_reset.png)"
+   ]
+  },
+  {
+   "out": "integrations/ipma.md",
+   "lines": [
+    "# Instituto Português do Mar e Atmosfera (IPMA)"
+   ]
+  },
+  {
+   "out": "integrations/islamic_prayer_times.md",
+   "lines": [
+    "Institute of Geophysics, University of Tehran",
+    "Spiritual Administration of Muslims of Russia"
+   ]
+  },
+  {
+   "out": "integrations/israel_rail.md",
+   "lines": [
+    "**Train number / Train number +1 / Train number +2**",
+    "**Departure delay / Departure delay +1 / Departure delay +2**"
+   ]
+  },
+  {
+   "out": "integrations/isy994.md",
+   "lines": [
+    "![Screenshot of switch variable](/home-assistant/images/isy994/isy994_switch_variable_exam…"
+   ]
+  },
+  {
+   "out": "integrations/jewish_calendar.md",
+   "lines": [
+    "| erev_rosh_hashana    | Erev Rosh Hashana          | ערב ראש השנה          | EREV_YOM_TOV…",
+    "| rosh_hashana_i       | Rosh Hashana I             | א' ראש השנה           | YOM_TOV     …",
+    "| rosh_hashana_ii      | Rosh Hashana II            | ב' ראש השנה           | YOM_TOV     …",
+    "| tzom_gedaliah        | Tzom Gedaliah              | צום גדליה             | FAST_DAY    …",
+    "| erev_yom_kippur      | Erev Yom Kippur            | עיוה\"כ                | EREV_YOM_TOV…"
+   ]
+  },
+  {
+   "out": "integrations/klik_aan_klik_uit.md",
+   "lines": [
+    "IT-1500, IT-2300, ITDL-1000, ITDM-250, ITL-1000, ITL-230, ITL-250, ITL-300, ITL-3500, ITL-…"
+   ]
+  },
+  {
+   "out": "integrations/knx.md",
+   "lines": [
+    "| KNX DPT | type                          | size in byte |           range            | un…",
+    "|  13.002 | flow_rate_m3h                 |            4 | -2147483648 ... 2147483647 | m³…"
+   ]
+  },
+  {
+   "out": "integrations/led_infrared.md",
+   "lines": [
+    "![44-key remote](/home-assistant/images/integrations/led_infrared/44-key.png)",
+    "![40-key remote](/home-assistant/images/integrations/led_infrared/40-key.png)",
+    "![24-key remote](/home-assistant/images/integrations/led_infrared/24-key.png)",
+    "![21-key remote](/home-assistant/images/integrations/led_infrared/21-key.png)",
+    "![13-key remote](/home-assistant/images/integrations/led_infrared/13-key.png)"
+   ]
+  },
+  {
+   "out": "integrations/lg_infrared.md",
+   "lines": [
+    "**Home**、**Input**、**Info**、**Disc menu**、**Title/popup**",
+    "**Open/close**、**Optical/TV sound**、**Sound effect**、**Speaker level**",
+    "**Audio track**、**Subtitle**、**Sleep**、**Record**、**Repeat**"
+   ]
+  },
+  {
+   "out": "integrations/linksys_smart.md",
+   "lines": [
+    "Linksys WRT3200ACM MU-MIMO Gigabit Wi-Fi Wireless Router",
+    "Linksys WRT1900ACS Dual-band Wi-Fi Router",
+    "Linksys EA6900 AC1900 Dual-Band Wi-Fi Router",
+    "Linksys EA8300 Max-Stream AC2200 Tri-Band Wi-Fi Router"
+   ]
+  },
+  {
+   "out": "integrations/lorawan.md",
+   "lines": [
+    "**The device type could not be identified.**",
+    "**Set up the device integration to add this device to Home Assistant.**",
+    "**This device model is not supported by a configured integration.**"
+   ]
+  },
+  {
+   "out": "integrations/lutron_caseta.md",
+   "lines": [
+    "Lutron Caséta Smart Hub (L-BDG2-WH)",
+    "Lutron Caséta Smart Bridge PRO (L-BDGPRO2-WH)",
+    "RA2 Select Main Repeaters (RR-SEL-REP2-BL)",
+    "RadioRA 3 All-in-One Processor (RR-PROC3)"
+   ]
+  },
+  {
+   "out": "integrations/lyngdorf.md",
+   "lines": [
+    "| [MP-40](https://lyngdorf.steinwaylyngdorf.com/lyngdorf-mp-40/) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |…",
+    "| [MP-50](https://lyngdorf.steinwaylyngdorf.com/lyngdorf-mp-50/) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |…",
+    "| [MP-60](https://lyngdorf.steinwaylyngdorf.com/lyngdorf-mp-60/) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |…",
+    "| [TDAI-1120](https://lyngdorf.steinwaylyngdorf.com/lyngdorf-tdai-1120/) | ❌ | ✅ | ❌ | ❌ |…",
+    "| [TDAI-2170](https://lyngdorf.steinwaylyngdorf.com/lyngdorf-tdai-2170/) | ❌ | ❌ | ❌ | ❌ |…"
+   ]
+  },
+  {
+   "out": "integrations/matter.md",
+   "lines": [
+    "![image](/home-assistant/images/integrations/matter/matter_share-device-with-other-platfor…",
+    "![image](/home-assistant/images/integrations/matter/matter-remove-from-network.png)",
+    "Some Matter devices, such as power strips and dual plugs, have several outlets.",
+    "Home Assistant shows each outlet as a separate [child device](/home-assistant/docs/configu…",
+    "When the device cannot supply distinct names for all outlets from a single set of labels, …"
+   ]
+  },
+  {
+   "out": "integrations/mjpeg.md",
+   "lines": [
+    "Blue Iris Cameras / Blue Iris Server:"
+   ]
+  },
+  {
+   "out": "integrations/modbus.md",
+   "lines": [
+    "#### Modbus <abbr title=\"American Standard Code for Information Interchange\">ASCII</abbr>",
+    "#### Modbus <abbr title=\"User Datagram Protocol\">UDP</abbr>"
+   ]
+  },
+  {
+   "out": "integrations/moehlenhoff_alpha2.md",
+   "lines": [
+    "[](/home-assistant/integrations/climate/#action-set-temperature)",
+    "[](/home-assistant/integrations/climate/#action-set-hvac-mode)",
+    "[](/home-assistant/integrations/climate/#action-set-preset-mode)"
+   ]
+  },
+  {
+   "out": "integrations/motioneye.md",
+   "lines": [
+    "Specifiers](https://motion-project.github.io/motion_config.html#conversion_specifiers)。"
+   ]
+  },
+  {
+   "out": "integrations/mqtt.md",
+   "lines": [
+    "For more details, refer to the [MQTT testing section](/home-assistant/integrations/mqtt/#t…",
+    "Setting up a sensor with multiple measurement values requires multiple consecutive configu…",
+    "The [ or ](#mqtt-device-configuration) device option allows you to set up multiple entitie…",
+    "If a device configuration is shared, then it is not needed to add all device details to th…",
+    "A common state payload that can be parsed with the  in the sensor configs:"
+   ]
+  },
+  {
+   "out": "integrations/mullvad.md",
+   "lines": [
+    "![](/home-assistant/images/screenshots/mullvad_vpn_sample_sensor_connected.png)"
+   ]
+  },
+  {
+   "out": "integrations/mysensors.md",
+   "lines": [
+    "| S_HVAC | V_HVAC_FLOW_STATE*, V_HVAC_SETPOINT_HEAT, V_HVAC_SETPOINT_COOL, V_HVAC_SPEED, V…",
+    "| S_COVER | V_UP, V_DOWN, V_STOP, [V_DIMMER or V_LIGHT] |",
+    "| S_COVER | V_UP, V_DOWN, V_STOP, [V_PERCENTAGE or V_STATUS] |",
+    "| S_COVER | V_UP, V_DOWN, V_STOP, [V_PERCENTAGE or V_STATUS], [V_TILT] |",
+    "| S_DIMMER | V_DIMMER\\*, V_LIGHT\\* |"
+   ]
+  },
+  {
+   "out": "integrations/neopool.md",
+   "lines": [
+    "**Sugar Valley**：Hidrolife、Aquascenic、Oxilife、Bionet"
+   ]
+  },
+  {
+   "out": "integrations/nest.md",
+   "lines": [
+    "![Screenshot Device Triggers](/home-assistant/images/integrations/nest/device_triggers.png…",
+    "(https://support.google.com/googlenest/answer/9230439#zippy=%2Cyour-camera-detected-someth…",
+    "![Screenshot of Google Home App Notification Settings](/home-assistant/images/integrations…",
+    "![Screenshot of success](/home-assistant/images/integrations/nest/application_credentials.…",
+    "![Screenshot of success](/home-assistant/images/integrations/nest/redirect_uri_mismatch.pn…"
+   ]
+  },
+  {
+   "out": "integrations/network.md",
+   "lines": [
+    "**[![Open **Settings** > **System** > **General** in your Home Assistant instance.](https:…"
+   ]
+  },
+  {
+   "out": "integrations/nexia.md",
+   "lines": [
+    "[RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-…"
+   ]
+  },
+  {
+   "out": "integrations/nfandroidtv.md",
+   "lines": [
+    "# Notifications for Android TV / Fire TV"
+   ]
+  },
+  {
+   "out": "integrations/nmap_tracker.md",
+   "lines": [
+    "![nmap customization example](/home-assistant/images/integrations/nmap/nmap_customization_…"
+   ]
+  },
+  {
+   "out": "integrations/nrgkick.md",
+   "lines": [
+    "NRGkick Gen2（Smart Cable / Flexible Wallbox）"
+   ]
+  },
+  {
+   "out": "integrations/omie.md",
+   "lines": [
+    "# OMIE - Spain and Portugal electricity prices"
+   ]
+  },
+  {
+   "out": "integrations/openweathermap.md",
+   "lines": [
+    "### [One Call API 3.0](https://openweathermap.org/price#onecall)"
+   ]
+  },
+  {
+   "out": "integrations/opower.md",
+   "lines": [
+    "Public Service Company of Oklahoma (PSO)",
+    "Northern Indiana Public Service Company (NIPSCO)",
+    "![Screenshot configure grid consumption](/home-assistant/images/integrations/opower/config…",
+    "![Screenshot configure gas consumption](/home-assistant/images/integrations/opower/configu…",
+    "![Screenshot Energy Configuration](/home-assistant/images/integrations/opower/energy_confi…"
+   ]
+  },
+  {
+   "out": "integrations/oru_opower.md",
+   "lines": [
+    "# Orange and Rockland Utilities (ORU) Opower"
+   ]
+  },
+  {
+   "out": "integrations/overkiz.md",
+   "lines": [
+    "Rexel Energeasy Connect V3 Rail Din"
+   ]
+  },
+  {
+   "out": "integrations/palazzetti.md",
+   "lines": [
+    "**Godin**（Kit Wi-Fi C-Box）",
+    "**Invicta**（Kit Wi-Fi C-Box）",
+    "**Jøtul**（Jøtul Connection Box / CBox）",
+    "[](/home-assistant/integrations/climate/#action-set-temperature)",
+    "[](/home-assistant/integrations/climate/#action-set-hvac-mode)"
+   ]
+  },
+  {
+   "out": "integrations/plugwise.md",
+   "lines": [
+    "**P1 Electricity Produced off-peak cumulative**"
+   ]
+  },
+  {
+   "out": "integrations/pooldose.md",
+   "lines": [
+    "SEKO PoolDose pH+ORP CF Group Wi-Fi",
+    "VÁGNER POOL VA DOS BASIC",
+    "VÁGNER POOL VA DOS EXACT",
+    "KEMI DOSE AQUAVIVA pH-ORP-CL"
+   ]
+  },
+  {
+   "out": "integrations/prometheus.md",
+   "lines": [
+    "The metrics of an entity include these labels:",
+    ": The domain of the entity, such as .",
+    "The  label changes when you rename the entity or its device, and Prometheus then stores th…",
+    "To identify an entity in queries and in tools like Grafana, use the  label instead.",
+    "Renaming the entity or its device doesn't change the entity ID."
+   ]
+  },
+  {
+   "out": "integrations/prusalink.md",
+   "lines": [
+    "### Prusa MINI/MINI+/MK3.9/MK4/XL/CORE One"
+   ]
+  },
+  {
+   "out": "integrations/psoklahoma.md",
+   "lines": [
+    "# Public Service Company of Oklahoma (PSO)"
+   ]
+  },
+  {
+   "out": "integrations/ptdevices.md",
+   "lines": [
+    "PTLevel Long Range Wireless - Deep Well"
+   ]
+  },
+  {
+   "out": "integrations/qingping.md",
+   "lines": [
+    "[Air Monitor Lite](https://www.qingping.co/air-monitor-lite/overview)（CGDN1）",
+    "[Alarm Clock](https://www.qingping.co/bluetooth-alarm-clock/overview)（CGD1）",
+    "[BT Clock Lite](https://www.qingping.co/bluetooth-clock/overview)（CGC1）",
+    "[CO2 Temp RH](https://www.qingping.co/co2-temp-rh-monitor/overview)（CGP22C）",
+    "[Door/Window Sensor](https://www.qingping.co/door-window-sensor/overview)（CGH1）"
+   ]
+  },
+  {
+   "out": "integrations/radio_browser.md",
+   "lines": [
+    "During onboarding, Home Assistant sets up this integration for you.",
+    "There is nothing to configure. The Radio Browser integration has no options, and you can a…",
+    "![Starting the Radio Browser](/home-assistant/images/integrations/radio_browser/radio_brow…"
+   ]
+  },
+  {
+   "out": "integrations/renault.md",
+   "lines": [
+    "**Renault**：4 E-Tech、5 E-Tech、Arkana E-Tech、Austral、Captur II、Clio V、Espace VI、Master E-Te…",
+    "**Dacia**：Bigster、Duster III、Sandero III、Spring"
+   ]
+  },
+  {
+   "out": "integrations/reolink.md",
+   "lines": [
+    "[RLC-511WA](https://reolink.com/product/rlc-511wa/)*",
+    "![Settings button](/home-assistant/images/integrations/reolink/rich_notification__settings…",
+    "![Automations & scenes button](/home-assistant/images/integrations/reolink/rich_notificati…",
+    "![Create automation button](/home-assistant/images/integrations/reolink/rich_notification_…",
+    "![Add trigger](/home-assistant/images/integrations/reolink/rich_notification__add_trigger.…"
+   ]
+  },
+  {
+   "out": "integrations/rflink.md",
+   "lines": [
+    "Nodo RFLink Gateway V1.4/RFLink R46"
+   ]
+  },
+  {
+   "out": "integrations/roku.md",
+   "lines": [
+    "[Media Assistant](https://channelstore.roku.com/details/625f8ef7740dff93df7d85fc510303b4/m…",
+    "| Disney Plus | 291097 | disneyplus.com/video/8e06a8b7-d667-4e31-939d-f40a6dd78a88 | 8e06a…",
+    "| Hulu | 2285 | hulu.com/series/american-dad-977c8e25-cde0-41b7-80ce-e746f2d2093f | americ…",
+    "| Spotify | 22297 | open.spotify.com/playlist/5xddIVAtLrZKtt4YGLM1SQ | spotify:playlist:5x…",
+    "| YouTube | 837 | youtu.be/6ZMXE5PXPqU | 6ZMXE5PXPqU | live"
+   ]
+  },
+  {
+   "out": "integrations/roon.md",
+   "lines": [
+    "If a name in the path contains a slash (), put that part of the path in double quotes, so …",
+    "In YAML, put the whole value in single quotes, so that the double quotes stay part of the …"
+   ]
+  },
+  {
+   "out": "integrations/ruckus_unleashed.md",
+   "lines": [
+    "[Ruckus ZoneDirector](https://support.ruckuswireless.com/products/73)、"
+   ]
+  },
+  {
+   "out": "integrations/samsungtv.md",
+   "lines": [
+    "KEY_QUICK_REPLAY|fnKEY_QUICK_REPLAY",
+    "KEY_STILL_PICTURE|fnKEY_STILL_PICTURE",
+    "KEY_INSTANT_REPLAY|fnKEY_INSTANT_REPLAY",
+    "KEY_AUTO_ARC_C_FORCE_AGING|",
+    "KEY_AUTO_ARC_ANYNET_MODE_OK|"
+   ]
+  },
+  {
+   "out": "integrations/schlage.md",
+   "lines": [
+    "Schlage Encode Plus Smart WiFi Deadbolt"
+   ]
+  },
+  {
+   "out": "integrations/shelly.md",
+   "lines": [
+    "| Device Name | Channel Name   | Parent Device Name    | Child Device Name | Entity Name  …",
+    "|    | Kids Room Bulb | shellyswitch25-ABC123 | Kids Room Bulb    | Kids Room Bulb |  |",
+    "| Bedroom     | Round Bulb     | Bedroom               | Round Bulb        | Round Bulb   …",
+    "| Device Name | Channel Name   | Integration Device Name | Entity Name                    …",
+    "|    |       | shelly1g3-aabbccddeeff  | shelly1g3-aabbccddeeff                |"
+   ]
+  },
+  {
+   "out": "integrations/shopping_list.md",
+   "lines": [
+    "The **Shopping list** integration keeps a shopping list in Home Assistant.",
+    "During onboarding, Home Assistant sets it up for you.",
+    "The list is a to-do entity called **Shopping list**.",
+    "You find the list on the **To-do lists** dashboard in the sidebar.",
+    "To show it on another dashboard, add a [To-do list card](/home-assistant/dashboards/todo-l…"
+   ]
+  },
+  {
+   "out": "integrations/slack.md",
+   "lines": [
+    "![](/home-assistant/images/integrations/slack/slack-message.png)",
+    "![](/home-assistant/images/integrations/slack/bot-token-scopes.png)",
+    "![](/home-assistant/images/integrations/slack/oauth-tokens-for-workspace.png)",
+    "![](/home-assistant/images/integrations/slack/slack-integration-setup.png)",
+    "![](/home-assistant/images/integrations/slack/slack-member-id.png)"
+   ]
+  },
+  {
+   "out": "integrations/slide_local.md",
+   "lines": [
+    "![screenshot slide bottom](/home-assistant/images/integrations/slide_local/slide-bottom.pn…"
+   ]
+  },
+  {
+   "out": "integrations/smartthings.md",
+   "lines": [
+    "| [](https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#co…",
+    "| [](https://developer.smartthings.com/docs/devices/capabilities/proposed#filterStatus)   …",
+    "| [](https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#ga…",
+    "| [](https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#mo…",
+    "| [](https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#pr…"
+   ]
+  },
+  {
+   "out": "integrations/sofar.md",
+   "lines": [
+    "Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar i…",
+    "Data logger sticks that speak Solarman V5 on port  instead of Modbus TCP, such as the LSW-…",
+    "1. Make sure the inverter is powered on. If it's connected through a Modbus TCP bridge or …",
+    "2. For a network connection, confirm the host and port are correct, and that nothing else …",
+    "3. For a serial connection, confirm the serial port is correct."
+   ]
+  },
+  {
+   "out": "integrations/solarman.md",
+   "lines": [
+    "### MR1-D5-W/MR1-D5-WR"
+   ]
+  },
+  {
+   "out": "integrations/spotify.md",
+   "lines": [
+    "![Spotify Developer Dashboard](/home-assistant/images/integrations/spotify/create-spotify-…",
+    "![Creating a Spotify Application](/home-assistant/images/integrations/spotify/create-spoti…",
+    "![Edit the Spotify Application settings](/home-assistant/images/integrations/spotify/edit-…",
+    "![Show the client secret of the Spotify Application](/home-assistant/images/integrations/s…",
+    "![Get the application credentials from the Spotify Application](/home-assistant/images/int…"
+   ]
+  },
+  {
+   "out": "integrations/swiss_public_transport.md",
+   "lines": [
+    "![Config flow](/home-assistant/images/integrations/swiss_public_transport/config_flow.png)",
+    "![Time mode option](/home-assistant/images/integrations/swiss_public_transport/config_flow…",
+    "![Offset time mode option](/home-assistant/images/integrations/swiss_public_transport/conf…",
+    "![Fixed time mode option](/home-assistant/images/integrations/swiss_public_transport/confi…",
+    "![Departure versus arrival option](/home-assistant/images/integrations/swiss_public_transp…"
+   ]
+  },
+  {
+   "out": "integrations/switchbot_cloud.md",
+   "lines": [
+    "#### RGBICWW Floor Lamp / RGBICWW Strip Light",
+    "#### RGBIC Neon Rope Light / RGBIC Neon Wire Rope Light",
+    "#### Battery Circulator Fan / Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro"
+   ]
+  },
+  {
+   "out": "integrations/switch_as_x.md",
+   "lines": [
+    "# Change device type of a switch"
+   ]
+  },
+  {
+   "out": "integrations/syncthing.md",
+   "lines": [
+    "![Syncthing Sensors](/home-assistant/images/integrations/syncthing/sensors.png)",
+    "![Syncthing Sensors](/home-assistant/images/integrations/syncthing/sensor.png)"
+   ]
+  },
+  {
+   "out": "integrations/systemmonitor.md",
+   "lines": [
+    "https://docs.kernel.org/accounting/psi.html",
+    "https://facebookmicrosites.github.io/psi/docs/overview"
+   ]
+  },
+  {
+   "out": "integrations/tasmota.md",
+   "lines": [
+    "![iot](/home-assistant/images/integrations/tasmota/tasmota_status_sensors.png)"
+   ]
+  },
+  {
+   "out": "integrations/teleinfo.md",
+   "lines": [
+    "**FTDI FT2232**（USB VID:PID ）：GCE Electronics Teleinfo USB、Cartelectronic"
+   ]
+  },
+  {
+   "out": "integrations/tesla_fleet.md",
+   "lines": [
+    "| Binary sensor  | Cabin overheat protection actively cooling | No      |",
+    "| Binary sensor  | Charger has multiple phases                | No      |",
+    "| Binary sensor  | Front driver door                          | Yes     |",
+    "| Binary sensor  | Front driver window                        | Yes     |",
+    "| Binary sensor  | Front passenger door                       | Yes     |"
+   ]
+  },
+  {
+   "out": "integrations/thethingsnetwork.md",
+   "lines": [
+    "| [MQTT](https://www.thethingsindustries.com/docs/integrations/mqtt) | [](/home-assistant/…",
+    "| [Storage](https://www.thethingsindustries.com/docs/integrations/storage) | [](#setup) |",
+    "| [HTTP](https://www.thethingsindustries.com/docs/integrations/webhooks) | |",
+    "![Application overview](/home-assistant/images/integrations/thethingsnetwork/applications.…",
+    "![Storage Integration](/home-assistant/images/integrations/thethingsnetwork/storage_integr…"
+   ]
+  },
+  {
+   "out": "integrations/thread.md",
+   "lines": [
+    "![image](/home-assistant/images/integrations/thread/thread-preferred-network-ha-only.png)",
+    "![image](/home-assistant/images/integrations/thread/thread-google-br.png)",
+    "![image](/home-assistant/images/integrations/thread/thread-ha-preferred.png)"
+   ]
+  },
+  {
+   "out": "integrations/totalconnect.md",
+   "lines": [
+    "Lynx Touch（L5100、L5200、L5210、L7000）"
+   ]
+  },
+  {
+   "out": "integrations/tuya.md",
+   "lines": [
+    "Tuya devices with more than one channel, such as multi-gang switches, power strips, water …",
+    "Home Assistant shows the entities of a child device with the name of the parent device in …",
+    "To tell the channels apart, you can [rename a child device](/home-assistant/docs/configura…",
+    "When a child device has its own area, Home Assistant leaves out the name of the parent dev…"
+   ]
+  },
+  {
+   "out": "integrations/unifi.md",
+   "lines": [
+    "## Child devices for switch ports and power outlets",
+    "Each switch port with entities in Home Assistant has its own [child device](/home-assistan…",
+    "Depending on the port, its child device can include port and PoE controls, a PoE power cyc…",
+    "Each outlet with entities in Home Assistant has its own child device under the UniFi devic…",
+    "The child device groups the outlet's switch and power sensor when those features are avail…"
+   ]
+  },
+  {
+   "out": "integrations/unifi_access.md",
+   "lines": [
+    "UniFi Access Reader（UA Reader、UA Reader Pro、UA Reader Lite）",
+    "UniFi Access Hub（UA Hub、UA Hub Ultra）"
+   ]
+  },
+  {
+   "out": "integrations/upc_connect.md",
+   "lines": [
+    "Compal CH7465LG ED 3.0 - Connect box (UPC / Vodafone CZ / Vodafone HU)"
+   ]
+  },
+  {
+   "out": "integrations/venstar.md",
+   "lines": [
+    "**Menu** > **WiFi** > **Local API Option** > **[Local API - ON](https://www.youtube.com/wa…"
+   ]
+  },
+  {
+   "out": "integrations/vesync.md",
+   "lines": [
+    "Etekcity Soft White Dimmable Bulb (ESL100)",
+    "Etekcity Cool-to-Warm White Bulb (ESL100CW)",
+    "Etekcity 10A WiFi Outlet (ESW01-EU, ESW03-USA, ESW03-EU, ESW10-USA, ESW10-EU)",
+    "Levoit Core 200S (LAP-C201S, LAP-C202S)",
+    "Levoit Core 300S (LAP-C301S, LAP-C302S)"
+   ]
+  },
+  {
+   "out": "integrations/vicare.md",
+   "lines": [
+    "### Symptom: The browser shows \"Invalid redirection URI\"",
+    "Viessmann does not accept the redirect URI that Home Assistant sends for your **Client ID*…",
+    "1. If you used a **Client ID** from an older guide, create your own API client (see [prere…",
+    "2. In the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.co…",
+    "3. Add or re-authenticate the integration again."
+   ]
+  },
+  {
+   "out": "integrations/victron_ble.md",
+   "lines": [
+    "**AC Charger**（Blue Smart IP22、Blue Smart IP65）",
+    "**DC-DC Converter**（Orion TR Smart）"
+   ]
+  },
+  {
+   "out": "integrations/vodafone_station.md",
+   "lines": [
+    "Vodafone Ultra Hub 7 Fibre - FG4278VF"
+   ]
+  },
+  {
+   "out": "integrations/wake_on_lan.md",
+   "lines": [
+    "![image](https://github.com/home-assistant/home-assistant.io/assets/252209/10e468a0-45c8-4…"
+   ]
+  },
+  {
+   "out": "integrations/waze_travel_time.md",
+   "lines": [
+    "Name: \"Home to Eddie's house\"",
+    "Destination: \"725 5th Ave, New York, NY 10022, USA\""
+   ]
+  },
+  {
+   "out": "integrations/webdav.md",
+   "lines": [
+    "[Hetzner Storage Box](https://www.hetzner.com/storage/storage-box)：",
+    "[Strato HiDrive](https://www.strato.de/)："
+   ]
+  },
+  {
+   "out": "integrations/wemo.md",
+   "lines": [
+    "![Device Options](/home-assistant/images/integrations/wemo/device_options.png)"
+   ]
+  },
+  {
+   "out": "integrations/whirlpool.md",
+   "lines": [
+    "[**set_hvac_mode**](/home-assistant/integrations/climate/#action-set-hvac-mode)（、、、）"
+   ]
+  },
+  {
+   "out": "integrations/wsdot.md",
+   "lines": [
+    "# Washington State Department of Transportation (WSDOT)",
+    "src='/home-assistant/images/screenshots/wsdot_sensor.png'",
+    "alt='screenshot of a travel duration x time of day graph showing that the I-90 Eastbound H…"
+   ]
+  },
+  {
+   "out": "integrations/wyoming.md",
+   "lines": [
+    "Speech-to-Phrase [![Open **Add-on** in your Home Assistant instance.](https://my.home-assi…",
+    "Whisper [![Open **Add-on** in your Home Assistant instance.](https://my.home-assistant.io/…",
+    "Piper [![Open **Add-on** in your Home Assistant instance.](https://my.home-assistant.io/ba…",
+    "openWakeWord [![Open **Add-on** in your Home Assistant instance.](https://my.home-assistan…"
+   ]
+  },
+  {
+   "out": "integrations/xiaomi_aqara.md",
+   "lines": [
+    "Xiaomi Mi Air Conditioning Companion（lumi.acpartner.v2）",
+    "Aqara Intelligent Air Conditioner Controller Hub（lumi.acpartner.v1）"
+   ]
+  },
+  {
+   "out": "integrations/yalexs_ble.md",
+   "lines": [
+    "YRD216（Yale Assure Lock Keypad with Physical Key）",
+    "YRL216（Yale Assure Door Lever Lock with Push Button Keypad）",
+    "YRD226（Yale Assure Lock Touchscreen Deadbolt with Physical Key）",
+    "YRL226（Yale Assure Door Lever Lock Keypad）",
+    "YRD450（Yale Assure Lock 2 Key Free）"
+   ]
+  },
+  {
+   "out": "integrations/yardian.md",
+   "lines": [
+    "![Yardian Host/Token Location](/home-assistant/images/integrations/yardian/yardian_config_…"
+   ]
+  },
+  {
+   "out": "integrations/yolink.md",
+   "lines": [
+    "YS4906-UC + YS7706-UC (Garage Door Kit 1)",
+    "YS4908-UC + YS7706-UC (Garage Door Kit 2 (Finger))",
+    "YS5001-UC (X3 Water Valve Controller)",
+    "YS5002-UC (YoLink Motorized Ball Valve)",
+    "YS5008-UC (FlowSmart All-in-One)"
+   ]
+  },
+  {
+   "out": "integrations/zha.md",
+   "lines": [
+    "Some Zigbee devices have several identical outputs, such as multi-gang switches and relays…",
+    "For models that ZHA supports splitting, Home Assistant shows each output as a separate [ch…",
+    "The entities for each output belong to its child device, so you can give each output its o…",
+    "Device triggers, such as button presses, and entities that apply to the whole device, such…",
+    "By default, the full entity name starts with the parent device's name."
+   ]
+  },
+  {
+   "out": "integrations/zimi.md",
+   "lines": [
+    "| Blind Controller                | Cover          | 1xCover             | Cover {Name}   …",
+    "| Fan and Light Controller        | Fan            | 1xFan<br>1xSwitch   | Fan {Name}<br>F…",
+    "| Garage Door Controller          | Cover          | 1xCover<br>2xSensor | Garage {Name}<b…",
+    "| Light Dimmer Switch             | Light          | 1xLight             | Light {Name}   …",
+    "| Multi Dimmer Switch (2 button)  | Light          | 1xLight             | Light {Name}   …"
+   ]
+  },
+  {
+   "out": "integrations/zwave_js.md",
+   "lines": [
+    "| Vision Security | ZL7432 In Wall Dual Relay Switch |       |",
+    "| Aeotec Z-Stick Gen5+ | 0658:0200  | <https://aeotec.com/products/aeotec-z-stick-gen5/>  …",
+    "| Nortek HUSBZB-1      | 10C4:8A2A  | <https://www.nortekcontrol.com/products/2gig/husbzb-…",
+    "| Zooz ZST10           | 10C4:EA60  | <https://www.getzooz.com/zooz-zst10-s2-stick/>      …",
+    "| Z-WaveMe UZB         | 0658:0200  | <https://z-wave.me/products/uzb/>                   …"
+   ]
+  },
+  {
+   "out": "integrations/_integration_docs_template.md",
+   "lines": [
+    "<!--- The integration documentation template provides a documentation structure as well as…",
+    "<!--- Use this template together with the contributor documentation, under [Documentation …",
+    "<!-- Keep the \"include\" below if your integration is a building block integration -->",
+    "<!--- The next section is about documenting configuration variables. For details, refer to…",
+    "<!--- In case your integration is used via a config flow: -->"
+   ]
+  },
+  {
+   "out": "dashboards/clock.md",
+   "lines": [
+    "The Clock card shows the current time as a digital or an analog clock.",
+    "You can choose the size, show the date, and use another time zone, for example to show the…",
+    "For example, an analog clock card. The default style is digital.",
+    "You can configure all options of this card in the UI.",
+    "Some settings are only shown for one clock style."
+   ]
+  },
+  {
+   "out": "dashboards/markdown.md",
+   "lines": [
+    "error-correction-level：low；medium；quartile；high"
+   ]
+  },
+  {
+   "out": "dashboards/sections.md",
+   "lines": [
+    "![Edit view heading section button](/home-assistant/images/dashboards/sections_view_header…",
+    "![Add Section button](/home-assistant/images/dashboards/sections_view_add-card-or-section.…"
+   ]
+  },
+  {
+   "out": "dashboards/badges.md",
+   "lines": [
+    "![Screenshot showing how to add a badge](/home-assistant/images/dashboards/badge_add.png)",
+    "![Screenshot showing how to configure a badge](/home-assistant/images/dashboards/badge_con…",
+    "![Screenshot showing edit buttons](/home-assistant/images/dashboards/edit_badge.png)",
+    "![Screenshot showing the three dots menu](/home-assistant/images/dashboards/edit_badge_men…"
+   ]
+  },
+  {
+   "out": "dashboards/cards.md",
+   "lines": [
+    "![Add card in sections layout](/home-assistant/images/dashboards/add_card_sections_layout.…",
+    "![Add card in masonry layout](/home-assistant/images/dashboards/add_card_masonary_layout.p…",
+    "![Screenshot add cards by entity](/home-assistant/images/dashboards/dashboard_add-by-entit…",
+    "![Add card by Card type dialog](/home-assistant/images/blog/2024-03-dashboard-chapter-1/se…",
+    "You can change the settings of the cards on a dashboard that you created yourself."
+   ]
+  },
+  {
+   "out": "dashboards/views.md",
+   "lines": [
+    "![Views toolbar](/home-assistant/images/dashboards/views.png)",
+    "![The create new view configuration dialog](/home-assistant/images/dashboards/dashboard_vi…",
+    "![Move cards from imported cards section onto your dashboard](/home-assistant/images/dashb…"
+   ]
+  },
+  {
+   "out": "actions/blue_current.start_charge_session.md",
+   "lines": [
+    "**Action**: Blue Current: Start charge session"
+   ]
+  },
+  {
+   "out": "actions/bond.set_light_brightness_tracked_state.md",
+   "lines": [
+    "**Action**: Bond: Set light brightness tracked state"
+   ]
+  },
+  {
+   "out": "actions/bond.set_light_power_tracked_state.md",
+   "lines": [
+    "**Action**：Bond: Set light power tracked state"
+   ]
+  },
+  {
+   "out": "actions/bond.set_switch_power_tracked_state.md",
+   "lines": [
+    "**Action**: Bond: Set switch power tracked state"
+   ]
+  },
+  {
+   "out": "actions/camera.turn_off.md",
+   "lines": [
+    "**Trigger**: State changed: Person changes to home"
+   ]
+  },
+  {
+   "out": "actions/evohome.set_dhw_override.md",
+   "lines": [
+    "**Action**: Honeywell Total Connect Comfort (Europe): Set DHW override"
+   ]
+  },
+  {
+   "out": "actions/google_photos.upload.md",
+   "lines": [
+    "media_item_id: AGj1epU-abc123",
+    "media_item_id: AGj1epU-def456"
+   ]
+  },
+  {
+   "out": "actions/hassio.app_restart.md",
+   "lines": [
+    "**Action**：Home Assistant Supervisor: Restart app"
+   ]
+  },
+  {
+   "out": "actions/seventeentrack.get_packages.md",
+   "lines": [
+    "config_entry_id: 2b4be47a1fa7c3764f14cf756dc98991"
+   ]
+  },
+  {
+   "out": "actions/shopping_list.add_item.md",
+   "lines": [
+    "**Action**: Shopping list: Add shopping list item"
+   ]
+  },
+  {
+   "out": "actions/sofar.set_battery_cutoffs.md",
+   "lines": [
+    "**On-grid discharge cut-off state of charge**:",
+    "**Off-grid discharge cut-off state of charge**:",
+    "**Off-grid discharge recovery state of charge**:",
+    "### Script: change one cut-off from a dashboard",
+    "The action needs all the discharge cut-offs in every call. This script lets you change onl…"
+   ]
+  },
+  {
+   "out": "actions/todo.update_item.md",
+   "lines": [
+    "**Item name or UID**：Check the mailbox"
+   ]
+  },
+  {
+   "out": "actions/transmission.get_torrents.md",
+   "lines": [
+    "entry_id: YOUR_TRANSMISSION_ENTRY_ID"
+   ]
+  },
+  {
+   "out": "actions/water_heater.set_operation_mode.md",
+   "lines": [
+    "**Action**: Set water heater operation mode"
+   ]
+  },
+  {
+   "out": "actions/water_heater.set_temperature.md",
+   "lines": [
+    "**Action**: Set water heater target temperature"
+   ]
+  },
+  {
+   "out": "conditions/assist_satellite.is_listening.md",
+   "lines": [
+    "****：When multiple satellites are targeted, controls how results combine. Pick **Any** to …",
+    "****：How long the satellite must have been in the listening state before the condition pas…"
+   ]
+  },
+  {
+   "out": "triggers/calendar.event_ended.md",
+   "lines": [
+    "<!-- Keep the \"include\" below if your integration supports targets -->"
+   ]
+  },
+  {
+   "out": "triggers/calendar.event_started.md",
+   "lines": [
+    "<!-- Keep the \"include\" below if your integration supports targets -->"
+   ]
+  },
+  {
+   "out": "triggers/device.md",
+   "lines": [
+    "<!-- Disable terminology test, because the ZHA domain key is lowercase. -->"
+   ]
+  },
+  {
+   "out": "triggers/motion.cleared.md",
+   "lines": [
+    "<!-- Keep the \"include\" below if your integration supports targets -->"
+   ]
+  },
+  {
+   "out": "triggers/motion.detected.md",
+   "lines": [
+    "<!-- Keep the \"include\" below if your integration supports targets -->"
+   ]
+  },
+  {
+   "out": "triggers/mqtt.md",
+   "lines": [
+    "<!-- Disable terminology test, because the MQTT trigger key is lowercase. -->"
+   ]
+  },
+  {
+   "out": "triggers/select.selection_changed.md",
+   "lines": [
+    "**Target**: Living room soundbar sound mode"
+   ]
+  },
+  {
+   "out": "triggers/state.md",
+   "lines": [
+    "**To**：Any state (ignoring attribute changes)"
+   ]
+  },
+  {
+   "out": "triggers/update.became_available.md",
+   "lines": [
+    "[Entities that are not part of a target](/home-assistant/docs/automation/targets/#entities…"
+   ]
+  },
+  {
+   "out": "connectivity/bluetooth.md",
+   "lines": [
+    "Gold Touch E-USB-BT4（CSR8510A10）",
+    "INSIGNIA NS-PCY5BMA（BCM20702A0）",
+    "Plugable USB-BT4LE（BCM20702A0）",
+    "EDUP LOVE EP-B3536（RTL8761BU）📶",
+    "StarTech USBA-BLUETOOTH-V5-C2（RTL8761BU）"
+   ]
+  },
+  {
+   "out": "connectivity/matter.md",
+   "lines": [
+    "![image](/home-assistant/images/integrations/matter/matter_thread_infographic.png)"
+   ]
+  },
+  {
+   "out": "connectivity/modbus.md",
+   "lines": [
+    "#### Modbus <abbr title=\"Transmission Control Protocol\">TCP</abbr>",
+    "#### Modbus <abbr title=\"Remote Terminal Unit\">RTU</abbr>"
+   ]
+  },
+  {
+   "out": "connectivity/thread.md",
+   "lines": [
+    "![image](/home-assistant/images/integrations/matter/matter_thread_infographic.png)"
+   ]
+  },
+  {
+   "out": "connectivity/zigbee.md",
+   "lines": [
+    "[Elelabs Zigbee USB Adapter](https://elelabs.com/products/elelabs-usb-adapter.html)/POPP Z…",
+    "Telegesis ETRX357USB/ETRX357USB-LR/ETRX357USB-LRS+8M"
+   ]
+  },
+  {
+   "out": "help/trivia.md",
+   "lines": [
+    "| [GitHub stars](https://github.com/home-assistant/home-assistant/stargazers) | 2519 | 523…",
+    "| [GitHub forks](https://github.com/home-assistant/home-assistant/network)    | 374  | 142…"
+   ]
+  },
+  {
+   "out": "common-tasks/general.md",
+   "lines": [
+    "To add an integration, add another instance of an integration, or remove an integration in…"
+   ]
+  },
+  {
+   "out": "common-tasks/os.md",
+   "lines": [
+    "<!-- Accessing Home Assistant from the commandline-->"
+   ]
+  },
+  {
+   "out": "more-info/free-space.md",
+   "lines": [
+    "![Screenshot of the \"Move datadisk\" feature](/home-assistant/images/screenshots/storage_vi…"
+   ]
+  },
+  {
+   "out": "more-info/unknown-action.md",
+   "lines": [
+    "window.plausible(\"Unknown action\", { props: { path: window.location.pathname } });"
+   ]
+  },
+  {
+   "out": "more-info/unknown-condition.md",
+   "lines": [
+    "window.plausible(\"Unknown condition\", { props: { path: window.location.pathname } });"
+   ]
+  },
+  {
+   "out": "more-info/unknown-trigger.md",
+   "lines": [
+    "window.plausible(\"Unknown trigger\", { props: { path: window.location.pathname } });"
+   ]
+  },
+  {
+   "out": "voice_control/android.md",
+   "lines": [
+    "![Assist app](/home-assistant/images/assist/wearos_assist_app.png)",
+    "![Conversation tile](/home-assistant/images/assist/android_tile.png)",
+    "![Assist complication](/home-assistant/images/assist/android_watch_5.png)",
+    "![Assist button](/home-assistant/images/assist/android_watch_1.png)",
+    "![How can I assist](/home-assistant/images/assist/android_watch_2.png)"
+   ]
+  },
+  {
+   "out": "voice_control/assist_create_open_ai_personality.md",
+   "lines": [
+    "![Prefer handling commands locally toggle](/home-assistant/images/assist/fallback-assist-t…"
+   ]
+  },
+  {
+   "out": "voice_control/assist_daily_summary.md",
+   "lines": [
+    "![Calendar](/home-assistant/images/assist/calendar_01.png)",
+    "![Add prompt for Mario personality](/home-assistant/images/assist/blueprint_daily_summary_…"
+   ]
+  },
+  {
+   "out": "voice_control/builtin_sentences.md",
+   "lines": [
+    "*turn on the living room light*",
+    "*turn on the lights in the living room*",
+    "*what is the temperature in the living room?*",
+    "*set the fan mode to auto*",
+    "*set the bedroom fan mode to low*"
+   ]
+  },
+  {
+   "out": "voice_control/create_wake_word.md",
+   "lines": [
+    "![Runtime: run all](/home-assistant/images/assist/wake_word_runtime_run_all.png)"
+   ]
+  },
+  {
+   "out": "voice_control/index.md",
+   "lines": [
+    "box-shadow: 0 4px 12px 0px rgba(0, 35, 50, 0.2);",
+    "max-width: calc(var(--grid-width) * var(--grid-m));",
+    "transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;",
+    "&[data-state=\"1\"] .state-bar span:nth-child(1):after,",
+    "&[data-state=\"2\"] .state-bar span:nth-child(1):after,"
+   ]
+  },
+  {
+   "out": "voice_control/s3_box_voice_assistant.md",
+   "lines": [
+    "![Toggle to enable/disable Mute](/home-assistant/images/assist/wake_word_disable.png)",
+    "![Toggle to enable/disable wake word](/home-assistant/images/assist/s3-box-disable-screen.…"
+   ]
+  },
+  {
+   "out": "voice_control/thirteen-usd-voice-remote.md",
+   "lines": [
+    "![Open My link](/home-assistant/images/assist/esp32-atom-flash-no-port.png)",
+    "![Open My link](/home-assistant/images/assist/esp32-atom-flash-06.png)",
+    "![Set up ESPHome](/home-assistant/images/assist/esp32-atom-flash-07.png)"
+   ]
+  },
+  {
+   "out": "voice_control/troubleshooting.md",
+   "lines": [
+    "![Screenshot of a debug run with the speech-to-text stage](/home-assistant/images/assist/a…",
+    "![Screenshot of the sentence parser with a result](/home-assistant/images/assist/assistant…",
+    "![Screenshot of the debug page with the Start debug run button](/home-assistant/images/ass…",
+    "![Screenshot of the Run text pipeline button](/home-assistant/images/assist/assistant-debu…",
+    "![Screenshot of the result of a text pipeline run](/home-assistant/images/assist/assistant…"
+   ]
+  },
+  {
+   "out": "voice_control/troubleshooting_the_s3_box.md",
+   "lines": [
+    "![ESP32-S3-BOX-3 not adopted](/home-assistant/images/assist/esp32-not-adopted.png)",
+    "![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esps32-s3-edit-config.png…",
+    "![ESP32-S3-BOX-3 edit config file](/home-assistant/images/assist/esp32-edit-wifi-credentia…",
+    "![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esp32-open-secrets.png)",
+    "![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esp32-edit-secrets.png)"
+   ]
+  },
+  {
+   "out": "voice_control/using_tts_in_automation.md",
+   "lines": [
+    "This procedure shows you how to create a text-to-speech action. For this, we use our local…"
+   ]
+  },
+  {
+   "out": "voice_control/worlds-most-private-voice-assistant.md",
+   "lines": [
+    "![Grandstream HT801 ports](/home-assistant/images/assist/grandstream-ht801-interfaces.png)",
+    "![Login to Grandstream](/home-assistant/images/assist/grandstream_login.png)",
+    "![Define IP for autodial](/home-assistant/images/assist/grandstream_autodial.png)",
+    "![Define IP for autodial](/home-assistant/images/assist/grandstream_apply.png)",
+    "![Voice over IP integration](/home-assistant/images/assist/voip_install.png)"
+   ]
+  },
+  {
+   "out": "getting-started/integration.md",
+   "lines": [
+    "In this tutorial, you add your first integration. Integrations connect Home Assistant to y…",
+    "You add the **Workday** integration. It tells Home Assistant whether a day is a workday, a…",
+    "At the end, you have a Workday sensor that shows whether tomorrow is a workday. In the [ne…",
+    "Along the way, you learn the following:",
+    "Where to find the page of an integration, and the entities that it provides."
+   ]
+  },
+  {
+   "out": "installation/alternative.md",
+   "lines": [
+    "[VMware ESXi/vSphere][Virtual Appliance] (.ova)"
+   ]
+  },
+  {
+   "out": "installation/how-home-assistant-runs.md",
+   "lines": [
+    "[Home Assistant Green](/home-assistant/green/)。",
+    "[Home Assistant Yellow](/home-assistant/installation/yellow/)。"
+   ]
+  },
+  {
+   "out": "installation/raspberrypi.md",
+   "lines": [
+    "![Open Raspberry Pi Imager](/home-assistant/images/installation/rpi_imager_start.png)",
+    "![Choose the operating system type: Other specific-purpose OS](/home-assistant/images/inst…",
+    "![Choose the Home Assistant OS](/home-assistant/images/installation/rpi-ha-2.webp)",
+    "![Select the storage](/home-assistant/images/installation/rpi-select-sd-card.png)",
+    "![Select write](/home-assistant/images/installation/rpi_choose_write.png)"
+   ]
+  },
+  {
+   "out": "changelogs/core-2022.10.md",
+   "lines": [
+    "[@dependabot[bot]]: https://github.com/apps/dependabot"
+   ]
+  },
+  {
+   "out": "changelogs/core-2022.3.md",
+   "lines": [
+    "Cleanup_google_travel_time_tests（[@eifinger] - [#66868]）（[google_travel_time docs]）"
+   ]
+  },
+  {
+   "out": "changelogs/core-2022.7.md",
+   "lines": [
+    "Powerview dataclass（[@kingy444] - [#73746]）（[hunterdouglas_powerview docs]）"
+   ]
+  },
+  {
+   "out": "changelogs/core-2023.9.md",
+   "lines": [
+    "2023.9.0b0（[@bramkragten] - [#99347]）（[abode docs]）（[ads docs]）（[adguard docs]）（[acmeda do…"
+   ]
+  },
+  {
+   "out": "changelogs/core-2025.1.md",
+   "lines": [
+    "Nord Pool iqs platinum（[@gjohansson-ST] - [#133389]）"
+   ]
+  },
+  {
+   "out": "changelogs/core-2025.4.md",
+   "lines": [
+    "ConfigSubEntryFlow _get_reconfigure_entry() -> _get_entry()（[@ptr727] - [#141017]）"
+   ]
+  },
+  {
+   "out": "changelogs/core-2026.11.md",
+   "lines": [
+    "##### DOODS - Dedicated Open Object Detection Service",
+    "##### Global Disaster Alert and Coordination System (GDACS)",
+    "##### Instituto Português do Mar e Atmosfera (IPMA)",
+    "##### Notifications for Android TV / Fire TV",
+    "##### Washington State Department of Transportation (WSDOT)"
+   ]
+  },
+  {
+   "out": "changelogs/core-2026.12.md",
+   "lines": [
+    "Add diagnostics to A Better Routeplanner ([@mtandersson] - [#190339])",
+    "Mark A Better Routeplanner diagnostics as done in the quality scale ([@mtandersson] - [#19…",
+    "Add reauthentication to A Better Routeplanner ([@mtandersson] - [#189427])",
+    "Mark A Better Routeplanner reauthentication as done in the quality scale ([@mtandersson] -…",
+    "Add dynamic devices to A Better Routeplanner ([@mtandersson] - [#191478])"
+   ]
+  },
+  {
+   "out": "changelogs/core-2026.8.md",
+   "lines": [
+    "Remove myself from huawei_lte codeowners ([@scop] - [#174671])",
+    "openevse: Add missing callback test ([@c00w] - [#174560])",
+    "openevse: Convert config to textselector ([@c00w] - [#174675])",
+    "Bump dropbox to silver quality ([@bdr99] - [#174706])",
+    "Migrate blebox to UnitOfDensity / UnitOfRatio enums ([@bkobus-bbx] - [#174790])"
+   ]
+  },
+  {
+   "out": "docs/authentication.md",
+   "lines": [
+    "## Home Assistant account and Nabu Casa account",
+    "Home Assistant uses two separate accounts, each with its own password:",
+    "Your Home Assistant user account signs you in to Home Assistant itself. You get it during …",
+    "Your Nabu Casa account is optional. You only need it for [Home Assistant Link](/home-assis…",
+    "If you use a password manager, save the two accounts as separate entries."
+   ]
+  },
+  {
+   "out": "docs/automation/trigger-data.md",
+   "lines": [
+    "<!-- Disable terminology test, because the MQTT trigger key is lowercase. -->"
+   ]
+  },
+  {
+   "out": "docs/configuration/customizing-entities.md",
+   "lines": [
+    "To organize your Home Assistant setup, use short names for floors, areas, devices, and ent…",
+    "Assign devices to areas and areas to floors instead of repeating their location in every n…",
+    "Home Assistant can use this information when it creates new entity IDs.",
+    "To avoid repeated names, don't include the area name in a device name, and don't include t…",
+    "Name each item for what it is, rather than where it is or what it belongs to. For example,…"
+   ]
+  },
+  {
+   "out": "docs/configuration/securing.md",
+   "lines": [
+    "[Red Hat Enterprise Linux 7 Security Guide](https://access.redhat.com/documentation/en-us/…"
+   ]
+  },
+  {
+   "out": "docs/configuration/state_object.md",
+   "lines": [
+    ": Full name of the entity. By default, if the entity belongs to a device, the name starts …",
+    ": Icon to use for the entity in the frontend. Example: .",
+    ": URL to a picture that is shown instead of the domain icon. Example: .",
+    ":  if the current state is an assumption. Only present when this is the case. For more inf…",
+    ": The unit the state is expressed in. Used for grouping graphs or understanding the entity…"
+   ]
+  },
+  {
+   "out": "docs/configuration.md",
+   "lines": [
+    "![Show system information option](/home-assistant/images/screenshots/System_information_me…",
+    "![Screenshot showing the top of the system information panel](/home-assistant/images/scree…"
+   ]
+  },
+  {
+   "out": "docs/energy/battery.md",
+   "lines": [
+    "_Disclaimer: Some links in this section are affiliate links._",
+    "A dedicated energy meter gives you the most accurate readings. Many energy meters also use…",
+    "**Why a current-only CT clamp can be inaccurate**",
+    "A DIY CT clamp that measures only current has to assume the voltage and power factor to ca…",
+    "For example, a solar inverter left idle overnight can still draw a small standby current. …"
+   ]
+  },
+  {
+   "out": "docs/energy/electricity-grid.md",
+   "lines": [
+    "![Photo of SlimmeLezer attached to a smart electricity meter](/home-assistant/images/docs/…",
+    "![Photo of Home Assistant Glow attached to an electricity meter](/home-assistant/images/do…",
+    "![Photo of PiggyMeter attached to an electricity meter](https://aquaticus.info/_images/met…",
+    "![Photo of the AI-on-the-edge-device Workflow](/home-assistant/images/docs/energy/ai-on-th…",
+    "_Disclaimer: Some links in this section are affiliate links._"
+   ]
+  },
+  {
+   "out": "docs/energy/faq.md",
+   "lines": [
+    "When you add a power sensor to a **Grid** or **Home battery storage** source, Home Assista…",
+    "**Standard**: a single sensor that uses positive and negative values for the two direction…",
+    "For a **grid** source, positive values mean energy imported from the grid, and negative va…",
+    "For a **home battery** source, positive values mean the battery is discharging, and negati…",
+    "**Inverted**: the same as **Standard**, but with the signs reversed. Select this when your…"
+   ]
+  },
+  {
+   "out": "docs/energy/solar-panels.md",
+   "lines": [
+    "_Disclaimer: Some links in this section are affiliate links._",
+    "A dedicated energy meter gives you the most accurate readings. Many energy meters also use…",
+    "**Why a current-only CT clamp can be inaccurate**",
+    "A DIY CT clamp that measures only current has to assume the voltage and power factor to ca…",
+    "For example, a solar inverter left idle overnight can still draw a small standby current. …"
+   ]
+  },
+  {
+   "out": "docs/energy/water.md",
+   "lines": [
+    "[cullAssistant](https://github.com/LelandSindt/cullAssistant)（ESPHome）",
+    "[Muino water meter reader](https://watermeter.muino.nl/)（ESPHome）"
+   ]
+  },
+  {
+   "out": "docs/energy.md",
+   "lines": [
+    "1. Go to [![Open **Settings** > **Dashboards** > **Energy** in your Home Assistant instanc…",
+    "2. Open the **Electricity**, **Gas**, or **Water** tab.",
+    "If there are meters to suggest, they are listed at the top of the tab.",
+    "To check a meter before you add it, select its name. This opens its more info dialog.",
+    "3. If a meter has an **Add as** list, choose what the meter measures, such as **Grid consu…"
+   ]
+  },
+  {
+   "out": "docs/locked_out.md",
+   "lines": [
+    "#### Resolution if you are still logged in somewhere",
+    "If you are still logged in on another device, for example in the Home Assistant Companion …",
+    "1. Go to [![Open **Settings** > **People** in your Home Assistant instance.](https://my.ho…",
+    "2. Your username is shown under **Username**.  It can differ from your display name, and u…",
+    "To change it, select the pencil [mdi:pencil] icon next to it."
+   ]
+  },
+  {
+   "out": "docs/organizing/areas.md",
+   "lines": [
+    "An entity with its own area belongs to that area, for example, when you target the area in…",
+    "Assigning an entity its own area also has these effects:",
+    "The entity keeps its own area when you move its device to another area later.",
+    "To make the entity follow the area of its device again, turn on **Use device area** in the…",
+    "By default, the entity is shown with its own name, without the name of its device."
+   ]
+  },
+  {
+   "out": "docs/organizing/categories.md",
+   "lines": [
+    "![Select the filter button](/home-assistant/images/organizing/filters_01.png)",
+    "![Group table items by category](/home-assistant/images/organizing/category_02.png)",
+    "![Screenshot showing the edit and delete buttons for categories](/home-assistant/images/or…"
+   ]
+  },
+  {
+   "out": "docs/script.md",
+   "lines": [
+    "![Diagram showing how the four script modes (single, restart, queued, parallel) behave whe…",
+    "![Diagram showing the difference between calling a script directly and via script.turn_on,…"
+   ]
+  },
+  {
+   "out": "docs/templating/limited-templates.md",
+   "lines": [
+    "[](/home-assistant/docs/automation/trigger-data/#state-of-the-automation)"
+   ]
+  },
+  {
+   "out": "docs/templating/states.md",
+   "lines": [
+    ": The state followed by its unit, such as . For sensors, the value is rounded the way Home…",
+    ": The full name of the entity. By default, it includes the device name if the entity belon…",
+    ", , and : The entity ID, and its two parts. For , the domain is  and the object ID is .",
+    ", , and : When the state last changed, when the state or attributes last changed, and when…",
+    ": The [context](/home-assistant/docs/configuration/state_object/#context) of the state, wh…"
+   ]
+  },
+  {
+   "out": "docs/templating/tutorial-average-temperature.md",
+   "lines": [
+    "<!-- screenshot placeholder: Tools > States filtered to temperature sensors -->"
+   ]
+  },
+  {
+   "out": "docs/templating/tutorial-battery-alerts.md",
+   "lines": [
+    "<!-- screenshot placeholder: Tools > States filtered to battery sensors -->"
+   ]
+  },
+  {
+   "out": "docs/tools/dev-tools.md",
+   "lines": [
+    "![Reload configuration changes](/home-assistant/images/docs/configuration/reloading_config…"
+   ]
+  },
+  {
+   "out": "docs/z-wave/controllers.md",
+   "lines": [
+    "Zooz 800 Series Z-Wave Long Range S2 Stick (ZST39 LR)"
+   ]
+  },
+  {
+   "out": "blog/2014-12-26-home-control-home-automation-and-the-smart-home.md",
+   "lines": [
+    "src='/home-assistant/images/screenshots/nexus_7_dashboard.png' />",
+    "src='/home-assistant/images/architecture/home_automation_landscape.png' />"
+   ]
+  },
+  {
+   "out": "blog/2015-09-13-home-assistant-meets-ifttt.md",
+   "lines": [
+    "| BODY | { \"entity_id\": \"group.all_lights\", \"flash\":\"yes\" }",
+    "| URL   |  http://xxx.xxx.xxx.xxx:8123/api/events/do_button_pressed?api_password=xxxxxxxx"
+   ]
+  },
+  {
+   "out": "blog/2016-02-20-community-highlights.md",
+   "lines": [
+    "\"Alexa, set kitchen to twenty percent\""
+   ]
+  },
+  {
+   "out": "blog/2016-05-07-empowering-scripts-and-alexa.md",
+   "lines": [
+    "[]: /topics/templating/#home-assistant-template-extensions"
+   ]
+  },
+  {
+   "out": "blog/2016-05-21-release-020.md",
+   "lines": [
+    "[]: /topics/splitting_configuration/#including-whole-directories",
+    "[]: /topics/templating/#home-assistant-template-extensions"
+   ]
+  },
+  {
+   "out": "blog/2016-08-07-optimizing-the-home-assistant-mobile-web-app.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2016-08-optimizing-web-app/performance-timeline-0.18.2.pn…",
+    "alt='Timeline of loading the front end in Home Assistant 0.18.2' />",
+    "src='/home-assistant/images/blog/2016-08-optimizing-web-app/performance-diagram.png'",
+    "alt='diagram showing old and new loading times next to one another' />",
+    "src='/home-assistant/images/blog/2016-08-optimizing-web-app/performance-timeline-0.26.png'"
+   ]
+  },
+  {
+   "out": "blog/2016-08-27-notifications-hue-fake-unification.md",
+   "lines": [
+    "Ble fix ([#3019](https://github.com/home-assistant/home-assistant/pull/3019)) - ([@open-ho…",
+    "Reset insteon hub ([#3062](https://github.com/home-assistant/home-assistant/pull/3062)) - …",
+    "Host should be optional for apcupsd component ([#3072](https://github.com/home-assistant/h…",
+    "Zwave climate Bugfix: if some setpoints have different units, we should fetch the o… ([#30…",
+    "Bugfix  unit fix ([#3083](https://github.com/home-assistant/home-assistant/pull/3083)) - (…"
+   ]
+  },
+  {
+   "out": "blog/2017-02-25-config-panel-and-state-restoration.md",
+   "lines": [
+    "[@pvizeli], [@LinuxChristian], [@molobrakos], [@balloob], [@rytilahti], [@fabaff], [@andre…"
+   ]
+  },
+  {
+   "out": "blog/2017-03-25-todo-volumio-workday.md",
+   "lines": [
+    "self.loop.create_task -> self.add_job（[@balloob] - [#6632]）"
+   ]
+  },
+  {
+   "out": "blog/2017-04-08-eddystone-beacons--lockitron-locks--total-connect.md",
+   "lines": [
+    "Make discovery not cause startup warning",
+    "Fix Synology camera content type ([@balloob] - [#7010])",
+    "Fix two more instances of JSON parsing synology ([@balloob] - [#7014])",
+    "Bump pyalarmdotcom to support new version of aiohttp ([@Xorso] - [#7021])",
+    "Fix US states check (fixes #7015) ([@fabaff] - [#7017])"
+   ]
+  },
+  {
+   "out": "blog/2017-05-06-zigbee-opencv-dlib.md",
+   "lines": [
+    "Opencv（[@Teagan42] - [#7261]）（[opencv docs]）（[image_processing.opencv docs]）",
+    "Enviro pHAT（[@imrehg] - [#7427]）（[sensor.envirophat docs]）"
+   ]
+  },
+  {
+   "out": "blog/2017-05-20-automation-editor-zwave-panel-ocr.md",
+   "lines": [
+    "PyPI Openzwave（[@JshWright] - [#7415]）（[zwave docs]）（breaking change）"
+   ]
+  },
+  {
+   "out": "blog/2017-07-02-release-48.md",
+   "lines": [
+    "Openhardwaremonitor ([@depl0y] - [#8056]) ([sensor.openhardwaremonitor docs]) (new-platfor…"
+   ]
+  },
+  {
+   "out": "blog/2017-07-29-release-50.md",
+   "lines": [
+    "Velbus ([@thomasdelaet] - [#8076]) ([velbus docs]) ([binary_sensor.velbus docs]) ([light.v…",
+    "([shopping_list docs]) ([snips docs]) (breaking change) (new-platform)"
+   ]
+  },
+  {
+   "out": "blog/2017-09-16-hassbian-1.3-a-bit-of-a-stretch.md",
+   "lines": [
+    "# Hassbian 1.3 - A bit of a stretch"
+   ]
+  },
+  {
+   "out": "blog/2017-09-23-release-54.md",
+   "lines": [
+    "Xiaomi pycryptodome ([@danielhiversen] - [#9511]) ([xiaomi_aqara docs])"
+   ]
+  },
+  {
+   "out": "blog/2017-10-07-release-55.md",
+   "lines": [
+    "# 0.55：Tibber、DuckDNS、The Things Network、Owntracks"
+   ]
+  },
+  {
+   "out": "blog/2017-10-21-release-56.md",
+   "lines": [
+    "FFmpeg 1.8（[@pvizeli] - [#9944]）（[ffmpeg docs]）（[camera.ffmpeg docs]）（[camera.onvif docs]）…"
+   ]
+  },
+  {
+   "out": "blog/2017-11-04-release-57.md",
+   "lines": [
+    "Microsoft tts（[@jeroenterheerdt] - [#9973]）（[tts.microsoft docs]）（new-platform）",
+    "Linode（[@ryanm101] - [#9936]）（[linode docs]）（[binary_sensor.linode docs]）（new-platform）",
+    "Nederlandse spoorwegen（[@b10m] - [#10136]）（[sensor.nederlandse_spoorwegen docs]）（new-platf…",
+    "Upgrade speedtest-cli to 1.0.7 ([@fabaff] - [#9984]) ([sensor.speedtest docs])",
+    "Upgrade gitterpy to 0.1.6 ([@fabaff] - [#9983]) ([sensor.gitter docs])"
+   ]
+  },
+  {
+   "out": "blog/2018-01-14-release-61.md",
+   "lines": [
+    "（[@frwickst] - [#11182]）（[sensor.steam_online docs]）（breaking change）",
+    "（[@balloob] - [#11461]）（[cloud docs]）（[alexa.smart_home docs]）（breaking change）",
+    "（[@balloob] - [#11499]）（[cloud docs]）（[google_assistant docs]）（breaking change）",
+    "（[@amelchio] - [#11677]）（[calendar.todoist docs]）（[media_player.snapcast docs]）（[media_pla…",
+    "Google Assistant -> Google Actions（[@balloob] - [#11442]）（[cloud.iot docs]）"
+   ]
+  },
+  {
+   "out": "blog/2018-01-21-clarification-emulated-hue.md",
+   "lines": [
+    "Alexa type is deprecated and will be removed in a future version"
+   ]
+  },
+  {
+   "out": "blog/2018-02-10-release-63.md",
+   "lines": [
+    "Mediaroom ([@dgomes] - [#11864]) ([media_player.mediaroom docs]) (new-platform)",
+    "| disk_use | sensor.disk_used | sensor.disk_use |",
+    "| disk_use_percent | sensor.disk_used | sensor.disk_use_percent |",
+    "| load_15m | sensor.average_load_15m | sensor.load_15m |",
+    "| load_1m | sensor.average_load_1m | sensor.load_1m |"
+   ]
+  },
+  {
+   "out": "blog/2018-02-26-release-64.md",
+   "lines": [
+    "Spotcrime（[@jcconnell] - [#12460]）（[sensor.spotcrime docs]）（new-platform）",
+    "Vagrant - sendfile python3.5 debian-stretch（[@tabakhase] - [#12454]）",
+    "Python spotcrime（[@jcconnell] - [#12460]）（[sensor.spotcrime docs]）（new-platform）"
+   ]
+  },
+  {
+   "out": "blog/2018-03-09-release-65.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2018-03-0.65/entity-registry-name.gif'",
+    "alt='Screencap of interaction with the UI to override the name of a light.'>",
+    "src='/home-assistant/images/blog/2018-03-0.65/filter-example.png'",
+    "alt='Chart showing a humidity sensor with a lot of spikes and a smooth graph produced by t…",
+    "src='/home-assistant/images/blog/2018-03-0.65/voice-commands.png'"
+   ]
+  },
+  {
+   "out": "blog/2018-03-24-new-release-schedule.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2018-03-release-schedule/release-schedule-diagram.png'",
+    "alt='Diagram showing the updates release cycle containing a week extra time before release…"
+   ]
+  },
+  {
+   "out": "blog/2018-03-30-release-66.md",
+   "lines": [
+    "asyncio.ensure_future Python 3.5（[@OttoWinter] - [#13141]）（[spc docs]）"
+   ]
+  },
+  {
+   "out": "blog/2018-04-12-ubiquiti-and-home-assistant.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2018-04-ubiquiti-and-home-assistant/paulus.jpg'"
+   ]
+  },
+  {
+   "out": "blog/2018-04-14-release-67.md",
+   "lines": [
+    "Broadlink（[@Danielhiversen] - [#13585]）（[sensor.broadlink docs]）（[switch.broadlink docs]）"
+   ]
+  },
+  {
+   "out": "blog/2018-04-24-launch-google-assistant-support.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2018-04-google-assistant/google-assistant-home-assistant.…"
+   ]
+  },
+  {
+   "out": "blog/2018-05-11-release-69.md",
+   "lines": [
+    "Onkyo：SUPPORT_VOLUME_STEP（[@rsmeral] - [#14299]）（[media_player.onkyo docs]）"
+   ]
+  },
+  {
+   "out": "blog/2018-06-04-esphomelib.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2018-06-esphomelib/switch.png'"
+   ]
+  },
+  {
+   "out": "blog/2018-06-10-release-71.md",
+   "lines": [
+    "([@fabaff] - [#14613]) ([sensor.netdata docs]) (breaking change)"
+   ]
+  },
+  {
+   "out": "blog/2018-06-22-release-72.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2018-06-release-0.72/lovelace.png'",
+    "alt='Example user interface created using Lovelace.'",
+    "src='/home-assistant/images/blog/2018-06-release-0.72/config_entry.png'",
+    "alt='Screenshot of a browser showing a dialog to link a Nest account to Home Assistant.'",
+    "X10 ([@teharris1] - [#14741]) ([insteon_plm docs]) ([switch.insteon_plm docs]) (beta fix)"
+   ]
+  },
+  {
+   "out": "blog/2018-07-06-release-73.md",
+   "lines": [
+    "Rachio webhooks（[@Klikini] - [#15111]）（[rachio docs]）（[binary_sensor.rachio docs]）（[switch…"
+   ]
+  },
+  {
+   "out": "blog/2018-08-03-release-75.md",
+   "lines": [
+    "Context（[@balloob] - [#15674]）（[api docs]）（[http docs]）（[light docs]）（[switch docs]）（[webs…"
+   ]
+  },
+  {
+   "out": "blog/2018-08-29-release-77.md",
+   "lines": [
+    "Netatmo public ([@colinfrei] - [#15684]) ([sensor.netatmo_public docs]) (new-platform)",
+    "Hangouts ([@hobbypunk90] - [#16049]) ([hangouts docs]) ([notify docs]) (new-platform)"
+   ]
+  },
+  {
+   "out": "blog/2018-09-15-release-78.md",
+   "lines": [
+    "Switchmate（[@Danielhiversen] - [#15535]）（[switch.switchmate docs]）（new-platform）",
+    "switchbot（[@Danielhiversen] - [#16396]）（[switch.switchbot docs]）（new-platform）"
+   ]
+  },
+  {
+   "out": "blog/2018-10-29-release-81.md",
+   "lines": [
+    "Add support for ElkM1 alarm/automation panel ([@gwww] - [#16952]) ([elkm1 docs]) ([alarm_c…",
+    "Water heater support ([@w1ll1am23] - [#17058]) ([water_heater docs]) (new-platform)",
+    "Thermoworks Smoke Sensor ([@nhorvath] - [#16139]) ([sensor.thermoworks_smoke docs]) (new-p…",
+    "Swedish weather institute weather component ([@helto4real] - [#16717]) ([smhi docs]) ([wea…",
+    "Added lumitek/ankuoo recswitch component ([@marcolertora] - [#15764]) ([switch.recswitch d…"
+   ]
+  },
+  {
+   "out": "blog/2018-11-08-release-82.md",
+   "lines": [
+    "Cloud conf（[@balloob] - [#18216]）（[cloud docs]）（beta fix）"
+   ]
+  },
+  {
+   "out": "blog/2018-11-28-release-83.md",
+   "lines": [
+    "W800rf32 ([@horga83] - [#17920]) ([w800rf32 docs]) ([binary_sensor.w800rf32 docs]) (new-pl…",
+    "Melissa state_attributes ([@kennedyshead] - [#18201]) ([climate.melissa docs])"
+   ]
+  },
+  {
+   "out": "blog/2018-12-12-release-84.md",
+   "lines": [
+    "Fibaro ubs（[@pbalogh77] - [#18889]）（[fibaro docs]）（[binary_sensor.fibaro docs]）"
+   ]
+  },
+  {
+   "out": "blog/2019-02-04-introducing-home-assistant-cli.md",
+   "lines": [
+    "$ pipsi install --python python3 homeassistant-cli",
+    "completion  Output shell completion code for the specified shell (bash or...",
+    "config      Get configuration from a Home Assistant instance.",
+    "discover    Discovery for the local network.",
+    "entity      Get info and operate on entities from Home Assistant."
+   ]
+  },
+  {
+   "out": "blog/2019-02-11-hass-cli-0-dot-5-area-entity-registry-and-event-cli.md",
+   "lines": [
+    "area_id: 83977bdb16524579a856560925a791a7",
+    "295afc88012341ecb897cd12d3fbc6b4  Bathroom",
+    "9e08d89203804d5db995c3d0d5dbd91b  Winter Garden",
+    "8816ee92b7b84f54bbb30a68b877e739  Office",
+    "e6ebd3e6f6e04b63a0e4a109b4748584  Kitchen"
+   ]
+  },
+  {
+   "out": "blog/2019-02-20-release-88.md",
+   "lines": [
+    "Split googlehome to a component with device tracker platform ([@ludeeus] - [#19971]) ([dev…",
+    "Support for new velux api, added cover.velux ([@Julius2342] - [#18738]) ([velux docs]) ([c…",
+    "Add huawei_lte notify component ([@scop] - [#19544]) ([notify docs]) (new-platform)",
+    "Split out speedtest into a component and a sensor platform ([@rohankapoorcom] - [#20527]) …",
+    "Add google home alarm sensor ([@eliseomartelli] - [#20709]) ([googlehome docs]) (new-platf…"
+   ]
+  },
+  {
+   "out": "blog/2019-03-13-release-89.md",
+   "lines": [
+    "Upgrade blinkpy==0.13.1 (Fixes #21559) ([@fronzbot] - [#21578]) ([blink docs])",
+    "automated commit 07/03/2019 10:47:38 ([@ljmerza] - [#21749]) ([sensor.google_travel_time d…",
+    "Meteo france ([@fabaff] - [#21065]) ([meteo_france docs])",
+    "Nissanleaf ([@filcole] - [#21145]) ([nissan_leaf docs]) (new-platform)"
+   ]
+  },
+  {
+   "out": "blog/2019-04-03-release-91.md",
+   "lines": [
+    "Hass.io ingress（[@pvizeli] - [#22505]）（[hassio docs]）（beta fix）",
+    "Hass.io ingress ([@pvizeli] - [#22505]) ([hassio docs]) (beta fix)"
+   ]
+  },
+  {
+   "out": "blog/2019-04-24-release-92.md",
+   "lines": [
+    "Genius hub（[@GeoffAtHome] - [#21598]）（[geniushub docs]）（new-platform）",
+    "async_setup_component stage_1_domains（[@frogkind] - [#23375]）",
+    "Person schema for merge_packages #21307 ([@kellerza] - [#21703]) ([person docs])",
+    "Genius hub ([@GeoffAtHome] - [#21598]) ([geniushub docs]) (new-platform)"
+   ]
+  },
+  {
+   "out": "blog/2019-05-16-release-93.md",
+   "lines": [
+    "Ambiclimate（[@Danielhiversen] - [#22827]）（[ambiclimate docs]）（new-integration）（new-platfor…"
+   ]
+  },
+  {
+   "out": "blog/2019-06-05-release-94.md",
+   "lines": [
+    "# 0.94：SmartHab、Watson TTS、Azure Event Hub",
+    "MCP23017（[@jardiamj] - [#23127]）（[mcp23017 docs]）（new-integration）"
+   ]
+  },
+  {
+   "out": "blog/2019-06-26-release-95.md",
+   "lines": [
+    "Vlc telnet（[@rodripf] - [#24290]）（[vlc_telnet docs]）（beta fix）（new-integration）"
+   ]
+  },
+  {
+   "out": "blog/2019-07-17-release-96.md",
+   "lines": [
+    "ambiclimate hvac_modes（[@Danielhiversen] - [#25015]）（[ambiclimate docs]）"
+   ]
+  },
+  {
+   "out": "blog/2019-08-07-release-97.md",
+   "lines": [
+    "Suez water ([@ooii] - [#23844]) ([suez_water docs]) (new-integration)",
+    "bump quirks ([@dmulcahey] - [#25618]) ([zha docs]) (beta fix)",
+    "initial commit ([@zxdavb] - [#25731]) ([incomfort docs]) (beta fix)"
+   ]
+  },
+  {
+   "out": "blog/2019-08-28-release-98.md",
+   "lines": [
+    "Add Plugwise component ([@CoMPaTech] - [#25533]) ([plugwise docs]) (new-integration)",
+    "GeoNet NZ Quakes feed integration ([@exxamalte] - [#25736]) ([geonetnz_quakes docs]) (new-…",
+    "Add Keba charging station/wallbox as component ([@dannerph] - [#24484]) ([keba docs]) (new…",
+    "Add Minio component ([@tkislan] - [#23567]) ([minio docs]) (new-integration)",
+    "Add ring switch platform ([@rossdargan] - [#25612]) ([ring docs]) (new-platform)"
+   ]
+  },
+  {
+   "out": "blog/2019-09-18-release-99.md",
+   "lines": [
+    "power mains failure --> power_mains_failure",
+    "smoke detector alarm --> smoke_detector_alarm",
+    "water level detected --> water_level_detected",
+    "Home Assistant Cast ([@balloob] - [#26566]) ([cast docs])"
+   ]
+  },
+  {
+   "out": "blog/2019-10-30-release-101.md",
+   "lines": [
+    "# 0.101：Airly，Apprise，Sinch，Solar-Log，Microsoft Teams",
+    "lock_reproduce_state（[@Santobert] - [#27203]）（[lock docs]）",
+    "automation_reproduce_state（[@Santobert] - [#27222]）（[automation docs]）",
+    "fan_reproduce_state（[@Santobert] - [#27227]）（[fan docs]）"
+   ]
+  },
+  {
+   "out": "blog/2019-11-20-release-102.md",
+   "lines": [
+    "Add Unifi Led ([@florisvdk] - [#27475]) ([unifiled docs]) (new-integration)",
+    "Almond integration ([@balloob] - [#28282]) ([almond docs]) (new-integration)",
+    "Speech to Text component ([@pvizeli] - [#28434]) ([demo docs]) ([stt docs]) (new-integrati…",
+    "Add WLED integration ([@frenck] - [#28542]) ([wled docs]) (new-integration)",
+    "Add azure servicebus notify service ([@hfurubotten] - [#27566]) ([azure_service_bus docs])…"
+   ]
+  },
+  {
+   "out": "blog/2019-12-11-release-103.md",
+   "lines": [
+    "[@Bouni], [@briglx], [@djpremier], [@exxamalte], [@javicalle], [@Michsior14],",
+    "[@Misiu], [@mnigbur], [@Quentame], [@springstan], [@thaohtp], [@tulindo]",
+    "Add support for Hisense AEH-W4A1 wifi module (AC remote control) ([@bannhead] - [#28641]) …",
+    "GeoNet NZ Volcanic Alert Level sensor ([@exxamalte] - [#26901]) ([geonetnz_volcano docs]) …",
+    "Add component VersaSense ([@flamm3blemuff1n] - [#24619]) ([versasense docs]) (new-integrat…"
+   ]
+  },
+  {
+   "out": "blog/2020-01-15-release-104.md",
+   "lines": [
+    "# 0.104：Sentry、Signal Messenger、IntesisHome、Sure Petcare、KEF",
+    "Add Elgato Key Light integration ([@frenck] - [#29592]) ([elgato docs]) (new-integration)",
+    "Add IntesisHome Climate Platform ([@jnimmo] - [#25364]) ([intesishome docs]) (new-integrat…",
+    "Add Signal Messenger integration ([@bbernhard] - [#28537]) ([signalmessenger docs]) (new-i…",
+    "Revert Tahoma removal ([@balloob] - [#29840]) ([tahoma docs]) (new-integration)"
+   ]
+  },
+  {
+   "out": "blog/2020-02-05-release-105.md",
+   "lines": [
+    "0.105.0 ([@frenck] - [#31489]) ([abode docs]) ([adguard docs]) ([airly docs])"
+   ]
+  },
+  {
+   "out": "blog/2020-02-26-release-106-3.md",
+   "lines": [
+    "[SARS-CoV-2](https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2…"
+   ]
+  },
+  {
+   "out": "blog/2020-02-26-release-106.md",
+   "lines": [
+    "Add Salt Fiber Box device tracker ([@bjornorri] - [#30986]) (new-integration)",
+    "Add GDACS feed integration ([@exxamalte] - [#31235]) ([gdacs docs]) (new-integration)",
+    "Add Minecraft Server Integration ([@elmurato] - [#30992]) ([minecraft_server docs]) (new-i…",
+    "Add MELCloud integration ([@vilppuvuorinen] - [#30712]) ([melcloud docs]) (new-integration…",
+    "Dynalite Integration ([@ziv1234] - [#27841]) ([dynalite docs]) (new-integration)"
+   ]
+  },
+  {
+   "out": "blog/2020-03-15-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2020-03-15-community-highlights/marine-aquariums.png'",
+    "alt=\"Kevin's impressive setup for his 7 aquariums\"",
+    "Kevin's impressive setup for his 7 aquariums."
+   ]
+  },
+  {
+   "out": "blog/2020-04-08-release-108.md",
+   "lines": [
+    "Add Powerwalls integration ([@bdraco] - [#32851]) ([powerwall docs]) (new-integration)",
+    "Add Nexia thermostat support (Trane / American Standard) ([@bdraco] - [#32826]) ([nexia do…",
+    "Add pvpc electricity prices integration ([@azogue] - [#32092]) ([pvpc_hourly_pricing docs]…",
+    "Add support for Bosch BMP280 Sensor ([@belidzs] - [#30837]) ([bmp280 docs]) (new-integrati…",
+    "Add Nextcloud Integration ([@meichthys] - [#30871]) ([nextcloud docs]) (new-integration)"
+   ]
+  },
+  {
+   "out": "blog/2020-04-14-the-future-of-yaml.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2020-04-14-the-future-of-yaml/sharing.png'",
+    "alt='Presentation slide showed during the State of the Union 2019'>",
+    "src=\"https://www.youtube-nocookie.com/embed/tc17q1Zn0Xs?start=1809&end=2030\""
+   ]
+  },
+  {
+   "out": "blog/2020-04-29-release-109.md",
+   "lines": [
+    "([@springstan] - [#34055]) ([metoffice docs]) ([openuv docs]) ([rfxtrx docs]) ([telldusliv…"
+   ]
+  },
+  {
+   "out": "blog/2020-05-20-release-110.md",
+   "lines": [
+    "Add numato integration ([@clssn] - [#33816]) ([numato docs]) (new-integration)",
+    "Add zwave mqtt ([@MartinHjelmare] - [#34987]) ([zwave_mqtt docs]) (new-integration)",
+    "Add Home Connect integration ([@DavidMStraub] - [#29214]) ([homeconnect docs]) (new-integr…",
+    "Add BleBox integration ([@gadgetmobile] - [#32664]) ([blebox docs]) (new-integration)",
+    "Add devolo home control ([@2Fake] - [#33181]) ([devolo_home_control docs]) (new-integratio…"
+   ]
+  },
+  {
+   "out": "blog/2020-06-10-release-111.md",
+   "lines": [
+    "s/hass.loop.create_task/asyncio.create_task/g（[@bdraco] - [#36262]）"
+   ]
+  },
+  {
+   "out": "blog/2020-07-01-release-112.md",
+   "lines": [
+    "Add notify_events notify integration ([@papajojo] - [#36049]) ([notify_events docs]) (new-…",
+    "Add HVV integration (Hamburg public transportation) ([@vigonotion] - [#31564]) ([hvv_depar…",
+    "Add new Remote Python Debugger integration ([@frenck] - [#36960]) ([debugpy docs]) (new-in…",
+    "Add new humidifier entity integration ([@Shulyaka] - [#28693]) ([humidity docs]) (new-inte…",
+    "Add devolo binary_sensor devices ([@2Fake] - [#36370]) ([devolo_home_control docs]) (new-p…"
+   ]
+  },
+  {
+   "out": "blog/2020-07-01-release-113.md",
+   "lines": [
+    "([@bramkragten] - [frontend#6377](https://github.com/home-assistant/frontend/pull/6377)) (…"
+   ]
+  },
+  {
+   "out": "blog/2020-09-17-release-115.md",
+   "lines": [
+    "~ [_Kool & The Gang - Celebration_](https://www.youtube.com/watch?v=3GwjfUFyY6M)",
+    "7！Siete！Soch！Syv！Sieben！Seitsemän！Cедем！Sept！Sju！επτά！Zeven！Sette！",
+    "[Philips JS](/home-assistant/integrations/philips_js)、[Plex](/home-assistant/integrations/…",
+    "[Roku](/home-assistant/integrations/roku)、[Sonos](/home-assistant/integrations/sonos)",
+    "[Raspberry Pi GPIO][rpi_gpio docs]"
+   ]
+  },
+  {
+   "out": "blog/2020-09-20-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2020-09-20-community-highlights/scan.png'",
+    "alt=\"Scan of a concept drawing of the stairs with smart lights\"",
+    "src='/home-assistant/images/blog/2020-09-20-community-highlights/result.jpg'",
+    "alt=\"Picture of the end result of the stairs with smart lights Jay build.\""
+   ]
+  },
+  {
+   "out": "blog/2020-10-07-release-116.md",
+   "lines": [
+    "Update Pyhiveapi Library Version ([@KJonline] - [#40804]) ([hive docs])",
+    "Ensure recorder commit can retry after encountering invalid data ([@bdraco] - [#41426]) ([…",
+    "Downgrade Paho MQTT to 1.5.0 ([@balloob] - [#41479]) ([mqtt docs])",
+    "Bump pyatmo version to 4.1.0 ([@cgtobi] - [#41487]) ([netatmo docs])",
+    "Fix async_unload_entry for devolo Home Control ([@Shutgun] - [#41488]) ([devolo_home_contr…"
+   ]
+  },
+  {
+   "out": "blog/2020-10-21-supervisor-249.md",
+   "lines": [
+    "![unsupported dialog](/home-assistant/images/blog/2020-10-21-supervisor-249/unsupported_di…",
+    "![landingpage](/home-assistant/images/blog/2020-10-21-supervisor-249/landingpage.png)",
+    "![private registry](/home-assistant/images/blog/2020-10-21-supervisor-249/private_registry…"
+   ]
+  },
+  {
+   "out": "blog/2020-11-18-release-118.md",
+   "lines": [
+    "Bump wolf_smartset to 0.1.8 and handle server fetch error ([@adamkrol93] - [#43351]) ([wol…",
+    "Bump hatasmota to 0.0.32 ([@emontnemery] - [#43360]) ([tasmota docs])",
+    "Fix homekit bridges when no name was provided ([@bdraco] - [#43364]) ([homekit docs])",
+    "Bump pyvizio to 0.1.57 ([@raman325] - [#43374]) ([vizio docs])",
+    "Add back system_health_info to the base of lovelace ([@ludeeus] - [#43382]) ([lovelace doc…"
+   ]
+  },
+  {
+   "out": "blog/2020-12-13-release-202012.md",
+   "lines": [
+    "Bump envoy_reader version to 0.17.3 ([@gtdiehl] - [#44205]) ([enphase_envoy docs])",
+    "Bump dsmr-parser to 0.25 ([@RobBie1221] - [#44223]) ([dsmr docs])",
+    "Fix unhandled KeyError in Recollect Waste ([@bachya] - [#44224]) ([recollect_waste docs])",
+    "Bump hatasmota to 0.1.6 ([@emontnemery] - [#44226]) ([tasmota docs])",
+    "Remove Home Assistant Cast user when removing entry ([@emontnemery] - [#44228]) ([cast doc…"
+   ]
+  },
+  {
+   "out": "blog/2021-02-12-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-02-12-community-highlights/streamdeck.png'",
+    "alt=\"Screenshot from the StreamDeck software\"",
+    "src='/home-assistant/images/blog/2021-02-12-community-highlights/esphome.png'",
+    "alt=\"A new release update of ESPHome\""
+   ]
+  },
+  {
+   "out": "blog/2021-02-19-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-02-19-community-highlights/dsmr-reader.png'",
+    "alt=\"Screenshot from the DSMR Reader add-on\""
+   ]
+  },
+  {
+   "out": "blog/2021-02-26-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-02-26-community-highlights/apexcharts.png'",
+    "alt=\"What you can make with ApexCharts card\"",
+    "src='/home-assistant/images/blog/2021-02-26-community-highlights/hasp.png'"
+   ]
+  },
+  {
+   "out": "blog/2021-03-03-release-20213.md",
+   "lines": [
+    "[Hunter Douglas PowerView][hunterdouglas_powerview docs]",
+    "Fix Xiaomi Miio setup of switch entity for lumi.acpartner.v3 ([@starkillerOG] - [#47345]) …",
+    "Make zwave_js add-on manager more flexible ([@MartinHjelmare] - [#47356]) ([zwave_js docs]…",
+    "Catch ConditionError in generic_thermostat climate ([@amelchio] - [#47359]) ([generic_ther…",
+    "Fix zwave_js manual reconfiguration of add-on managed entry ([@MartinHjelmare] - [#47364])…"
+   ]
+  },
+  {
+   "out": "blog/2021-03-05-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-03-05-community-highlights/blueprint.jpeg'",
+    "style='border: 0;box-shadow: none;width:70%;'",
+    "src='/home-assistant/images/blog/2021-03-05-community-highlights/birdhouse.png'",
+    "alt=\"What the birdhouse will eventually look like\"",
+    "style='border: 0;box-shadow: none;width: 70%;'"
+   ]
+  },
+  {
+   "out": "blog/2021-03-06-android-2021-q1-releases.md",
+   "lines": [
+    "2021.1.1 - https://github.com/home-assistant/android/releases/tag/2021.1.1",
+    "2021.1.2 - https://github.com/home-assistant/android/releases/tag/2021.1.2",
+    "2021.2.1 - https://github.com/home-assistant/android/releases/tag/2021.2.1",
+    "2021.2.2 - https://github.com/home-assistant/android/releases/tag/2021.2.2",
+    "2021.3.1 - https://github.com/home-assistant/android/releases/tag/2021.3.1"
+   ]
+  },
+  {
+   "out": "blog/2021-03-12-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-03-12-community-highlights/blueprint.png'",
+    "style='border: 0;box-shadow: none;width:90%;'",
+    "src='/home-assistant/images/blog/2021-03-12-community-highlights/workstation.png'",
+    "alt=\"UI of the workstation service program on Windows\"",
+    "src='/home-assistant/images/blog/2021-03-12-community-highlights/feeder.jpg'"
+   ]
+  },
+  {
+   "out": "blog/2021-03-26-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-03-26-community-highlights/uptime-card.png'",
+    "alt=\"How the uptime-card will looks like\"",
+    "style='border: 0;box-shadow: none;width:75%;'"
+   ]
+  },
+  {
+   "out": "blog/2021-04-02-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-04-02-community-highlights/dashboard.png'",
+    "style='border: 0;box-shadow: none;width:90%;'",
+    "src='/home-assistant/images/blog/2021-04-02-community-highlights/banner-card.png'",
+    "alt=\"How the banner-card will looks like\"",
+    "style='border: 0;box-shadow: none;width:80%;'"
+   ]
+  },
+  {
+   "out": "blog/2021-04-07-release-20214.md",
+   "lines": [
+    "develo Home Control（[@Shutgun]）、Apple TV（[@bdraco]）、August（[@bdraco]）"
+   ]
+  },
+  {
+   "out": "blog/2021-04-09-android-april-2021-release.md",
+   "lines": [
+    "2021.4.1 - https://github.com/home-assistant/android/releases/tag/2021.4.1"
+   ]
+  },
+  {
+   "out": "blog/2021-04-09-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-04-09-community-highlights/notify.jpeg'",
+    "style='border: 0;box-shadow: none;width:70%;margin-bottom:10px;'",
+    "src='/home-assistant/images/blog/2021-04-09-community-highlights/gauge.png'",
+    "src='/home-assistant/images/blog/2021-04-09-community-highlights/dashboard.png'",
+    "style='border: 0;box-shadow: none;width:90%;margin-bottom:10px;'"
+   ]
+  },
+  {
+   "out": "blog/2021-04-16-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-04-16-community-highlights/battery.png'",
+    "alt=\"Preview from battery state card\"",
+    "style='border: 0;box-shadow: none;width:90%;margin-bottom:10px;'"
+   ]
+  },
+  {
+   "out": "blog/2021-04-23-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-04-23-community-highlights/dashboard.png'",
+    "alt=\"Preview from battery state card\"",
+    "style='border: 0;box-shadow: none;width:100%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-04-23-community-highlights/charger-card.png'",
+    "alt=\"Preview of the EV Charger Card\""
+   ]
+  },
+  {
+   "out": "blog/2021-04-30-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-04-30-community-highlights/blueprint.png'",
+    "style='border: 0;box-shadow: none;width:70%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-04-30-community-highlights/dashboard.jpg'",
+    "style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-04-30-community-highlights/vacuum.png'"
+   ]
+  },
+  {
+   "out": "blog/2021-05-05-release-20215.md",
+   "lines": [
+    "Fix mysensors default persistence file on import ([@MartinHjelmare] - [#48410]) ([mysensor…",
+    "Only initialize Nuki configurations ([@darkson95] - [#49747]) ([nuki docs])",
+    "Fix group selector ([@tkdrob] - [#50088]) ([group docs])",
+    "Fix RM pro temperature sensor ([@felipediel] - [#50098]) ([broadlink docs])",
+    "Ignore empty output from MQTT fan's value template ([@jbouwh] - [#50122]) ([mqtt docs])"
+   ]
+  },
+  {
+   "out": "blog/2021-05-07-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-05-07-community-highlights/keypad.jpg'",
+    "style='border: 0;box-shadow: none;width:60%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-05-07-community-highlights/dashboard.jpg'",
+    "style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-05-07-community-highlights/browser.png'"
+   ]
+  },
+  {
+   "out": "blog/2021-05-14-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-05-14-community-highlights/shower.png'",
+    "style='border: 0;box-shadow: none;width:60%;margin-bottom:15px;'"
+   ]
+  },
+  {
+   "out": "blog/2021-05-21-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-05-21-community-highlights/sun-card.png'",
+    "alt=\"preview of the sun card\"",
+    "style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'"
+   ]
+  },
+  {
+   "out": "blog/2021-05-28-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-05-28-community-highlights/dashboard.png'",
+    "alt=\"preview of the Lovelace dashboard\"",
+    "style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'",
+    "alt=\"Demo of the 2D game\"",
+    "style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;' />"
+   ]
+  },
+  {
+   "out": "blog/2021-06-02-release-20216.md",
+   "lines": [
+    "[](/home-assistant/integrations/homeassistant/#service-homeassistantupdate_entity)",
+    "[Islamic Prayer Timer][islamic_prayer_times docs]"
+   ]
+  },
+  {
+   "out": "blog/2021-06-04-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-06-04-community-highlights/threedy.png'",
+    "alt=\"Preview of the threedy card\"",
+    "style='border: 0;box-shadow: none;width:70%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-06-04-community-highlights/weather.jpg'",
+    "alt=\"Preview of the ESPHome weather station\""
+   ]
+  },
+  {
+   "out": "blog/2021-06-09-home-assistant-os-release-6.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-06-11-os6/social.png' style='border: 0;box-shadow: n…"
+   ]
+  },
+  {
+   "out": "blog/2021-06-11-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-06-11-community-highlights/button.gif'",
+    "alt=\"Preview of the button slider card\"",
+    "style='border: 0;box-shadow: none;width:90%;margin-bottom:15px;'",
+    "src='/home-assistant/images/blog/2021-06-11-community-highlights/ispindel.png'",
+    "alt=\"Preview of the ISpindel project\""
+   ]
+  },
+  {
+   "out": "blog/2021-06-16-power-up-your-esp-projects.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-06-power-up-your-esp-projects/quindor-drzzs-esp32-wl…",
+    "（<a href=\"https://www.youtube.com/watch?v=lXHQ5iTpCfg\" target=\"_blank\">YouTube</a>）",
+    "src=\"https://www.youtube-nocookie.com/embed/k88BS8zgWq0\"",
+    "src=\"https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module\"",
+    "manifest=\"https://esphome.github.io/esp-web-tools/static/firmware_build/manifest.json\""
+   ]
+  },
+  {
+   "out": "blog/2021-06-18-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-06-18-community-highlights/chores.png'",
+    "alt=\"Preview of the chores tracker\"",
+    "style='border: 0;box-shadow: none;width:40%;margin-bottom:15px;'"
+   ]
+  },
+  {
+   "out": "blog/2021-06-25-community-highlights.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2021-06-25-community-highlights/lock.gif'",
+    "alt=\"Preview of the love lock card\"",
+    "style='border: 0;box-shadow: none;width:100%;margin-bottom:15px;'"
+   ]
+  },
+  {
+   "out": "blog/2021-08-04-release-20218.md",
+   "lines": [
+    "([@gjohansson-ST] - [#50850]) ([yale_smart_alarm docs])"
+   ]
+  },
+  {
+   "out": "blog/2021-09-01-release-20219.md",
+   "lines": [
+    "[PVOutput](/home-assistant/integrations/pvoutput)、[Fronius](/home-assistant/integrations/f…",
+    "[SolaX Power](/home-assistant/integrations/solax)、[Growatt](/home-assistant/integrations/g…",
+    "[Solar-Log](/home-assistant/integrations/solarlog)、[YouLess](/home-assistant/integrations/…",
+    "[Emoncms](/home-assistant/integrations/emoncms)、[Modbus](/home-assistant/integrations/modb…",
+    "Bump pyuptimerobot to 21.9.0 ([@ludeeus] - [#55546]) ([uptimerobot docs])"
+   ]
+  },
+  {
+   "out": "blog/2021-10-06-release-202110.md",
+   "lines": [
+    "Airthings（[@Danielhiversen] - [#56578]）（[airthings docs]）（new-integration）",
+    "Amberelectric（[@madpilot] - [#56448]）（[amberelectric docs]）（new-integration）"
+   ]
+  },
+  {
+   "out": "blog/2021-11-12-100k-analytics.md",
+   "lines": [
+    "![version-history](/home-assistant/images/blog/2021-11-analytics/version-history.png)",
+    "![os-breakdown](/home-assistant/images/blog/2021-11-analytics/os-breakdown.png)",
+    "![dublin-bus-stats](/home-assistant/images/blog/2021-11-analytics/dublin-bus-stats.png)",
+    "| 1 | <img src='https://brands.home-assistant.io/_/ffmpeg/icon.png' height='32' style='bor…",
+    "| 2 | <img src='https://brands.home-assistant.io/_/cast/icon.png' height='32' style='borde…"
+   ]
+  },
+  {
+   "out": "blog/2021-12-11-release-202112.md",
+   "lines": [
+    "Fix Sonos sub & surround switch state reporting ([@jjlawren] - [#61531]) ([sonos docs])",
+    "Update logic for nest media source  for events ([@allenporter] - [#61537]) ([nest docs])",
+    "Fix HomeKit covers with device class window and no tilt ([@bdraco] - [#61566]) ([homekit d…",
+    "Update frontend to 20211212.0 ([@bramkragten] - [#61577]) ([frontend docs])",
+    "Fix Hue transition calculation ([@marcelveldt] - [#61581]) ([hue docs])"
+   ]
+  },
+  {
+   "out": "blog/2021-12-21-android-december-2021-release.md",
+   "lines": [
+    "2021.5.1 - https://github.com/home-assistant/android/releases/tag/2021.5.1",
+    "2021.6.2 - https://github.com/home-assistant/android/releases/tag/2021.6.2",
+    "2021.9.0 - https://github.com/home-assistant/android/releases/tag/2021.9.0",
+    "2021.10.0 - https://github.com/home-assistant/android/releases/tag/2021.10.0",
+    "2021.12.0 - https://github.com/home-assistant/android/releases/tag/2021.12.0"
+   ]
+  },
+  {
+   "out": "blog/2021-12-21-stanford-genie.md",
+   "lines": [
+    "![Genie logo](/home-assistant/images/blog/2021-12-stanford-genie/social.png)"
+   ]
+  },
+  {
+   "out": "blog/2021-12-28-northeastern-university-home-energy-management.md",
+   "lines": [
+    "![Overview of their deployment](/home-assistant/images/blog/2021-12-northeastern-universit…"
+   ]
+  },
+  {
+   "out": "blog/2022-01-07-android-quest.md",
+   "lines": [
+    "2022.1.1 - https://github.com/home-assistant/android/releases/tag/2022.1.1"
+   ]
+  },
+  {
+   "out": "blog/2022-02-02-release-20222.md",
+   "lines": [
+    "([@mib1185] - [#57352]) ([synology_dsm docs]) (breaking-change)",
+    "[](/home-assistant/docs/automation/action#homeassistant-services)",
+    "Updated code as per comment in #60676 ([@Swamp-Ig] - [#60682]) ([izone docs])",
+    "Remove legacy fan compatibility shim ([@bdraco] - [#59781]) ([fan docs]) ([demo docs]) ([t…",
+    "Update integrations to use  ([@cdce8p] - [#60956])"
+   ]
+  },
+  {
+   "out": "blog/2022-02-08-android-february.md",
+   "lines": [
+    "2022.2.0 - https://github.com/home-assistant/android/releases/tag/2022.2.0",
+    "2022.2.1 - https://github.com/home-assistant/android/releases/tag/2022.2.1"
+   ]
+  },
+  {
+   "out": "blog/2022-03-02-release-20223.md",
+   "lines": [
+    "Bump soco to 0.26.4 ([@jjlawren] - [#67498]) ([sonos docs])",
+    "Check if UPnP is enabled on Fritz device ([@chemelli74] - [#67512]) ([fritz docs])",
+    "Fix MQTT config flow with advanced parameters ([@jbouwh] - [#67556]) ([mqtt docs])",
+    "Highlight in logs it is a custom component when setup fails ([@balloob] - [#67559])",
+    "Fix data type for growatt lastdataupdate (#67511) ([@muppet3000] - [#67582]) ([growatt_ser…"
+   ]
+  },
+  {
+   "out": "blog/2022-04-06-release-20224.md",
+   "lines": [
+    "D-Link Wi-Fi Smart Plugs",
+    "pi4ioe5v9xxxx IO Expander"
+   ]
+  },
+  {
+   "out": "blog/2022-04-16-device-to-run-home-assistant.md",
+   "lines": [
+    "# Buying a device to run Home Assistant (April 2022 edition)"
+   ]
+  },
+  {
+   "out": "blog/2022-05-16-home-assistant-os-release-8.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2022-05-16-os8/social.png' style='border: 0;box-shadow: n…"
+   ]
+  },
+  {
+   "out": "blog/2022-05-29-matter-in-home-assistant-workshop-announcement.md",
+   "lines": [
+    "<!--<img src='/images/blog/2022-05-matter-in-home-assistant-workshop-announcement/header.p…"
+   ]
+  },
+  {
+   "out": "blog/2022-07-06-release-20227.md",
+   "lines": [
+    "Bump deCONZ dependency to v96 ([@Kane610] - [#74460]) ([deconz docs])",
+    "Bump satel_integra to 0.3.7 to fix compat with python 3.10 ([@c-soft] - [#74543]) ([satel_…",
+    "fjaraskupan: Make sure we stop bleak on home assistant stop ([@elupus] - [#74545]) ([fjara…",
+    "Minimize Sonos  timeout ([@jjlawren] - [#74549]) ([sonos docs])",
+    "Bump aioskybell to 22.7.0 ([@tkdrob] - [#74559]) ([skybell docs])"
+   ]
+  },
+  {
+   "out": "blog/2022-08-03-release-20228.md",
+   "lines": [
+    "**Google Play Music Desktop Player (GPMDP)**"
+   ]
+  },
+  {
+   "out": "blog/2022-09-30-the-month-of-what-the-heck.md",
+   "lines": [
+    "（[@NoahM_M](https://twitter.com/NoahM_M/status/1572216035452899331)）",
+    "（[@teachingbirds](https://twitter.com/teachingbirds/status/1572105538288373761)）_",
+    "（[@jameswood](https://twitter.com/jameswood/status/1571973440567123968)）_",
+    "（[@WouterSchoot](https://twitter.com/WouterSchoot/status/1572505967023226888)）_",
+    "（[@balloob](https://twitter.com/balloob/status/1572406925844946946)）_"
+   ]
+  },
+  {
+   "out": "blog/2022-10-05-release-202210.md",
+   "lines": [
+    "2022.10.1 ([@balloob] - [#79751]) ([zha docs]) ([frontend docs]) ([sensor docs]) ([bt_smar…"
+   ]
+  },
+  {
+   "out": "blog/2022-11-02-release-202211.md",
+   "lines": [
+    "[State of the Open Home](https://www.youtube.com/watch?v=D936T1Ze8-4)。",
+    "Update energyflip-client dependency to 0.2.2 ([@dennisschroer] - [#81426]) ([huisbaasje do…",
+    "Update pysnooz to 0.8.3 ([@AustinBrunkhorst] - [#81428]) ([snooz docs])",
+    "Fix eight sleep client creation ([@raman325] - [#81440]) ([eight_sleep docs])",
+    "Skip flume devices with location missing ([@bdraco] - [#81441]) ([flume docs])"
+   ]
+  },
+  {
+   "out": "blog/2022-12-07-release-202212.md",
+   "lines": [
+    "Set connectable as false for sensirion_ble ([@chkuendig] - [#83481]) ([sensirion_ble docs]…",
+    "Make sure super async_added_to_hass is called ([@elupus] - [#83493]) ([philips_js docs])",
+    "Bump python-matter-server to 1.0.7 ([@marcelveldt] - [#83507]) ([matter docs])",
+    "Bump pyhik to 0.3.2 ([@mezz64] - [#83517]) ([hikvision docs])",
+    "Bump ical to 4.2.2 ([@allenporter] - [#83520]) ([local_calendar docs])"
+   ]
+  },
+  {
+   "out": "blog/2022-12-20-year-of-voice.md",
+   "lines": [
+    "# 2023: Home Assistant's year of Voice"
+   ]
+  },
+  {
+   "out": "blog/2023-01-04-release-20231.md",
+   "lines": [
+    "[The Verge](https://www.theverge.com/2022/12/27/23527790/home-assistant-voice-control-rhas…"
+   ]
+  },
+  {
+   "out": "blog/2023-01-26-year-of-the-voice-chapter-1.md",
+   "lines": [
+    "# Year of the Voice - Chapter 1: Assist",
+    "[Mike Hansen](https://github.com/synesthesiam)、[Paulus Schoutsen](https://github.com/ballo…",
+    "[@AalianKhan](https://github.com/AalianKhan)、[@Ahmed-farag36](https://github.com/Ahmed-far…",
+    "[@Alexivia](https://github.com/Alexivia)、[@Atalonica](https://github.com/Atalonica)、[@Awes…"
+   ]
+  },
+  {
+   "out": "blog/2023-02-01-release-20232.md",
+   "lines": [
+    "Support ISY994 Z-Wave motorized blinds as cover ([@shbatm] - [#87102]) ([isy994 docs])",
+    "Bump reolink_aio to 0.3.1 ([@starkillerOG] - [#87118]) ([reolink docs])",
+    "Bump reolink-aio to 0.3.2 ([@starkillerOG] - [#87121]) ([reolink docs])",
+    "Fix invalid state class in renault ([@epenet] - [#87135]) ([renault docs])",
+    "Add missing converters to recorder statistics ([@epenet] - [#87137]) ([recorder docs])"
+   ]
+  },
+  {
+   "out": "blog/2023-02-08-state-of-matter-and-thread.md",
+   "lines": [
+    "# Matter & Thread: where we’re at"
+   ]
+  },
+  {
+   "out": "blog/2023-03-01-release-20233.md",
+   "lines": [
+    "precision of a sensor entity value shown in the UI from the entity settings dialog.'>"
+   ]
+  },
+  {
+   "out": "blog/2023-03-31-android-20233.md",
+   "lines": [
+    "![Home Assistant logo with 'Android Companion 2023.3' text](/home-assistant/images/blog/20…",
+    "![Screenshots of a phone showing different dashboards in the app, one of them showing a po…",
+    "![Screenshot of the Home Assistant Android app on a Windows 11 device](/home-assistant/ima…",
+    "![Screenshots of a Wear OS device, showing an Assist complication a watchface, updated lau…",
+    "[Full changelog for Home Assistant Android 2023.3.0]。"
+   ]
+  },
+  {
+   "out": "blog/2023-04-05-release-20234.md",
+   "lines": [
+    "Handle Uncaught exceptions in async_update Honeywell ([@mkmer] - [#90746]) ([honeywell doc…",
+    "Bump fritzconnection to 1.12.0 ([@saschaabraham] - [#90799]) ([fritz docs]) ([fritzbox_cal…",
+    "Fix issue with Insteon All-Link Database loading ([@teharris1] - [#90858]) ([insteon docs]…",
+    "Generate a seperate log message per dumped object for profiler.dump_log_objects ([@bdraco]…",
+    "Add constraint for websockets to <11.0 ([@bdraco] - [#90868])"
+   ]
+  },
+  {
+   "out": "blog/2023-04-18-home-assistant-os-release-10.md",
+   "lines": [
+    "src='/home-assistant/images/blog/2023-04-18-os10/social.png' style='border: 0;box-shadow: …"
+   ]
+  },
+  {
+   "out": "blog/2023-04-27-year-of-the-voice-chapter-2.md",
+   "lines": [
+    "# Year of the Voice - Chapter 2: Let's talk"
+   ]
+  },
+  {
+   "out": "blog/2023-06-07-release-20236.md",
+   "lines": [
+    "（[@yuxincs] - [#93844]）（[documentation](/home-assistant/integrations/apcupsd)）",
+    "（[@frenck] - [#93344]）（[documentation](/home-assistant/integrations/counter)）",
+    "（[@gjohansson-ST] - [#92824]）（[documentation](/home-assistant/integrations/command_line)）",
+    "（[@gjohansson-ST] - [#92590]）（[documentation](/home-assistant/integrations/dlink)）",
+    "（[@gjohansson-ST] - [#93551]）（[documentation](/home-assistant/integrations/edl21)）"
+   ]
+  },
+  {
+   "out": "blog/2023-07-05-release-20237.md",
+   "lines": [
+    "（[@gjohansson-ST] - [#94090]）（[documentation](/home-assistant/integrations/soundtouch)）",
+    "（[@balloob] - [#95225]）（[documentation](/home-assistant/integrations/conversation)）",
+    "（[@bdraco] - [#95143]）（[documentation](/home-assistant/integrations/esphome)）",
+    "（[@ludeeus] - [#94468]）（[documentation](/home-assistant/integrations/hassio)）",
+    "（[@Sab44 ] - [#80478]）（[documentation](/home-assistant/integrations/hyperion)）"
+   ]
+  },
+  {
+   "out": "blog/2023-09-17-10-years-home-assistant.md",
+   "lines": [
+    "Paulus Schoutsen，State of the Union，2018"
+   ]
+  },
+  {
+   "out": "blog/2023-12-07-homewizard-joins-works-with-home-assistant-program.md",
+   "lines": [
+    "![HomeWizard works locally with Home Assistant](/home-assistant/images/blog/2023-12-homewi…"
+   ]
+  },
+  {
+   "out": "blog/2023-12-12-silicon-labs-official-partnership-nabu-casa.md",
+   "lines": [
+    "![Silicon Labs and Nabu Casa](/home-assistant/images/blog/2023-12-siliconlabs/siliconlabs-…"
+   ]
+  },
+  {
+   "out": "blog/2023-12-27-companion-app-for-ios-202312-lets-go.md",
+   "lines": [
+    "![Companion App for iOS 2023.12](/home-assistant/images/blog/2023-12-ios-lets-go/ios-og.pn…",
+    "![Apple Thread network credentials sharing](/home-assistant/images/blog/2023-12-ios-lets-g…",
+    "![New watchOS App Icon](/home-assistant/images/blog/2023-12-ios-lets-go/2.png)",
+    "![Toggle all scenes for watchOS](/home-assistant/images/blog/2023-12-ios-lets-go/3.png)",
+    "![Keep up with Whats new in the App](/home-assistant/images/blog/2023-12-ios-lets-go/4.jpe…"
+   ]
+  },
+  {
+   "out": "blog/2024-01-03-release-20241.md",
+   "lines": [
+    "([@mkmer] - [#105413]) ([documentation](/home-assistant/integrations/blink))",
+    "([@tetele] - [#91165]) ([documentation](/home-assistant/integrations/homeassistant))",
+    "([@janiversen] - [#104713]) ([documentation](/home-assistant/integrations/modbus))",
+    "([@Skaronator] - [#103396]) ([documentation](/home-assistant/integrations/prusalink))",
+    "([@starkillerOG] - [#105916]) ([documentation](/home-assistant/integrations/reolink))"
+   ]
+  },
+  {
+   "out": "blog/2024-01-25-matter-livestream-blog.md",
+   "lines": [
+    "Google Nest Hub v2、Google Nest Hub Max、Google Nest WiFi Pro"
+   ]
+  },
+  {
+   "out": "blog/2024-02-07-release-20242.md",
+   "lines": [
+    "（[@mib1185] - [#108428]）（[documentation](/home-assistant/docs/authentication/)）",
+    "（[@mkmer] - [#106735]）（[documentation](/home-assistant/integrations/blink)）",
+    "（[@mkmer] - [#107539]）（[documentation](/home-assistant/integrations/blink)）",
+    "（[@frenck] - [#108163]）（[documentation](/home-assistant/integrations/cisco_webex_teams)）",
+    "（[@jpbede] - [#107582]）（[documentation](/home-assistant/integrations/ezviz)）"
+   ]
+  },
+  {
+   "out": "blog/2024-04-03-release-20244.md",
+   "lines": [
+    "Update aioairzone-cloud to v0.4.7 ([@Noltari] - [#114761])",
+    "Fix unhandled  during Notion setup ([@bachya] - [#114787])",
+    "Fix Lutron light brightness values ([@cdheiser] - [#114794])",
+    "Fix type cast in snmp ([@lextm] - [#114795])",
+    "Handle ambiguous script actions by using action map order ([@bdraco] - [#114825])"
+   ]
+  },
+  {
+   "out": "blog/2024-04-24-state-of-the-open-home-2024.md",
+   "lines": [
+    "Home Assistant - Franck Nijhof（[0:53:08](https://www.youtube.com/watch?v=oa__fLArsFk&t=318…"
+   ]
+  },
+  {
+   "out": "blog/2024-05-22-companion-app-for-ios-20245-assist.md",
+   "lines": [
+    "![Companion App for iOS 2024.5](/home-assistant/images/blog/2024-05-ios-assist/ios-og.jpg)",
+    "![Assist Widgets](/home-assistant/images/blog/2024-05-ios-assist/widgets.png)"
+   ]
+  },
+  {
+   "out": "blog/2024-06-12-roadmap-2024h1.md",
+   "lines": [
+    "~ [Madelena](https://github.com/madelena) & [JLo](https://github.com/jlpouffier)"
+   ]
+  },
+  {
+   "out": "blog/2024-07-03-release-20247.md",
+   "lines": [
+    "([@edenhaus] - [#119976]) ([documentation](/home-assistant/integrations/auth))",
+    "([@timmo001] - [#114948]) ([documentation](/home-assistant/integrations/azure_devops))",
+    "([@gjohansson-ST] - [#119919]) ([documentation](/home-assistant/integrations/blink))",
+    "([@rikroe] - [#118751]) ([documentation](/home-assistant/integrations/bmw_connected_drive)…",
+    "([@gjohansson-ST] - [#118663]) ([documentation](/home-assistant/integrations/calendar))"
+   ]
+  },
+  {
+   "out": "blog/2024-08-07-release-20248.md",
+   "lines": [
+    "Add support for v3 Coinbase API ([@TomBrien] - [#116345])",
+    "Fix limit and order property for transmission integration ([@fustom] - [#123305])",
+    "Fix doorbird with externally added events ([@bdraco] - [#123313])",
+    "Revert \"Fix blocking I/O while validating config schema\" ([@emontnemery] - [#123377])",
+    "Ensure legacy event foreign key is removed from the states table when a previous rebuild f…"
+   ]
+  },
+  {
+   "out": "blog/2024-09-16-getting-ready-for-ios18.md",
+   "lines": [
+    "![Companion App for iOS 2024.9](/home-assistant/images/blog/2024-09-16/ios-og.jpg)"
+   ]
+  },
+  {
+   "out": "blog/2024-10-02-release-202410.md",
+   "lines": [
+    "[]: /docs/configuration/templating/#merge-action-responses",
+    "Fix device id support for alarm control panel template ([@piitaya] - [#127340])",
+    "Remove assumption in ConfigEntryItems about unique unique_id ([@emontnemery] - [#127399])",
+    "Add missing number platform to init of Tesla Fleet ([@Bre77] - [#127406])",
+    "Fix int value in unique_id for Tellduslive ([@robinostlund] - [#127526])"
+   ]
+  },
+  {
+   "out": "blog/2024-11-06-release-202411.md",
+   "lines": [
+    "([@bdr99] - [#127678]) ([documentation](/home-assistant/integrations/aosmith))",
+    "([@joelhawksley] - [#128900]) ([documentation](/home-assistant/integrations/google))",
+    "([@bdraco] - [#127668]) ([documentation](/home-assistant/integrations/homekit))",
+    "([@gjohansson-ST] - [#128297]) ([documentation](/home-assistant/integrations/litterrobot))",
+    "([@piitaya] - [#128890]) ([documentation](/home-assistant/integrations/netatmo))"
+   ]
+  },
+  {
+   "out": "blog/2024-12-19-voice-chapter-8-assist-in-the-home.md",
+   "lines": [
+    "Your browser does not support the video tag.",
+    "alt=\"Voice Preview Edition with packaging\">"
+   ]
+  },
+  {
+   "out": "blog/2025-02-05-release-20252.md",
+   "lines": [
+    "[**Voice - Chapter 9**](https://www.youtube.com/live/k6VvzDSI8RU)！🎙"
+   ]
+  },
+  {
+   "out": "blog/2025-03-05-music-assistants-next-big-hit.md",
+   "lines": [
+    "### \"D-D-Don't Don't Stop the Beat\"",
+    "## \"Drop It Like It's Hot\""
+   ]
+  },
+  {
+   "out": "blog/2025-03-26-state-of-the-open-home-2025-announcement.md",
+   "lines": [
+    "# Announcing State of the Open Home 2025"
+   ]
+  },
+  {
+   "out": "blog/2025-04-02-release-20254.md",
+   "lines": [
+    "**[The State of the Open Home 2025](/home-assistant/blog/2025/03/26/state-of-the-open-home…"
+   ]
+  },
+  {
+   "out": "blog/2025-04-24-community-day.md",
+   "lines": [
+    "data-src=\"https://lu.ma/embed/calendar/cal-QXZXEJrvB3UaI63/events?lt=light\"",
+    "style=\"border: 1px solid #bfcbda88; border-radius: 4px;\""
+   ]
+  },
+  {
+   "out": "blog/2025-05-07-release-20255.md",
+   "lines": [
+    "Fix Z-Wave restore nvm command to wait for driver ready ([@MartinHjelmare] - [#144413])",
+    "fix homekit air purifier temperature sensor to convert unit ([@tamwahba] - [#144435])",
+    "Add LAP-V102S-AUSR to VeSync ([@DukeChocula] - [#144437])",
+    "Fix Z-Wave reset accumulated values button entity category ([@MartinHjelmare] - [#144459])",
+    "Ignore Fronius Gen24 firmware 1.35.4-1 SSL verification issue ([@farmio] - [#144463])"
+   ]
+  },
+  {
+   "out": "blog/2025-08-06-release-20258.md",
+   "lines": [
+    "🔗 [Introducing Protect 6.0](https://blog.ui.com/article/introducing-protect-6-0)"
+   ]
+  },
+  {
+   "out": "blog/2025-09-11-ai-in-home-assistant.md",
+   "lines": [
+    "[@AllenPorter](https://github.com/allenporter)、[@shulyaka](https://github.com/shulyaka)、[@…"
+   ]
+  },
+  {
+   "out": "blog/2025-09-17-home-assistant-turns-12.md",
+   "lines": [
+    "if (!document.cookie.split('; ').find(row => row.startsWith('12th-blog-confetti='))) {",
+    "d.setTime(d.getTime() + (24*60*60*1000)); // Once a day only",
+    "document.cookie = \"12th-blog-confetti=1;\" + expires + \";path=/\";",
+    "script.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min…",
+    "// launch confetti. Full screen, bottom anchor"
+   ]
+  },
+  {
+   "out": "blog/2025-10-07-konnected-joins-works-with-home-assistant.md",
+   "lines": [
+    "Konnected Smart Garage Door Opener blaQ"
+   ]
+  },
+  {
+   "out": "blog/2025-11-05-release-202511.md",
+   "lines": [
+    "# 2025.11: Pick, automate, and a slice of pie 🥧"
+   ]
+  },
+  {
+   "out": "blog/2025-12-03-release-202512.md",
+   "lines": [
+    "With a brand-new Labs to show,<br>",
+    "What fun it is to automate,<br>",
+    "Oh what fun it is to run,<br>",
+    "Turn your lights on with a thought,<br>",
+    "Contributors came through this year,<br>"
+   ]
+  },
+  {
+   "out": "blog/2025-12-17-music-assistant-2-7.md",
+   "lines": [
+    "## \"With a Little Help from My Friends\""
+   ]
+  },
+  {
+   "out": "blog/2026-05-06-release-20265.md",
+   "lines": [
+    "Added wfsens as a occupancy source in wiz ([@th3spis] - [#166799])",
+    "Fix WiZ Light config flow timeout by properly closing UDP connections ([@robwasripped] - […",
+    "Fix hassio auth IndexError on Supervisor Unix socket requests ([@agners] - [#169911])",
+    "Add support for options to todo triggers ([@emontnemery] - [#169947])",
+    "Bump python-duco-client to 0.4.0 ([@ronaldvdmeer] - [#169776])"
+   ]
+  },
+  {
+   "out": "blog/2026-08-05-release-20268.md",
+   "lines": [
+    "Debounce Matter cover state writes to coalesce split attribute updates ([@agners] - [#1775…",
+    "Adapt vicare to set via_device_id in DeviceInfo ([@emontnemery] - [#178229])",
+    "Adapt mqtt to set via_device_id in DeviceInfo ([@emontnemery] - [#178234])",
+    "Track shielded service call task in REST API ([@arturpragacz] - [#178377])",
+    "chore: update python-picnic-api2 to v2.0.1 ([@codesalatdev] - [#178395])"
+   ]
+  },
+  {
+   "out": "blog/2026-10-07-release-202610.md",
+   "lines": [
+    "Split Matter TemperatureOffset range by Thermostat ClusterRevision ([@lboue] - [#180517])",
+    "Retry failed Analytics insights refresh ([@chemelli74] - [#184731])",
+    "Fix WLED color modes not following a changed LED setup ([@frenck] - [#184778])",
+    "Add description for the device selection field in the Qingping config… ([@tengfeili-qingpi…",
+    "Send a result for the ZHA reconfigure websocket subscription ([@frenck] - [#184812])"
+   ]
+  },
+  {
+   "out": "blog/2026-10-29-what-the-heck-2026-everyone-at-home-gets-a-say.md",
+   "lines": [
+    "var gl = document.createElement(\"canvas\").getContext(\"webgl2\");",
+    "if (gl && gl.getExtension(\"EXT_color_buffer_float\")) document.documentElement.classList.ad…",
+    "var lose = gl && gl.getExtension(\"WEBGL_lose_context\");",
+    "var template = document.getElementById(\"wth-blog-hero\");",
+    "var image = template && template.parentNode.querySelector(\".wth-blog-hero-fallback\");"
+   ]
+  },
+  {
+   "out": "blog/2026-11-04-release-202611.md",
+   "lines": [
+    "Fix HomeKit camera motion events never reaching HomeKit ([@RaHehl] - [#190440])",
+    "Add new entities to restored sleeping Shelly RPC devices on wake ([@thecode] - [#190447])",
+    "Bump broadlink-async to 1.2.1 ([@DAB-LABS] - [#190471])",
+    "Make nexia set_hvac_run_mode fields optional ([@frenck] - [#190498])",
+    "Mark SimpliSafe sensors unavailable when reported offline ([@frenck] - [#190501])"
+   ]
+  },
+  {
+   "out": "blog/2026-12-02-release-202612.md",
+   "lines": [
+    "([@synesthesiam] - [#193495]) ([ESPHome documentation]) ([Timer list documentation])",
+    "([@piitaya] - [#194017]) ([Cover documentation]) ([Lutron Caséta documentation])",
+    "([@abmantis] - [#188103]) ([Event documentation]) ([Universal Devices ISY/IoX documentatio…",
+    "([@tr4nt0r] - [#188964]) ([GeoNet NZ Quakes documentation])",
+    "([@tr4nt0r] - [#189371]) ([GeoNet NZ Volcano documentation])"
+   ]
+  }
+ ]
+}

@@ -1,104 +1,89 @@
 ---
 title: Wake on LAN
-description: 'Wake on LAN 集成可让您向支持 Wake on LAN(https://en.wikipedia.org/wiki/Wake-on-LAN) 的设备发送 magic packets，以将其唤醒开机。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Button
-  - Network
-  - Switch
 ha_release: 0.49
-ha_iot_class: Local Push
 ha_domain: wake_on_lan
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_integration_type: service
+ha_category:
+  - Computers & network
+ha_iot_class: Local Push
 ha_config_flow: true
 ha_platforms:
   - button
   - switch
-ha_codeowners:
-  - '@ntilley905'
-ha_integration_type: service
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
+description: 在 Home Assistant 中设置 Wake on LAN 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Wake on LAN
 
-**Wake on LAN** 集成可让您向支持 [Wake on LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) 的设备发送 _magic packets_，以将其唤醒开机。
+**Wake on LAN** 集成 集成可以向支持 [Wake on LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) 的设备发送_魔术数据包_（magic packet），从而将其唤醒。
 
-Home Assistant 目前支持以下设备类型：
+目前 Home Assistant 支持以下设备类型：
 
-- [Button](#button) enabled from the UI
-- [Switch](#switch) enabled from YAML configuration
+- 通过 UI 启用的[按钮（button）](#button)
+- 通过 YAML 配置启用的[开关（switch）](#switch)
 
 :::tip
-如果您想在不使用 YAML 的情况下实现一个开关，可以考虑使用 [template switch helper](/home-assistant/integrations/template/#switch)。将 Wake on LAN 按钮作为开机操作，使用 [ping](/home-assistant/integrations/ping) 传感器表示状态，再用第三个服务作为关机操作。
-
-:::
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
+如果不想使用 YAML 来实现开关，可以考虑使用[模板开关辅助元素（template switch helper）](/home-assistant/integrations/template/#switch)。使用 Wake on LAN 按钮作为打开动作，使用 [ping](/home-assistant/integrations/ping) 传感器获取状态，并使用第三个服务作为关闭动作。
 :::
 
-```yaml
-Mac address:
-  description: "The MAC address to send the wake-up command to. For example, `00:01:02:03:04:05`."
-Broadcast address:
-  description: 要发送 magic packet 的主机 IP 地址。
-Broadcast port:
-  description: 要发送 magic packet 的端口。
-```
+## 配置
 
-### 集成服务
+要将 Wake on LAN service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-可用服务：`send_magic_packet`。
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wake_on_lan)
 
-如果您只想使用此服务，请将以下内容添加到 `configuration.yaml` 文件中
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=wake_on_lan) 按钮。
+
+- 搜索 **Wake on LAN** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Mac address`**：要发送唤醒命令的 MAC 地址。例如，`00:01:02:03:04:05`。
+- **`SecureOn password`**：要附加到魔术数据包的 SecureOn 密码。例如，`00:aa:22:bb:33:cc`。
+- **`Broadcast address`**：要发送魔术数据包的主机 IP 地址。
+- **`Broadcast port`**：要发送魔术数据包的端口。
+
+## 集成服务
+
+如果只想使用[发送魔术数据包](/home-assistant/actions/wake_on_lan.send_magic_packet/)动作，而不使用按钮或开关，请在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
 wake_on_lan:
 ```
 
-### 操作
+## 动作列表
 
-可用操作：`send_magic_packet`。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-#### 操作：发送 magic packet
+## 按钮
 
-`wake_on_lan.send_magic_packet` 操作用于向支持 'Wake on LAN' 的设备发送 _magic packet_ 以唤醒设备。
+`wake_on_lan`（WOL）按钮 集成 集成允许您打开支持 [WOL](https://en.wikipedia.org/wiki/Wake-on-LAN) 的计算机。
 
-| Data attribute | Optional | Description                                           |
-| ---------------------- | -------- | ----------------------------------------------------- |
-| `mac`                  | no       | MAC address of the device to wake up.                 |
-| `broadcast_address`    | yes      | Optional broadcast IP where to send the magic packet. |
-| `broadcast_port`       | yes      | Optional port where to send the magic packet.         |
+WOL 按钮只能打开您的计算机。
+它会向配置中指定的 MAC 地址发送魔术数据包。作为按钮，它是无状态的。这意味着它无法监控支持 WOL 的计算机是否真正收到了唤醒信号并已启动。
 
-示例操作数据：
+## 开关
 
-```json
-{
-   "mac":"00:40:13:ed:f1:32"
-}
-```
+`wake_on_lan`（WOL）开关 集成 集成允许您打开支持 [WOL](https://en.wikipedia.org/wiki/Wake-on-LAN) 的计算机。
 
-:::note
-这通常仅在目标设备连接到同一网络时有效。要将 magic packet 路由到其他子网，需要在路由器上进行特殊配置，或者可能根本无法实现。
-用于转发该数据包的功能通常叫做 `IP Helper`。它可能支持 Wake on LAN，但并非所有路由器都支持。
-
-:::
-## Button
-
-`wake_on_lan` (WOL) 按钮集成可让您打开支持 [WOL](https://en.wikipedia.org/wiki/Wake-on-LAN) 的计算机。
-
-WOL 按钮只能用于开机。
-它会向配置中指定的 MAC 地址发送 magic packet。由于它是按钮，因此没有状态。这意味着它无法监控支持 WOL 的计算机是否真的收到了唤醒请求并已启动。
-
-## Switch
-
-`wake_on_lan` (WOL) 开关集成可让您打开支持 [WOL](https://en.wikipedia.org/wiki/Wake-on-LAN) 的计算机。
-
-WOL 开关只能用于开机和监控状态。目前并不存在通用的远程关机方式。`turn_off` 变量是为了让您在找到适合自己计算机的远程关机方法后，能够调用相应脚本。下方提供了一些建议做法。
+WOL 开关只能打开您的计算机并监控状态。目前没有通用的方法可以远程关闭计算机。`turn_off` 变量的作用是，当您弄清楚如何远程关闭计算机后，可以用它来调用脚本。有关如何实现这一点，请参阅下文的建议。
 
 要求二进制程序 `ping` 位于您的 `$PATH` 中。
 
-要在安装环境中启用此开关，请将以下内容添加到 `configuration.yaml` 文件中：
+要在您的安装中启用此开关，请在您的 `configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -109,50 +94,50 @@ switch:
 
 ```yaml
 mac:
-  description: "The MAC address to send the wake up command to, e.g, `00:01:02:03:04:05`."
+  description: "要发送唤醒命令的 MAC 地址，例如 `00:01:02:03:04:05`。"
   required: true
   type: string
 name:
-  description: 开关名称。
+  description: 开关的名称。
   required: false
   default: Wake on LAN
   type: string
 host:
-  description: 用于检查设备状态（开/关）的 IP 地址或主机名。如果未提供，则开关状态将根据最后一次执行的操作进行推断。
+  description: 用于检查设备状态（开/关）的 IP 地址或主机名。如果未提供此项，则根据最后一次执行的操作来假定开关的状态。
   required: false
   type: string
 turn_off:
-  description: 定义当开关关闭时要运行的 [action](/home-assistant/getting-started/automation/)。
+  description: 定义开关关闭时要运行的[动作](/home-assistant/getting-started/automation/)。
   required: false
   type: string
 broadcast_address:
-  description: The IP address of the host to send the magic packet to.
+  description: 要发送魔术数据包的主机 IP 地址。
   required: false
   default: 255.255.255.255
   type: string
 broadcast_port:
-  description: The port to send the magic packet to.
+  description: 要发送魔术数据包的端口。
   required: false
   type: integer
 ```
 
 ### 示例
 
-以下是一些实际使用 **turn_off** 变量的示例。
+以下是一些关于如何使用 **turn_off** 变量的实际示例。
 
 #### 挂起 Linux
 
-下面是一种建议做法：让运行在另一台 Linux 计算机（**server**）上的 Home Assistant，通过 `turn_off` 脚本挂起目标 Linux 计算机（**target**）。
+以下建议的方案用于让 `turn_off` 脚本挂起一台 Linux 计算机（**目标机**），该命令由运行在另一台 Linux 计算机（**服务器**）上的 Home Assistant 发出。
 
-1. On the **server**, log in as the user account Home Assistant is running under. In this example it's `hass`.
-2. On the **server**, create a `.ssh` directory in `/config`. This is necessary to avoid a 255 error that prevents the SSH command from executing.
-3. On the **server**, create SSH keys by running `ssh-keygen`. Just press enter on all questions.
-4. On the **target**, create a new account that Home Assistant can ssh into: `sudo adduser hass`. Just press enter on all questions except password. It's recommended using the same username as on the server. If you do, you can leave out `hass@` in the SSH commands below.
-5. On the **server**, transfer your public SSH key by `ssh-copy-id hass@TARGET` where TARGET is your target machine's name or IP address. Enter the password you created in step 4.
-6. On the **server**, verify that you can reach your target machine without password by `ssh TARGET`.
-7. On the **target**, we need to let the `hass` user execute the program needed to suspend/shut down the target computer. Here it is `pm-suspend`, use `poweroff` to turn off the computer. First, get the full path: `which pm-suspend`. On my system, this is `/usr/sbin/pm-suspend`.
-8. On the **target**, using an account with sudo access (typically your main account), `sudo visudo`. Add this line last in the file: `hass ALL=NOPASSWD:/usr/sbin/pm-suspend`, where you replace `hass` with the name of your user on the target, if different, and `/usr/sbin/pm-suspend` with the command of your choice, if different.
-9. On the **server**, add the following to your configuration, replacing TARGET with the target's name:
+1. 在**服务器**上，以 Home Assistant 运行所用的用户账户登录。在本例中为 `hass`。
+2. 在**服务器**上，在 `/config` 中创建一个 `.ssh` 目录。这是为了避免出现阻止 SSH 命令执行的 255 错误所必需的。
+3. 在**服务器**上，通过运行 `ssh-keygen` 创建 SSH 密钥。所有问题都直接按回车即可。
+4. 在**目标机**上，创建一个 Home Assistant 可以通过 ssh 登录的新账户：`sudo adduser hass`。除密码外的所有问题都直接按回车即可。建议使用与服务器上相同的用户名。如果这样做，在下面的 SSH 命令中可以省略 `hass@`。
+5. 在**服务器**上，使用 `ssh-copy-id hass@TARGET` 传输您的公钥，其中 TARGET 是目标机的名称或 IP 地址。输入您在第 4 步中创建的密码。
+6. 在**服务器**上，通过 `ssh TARGET` 验证您可以在不输入密码的情况下连接到目标机。
+7. 在**目标机**上，我们需要让 `hass` 用户能够执行挂起/关闭目标计算机所需的程序。这里以 `pm-suspend` 为例，如果要关闭计算机则使用 `poweroff`。首先，获取完整路径：`which pm-suspend`。在我的系统上，路径为 `/usr/sbin/pm-suspend`。
+8. 在**目标机**上，使用具有 sudo 权限的账户（通常是您的主账户）运行 `sudo visudo`。在文件末尾添加这一行：`hass ALL=NOPASSWD:/usr/sbin/pm-suspend`，如果用户名不同，请将 `hass` 替换为您在目标机上的用户名；如果命令不同，请将 `/usr/sbin/pm-suspend` 替换为您选择的命令。
+9. 在**服务器**上，在配置中添加以下内容，并将 TARGET 替换为目标机的名称：
 ```yaml
 switch:
   - platform: wake_on_lan
@@ -165,18 +150,18 @@ shell_command:
   turn_off_TARGET: "ssh hass@TARGET sudo pm-suspend"
 ```
 
-## 结合自动化的辅助按钮
+## 辅助元素按钮与自动化
 
-使用 `wake_on_lan` 平台定义的开关，在 UI 中会同时显示可点击的 `on` 和 `off` 操作。如果您不打算使用 `turn_off` 功能，那么使用虚拟按钮配合自动化会更简洁，也更不容易引起误解，因为它只会有一个操作。
+使用 `wake_on_lan` 平台定义的开关在 UI 中会同时显示“开”和“关”两个可点击的动作。如果您不打算使用 `turn_off` 功能，那么使用虚拟按钮和自动化会更简洁、更不易混淆。它只会有一个动作。
 
-1. First, define a new helper button. 
-    - Go to **[Settings > Devices & services > Helpers](https://my.home-assistant.io/redirect/helpers/)** and select the **+ Create helper** button. Choose **Button** and give it a name. A button named "Wake PC" will render like this:
+1. 首先，定义一个新的辅助元素按钮。
+    - 前往 **[![Open Settings > Devices & services > Helpers in your Home Assistant instance.](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/)**，选择 **+ Create helper** 按钮。选择 **Button** 并为其命名。名为“Wake PC”的按钮将显示如下：
 
-    ![Home Assistant 10e468a0 45c8 4ee7 b69d 596db3845b14](https://github.com/home-assistant/home-assistant.io/assets/252209/10e468a0-45c8-4ee7-b69d-596db3845b14)
+    ![image](https://github.com/home-assistant/home-assistant.io/assets/252209/10e468a0-45c8-4ee7-b69d-596db3845b14)
 
-2. Then, create a new automation. Go to **[Settings > Automations & scenes](https://my.home-assistant.io/redirect/automations/)** and select **+ Create Automation**. 
-    - The trigger will be on `State` and the entity will be the button you created. 
-    - Continuing your example, the trigger YAML will look like this:
+2. 然后，创建一个新的自动化。前往 **[![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)**，选择 **+ Create Automation**。
+    - 触发器类型为 `State`，实体为您创建的按钮。
+    - 继续以本例来说，触发器 YAML 如下所示：
 
       ```yaml
       trigger: state
@@ -184,10 +169,10 @@ shell_command:
         - input_button.wake_pc
       ```
 
-3. For the action, select **Perform action** and choose **Wake on LAN: Send magic packet**.
-4. Type in the target MAC address.
-    - Do not change the broadcast port unless you've configured your device to listen to a different port.
-    - Continuing our example, the action YAML looks like this:
+3. 对于动作，选择 **Perform action**，然后选择 **Wake on LAN: Send magic packet**。
+4. 输入目标 MAC 地址。
+    - 除非您已将设备配置为监听其他端口，否则不要更改广播端口。
+    - 继续以本例来说，动作 YAML 如下所示：
 
       ```yaml
       action: wake_on_lan.send_magic_packet
@@ -196,4 +181,4 @@ shell_command:
         mac: 00:11:22:33:44:55
       ```
 
-5. Save the automation. Now, when you activate `PRESS` on the helper button in the UI, Home Assistant will send a wake packet to the configured MAC.
+5. 保存自动化。现在，当您在 UI 中按下辅助元素按钮的 `PRESS` 时，Home Assistant 将向配置的 MAC 地址发送唤醒数据包。

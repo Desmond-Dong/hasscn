@@ -1,18 +1,18 @@
 ---
 title: Squeezebox (Lyrion Music Server)
-description: 有关如何将 Squeezebox 播放器和 Lyrion 音乐服务器 (LMS) 集成到 Home Assistant 中的说明。
-ha_category:
-  - Media player
-  - Update
 ha_release: pre 0.7
-ha_iot_class: Local Polling
 ha_domain: squeezebox
-ha_codeowners:
-  - '@rajlaud'
-  - '@pssc'
-  - '@peteS-UK'
+ha_integration_type: hub
+ha_category:
+  - Speakers & audio
+  - Music & radio services
+ha_iot_class: Local Polling
+ha_quality_scale: silver
 ha_config_flow: true
-ha_dhcp: true
+ha_codeowners:
+  - @rajlaud
+  - @pssc
+  - @peteS-UK
 ha_platforms:
   - binary_sensor
   - button
@@ -20,52 +20,60 @@ ha_platforms:
   - sensor
   - switch
   - update
-ha_integration_type: hub
-ha_quality_scale: silver
+description: 将 Squeezebox 播放器和 Lyrion Music Server（LMS）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Squeezebox (Lyrion Music Server)
 
-**Squeezebox** 集成可让您控制 [Lyrion Music Server](https://lyrion.org/) (LMS) 生态中的音乐播放器。Lyrion Music Server 之前名为 [Logitech Media Server](https://en.wikipedia.org/wiki/Squeezebox_%28network_music_player%29)。
+**Squeezebox** 集成 允许您控制来自 [Lyrion Music Server](https://lyrion.org/)（LMS）生态系统的音乐播放器。Lyrion Music Server 之前名为 [Logitech Media Server](https://en.wikipedia.org/wiki/Squeezebox_%28network_music_player%29)。
 
-此集成会连接到现有的 <abbr title="Lyrion Music Server">LMS</abbr> 服务器，并提供媒体播放器实体和用于监控服务器状态的传感器。
+此集成连接到现有的 <abbr title="Lyrion Music Server">LMS</abbr> 服务器，并提供媒体播放器和用于监控服务器状态的传感器。
 
-可通过此集成控制的 Squeezebox 音乐播放器生态包括 Logitech 的[硬件音频播放器](https://lms-community.github.io/players-and-controllers/hardware-comparison/)，例如 [Squeezebox 第三代](https://lyrion.org/players-and-controllers/squeezebox-classic/)、[Squeezebox Boom](https://lyrion.org/players-and-controllers/squeezebox-boom/)、[Squeezebox Receiver](https://lyrion.org/players-and-controllers/squeezebox-receiver/)、[Transporter](https://lyrion.org/players-and-controllers/transporter/)、[Squeezebox2](https://lyrion.org/players-and-controllers/squeezebox2/)、[Squeezebox](https://lyrion.org/players-and-controllers/squeezebox1/) 和 [SLIMP3](https://lyrion.org/players-and-controllers/SLIMP3/)，以及许多软件模拟器，如 [Squeezelite](https://sourceforge.net/projects/lmsclients/files/squeezelite/)、[SqueezeSlave](https://sourceforge.net/projects/lmsclients/files/squeezeslave/)、[SoftSqueeze](https://sourceforge.net/projects/lmsclients/files/softsqueeze/) 和 [SqueezePlay](https://sourceforge.net/projects/lmsclients/files/squeezeplay/)。
+可以通过此集成控制的 Squeezebox 音乐播放器生态系统包括来自 Logitech 的[硬件音频播放器](https://lms-community.github.io/players-and-controllers/hardware-comparison/)，例如 [Squeezebox 3rd Generation](https://lyrion.org/players-and-controllers/squeezebox-classic/)、[Squeezebox Boom](https://lyrion.org/players-and-controllers/squeezebox-boom/)、[Squeezebox Receiver](https://lyrion.org/players-and-controllers/squeezebox-receiver/)、[Transporter](https://lyrion.org/players-and-controllers/transporter/)、[Squeezebox2](https://lyrion.org/players-and-controllers/squeezebox2/)、[Squeezebox](https://lyrion.org/players-and-controllers/squeezebox1/) 和 [SLIMP3](https://lyrion.org/players-and-controllers/SLIMP3/)，以及许多软件模拟器，如 [Squeezelite](https://sourceforge.net/projects/lmsclients/files/squeezelite/)、[SqueezeSlave](https://sourceforge.net/projects/lmsclients/files/squeezeslave/)、[SoftSqueeze](https://sourceforge.net/projects/lmsclients/files/softsqueeze/) 和 [SqueezePlay](https://sourceforge.net/projects/lmsclients/files/squeezeplay/)。
 
 ## 支持的设备
 
-此集成支持任何与 Squeezebox 兼容的[硬件或软件播放器](https://lyrion.org/players-and-controllers/)，以及 Lyrion Music Server 和 Logitech Media Server。
+此集成支持任何兼容 Squeezebox 的[硬件或软件播放器](https://lyrion.org/players-and-controllers/)，同时支持 Lyrion Music Server 和 Logitech Media Server。
 
 ## 前提条件
 
-1. 一台或多台与 Squeezebox 兼容的[硬件或软件播放器](https://lyrion.org/players-and-controllers/)。
-2. 一台或多台 [Lyrion Music Server 或 Logitech Media Server (LMS)](https://lyrion.org/getting-started)，并让 Squeezebox 播放器连接到这些服务器。
+1. 一个或多个兼容 Squeezebox 的[硬件或软件播放器](https://lyrion.org/players-and-controllers/)。
+2. 一个或多个 [Lyrion Music Server 或 Logitech Media Server（LMS）](https://lyrion.org/getting-started)，并且 Squeezebox 播放器已连接到这些服务器。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Squeezebox (Lyrion Music Server) hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=squeezebox)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=squeezebox) 按钮。
+
+- 搜索 **Squeezebox (Lyrion Music Server)** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
 
 :::note
-此集成的单个配置条目会将连接到同一台 LMS 的所有 Squeezebox 设备添加到 Home Assistant。
-
+集成的一个配置条目会将连接到一台 LMS 的所有 Squeezebox 设备添加到 Home Assistant。
 :::
-如果无法发现 LMS，也可以手动配置。
 
-```yaml
-Host:
-  description: "The host name or IP address (e.g., \"192.168.1.2\") of your LMS."
-Port:
-  description: "The integration uses the web interface of the Lyrion Music Server (LMS) to send commands. The default port of the web interface is 9000. It is the same port that you use to access the LMS through your web browser."
-Username:
-  description: "If you have selected \"Password Protection\" in your LMS Advanced Security, enter your Username here."
-Password:
-  description: "If you have selected \"Password Protection\" in your LMS Advanced Security, enter your Password here."
-Connect over HTTPS:
-  description: "The integration now supports Lyrion Music Servers behind an HTTPS reverse proxy. Please note that Lyrion Music Server natively only supports HTTP traffic. Unless you have configured a reverse proxy, do not select the \"Connect over HTTPS\" option. If you have configured a reverse proxy, remember to update the port number."
-```
+当无法发现 LMS 时，可以手动配置。
 
+- **`Host`**：您的 LMS 的主机名或 IP 地址（例如 \"192.168.1.2\"）。
+- **`Port`**：此集成使用 Lyrion Music Server（LMS）的 Web 界面来发送命令。Web 界面的默认端口是 9000。它与您通过 Web 浏览器访问 LMS 时使用的端口相同。
+- **`Username`**：如果您在 LMS 的高级安全设置中选择了 \"Password Protection\"，请在此处输入您的用户名。
+- **`Password`**：如果您在 LMS 的高级安全设置中选择了 \"Password Protection\"，请在此处输入您的密码。
+- **`Connect over HTTPS`**：此集成现在支持位于 HTTPS 反向代理后面的 Lyrion Music Server。请注意，Lyrion Music Server 原生仅支持 HTTP 流量。除非您已配置反向代理，否则请不要选择 \"Connect over HTTPS\" 选项。如果您已配置反向代理，请记得更新端口号。
 
-拥有两个数字输入的 Logitech Transporter 可以通过脚本启用。以下示例会打开 Transporter 并激活 toslink 输入接口：
+具有两个数字输入的 Logitech Transporter 可以通过脚本激活。以下示例将打开 Transporter 并激活 toslink 输入接口：
 
 ```yaml
 # Turn on Transporter and activate toslink interface
@@ -84,43 +92,38 @@ transporter_toslink:
 
 ## 选项
 
-要为 Squeezebox（Lyrion Music Server）设置选项，请按以下步骤操作：
+要为 Squeezebox (Lyrion Music Server) 定义选项，请按照以下步骤操作：
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Squeezebox (Lyrion Music Server) are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Squeezebox (Lyrion Music Server) 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
-4. Edit the options, then select **Submit** to save the changes.
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-```yaml
-  
-Browse limit:  
- description: Maximum number of items to include when browsing media or in a playlist.
-Volume step:  
- description: Amount to adjust the volume when turning volume up or down.  
-```
+- **`Browse limit`**：浏览媒体或播放列表时要包含的最大条目数。
+- **`Volume step`**：调高或调低音量时的音量调整幅度。
 
-## 通知播放
+## Announce
 
-The Squeezebox media player entity supports the "announce" parameter in the `media_player.play_media` action. When media is played with announce:true, the current state of the media player is saved, the media is then played, and when playing is finished, the original state is restored. For example, if the media player is on and playing a track, once the announcement is finished, the track will resume playing at the same point it was paused by the announcement. If the media player was off, it will be turned off again after playing the announcement.
+Squeezebox 媒体播放器实体支持 `media_player.play_media` 动作中的 "announce" 参数。当以 announce:true 播放媒体时，媒体播放器的当前状态会被保存，然后播放该媒体，播放完成后恢复原始状态。例如，如果媒体播放器正在播放曲目，播报结束后，曲目将从被播报暂停的位置继续播放。如果媒体播放器原本处于关闭状态，播报播放完毕后会再次关闭。
 
-### 附加键
+### 额外键
 
-以下附加键可用于修改通知播放行为。
+以下额外键可用于修改播报行为：
 
-| Data attribute     | Optional | Description                                                                                                                                                              |
+| 数据属性           | 可选 | 描述                                                                                                                                                              |
 | ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `announce_volume`  | yes      | Specifies the volume at which the announcement should play. The value must be between 0 and 1, where 0.1 represents 10% of the player's volume, 0.2 represents 20%, etc. |
-| `announce_timeout` | yes      | Specify the maximum length of the announcement in seconds after which the original media will be resumed.                                                                |
+| `announce_volume`  | 是      | 指定播报播放时的音量。该值必须介于 0 和 1 之间，其中 0.1 表示播放器音量的 10%，0.2 表示 20%，依此类推。 |
+| `announce_timeout` | 是      | 指定播报的最大时长（秒），超过该时长后将恢复原始媒体。                                                                |
 
-这些附加键都是可选的。如果未指定 announce_volume，通知将以播放器当前音量播放。如果未指定 announce_timeout，通知会一直播放到结束。
+这些额外键是可选的。如果未指定 announce_volume，播报将以播放器当前音量播放。如果未指定 announce_timeout，播报将播放至结束。
 
 ### 示例
 
-将本地文件作为通知播放：
+播放本地文件作为播报：
 
 ```yaml
 action: media_player.play_media
@@ -132,7 +135,7 @@ data:
   announce: true
 ```
 
-将本地文件作为通知播放，并设置音量为 20%、超时时间为 60 秒：
+播放本地文件作为播报，音量为 20，超时为 60 秒：
 
 ```yaml
 action: media_player.play_media
@@ -147,15 +150,15 @@ data:
     announce_timeout: 60
 ```
 
-### 通知与文本转语音（TTS）
+### 播报与文本转语音（TTS）
 
-使用“文本转语音 (TTS)：说出”操作时，Home Assistant 会自动将 announce 参数设为 true，并启用通知相关功能，例如暂停当前播放。
+使用 "Text-to-speech (TTS): Speak" 动作时，Home Assistant 会自动将 announce 参数设置为 true，并使用播报功能，例如暂停当前播放。
 
-不过，“文本转语音 (TTS)：说出”操作不支持上述附加键。如果你希望在 TTS 中使用 announce_volume 和/或 announce_timeout，需要像下方示例那样，使用 media-source://tts/(tts_provider) 构造 media_content_id。
+但是，"Text-to-speech (TTS): Speak" 动作不支持上述额外键。如果您希望在 TTS 中使用 announce_volume 和/或 announce_timeout，需要使用 media-source://tts/(tts_provider) 来构造 media_content_id，如下所示。
 
 #### 示例
 
-使用文本转语音（TTS）操作播放通知
+使用文本转语音（TTS）动作播放播报
 
 ```yaml
 action: tts.speak
@@ -167,7 +170,7 @@ target:
   entity_id: tts.google_translate_en_co_uk
 ```
 
-使用带有 announce_volume 和 announce_timeout 的 TTS media-source 播放通知
+使用 TTS media-source 播放播报，并带有 announce_volume 和 announce_timeout
 
 ```yaml
 action: media_player.play_media
@@ -188,180 +191,107 @@ data:
 
 ### 开关
 
-- **Alarm**: Enables a scheduled alarm to sound. Alarms must also be enabled on the associated player for the alarm to sound, using the Alarms Enabled switch or directly on the Lyrion Music Server for that player.
-- **Alarms Enabled**: Enables a player to sound alarms. Disabling will prevent all alarms from sounding on that player, regardless of whether the individual alarm is enabled.
+- **Alarm**：启用预定的闹钟响铃。闹钟还必须在关联的播放器上启用才能响铃，可以使用 Alarms Enabled 开关，或直接在该播放器的 Lyrion Music Server 上启用。
+- **Alarms Enabled**：允许播放器响铃闹钟。禁用后将阻止该播放器上的所有闹钟响铃，无论单个闹钟是否已启用。
 
-### 二进制传感器
+### 二元传感器
 
 - **Alarm active**
-  - **Description**: One of the alarms on the Squeezebox player is currently going off. 
+  - **描述**：Squeezebox 播放器上的某个闹钟当前正在响铃。
 
 - **Alarm snoozed**
-  - **Description**: One of the alarms on the Squeezebox player is currently active but snoozed. In this case the "Alarm active" binary sensor will be in state OFF.
-  
+  - **描述**：Squeezebox 播放器上的某个闹钟当前处于活动状态但已被贪睡。在这种情况下，"Alarm active" 二元传感器将处于 OFF 状态。
+
 - **Alarm upcoming**
-  - **Description**: The Squeezebox player has an alarm scheduled within the next 24 hours.
+  - **描述**：Squeezebox 播放器在接下来的 24 小时内有预定的闹钟。
 
 - **Library rescan**
-  - **Description**: The music library is currently being scanned by LMS (depending on the type of scan, some content may be unavailable).
+  - **描述**：音乐库当前正在被 LMS 扫描（根据扫描类型，某些内容可能不可用）。
 
 - **Needs restart**
-  - **Description**: Server Service needs to be restarted (typically, this is needed to apply updates).
+  - **描述**：服务器服务需要重启（通常这是应用更新所必需的）。
 
 ### 按钮
 
 - **Preset 1 ... Preset 6**
-  - **Description**: Play media stored in Preset 1 to Preset 6 on Squeezebox.
+  - **描述**：播放 Squeezebox 上 Preset 1 至 Preset 6 中存储的媒体。
 
 - **Brightness up, Brightness down**
-  - **Description**: Adjust the brightness on Logitech Squeezebox players
-  - **Available on**: Logitech hardware players with built-in screen, such as Radio and Boom.
-  
+  - **描述**：调节 Logitech Squeezebox 播放器的亮度
+  - **适用于**：带内置屏幕的 Logitech 硬件播放器，例如 Radio 和 Boom。
+
 - **Bass up, Bass down**
-  - **Description**: Adjust the bass on Logitech Squeezebox players, such as Radio and Boom.
-  - **Available on**: Logitech hardware players such as Radio, Duet and Boom.
+  - **描述**：调节 Logitech Squeezebox 播放器（如 Radio 和 Boom）的低音。
+  - **适用于**：Logitech 硬件播放器，例如 Radio、Duet 和 Boom。
 
 - **Treble up, Treble down**
-  - **Description**: Adjust the treble on Logitech Squeezebox players, such as Radio and Boom.
-  - **Available on**: Logitech hardware players such as Radio, Duet, and Boom.
+  - **描述**：调节 Logitech Squeezebox 播放器（如 Radio 和 Boom）的高音。
+  - **适用于**：Logitech 硬件播放器，例如 Radio、Duet 和 Boom。
 
 ### 传感器
 
 - **Last scan**
-  - **Description**: Date of the last library scan.
+  - **描述**：上次媒体库扫描的日期。
 
 - **Next alarm**
-  - **Description**: Timestamp of the next enabled alarm of a player.
+  - **描述**：播放器下一个已启用闹钟的时间戳。
 
 - **Player count**
-  - **Description**: Number of players on the service.
+  - **描述**：服务上的播放器数量。
 
 - **Player count off service**
-  - **Description**: Number of players not on this service.
+  - **描述**：不在此服务上的播放器数量。
 
 - **Total albums**
-  - **Description**: Total number of albums currently available on the service.
+  - **描述**：服务上当前可用的专辑总数。
 
 - **Total artists**
-  - **Description**: Total number of artists currently available on the service.
+  - **描述**：服务上当前可用的艺术家总数。
 
 - **Total duration**
-  - **Description**: Duration of all tracks in service (HHHH:MM:SS).
+  - **描述**：服务中所有曲目的总时长（HHHH:MM:SS）。
 
 - **Total genres**
-  - **Description**: Total number of genres used in current service.
+  - **描述**：当前服务中使用的流派总数。
 
 - **Total songs**
-  - **Description**: Total number of music files currently in service.
+  - **描述**：服务中当前的音乐文件总数。
 
 ### 更新
 
-当 LMS 版本或已安装插件有可用更新时，此集成会通知你。
+当 LMS 上有 LMS 版本或已安装插件的更新可用时，此集成会通知您。
 
-  - **Lyrion Music Server**: Update of the server software is available.
-  - **Updated plugins**: Plugin updates are available.  The list of updates can be viewed by selecting the "Read release announcement" link.  On the LMS, an option is available on the Manage Plugins settings page to "Update plugins automatically".  If this option is selected, plugins will be downloaded automatically by the LMS and then installed on the next restart of the LMS.  For some installation types of LMS, the LMS can be restarted by selecting the **Update** button. Allow enough time for the LMS to restart as it will become briefly unavailable.
+  - **Lyrion Music Server**：服务器软件有可用更新。
+  - **Updated plugins**：插件有可用更新。可以通过选择 "Read release announcement" 链接查看更新列表。在 LMS 的 Manage Plugins 设置页面上，可以选择 "Update plugins automatically" 选项。如果选择了此选项，插件将由 LMS 自动下载，并在下次重启 LMS 时安装。对于某些 LMS 安装类型，可以通过选择 **Update** 按钮来重启 LMS。请留出足够的时间让 LMS 重启，因为它会短暂不可用。
 
-### 操作
+## 动作列表
 
-此集成提供以下操作。
-
-#### 操作：调用方法
-
-The `squeezebox.call_method` action calls a custom Squeezebox JSON-RPC API.
-
-See documentation for this interface on `http://HOST:PORT/html/docs/cli-api.html?player=` where HOST and PORT are the host name and port for your Lyrion Music Server.
-
-| Data attribute | Optional | Description                                                                                           |
-| -------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `entity_id`    | no       | Name(s) of the Squeezebox entities where to run the API method.                                       |
-| `command`      | no       | Command to pass to Lyrion Music Server (p0 in the CLI documentation).                                 |
-| `parameters`   | yes      | Array of additional parameters to pass to Lyrion Music Server (p1, ..., pN in the CLI documentation). |
-
-此操作可用于将任意 Squeezebox 操作集成到自动化中。
-
-它也可用于从 IFTTT（或 Dialogflow、Alexa 等）调用指定的 Squeezebox。
-
-例如，要播放收藏中的一张专辑，可以创建如下 IFTTT 小程序：
-
-- Trigger: Google Assistant, with sentence: `I want to listen to album $`
-- Action: JSON post query with such JSON body:
-  `{ "entity_id": "media_player.squeezebox_radio", "command": "playlist", "parameters": ["loadtracks", "album.titlesearch={{TextField}}"] }`
-
-这适用于标题搜索以及几乎任何内容。若直接调用 Squeezebox 服务器则无法实现同样效果，因为 IFTTT 无法对文本字段进行转义。
-
-在可视化编辑器中指定附加参数时，每个参数前都必须加上连字符和空格，才能正确填充数组：
-
-例如，要创建一个将播放静音的自动化，请使用命令 `mixer` 和参数 `muting`：
-
-| Row | Parameter | Description            |
-| --- | --------- | ---------------------- |
-| 1   | - muting  | Toggle muting on / off |
-
-生成的 YAML 如下：
-
-```yaml
-# Toggle the muting state of the specified player
-action: squeezebox.call_method
-metadata: {}
-data:
-  command: mixer
-  parameters:
-    - muting
-```
-
-如果参数表示递增或递减，则必须将该值放在双引号中。
-
-例如，要提高播放音量，请使用命令 `mixer`，并传入参数 `volume` 以及要增加的数值：
-
-| Row | Parameter | Description                   |
-| --- | --------- | ----------------------------- |
-| 1   | - volume  | Parameter to change           |
-| 2   | - "+5"    | Increment volume by 5 percent |
-
-生成的 YAML 如下：
-
-```yaml
-# Increment the playback volume of the specified player by five percent
-action: squeezebox.call_method
-metadata: {}
-data:
-  command: mixer
-  parameters:
-    - volume
-    - '+5'
-```
-
-#### 操作 `call_query`
-
-调用自定义 Squeezebox JSON-RPC API。查询结果会存储在播放器的 `query_result` 属性中。
-
-See documentation for this interface on `http://HOST:PORT/html/docs/cli-api.html?player=` where HOST and PORT are the host name and port for your Lyrion Music Server.
-
-| Data attribute | Optional | Description                                                                                           |
-| -------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `entity_id`    | no       | Name(s) of the Squeezebox entities where to run the API method.                                       |
-| `command`      | no       | Command to pass to Lyrion Music Server (p0 in the CLI documentation).                                 |
-| `parameters`   | yes      | Array of additional parameters to pass to Lyrion Music Server (p1, ..., pN in the CLI documentation). |
-
-此操作可用于将 Squeezebox 查询集成到自动化中。例如，在 Python 脚本中，你可以这样获取某位艺术家的专辑列表：
-`hass.services.call("squeezebox", "call_query", { "entity_id": "media_player.kitchen", "command": "albums", "parameters": ["0", "20", "search:beatles", "tags:al"] })`
-要处理结果：
-`result = hass.states.get("media_player.kitchen").attributes['query_result']`
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 数据更新
 
-此集成使用轮询方式从 Lyrion Music Server (LMS) 接收更新。它通过 LMS 的 Web 界面发送命令。Web 界面的默认端口为 9000，也就是你通过浏览器访问 LMS 时使用的端口。
+此集成使用 轮询 从 Lyrion Music Server（LMS）接收更新。它使用 LMS 的 Web 界面来发送命令。Web 界面的默认端口是 9000。它与您通过 Web 浏览器访问 LMS 时使用的端口相同。
 
 ## 已知限制
 
-此集成所使用的 LMS API 目前无法覆盖或控制淡入与交叉淡化设置。这意味着，如果你在播放器音频设置中启用了 **Play or Resume fade-in duration**，该淡入效果也会应用到任何通知播放中。这可能导致通知开头因淡入而被错过。因此，如果你会使用通知功能，建议将 **Play or Resume fade-in duration** 设为较短时间，或直接禁用该功能。
+此集成使用的 LMS API 目前不提供覆盖或控制淡入和交叉淡入淡出设置的功能。这意味着如果您在播放器的音频设置中启用了 **Play or Resume fade-in duration**，此淡入效果将应用于播放的任何播报。这可能导致播报的开头在淡入时被错过。因此，如果您使用播报功能，应考虑设置较短的 **Play or Resume fade-in duration**，或者最好禁用此功能。
 
-## 删除集成
+## 移除集成
 
-此集成遵循标准的集成删除流程，无需额外步骤。
+此集成遵循标准的集成移除流程，无需额外步骤。
 
-### 从 Home Assistant 中删除集成实例
+### 从 Home Assistant 中移除集成实例
 
-1. 前往 [**设置** > **设备与服务**](https://my.home-assistant.io/redirect/integrations/) 并选择该集成卡片。
-2. 在设备列表中，选择你要删除的集成实例。
-3. 在该条目旁选择三点 `[mdi:dots-vertical]` 菜单，然后选择 **删除**。
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

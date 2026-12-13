@@ -1,13 +1,14 @@
 ---
-title: 声音 - 第 6 章直播
-description: 我们的声音年已经结束，但这并不意味着发展已经停止！在我们的第 6 章直播中，我们很高兴向您展示我们自去年以来所做的工作。
+title: 语音 - 第六章直播
+description: 我们的语音之年已经结束，但这并不意味着开发就此停止！在第六章直播中，我们很高兴向大家展示自去年以来我们一直在努力的成果。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# 声音 - 第 6 章直播
 
-尽管我们的语音年已经结束，但这并不意味着我们语音助手的发展已经停止！我们很高兴在 2 月 21 日星期三欧洲中部时间 21:00 / 东部时间下午 3:00 / 太平洋时间中午 12:00 的第 6 章直播中向您展示自去年的[第 5 章](https://www.youtube.com/live/djEkgoS5dDQ) 以来我们所做的工作。
+# 语音 - 第六章直播
 
-想抢先了解本章的内容吗？好吧，还记得第四章的炒作吗？准备好迎接更多吧！
+尽管我们的"语音之年"已经结束，但这并不意味着我们语音助手的开发就此停止！我们很高兴地宣布，将于欧洲中部时间 2 月 21 日星期三 21:00（美国东部时间 15:00 / 太平洋时间 12:00）举行第 6 章直播，向大家展示自去年[第 5 章](https://www.youtube.com/live/djEkgoS5dDQ)以来我们一直在努力的工作成果。
+
+想先睹为快，看看这一章会有哪些内容吗？还记得第 4 章带来的热潮吗？准备好迎接更多精彩吧！
 
 <lite-youtube videoid="NQIv3nsu7dE" videotitle="Voice - Chapter 6"></lite-youtube>
 
-如果您迫不及待地想更多地体验我们的语音助手，请参加[语音助手竞赛](https://www.home-assistant.io/博客/2024/01/17/voice-assistant-contest/)！您可以赢得 Home Assistant Green、Home Assistant SkyConnect，并有机会在直播中与我们谈论您的工作。观看我们的[比赛直播](https://www.youtube.com/live/99lGuB4J-4o)，我们将在其中解释语音技术的每个组件的工作原理并指导您构建自己的语音助手，并查看[当前条目](https://community.home-assistant.io/c/voice-assistant-contest/60)！
+如果你迫不及待想更深入地体验我们的语音助手，欢迎参加[语音助手竞赛](https://www.home-assistant.io/blog/2024/01/17/voice-assistant-contest/)！你有机会赢得 Home Assistant Green、Home Assistant SkyConnect，还有机会与我们一同直播，分享你的作品。请观看我们的[竞赛直播](https://www.youtube.com/live/99lGuB4J-4o)，我们在其中讲解了语音技术各个组件的工作原理，并指导你构建自己的语音助手，同时也可以看看[目前的参赛作品](https://community.home-assistant.io/c/voice-assistant-contest/60)！

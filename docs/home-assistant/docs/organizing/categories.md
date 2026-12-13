@@ -1,52 +1,61 @@
 ---
 title: 分类
-description: '分类允许您对表格中的项目进行分组和筛选。与标签类似，分类可以实现与项目物理位置无关的分组。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 使用分类对表格中的项目进行分组和筛选 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+related:
+  - docs: /docs/organizing/areas/
+  - title: 区域
+  - docs: /docs/organizing/floors/
+  - title: 楼层
+  - docs: /docs/organizing/labels/
+  - title: 标签
 ---
+
 # 分类
 
-分类允许您对表格中的项目进行分组和筛选。与标签类似，分类可以实现与项目物理位置无关的分组。
+分类（category）可让您对表格中的项目进行分组和筛选。与标签类似，分类允许不考虑项目的物理位置进行分组。
 
-例如，在自动化页面上，您可以创建"通知"或"NFC 标签"等分类，以分组或筛选的方式查看您的自动化。这些分类仅在自动化页面对自动化进行分组，在其他地方没有任何影响。每个表格的分类都是独立的。自动化页面的分类可以与场景、脚本或助手设置页面的分类不同。
+例如，在自动化页面上，您可以创建“通知”或“NFC 标签”等分类，以便对自动化进行分组或筛选查看。这些分类仅在自动化页面上对自动化进行分组，在其他任何地方都不起作用。分类对于每个表格都是唯一的。自动化页面的分类可以与场景、脚本或辅助元素设置页面的分类不同。
 
 ## 创建分类
 
 按照以下步骤创建新分类。
 
-1. 前往 [**设置** > **自动化与场景**](https://my.home-assistant.io/redirect/automation/) 并打开相应的标签页。
-2. 在左上角，选择**筛选**按钮。
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/) 并打开相应的标签页。
+2. 在左上角，选择 **Filters** 按钮。
 
-    ![选择筛选按钮](/home-assistant/images/organizing/filters_01.png)
-3. 选择**分类**，然后选择**添加分类**。
-4. 输入名称，选择图标，然后选择**添加**。
+    ![Select the filter button](/home-assistant/images/organizing/filters_01.png)
+3. 选择 **Category**，然后选择 **Add category**。
+4. 输入名称，选择图标，然后选择 **Add**。
 
-   **结果**：新分类已创建。
+   结果：新分类已创建。
 
 ## 分配分类
 
-1. 前往 [**设置** > **自动化与场景**](https://my.home-assistant.io/redirect/automation/) 并打开相应的标签页。
-2. 为单个项目分配分类：
-   - 在列表中找到该项目，然后选择三个点 `[mdi:dots-vertical]` 菜单。
-   - 选择**分配分类**，然后从列表中选择分类。
-   - 如果分类不在列表中，选择**添加新分类**并创建一个新的。
-3. 为多个项目分配分类：
-   - 选择多选 `[mdi:order-checkbox-ascending]` 按钮。
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/) 并打开相应的标签页。
+2. 要为单个项目分配分类：
+   - 在列表中找到该项目，并选择三个点 [mdi:dots-vertical] 菜单。
+   - 选择 **Assign category**，并从列表中选择分类。
+   - 如果列表中没有该分类，请选择 **Add new category** 并创建一个新分类。
+3. 要为多个项目分配分类：
+   - 选择 [mdi:format-list-checks] **Enter selection mode** 按钮。
+     - 结果：列表顶部会出现一个栏。
    - 从列表中选择所有要应用分类的项目。
-   - 在右上角，选择**移动到分类**。
-   - 然后，从列表中选择分类。
+   - 在该栏中，选择 **Move to category**。然后从列表中选择分类。
+     - 在手机上，选择 **Action** > **Move to category**。
 4. 应用分类后，表格项目将按这些分类进行分组。
-   - 示例显示了 2 个分类：咖啡和家务。
+   - 示例中显示了 2 个分类：Coffee 和 housekeeping。
 
-    ![按分类对表格项目分组](/home-assistant/images/organizing/category_02.png)
+    ![Group table items by category](/home-assistant/images/organizing/category_02.png)
 
 ## 编辑或删除分类
 
 要重命名或删除分类，请按照以下步骤操作：
 
-1. 前往 [**设置** > **自动化与场景**](https://my.home-assistant.io/redirect/automation/) 并打开相应的标签页。
-2. 在左上角，选择**筛选**按钮。
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/) 并打开相应的标签页。
+2. 在左上角，选择 **Filters** 按钮。
 
-    ![选择筛选按钮](/home-assistant/images/organizing/filters_01.png)
-3. 在列表中，找到要编辑的分类，然后选择其旁边的三个点 `[mdi:dots-vertical]` 菜单。
-4. 选择**编辑分类**或**删除分类**。
+    ![Select the filter button](/home-assistant/images/organizing/filters_01.png)
+3. 在列表中找到要编辑的分类，并选择其旁边的三个点 [mdi:dots-vertical] 菜单。
+4. 选择 **Edit category** 或 **Delete category**。
 
-    ![显示分类编辑和删除按钮的截图](/home-assistant/images/organizing/edit-delete-category.png)
+    ![Screenshot showing the edit and delete buttons for categories](/home-assistant/images/organizing/edit-delete-category.png)

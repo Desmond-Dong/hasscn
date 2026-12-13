@@ -1,116 +1,95 @@
 ---
 title: Onkyo
-description: 'The Onkyo integration allows you to control Onkyo(https://www.onkyo.com) and Integra(http://www.integrahometheater.com) (from 2011 onward) and also。'
-ha_category:
-  - Media player
-ha_codeowners:
-  - '@arturpragacz'
-  - '@eclair4151'
-ha_config_flow: true
 ha_domain: onkyo
+ha_release: 0.17
 ha_integration_type: device
+ha_category:
+  - Speakers & audio
 ha_iot_class: Local Push
+ha_quality_scale: bronze
+ha_config_flow: true
+ha_codeowners:
+  - @arturpragacz
+  - @eclair4151
 ha_platforms:
+  - diagnostics
   - media_player
   - switch
-ha_release: 0.17
-ha_ssdp: true
-ha_quality_scale: bronze
+description: 将 Onkyo 和部分 Pioneer 功放集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Onkyo
 
-The **Onkyo** integration allows you to control [Onkyo](https://www.onkyo.com) and [Integra](http://www.integrahometheater.com) (from 2011 onward) and also [Pioneer](https://www.pioneerelectronics.com) (from 2016 onward) receivers using Home Assistant.
-Please be aware that you need to enable "Network Standby" for this integration to work with your hardware.
+**Onkyo** 集成 集成允许您使用 Home Assistant 控制 [Onkyo](https://www.onkyo.com) 和 [Integra](http://www.integrahometheater.com)（2011 年及以后）以及 [Pioneer](https://www.pioneerelectronics.com)（2016 年及以后）的功放。
+请注意，您需要启用“Network Standby”（网络待机），此集成才能与您的硬件配合使用。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Onkyo device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-Host:
-  description: Hostname or IP address of the device, for example:`192.168.1.2`.
-Volume Resolution:
-  description: Number of steps it takes for the receiver to go from the lowest to the highest possible volume. Possible values are 50, 80, 100, 200. For older Onkyo receivers, this typically is 80; newer Onkyo receivers use 200.
-Input sources:
-  description: List of input sources supported by the receiver.
-Listening modes:
-  description: List of listening modes supported by the receiver.
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=onkyo)
 
-The above settings can also be adjusted later. To change **Host** or **Volume Resolution**, select the three dots `[mdi:dots-vertical]` menu on the integration entry and select **Reconfigure**.
+<details>
+<summary>手动配置步骤</summary>
 
-## Options
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-To define options for Onkyo, follow these steps:
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Onkyo are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=onkyo) 按钮。
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+- 搜索 **Onkyo** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-4. Edit the options, then select **Submit** to save the changes.
+</details>
 
-```yaml
-Max Volume:
-  description: Maximum volume limit as a percentage. Often the maximum volume of the receiver is far too loud. Setting this will set Home Assistant's 100% volume to be this setting on the amp, i.e., if you set this to 50%, when you set Home Assistant to be 100%, then your receiver will be set to 50% of its maximum volume.
-Input sources:
-  description: Mappings of input sources to their names.
-Listening modes:
-  description: Mappings of listening modes to their names.
-```
+- **`Host`**：设备的主机名或 IP 地址，例如：`192.168.1.2`。
+- **`Volume Resolution`**：功放从最低音量到最高音量所需的步数。可选值为 50、80、100、200。对于较旧的 Onkyo 功放，通常为 80；较新的 Onkyo 功放使用 200。
+- **`Input sources`**：功放支持的输入源列表。
+- **`Listening modes`**：功放支持的聆听模式列表。
 
-## Supported functionality
+上述设置也可以在之后进行调整。要更改 **Host** 或 **Volume Resolution**，请在该集成条目上选择三个点 [mdi:dots-vertical] 菜单，然后选择 **Reconfigure**（重新配置）。
 
-### Zones
+## 选项
 
-If your receiver has a second or third zone available, they are displayed as additional media players with functionality similar to the main zone.
+要为 Onkyo 定义选项，请按照以下步骤操作：
 
-### Channel muting switches
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Onkyo 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-If your receiver supports channel muting, the integration creates a switch for each speaker channel. Turning a switch on mutes that channel, and turning it off unmutes it. This lets you mute individual channels independently of the main volume.
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
-## Actions
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
-### Action `onkyo_select_hdmi_output`
+- **`Max Volume`**：以百分比表示的最大音量限制。功放的最大音量通常过大。设置此项后，Home Assistant 的 100% 音量将对应功放上的此设置值，也就是说，如果您将其设置为 50%，当您在 Home Assistant 中将音量设置为 100% 时，功放将被设置为其最大音量的 50%。
+- **`Input sources`**：输入源与其名称的映射。
+- **`Listening modes`**：聆听模式与其名称的映射。
 
-Changes HDMI output of your receiver
+## 支持的功能
 
-| Data attribute | Optional | Description                                                     |
-| ---------------------- | -------- | --------------------------------------------------------------- |
-| `entity_id`            | no       | String or list of a single `entity_id` that will change output. |
-| `hdmi_output`          | no       | The desired output code.                                        |
+### 区域（Zone）
 
-Accepted values are:
-'no', 'analog', 'yes', 'out', 'out-sub', 'sub', 'hdbaset', 'both', 'up'
-which one to use seems to vary depending on model so you will have to try them out.
-( For model TX-NR676E it seems to be 'out' for main, 'out-sub' for sub, and 'sub' for both )
+如果您的功放具有第二个或第三个区域（zone），它们将作为额外的媒体播放器显示，其功能与主区域类似。
 
-### Example `onkyo_select_hdmi_output` script
+### 声道静音开关
 
-```yaml
-# Example onkyo_select_hdmi_output script
-#
-script:
-  hdmi_sub:
-    alias: "Hdmi out projector"
-    sequence:
-      - action: media_player.onkyo_select_hdmi_output
-        data:
-          entity_id: media_player.onkyo
-          hdmi_output: out-sub
-```
+如果您的功放支持声道静音，该集成会为每个扬声器声道创建一个开关。打开开关会使该声道静音，关闭开关则取消静音。这使您可以独立于主音量单独静音各个声道。
 
-### Example `play_media` script
+## 动作列表
 
-The `play_media` function can be used in script to play radio station by preset number.
-Not working for NET radio.
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
+
+## 示例
+
+### 播放电台预设
+
+您可以在脚本中使用 `media_player.play_media` 动作，通过预设编号播放电台。这不适用于 NET 电台。
 
 ```yaml
 # Example play_media script
-#
 script:
   radio1:
     alias: "Radio 1"
@@ -126,22 +105,53 @@ script:
           media_content_id: "1"
 ```
 
-## Supported devices
+## 支持的设备
 
-Network receivers from Onkyo and Integra are supported starting with models from the year 2011. Pioneer network receivers are supported starting with models from 2016.
+从 2011 年的型号开始支持 Onkyo 和 Integra 的网络功放。从 2016 年的型号开始支持 Pioneer 的网络功放。
 
-## Troubleshooting
+## 故障排除
 
-### No entities created
+<details>
+<summary>接收器反复断开连接</summary>
 
-Restart your receiver (power cycle).
+### 症状：功放反复与 Home Assistant 断开连接
 
-## Removing the integration
+日志中可能会显示来自 `aioonkyo.receiver` 的 `Disconnect detected` 和 `IncompleteReadError`。
 
-This integration follows standard integration removal. No extra steps are required.
+#### 描述
 
-### To remove an integration instance from Home Assistant
+某些功放（包括 TX-RZ30）每个主机只允许一个 eISCP 连接。
+当 Home Assistant 主机上的另一个程序打开与功放的连接时，功放可能会关闭该集成已有的连接。
+网络中其他计算机上的程序不受影响，可以同时保持连接。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+#### 解决方法
+
+1. 检查 Home Assistant 主机上是否有其他程序通过 TCP 端口 `60128` 连接到功放。这些可能包括自定义集成、`shell_command` 或 `command_line` 脚本，以及使用主机网络的应用或容器。
+2. 停止或禁用这些额外的连接，并使用 Onkyo 集成来控制功放。
+3. 检查功放是否保持连接，断开连接的警告是否停止。如果问题仍然存在，请检查功放的网络连接并重新上电。
+
+</details>
+
+### 未创建实体
+
+重新启动您的功放（重新上电）。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外的步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

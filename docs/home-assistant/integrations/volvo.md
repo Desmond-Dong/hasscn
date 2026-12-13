@@ -1,18 +1,18 @@
 ---
 title: Volvo
-description: 'Volvo 集成用于接入您的 Volvo(https://www.volvocars.com/) 车辆。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 2025.8
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@thomasddn'
 ha_domain: volvo
+related:
+  - url: https://developer.volvocars.com/
+  - title: Volvo 开发者门户
 ha_integration_type: device
-ha_config_flow: true
 ha_category:
-  - Binary sensor
-  - Button
-  - Lock
-  - Sensor
+  - Cars & EVs
+ha_iot_class: Cloud Polling
+ha_quality_scale: platinum
+ha_config_flow: true
+ha_codeowners:
+  - @thomasddn
 ha_platforms:
   - binary_sensor
   - button
@@ -20,245 +20,247 @@ ha_platforms:
   - diagnostics
   - lock
   - sensor
-ha_quality_scale: platinum
-related:
-  - url: https://developer.volvocars.com/
-    title: Volvo developer portal
+description: 在 Home Assistant 中设置 Volvo 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Volvo
 
-**Volvo** 集成用于接入您的 [Volvo](https://www.volvocars.com/) 车辆。
+**Volvo** 集成用于集成您的 [Volvo](https://www.volvocars.com/) 车辆。
 
 ## 使用场景
 
-### 监控车辆安全与状态
+### 监控车辆的安全和状态
 
-持续关注车门和车窗状态，一旦有变化即可立即收到通知。您还可以创建自动化，在车辆需要保养或车门未关好时发出提醒。
+随时关注车门和车窗的状态，并在发生变化时立即收到通知。您可以创建自动化，在需要保养或车门未关时向您发出警报。
 
 ### 管理充电和电池
 
-跟踪电池电量、预计纯电续航和当前充电状态。您可以根据电池电量、出发时间或电价设置自动化，并通过集成提供的传感器监控进度。
+跟踪电池电量状态、预计电动续航里程和当前充电状态。根据电池电量、出发时间或电价自动开始或停止充电，并使用该集成的传感器监控充电进度。
 
-**注意：** 此集成不提供直接启动或停止充电的控制。如需真正开始或停止充电，请使用您的充电器对应的集成。
+**注意：** 此集成不提供直接开始或停止充电的控制。要实际开始或停止充电，请使用您的充电桩对应的集成。
 
 ### 预热座舱和电池
 
-在出行前预热或预调节座舱和电池，以提升舒适性和效率。您可以根据出发时间安排预热/预调节，也可以根据室外温度触发。
+在出行前预热或预调节座舱和电池，以提升舒适度和能效。可以根据您的出发时间安排预热或预调节，或根据室外温度触发。
 
 ## 支持的车辆
 
-- 2010 款及之后的车型。
-- 位于欧洲、中东、非洲、美国、加拿大和拉丁美洲地区的车辆。您也可以查看[完整的国家列表](https://developer.volvocars.com/terms-and-conditions/apis-supported-locations/)。
+- 2010 年款及以后的车型。
+- 位于欧洲、中东、非洲、美国、加拿大和拉丁美洲地区的车辆。也可以查看[支持国家/地区的完整列表](https://developer.volvocars.com/terms-and-conditions/apis-supported-locations/)。
 
 :::important
 可用功能取决于车型、年份和所在地区。
-
 :::
+
 ## 前提条件
 
 1. 前往 [Volvo 开发者门户](https://developer.volvocars.com/)。
-2. 注册账号。
-3. 打开 [API applications 页面](https://developer.volvocars.com/account/#your-api-applications)。
-4. 创建一个 **API application**，并为其设置一个有意义的名称。
+2. 创建一个账户。
+3. 进入 [API 应用程序页面](https://developer.volvocars.com/account/#your-api-applications)。
+4. 创建一个 **API 应用程序**，并为其取一个有意义的名称。
 
-建议为每辆要添加的车辆分别创建一个 API application。每个 API key 每天可发出的请求数存在上限。
+为避免达到请求限制，请为要添加的**每辆车创建一个 API 应用程序**。每个 API 应用程序每天有最大请求数限制。Volvo 开发者门户中显示的主 API 密钥和次 API 密钥都属于同一个 API 应用程序，并且都计入同一个每日限额。
 
 :::note
-Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行身份验证。该服务**免费提供**，不需要 Nabu Casa 订阅，也是使用此集成的首选方式。
+Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行身份验证。此服务**免费提供**，不需要 Nabu Casa 订阅，也是使用此集成的首选方式。
 
-如果您已禁用 [cloud 集成](/home-assistant/integrations/cloud)，请阅读“**Using custom application credentials**”部分。
-
+如果您禁用了 [Home Assistant Link 集成](/home-assistant/integrations/cloud/)，请阅读"使用自定义应用程序凭据"部分。
 :::
-<details>
-<summary>使用自定义应用凭据</summary>
 
+<details>
+<summary>使用自定义应用程序凭据</summary>
 
 :::important
-自定义 Volvo 应用凭据的授权期有限，这意味着每到一个授权周期结束后，您都需要重新向 Volvo 进行身份验证。
-具体时长可在开发者门户中的 [Refresh the access token](https://developer.volvocars.com/apis/docs/authorisation/) 部分查看。
-授权过期后，数据更新将停止工作，直到您重新完成身份验证。
+自定义 Volvo 应用程序凭据的授权期限有限，这意味着您需要在每个期限结束后重新与 Volvo 进行身份验证。
+具体时间在开发者门户的[刷新访问令牌](https://developer.volvocars.com/apis/docs/authorisation/)部分有说明。
+一旦授权过期，数据更新将停止工作，直到您重新进行身份验证。
 
-为了获得更好的使用体验，建议优先使用默认的 Nabu Casa 账户关联方式。
-
+为了获得更好的用户体验，建议改用默认的 Nabu Casa 账户关联。
 :::
-1. 在 Volvo 的 API application 页面中，选择您应用下方的 **Publish** 按钮。
-2. 在随后出现的页面中填写所有必填字段。请特别注意：
-   - **Scopes**：请确保全部选中（需要展开各个分组）。
+
+1. 在 Volvo 的 API 应用程序页面上，点击您的 API 应用程序下方的 **Publish** 按钮。
+2. 在随后出现的界面中填写所有必填字段。请注意：
+   - **Scopes**：确保全部选中（您需要展开各个部分）。
    - **Redirect URI(s)**：添加 `https://my.home-assistant.io/redirect/oauth`。
-3. 选择 **View summary** 并 **confirm**。
-4. 从确认页面获取 `client id` 和 `client secret`，并将其**添加**到您的 [application credentials](/home-assistant/integrations/application_credentials) 中。
+3. 点击 **View summary** 并**确认**。
+4. 从确认页面获取 `client id` 和 `client secret`，并**将它们添加**到您的[应用程序凭据](/home-assistant/integrations/application_credentials)中。
 
-要使其生效，您需要配置 [My Home Assistant](https://my.home-assistant.io/)，让它指向您的本地 Home Assistant 实例。有关该功能的更多信息，请参阅 [FAQ](https://my.home-assistant.io/faq/)。
-
+要使其正常工作，您需要配置 [My Home Assistant](https://my.home-assistant.io/)，使其指向您本地的 Home Assistant 实例。有关此功能的更多信息，请查看 [FAQ](https://my.home-assistant.io/faq/)。
 
 </details>
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Volvo device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-```yaml
-API key:
-    description: "输入您在前提条件步骤中获取的 API key。"
-VIN:
-    description: "如果此账户下有多辆车，您可以选择要添加车辆的车辆识别码（VIN）。"
-```
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=volvo)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=volvo) 按钮。
+
+- 搜索 **Volvo** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+您会被重定向到 Volvo 的登录页面。
+
+- 如果登录页面显示 **Remember me**，请选中它。这样可以让您保持登录状态长达三个月。
+- 使用与您的车辆相同的 Volvo 账户登录。
+
+- **`API key`**：输入在前提条件步骤中获取的 API 密钥。
+- **`VIN`**：如果此账户下有多辆车，则可以选择要添加的车辆的车架号（Vehicle Identification Number）。
 
 ## 支持的功能
 
 **Volvo** 集成提供以下实体。
 
-### 所有动力类型
+### 所有发动机类型
 
-#### 二进制传感器
+#### 二进制传感器（binary sensor）
 
 - **Brake fluid**：指示制动液液位是否过低。
-- **Brake light center**：警告中央刹车灯是否故障。
-- **Brake light left**：警告左侧刹车灯是否故障。
-- **Brake light right**：警告右侧刹车灯是否故障。
+- **Brake light center**：警告中央刹车灯故障。
+- **Brake light left**：警告左侧刹车灯故障。
+- **Brake light right**：警告右侧刹车灯故障。
 - **Coolant level**：指示发动机冷却液液位是否过低。
-- **Daytime running light left**：警告左侧日间行车灯是否故障。
-- **Daytime running light right**：警告右侧日间行车灯是否故障。
+- **Daytime running light left**：警告左侧日间行车灯故障。
+- **Daytime running light right**：警告右侧日间行车灯故障。
 - **Door front left**：检测左前门是打开还是关闭。
 - **Door front right**：检测右前门是打开还是关闭。
 - **Door rear left**：检测左后门是打开还是关闭。
 - **Door rear right**：检测右后门是打开还是关闭。
-- **Engine status**：显示发动机当前是否正在运行。
-- **Fog light front**：警告前雾灯是否故障。
-- **Fog light rear**：警告后雾灯是否故障。
-- **Hazard lights**：警告双闪灯是否故障。
-- **High beam left**：警告左侧远光灯是否故障。
-- **High beam right**：警告右侧远光灯是否故障。
-- **Hood**：检测引擎盖是打开还是关闭。
-- **Low beam left**：警告左侧近光灯是否故障。
-- **Low beam right**：警告右侧近光灯是否故障。
-- **Oil level**：指示机油液位警告及保养需求。
-- **Position light front left**：警告左前示宽灯是否故障。
-- **Position light front right**：警告右前示宽灯是否故障。
-- **Position light rear left**：警告左后示宽灯是否故障。
-- **Position light rear right**：警告右后示宽灯是否故障。
-- **Registration plate light**：警告牌照灯是否故障。
-- **Reverse lights**：警告倒车灯是否故障。
+- **Engine status**：显示发动机当前是否在运转。
+- **Fog light front**：警告前雾灯故障。
+- **Fog light rear**：警告后雾灯故障。
+- **Hazard lights**：警告危险警示灯故障。
+- **High beam left**：警告左侧远光灯故障。
+- **High beam right**：警告右侧远光灯故障。
+- **Hood**：检测发动机盖是打开还是关闭。
+- **Low beam left**：警告左侧近光灯故障。
+- **Low beam right**：警告右侧近光灯故障。
+- **Oil level**：指示机油液位警告和保养需求。
+- **Position light front left**：警告左前位置灯故障。
+- **Position light front right**：警告右前位置灯故障。
+- **Position light rear left**：警告左后位置灯故障。
+- **Position light rear right**：警告右后位置灯故障。
+- **Registration plate light**：警告车牌灯故障。
+- **Reverse lights**：警告倒车灯故障。
 - **Service**：指示车辆是否需要保养。
-- **Side mark lights**：警告侧标志灯是否故障。
+- **Side mark lights**：警告侧标志灯故障。
 - **Sunroof**：检测天窗是打开还是关闭。
 - **Tailgate**：检测尾门是打开还是关闭。
 - **Tank lid**：检测油箱盖是打开还是关闭。
-- **Tire front left**：指示左前轮胎压警告。
-- **Tire front right**：指示右前轮胎压警告。
-- **Tire rear left**：指示左后轮胎压警告。
-- **Tire rear right**：指示右后轮胎压警告。
-- **Turn indication front left**：警告左前转向灯是否故障。
-- **Turn indication front right**：警告右前转向灯是否故障。
-- **Turn indication rear left**：警告左后转向灯是否故障。
-- **Turn indication rear right**：警告右后转向灯是否故障。
+- **Tire front left**：指示左前轮胎压力警告。
+- **Tire front right**：指示右前轮胎压力警告。
+- **Tire rear left**：指示左后轮胎压力警告。
+- **Tire rear right**：指示右后轮胎压力警告。
+- **Turn indication front left**：警告左前转向灯故障。
+- **Turn indication front right**：警告右前转向灯故障。
+- **Turn indication rear left**：警告左后转向灯故障。
+- **Turn indication rear right**：警告右后转向灯故障。
 - **Washer fluid**：指示玻璃水液位是否过低。
 - **Window front left**：检测左前车窗是打开还是关闭。
 - **Window front right**：检测右前车窗是打开还是关闭。
 - **Window rear left**：检测左后车窗是打开还是关闭。
 - **Window rear right**：检测右后车窗是打开还是关闭。
 
-#### 按钮
+#### 按钮（button）
 
-- **Start climatization**：启动空调系统，对车内温度进行预调节。
-- **Stop climatization**：停止空调系统。
-- **Flash**：短暂闪烁车辆灯光。
-- **Honk**：短时间鸣响车辆喇叭。
-- **Flash & honk**：同时执行闪灯和鸣笛。
-- **Lock reduced guard**：以降低防护模式锁定车辆。
+- **Start climatization**：启动气候控制系统，以预调节车内温度。
+- **Stop climatization**：停止气候控制系统。
+- **Flash**：激活车辆灯光短暂闪烁。
+- **Honk**：短时间激活车辆喇叭。
+- **Flash & honk**：同时进行灯光闪烁和喇叭鸣响。
+- **Lock reduced guard**：以降低警戒级别的方式锁车。
 
 :::important
-Volvo 已从官方应用中移除了 **Honk** 和 **Flash** 按钮，因为它们可能会耗尽车辆的 12&nbsp;V 电池。
+**Honk** 和 **Flash** 控件过去曾导致 12&nbsp;V 电池耗电问题。
 请谨慎使用！
-
 :::
-#### 设备追踪器
 
-请前往 Volvo 开发者门户查看[可用性](https://developer.volvocars.com/apis/location/v1/overview/#availability)。
+#### 设备追踪器（device tracker）
+
+前往 Volvo 开发者门户查看[可用性](https://developer.volvocars.com/apis/location/v1/overview/#availability)。
 
 - **Location**：车辆当前位置。
 
-#### 锁
+#### 锁（lock）
 
-- **Lock**：锁定或解锁车辆，并报告车辆当前锁定状态。
+- **Lock**：锁定或解锁车辆，并报告车辆当前的锁定状态。
 
-#### 传感器
+#### 传感器（sensor）
 
-- **Car connection**：车辆连接状态。
-- **Direction**：车辆当前行驶方向。
-- **Distance to service**：距离下次保养还剩余的里程。
+- **Car connection**：车辆的连接状态。
+- **Direction**：车辆行驶的方向。
+- **Distance to service**：距离下次保养的剩余里程。
 - **Odometer**：里程表。
 - **Service**：指示是否需要保养以及原因。
-- **Time to engine service**：距离下次发动机保养还剩余的发动机工作小时数。
-- **Time to service**：距离下次保养还剩余的时间。
-- **Trip automatic average speed**：自动行程计的平均速度。
-- **Trip automatic distance**：自动行程计的总里程。
-- **Trip manual average speed**：手动行程计的平均速度。
-- **Trip manual distance**：手动行程计的总里程。
+- **Time to engine service**：距离下次保养的剩余发动机小时数。
+- **Time to service**：距离下次保养的剩余时间。
+- **Trip automatic average speed**：自动行程表上的平均速度。
+- **Trip automatic distance**：自动行程表上的总里程。
+- **Trip manual average speed**：手动行程表上的平均速度。
+- **Trip manual distance**：手动行程表上的总里程。
 
-### 纯电和插电混动
+### 纯电动和插电式混合动力
 
-#### 传感器
+#### 传感器（sensor）
 
-- **Average energy consumption since charge**：自上次充电以来的平均能耗。
-- **Battery**：电池当前电量。
+- **Average energy consumption since charge**：自上次电池充电以来的平均能耗。
+- **Battery**：电池当前的电量状态。
 - **Battery capacity**：电池总容量。
-- **Distance to empty battery**：纯电续航里程。
+- **Distance to empty battery**：电动续航里程。
 
 #### 特定车型的传感器
 
-请前往 Volvo 开发者门户查看[支持的车型列表](https://developer.volvocars.com/apis/energy/v2/overview/#availability)。
+前往 Volvo 开发者门户查看[支持的车型列表](https://developer.volvocars.com/apis/energy/v2/overview/#availability)。
 
 - **Charging connection status**：充电连接状态。
-- **Charging limit**：车辆中配置的充电上限。
+- **Charging limit**：车内配置的充电限制。
 - **Charging power**：当前充电功率。
-- **Charging power status**：指示当前是否正在供电。
+- **Charging power status**：指示是否正在供电。
 - **Charging status**：指示车辆是否正在充电。
-- **Charging type**：交流电或直流电。
-- **Estimated charging time**：达到目标电池电量所需的预计充电时间。
-- **Trip automatic average energy consumption**：自动行程计的平均能耗。
-- **Target battery charge level**：车辆中配置的目标电池充电电量。
-- **Trip manual average energy consumption**：手动行程计的平均能耗。
+- **Charging type**：交流或直流。
+- **Estimated charging time**：达到目标电池电量的预计充电时间。
+- **Trip automatic average energy consumption**：自动行程表上的平均能耗。
+- **Target battery charge level**：车内配置的目标电池电量。
+- **Trip manual average energy consumption**：手动行程表上的平均能耗。
 
-### 燃油和插电混动
+### 纯燃油和插电式混合动力
 
-#### 按钮
+#### 按钮（button）
 
 - **Start engine**：启动发动机 15 分钟。
 - **Stop engine**：停止发动机。
 
-#### 传感器
+#### 传感器（sensor）
 
-- **Distance to empty tank**：剩余燃油续航里程。
+- **Distance to empty tank**：燃油续航里程。
 - **Fuel amount**：剩余燃油量。
-- **Trip automatic average fuel consumption**：自动行程计的平均油耗。
-- **Trip manual average fuel consumption**：手动行程计的平均油耗。
+- **Trip automatic average fuel consumption**：自动行程表上的平均油耗。
+- **Trip manual average fuel consumption**：手动行程表上的平均油耗。
 
-## 操作
+## 动作列表
 
-### 获取图片 URL
-
-`get_image_url` 操作用于获取您车辆专属图片的 URL。
-您可以一次性获取全部 URL，也可以只选择一个或多个角度。
-
-```yaml
-Entry:
-  description: "要获取车辆图片的条目 ID。"
-Images:
-  description: "要获取的图片角度。留空则获取全部图片。"
-```
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 ## 示例
 
-### 车门未关时发送通知
+### 自动化：车门未关时通知
 
-如果至少有一个车门保持打开状态 5 分钟，则向您的手机发送通知。
-
-
+此示例在所选车门或尾门保持打开五分钟时发送通知。
 ```yaml
-alias: Notify me if doors are left open for 5 minutes
-description: ""
+alias: "Notify if Volvo doors are left open"
 triggers:
   - trigger: state
     entity_id:
@@ -269,28 +271,21 @@ triggers:
       - binary_sensor.volvo_YOUR_MODEL_tailgate
     to: "on"
     for:
-      hours: 0
       minutes: 5
-      seconds: 0
-conditions: []
 actions:
-  - data:
-      data:
-        url: /lovelace/volvo
-      title: 🚘 Volvo
-      message: You've left some doors open. Don't give thiefs a chance!
-    action: notify.mobile_app_phone_john_doe
-mode: single
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: "A Volvo door or the tailgate has been left open for five minutes."
 ```
-
-
 ### 预计充电完成时间
 
-Volvo API 仅提供预计充电时长（单位为分钟）。若要计算完成时间，您可以使用下面的模板创建一个 **Template sensor** 辅助实体。
+Volvo API 仅提供预计充电时间（以分钟为单位）。要计算完成时间，您可以使用下面的模板创建一个**模板传感器**辅助元素。
 
-
-```jinja
-{% set charging_time = states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
+```jinja2
+{% set charging_time =
+  states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
 {% if charging_time > 0 -%}
   {% set new_time = now() + timedelta(minutes=charging_time) %}
   {{ new_time }}
@@ -299,51 +294,65 @@ Volvo API 仅提供预计充电时长（单位为分钟）。若要计算完成�
 {%- endif %}
 ```
 
-
-请将 **Device class** 设为 **Timestamp**，并可根据需要在 **Device** 中选择您的车辆。
+将 **Device class** 设置为 **Timestamp**，并可选择在 **Device** 中选择您的车辆。
 
 ## 数据更新
 
-**Volvo** 集成会以不同的时间间隔从 API 获取数据：
+**Volvo** 集成以不同的间隔从 API 获取数据：
 
-- **每 30 分钟**：车辆连接性、诊断信息、轮胎和警告信息。
+- **每 30 分钟**：车辆连接状态、诊断、轮胎和警告。
 - **每 15 分钟**：制动、发动机警告、位置和里程表。
-- **每 2 分钟**：能耗数据、发动机状态、燃油状态和统计信息。
-- **每 1 分钟**：车门、锁和车窗状态。
+- **每 2 分钟**：能源数据、发动机状态、燃油状态和统计数据。
+- **每分钟**：车门、锁和车窗状态。
 
-如果您决定自定义轮询间隔，请注意每天最多只能发出 10,000 次请求。
-每次轮询大约会消耗十几次调用（具体取决于车型）。
+如果您决定自定义轮询间隔，请注意每天最多 10,000 次请求。
+每次轮询操作大约包含十几次调用（取决于车型）。
 
 ## 已知限制
 
-Volvo 官方应用可访问功能更丰富的 API。因此，此集成无法提供实时更新、显示轮胎压力数值、启动空气净化、安排空调预调节、显示预调节状态等功能。
+### 与 Volvo 应用的对比
 
-## 故障排除
+官方 Volvo 应用可以访问功能更丰富的 API。因此，此集成无法提供实时更新、显示轮胎压力值、启动空气净化、安排气候预调节、显示气候预调节状态等功能。
 
-### `charging_power_status` 实体显示 `fault` 或不可用
+### 令牌有效期
 
-- 某些车型在已连接但充电器未供电时（例如充电器被暂停）会报告 `fault`。
-- 该字段在 API 中文档不足，因此我们需要逐步了解其可能的取值。如果检测到未知值，实体会变为 `unavailable`，并记录一条警告日志。如果还没有其他人提交，请根据日志中提到的值[创建一个 issue](https://github.com/home-assistant/core/issues/new?template=bug_report.yml)。
+Volvo 令牌最多可以刷新三个月。之后，您需要重新进行身份验证。当需要重新身份验证时，该集成会通知您。
 
-### Recharge API
+## 故障排查
+
+### `charging_power_status` 实体显示 `fault` 值或不可用
+
+- 某些车型在已连接但充电桩没有供电时（例如充电桩被暂停）会报告 `fault`。
+- 此字段在 API 中文档不完善，因此我们需要在使用过程中逐步了解可能的取值。如果检测到未知值，该实体将变为 `unavailable` 并记录一条警告。如果还没有其他人提交，请[提交一个工单](https://github.com/home-assistant/core/issues/new?template=bug_report.yml)，并附上日志中提到的值。
+
+### API 可用性
 
 #### 症状
 
-**Volvo** 集成未显示 recharge 实体，或这些实体不可用。
-出现这种情况是因为 Volvo recharge API 有时不能正常响应。
+当一个或多个 Volvo API 端点无法正常响应时，**Volvo** 集成 的实体可能会变为不可用。
 
 #### 解决方法
 
-一旦 API 恢复可用，集成会自动重新启用 recharge 实体。
+一旦 API 恢复可用，该集成将自动重新启用受影响的实体。
 
 ## 移除集成
 
 此集成遵循标准的集成移除流程。
 
-### To remove an integration instance from Home Assistant
+### 从 Home Assistant 中移除集成实例
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。
 
-删除集成后，请前往 Volvo 开发者门户中的 [API applications 页面](https://developer.volvocars.com/account/#your-api-applications)，删除您为 Home Assistant 集成所使用的应用。
+删除集成后，请前往 Volvo 开发者门户的 [API 应用程序页面](https://developer.volvocars.com/account/#your-api-applications)，删除您用于 Home Assistant 集成的应用程序。

@@ -1,20 +1,21 @@
 ---
-title: Home Assistant Android Companion 1.5.0
-description: 今天我们为 Android Companion 应用发布了一次重要更新，包含小组件、全屏模式和 Android TV 支持。
+title: 适用于 Android 的 Home Assistant 伴侣应用 1.5.0
+description: 今天我们为 Android 伴侣应用发布了一次重大更新，新增小组件、全屏显示以及 Android TV 支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Home Assistant Android Companion 1.5.0
 
-今天我们发布了 Home Assistant Android Companion 1.5.0。这是一次非常棒的发布，带来了不少实用新功能，也有新的协作者加入一起完善它！
+# 适用于 Android 的 Home Assistant 伴侣应用 1.5.0
 
-这次发布特别感谢我们的 Android 负责人 [@JBassett]，他修复了大量 Bug，新增了状态栏跟随应用主题的支持，并修复了在网络中发现已有 Home Assistant 实例的问题。
+今天我们发布了适用于 Android 的 Home Assistant Companion 1.5.0。这是一个很棒的版本，带来了一些酷炫的新功能，还有新的协作者加入其中！
 
-新增的一个很酷功能是主屏幕小组件。你可以用它快速触发你喜欢的脚本、场景或 Home Assistant 中的任意服务。感谢 [@KBerstene] 完成初始实现，也感谢 [@JBassett] 打磨配置界面。
+在本版本中，特别感谢我们的 Android 负责人 [@JBassett]，他修复了大量 bug，增加了状态栏适配应用主题的支持，并修复了在网络中查找现有 Home Assistant 实例的问题。
 
-如果你想把 Home Assistant 应用跑在墙上的平板上，这里有个好消息！感谢 [@neopilou]，现在应用新增了全屏模式选项。
+新增的一个很酷的功能是全新的主屏幕小部件。可以用它快速触发你喜欢的脚本、场景或 Home Assistant 中的任何其他服务。感谢 [@KBerstene] 的初始实现以及 [@JBassett] 对配置界面的完善。
 
-想充分发挥我们 Android 和 iOS 应用的能力，可以查看 [Home Assistant Companion 网站](https://companion.home-assistant.io/)。
+对于所有想把 Home Assistant 应用运行在壁挂平板上的人来说，好消息来了！感谢 [@neopilou]，现在新增了一个让应用全屏显示的选项。
 
-祝你使用愉快！如果你喜欢这款应用，别忘了给个评分，这能帮助更多用户发现它。
+要充分利用我们适用于 Android 和 iOS 的应用，请查看 [Home Assistant Companion 网站](https://companion.home-assistant.io/)。
+
+享受新版本吧！如果你喜欢这个应用，别忘了给它评分，这将帮助其他用户找到它。
 
 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_gb/badges/static/images/badges/en_badge_web_generic.png" width="155" style='border: 0;box-shadow: none;'></a>
 

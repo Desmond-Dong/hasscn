@@ -1,41 +1,40 @@
 ---
 title: Home Assistant Core Integration
-description: 'Home Assistant Core 集成提供一些通用实现，例如通用的 homeassistant.turnon 动作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 ha_release: 0.0
-ha_category:
-  - Other
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: homeassistant
-ha_platforms:
-  - scene
-ha_integration_type: system
 related:
   - docs: /docs/configuration/basic/
-    title: Basic information
+  - title: 基本信息
   - docs: /docs/configuration/
-  - docs: /docs/configuration/customizing-devices/
+  - docs: /docs/configuration/customizing-entities/
+ha_integration_type: system
+ha_quality_scale: internal
+ha_codeowners:
+  - @home-assistant/core
+ha_platforms:
+  - scene
+description: 设置 Home Assistant 核心设置、自动化触发器和通用动作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Home Assistant Core Integration
 
-**Home Assistant Core** 集成提供一些通用实现，例如通用的 `homeassistant.turn_on` 动作。
+**Home Assistant Core** 集成 集成提供了通用实现，例如通用的 `homeassistant.turn_on` 动作。
 
 ## 在 YAML 中编辑常规设置
 
-Home Assistant Core 集成也负责管理常规设置。这些设置会在初始引导时定义，但你稍后也可以在 [**Settings** > **System** > **General**](https://my.home-assistant.io/redirect/general/) 下进行更改。详细步骤请参见[基本设置](/home-assistant/docs/configuration/basic/)。
+Home Assistant Core 集成还负责常规设置。这些设置在初始引导过程中定义，但之后你可以在 [![Open **Settings** > **System** > **General** in your Home Assistant instance.](https://my.home-assistant.io/badges/general.svg)](https://my.home-assistant.io/redirect/general/) 下进行更改。有关详细步骤，请参阅[基本设置](/home-assistant/docs/configuration/basic/)。
 
-如果你更喜欢用 YAML 编辑，可以在 "`configuration.yaml`" 文件中定义常规设置。
-请注意，某些设置一旦在 YAML 中定义，就无法在 UI 中编辑，它们会显示为灰色或无法访问。
+如果你更喜欢使用 YAML 编辑，可以在 `configuration.yaml` 文件中定义常规设置。
+请注意，对于某些设置，如果它们是在 YAML 中定义的，则无法从 UI 中编辑。它们将显示为灰色或不可访问。
 
 <p class='img'>
     <img class="no-shadow" src='/home-assistant/images/docs/configuration/coordinates-defined-in-yaml.png' alt='Screenshot showing coordinates cannot be edited because they are defined in configuration.yaml file'>
-    截图显示坐标因已在 configuration.yaml 文件中定义而无法编辑。
+    截图显示坐标无法编辑，因为它们是在 configuration.yaml 文件中定义的。
 </p>
 
-要开始在 YAML 中配置常规设置，请按以下步骤操作：
+要开始使用 YAML 中的常规设置，请按照以下步骤操作：
 
-1. 将以下内容复制到你的 "`configuration.yaml`" 文件中。
+1. 将以下信息复制到你的 `configuration.yaml` 文件中。
 
     ```yaml
     homeassistant:
@@ -59,7 +58,7 @@ Home Assistant Core 集成也负责管理常规设置。这些设置会在初始
       debug: false
     ```
 
-2. 按照你的家庭环境修改各项配置。
+2. 编辑每一项以适合你的家庭。
 
 ```yaml
 name:
@@ -67,44 +66,44 @@ name:
   required: false
   type: string
 latitude:
-  description: 你所在位置的纬度，用于计算日出和日落时间。
+  description: 计算日出和日落时间所需的位置纬度。
   required: false
   type: float
 longitude:
-  description: 你所在位置的经度，用于计算日出和日落时间。
+  description: 计算日出和日落时间所需的位置经度。
   required: false
   type: float
 elevation:
-  description: 海拔高度（米），会影响日出数据。
+  description: 海拔高度（米）。影响日出数据。
   required: false
   type: integer
 radius:
-  description: 以米为单位定义你所在区域的半径，会影响位置感知。
+  description: 定义你所在位置区域的半径（米）。影响位置感知。
   required: false
   type: integer
 unit_system:
-  description: "`metric` 表示公制，`us_customary` 表示美制。这也会设置 temperature_unit：公制为 Celsius，美制为 Fahrenheit"
+  description: "`metric` 表示公制，`us_customary` 表示美制。这也会设置 temperature_unit，公制为摄氏度，美制为华氏度"
   required: false
   type: string
 temperature_unit:
-  description: "覆盖由 unit_system 设置的温度单位。`C` 表示 Celsius，`F` 表示 Fahrenheit。"
+  description: "覆盖由 unit_system 设置的温度单位。`C` 表示摄氏度，`F` 表示华氏度。"
   required: false
   type: string
 time_zone:
-  description: "从 [Wikipedia 的 tz 数据库时区列表](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) 的 **TZ** 列中选择你的时区"
+  description: "从 [Wikipedia 的 tz 数据库时区列表](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)的 **TZ** 列中选择你的时区"
   required: false
   type: string
 currency:
-  description: "从 [Wikipedia 的 ISO 4217 有效货币代码列表](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) 的 **Code** 列中选择你的货币代码"
+  description: "从 [Wikipedia 的 ISO 4217 有效代码列表](https://en.wikipedia.org/wiki/ISO_4217#Active_codes)的 **Code** 列中选择你的货币代码"
   required: false
   type: string
   default: "EUR"
 external_url:
-  description: "Home Assistant 可从互联网访问的 URL。例如：`https://example.duckdns.org:8123`。请注意，此设置只能包含协议、主机名和端口，不支持路径。你也可以在 **["Settings](https://my.home-assistant.io/redirect/network/)** 中配置。"
+  description: "可从互联网访问 Home Assistant 的 URL。例如：`https://example.duckdns.org:8123`。请注意，此设置只能包含协议、主机名和端口；不支持使用路径。也可以通过导航到 **{% my network title="Settings > System > Network" %}** 来配置。"
   required: false
   type: string
 internal_url:
-  description: "Home Assistant 可从本地网络访问的 URL。例如：`http://192.168.0.10:8123`。请注意，此设置只能包含协议、主机名和端口，不支持路径。你也可以在 **["Settings](https://my.home-assistant.io/redirect/network/)** 中配置。"
+  description: "可从本地网络访问 Home Assistant 的 URL。例如：`http://192.168.0.10:8123`。请注意，此设置只能包含协议、主机名和端口；不支持使用路径。也可以通过导航到 **{% my network title="Settings > System > Network" %}** 来配置。"
   required: false
   type: string
 customize:
@@ -112,7 +111,7 @@ customize:
   required: false
   type: string
 customize_domain:
-  description: "[自定义](#editing-entity-settings-in-yaml)某个 domain 中的所有实体。"
+  description: "[自定义](#editing-entity-settings-in-yaml)某个域中的所有实体。"
   required: false
   type: string
 customize_glob:
@@ -120,51 +119,51 @@ customize_glob:
   required: false
   type: string
 allowlist_external_dirs:
-  description: 可用作发送文件来源的文件夹列表。
+  description: "在默认值之外，允许集成读取或写入的额外文件夹。默认情况下，配置目录中的 `www` 文件夹以及 `media_dirs` 下列出的每个文件夹都已被允许，你无需在此处重复它们。只需添加这些默认值之外的目录。"
   required: false
   type: list
 allowlist_external_urls:
-  description: 可抓取的外部 URL 列表。URL 可以匹配特定资源（例如 `http://10.10.10.12/images/image1.jpg`），也可以是允许访问其下资源的相对路径（例如 `http://10.10.10.12/images` 将允许访问该路径下的任何内容）
+  description: 可以获取的外部 URL 列表。URL 可以匹配特定资源（例如 `http://10.10.10.12/images/image1.jpg`），也可以是允许访问其中资源的相对路径（例如 `http://10.10.10.12/images` 将允许访问该路径下的任何内容）
   required: false
   type: list
 media_dirs:
-  description: 本地媒体来源及其磁盘路径的映射。
+  description: 本地媒体源及其在磁盘上的路径的映射。
   required: false
   type: map
 language:
-  description: "Home Assistant 使用的默认语言。例如，这可能会影响语音助手所使用的语言。语言应以 RFC 5646 语言标签指定，并且必须是 Home Assistant 已提供翻译的语言。"
+  description: "Home Assistant 使用的默认语言。例如，这可能会影响语音助手使用的语言。语言应指定为 RFC 5646 语言标签，并且必须是 Home Assistant 已翻译的语言。"
   required: false
   type: string
   default: "en"
 country:
-  description: "Home Assistant 运行所在的国家。例如，这可能会影响无线电设置以符合当地法规。国家应以 ISO 3166.1 alpha-2 代码指定。请从 [Wikipedia 的 ISO 3166.1 alpha-2 正式分配代码列表](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) 的 **Code** 列中选择你的国家。"
+  description: "Home Assistant 运行所在的国家/地区。例如，这可能会影响无线电设置以符合当地法规。国家/地区应指定为 ISO 3166.1 alpha-2 代码。从 [Wikipedia 的 ISO 31661 alpha-2 官方分配代码列表](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)的 **Code** 列中选择你的国家/地区"
   required: false
   type: string
 debug:
-  description: 启用 Home Assistant 内置调试功能。它通过启用运行时实现错误检查来帮助定位行为异常的集成，并可阻止许多不安全的线程操作导致系统崩溃。启用调试会对系统性能产生轻微影响，因此不建议长期使用。
+  description: 开启额外检查，将集成中的编程错误报告到日志。面向开发人员。要从集成获取更详细的日志消息，请改用[调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
   required: false
   type: boolean
   default: false
 webrtc:
-  description: 用于 WebRTC 视频流的[自定义 STUN 和 TURN 服务器列表](#custom-stun-and-turn-servers)。
+  description: 用于 WebRTC 视频流传输的[自定义 STUN 和 TURN 服务器列表](#custom-stun-and-turn-servers)。
   required: false
   type: map
 ```
 
 ## 在 YAML 中编辑实体设置
 
-Home Assistant Core 集成也负责实体设置。
-默认情况下，你的所有设备都会显示，并使用由其 domain 决定的默认图标。你可以通过修改部分参数来自定义首页的外观。这可以通过覆盖特定实体的属性来实现。
+Home Assistant Core 集成还负责实体设置。
+默认情况下，你的所有设备都将可见，并具有由其域确定的默认图标。你可以通过更改其中一些参数来自定义首页的外观和感觉。这可以通过覆盖特定实体的属性来完成。
 
-其中大多数设置都可以在 UI 中更改。详细步骤请参见[自定义实体](/home-assistant/docs/configuration/customizing-devices/)。
+其中大多数设置可以从 UI 中更改。有关详细步骤，请参阅[自定义实体](/home-assistant/docs/configuration/customizing-entities/)。
 
-如果你更喜欢用 YAML 编辑，可以在 "`configuration.yaml`" 文件中定义这些设置。
+如果你更喜欢使用 YAML 编辑，可以在 `configuration.yaml` 文件中定义常规设置。
 
-### 可用值
+### 可能的值
 
-### Configuration variables for `customize`
+```yaml
 friendly_name:
-  description: 实体在 UI 中显示的名称。
+  description: "Sets the `friendly_name` state attribute of the entity. [Templates](/home-assistant/docs/templating/) and some integrations use this attribute. The UI shows this name only for entities without a [unique ID](/home-assistant/faq/unique_id/). To rename an entity that has a unique ID, use the UI instead, as described in [Changing the attributes of an entity](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)."
   required: false
   type: string
 entity_picture:
@@ -172,21 +171,21 @@ entity_picture:
   required: false
   type: string
 icon:
-  description: "来自 [Material Design Icons](https://pictogrammers.com/library/mdi/) 的任意图标。名称需加上 `mdi:` 前缀，例如 `mdi:home`。注意：较新的图标可能在当前 Home Assistant 版本中尚不可用。"
+  description: "[Material Design Icons](https://pictogrammers.com/library/mdi/) 中的任何图标。名称前加 `mdi:` 前缀，例如 `mdi:home`。注意：较新的图标可能尚未在当前的 Home Assistant 版本中可用。"
   required: false
   type: string
 assumed_state:
-  description: 对于具有假定状态的开关，将显示两个按钮（关闭、开启）而不是一个开关。将 `assumed_state` 设为 `false` 后，将使用默认开关图标。
+  description: 对于具有假定状态的开关，将显示两个按钮（关闭、打开）而不是开关。通过将 `assumed_state` 设置为 `false`，你将获得默认的开关图标。
   required: false
   type: boolean
   default: true
 device_class:
-  description: 设置设备类别，从而改变 UI 中显示的设备状态和图标（见下文）。它不会设置 `unit_of_measurement`。
+  description: 设置设备的类别，更改 UI 上显示的设备状态和图标（见下文）。它不会设置 `unit_of_measurement`。
   required: false
   type: device_class
   default: None
 unit_of_measurement:
-  description: 定义测量单位（如果有）。这也会影响历史可视化中是否以连续值方式显示。缺少 `unit_of_measurement` 的传感器会显示为离散值。
+  description: 定义测量单位（如有）。对于具有 `device_class` 的传感器，单位必须是[该设备类别列出的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。这也会影响历史可视化中作为连续值的图形呈现。缺少 `unit_of_measurement` 的传感器显示为离散值。
   required: false
   type: string
   default: None
@@ -195,33 +194,34 @@ initial_state:
   required: false
   type: boolean
   default: None
+```
 
 ### 设备类别
 
-设备类别用于对某些实体进行分类，并影响它们在仪表板中的显示方式。有些设备类别按测量类型分类，例如传感器或二进制传感器；另一些则按更具体的类型分类。例如，一个 cover 可以是百叶帘，也可以是窗帘。对于特定平台，设备类别会影响用户界面的显示内容。比如 humidifier 平台有两个设备类别：humidifier 和 dehumidifier。如果设备类别设为 `humidifier`，UI 会显示 **Humidifying**；如果设为 `dehumidifier`，则显示 **Drying**。
+设备类别对某些实体进行分类，并影响它们在仪表盘中的显示方式。一些设备类别按测量类型分类，例如传感器或二进制传感器。其他设备类别则分类为更具体的类型。例如，窗帘可以是百叶窗或窗帘。对于给定的平台，设备类别会影响用户界面中显示的内容。例如：加湿器有两个设备类别，加湿器和除湿器。如果设备类别设置为 `humidifier`，UI 显示 **Humidifying**。如果设置为 `dehumidifier`，则显示 **Drying**。
 
-以下平台当前支持设备类别：
+目前以下平台支持设备类别：
 
-- [Binary sensor](/home-assistant/integrations/binary_sensor/#device-class)
-- [Button](/home-assistant/integrations/button/#device-class)
-- [Cover](/home-assistant/integrations/cover/#device-class)
-- [Event](/home-assistant/integrations/event/#device-class)
-- [Humidifier](/home-assistant/integrations/humidifier/#device-class)
-- [Media player](/home-assistant/integrations/media_player/#device-class)
-- [Number](/home-assistant/integrations/number/#device-class)
-- [Sensor](/home-assistant/integrations/sensor#device-class)
-- [Switch](/home-assistant/integrations/switch/#device-class)
-- [Update](/home-assistant/integrations/update/#device-class)
-- [Valve](/home-assistant/integrations/valve/#device-class)
+- [二进制传感器](/home-assistant/integrations/binary_sensor/#device-class)
+- [按钮](/home-assistant/integrations/button/#device-class)
+- [窗帘](/home-assistant/integrations/cover/#device-class)
+- [事件](/home-assistant/integrations/event/#device-class)
+- [加湿器](/home-assistant/integrations/humidifier/#device-class)
+- [媒体播放器](/home-assistant/integrations/media_player/#device-class)
+- [数字](/home-assistant/integrations/number/#device-class)
+- [传感器](/home-assistant/integrations/sensor#device-class)
+- [开关](/home-assistant/integrations/switch/#device-class)
+- [更新](/home-assistant/integrations/update/#device-class)
+- [阀门](/home-assistant/integrations/valve/#device-class)
 
-支持的设备类别列表请参见相应平台的文档。
+有关支持的设备类别列表，请参阅相应平台的文档。
 
 ### 手动自定义
 
 :::important
-如果你在 "`configuration.yaml`" 文件中使用 `customize`、`customize_domain` 或 `customize_glob`，必须确保它们位于 `homeassistant:` 内部，否则将无法生效。
-
+如果你在 `configuration.yaml` 文件中实现了 `customize`、`customize_domain` 或 `customize_glob`，必须确保它们位于 `homeassistant:` 之内，否则将失败。
 :::
+
 ```yaml
 homeassistant:
   name: Home
@@ -229,7 +229,8 @@ homeassistant:
   # etc
 
   customize:
-    # 为每个要覆盖的实体添加一个条目。
+    # Add an entry for each entity that you want to overwrite.
+    # The UI shows friendly_name only for entities without a unique ID.
     thermostat.family_room:
       entity_picture: https://example.com/images/nest.jpg
       friendly_name: Nest
@@ -244,13 +245,13 @@ homeassistant:
     media_player.my_media_player:
       source_list:
         - Channel/input from my available sources
-  # 自定义某个 domain 中的所有实体
+  # Customize all entities in a domain
   customize_domain:
     light:
       icon: mdi:home
     automation:
       initial_state: "on"
-  # 自定义匹配某个模式的实体
+  # Customize entities matching a pattern
   customize_glob:
     "light.kitchen_*":
       icon: mdi:description
@@ -260,34 +261,35 @@ homeassistant:
 
 ## 自定义 STUN 和 TURN 服务器
 
-你可以覆盖用于启动 WebRTC 流传输的默认 STUN 和 TURN 服务器列表。
-每个 STUN 或 TURN 服务器都可以按下表说明进行配置。
+可以覆盖用于发起 WebRTC 流媒体传输的默认 STUN 和 TURN 服务器列表。
+每个 STUN 或 TURN 服务器可以按照下表所述进行配置。
 
-### Configuration variables for `webrtc`
+```yaml
 ice_servers:
   description: STUN 和 TURN 服务器配置列表
   required: true
   type: list
   keys:
     url:
-      description: STUN 或 TURN 服务器 URL。可以是单个 URL，也可以是 URL 列表。
+      description: STUN 或 TURN 服务器 URL。可以是单个 URL 或 URL 列表。
       required: true
       type: string
     username:
-      description: TURN 服务器认证用户名
+      description: 用于 TURN 服务器身份验证的用户名
       required: false
       type: string
     credential:
-      description: TURN 服务器认证凭据
+      description: 用于 TURN 服务器身份验证的凭据
       required: false
       type: string
+```
 
 ### WebRTC 配置示例
 
 :::important
-如果你在 "`configuration.yaml`" 文件中使用 `webrtc`，必须确保它位于 `homeassistant:` 内部，否则将无法生效。
-
+如果你在 `configuration.yaml` 文件中实现了 `webrtc`，必须确保它位于 `homeassistant:` 之内，否则将失败。
 :::
+
 ```yaml
 homeassistant:
   name: Home
@@ -296,7 +298,7 @@ homeassistant:
 
   webrtc:
     ice_servers:
-    # 为每个 STUN 或 TURN 服务器添加一个条目
+    # Add an entry for each STUN or TURN server
     - url:
       - "stun:stun.example.com:19302"
       - "stun:stun2.example.com:12345"
@@ -305,150 +307,132 @@ homeassistant:
       credential: "abc123"
 ```
 
-## 动作
+## 触发器列表
 
-`homeassistant` 集成提供了用于控制 Home Assistant 本身的动作，以及可用于任意实体的通用控制动作。
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
-### 动作：检查配置
+## 条件列表
 
-`homeassistant.check_config` 动作会读取配置文件并检查其正确性，但不会将其加载到 Home Assistant 中。如果发现错误，它会创建一条持久通知和一条日志记录。
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
-### 动作：重新加载全部
+## 动作列表
 
-`homeassistant.reload_all` 动作会重新加载所有无需重启 Home Assistant 即可重载的 YAML 配置。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-它会对所有提供 `reload` 动作的 domain 调用该动作。此外，它还会重新加载核心配置（等同于调用 `homeassistant.reload_core_config`）、主题（`frontend.reload_themes`）以及自定义 Jinja（`homeassistant.reload_custom_templates`）。
+## 需要重启或重新引导
 
-在重新加载之前，会先执行一次基础配置检查。如果检查失败，则不会执行重载，并会抛出错误。
+某些更改只有在 Home Assistant 重启后才会生效，例如自定义集成的更新，或仅在启动时读取的设置。在 Home Assistant OS 上，某些更新还需要系统重新引导，例如 Home Assistant OS 本身的更新。
 
-### 动作：重新加载自定义模板
+在这种情况下，管理员会在屏幕顶部看到一个栏，提示需要重启 Home Assistant，或需要重新引导系统。重新引导也会重启 Home Assistant，因此当两者都待处理时，该栏只显示重新引导。
 
-`homeassistant.reload_custom_templates` 动作会重新加载 `config/custom_templates` 目录中的所有 Jinja 模板。这些模板的更改将在下次渲染导入它们的模板时生效。
+- 选择 **Restart** 或 **Reboot** 打开重启对话框，在其中确认重启或重新引导。
+- 选择 **Later** 暂时隐藏该栏。这会为所有管理员、在所有设备上隐藏它。隐藏的重启栏会在另一个集成请求重启时重新出现。隐藏的重新引导栏只会在需要新的重新引导时重新出现。
+- 在 [![Open **Settings** in your Home Assistant instance.](https://my.home-assistant.io/badges/config.svg)](https://my.home-assistant.io/redirect/config/) 下，该栏始终显示。当它显示重启时，还会列出请求重启的集成。侧边栏中的 **Settings** 项也会对此进行计数。
 
-### 动作：重新加载配置条目
+重启或重新引导在完成之前一直处于待处理状态，即使你选择了 **Later** 也是如此。要在自动化中对此做出反应，请使用[需要重启](/home-assistant/triggers/homeassistant.restart_required/)和[需要主机重新引导](/home-assistant/triggers/homeassistant.host_reboot_required/)触发器，以及[需要重启](/home-assistant/conditions/homeassistant.restart_required/)和[需要主机重新引导](/home-assistant/conditions/homeassistant.host_reboot_required/)条件。
 
-`homeassistant.reload_config_entry` 动作用于重新加载集成配置条目。
+## Home Assistant Core 自动化示例
 
-| Data attribute | Description                                                |
-| -------------- | ---------------------------------------------------------- |
-| `entity_id`    | 用于引用配置条目的实体 ID 列表。 |
-| `area_id`      | 用于引用配置条目的区域 ID 列表。 |
-| `device_id`    | 用于引用配置条目的设备 ID 列表。 |
-| `entry_id`     | 用于引用配置条目的单个配置条目 ID。 |
+你可以使用这些核心触发器来响应事件、状态变化、计划以及 Home Assistant 生命周期事件。
 
-### 动作：重新加载核心配置
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
 
-`homeassistant.reload_core_config` 动作会重新加载 `homeassistant:` 下的核心配置及所有关联文件。加载完成后，新配置会立即应用。新的 `customize:` 信息将在相关实体下次状态更新时生效。
+### 自动化：Home Assistant 启动时发送通知
 
-### 动作：重启
+如果你为了更新或维护而重启 Home Assistant，此自动化会在其再次就绪时通知你。它会在启动完成后立即向你的手机发送一条消息。
 
-`homeassistant.restart` 动作会重启 Home Assistant 实例（并在启动时重新加载配置）。
+- **触发器**：Home Assistant
+  - **事件**：Start
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-此动作在重启前也会执行配置检查。如果检查失败，Home Assistant 将不会重启。取而代之的是，它会创建一个 ID 为 `persistent_notification.homeassistant_check_config` 的持久通知。日志中会显示配置检查失败的详细信息。
+<details>
+<summary>Home Assistant 启动时发送通知的 YAML 示例</summary>
 
-### 动作：停止
-
-`homeassistant.stop` 动作会停止 Home Assistant 实例。之后必须从宿主设备重新启动 Home Assistant 才能继续运行。
-
-### 动作：设置位置
-
-`homeassistant.set_location` 动作用于更新 Home Assistant 默认区域（通常为 “Home”）的位置。
-
-| Data attribute | Optional | Description                 |
-| -------------- | -------- | --------------------------- |
-| `latitude`     | no       | 你所在位置的纬度。 |
-| `longitude`    | no       | 你所在位置的经度。 |
-| `elevation`    | yes      | 你所在位置的海拔。 |
-
-#### 示例
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-actions:
-  - action: homeassistant.set_location
-    data:
-      latitude: 32.87336
-      longitude: 117.22743
-      elevation: 120
+automation: |
+  alias: "Notify when Home Assistant starts"
+  triggers:
+    - trigger: homeassistant
+      event: start
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Home Assistant has started."
 ```
 
-### 动作：切换
+</details>
 
-`homeassistant.toggle` 动作是一个用于切换设备开关状态的通用动作。它的用法与 `light.toggle`、`switch.toggle` 以及其他切换动作相同。与这些动作相比，它的不同之处在于可以同时混合使用不同的 domain。例如，你可以在一个动作中同时切换灯和开关。
+</details>
 
-| Data attribute | Optional | Description                                   |
-| -------------- | -------- | --------------------------------------------- |
-| `entity_id`    | yes      | 要切换开关状态的设备 `entity_id`。 |
+### 自动化：在 Home Assistant 关闭前保存持久状态
 
-#### 示例
+如果你即将重启或停止 Home Assistant，此自动化会让 Home Assistant 立即保存持久状态。这在计划维护之前可能很有用。
+
+- **触发器**：Home Assistant
+  - **事件**：Shutdown
+- **动作**：Home Assistant Core 集成：保存持久状态
+
+<details>
+<summary>关机前保存持久状态的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-actions:
-  - action: homeassistant.toggle
-    target:
-      entity_id: 
-        - light.living_room
-        - switch.tv
+automation: |
+  alias: "Save persistent states before shutdown"
+  triggers:
+    - trigger: homeassistant
+      event: shutdown
+  actions:
+    - action: homeassistant.save_persistent_states
 ```
 
-### 动作：打开
+</details>
 
-`homeassistant.turn_on` 动作是一个用于打开设备的通用动作。它的用法与 `light.turn_on`、`switch.turn_on` 以及其他打开动作相同。与这些动作相比，它的不同之处在于可以同时混合使用不同的 domain。例如，你可以在一个动作中同时打开灯和开关。
+</details>
 
-| Data attribute | Optional | Description                             |
-| -------------- | -------- | --------------------------------------- |
-| `entity_id`    | yes      | 要打开的设备 `entity_id`。 |
+### 自动化：门保持打开 5 分钟时发送提醒
 
-#### 示例
+如果门保持打开的时间超过预期，此自动化会向你的手机发送一条消息。它使用 **State changed** 触发器，等待实体在 `on` 状态下保持 5 分钟。
+
+- **触发器**：State changed
+  - **实体**：Back door sensor (`binary_sensor.back_door`)
+  - **到**：`on`
+  - **持续至少**：5 分钟
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+
+<details>
+<summary>门未关闭提醒的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
 
 ```yaml
-actions:
-  - action: homeassistant.turn_on
-    target:
-      entity_id:
-        - light.living_room
-        - switch.tv
+automation: |
+  alias: "Remind me when the back door stays open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.back_door
+      to: "on"
+      for: "00:05:00"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The back door has been open for 5 minutes."
 ```
 
-### 动作：关闭
+</details>
 
-`homeassistant.turn_off` 动作是一个用于关闭设备的通用动作。它的用法与 `light.turn_off`、`switch.turn_off` 以及其他关闭动作相同。与这些动作相比，它的不同之处在于可以同时混合使用不同的 domain。例如，你可以在一个动作中同时关闭灯和开关。
-
-| Data attribute | Optional | Description                              |
-| -------------- | -------- | ---------------------------------------- |
-| `entity_id`    | yes      | 要关闭的设备 `entity_id`。 |
-
-#### 示例
-
-```yaml
-actions:
-  - action: homeassistant.turn_off
-    target:
-      entity_id:
-        - light.living_room
-        - switch.tv
-```
-
-### 动作：更新实体
-
-`homeassistant.update_entity` 动作会强制一个或多个实体立即更新数据，而不是等待下一次计划更新。
-
-| Data attribute | Optional | Description                                             |
-| -------------- | -------- | ------------------------------------------------------- |
-| `entity_id`    | no       | 要更新的一个或多个 `entity_id`，可以为列表。 |
-
-#### 示例
-
-```yaml
-actions:
-  - action: homeassistant.update_entity
-    target:
-      entity_id:
-      - light.living_room
-      - switch.coffe_pot
-```
-
-### 动作：保存持久状态
-
-`homeassistant.save_persistent_states` 动作会立即保存持久状态（适用于派生自 RestoreEntity 的实体），同时保留正常的周期性保存间隔。
-
-通常，这些状态会在启动时、每 15 分钟一次，以及关闭时保存。
+</details>

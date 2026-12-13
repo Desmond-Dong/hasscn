@@ -1,93 +1,75 @@
 ---
-title: 'Community Highlights: 17th edition'
-description: know when your washing machine is ready with a blueprint, get started
-  with the battery state card and bring your smart assistant to the kitchen with Holodeck
+title: 社区亮点：第 17 期
+description: 通过蓝图了解洗衣机何时洗好，上手电池状态卡片，并借助 Holodeck 将你的智能助手带进厨房 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 ---
-# Community Highlights: 17th edition
 
-For me personally a small milestone: it’s already the 10th community highlight
-that I have written. Please let me know in the comments what you think. Some
-interesting things popped up again around our community, that I thought was
-worth sharing.
+# 社区亮点：第 17 期
 
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+对我来说，这是一个小小的里程碑：这已经是我撰写的第 10 期社区精选了。欢迎在评论中告诉我们你的想法。我们的社区又涌现出一些有趣的东西，我觉得值得分享。
+
+你想为下一期分享一些内容吗？
+请参阅[分享方法](#got-a-tip-for-the-next-edition)。
 
 ./Klaas
 
-## Blueprint of the week
+## 本周蓝图
 
-It may have happened to everyone, the washing machine has finished and you have
-completely forgotten to take it out. We could probably do something with that
-with a blueprint.
+这种情况可能发生在每个人身上：洗衣机已经洗完了，而你却完全忘了把它拿出来。我们或许可以用一个蓝图来解决这个问题。
 
-With the blueprint from [Sbyx](https://community.home-assistant.io/u/sbyx) you
-put a smart plug on the washing machine and you get a 通知 when the
-laundry is ready. Read more about it on the [community forum][week_blueprint] or
-安装 this 自动化 in your instance with a click on the My button!
+使用 [Sbyx](https://community.home-assistant.io/u/sbyx) 的蓝图，你只需在洗衣机上安装一个智能插座，当衣物洗好时就会收到通知。欲了解更多信息，请阅读[社区论坛][week_blueprint]，或者点击 My 按钮将此自动化一键安装到你的实例中！
 
-Bonus side effect: if your smart plug can measure energy, you also immediately
-know what it uses and how much a wash has cost you. Give it a try!
+[![Open **Import blueprint** in your Home Assistant instance.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/)
 
-## Battery 状态 卡片
+额外的好处是：如果你的智能插座可以测量能耗，你还能立即知道它用了多少电，以及一次洗衣花费了多少。快来试试吧！
+
+## 电池状态卡片
 
 <div style="margin:0 auto; text-align:center">
-    <a href="https://github.com/maxwroc/battery-状态-卡片" target="_blank">
+    <a href="https://github.com/maxwroc/battery-state-card" target="_blank">
         <img
             src='/home-assistant/images/blog/2021-04-16-community-highlights/battery.png'
-            alt="Preview from battery 状态 卡片"
+            alt="Preview from battery state card"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:10px;'
         />
     </a>
 </div>
 
-Do you want to keep an eye on all your battery powered 设备? Then try
-the [battery 状态 卡片](https://github.com/maxwroc/battery-状态-卡片) from
-[maxwroc](https://github.com/maxwroc), so that you can see by means of a color
-which 设备 is almost empty and it's time for a battery replacement.
+你想随时关注所有使用电池供电的设备吗？那就试试 [maxwroc](https://github.com/maxwroc) 制作的[电池状态卡片](https://github.com/maxwroc/battery-state-card)吧，它可以通过颜色让你看出哪个设备电量即将耗尽、该更换电池了。
 
-<object type="image/svg+xml" data="https://gh-卡片.dev/repos/maxwroc/battery-状态-卡片.svg?link_target=_blank"></object>
+<object type="image/svg+xml" data="https://gh-card.dev/repos/maxwroc/battery-state-card.svg?link_target=_blank"></object>
 
 ## Lovelace 仪表盘
 
-Also this week we have a new Lovelace 仪表盘 for the necessary portion of
-inspiration 😄 This time it has become that of [FreakLikeMe0991](https://www.reddit.com/user/FreakLikeMe0991/),
-which, like last week's 仪表盘, mainly focuses on the use from a mobile 设备.
+本周我们同样带来了一个新的 Lovelace 仪表盘，为你提供满满的灵感 😄 这次是 [FreakLikeMe0991](https://www.reddit.com/user/FreakLikeMe0991/) 的仪表盘，与上周的仪表盘一样，它主要侧重于在移动设备上的使用。
 
-<blockquote class="reddit-卡片" data-卡片-创建="1618574623"><a href="https://www.reddit.com/r/homeassistant/comments/mpiqak/new_3_click_mobile_dashboard_work_in_progress/">New &gt;3 Click Mobile 仪表盘 - Work in Progress</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<脚本 async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></脚本><br>
+<blockquote class="reddit-card" data-card-created="1618574623"><a href="https://www.reddit.com/r/homeassistant/comments/mpiqak/new_3_click_mobile_dashboard_work_in_progress/">New &gt;3 Click Mobile Dashboard - Work in Progress</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script><br>
 
-Would you also like your 仪表盘 to be in the community highlight? Drop it
-on [Reddit][reddit] and maybe I'll pick it out for the next edition.
+你也想让自己的仪表盘出现在社区精选中吗？把它发布到 [Reddit][reddit] 上，说不定我会在下一期中选中它。
 
-## Holodeck Project
+## Holodeck 项目
 
-We also came across a very cool project on our [community forum][community] namely
-the Holodeck, made by [smowk](https://community.home-assistant.io/u/smowk): a smart
-assistant in your kitchen. It projects images (like a Lovelace 仪表盘 or cooking
-video) onto your kitchen cupboard and could be operated by voice. You can read a lot
-more about it [here][community_project].
+我们还在[社区论坛][community]上发现了一个非常酷的项目，那就是由 [smowk](https://community.home-assistant.io/u/smowk) 制作的 Holodeck：一个位于你厨房中的智能助手。它可以将图像（例如 Lovelace 仪表盘或烹饪视频）投影到你的厨房橱柜上，并且可以通过语音进行操作。你可以在[这里][community_project]了解更多相关信息。
 
 <blockquote class="imgur-embed-pub" lang="en" data-id="a/jIgBmiQ"  >
-    <a href="//imgur.com/a/jIgBmiQ">HOLODECK</a>
-</blockquote><脚本 async src="//s.imgur.com/min/embed.js" charset="utf-8"></脚本>
+    <a href="/home-assistant//imgur.com/a/jIgBmiQ">HOLODECK</a>
+</blockquote><script async src="/home-assistant//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）一些使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、与众不同或搞笑的东西？
 
-[Click here to send us your Community Highlight suggestion](/home-assistant/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](https://www.home-assistant.io/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推分享！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]中分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 Discord 的 [#lounge][chat] 中给我们留言
 
-See you next edition!
+我们下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant

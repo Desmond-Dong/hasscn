@@ -1,30 +1,26 @@
 ---
 title: MQTT JSON
-description: 'MQTT JSON 集成允许您通过监控 MQTT 主题中的新位置数据来检测在家状态。要使用此平台，您需要为每个设备指定唯一主题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-
-ha_category:
-  - Presence detection
-ha_iot_class: Local Push
 ha_release: 0.44
 ha_domain: mqtt_json
-ha_platforms:
-  - device_tracker
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Trackers
+  - DIY & makers
+ha_iot_class: Local Push
 ha_quality_scale: legacy
+ha_platforms:
+  - device_tracker
+description: 关于如何在 Home Assistant 中使用 MQTT JSON 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# MQTT JSON
 
-**MQTT JSON** 集成允许您通过监控 MQTT 主题中的新位置数据来检测在家状态。要使用此平台，您需要为每个设备指定唯一主题。
+**MQTT JSON** 集成 集成允许您通过监测 MQTT 主题（topic）中的新位置来检测设备的存在。要使用此平台，您需要为每台设备指定一个唯一的主题。
 
 ## 配置
 
-要在您的安装中使用此设备追踪器，请将以下内容添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在您的安装中使用此设备追踪器，请将以下内容添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -41,18 +37,18 @@ devices:
   required: true
   type: list
 qos:
-  description: 主题的 QoS 级别。
+  description: 主题的 QoS 等级。
   required: false
   type: string
 ```
 
 ## 用法
 
-此平台接收包含 GPS 信息的 JSON 格式负载，例如：
+此平台接收包含 GPS 信息的 JSON 格式载荷（payload），例如：
 
 ```json
 {"longitude": 1.0,"gps_accuracy": 60,"latitude": 2.0,"battery_level": 99.9}
 ```
 
-其中 `longitude` 表示经度，`latitude` 表示纬度，`gps_accuracy` 表示精度（米），`battery_level` 表示发送更新的设备当前电池电量。
-`longitude` 和 `latitude` 为必需字段，`gps_accuracy` 和 `battery_level` 为可选字段。
+其中 `longitude` 是经度，`latitude` 是纬度，`gps_accuracy` 是以米为单位的精度，`battery_level` 是发送更新的设备的当前电池电量。
+`longitude` 和 `latitude` 是必需的键，`gps_accuracy` 和 `battery_level` 是可选的。

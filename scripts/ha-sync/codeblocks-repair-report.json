@@ -1,0 +1,9 @@
+{
+  "fixedFiles": 51,
+  "fixedBlocks": 139,
+  "manual": [
+    "integrations/paperless_ngx.md: 块数 0 ≠ 干净 1",
+    "blog/2021-05-05-release-20215.md: 块数 2 ≠ 干净 4",
+    "blog/2022-06-01-release-20226.md: 块数 0 ≠ 干净 3"
+  ]
+}

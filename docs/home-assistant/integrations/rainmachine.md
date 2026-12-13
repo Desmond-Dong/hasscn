@@ -1,18 +1,14 @@
 ---
 title: RainMachine
-description: 'The RainMachine integration is the main integration to integrate all platforms related to RainMachine smart Wi-Fi sprinkler controllers(https://www.rainmac。'
-ha_category:
-  - Binary sensor
-  - Irrigation
-  - Sensor
-  - Switch
-  - Update
 ha_release: 0.69
+ha_domain: rainmachine
+ha_integration_type: device
+ha_category:
+  - Garden & plants
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - '@bachya'
-ha_domain: rainmachine
+  - @bachya
 ha_platforms:
   - binary_sensor
   - button
@@ -21,152 +17,69 @@ ha_platforms:
   - sensor
   - switch
   - update
-ha_zeroconf: true
-ha_homekit: true
-ha_integration_type: device
+description: 有关如何在 Home Assistant 中集成 RainMachine 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # RainMachine
 
-The **RainMachine** integration is the main integration to integrate all platforms related to [RainMachine smart Wi-Fi sprinkler controllers](https://www.rainmachine.com/).
+**RainMachine** 集成 是用于集成所有与 [RainMachine 智能 Wi-Fi 洒水控制器](https://www.rainmachine.com/) 相关平台的主要集成。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor
-- Button
-- Sensor
-- Switch
+- 二进制传感器
+- 按钮
+- 传感器
+- 开关
 
-Note that some entities are disabled by default. If you are missing a sensor or binary sensor, check the configured integration!
+请注意，某些实体（entity）默认处于[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您缺少某个传感器或二进制传感器，请检查已配置的集成！
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 RainMachine device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Configuration Options
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rainmachine)
 
-The integration has two configuration options: 
+<details>
+<summary>手动配置步骤</summary>
 
-1. "Default Zone Run Time": sets a default duration when turning on a zone switch (default: 600 seconds). This can be overriden with an action (see below). 
-2. "Use Run Times from App": if enabled, will use the zone-specific run times from the last time the zone was turned on manually in the RainMachine App – this allows you to set per-zone default times using the RainMachine app instead of the same default time for all zones.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-## Actions
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-Actions accept either device IDs or entity IDs, depending on the nature of the action:
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=rainmachine) 按钮。
 
-- Actions that require a device ID as a target:
-  - `rainmachine.pause_watering`
-  - `rainmachine.push_flow_meter_data`
-  - `rainmachine.push_weather_data`
-  - `rainmachine.restrict_watering`
-  - `rainmachine.stop_all`
-  - `rainmachine.unpause_watering`
-  - `rainmachine.unrestrict_watering`
-- Action that require an entity ID as a target (note that the correct entity ID type must be provided, such as a program for a program-related action)
-  - `rainmachine.start_program`
-  - `rainmachine.start_zone`
-  - `rainmachine.stop_program`
-  - `rainmachine.stop_zone`
+- 搜索 **RainMachine** 并选择它。
+- 按照屏幕上的说明完成设置。
 
-### Action: Pause watering
+</details>
 
-The `rainmachine.pause_watering` action pauses all watering activities for a number of seconds. After the pause is complete, the previous watering activities will resume. Note that controllers can only be paused for a maximum of 12 hours.
+## 配置选项
 
-| Data attribute | Optional | Description                    |
-| ---------------------- | -------- | ------------------------------ |
-| `seconds`              | no       | The number of seconds to pause |
+该集成有两个配置选项：
 
-### Action: Push flow meter data
+1. “默认区域运行时间”：设置打开区域开关时的默认持续时间（默认：600 秒）。可以通过动作（action）覆盖此设置（见下文）。
+2. “使用应用中的运行时间”：如果启用，将使用该区域在 RainMachine 应用中最后一次手动打开时的区域专属运行时间——这允许您使用 RainMachine 应用为每个区域设置默认时间，而不是为所有区域使用相同的默认时间。
 
-The `rainmachine.push_flow_meter_data` action pushes flow meter data from Home Assistant to the RainMachine device.
+## 动作列表
 
-| Data attribute | Optional | Description                                                                                                |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| `value`                | no       | The flow meter value to send. May be any positive number.                                                  |
-| `unit_of_measurement`  | yes      | The flow meter units to send. String must be one of "clicks", "gal", "litre", or "m3"  (default: "litre"). |
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-### Action: Push weather data
+## 控制您的设备
 
-The `rainmachine.push_weather_data` action pushes weather data from Home Assistant to the RainMachine device.
+Home Assistant 加载后，将为每个已启用的程序和区域添加新的开关。它们的工作方式符合预期：
 
-Local Weather Push service should be enabled from Settings > Weather > Developer tab for RainMachine to consider the values being sent. Units must be sent in metric; no conversions are performed by the integration. Note: RAIN and QPF values shouldn't be sent as cumulative values but the measured/forecasted values for each hour or day. The RainMachine Mixer will sum all RAIN or QPF values in the current day to have the day total RAIN or QPF.
+- 程序开/关：启动/停止程序
+- 区域开/关：启动/停止区域（使用上述配置选项确定运行时长）
 
-See details of RainMachine API here:
-<https://rainmachine.docs.apiary.io/#reference/weather-services/parserdata/post>
+程序和区域是相互关联的。当程序运行时，您会看到程序和区域的开关都处于打开状态；关闭其中任何一个都会关闭另一个（就像在 Web 应用中一样）。
 
-| Data attribute | Optional | Description                                                                                                           |
-| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| `timestamp`            | no       | UNIX Timestamp for the Weather Data. If omitted, the RainMachine device's local time at the time of the call is used. |
-| `mintemp`              | no       | Minimum Temperature (°C)                                                                                              |
-| `maxtemp`              | no       | Maximum Temperature (°C)                                                                                              |
-| `temperature`          | no       | Current Temperature (°C)                                                                                              |
-| `wind`                 | no       | Wind Speed (m/s)                                                                                                      |
-| `solarrad`             | no       | Solar Radiation (MJ/m²/h)                                                                                             |
-| `et`                   | no       | Evapotranspiration (mm)                                                                                               |
-| `qpf`                  | no       | Quantitative Precipitation Forecast (mm), or QPF                                                                      |
-| `rain`                 | no       | Measured Rainfail (mm)                                                                                                |
-| `minrh`                | no       | Min Relative Humidity (%RH)                                                                                           |
-| `maxrh`                | no       | Max Relative Humidity (%RH)                                                                                           |
-| `condition`            | no       | Current weather condition code (WNUM). See [here][wnum reference] for options.                                        |
-| `pressure`             | no       | Barometric Pressure (kPa)                                                                                             |
-| `dewpoint`             | no       | Dew Point (°C)                                                                                                        |
+## 实体可用性
 
-### Action: Restrict watering
+许多 RainMachine 实体默认处于启用状态。其他实体（例如与流量传感器相关的实体）如果仅适用于部分控制器，则默认处于禁用状态。您可以在 RainMachine 控制器的设备页面中查看该控制器的所有实体，并根据需要启用/禁用它们。
 
-The `rainmachine.restrict_watering` action restricts any and all watering activities from starting for a time period.
+## 固件更新
 
-| Data attribute | Optional | Description                    |
-| ---------------------- | -------- | ------------------------------ |
-| `duration`              | no       | The time period to restrict (e.g., "01:00:00") |
-
-### Action: Start program
-
-The `rainmachine.start_program` action starts a RainMachine program.
-
-### Action: Start zone
-
-The `rainmachine.start_zone` action starts a RainMachine zone for a set number of seconds.
-
-| Data attribute | Optional | Description                                           |
-| ---------------------- | -------- | ----------------------------------------------------- |
-| `zone_run_time`        | yes      | The number of seconds to run; defaults to 600 seconds |
-
-### Action: Stop all
-
-The `rainmachine.stop_all` action stops all watering activities.
-
-### Action: Stop program
-
-The `rainmachine.stop_program` action stops a RainMachine program.
-
-### Action: Stop zone
-
-The `rainmachine.stop_zone` action stops a RainMachine zone.
-
-### Action: Unpause watering
-
-The `rainmachine.unpause_watering` action unpauses all paused watering activities.
-
-### Action: Unrestrict watering
-
-The `rainmachine.unrestrict_watering` action removes all watering restrictions enforced by `rainmachine.restrict_watering`.
-
-## Controlling Your Device
-
-After Home Assistant loads, new switches will be added for every enabled program and zone. These work as expected:
-
-- Program On/Off: starts/stops a program
-- Zone On/Off: starts/stops a zone (using the configuration options described above to determine how long to run for)
-
-Programs and zones are linked. While a program is running, you will see both the program and zone switches turned on; turning either one off will turn the other one off (just like in the web app).
-
-## Entity Availability
-
-Many RainMachine entities are enabled by default. Others, like those related to flow sensors, are disabled by default if they only apply to some controllers. You can view all entities for a controller and enable/disable them as appropriate in the Device screen for your RainMachine controller.
-
-[wnum reference]: https://github.com/sprinkler/rainmachine-developer-resources/blob/d47e1ad59dee59e34094ad41636ae289275eb973/sdk-parsers/RMDataFramework/rmWeatherData.py#L13
-
-## Firmware Updates
-
-The integration has an [update entity](/home-assistant/integrations/update/) that provides information on the latest available RainMachine firmware version. The firmware update can be triggered and installed onto your RainMachine controller
-directly from Home Assistant.
+该集成包含一个[更新实体](/home-assistant/integrations/update/)，可提供最新可用 RainMachine 固件版本的信息。固件更新可以直接从 Home Assistant 触发并安装到您的 RainMachine 控制器上。

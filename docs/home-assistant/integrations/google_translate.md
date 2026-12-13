@@ -1,105 +1,127 @@
 ---
 title: Google Translate text-to-speech
-description: 'Google Translate text-to-speech 集成使用非官方的 Google Translate text-to-speech engine(https://translate.google.com/) 以自然的语音朗读文本。与名称暗示的不同，此集成仅提供文字转语音功能。'
-ha_category:
-  - Text-to-speech
 ha_release: 0.35
-ha_iot_class: Cloud Push
 ha_domain: google_translate
+ha_integration_type: service
+ha_category:
+  - Speech
+ha_iot_class: Cloud Push
+ha_config_flow: true
 ha_platforms:
   - tts
-ha_config_flow: true
-ha_integration_type: service
+description: 有关如何在 Home Assistant 中设置 Google Translate 文本转语音的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Google Translate text-to-speech
 
-**Google Translate text-to-speech** 集成使用非官方的 [Google Translate text-to-speech engine](https://translate.google.com/) 以自然的语音朗读文本。与名称暗示的不同，此集成仅提供文字转语音功能，不会翻译发送给它的消息。
+**Google Translate 文本转语音**（text-to-speech）集成 使用非官方的 [Google Translate 文本转语音引擎](https://translate.google.com/) 以自然的声音朗读文本。尽管名称如此，该集成只执行文本转语音，并不会翻译您发送给它的消息。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Google Translate text-to-speech service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_translate)
 
 <details>
-<summary><b>支持的语言</b></summary>
-  
-凡是在 Google Translate 中启用了“Talk”功能的语言都受支持。以下是 Google 当前支持的语言列表。
-  
-| Language Code | Language                      |
-| ------------- | ----------------------------- |
-| af            | Afrikaans                     |
-| am            | Amharic                       |
-| ar            | Arabic                        |
-| bg            | Bulgarian                     |
-| bn            | Bengali                       |
-| bs            | Bosnian                       |
-| ca            | Catalan                       |
-| cs            | Czech                         |
-| cy            | Welsh                         |
-| da            | Danish                        |
-| de            | German                        |
-| el            | Greek                         |
-| en            | English                       |
-| es            | Spanish                       |
-| et            | Estonian                      |
-| eu            | Basque                        |
-| fi            | Finnish                       |
-| fil           | Filipino (Tagalog)            |
-| fr            | French                        |
-| gl            | Galician                      |
-| gu            | Gujarati                      |
-| ha            | Hausa                         |
-| hi            | Hindi                         |
-| hr            | Croatian                      |
-| hu            | Hungarian                     |
-| id            | Indonesian                    |
-| is            | Icelandic                     |
-| it            | Italian                       |
-| iw            | Hebrew                        |
-| ja            | Japanese                      |
-| jw            | Javanese                      |
-| km            | Khmer                         |
-| kn            | Kannada                       |
-| ko            | Korean                        |
-| la            | Latin                         |
-| lt            | Lithuanian                    |
-| lv            | Latvian                       |
-| ml            | Malayalam                     |
-| mr            | Marathi                       |
-| ms            | Malay                         |
-| my            | Myanmar (Burmese)             |
-| ne            | Nepali                        |
-| nl            | Dutch                         |
-| no            | Norwegian                     |
-| pa            | Punjabi                       |
-| pl            | Polish                        |
-| pt            | Portuguese (Portugal, Brazil) |
-| ro            | Romanian                      |
-| ru            | Russian                       |
-| si            | Sinhala (Sinhalese)           |
-| sk            | Slovak                        |
-| sq            | Albanian                      |
-| sr            | Serbian                       |
-| su            | Sundanese                     |
-| sv            | Swedish                       |
-| sw            | Swahili                       |
-| ta            | Tamil                         |
-| te            | Telugu                        |
-| th            | Thai                          |
-| tl            | Tagalog (Filipino)            |
-| tr            | Turkish                       |
-| uk            | Ukrainian                     |
-| ur            | Urdu                          |
-| vi            | Vietnamese                    |
+<summary>手动配置步骤</summary>
 
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=google_translate) 按钮。
+
+- 搜索 **Google Translate text-to-speech** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
-请查看[受支持 tld 的完整列表](https://www.google.com/supported_domains)，了解允许使用的 TLD 值。当多个方言共用同一个两位语言代码时（例如 _US、UK、AU_），此项可用于强制指定所使用的方言。
+During onboarding, Home Assistant sets up this integration for you, with English (`en`) and the `com` top-level domain.
+To add another language or dialect, [add another service](/home-assistant/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
+You can add one service for each combination of language and top-level domain.
 
-您也可以使用下方所示的受支持 BCP 47 标签，或使用 2-2 位格式来表示受支持的方言（如 `en-gb` 或 `en-us`）。以下是当前已实现的映射列表：
+<details>
+<summary>Supported languages</summary>
 
-| Dialect | Language | TLD    |
+支持 Google Translate 中启用了“朗读”功能的所有语言。当前支持的语言列表如下：
+
+| 语言代码 | 语言                          |
+| ------------- | ----------------------------- |
+| af            | 南非荷兰语                     |
+| am            | 阿姆哈拉语                     |
+| ar            | 阿拉伯语                       |
+| bg            | 保加利亚语                     |
+| bn            | 孟加拉语                       |
+| bs            | 波斯尼亚语                     |
+| ca            | 加泰罗尼亚语                   |
+| cs            | 捷克语                         |
+| cy            | 威尔士语                       |
+| da            | 丹麦语                         |
+| de            | 德语                           |
+| el            | 希腊语                         |
+| en            | 英语                           |
+| es            | 西班牙语                       |
+| et            | 爱沙尼亚语                     |
+| eu            | 巴斯克语                       |
+| fi            | 芬兰语                         |
+| fil           | 菲律宾语（他加禄语）           |
+| fr            | 法语                           |
+| gl            | 加利西亚语                     |
+| gu            | 古吉拉特语                     |
+| ha            | 豪萨语                         |
+| hi            | 印地语                         |
+| hr            | 克罗地亚语                     |
+| hu            | 匈牙利语                       |
+| id            | 印度尼西亚语                   |
+| is            | 冰岛语                         |
+| it            | 意大利语                       |
+| iw            | 希伯来语                       |
+| ja            | 日语                           |
+| jw            | 爪哇语                         |
+| km            | 高棉语                         |
+| kn            | 卡纳达语                       |
+| ko            | 韩语                           |
+| la            | 拉丁语                         |
+| lt            | 立陶宛语                       |
+| lv            | 拉脱维亚语                     |
+| ml            | 马拉雅拉姆语                   |
+| mr            | 马拉地语                       |
+| ms            | 马来语                         |
+| my            | 缅甸语                         |
+| ne            | 尼泊尔语                       |
+| nl            | 荷兰语                         |
+| no            | 挪威语                         |
+| pa            | 旁遮普语                       |
+| pl            | 波兰语                         |
+| pt            | 葡萄牙语（葡萄牙、巴西）       |
+| ro            | 罗马尼亚语                     |
+| ru            | 俄语                           |
+| si            | 僧伽罗语                       |
+| sk            | 斯洛伐克语                     |
+| sq            | 阿尔巴尼亚语                   |
+| sr            | 塞尔维亚语                     |
+| su            | 巽他语                         |
+| sv            | 瑞典语                         |
+| sw            | 斯瓦希里语                     |
+| ta            | 泰米尔语                       |
+| te            | 泰卢固语                       |
+| th            | 泰语                           |
+| tl            | 他加禄语（菲律宾语）           |
+| tr            | 土耳其语                       |
+| uk            | 乌克兰语                       |
+| ur            | 乌尔都语                       |
+| vi            | 越南语                         |
+
+</details>
+
+请查看[支持的 TLD 完整列表](https://www.google.com/supported_domains)以了解允许的 TLD 值。当多个方言属于同一个两位语言代码时（例如 _US_、_UK_ 或 _AU_），可以使用它来强制指定方言。
+
+您还可以使用受支持的 BCP 47 标签或 2-2 位数字格式来指定您支持的方言（`en-gb` 或 `en-us`）。当前已实现的映射如下：
+
+| 方言 | 语言 | TLD    |
 | ------- | -------- | ------ |
 | en-us   | en       | com    |
 | en-gb   | en       | co.uk  |
@@ -116,89 +138,23 @@ ha_integration_type: service
 | es-es   | es       | es     |
 | es-us   | es       | com    |
 
+## 在自动化中使用 Google Translate 文本转语音
 
-## speak 操作
+To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/home-assistant/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`. If you set up Google Translate text-to-speech before Home Assistant 2024.9, the entity ID is `tts.google_en_com`.
 
-`tts.speak` 是使用 Google Translate TTS 的现代方式。添加 `speak` 操作后，选择您的 Google Translate TTS 实体（其名称通常基于创建时所选语言），再选择要接收 TTS 音频的媒体播放器实体或组，并输入要朗读的消息。
+要在自动化或脚本中使用此动作：
 
-有关 `speak` 的更多选项，请参阅主 [TTS](/home-assistant/integrations/tts/#action-speak) 构建块页面中的 Speak 章节。
+1. 前往 [![Open **Settings** > **Automations & scenes** in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下，选择您的 Google Translate 文本转语音实体。
+6. 在该目标显示的动作中，选择 **Speak**。
+7. 选择媒体播放器，输入消息，并设置其他选项。
+8. 选择 **Save**。
 
-在 YAML 中，您的操作将如下所示：
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.google_en_com
-data:
-  media_player_entity_id: media_player.giant_tv
-  message: Hello, can you hear me now?
-```
+您可以使用 `language` 为特定消息设置语言。您可以使用 `options.tld` 设置 Google Translate 顶级域名，例如英国英语使用 `co.uk`。
 
-## say 操作（旧版）
+如果您在 configuration.yaml 中设置了旧版 `google_translate` 文本转语音平台，请改用 [**Say a TTS message**](/home-assistant/actions/tts.say/) 动作。除非您在平台配置中设置了自定义 `service_name`，否则旧版动作将注册为 `tts.google_translate_say`。
 
-:::tip
-当您在 `configuration.yaml` 中配置旧版 `google_translate` text-to-speech 平台时，可以使用 `google_translate_say` 操作。我们建议新用户改为通过 UI 设置该集成，并使用 `tts.speak` 操作，将相应的 Google Translate text-to-speech 实体作为目标。
-:::
-
-`google_translate_say` 操作支持通过 `language` 设置语言，也支持通过 `options` 设置 `tld`。要朗读的文本通过 `message` 指定。自 0.92 版本起，操作名称还可以通过配置中的 `service_name` 选项定义。
-
-对所有 `media_player` 设备实体进行播报：
-
-```yaml
-# Replace google_translate_say with <platform>_say when you use a different platform.
-action: tts.google_translate_say
-data:
-  entity_id: all
-  message: "May the force be with you."
-```
-
-对 `media_player.floor` 设备实体进行播报：
-
-```yaml
-action: tts.google_translate_say
-data:
-  entity_id: media_player.floor
-  message: "May the force be with you."
-```
-
-使用法语对 `media_player.floor` 设备实体进行播报：
-
-```yaml
-action: tts.google_translate_say
-data:
-  entity_id: media_player.floor
-  message: "Que la force soit avec toi."
-  language: "fr"
-```
-
-使用英式英语对 `media_player.floor` 设备实体进行播报：
-
-```yaml
-action: tts.google_translate_say
-data:
-  entity_id: media_player.floor
-  message: "May the force be with you."
-  language: "en-uk"
-```
-
-```yaml
-action: tts.google_translate_say
-data:
-  entity_id: media_player.floor
-  message: "May the force be with you."
-  language: "en"
-  options:
-    tld: co.uk
-```
-
-使用模板：
-
-
-```yaml
-action: tts.google_translate_say
-data:
-  message: "Temperature is {{states('sensor.temperature')}}."
-  cache: false
-```
-
-
-有关在 Home Assistant 中使用文字转语音以及所有可用选项的更多信息，请参阅 [TTS 文档](/home-assistant/integrations/tts/)。
+有关在 Home Assistant 中使用文本转语音的更多信息以及所有可用选项的详细说明，请参阅 [TTS 文档](/home-assistant/integrations/tts/)。

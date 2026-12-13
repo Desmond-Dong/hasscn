@@ -1,15 +1,15 @@
 ---
 title: MySensors
-description: 'MySensors(https://www.mysensors.org) 项目将 Arduino、ESP8266、Raspberry Pi、NRF24L01+ 和 RFM69 等设备组合起来，用于构建低成本传感器网络。完成presentation(presentation) 后。'
-
-ha_category:
-  - DIY
-ha_iot_class: Local Push
 ha_release: 0.73
-ha_codeowners:
-  - '@MartinHjelmare'
-  - '@functionpointer'
 ha_domain: mysensors
+ha_integration_type: hub
+ha_category:
+  - Boards & hardware interfaces
+ha_iot_class: Local Push
+ha_config_flow: true
+ha_codeowners:
+  - @MartinHjelmare
+  - @functionpointer
 ha_platforms:
   - binary_sensor
   - climate
@@ -20,61 +20,81 @@ ha_platforms:
   - sensor
   - switch
   - text
-ha_config_flow: true
-ha_integration_type: hub
+description: 将 MySensors 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # MySensors
 
-[MySensors](https://www.mysensors.org) 项目将 Arduino、ESP8266、Raspberry Pi、NRF24L01+ 和 RFM69 等设备组合起来，用于构建低成本传感器网络。完成[presentation](#presentation) 后，此集成会自动将所有可用设备添加到 Home Assistant。也就是说，你无需为这些设备额外添加任何配置。你可以前往开发者工具中的 **states** 部分，查看已经识别出的设备。
+[MySensors](https://www.mysensors.org) 项目将 Arduino、ESP8266、Raspberry Pi、NRF24L01+ 和 RFM69 等设备组合起来，构建经济实惠的传感器网络。在完成[呈现（presentation）](#presentation)之后，此集成会自动将所有可用设备添加到 Home Assistant。也就是说，您无需在配置中为这些设备添加任何内容，它们就会被添加。前往 [![Open **Settings** > **Tools** > **States** in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_states.svg)](https://my.home-assistant.io/redirect/tools_states/) 查找已被识别的设备。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 MySensors hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-配置方式取决于你使用的 Gateway 类型：
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mysensors)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mysensors) 按钮。
+
+- 搜索 **MySensors** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+配置取决于您使用的网关类型：
 
 ### 串口网关
 
-如果你使用原版 Arduino 作为串口网关，端口名称通常为 `ttyACM*`。具体编号可通过下方命令确定。
+如果您使用原始 Arduino 作为串口网关，端口将被命名为 `ttyACM*`。具体编号可以通过下面显示的命令确定。
 
 ```bash
 ls /dev/ttyACM*
 ```
 
-除了串口设备外，你还需要输入波特率。
+除了串口设备之外，您还需要输入波特率。
 
 ### MQTT 网关
 
-如果你使用 MQTT 网关，则需要输入输入和输出的主题前缀。这些值需要与网关中的设置互换。也就是说，Home Assistant 的输入主题应当对应网关的输出（发布）主题。
+如果您使用 MQTT 网关，则需要输入输入和输出的主题前缀。这些需要与网关的设置互换。也就是说，Home Assistant 的输入主题需要是网关的输出（发布）主题。
 
 :::note
-MQTT 网关要求使用 MySensors 2.0 及以上版本，并且仅支持 MQTT client gateway。
-
+MQTT 网关需要 MySensors 2.0+ 版本，并且仅支持 MQTT 客户端网关。
 :::
+
 ### 以太网网关
 
-若要使用以太网网关，你需要配置该网关的 IP 地址和端口。
+要使用以太网网关，您需要配置网关的 IP 地址和端口。
 
-### 通用选项
+### 常规选项
 
-所有网关都提供以下几个选项：
+所有网关都有一些可用选项：
 
-- persistence file:
-  Home Assistant 会将已检测到的节点存储在一个文件中。这意味着重启 Home Assistant 后，无需重新发现所有节点。通过 persistence file 选项可以设置该文件路径。若留空，Home Assistant 会在配置目录中自动生成文件名。
+- persistence file（持久化文件）：
+  Home Assistant 会将检测到的节点存储在一个文件中。这意味着重启 Home Assistant 不需要重新发现所有节点。持久化文件选项允许设置该文件的路径。将此选项留空将使 Home Assistant 在配置目录中自动生成一个文件名。
 
-- version:
-  输入你的网关所使用的 MySensors 版本。
+- version（版本）：
+  输入您网关所使用的 MySensors 版本。
 
-## Presentation
+## 呈现（Presentation）
 
-按照以下步骤来呈现一个 MySensors 传感器或执行器：
+按照以下步骤呈现 MySensors 传感器或执行器：
 
-1. 启动 Home Assistant，并配置 MySensors 集成。
-2. 编写并上传 MySensors sketch 到传感器。请确保你：
+  输入您使用的 MySensors 版本
+
+1. 启动 Home Assistant 并配置 MySensors 集成
+2. 编写您的 MySensors sketch 并上传到传感器。请确保您：
     - 发送 sketch 名称。
     - 呈现传感器的 `S_TYPE`。
-    - 为每个 `V_TYPE` 至少发送一个初始值。在 MySensors 2.x 中，这必须在 `loop` 函数内完成。下面提供了一个 2.0 的示例，说明如何确保控制器已经接收到初始值。
+    - 为每个 `V_TYPE` 至少发送一个初始值。在 MySensors 2.x 版本中，这必须在 loop 函数中完成。请参阅下面的 2.0 示例，了解如何确保控制器已接收到初始值。
 3. 启动传感器。
 
 ```cpp
@@ -159,21 +179,21 @@ void receive(const MyMessage &message) {
 
 ## SmartSleep
 
-在使用 MySensors 2.0 至 2.1 时，从 MySensors 设备向 Home Assistant 发送心跳 `I_HEARTBEAT_RESPONSE` 会激活 Home Assistant 中的 SmartSleep 功能。这意味着消息会被缓冲，只有在收到设备心跳后才会发送到设备。状态更改会被保存，因此只会将最后一次请求的状态变更发送给设备。其他类型的消息则会进入 FIFO 队列。SmartSleep 非常适合等待命令的电池供电执行器。有关如何发送心跳以及让设备进入睡眠的信息，请参阅 MySensors library API。
+使用 MySensors 2.0 - 2.1 版本，从 MySensors 设备向 Home Assistant 发送心跳 `I_HEARTBEAT_RESPONSE`，会激活 Home Assistant 中的 SmartSleep 功能。这意味着消息会被缓冲，只有在收到来自设备的心跳时才会发送到设备。状态变化会被存储，因此只有最后一次请求的状态变化会被发送到设备。其他类型的消息会在 FIFO 队列中排队。SmartSleep 对于等待命令的电池供电执行器非常有用。有关如何发送心跳和使设备休眠的信息，请参阅 MySensors 库 API。
 
-在 MySensors 2.2 中，串口 API 不再使用 `I_HEARTBEAT_RESPONSE` 来表示 SmartSleep，而改用 `I_PRE_SLEEP_NOTIFICATION` 和 `I_POST_SLEEP_NOTIFICATION`。Home Assistant 已升级以支持这些新消息类型；如果你使用的是 MySensors 2.2.x 或更高版本，那么在收到 `I_PRE_SLEEP_NOTIFICATION` 类型的消息时就会启用 SmartSleep。如果 Home Assistant 配置为使用 MySensors 2.0 至 2.1，则会保留旧版 SmartSleep 行为。
+在 MySensors 2.2 版本中，串口 API 从使用 `I_HEARTBEAT_RESPONSE` 来发出 SmartSleep 信号，改为使用 `I_PRE_SLEEP_NOTIFICATION` 和 `I_POST_SLEEP_NOTIFICATION`。Home Assistant 已升级以支持新的消息类型，并且在使用 MySensors 2.2.x 或更高版本时，会在收到 `I_PRE_SLEEP_NOTIFICATION` 类型的消息时激活 SmartSleep。如果 Home Assistant 配置为使用 MySensors 2.0 - 2.1 版本，则保留旧的 SmartSleep 行为。
 
 ## 消息验证
 
-Home Assistant 与 MySensors 设备之间双向发送的消息，会根据 MySensors [serial API](https://www.mysensors.org/download/serial_api_20) 进行验证。如果消息未通过验证，它会被丢弃，并且不会继续在 Home Assistant 与设备之间传递。编写 Arduino sketch 时，请确保遵循你所用 MySensors 版本对应的 serial API。
+从 MySensors 设备发送到 Home Assistant 或从 Home Assistant 发送到 MySensors 设备的消息，将根据 MySensors [串口 API](https://www.mysensors.org/download/serial_api_20) 进行验证。如果消息未通过验证，它将被丢弃，不会转发到 Home Assistant 或从 Home Assistant 转发出去。在编写 Arduino sketch 时，请确保遵循您所用 MySensors 版本的串口 API。
 
-日志会针对验证失败的消息发出警告；如果某个子设备类型所需的 child value 缺失，也会给出提示。例如，如果某个平台已收到某个必需值类型，但其他必需值类型缺失，Home Assistant 会以 warning 级别记录 child value 验证失败。
+日志应会警告您哪些消息未通过验证，或者某个子类型所需的子值缺失。如果例如某个平台所需的一个值类型已收到，但其他所需的值类型缺失，Home Assistant 将以警告级别记录子值验证失败的情况。
 
 消息验证是在 Home Assistant 0.52 版本中引入的。
 
 ## 调试日志
 
-如果你遇到消息被丢弃，或者设备未添加到 Home Assistant 的情况，请为 `mysensors` 集成和 `mysensors` 软件包启用调试日志。这将帮助你了解具体发生了什么。如果你要在 GitHub issue tracker 中反馈 `mysensors` 集成的问题，请务必使用这些日志设置来收集日志样本。
+如果您遇到消息丢失或设备未被添加到 Home Assistant 的情况，请为 `mysensors` 集成和 `mysensors` 包开启调试日志。这将帮助您了解正在发生的情况。如果您在我们的 GitHub issue 跟踪器中报告有关 `mysensors` 集成的问题，请确保使用这些日志设置来收集日志样本。
 
 ```yaml
 logger:
@@ -183,7 +203,7 @@ logger:
     mysensors: debug
 ```
 
-更多信息请参阅 MySensors 的 [library API][MySensors library api]。
+更多信息请访问 MySensors 的[库 API][MySensors library api]。
 
 [MySensors library API]: https://www.mysensors.org/download
 
@@ -218,7 +238,6 @@ logger:
  *
  * https://www.mysensors.org/build/binary
  */
-
 
 #include <MySensor.h>
 #include <SPI.h>
@@ -257,7 +276,7 @@ void loop()
 }
 ```
 
-## 气候
+## 气候（Climate）
 
 支持以下执行器类型：
 
@@ -267,24 +286,24 @@ void loop()
 | ------ | ------------------------------------------------------------------------------------ |
 | S_HVAC | V_HVAC_FLOW_STATE*, V_HVAC_SETPOINT_HEAT, V_HVAC_SETPOINT_COOL, V_HVAC_SPEED, V_TEMP |
 
-`V_HVAC_FLOW_STATE` 与 Home Assistant 中 Climate 集成的状态映射关系如下：
+V_HVAC_FLOW_STATE 按如下方式映射到 Home Assistant 中气候（Climate）集成的状态：
 
-| Home Assistant State | MySensors State |
+| Home Assistant 状态 | MySensors 状态 |
 | -------------------- | --------------- |
 | HVAC_MODE_COOL       | CoolOn          |
 | HVAC_MODE_HEAT       | HeatOn          |
 | HVAC_MODE_AUTO       | AutoChangeOver  |
 | HVAC_MODE_OFF        | Off             |
 
-目前尚不支持 humidity、away_mode、aux_heat 和 swing_mode。若可行，将在后续版本中加入。
+目前不支持湿度（humidity）、离家模式（away_mode）、辅助加热（aux_heat）和摆动模式（swing_mode）。这些将在后续可行版本中包含。
 
-在 Heat 模式下，使用 `V_HVAC_SETPOINT_HEAT` 设置目标温度；在 Cool 模式下，使用 `V_HVAC_SETPOINT_COOL`。如果处于 Auto Change Over 模式，则可以同时使用 `V_HVAC_SETPOINT_HEAT` 和 `V_HVAC_SETPOINT_COOL` 来设置设备温度范围的下限和上限。
+在制热模式下使用 V_HVAC_SETPOINT_HEAT 设置目标温度，在制冷模式下使用 V_HVAC_SETPOINT_COOL。在任何自动切换（Auto Change Over）模式下，您可以同时使用 V_HVAC_SETPOINT_HEAT 和 V_HVAC_SETPOINT_COOL 来设置设备的下限和上限温度。
 
-你可以使用 `V_HVAC_SPEED` 来控制 HVAC 中风扇的速度设置。
+您可以使用 V_HVAC_SPEED 来控制 HVAC 中风扇的速度设置。
 
-你可以使用 `V_TEMP` 将节点当前温度发送到 Home Assistant。
+您可以使用 V_TEMP 将当前温度从节点发送到 Home Assistant。
 
-### MySensors 2.x 的 Climate 示例 sketch
+### MySensors 2.x 的气候示例 sketch
 
 ```cpp
 /*
@@ -304,7 +323,6 @@ void loop()
 #define CHILD_ID_HVAC 0
 
 #define IR_PIN  3  // Arduino pin tied to the IR led using Arduino PWM
-
 
 // Uncomment your heatpump model
 //#include <FujitsuHeatpumpIR.h>
@@ -328,7 +346,6 @@ int HDIR_STATE;
 //Some global variables to hold the text states sent to the home assistant controller
 String FAN_STATE_TXT;  // possible values ("Min", "Normal", "Max", "Auto")
 String MODE_STATE_TXT; // possible values ("Off", "HeatOn", "CoolOn", or "AutoChangeOver")
-
 
 IRSenderPWM irSender(IR_PIN);
 
@@ -460,7 +477,7 @@ void sendHeatpumpCommand() {
 }
 ```
 
-## 窗帘
+## 窗帘（Cover）
 
 支持以下执行器类型：
 
@@ -476,7 +493,13 @@ void sendHeatpumpCommand() {
 | ------- | ------------------------------------------------ |
 | S_COVER | V_UP, V_DOWN, V_STOP, [V_PERCENTAGE or V_STATUS] |
 
-以上所有 `V_TYPE` 都是必需的。如果你知道窗帘的精确百分比位置，请使用 `V_PERCENTAGE`（或 `V_DIMMER`）；如果不知道，请使用 `V_STATUS`（或 `V_LIGHT`）。
+### MySensors 2.4 及更高版本
+
+| S_TYPE  | V_TYPE                                                      |
+| ------- | ----------------------------------------------------------- |
+| S_COVER | V_UP, V_DOWN, V_STOP, [V_PERCENTAGE or V_STATUS], [V_TILT] |
+
+对于 MySensors 2.4 及更高版本，`V_UP`、`V_DOWN`、`V_STOP` 以及 `V_PERCENTAGE` 或 `V_STATUS` 之一是必需的。`V_TILT` 对于支持倾斜位置的窗帘是可选的。如果您知道窗帘的精确百分比位置，请使用 V_PERCENTAGE（或 V_DIMMER）。如果不知道，请使用 V_STATUS（或 V_LIGHT）。
 
 ### 窗帘示例 sketch
 
@@ -602,11 +625,11 @@ void receive(const MyMessage &message) {
 
 #### 基于电机运行时间进行位置测量的窗帘 sketch 示例
 
-此 sketch 非常适合星型拓扑布线。你可以使用一块 Arduino Mega 和一些继电器来控制最多 12 个窗帘。你只需为每个窗帘设置一行参数即可。不过，你也可以将它用于基于 Arduino Nano 甚至 ESP8266 的单个窗帘。
+此 sketch 非常适合星型拓扑布线。您可以使用一块 Arduino Mega 板和一些继电器运行多达 12 个窗帘。您只需为一个窗帘设置一行参数。不过，您也可以将它用于基于 Arduino Nano 甚至 ESP8266 板的单个窗帘。
 
 [在 GitHub 上查看代码。](https://github.com/gryzli133/RollerShutterSplit)
 
-## 设备追踪器
+## 设备跟踪器（Device tracker）
 
 支持以下传感器类型：
 
@@ -616,7 +639,7 @@ void receive(const MyMessage &message) {
 | ------ | ---------- |
 | S_GPS  | V_POSITION |
 
-### MySensors 2.x 的设备追踪器示例 sketch
+### MySensors 2.x 的设备跟踪器示例 sketch
 
 ```cpp
 /**
@@ -689,7 +712,7 @@ void loop()
 }
 ```
 
-## 灯光
+## 灯（Light）
 
 支持以下执行器类型：
 
@@ -707,11 +730,11 @@ void loop()
 | S_RGB_LIGHT  | V_RGB*, [V_LIGHT\* or V_STATUS\*], [V_DIMMER or V_PERCENTAGE]  |
 | S_RGBW_LIGHT | V_RGBW*, [V_LIGHT\* or V_STATUS\*], [V_DIMMER or V_PERCENTAGE] |
 
-带星号（\*）的 `V_TYPE` 表示应在 sketch 启动时发送的值类型。对于 `S_DIMMER`，请同时发送 `V_DIMMER`/`V_PERCENTAGE` 和 `V_LIGHT`/`V_STATUS` 消息。对于 `S_RGB_LIGHT`，请同时发送 `V_RGB` 和 `V_LIGHT`/`V_STATUS` 消息，`V_DIMMER`/`V_PERCENTAGE` 消息为可选。对于 `S_RGBW_LIGHT` 和 `V_RGBW` 也是同样的原则。
+带星号（\*）的 V_TYPES 表示应在 sketch 启动时发送的 V_TYPES。对于 S_DIMMER，请同时发送 V_DIMMER/V_PERCENTAGE 和 V_LIGHT/V_STATUS 消息。对于 S_RGB_LIGHT，请同时发送 V_RGB 和 V_LIGHT/V_STATUS 消息，V_DIMMER/V_PERCENTAGE 消息为可选。同样的原则也适用于 S_RGBW_LIGHT 和 V_RGBW。
 
-Sketch 应使用相同类型来确认控制器发出的命令。如果命令导致设备切换为关闭状态（包括 `V_PERCENTAGE`、`V_RGB` 或 `V_RGBW` 为零的消息），则只应发送 `V_STATUS` 为零的消息。下面的示例 sketch 展示了具体做法。
+Sketch 应使用相同类型确认从控制器发送的命令。如果命令将状态更改为关闭状态（包括值为零的 V_PERCENTAGE、V_RGB 或 V_RGBW 消息），则只应发送值为零的 V_STATUS 消息。示例请参阅下面的 sketch。
 
-#### MySensors 2.x 的灯光示例 sketch
+#### MySensors 2.x 的灯示例 sketch
 
 ```cpp
 /*
@@ -842,7 +865,7 @@ void send_status_message()
 }
 ```
 
-## 遥控器
+## 遥控器（Remote）
 
 支持以下类型组合：
 
@@ -858,7 +881,7 @@ void send_status_message()
 | ------ | ------------------- |
 | S_IR   | V_IR_SEND, V_STATUS |
 
-需要使用 `V_LIGHT` 或 `V_STATUS` 来报告遥控器的开/关状态。具体使用哪一个取决于库版本。
+需要 V_LIGHT 或 V_STATUS 来报告遥控器的开/关状态。根据库版本使用 V_LIGHT 或 V_STATUS。
 
 ### 红外收发器示例 sketch
 
@@ -932,7 +955,7 @@ void incomingMessage(const MyMessage &message) {
 }
 ```
 
-## 传感器
+## 传感器（Sensor）
 
 支持以下传感器类型：
 
@@ -982,9 +1005,9 @@ void incomingMessage(const MyMessage &message) {
 
 ### 自定义计量单位
 
-某些传感器值类型并不专属于特定的传感器类型，因此它们在 Home Assistant 中没有默认计量单位。例如，`V_LEVEL` 可用于多种传感器类型，如粉尘、声音、震动等。
+某些传感器值类型并不特定于某种传感器类型。这些类型在 Home Assistant 中没有默认的计量单位。例如，V_LEVEL 类型可用于不同的传感器类型，如灰尘、声音或振动。
 
-通过使用 `V_UNIT_PREFIX`，你可以为任意传感器设置自定义单位。对于已定义的传感器，发送给 `V_UNIT_PREFIX` 的字符串值会优先于其他计量单位。`V_UNIT_PREFIX` 不能单独作为传感器值类型使用，你仍需发送上表中支持的值类型和值。`V_UNIT_PREFIX` 可用于 MySensors 1.5 及更高版本。
+通过使用 V_UNIT_PREFIX，可以为任何传感器设置自定义单位。对于所定义的传感器，为 V_UNIT_PREFIX 发送的字符串值将优先于任何其他计量单位使用。V_UNIT_PREFIX 不能作为独立的传感器值类型使用。还必须从上面的表格中发送受支持的值类型和值。V_UNIT_PREFIX 在 MySensors 1.5 及更高版本中可用。
 
 ### MySensors 2.x 的传感器示例 sketch
 
@@ -1051,7 +1074,7 @@ void receive(const MyMessage &message) {
 }
 ```
 
-## 开关
+## 开关（Switch）
 
 支持以下执行器类型：
 
@@ -1083,7 +1106,7 @@ void receive(const MyMessage &message) {
 | --------------- | -------- |
 | S_WATER_QUALITY | V_STATUS |
 
-要在对应平台上激活上述 `S_TYPE` 的执行器，必须提供每个 `S_TYPE` 所要求的全部 `V_TYPE`。在需要该值类型的情况下，请根据库版本使用 `V_LIGHT` 或 `V_STATUS`。
+上面每个 S_TYPE 的所有 V_TYPES 都是激活该平台执行器所必需的。在需要该 V_TYPE 的情况下，根据库版本使用 V_LIGHT 或 V_STATUS。
 
 ### 开关示例 sketch
 
@@ -1131,7 +1154,7 @@ void incomingMessage(const MyMessage &message)
 }
 ```
 
-## 文本
+## 文本（Text）
 
 支持以下传感器类型：
 

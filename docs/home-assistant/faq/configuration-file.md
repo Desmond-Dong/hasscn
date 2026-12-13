@@ -1,7 +1,10 @@
 ---
-title: 为什么使用 YAML 作为配置文件？
-description: '为什么不使用 JSON 或 XML 作为配置文件(/home-assistant/docs/configuration/)？因为 YAML(/home-assistant/docs/configuration/yaml/) 可以手写，你不需要关心逗号或标签，而且它是 JSON 的超集。'
+title: 为什么 Home Assistant 使用 YAML 进行高级用户配置？
+description: YAML 对人类友好且易于阅读，这使它非常适合仍在文件中配置的少量高级用户设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# 为什么使用 YAML 作为配置文件？
 
-为什么不使用 JSON 或 XML 作为[配置文件](/home-assistant/docs/configuration/)？因为 [YAML](/home-assistant/docs/configuration/yaml/) 可以手写，你不需要关心逗号或标签，而且它是 JSON 的超集。
+# 为什么 Home Assistant 使用 YAML 进行高级用户配置？
+
+Home Assistant 中的大多数内容都通过用户界面进行配置，您无需查看配置文件。对于仍在文件中配置的少量高级用户设置，Home Assistant 使用 [YAML](/home-assistant/docs/configuration/yaml/) 而不是 JSON 或 XML，因为 YAML 更易于手动阅读和编写。没有容易忘记的逗号，没有需要配对的闭合标签，缩进也让文档结构一目了然。
+
+如果您想知道是否需要学习 YAML，请参阅[使用 Home Assistant 需要学习 YAML 吗？](/home-assistant/faq/#do-i-need-to-learn-yaml-to-use-home-assistant)

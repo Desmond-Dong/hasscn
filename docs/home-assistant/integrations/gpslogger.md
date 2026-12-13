@@ -1,75 +1,91 @@
 ---
 title: GPSLogger
-description: '此集成用于接入 GPSLogger(https://gpslogger.app/)。GPSLogger 是一款适用于 Android 的开源应用，可让用户在 Home Assistant 中更新自己的位置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Presence detection
 ha_release: 0.34
+ha_domain: gpslogger
+ha_category:
+  - Phones & companion apps
 ha_iot_class: Cloud Push
 ha_config_flow: true
-ha_domain: gpslogger
 ha_platforms:
   - device_tracker
-ha_integration_type: integration
+description: 有关如何在 Home Assistant 中使用 GPSLogger 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # GPSLogger
 
-此集成用于接入 [GPSLogger](https://gpslogger.app/)。GPSLogger 是一款适用于 Android 的开源应用，可让用户在 Home Assistant 中更新自己的位置。
+此集成用于设置与 [GPSLogger](https://gpslogger.app/) 的集成。GPSLogger 是一款开源的 Android 应用，允许用户在 Home Assistant 中更新您的位置。
 
 ## 配置
 
-要配置 GPSLogger，您必须先在配置页面的集成面板中完成设置。这样会得到一个 webhook URL，供后续移动设备配置时使用（见下文）。
+要配置 GPSLogger，您必须通过配置界面中的集成面板进行设置。这将为您提供在移动设备配置（见下文）期间使用的 webhook URL。
 
 ## 在智能手机上设置
 
-在您的设备上通过 [GitHub](https://github.com/mendhak/gpslogger/releases) 或 [F-Droid](https://f-droid.org/packages/com.mendhak.gpslogger/) 安装 Android 版 GPSLogger。
+在您的设备上从 [GitHub](https://github.com/mendhak/gpslogger/releases) 或 [F-Droid](https://f-droid.org/packages/com.mendhak.gpslogger/) 安装适用于 Android 的 GPSLogger。
 
-启动后，进入 **General Options**。启用 **Start on bootup** 和 **Start on app launch**。
+启动后，进入 **General Options**（常规选项）。启用 **Start on bootup**（开机启动）和 **Start on app launch**（应用启动时开始）。
 
 <p class='img'>
   <img width='300' src='/home-assistant/images/integrations/gpslogger/settings.png' />
-  GPSLogger Settings
+  GPSLogger 设置
 </p>
 
-进入 **Logging details**，禁用 **Log to GPX**，并启用 **Log to custom URL**。
+进入 **Logging details**（日志详情），禁用 **Log to GPX**（记录到 GPX）。启用 **Log to custom URL**（记录到自定义 URL）。
 
 <p class='img'>
   <img width='300' src='/home-assistant/images/integrations/gpslogger/logging-details.png' />
-  Logging Details
+  日志详情
 </p>
 
-启用后，应用会立即带您进入 **Log to custom URL** 设置页面。
+启用后，应用会立即带您进入 **Log to custom URL**（记录到自定义 URL）设置。
 
 <p class='img'>
   <img width='300' src='/home-assistant/images/integrations/gpslogger/custom-url.png' />
-  Log to custom URL details
+  记录到自定义 URL 详情
 </p>
 
-相关端点以 `/api/webhook/` 开头，并以一串唯一字符结尾。这个地址由配置页面中的集成面板提供（如上所述）。
+相关端点以 `/api/webhook/` 开头，并以一串唯一的字符结尾。这由配置界面中的集成面板（已在上面配置）提供。
 
 ```text
 https://YOUR.DNS.HOSTNAME:PORT/api/webhook/WEBHOOK_ID
 ```
 
-- 将上面的 URL（把 `YOUR.DNS.HOSTNAME:PORT` 替换为您的实际信息）填入 **URL** 字段。
+- 将上述 URL（将 YOUR.DNS.HOSTNAME:PORT 更新为您的详细信息）添加到 **URL** 字段中。
 - 强烈建议使用 SSL/TLS。
-- 使用 Home Assistant 在互联网上可访问的域名（如果您有静态 IP，也可以使用公网 IP 地址）。如果您的移动设备始终通过 VPN 连接到家庭网络，也可以使用本地 IP 地址。
-- 只有当您的 Home Assistant 实例使用 443 端口时，才删除 `PORT`；否则请填写您正在使用的端口。
-- 将以下内容填入 **HTTP Body**
+- 使用 Home Assistant 在互联网上可访问的域名（如果您有静态 IP 地址，则使用公共 IP 地址）。如果您使用从移动设备到家庭网络的常开 VPN，也可以使用本地 IP 地址。
+- 仅当您的 Home Assistant 实例使用 443 端口时才移除 `PORT`。否则请将其设置为您正在使用的端口。
+- 将以下内容添加到 **HTTP Body**（HTTP 请求体）中：
+
 ```text
-latitude=%LAT&longitude=%LON&device=%SER&accuracy=%ACC&battery=%BATT&speed=%SPD&direction=%DIR&altitude=%ALT&provider=%PROV&activity=%ACT
+latitude=%LAT&longitude=%LON&device=%SER&accuracy=%ACC
 ```
-- 您可以将 `&device=%SER` 替换为 `&device=SOME_DEVICE_ID` 来修改手机的 `device_id`；否则将使用您手机的序列号。
-- 检查 **HTTP Headers** 设置中包含以下内容
+
+您可以通过将 `device=%SER` 替换为 `device=my_phone` 来更改设备标识符。否则，将使用您手机的序列号。
+
+:::tip
+如果 GPSLogger 提供了可选参数，您可以将它们附加到 HTTP 请求体中。只添加您的设备实际报告的参数：
+
+- `&battery=%BATT`
+- `&speed=%SPD`
+- `&direction=%DIR`
+- `&altitude=%ALT`
+- `&provider=%PROV`
+- `&activity=%ACT`
+
+如果 GPSLogger 为数值参数（如 `battery`、`speed`、`direction` 或 `altitude`）发送了空值，webhook 将返回 422 错误。
+:::
+
+- 检查 **HTTP Headers**（HTTP 请求头）设置是否包含
 ```text
 Content-Type: application/x-www-form-urlencoded
 ```
-- 确保 **HTTP Method** 已改为 `POST`
+- 确保将 **HTTP Method**（HTTP 方法）更改为 `POST`
 
-如果耗电过快，您可以在 **Performance** 中调整 GPSLogger 的性能设置。
+如果您的电池电量消耗过快，您可以在 **Performance**（性能）下调整 GPSLogger 的性能。
 
 <p class='img'>
   <img width='300' src='/home-assistant/images/integrations/gpslogger/performance.png' />
-  Performance
+  性能
 </p>
 
-您可以在应用中手动强制发送一次请求，以测试一切是否正常工作。
+可以从应用中强制发送一个请求，以测试一切是否正常工作。

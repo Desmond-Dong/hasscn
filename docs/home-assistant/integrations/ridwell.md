@@ -1,92 +1,106 @@
 ---
 title: Ridwell
-description: 'Ridwell 集成允许用户跟踪通过 Ridwell(https://www.ridwell.com) 安排的回收取件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Sensor
 ha_release: 2021.12
-ha_iot_class: Cloud Polling
 ha_domain: ridwell
-ha_codeowners:
-  - '@bachya'
+ha_integration_type: service
+ha_category:
+  - Local services
+ha_iot_class: Cloud Polling
 ha_config_flow: true
+ha_codeowners:
+  - @bachya
 ha_platforms:
   - calendar
   - diagnostics
   - sensor
   - switch
-ha_integration_type: service
+description: 设置 Ridwell 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # Ridwell
 
-**Ridwell** 集成允许用户跟踪通过 [Ridwell](https://www.ridwell.com) 安排的回收取件。
+**Ridwell** 集成 集成允许用户跟踪在 [Ridwell](https://www.ridwell.com) 上安排的垃圾回收取件。
 
+## 配置
 
-:::note 配置
-此集成可通过 UI 配置。前往 **设置 > 设备与服务** 添加。
-:::
+要将 Ridwell service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
-## Options
+[![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ridwell)
 
-To define options for Ridwell, follow these steps:
+<details>
+<summary>手动配置步骤</summary>
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of Ridwell are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
 
-4. Edit the options, then select **Submit** to save the changes.
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ridwell) 按钮。
+
+- 搜索 **Ridwell** 并选择它。
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 选项
+
+要为 Ridwell 定义选项，请按照以下步骤操作：
+
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 Ridwell 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
+
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
+
+4. 编辑选项，然后选择 **提交** 以保存更改。
 
 ### 事件摘要详情
 
-日历事件摘要可以自定义，以显示某次取件的不同详情。
+日历事件摘要可以自定义，以显示有关某次取件的不同详情。
 
-以下选项可用于自定义显示文本。每个选项也会在下方单独说明。
+以下选项可用于自定义文本。每个选项还会在下面的单独章节中详细介绍。
 
-```yaml
-Pickup status:
-    description: 当天该次取件的当前状态 _（默认选项）_
-Rotating category:
-    description: 该次取件所选轮换类别的名称
-No details:
-    description: 事件标题后不显示任何文本
-```
+- **`取件状态`**：当天发生的单次取件的当前状态 _（默认选项）_
+- **`轮换类别`**：为该次取件选择的轮换类别的名称
+- **`无详情`**：事件标题后不会显示任何文本
 
-#### Pickup status
+#### 取件状态
 
 单次取件的常见状态包括：
-- `initialized`: 可供客户选择加入取件
-- `scheduled`: 已选择加入；Ridwell 会在当天的路线中包含您
-- `notified`: Ridwell 已尝试联系尚未加入即将发生取件的客户
-- `skipped`: 之前已安排，但后来取消了该次取件
+- `initialized`：可供客户选择加入取件
+- `scheduled`：已选择加入；Ridwell 会在当天将您纳入其路线
+- `notified`：Ridwell 已尝试联系尚未选择加入即将进行的取件的客户
+- `skipped`：之前已安排但后来被取消安排（已取消）
 
-#### Rotating category
+#### 轮换类别
 
-取件成功安排后，将显示轮换类别。
+一旦取件成功安排，轮换类别将会显示。
 
-如果取件未处于 `scheduled` 状态，则在其变为 `scheduled` 之前，日历事件会显示 [Pickup status](#pickup-status) 中描述的 **Pickup status** 值。
+如果取件没有 `scheduled` 状态，日历事件将显示[取件状态](#pickup-status)下描述的**取件状态**值，直到该取件具有 `scheduled` 状态。
 
-#### No details
+#### 无详情
 
-日历标题将仅显示 “Ridwell Pickup”，但各种取件类型的完整详情仍会包含在事件描述中。
+日历标题将仅显示 "Ridwell Pickup"，但各种取件类型的完整详情仍会包含在事件的描述中。
 
 :::note
-更改此选项后，Ridwell 集成会重新加载。
+更改此选项后，Ridwell 集成将会重新加载。
 
-您可能会注意到 Ridwell 日历短暂消失，随后以新的事件格式重新出现。
-
+您可能会注意到 Ridwell 日历短暂消失，然后以新格式的日历事件重新出现。
 :::
+
 ## 日历
 
-日历传感器包含一个 `calendar` 状态属性，其中包括：
+日历传感器包含一个 `calendar` 状态属性，其中包含：
 
 - Ridwell 日历的名称。
 - 事件是否为全天事件（布尔值）。
-- 日历事件的开始时间，从午夜开始。
-- 事件的结束时间，到午夜结束。
+- 日历事件的开始时间。从午夜开始。
+- 事件的结束时间。到午夜结束。
 - 事件的位置。
-- 取件物品的描述。
+- 所取物品的描述。
 - 日历事件的友好名称。
 
 例如：
@@ -96,17 +110,17 @@ message: Ridwell Pickup (scheduled)
 all_day: true
 start_time: 2024-07-26 00:00:00
 end_time: 2024-07-27 00:00:00
-location: 
+location:
 description: Pickup types: Light Bulbs (quantity: 1), Hand Tools (quantity: 1), Batteries (quantity: 1), Threads (quantity: 1), Plastic Film (quantity: 1)
 friendly_name: Ridwell
 ```
 
 ## 取件类型
 
-取件传感器包含一个 `pickup_types` 状态属性，其中包括：
+取件传感器包含一个 `pickup_types` 状态属性，其中包含：
 
-- 本次事件中要取走的物品
-- 每件物品所属的类别
+- 此特定事件中要取走的物品
+- 每件物品的类别
 - 每件物品的数量
 
 例如：
@@ -151,25 +165,35 @@ friendly_name: Ridwell
 ## 故障排除
 
 :::tip
-Ridwell 集成大约每小时从您的 Ridwell 账户检查一次更新信息。
+Ridwell 集成大约每小时检查一次来自您的 Ridwell 账户的更新信息。
 
-**取件变更最多可能需要 60 分钟才会显示在 Home Assistant 中。**
-
+**对取件的更改可能需要长达 60 分钟才会显示在 Home Assistant 中。**
 :::
-如果 Home Assistant 中的取件信息与您 Ridwell 账户中的最新变更不一致，您可以通过重新加载 Ridwell 集成来手动触发详情检查。在集成概览页面中，打开要刷新的账户实例的选项菜单并选择 **Reload**。
 
-## 删除集成
+如果 Home Assistant 中的取件信息与您 Ridwell 账户的最近更改不匹配，您可以通过重新加载 Ridwell 集成来手动触发对新详情的检查。在集成概览页面上，从您想要刷新的特定账户实例的选项菜单中选择**重新加载**。
 
-此集成遵循标准删除流程。
+## 移除集成
+
+此集成遵循标准的集成移除步骤。
 
 :::note
 从 Home Assistant 中移除此集成不会终止或影响您的付费订阅。
-
 :::
-由此集成安排或修改的任何取件在删除集成后仍会保留，您仍可通过 Ridwell 网站或应用继续管理它们。
 
-### To remove an integration instance from Home Assistant
+由此集成安排或修改的任何取件在移除集成后仍会保留，并且可以继续使用 Ridwell 网站或应用程序进行管理。
 
-1. Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/) and select the integration card.
-2. From the list of devices, select the integration instance you want to remove.
-3. Next to the entry, select the three-dot `[mdi:dots-vertical]` menu. Then, select **Delete**.
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

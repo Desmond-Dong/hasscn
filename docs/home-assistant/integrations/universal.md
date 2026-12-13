@@ -1,29 +1,25 @@
 ---
 title: Universal media player
-description: '通用媒体播放器可将 Home Assistant 中多个现有实体组合成一个媒体播放器实体。这样就能创建一个可控制整个媒体中心的单一媒体播放器实体。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
-ha_category:
-  - Media player
-ha_iot_class: Calculated
 ha_release: 0.11
-ha_quality_scale: internal
 ha_domain: universal
-ha_platforms:
-  - media_player
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+  - title: 配置文件
+ha_category:
+  - Media & entertainment
+ha_iot_class: calculated
+ha_quality_scale: internal
+ha_platforms:
+  - media_player
+description: 在 Home Assistant 中创建通用媒体播放器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# Universal media player
 
-通用媒体播放器可将 Home Assistant 中多个现有实体组合成一个媒体播放器实体。这样就能创建一个可控制整个媒体中心的单一媒体播放器实体。
+通用媒体播放器可以将 Home Assistant 中多个现有实体（entity）组合成单个媒体播放器 实体。它用于创建一个可以控制整个媒体中心的单一媒体播放器 实体。
 
-你可以通过通用媒体播放器控制多个媒体播放器实体。此外，通用媒体播放器还可以将音量和电源命令转发给其他 Home Assistant 实体。例如，这样就能用媒体播放器的电源和音量命令控制电视、功放或音频接收器等设备。
+一个通用媒体播放器可以控制多个媒体播放器实体。此外，通用媒体播放器可以将音量和电源命令定向到其他 Home Assistant 实体。例如，这使得媒体播放器的电源和音量命令可以控制电视、功放或音频接收器等设备。
 
-要使用通用媒体播放器，请将其添加到 `configuration.yaml` 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要使用通用媒体播放器，请将其添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 ```yaml
 # Example configuration.yaml entry
@@ -60,7 +56,7 @@ media_player:
         data: SERVICE_DATA
       media_next_track:
         action: SERVICE
-        data: SERVICE_DATA 
+        data: SERVICE_DATA
     attributes:
       is_volume_muted: ENTITY_ID|ATTRIBUTE
       state: ENTITY_ID|ATTRIBUTE
@@ -71,65 +67,64 @@ media_player:
 
 ```yaml
 name:
-  description: 要分配给播放器的名称。
+  description: 分配给该播放器的名称。
   required: true
   type: string
 children:
-  description: 此实体要控制的子媒体播放器有序列表。
+  description: 此实体将控制的子媒体播放器的有序列表。
   required: false
   type: list
 active_child_template:
-  description: "用于选择（覆盖）活动子实体的 [template](/home-assistant/docs/configuration/templating/)。必须返回被选为活动子实体的 `entity_id`，或返回 `None` 以使用默认行为。"
+  description: "一个[模板](/home-assistant/docs/templating/)，允许您选择（覆盖）活动子播放器。必须返回被选为活动状态的子播放器的 `entity_id`，或返回 `None` 以使用默认行为。"
   required: false
   type: template
 state_template:
-  description: "可指定一个 [template](/home-assistant/docs/configuration/templating/) 来渲染媒体播放器状态。这样，状态就可以依赖于并非媒体播放器的实体，例如开关或输入布尔值。"
+  description: "可以指定一个[模板](/home-assistant/docs/templating/)来渲染媒体播放器的状态。这样，状态可以依赖于本身不是媒体播放器的实体，例如开关或输入布尔值。"
   required: false
   type: template
 commands:
-  description: "可覆盖的媒体播放器命令。几乎所有媒体播放器动作命令都可以被覆盖。示例包括 `turn_on`、`turn_off`、`select_source`、`volume_set`、`volume_up`、`volume_down`、`volume_mute`、`media_play`、`media_pause`、`media_stop`、`media_previous_track`、`media_next_track` 和 `play_media`（完整列表参见 [`media_player` 文档](/home-assistant/integrations/media_player/)）。"
+  description: "要覆盖的媒体播放器命令。几乎所有媒体播放器动作命令都可以被覆盖。示例条目包括 `turn_on`、`turn_off`、`select_source`、`volume_set`、`volume_up`、`volume_down`、`volume_mute`、`media_play`、`media_pause`、`media_stop`、`media_previous_track`、`media_next_track` 和 `play_media`（完整列表请参阅 [`media_player` 文档](/home-assistant/integrations/media_player/)）。"
   required: false
   type: string
 attributes:
-  description: "可覆盖的属性。大多数媒体播放器属性都可以被覆盖。示例包括 `is_volume_muted`、`state`、`source`、`source_list` 和 `volume_level`。值应为实体 ID 与状态属性，并用竖线（`|`）分隔。如果要使用实体 ID 本身的状态，则只需提供实体 ID。"
+  description: "可以覆盖的属性。大多数（即使不是全部）媒体播放器属性都可以被覆盖。示例条目包括 `is_volume_muted`、`state`、`source`、`source_list` 和 `volume_level`。值应为实体 ID 和状态属性，用竖线字符（|）分隔。如果应使用实体 ID 的状态，则只需提供实体 ID。"
   required: false
   type: string
 browse_media_entity:
-  description: 允许将媒体浏览所使用的实体覆盖为指定的媒体播放器。
+  description: 允许将浏览媒体的实体覆盖为所需的媒体播放器。
   required: false
   type: string
 device_class:
-  description: 此实体表示的设备类别。可为 `tv`、`speaker` 或 `receiver`。
+  description: 设置媒体播放器的[设备类别](/home-assistant/integrations/media_player/#device-class)，例如 `tv` 或 `speaker`。
   required: false
   type: string
 unique_id:
-  description: 此实体的唯一标识符。在 `media_player` 平台中必须唯一。
+  description: 此实体的唯一标识符。需要在 `media_player` 平台内保持唯一。
   required: false
   type: string
 ```
 
-通用媒体播放器主要会模拟其某个 `children` 子实体的行为。它会控制列表中第一个处于活动状态（非 idle/off）的子实体。如果未提供 `state_template`，通用媒体播放器还会继承第一个活动子实体的状态。`children:` 列表中的实体必须是媒体播放器，但状态模板中可以包含任意实体。
+通用媒体播放器将主要模仿其 `children` 之一。通用媒体播放器将控制列表中第一个处于活动状态（非空闲/关闭）的子播放器。如果未提供 `state_template`，通用媒体播放器还将从第一个活动子播放器继承其状态。`children:` 列表中的实体必须是媒体播放器，但状态模板可以包含任何 实体。
 
-如果默认行为不适合你的场景，可以使用 `active_child_template` 来指定活动实体。该模板必须返回将被选为活动实体的子实体 `entity_id`，或者返回 `None` 以恢复默认行为。
+如果默认行为不适合您的任务，使用 `active_child_template` 将允许您指定一个活动的 实体。模板必须返回将被选为活动状态的子播放器的 `entity_id`，或返回 `None` 以使用默认行为。
 
-建议同时提供 `turn_on`、`turn_off` 命令以及 `state` 属性。`state` 属性用于指示媒体播放器当前是开还是关。如果 `state` 表示媒体播放器已关闭，则该状态会优先于各个子实体的状态。如果所有子实体都处于 idle/off，而 `state` 为 on，则通用媒体播放器的状态会显示为 on。如果未提供，`toggle` 命令会根据 `state` 转发到 `turn_on` 或 `turn_off`。
+建议将命令 `turn_on`、命令 `turn_off` 和属性 `state` 一起提供。`state` 属性指示媒体播放器是开启还是关闭。如果 `state` 指示媒体播放器已关闭，此状态将优先于子播放器的状态。如果所有子播放器都处于空闲/关闭状态而 `state` 为开启，则通用媒体播放器的状态将为开启。如果未提供，`toggle` 命令将根据 `state` 委托给 `turn_on` 或 `turn_off`。
 
-同样也建议同时提供 `volume_up`、`volume_down`、`volume_mute` 命令以及 `is_volume_muted` 属性。`is_volume_muted` 在静音时应返回 `True` 或 on 状态。`volume_mute` 动作应切换静音设置。
+还建议将命令 `volume_up`、命令 `volume_down`、命令 `volume_mute` 和属性 `is_volume_muted` 一起提供。当音量静音时，属性 `is_volume_muted` 应返回 True 或开启状态。`volume_mute` 动作 应切换静音设置。
 
-当提供 `select_source` 命令时，建议同时提供 `source` 和 `source_list` 属性。`source` 属性表示当前选中的输入源，`source_list` 属性则是所有可用输入源的列表。
+当提供 `select_source` 作为命令时，建议同时提供属性 `source` 和 `source_list`。`source` 属性是当前选择的源，而 `source_list` 属性是所有可用源的列表。
 
-使用 `state_template` 时，如果模板依赖当前时间，建议使用 `now()`。使用 `now()` 会使模板在每个新分钟开始时刷新。更多信息请参见模板文档中的 [time](/home-assistant/docs/configuration/templating/#time) 部分。
+使用 `state_template` 时，如果您使用的模板依赖于当前时间，建议使用 `now()`。使用 `now()` 将使模板在每分钟开始时刷新。更多信息请参阅模板文档中的[时间](/home-assistant/template-functions/now/)部分。
 
-`browse_media_entity` 参数允许你指定媒体浏览器中要使用哪个媒体播放器。
+`browse_media_entity` 参数允许您指定在媒体浏览器中使用哪个媒体播放器。
 
 ## 使用示例
 
-### 通过开关控制 Chromecast 与 Kodi
+### 使用开关控制 Chromecast 和 Kodi
 
-在此示例中，使用一个开关控制电视电源。还提供了用于调高音量、调低音量和静音的开关。这些可以是命令行开关，也可以是 Home Assistant 中的其他实体。`turn_on` 和 `turn_off` 命令会被重定向到电视，音量命令会被重定向到音频接收器，而 `select_source` 命令会直接传递给 A/V 接收器。
+在此示例中，有一个开关可用于控制电视的电源。还有开关可用于调高音量、调低音量和静音。这些可以是命令行开关或 Home Assistant 中的任何其他 实体。`turn_on` 和 `turn_off` 命令将被重定向到电视，音量命令将被重定向到音频接收器。`select_source` 命令将直接传递给 A/V 接收器。
 
-其子实体为 Chromecast 和 Kodi 播放器。如果 Chromecast 正在播放，通用媒体播放器会反映其状态；如果 Chromecast 处于 idle 而 Kodi 正在播放，则通用媒体播放器会切换为反映 Kodi 的状态。
-
+子播放器是一个 Chromecast 和一个 Kodi 播放器。如果 Chromecast 正在播放，通用媒体播放器将反映其状态。如果 Chromecast 处于空闲状态而 Kodi 正在播放，通用媒体播放器将切换以反映其状态。
 
 ```yaml
 media_player:
@@ -180,17 +175,15 @@ media_player:
     source_list: media_player.receiver|source_list
 ```
 
+### Kodi CEC 电视控制
 
-### Kodi CEC-TV 控制
+在此示例中，一个 [Kodi 媒体播放器](/home-assistant/integrations/kodi) 运行在支持 CEC 的设备上（例如全天候运行在 Raspberry Pi 上的 OSMC/OpenElec），并且安装了 JSON-CEC Kodi 加载项（add-on）后，它可以打开和关闭所连接的电视。
 
-在此示例中，[Kodi Media Player](/home-assistant/integrations/kodi) 运行在支持 CEC 的设备上（例如全天候运行 OSMC/OpenElec 的 Raspberry Pi），并且安装了 JSON-CEC Kodi 插件后，它可以打开和关闭所连接的电视。
+我们将所连接电视的状态存储在一个[输入布尔值](/home-assistant/integrations/input_boolean/)中，以便区分电视是开还是关，而 Kodi 始终处于“空闲”状态，并使用通用媒体播放器通过模板渲染其状态。这样我们就可以区分“空闲”和“关闭”状态（后者是指处于空闲状态且电视已关闭时）。
 
-我们将所连接电视的状态存储在一个 [input boolean](/home-assistant/integrations/input_boolean/) 中，这样就能区分电视是开还是关；由于 Kodi 始终显示为 `idle`，我们使用通用媒体播放器通过模板来渲染其状态。现在便可以区分 `idle` 与 `off` 两种状态（当 Kodi 为 idle 且电视关闭时即为后者）。
+由于用于存储电视状态的输入布尔值仅在使用 Home Assistant 的 `turn_on` 和 `turn_off` 动作时才会改变，而 Kodi 可以通过多种方式进行控制，因此我们还定义了一些自动化（automation），以便在需要时更新此输入布尔值。
 
-由于用于存储电视状态的输入布尔值只有在使用 Home Assistant 的 `turn_on` 和 `turn_off` 动作时才会变化，而 Kodi 可能通过多种方式被控制，因此我们还定义了一些自动化，以便在需要时更新这个输入布尔值。
-
-完整配置如下：
-
+完整的配置如下：
 
 ```yaml
 homeassistant:
@@ -232,7 +225,7 @@ media_player:
       - action: input_boolean.turn_on
         target:
           entity_id: input_boolean.kodi_tv_state
-      - action: media_player.kodi_call_method
+      - action: kodi.call_method
         target:
           entity_id: media_player.kodi
         data:
@@ -248,7 +241,7 @@ media_player:
       - action: media_player.media_stop
         target:
           entity_id: media_player.kodi
-      - action: media_player.kodi_call_method
+      - action: kodi.call_method
         target:
           entity_id: media_player.kodi
         data:
@@ -282,11 +275,9 @@ automation:
           entity_id: media_player.kodi_tv
 ```
 
-
 ### Harmony 遥控器示例
 
-完整配置如下：
-
+完整的配置如下：
 
 ```yaml
 media_player:
@@ -329,19 +320,17 @@ media_player:
     unique_id: media_room_harmony_hub
 ```
 
+### Denon AVR 和 HEOS
 
-### Denon AVR 与 HEOS
+此媒体播放器组合了 [Denon AVR](/home-assistant/integrations/denonavr/) 和 [HEOS](/home-assistant/integrations/heos/) 集成（integration）提供的媒体播放器。
 
-这个媒体播放器结合了 [Denon AVR](/home-assistant/integrations/denonavr/) 与 [HEOS](/home-assistant/integrations/heos/) 集成提供的媒体播放器实体。
+功能：
+- 通过 Denon 实体进行音量控制（可能比 HEOS 音量控制更精细）
+- 通过 Denon 实体实现开/关按钮（HEOS 媒体播放器不提供）
+- 通过 Denon 实体进行声音模式选择（HEOS 媒体播放器不提供）
+- 通过 HEOS 实体显示专辑封面和元数据（Denon 媒体播放器不提供）
 
-特性：
-- 通过 Denon 实体控制音量（可能比 HEOS 的音量控制更细粒度）
-- 通过 Denon 实体提供开/关按钮（HEOS 媒体播放器不提供）
-- 通过 Denon 实体提供声音模式选择（HEOS 媒体播放器不提供）
-- 通过 HEOS 实体提供专辑封面和元数据（Denon 媒体播放器不提供）
-
-完整配置如下：
-
+完整的配置如下：
 
 ```yaml
 media_player:
@@ -382,11 +371,9 @@ media_player:
       sound_mode_list: media_player.denon_avr_x2700h|sound_mode_list
 ```
 
-
-### 覆盖活动子实体
+### 覆盖活动子播放器
 
 此示例展示了如何使用 `active_child_template`：
-
 
 ```yaml
 media_player:
@@ -404,4 +391,6 @@ media_player:
       {% endif %}
 ```
 
+## 动作列表
 
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。

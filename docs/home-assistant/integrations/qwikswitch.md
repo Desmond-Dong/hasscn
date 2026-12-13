@@ -1,113 +1,106 @@
 ---
 title: QwikSwitch QSUSB
-description: 'QwikSwitch QSUSB 集成是将各种 QwikSwitch(https://www.qwikswitch.co.za/) 设备接入 Home Assistant 的主集成。该集成需要 QSUSB Modem 设备，并连接到 QS Mobile 应用。'
-ha_category:
-  - Binary sensor
-  - Hub
-  - Light
-  - Sensor
-  - Switch
-ha_iot_class: Local Push
-ha_release: '0.20'
-ha_codeowners:
-  - '@kellerza'
+ha_release: 0.20
 ha_domain: qwikswitch
+related:
+  - docs: /docs/configuration/
+  - title: 配置文件
+ha_category:
+  - Plugs & switches
+  - LED strips & controllers
+ha_iot_class: Local Push
+ha_quality_scale: legacy
+ha_codeowners:
+  - @kellerza
 ha_platforms:
   - binary_sensor
   - light
   - sensor
   - switch
-ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+description: 将 QwikSwitch QSUSB Hub 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
-# QwikSwitch QSUSB
 
-**QwikSwitch QSUSB** 集成是将各种 [QwikSwitch](https://www.qwikswitch.co.za/) 设备接入 Home Assistant 的主集成。该集成需要 QSUSB Modem 设备，并连接到 QS Mobile 应用。
+**QwikSwitch QSUSB** 集成 是将各种 [QwikSwitch](https://www.qwikswitch.co.za/) 设备与 Home Assistant 集成的主要集成。该集成需要 QSUSB Modem 设备，并连接到 QS Mobile 应用程序。
 
-目前在 Home Assistant 中支持以下设备类型：
+目前 Home Assistant 中支持以下设备类型：
 
-- Binary sensor
-- Light
-- [Sensor](#qwikswitch-sensors)
-- [Switch](#switch)
+- 二进制传感器
+- 灯
+- [传感器](#qwikswitch-sensors)
+- [开关](#switch)
 
-`qwikswitch` 集成会从 QS Mobile 中发现所有设备。目前，Home Assistant 可发现继电器和 LED 调光器。继电器设备默认作为灯光实体添加，也可以配置为[开关](#switch)。
+`qwikswitch` 集成会从 QS Mobile 发现所有设备。目前，Home Assistant 中会发现继电器和 LED 调光器。继电器设备默认为灯，也可以配置为[开关](#switch)。
 
 ## 配置
 
-要在您的安装中使用 QwikSwitch 集成，请将其添加到您的 "`configuration.yaml`" 文件中。
-:::tip
-更改配置后需要重启 Home Assistant。
-:::
+要在你的安装中使用 QwickSwitch 集成，请将其添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open **Entities** in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
 
 ```yaml
-# configuration.yaml 示例条目
+# Example configuration.yaml entry
 qwikswitch:
    url: http://127.0.0.1:2020
 ```
 
 ```yaml
 url:
-  description: 包含端口号的 QwikSwitch 集线器 URL。
+  description: 包含 QwikSwitch hub 端口的 URL。
   required: true
   type: string
 dimmer_adjust:
-  description: 用于按指数方式调整调光器亮度的小数值。增大此值后，那些在 QS Mobile 中以较低数值就达到满亮度的调光器，在 Home Assistant 中会表现得更线性。建议值为 1 到 2，默认值为 1。
+  description: 用于以指数方式调整调光器亮度的十进制数值。增大此值可以让那些在 QS Mobile 中以较低数值就达到全亮度的调光器在 Home Assistant 中表现得更线性。推荐值在 1 到 2 之间，默认值为 1。
   required: false
   type: float
   default: 1
 button_events:
-  description: 会生成事件的按钮类型列表，以逗号分隔。详见 [QwikSwitch Events](#qwikswitch-events)。
+  description: 将生成事件的按钮类型列表，以逗号分隔。详情参见 [QwikSwitch Events]。
   required: false
   default: TOGGLE,SCENE EXE,LEVEL
   type: string
 switches:
-  description: 应作为开关而不是灯光处理的设备 QS_id 列表（例如 `['@0dev01', '@0dev02']`）。
+  description: 应作为开关而非灯的设备 QS_id 列表（例如，`['@0dev01', '@0dev02']`）
   required: false
   type: list
 sensors:
-  description: 传感器配置列表。
+  description: 传感器的字典。
   required: false
   type: list
   keys:
     name:
-      description: 传感器名称，实体 ID 将据此生成。
+      description: 传感器名称，entity_id 将由此派生。
       required: true
     id:
-      description: QS_Id。
+      description: 一个 QS_Id
       required: true
       type: string
     type:
       description: |
-        Qwikswitch 传感器类型，可包括：
-        - imod（二进制传感器，最多 6 个通道）
-        - door（二进制传感器，单通道）
+        Qwikswitch 传感器类型。可以包括：
+        - imod（binary_sensor，最多 6 个通道）
+        - door（binary_sensor，单通道）
         - qwikcord（通道 1 = CTavg，通道 2 = CTsum）
       required: true
       type: string
     channel:
-      description: 目标通道。请参阅上方的类型说明。
+      description: 感兴趣的通道。参见上面的 type。
       required: false
       default: 1
       type: integer
     invert:
-      description: 反转开/关状态。仅适用于 binary_sensors。
+      description: 反转开/关状态。仅适用于 binary_sensor。
       required: false
       default: false
       type: string
     class:
-      description: binary_sensor 的 [class](/home-assistant/integrations/binary_sensor/#device-class)。仅适用于 binary_sensors。
+      description: binary_sensor 的[类别](/home-assistant/integrations/binary_sensor/#device-class)。仅适用于 binary_sensor。
       required: false
       default: door
       type: string
 ```
 
-### QwikSwitch Events
+### QwikSwitch 事件
 
-QwikSwitch 设备（即发射器按钮）会在 Home Assistant 总线上触发事件。随后，这些事件可作为任意 `automation` 动作的触发器，例如：
+QwikSwitch 设备（即发射器按钮）会在 Home Assistant 总线上触发事件。这些事件随后可以用作任何 `automation` 动作的触发器，如下所示：
 
 ```yaml
 automation:
@@ -117,23 +110,23 @@ automation:
         event_type: qwikswitch.button.@12df34
 ```
 
-`event_type` 名称应采用 **qwikswitch.button.@_QS_id_** 格式。其中 **@_QS_id_** 会在按下按钮时记录到 Home Assistant 日志中。您也可以在 QS Mobile 应用中获取设备 ID，或访问 `http://127.0.0.1:2020/&listen` 调用 listen API 后按下按钮来获取。
+`event_type` 名称的格式应为 **qwikswitch.button.@_QS_id_**，其中 **@_QS_id_** 会在按下按钮时被记录到 Home Assistant 日志中。或者，你也可以从 QS Mobile 应用程序获取设备 ID，或者通过浏览到 `http://127.0.0.1:2020/&listen` 并使用 listen API 调用，然后按下按钮来获取。
 
-来自 QSUSB API 的完整数据包会作为 `data` 传递。
+来自 QSUSB API 的完整数据包将作为 `data` 传递。
 
-默认情况下，当 listen 数据包中的 command（cmd）字段值为以下内容时会触发事件：
+默认情况下，当 listen 数据包中命令（cmd）字段的值等于以下内容时会触发事件：
 
 - `TOGGLE` - 普通 QwikSwitch 发射器按钮
 - `SCENE EXE` - QwikSwitch 场景发射器按钮
 - `LEVEL` - QwikSwitch OFF 发射器按钮
 
-可通过 **button_events** 配置项为钥匙扣、门磁传感器和 PIR 发射器扩展可识别命令列表。**button_events** 可以是列表，也可以是用逗号分隔的附加命令列表；这些命令都会触发 Home Assistant 事件。默认值为：TOGGLE,SCENE EXE,LEVEL。
+可以通过 **button_events** 配置选项为遥控钥匙、门传感器和 PIR 发射器扩展可识别命令的列表。**button_events** 可以是列表或以逗号分隔的附加命令列表，这些命令将触发 Home Assistant 事件。默认值为：TOGGLE,SCENE EXE,LEVEL。
 
-在某些 QS Mobile 服务器上，只有已添加到 QS Mobile 应用中的开关才会生成按钮事件，因此最好通过 `/&listen` API 测试按钮按下行为。
+在某些 QS Mobile 服务器上，只有添加到 QS Mobile 应用程序的开关才会生成按钮事件，因此最好通过 `/&listen` API 测试按钮按下。
 
 ### Qwikswitch 传感器
 
-传感器配置是一个列表。根据传感器类型的不同，会创建为 sensor 或 binary_sensor。
+传感器配置是一个传感器列表。根据传感器的类型，它将是一个传感器或 binary_sensor。
 
 传感器配置示例：
 
@@ -156,6 +149,6 @@ qwikswitch:
 
 ### 开关
 
-`qwikswitch` 平台允许您在 Home Assistant 中将 [QwikSwitch](https://www.qwikswitch.co.za/) 继电器作为开关进行控制。
+`qwikswitch` 平台允许你在 Home Assistant 中将 [QwikSwitch](https://www.qwikswitch.co.za/) 继电器作为开关进行控制。
 
-如果设备在 QS Mobile 应用中的名称以 `Switch` 结尾，则会创建为开关；否则会创建为灯光。
+如果设备在 QS Mobile 应用程序中的名称以 `Switch` 结尾，它将被创建为开关，否则创建为灯。

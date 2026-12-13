@@ -1,16 +1,14 @@
 ---
 title: ONVIF
-description: 'The ONVIF integration allows you to use an ONVIF(https://www.onvif.org/) Profile S conformant device in Home Assistant. This requires the ffmpeg。'
-
-ha_category:
-  - Camera
 ha_release: 0.47
-ha_iot_class: Local Push
 ha_domain: onvif
-ha_codeowners:
-  - '@hunterjm'
-  - '@jterrace'
+ha_integration_type: device
+ha_category:
+  - Cameras
+ha_iot_class: Local Push
 ha_config_flow: true
+ha_codeowners:
+  - @jterrace
 ha_platforms:
   - binary_sensor
   - button
@@ -19,136 +17,131 @@ ha_platforms:
   - event
   - sensor
   - switch
-ha_integration_type: device
-ha_dhcp: true
+description: 关于如何在 Home Assistant 中集成 ONVIF 摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 ---
+
 # ONVIF
 
-The **ONVIF** integration allows you to use an [ONVIF](https://www.onvif.org/) Profile S conformant device in Home Assistant. This requires the [`ffmpeg` integration](/home-assistant/integrations/ffmpeg/) to be already configured.
+**ONVIF** 集成 允许您在 Home Assistant 中使用符合 [ONVIF](https://www.onvif.org/) Profile S 标准的设备。这需要已配置 [`ffmpeg` 集成](/home-assistant/integrations/ffmpeg/)。
 
-## Configuration
+## 配置
 
-To add the **ONVIF** device to your Home Assistant instance, use this My button:
+要将 ONVIF device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=onvif)
 
-ONVIF can be auto-discovered by Home Assistant. If an instance is found, it will be shown as **Discovered** and can be set up right away.
-
 <details>
-<summary>Manual configuration steps</summary>
+<summary>手动配置步骤</summary>
 
-- Browse to your Home Assistant instance.
-- Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-- In the lower-right corner, select [**Add integration**](https://my.home-assistant.io/redirect/config_flow_start/?domain=onvif).
-- From the list, select **ONVIF**.
-- Follow the instructions on screen to complete the setup.
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open **Add integration** in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=onvif) 按钮。
+
+- 搜索 **ONVIF** 并选择它。
+- 按照屏幕上的说明完成设置。
 
 </details>
 
 :::tip
-It is recommended that you create a user on your device specifically for Home Assistant. For all current functionality, it is enough to create a standard user.
-
+建议您在设备上专门为 Home Assistant 创建一个用户。对于当前的所有功能，创建一个标准用户即可。
 :::
-### Configuration notes
 
-大多数 ONVIF 设备支持多个音频/视频配置文件。每个配置文件提供不同的图像质量，或者对于 NVR，提供不同的连接摄像机。此集成将为所有兼容配置文件添加实体，视频编码设置为 H.264。通常，第一个配置文件具有最高质量，并且是默认使用的配置文件。但是，您可能想使用较低质量的图像。您可以通过 Home Assistant UI 禁用不需要的实体。
+### 配置说明
 
-## Options
+大多数 ONVIF 设备支持多个音频/视频配置文件（profile）。每个配置文件提供不同的图像质量，或者在 NVR 的情况下，对应单独连接的摄像头。此集成会为所有视频编码设置为 H.264 的兼容配置文件添加实体。通常，第一个配置文件具有最高质量，并且是默认使用的配置文件。不过，您可能希望使用较低质量的图像。您可以通过 Home Assistant 用户界面禁用不需要的实体。
 
-To define options for ONVIF, follow these steps:
+## 选项
 
-1. In Home Assistant, go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redirect/integrations/).
-2. If multiple instances of ONVIF are configured, choose the instance you want to configure.
-3. On the card, select the cogwheel `[mdi:cog-outline]`.
-   - If the card does not have a cogwheel, the integration does not support options for this device.
+要为 ONVIF 定义选项，请按照以下步骤操作：
 
-   ![Screenshot showing the cogwheel icon on an integration card in the Settings > Devices & services page](/home-assistant/images/screenshots/device-options.png)
+1. 在 Home Assistant 中，前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 如果配置了多个 ONVIF 实例，请选择要配置的实例。
+3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
+   - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-4. Edit the options, then select **Submit** to save the changes.
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
 
-| Option | Description |
+4. 编辑选项，然后选择 **提交** 以保存更改。
+
+| 选项 | 描述 |
 | -------| ----------- |
-| RTSP transport mechanism | RTSP transport protocols. The possible options are: `tcp`, `udp`, `udp_multicast`, `http`. |
-| Extra FFmpeg arguments | Extra options to pass to `ffmpeg`, e.g., image quality or video filter options. More details in [`ffmpeg` integration](/home-assistant/integrations/ffmpeg). |
-| Use wallclock as timestamps | ([Advanced Mode](/home-assistant/blog/2019/07/17/release-96/#advanced-mode) only) Rewrite the camera timestamps. This may help with playback or crashing issues from Wi-Fi cameras or cameras of certain brands (e.g., EZVIZ). |
-| Enable Webhooks | If the device supports notifications via a Webhook, the integration will attempt to set up a Webhook. Disable this option to force falling back to trying PullPoint if the device supports it. |
+| RTSP 传输机制 | RTSP 传输协议。可选选项有：`tcp`、`udp`、`udp_multicast`、`http`。 |
+| 额外 FFmpeg 参数 | 传递给 `ffmpeg` 的额外选项，例如图像质量或视频滤镜选项。更多详情请参阅 [`ffmpeg` 集成](/home-assistant/integrations/ffmpeg)。 |
+| 使用挂钟时间作为时间戳 | 重写摄像头的时间戳。这可能有助于解决 Wi-Fi 摄像头或某些品牌摄像头（例如 EZVIZ）的播放或崩溃问题。 |
+| 启用 Webhooks | 如果设备支持通过 Webhook 进行通知，集成将尝试设置 Webhook。禁用此选项可强制回退到尝试 PullPoint（如果设备支持）。 |
 
-#### Snapshots
+#### 快照
 
-某些相机无法生成具有较大流大小的可用快照。
+某些摄像头在较大的流尺寸下无法生成可用的快照。
 
-默认情况下，集成将仅启用第一个 H264 配置文件的相机实体。如果您无法获取工作快照：
+默认情况下，集成只会为第一个 H264 配置文件启用摄像头实体。如果您无法获得可用的快照：
 
-- 如果其他相机实体可用于其他配置文件，请尝试启用这些实体。
-- 将“额外 FFmpeg 参数”设置为“-pred 1 -ss 00:00:05 -frames:v 1”，以使快照在 5 秒后拍摄到流中。
+- 如果其他配置文件还有可用的摄像头实体，请尝试启用这些实体。
+- 将 `额外 FFmpeg 参数` 设置为 `-pred 1 -ss 00:00:05 -frames:v 1`，使快照在流开始 5 秒后拍摄。
 
-### Supported sensors
+### 支持的事件和传感器
 
-此集成使用 ONVIF pullpoint 订阅 API 将事件处理到传感器中，这些传感器将自动添加到 Home Assistant。  以下是当前支持的事件主题及其创建的实体的列表。
+此集成使用 ONVIF pullpoint 订阅 API 将事件处理为实体，并自动添加到 Home Assistant。下面列出了当前支持的事件主题及其创建的实体。
 
-为了帮助开发此集成，请为“homeassistant.components.onvif”启用“信息”级别日志记录，并在 GitHub 上针对显示“没有注册事件处理程序”的任何消息创建问题。
+为帮助开发此集成，请为 `homeassistant.components.onvif` 启用 `info` 级别日志记录，并在 GitHub 上为任何显示 _"No registered handler for event"_ 的消息创建 issue。
 
-| Topic(s) | Entity Type | Device Class | Description |
+| 主题 | 实体类型 | 设备类别 | 描述 |
 |----------|-------------|--------------|-------------|
-| Motion alarm | Binary sensor | Motion | Generic motion alarm. |
-| Field detection | Binary sensor | Motion | Polygonal field detection determines if each object in the scene is inside or outside the polygon. |
-| Cell motion detection | Binary sensor | Motion | Cell based motion detection determined by placing a grid over the video source and determining changes. |
-| Human shape detection | Binary sensor | Motion | Detection of human shapes by on-camera recognition algorithm. |
-| Motion region detector | Binary sensor | Motion | Detects any motion against the specified motion region. The rule is configured for an area defined by a polygon. |
-| Detected sound | Binary sensor | Sound | Device detected sound. |
-| Digital input | Binary sensor | None | A digital input was triggered on the device. Amcrest is known to use this as a doorbell button press on the AD410. |
-| Relay triggered | Binary sensor | None | Device relay output was triggered. |
-| Image too blurry | Binary sensor | Problem | Device reports blurry image. |
-| Image too dark | Binary sensor | Problem | Device reports dark image. |
-| Image too bright | Binary sensor | Problem | Device reports bright image. |
-| Global scene change | Binary sensor | Problem | Device reports a large portion of the video content changing.  The cause can be tamper actions like camera movement or coverage. |
-| Tamper detector | Binary sensor | Problem |  Detects any kind of tampering to the image sensor. |
-| Storage failure | Binary sensor | Problem | Storage failure on device. |
-| Recording job state | Binary sensor | None | Whether or not the device is actively recording. |
-| Processor usage | Sensor | Percent | Device processor usage. |
-| Last reboot | Sensor | Timestamp | When the device was last rebooted. |
-| Last reset | Sensor | Timestamp | When the device was last reset. |
-| Last Clock Synchronization | Sensor | Timestamp | When the device clock was last synchronized. |
-| Last Backup | Sensor | Timestamp | When the last backup of the device configuration has been retrieved. |
+| 移动报警 | 二进制传感器 | 移动 | 通用移动报警。 |
+| 区域检测 | 二进制传感器 | 移动 | 多边形区域检测，判断场景中的每个对象是在多边形内部还是外部。 |
+| 单元移动检测 | 二进制传感器 | 移动 | 基于单元的移动检测，通过在视频源上放置网格并检测变化来确定。 |
+| 人形检测 | 二进制传感器 | 移动 | 通过摄像头端识别算法检测人形。 |
+| 移动区域检测器 | 二进制传感器 | 移动 | 检测指定移动区域内的任何移动。该规则针对由多边形定义的区域进行配置。 |
+| 检测到声音 | 二进制传感器 | 声音 | 设备检测到声音。 |
+| 数字输入 | 二进制传感器 | 无 | 设备上的数字输入被触发。已知 Amcrest 在 AD410 上将其用作门铃按钮。 |
+| 继电器触发 | 二进制传感器 | 无 | 设备继电器输出被触发。 |
+| 图像过于模糊 | 二进制传感器 | 故障 | 设备报告图像模糊。 |
+| 图像过暗 | 二进制传感器 | 故障 | 设备报告图像过暗。 |
+| 图像过亮 | 二进制传感器 | 故障 | 设备报告图像过亮。 |
+| 全局场景变化 | 二进制传感器 | 故障 | 设备报告大部分视频内容发生变化。原因可能是摄像头移动或遮挡等破坏行为。 |
+| 破坏检测器 | 二进制传感器 | 故障 | 检测对图像传感器的任何破坏行为。 |
+| 存储故障 | 二进制传感器 | 故障 | 设备存储故障。 |
+| 录制任务状态 | 二进制传感器 | 无 | 设备是否正在主动录制。 |
+| 越线检测 | 事件 | 移动 | 有对象越过了已配置的线。目前支持 Ajax 摄像头。 |
+| 处理器使用率 | 传感器 | 百分比 | 设备处理器使用率。 |
+| 上次重启 | 传感器 | 时间戳 | 设备上次重启的时间。 |
+| 上次重置 | 传感器 | 时间戳 | 设备上次重置的时间。 |
+| 上次时钟同步 | 传感器 | 时间戳 | 设备时钟上次同步的时间。 |
+| 上次备份 | 传感器 | 时间戳 | 上次获取设备配置备份的时间。 |
 
-如果您在使用该传感器时遇到问题，请参阅[故障排除部分](/home-assistant/integrations/ffmpeg/#troubleshooting)。
+事件实体没有开或关状态。每当设备报告该事件时，实体会将其状态更新为上次触发的时间，并将其 `event_type` 属性设置为 `triggered`。要在自动化中使用事件实体，请将其选为目标，选择[**收到事件**触发器](/home-assistant/triggers/event.received/)，并选择 `triggered` 事件类型。
 
-### Action `onvif.ptz`
+如果您在使用此传感器时遇到问题，请参阅[故障排除部分](/home-assistant/integrations/ffmpeg/#troubleshooting)。
 
-如果您的 ONVIF 摄像机支持 <abbr title="pan,tilt, and Zoom">PTZ</abbr>，您将能够平移、倾斜或缩放摄像机。
+### 支持的开关
 
-| Data attribute | Description |
-| -----------------------| ----------- |
-| `entity_id` | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-| `tilt` | Tilt direction. Allowed values: `UP`, `DOWN`, `NONE` |
-| `pan` | Pan direction. Allowed values: `RIGHT`, `LEFT`, `NONE` |
-| `zoom` | Zoom. Allowed values: `ZOOM_IN`, `ZOOM_OUT`, `NONE` |
-| `distance` | Distance coefficient. Sets how much <abbr title="pan, tilt, and zoom">PTZ</abbr> should be executed in one request. Allowed values: floating point numbers, 0 to 1. Default : 0.1 |
-| `speed` | Speed coefficient. Sets how fast PTZ will be executed. Allowed values: floating point numbers, 0 to 1. Default : 0.5 |
-| `preset` | PTZ preset profile token. Sets the preset profile token which is executed with GotoPreset. |
-| `move_mode` | PTZ moving mode. Allowed values: `ContinuousMove`, `RelativeMove`, `AbsoluteMove`, `GotoPreset`, `Stop`. Default :`RelativeMove` |
-| `continuous_duration` | Set ContinuousMove delay in seconds before stopping the move. Allowed values: floating point numbers or integer. Default : 0.5 |
+此集成使用 ONVIF 辅助命令和成像服务，通过开关实体向摄像头发送某些设置和信息。下面列出了当前支持的开关。
 
-### Supported switches
-
-此集成使用 ONVIF 辅助命令和成像服务通过开关实体将某些设置和信息发送到摄像机。以下是当前支持的交换机的列表。
-
-| Name | Entity Name |  Description |
+| 名称 | 实体名称 | 描述 |
 |----------|-------------|-------------|
-| IR lamp  | `ir_lamp` |  Turn infrared lamp on and off via `IrCutFilter` ONVIF imaging setting. |
-| Autofocus  | `autofocus` |  Turn autofocus on and off via `AutoFocusMode` ONVIF imaging setting. |
-| Wiper  | `wiper` |  Turn on the lens wiper on and off via the `Wiper` ONVIF auxiliary command. |
+| 红外灯  | `ir_lamp` |  通过 `IrCutFilter` ONVIF 成像设置打开和关闭红外灯。 |
+| 自动对焦  | `autofocus` |  通过 `AutoFocusMode` ONVIF 成像设置打开和关闭自动对焦。 |
+| 雨刷  | `wiper` |  通过 `Wiper` ONVIF 辅助命令打开和关闭镜头雨刷。 |
 
-## Troubleshooting
+## 动作列表
 
-### 症状：错误消息：“未找到可用的摄像头”
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
-ONVIF 集成显示错误消息“未找到可用的摄像机”。
+## 故障排除
 
-#### Resolution
+### 症状：错误消息："No usable cameras were found"（未找到可用的摄像头）
 
-更新摄像机配置以输出至少一个 H.264 格式而不是 H.265 格式的视频流。执行此操作的一种选择是将辅助流设置为 H.264，同时将主要流保留为默认 H.265。
+ONVIF 集成显示错误消息 "No usable cameras were found"。
 
-#### Cause 
+#### 解决方法
 
-许多较新的摄像机，特别是那些受益于 H.265 改进的视频编码的高分辨率摄像机，默认支持 H.265 (HEVC)，而 ONVIF 集成则寻找 H.264 (AVC) 视频流来查找摄像机。
+更新摄像头配置，使其至少输出一个 H.264 格式（而非 H.265）的视频流。一种做法是将辅助流设置为 H.264，同时将主流保留为默认的 H.265。
+
+#### 原因
+
+许多较新的摄像头，尤其是那些分辨率较高、能从 H.265 改进的视频编码中受益的摄像头，默认支持 H.265 (HEVC)，而 ONVIF 集成在查找摄像头时寻找的是 H.264 (AVC) 视频流。
