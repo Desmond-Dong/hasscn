@@ -7,10 +7,6 @@ export const globalNav = [
     text: '汉化资源',
     items: [
       {
-        text: 'HACS 极速版',
-        link: '/hacscn',
-      },
-      {
         text: 'Home Assistant OS 应用',
         link: '/addoncn',
       },
@@ -21,10 +17,6 @@ export const globalNav = [
       {
         text: '热门集成推荐',
         link: '/integrations',
-      },
-      {
-        text: '其它汉化资源',
-        link: 'https://gitee.com/ha-china/Translated/',
       },
     ],
   },
