@@ -4,6 +4,7 @@ import type { LlmsTxtContext } from '@rspress/core';
 import { analyticsPlugin } from './scripts/analytics-plugin';
 import { globalNav } from './scripts/nav-config';
 import mdiIconPlugin from './scripts/remark-mdi-icon';
+import fenceLangPlugin from './scripts/remark-fence-lang';
 import { companionSidebar, homeAssistantSidebar } from './scripts/sidebar-config';
 
 const llmsExcludedRoutes = new Set([
@@ -51,20 +52,11 @@ export default defineConfig({
     'Home Assistant 中文网聚焦 Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。',
 
   markdown: {
-    remarkPlugins: [mdiIconPlugin],
-    shiki: {
-      // 上游文档使用的自定义/别名围栏语言（见 Shiki languages）
-      langAlias: {
-        signature: 'python',
-        hass: 'text',
-        promql: 'text',
-        conf: 'ini',
-        jinja2: 'jinja',
-        YAML: 'yaml',
-        JSON: 'json',
-        KQL: 'kusto',
-      },
-    },
+    // fenceLangPlugin 必须在 Shiki 之前执行：它把上游文档的自定义围栏语言
+    // （signature/hass/conf/…）改写成 Shiki 内置语言，无法识别的语言回退纯文本。
+    // 注意：Rspress 2.2（Shiki 4）的惰性加载阶段不应用 shiki.langAlias，
+    // 仅在 codeToHast 阶段生效，因此别名方案会报 “Language `xxx` not found”。
+    remarkPlugins: [fenceLangPlugin, mdiIconPlugin],
     link: {
       checkDeadLinks: false,
       checkAnchors: false,
