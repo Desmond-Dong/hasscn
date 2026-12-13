@@ -159,7 +159,7 @@ Environment Canada 服务非常稳定，并提供高质量的数据。在提交�
 
 虽然不常见，但 Environment Canada 服务曾出现过一些中断和不稳定的情况。如果您在日志中看到类似下面的错误消息，这极不可能是此集成的问题，而很可能是 Environment Canada 服务的问题。
 
-```txt
+```text
 2022-10-05 12:25:08.619 ERROR (MainThread) [homeassistant.components.environment_canada] Timeout fetching environment_canada weather data
 ```
 

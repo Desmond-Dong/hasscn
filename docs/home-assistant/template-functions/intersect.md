@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 intersect(
     value: list,
     other: list,

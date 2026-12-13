@@ -273,7 +273,7 @@ mqtt:
 
 一旦单元上线，您将获得所连接按钮的状态。
 
-```txt
+```text
 home/bathroom/status Connected
 ...
 home/bathroom/switch/button 1

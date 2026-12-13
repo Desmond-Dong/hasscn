@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 tuple(
     value: list,
 ) -> tuple

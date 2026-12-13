@@ -38,7 +38,7 @@ description: 关于如何在 Home Assistant 中设置灯的说明。 本页属�
 
 `light_profiles.csv` 必须包含表头。表头的格式为：
 
-```txt
+```text
 id,x,y,brightness,transition
 ```
 
@@ -56,7 +56,7 @@ id,x,y,brightness,transition
 
 ### `light_profiles.csv` 文件示例
 
-```txt
+```text
 id,x,y,brightness,transition
 relax,0.5119,0.4147,144,2
 concentrate,0.2921,0.2606,240,1

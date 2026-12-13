@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```signature
+```python
 floor_name(
     lookup_value: str,
 ) -> str | None

@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 range(
     stop: int,
 ) -> generator[int]

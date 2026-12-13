@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```signature
+```python
 attr(
     value: Any,
     name: str,

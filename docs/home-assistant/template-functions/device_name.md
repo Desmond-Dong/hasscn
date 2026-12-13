@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 device_name(
     device_id_or_entity_id: str,
 ) -> str | None

@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```signature
+```python
 flatten(
     value: list,
     levels: int | None = None,

@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 typeof(
     value: Any,
 ) -> str

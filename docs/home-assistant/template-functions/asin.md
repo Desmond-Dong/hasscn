@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 asin(
     value: Any,
     default: Any,

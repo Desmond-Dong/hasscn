@@ -15,7 +15,7 @@ description: Home Assistant 已将 Nest 加入其支持的产品列表。 本页
 
 如果你拥有 Nest 温控器，请在你的 `home-assistant.conf` 中添加以下几行：
 
-```conf
+```ini
 [thermostat]
 platform=nest
 username=YOUR_USERNAME

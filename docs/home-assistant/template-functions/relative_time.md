@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```signature
+```python
 relative_time(
     value: datetime,
 ) -> str

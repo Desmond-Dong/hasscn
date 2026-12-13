@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```signature
+```python
 iif(
     condition: Any,
     if_true: Any = True,

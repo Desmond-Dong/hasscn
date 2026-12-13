@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 replace(
     value: str,
     old: str,

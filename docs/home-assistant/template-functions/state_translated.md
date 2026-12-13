@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```signature
+```python
 state_translated(
     entity_id: str,
 ) -> str

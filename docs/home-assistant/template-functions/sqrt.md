@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```signature
+```python
 sqrt(
     value: Any,
     default: Any,

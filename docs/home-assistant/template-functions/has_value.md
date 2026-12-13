@@ -108,7 +108,7 @@ round(
 
 </details>
 
-```signature
+```python
 has_value(
     entity_id: str,
 ) -> bool

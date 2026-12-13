@@ -1061,7 +1061,7 @@ MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整
 <details>
 <summary>Supported abbreviations</summary>
 
-```txt
+```text
     'act_t':               'action_topic',
     'act_tpl':             'action_template',
     'atype':               'automation_type',
@@ -1335,7 +1335,7 @@ MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整
 <details>
 <summary>设备注册表配置支持的缩写</summary>
 
-```txt
+```text
     'cu':                  'configuration_url',
     'cns':                 'connections',
     'ids':                 'identifiers',
@@ -1355,7 +1355,7 @@ MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整
 <details>
 <summary>来源信息支持的缩写</summary>
 
-```txt
+```text
     'name':                'name',
     'sw':                  'sw_version',
     'url':                 'support_url',

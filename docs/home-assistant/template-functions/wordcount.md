@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```signature
+```python
 wordcount(
     value: str,
 ) -> int

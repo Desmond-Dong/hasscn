@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 urlencode(
     value: dict,
 ) -> str

@@ -90,7 +90,7 @@ round(
 
 </details>
 
-```signature
+```python
 rejectattr(
     value: list,
     attribute: str,

@@ -213,7 +213,7 @@ homeassistant:
 
 当在身份验证提供程序的配置中设置了 `meta: true` 时，你的命令可以向标准输出写入一些变量，以便为在 Home Assistant 中创建的用户帐户填充额外数据。这些变量必须以以下形式打印：
 
-```txt
+```text
 name = John Doe
 group = system-users
 local_only = true

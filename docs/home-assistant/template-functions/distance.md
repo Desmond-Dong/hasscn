@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 distance(
     *args: str | State | float,
 ) -> float | None

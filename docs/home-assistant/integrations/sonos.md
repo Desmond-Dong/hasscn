@@ -482,7 +482,7 @@ sonos:
 
 设置集成时，您会看到以下错误：
 
-```txt
+```text
 requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: http://192.168.1.1:1400/DeviceProperties/Control
 ```
 

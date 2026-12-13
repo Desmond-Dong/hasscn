@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 value | timestamp_utc(
     default: Any,
 ) -> str | Any

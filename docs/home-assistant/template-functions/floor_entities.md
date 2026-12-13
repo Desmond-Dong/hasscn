@@ -119,7 +119,7 @@ round(
 
 </details>
 
-```signature
+```python
 floor_entities(
     floor_id_or_name: str,
 ) -> list[str]

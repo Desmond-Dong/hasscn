@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 forceescape(
     value: str,
 ) -> str

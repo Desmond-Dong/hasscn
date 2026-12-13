@@ -110,7 +110,7 @@ round(
 
 </details>
 
-```signature
+```python
 integration_entities(
     entry_name: str,
 ) -> list[str]

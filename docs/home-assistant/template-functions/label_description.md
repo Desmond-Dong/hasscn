@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```signature
+```python
 label_description(
     lookup_value: str,
 ) -> str | None

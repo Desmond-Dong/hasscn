@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 wordwrap(
     value: str,
     width: int = 79,

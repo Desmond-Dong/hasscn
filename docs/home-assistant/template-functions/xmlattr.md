@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 xmlattr(
     value: dict,
     autospace: bool = True,

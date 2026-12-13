@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```signature
+```python
 random(
     values: list,
 ) -> Any

@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```signature
+```python
 center(
     value: str,
     width: int = 80,

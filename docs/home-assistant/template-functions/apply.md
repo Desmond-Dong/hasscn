@@ -103,7 +103,7 @@ round(
 
 </details>
 
-```signature
+```python
 apply(
     value: Any,
     fn: Callable,

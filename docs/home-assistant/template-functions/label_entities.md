@@ -115,7 +115,7 @@ round(
 
 </details>
 
-```signature
+```python
 label_entities(
     label_id_or_name: str,
 ) -> list[str]

@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```signature
+```python
 combine(
     *args: dict,
     recursive: bool = False,

@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 area_name(
     lookup_value: str,
 ) -> str | None

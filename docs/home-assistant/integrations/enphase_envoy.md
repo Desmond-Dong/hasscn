@@ -907,7 +907,7 @@ data: {}
 
 这些问题可能导致如下日志条目：
 
-```txt
+```text
 Entity sensor.envoy_123456789012_energy_consumption_today from integration enphase_envoy has state class total_increasing, but its state is not strictly increasing. Triggered by state 12.345 (12.543) with last_updated set to 2025-09-05T18:00:23.432536+00:00. Please create a bug report at ...
 ```
 
@@ -1009,7 +1009,7 @@ Entity sensor.envoy_123456789012_energy_consumption_today from integration enpha
 
 日志中会显示类似下面的条目，涉及 energy consumption today 或 energy production today。有关此问题的描述，请参见[能量数据不正确](#energy-incorrect)主题。
 
-```txt
+```text
 Entity sensor.envoy_123456789012_energy_consumption_today from integration enphase_envoy has state class total_increasing, but its state is not strictly increasing. Triggered by state 12.345 (12.543) with last_updated set to 2025-09-05T18:00:23.432536+00:00. Please create a bug report at ...
 ```
 
@@ -1028,21 +1028,21 @@ Entity sensor.envoy_123456789012_energy_consumption_today from integration enpha
 
 调试日志将显示与 Envoy / IQ Gateway 的所有通信。以下面示例开头的行是集成的日志条目：
 
-```txt
+```text
 2024-03-07 11:20:11.897 DEBUG (MainThread) [homeassistant.components.enphase_envoy
 2024-03-07 11:20:11.898 DEBUG (MainThread) [pyenphase
 ```
 
 下面是日志文件中一个典型的数据请求/回复序列。这些行将包含从 <abbr title="IQ Gateway">Envoy</abbr> 接收到的数据详情。
 
-```txt
+```text
 ... [pyenphase.envoy] Requesting https://192.168.1.2/ivp/meters with timeout ...
 ... [pyenphase.envoy] Request reply from https://192.168.1.2/ivp/meters status 200:...
 ```
 
 收集周期的结束标记为：
 
-```txt
+```text
 ... [homeassistant.components.enphase_envoy.coordinator] Finished fetching Envoy 123456 data in 1.234 seconds (success: True)
 ```
 
@@ -1052,7 +1052,7 @@ diagnostics 数据文件是一个 JSON 文件，包含一个 `data` 部分，其
 
 下面是这 6 个子部分，每个均已折叠。
 
-```JSON
+```json
   "data": {
     "config_entry": { ...
     },

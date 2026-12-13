@@ -91,7 +91,7 @@ round(
 
 </details>
 
-```signature
+```python
 eq(
     value: Any,
     other: Any,

@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```signature
+```python
 average(
     *args: list | float,
     default: Any,

@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```signature
+```python
 slice(
     value: list,
     slices: int,

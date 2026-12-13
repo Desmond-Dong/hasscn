@@ -100,7 +100,7 @@ round(
 
 </details>
 
-```signature
+```python
 is_state(
     entity_id: str,
     state: str | list[str],

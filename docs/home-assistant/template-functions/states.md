@@ -98,7 +98,7 @@ round(
 
 </details>
 
-```signature
+```python
 states(
     entity_id: str,
     rounded: bool = False,

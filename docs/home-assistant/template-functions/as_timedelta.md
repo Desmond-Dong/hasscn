@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```signature
+```python
 as_timedelta(
     value: str,
 ) -> timedelta | None

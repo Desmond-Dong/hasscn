@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```signature
+```python
 sameas(
     value: Any,
     other: Any,

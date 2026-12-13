@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 escape(
     value: str,
 ) -> str

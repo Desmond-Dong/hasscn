@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```signature
+```python
 mapping(
     value: Any,
 ) -> bool

@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 floors() -> list[str]
 ```
 

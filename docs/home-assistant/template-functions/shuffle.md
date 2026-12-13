@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```signature
+```python
 shuffle(
     *args: list | Any,
     seed: Any = None,

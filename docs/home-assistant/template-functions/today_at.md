@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 today_at(time_str: str = "00:00") -> datetime
 ```
 

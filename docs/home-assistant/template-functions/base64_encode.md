@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```signature
+```python
 value | base64_encode() -> str
 ```
 

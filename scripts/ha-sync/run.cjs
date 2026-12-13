@@ -10,7 +10,7 @@ const {
   buildIntegrationFm, buildPageFm, buildPageCtx,
 } = require('./context.cjs');
 const { renderLiquid } = require('./liquid.cjs');
-const { collapseGloss, spaceCjkLatin } = require('./text-normalize.cjs');
+const { collapseGloss, spaceCjkLatin, normalizeFenceLang } = require('./text-normalize.cjs');
 const { applyRenames, prefixRootRelative } = require('./link-rules.cjs');
 
 const APPLY = process.argv.includes('--apply');
@@ -76,6 +76,8 @@ function patchRendered(body, flags) {
   out = applyRenames(out);
   // 上游以站点根开头的相对资源/页面链接补 /home-assistant 前缀
   out = prefixRootRelative(out, TGT, path.join(__dirname, '..', '..', 'docs', 'public', 'home-assistant'));
+  // 非 Shiki 语言围栏归一，避免构建期 ShikiError
+  out = normalizeFenceLang(out);
   // 上游偶发未闭合围栏（如 omnilogic 文末 debug 配置），补齐收尾
   if (((out.match(/^\s*```/gm) || []).length) % 2 === 1) out = `${out.replace(/\s+$/, '')}\n\`\`\``;
   return out;

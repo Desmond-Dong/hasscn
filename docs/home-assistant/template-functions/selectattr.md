@@ -90,7 +90,7 @@ round(
 
 </details>
 
-```signature
+```python
 selectattr(
     value: list,
     attribute: str,

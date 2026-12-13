@@ -102,7 +102,7 @@ round(
 
 </details>
 
-```signature
+```python
 merge_response(
     value: dict,
 ) -> list

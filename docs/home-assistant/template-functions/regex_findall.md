@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 regex_findall(
     value: str,
     find: str = "",

@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 issues() -> dict[tuple[str, str], dict[str, Any]]
 ```
 

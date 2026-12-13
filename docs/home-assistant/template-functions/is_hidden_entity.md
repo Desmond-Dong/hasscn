@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```signature
+```python
 is_hidden_entity(
     entity_id: str,
 ) -> bool

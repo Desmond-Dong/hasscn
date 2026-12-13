@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 unique(
     value: list,
     case_sensitive: bool = False,

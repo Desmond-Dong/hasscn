@@ -63,7 +63,7 @@ Home Assistant 是开源软件，基于 [Apache 2.0](https://www.apache.org/lice
 
 `git` 中的首次提交由 [Paulus Schoutsen](https://github.com/balloob) 于 2013 年 9 月 17 日完成。
 
-```txt
+```text
 commit d55e4d53cccc9123d03f45c53441e7cbfc58e515
 Author: Paulus Schoutsen <Paulus@PaulusSchoutsen.nl>
 

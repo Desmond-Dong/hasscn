@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 map(
     value: list,
     *args: str,

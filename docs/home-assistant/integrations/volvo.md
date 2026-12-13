@@ -283,7 +283,7 @@ actions:
 
 Volvo API 仅提供预计充电时间（以分钟为单位）。要计算完成时间，您可以使用下面的模板创建一个**模板传感器**辅助元素。
 
-```jinja2
+```jinja
 {% set charging_time =
   states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
 {% if charging_time > 0 -%}

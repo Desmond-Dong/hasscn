@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```signature
+```python
 sort(
     value: list,
     reverse: bool = False,

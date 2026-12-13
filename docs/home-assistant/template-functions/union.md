@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 union(
     value: list,
     other: list,

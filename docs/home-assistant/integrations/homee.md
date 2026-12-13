@@ -104,7 +104,7 @@ Homeegram 是 homee 中的 自动化。该集成将它们实现为 switches，�
 
 如果您不想在 Home Assistant 中重新创建自动化，可以将现有的 Homeegram 用作触发器。
 
-```YAML
+```yaml
 triggers:
   - trigger: state
     entity_id:

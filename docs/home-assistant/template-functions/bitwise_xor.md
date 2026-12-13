@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```signature
+```python
 bitwise_xor(
     first_value: Any,
     second_value: Any,

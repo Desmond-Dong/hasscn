@@ -5,6 +5,27 @@ function collapseGloss(text) {
   return String(text).replace(/([\u4e00-\u9fff]{1,8})（\1）/g, '$1');
 }
 
+// 围栏语言归一：上游自定义/非 Shiki 语言映射到构建期可用的高亮语言
+const FENCE_LANG = {
+  signature: 'python',
+  hass: 'text',
+  log: 'text',
+  promql: 'text',
+  conf: 'ini',
+  jinja2: 'jinja',
+  txt: 'text',
+  kql: 'kql',
+  yaml: 'yaml',
+  json: 'json',
+};
+
+function normalizeFenceLang(text) {
+  return String(text).replace(/^(\s*)```([A-Za-z0-9_+.-]+)/gm, (m, indent, lang) => {
+    const mapped = FENCE_LANG[lang.toLowerCase()];
+    return mapped ? `${indent}\`\`\`${mapped}` : m;
+  });
+}
+
 function spaceCjkLatin(text) {
   const keep = [];
   const codes = [];
@@ -35,4 +56,4 @@ function spaceCjkLatin(text) {
   return out;
 }
 
-module.exports = { collapseGloss, spaceCjkLatin };
+module.exports = { collapseGloss, spaceCjkLatin, normalizeFenceLang };

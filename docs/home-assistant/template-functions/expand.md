@@ -113,7 +113,7 @@ round(
 
 </details>
 
-```signature
+```python
 expand(
     *args: str | State | list,
 ) -> list[State]

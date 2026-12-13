@@ -582,7 +582,7 @@ ha core update --version x.y.z
 
 你可以输入 `ha help` 来更好地了解 CLI 的功能：
 
-```txt
+```text
 The Home Assistant CLI is a small and simple command line utility that allows
 you to control and configure different aspects of Home Assistant
 

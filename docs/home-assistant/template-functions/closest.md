@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 closest(
     *args: str | State | list,
 ) -> State | None

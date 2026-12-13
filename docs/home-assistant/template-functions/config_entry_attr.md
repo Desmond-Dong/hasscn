@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```signature
+```python
 config_entry_attr(
     config_entry_id: str,
     attr_name: str,

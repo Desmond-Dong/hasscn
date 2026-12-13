@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```signature
+```python
 max(
     *args: list | float,
     case_sensitive: bool = False,

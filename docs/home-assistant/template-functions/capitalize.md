@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 capitalize(
     value: str,
 ) -> str

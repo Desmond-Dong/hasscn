@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 reject(
     value: list,
     *args: str,

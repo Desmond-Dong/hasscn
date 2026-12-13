@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```signature
+```python
 batch(
     value: list,
     linecount: int,

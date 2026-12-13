@@ -9,7 +9,7 @@ TL; DR：我们刚刚发布了 0.40.2 版本，其中包含一个与依赖安装
 
 最近几天，一些用户报告他们的 Home Assistant 安装无法启动，http 组件出现错误：
 
-```txt
+```text
 ImportError: No module named 'aiohttp.file_sender'
 ```
 

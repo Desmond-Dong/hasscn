@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```signature
+```python
 callable(
     value: Any,
 ) -> bool

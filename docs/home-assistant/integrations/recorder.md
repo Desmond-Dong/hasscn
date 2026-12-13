@@ -322,7 +322,7 @@ sudo nano /etc/systemd/system/home-assistant@homeassistant.service
 
 并为数据库添加操作，例如 PostgreSQL：
 
-```txt
+```text
 [Unit]
 Description=Home Assistant
 After=network.target postgresql.service

@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```signature
+```python
 cos(
     value: Any,
     default: Any,

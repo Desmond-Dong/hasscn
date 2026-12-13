@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```signature
+```python
 reverse(
     value: list | str,
 ) -> list | str

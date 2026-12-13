@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```signature
+```python
 urlize(
     value: str,
     trim_url_limit: int | None = None,

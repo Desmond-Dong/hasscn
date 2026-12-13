@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 value | to_json(
     ensure_ascii: bool = False,
     pretty_print: bool = False,

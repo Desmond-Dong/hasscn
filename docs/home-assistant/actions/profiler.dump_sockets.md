@@ -52,7 +52,7 @@ action: |
 
 套接字会被记录下来，类似于此示例：
 
-```txt
+```text
 [homeassistant.components.profiler] Sockets used by Home Assistant:
 <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
 <socket.socket fd=97, family=2, type=1, proto=6, laddr=('192.168.1.10', 80), raddr=('192.168.1.14', 59086)>

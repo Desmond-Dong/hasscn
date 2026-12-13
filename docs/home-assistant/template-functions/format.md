@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```signature
+```python
 format(
     value: str,
     *args: Any,

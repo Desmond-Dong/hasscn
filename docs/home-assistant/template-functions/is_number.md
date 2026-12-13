@@ -105,7 +105,7 @@ round(
 
 </details>
 
-```signature
+```python
 is_number(
     value: Any,
 ) -> bool

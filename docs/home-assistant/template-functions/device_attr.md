@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```signature
+```python
 device_attr(
     device_or_entity_id: str,
     attr_name: str,

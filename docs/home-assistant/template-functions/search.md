@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```signature
+```python
 search(
     value: str,
     find: str = "",

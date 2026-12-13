@@ -79,7 +79,7 @@ logger:
 
 编辑 `/mnt/user/appdata/letsencrypt/fail2ban/jail.local` 并将以下内容追加到文件末尾：
 
-```txt
+```text
 [hass-iptables]
 enabled = true
 filter = hass
@@ -92,7 +92,7 @@ maxretry = 5
 
 现在我们需要为 `fail2ban` 创建一个过滤器，以便它能够正确解析日志。这是通过 `failregex` 完成的。在 `/mnt/user/appdata/letsencrypt/fail2ban` 的 `filter.d` 目录中创建一个名为 `hass.local` 的文件，并添加以下内容：
 
-```txt
+```text
 [INCLUDES]
 before = common.conf
 
@@ -109,7 +109,7 @@ datepattern = ^%%Y-%%m-%%d %%H:%%M:%%S
 
 首先，我们需要确保 fail2ban 日志可以传递给 Home Assistant，并且 Home Assistant 日志可以传递给 fail2ban。启动 Let's Encrypt Docker 时，您需要添加以下参数（根据您的设置调整路径）：
 
-```txt
+```text
 /mnt/user/appdata/home-assistant:/hass
 ```
 
@@ -117,7 +117,7 @@ datepattern = ^%%Y-%%m-%%d %%H:%%M:%%S
 
 现在对 Home Assistant Docker 执行相同的操作，但这次我们将把 `fail2ban` 日志目录映射到 Home Assistant，以便 fail2ban 传感器可以读取该日志：
 
-```txt
+```text
 /mnt/user/appdata/letsencrypt/log/fail2ban:/fail2ban
 ```
 
@@ -185,7 +185,7 @@ sensor:
 - 在 `[hass-iptables]` 条目中添加 `logencoding = utf-8`
 - 确保您添加到 `filter.d/hass.local` 的 `failregex` 与 `home-assistant.log` 中的输出相匹配
 - 尝试通过添加以下条目来更改 `filter.d/hass/local` 中的 datepattern（根据您的需要调整 datepattern）。[来源](https://github.com/fail2ban/fail2ban/issues/174)
-    ```txt
+    ```text
     [Init]
     datepattern = ^%%Y-%%m-%%d %%H:%%M:%%S
     ```

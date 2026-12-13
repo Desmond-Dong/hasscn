@@ -83,7 +83,7 @@ Home Assistant 提供了多种认证方式。请参阅 [Auth providers](/home-as
 
 在新的认证系统下，当提供了[旧版 API 密码](/home-assistant/docs/authentication/providers/#legacy-api-password)但未在 Home Assistant 中配置时，你会看到以下警告被记录：
 
-```txt
+```text
 WARNING (MainThread) [homeassistant.components.http.auth] You need to use a bearer token to access /blah/blah from 192.0.2.4
 ```
 
@@ -93,7 +93,7 @@ WARNING (MainThread) [homeassistant.components.http.auth] You need to use a bear
 
 如果你看到以下内容，这是给集成开发者的消息，告诉他们需要更新其向 Home Assistant 认证的方式。作为最终用户，你无需执行任何操作：
 
-```txt
+```text
 INFO (MainThread) [homeassistant.components.http.auth] You need to use a bearer token to access /blah/blah from 192.0.2.4
 ```
 

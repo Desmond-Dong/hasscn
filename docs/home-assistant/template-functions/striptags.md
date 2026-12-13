@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```signature
+```python
 striptags(
     value: str,
 ) -> str
