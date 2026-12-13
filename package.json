@@ -12,8 +12,8 @@
     "preview": "rspress preview"
   },
   "dependencies": {
-    "@rspress/core": "^2.1.2",
-    "@rspress/plugin-algolia": "^2.1.2",
+    "@rspress/core": "^2.2.0",
+    "@rspress/plugin-algolia": "^2.2.0",
     "vfile": "^6.0.3",
     "vfile-message": "^4.0.3"
   },
