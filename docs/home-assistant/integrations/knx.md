@@ -10,9 +10,9 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @Julius2342
-  - @farmio
-  - @marvin-w
+  - '@Julius2342'
+  - '@farmio'
+  - '@marvin-w'
 ha_platforms:
   - binary_sensor
   - button

@@ -10,8 +10,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @oncleben31
-  - @Quentame
+  - '@oncleben31'
+  - '@Quentame'
 ha_platforms:
   - diagnostics
   - sensor

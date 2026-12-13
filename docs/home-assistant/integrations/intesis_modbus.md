@@ -6,7 +6,7 @@ ha_categories:
   - climate.heat_pumps_air_conditioning
 ha_iot_class: Local Polling
 ha_codeowners:
-  - @TimoPtr
+  - '@TimoPtr'
 ha_config_flow: true
 ha_integration_type: device
 ha_platforms:

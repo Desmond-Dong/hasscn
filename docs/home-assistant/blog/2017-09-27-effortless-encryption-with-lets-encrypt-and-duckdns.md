@@ -1,5 +1,5 @@
 ---
-title: '使用 Let''s Encrypt 和 DuckDNS 轻松实现加密'
+title: 使用 Let's Encrypt 和 DuckDNS 轻松实现加密
 description: 在不到 5 分钟内为 Home Assistant 启用加密。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 search: false
 ---

@@ -3,7 +3,7 @@ title: Google Drive
 ha_release: 2025.2
 ha_domain: google_drive
 api: Google Drive API
-api_link: 'https://console.cloud.google.com/apis/library/drive.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/drive.googleapis.com
 related:
   - docs: /common-tasks/general/backups/
   - title: 在 Home Assistant 中创建备份
@@ -19,7 +19,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @tronikos
+  - '@tronikos'
 ha_platforms:
   - diagnostics
   - sensor

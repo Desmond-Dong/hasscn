@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @ol-iver
-  - @starkillerOG
+  - '@ol-iver'
+  - '@starkillerOG'
 ha_platforms:
   - diagnostics
   - media_player

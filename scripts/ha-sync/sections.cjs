@@ -78,30 +78,36 @@ function parseFm(text) {
   return { attrs, body };
 }
 
+// 序列化 YAML 标量：按需使用单引号，避免 @ & * 等保留字符、冒号/井号、
+// 引号或换行导致 gray-matter 解析失败（例如 ha_codeowners 的 `- @user`）。
+function yamlScalar(value) {
+  const s = String(value).replace(/[\r\n\t]+/g, ' ');
+  const quote = () => `'${s.replace(/'/g, "''")}'`;
+  if (s === '' || /^\s|\s$/.test(s)) return quote();
+  // 首字符为 YAML 指示符或保留字符
+  if (/^[-?:,[\]{}#&*!|>'"%@`]/.test(s)) return quote();
+  // 含 ": "、" #" 或控制字符
+  if (/:(?:\s|$)/.test(s) || /\s#/.test(s) || /[\u0000-\u001f]/.test(s)) return quote();
+  return s;
+}
+
 // 序列化 frontmatter（保持目标站既有键序约定）
 function stringifyFm(attrs) {
   const lines = ['---'];
   for (const [k, v] of Object.entries(attrs)) {
     if (Array.isArray(v)) {
       if (!v.length) continue;
-      const isNested = v.some((x) => /^[\w-]+:\s/.test(x));
-      if (isNested) {
-        lines.push(`${k}:`);
-        for (const item of v) {
-          if (/^[\w-]+:\s/.test(item)) lines.push(`  - ${item}`);
-          else lines.push(`    ${item}`);
-        }
-      } else {
-        lines.push(`${k}:`);
-        for (const item of v) lines.push(`  - ${item}`);
+      lines.push(`${k}:`);
+      for (const item of v) {
+        const nested = String(item).match(/^([\w-]+):\s*(.*)$/);
+        if (nested) lines.push(`  - ${nested[1]}: ${yamlScalar(nested[2])}`);
+        else lines.push(`  - ${yamlScalar(item)}`);
       }
     } else if (typeof v === 'boolean') {
       // 布尔值按 YAML 原生输出（如 search: false），不能加引号
       lines.push(`${k}: ${v}`);
     } else {
-      const needQuote = /[:'{}\[\]]/.test(v) || !v;
-      const safe = String(v).replace(/'/g, "''");
-      lines.push(needQuote ? `${k}: '${safe}'` : `${k}: ${v}`);
+      lines.push(`${k}: ${yamlScalar(v)}`);
     }
   }
   lines.push('---');

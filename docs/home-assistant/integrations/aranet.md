@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @aschmitz
-  - @thecode
-  - @anrijs
+  - '@aschmitz'
+  - '@thecode'
+  - '@anrijs'
 ha_platforms:
   - sensor
 description: 将 Aranet 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

@@ -10,7 +10,7 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @TN-1
+  - '@TN-1'
 ha_platforms:
   - binary_sensor
   - camera

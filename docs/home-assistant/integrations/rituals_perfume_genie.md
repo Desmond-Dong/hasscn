@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @milanmeu
-  - @frenck
-  - @quebulm
+  - '@milanmeu'
+  - '@frenck'
+  - '@quebulm'
 ha_platforms:
   - binary_sensor
   - diagnostics

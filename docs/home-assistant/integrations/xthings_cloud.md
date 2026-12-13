@@ -10,7 +10,7 @@ ha_iot_class: Cloud Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @XthingsJacobs
+  - '@XthingsJacobs'
 ha_platforms:
   - camera
   - light

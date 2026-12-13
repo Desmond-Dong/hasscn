@@ -3,7 +3,7 @@ title: SilverCrest 红外
 ha_release: 2026.11
 ha_iot_class: Assumed State
 ha_codeowners:
-  - @tr4nt0r
+  - '@tr4nt0r'
 ha_domain: silvercrest_infrared
 ha_integration_type: device
 ha_categories:

@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @Invader444
+  - '@Invader444'
 ha_platforms:
   - diagnostics
   - sensor

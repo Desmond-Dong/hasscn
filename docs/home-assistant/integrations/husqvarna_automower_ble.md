@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @alistair23
+  - '@alistair23'
 ha_platforms:
   - lawn_mower
   - sensor

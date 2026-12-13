@@ -6,7 +6,7 @@ available_as:
   - test
 aliases:
   - greaterthan
-  - ">"
+  - '">"'
 category: comparison
 return_type: boolean
 limited: true

@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @MatthewFlamm
-  - @kamiyo
+  - '@MatthewFlamm'
+  - '@kamiyo'
 ha_platforms:
   - diagnostics
   - sensor

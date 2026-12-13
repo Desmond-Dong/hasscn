@@ -10,8 +10,8 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @garbled1
-  - @epenet
+  - '@garbled1'
+  - '@epenet'
 ha_platforms:
   - binary_sensor
   - diagnostics

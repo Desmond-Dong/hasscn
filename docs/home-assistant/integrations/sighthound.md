@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @robmarkcole
+  - '@robmarkcole'
 ha_platforms:
   - image_processing
 description: 使用 Sighthound Cloud 检测人员。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

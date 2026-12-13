@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @sarahseidman
+  - '@sarahseidman'
 ha_platforms:
   - binary_sensor
   - sensor

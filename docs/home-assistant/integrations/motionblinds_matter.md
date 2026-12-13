@@ -5,7 +5,7 @@ ha_categories:
 ha_domain: motionblinds_matter
 ha_release: 2025.4
 ha_codeowners:
-  - '@home-assistant/matter'
+  - '''@home-assistant/matter'''
 ha_config_flow: true
 ha_platforms:
   - cover

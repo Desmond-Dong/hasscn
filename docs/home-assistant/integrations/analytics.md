@@ -7,7 +7,7 @@ ha_iot_class: Cloud Push
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: 共享系统分析和诊断数据 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

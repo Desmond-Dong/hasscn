@@ -9,7 +9,7 @@ ha_iot_class: Cloud Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Lash-L
+  - '@Lash-L'
 ha_platforms:
   - binary_sensor
   - button

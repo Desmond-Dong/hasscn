@@ -8,10 +8,10 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - diagnostics
-description: **OpenThread Border Router** 集成 集成允许从 Python 以及通过 WebSocket 调用 OpenThread 边界路由器的 REST API。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+description: '**OpenThread Border Router** 集成 集成允许从 Python 以及通过 WebSocket 调用 OpenThread 边界路由器的 REST API。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 search: false
 ---
 

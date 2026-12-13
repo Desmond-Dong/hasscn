@@ -9,7 +9,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @synesthesiam
+  - '@synesthesiam'
 ha_platforms:
   - assist_satellite
   - binary_sensor

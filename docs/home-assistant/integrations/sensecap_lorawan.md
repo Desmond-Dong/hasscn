@@ -7,7 +7,7 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @balloob
+  - '@balloob'
 ha_domain: sensecap_lorawan
 ha_platforms:
   - sensor

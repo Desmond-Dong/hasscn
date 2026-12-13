@@ -7,9 +7,9 @@ related:
   - docs: /docs/templating/patterns/
   - title: 常见模板模式
   - docs: /template-functions/selectattr/
-  - title: "`selectattr` 过滤器"
+  - title: '"`selectattr` 过滤器"'
   - docs: /template-functions/average/
-  - title: "`average` 过滤器"
+  - title: '"`average` 过滤器"'
   - docs: /integrations/template/
   - title: Template 集成
 search: false

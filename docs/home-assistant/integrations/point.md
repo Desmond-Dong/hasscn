@@ -12,7 +12,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @fredrike
+  - '@fredrike'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

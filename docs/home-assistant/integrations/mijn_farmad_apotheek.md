@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @DaanVervacke
+  - '@DaanVervacke'
 ha_platforms:
   - diagnostics
 description: 在 Home Assistant 中搜索并订购您的 Farmad 连接药店的药品。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

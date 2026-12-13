@@ -10,8 +10,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @adamkrol93
-  - @EnjoyingM
+  - '@adamkrol93'
+  - '@EnjoyingM'
 ha_platforms:
   - sensor
 description: 有关如何在 Home Assistant 中集成 Wolf Smart-Set 云的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

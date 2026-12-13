@@ -10,7 +10,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @MoonDevLT
+  - '@MoonDevLT'
 ha_platforms:
   - binary_sensor
   - diagnostics

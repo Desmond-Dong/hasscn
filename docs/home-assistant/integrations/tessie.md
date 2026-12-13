@@ -10,8 +10,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Bre77
-  - @stx
+  - '@Bre77'
+  - '@stx'
 ha_platforms:
   - binary_sensor
   - button

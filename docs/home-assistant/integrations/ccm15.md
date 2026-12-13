@@ -9,7 +9,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @ocalvo
+  - '@ocalvo'
 ha_platforms:
   - climate
   - diagnostics

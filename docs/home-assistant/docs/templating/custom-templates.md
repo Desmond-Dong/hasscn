@@ -3,7 +3,7 @@ title: 自定义模板与宏
 description: 通过 custom_templates 文件夹和宏，在整个配置中共享模板。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /template-functions/as_function/
-  - title: "`as_function` 过滤器"
+  - title: '"`as_function` 过滤器"'
   - docs: /docs/templating/loops-and-conditions/
   - title: 循环与条件
   - url: https://jinja.palletsprojects.com/en/stable/templates/#macros

@@ -10,7 +10,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @mikeodr
+  - '@mikeodr'
 ha_platforms:
   - binary_sensor
   - button

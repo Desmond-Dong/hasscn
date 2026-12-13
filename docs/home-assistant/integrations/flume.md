@@ -11,9 +11,9 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @ChrisMandich
-  - @bdraco
-  - @jeeftor
+  - '@ChrisMandich'
+  - '@bdraco'
+  - '@jeeftor'
 ha_platforms:
   - binary_sensor
   - sensor

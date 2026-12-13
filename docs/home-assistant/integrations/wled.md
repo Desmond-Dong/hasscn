@@ -10,8 +10,8 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @frenck
-  - @mik-laj
+  - '@frenck'
+  - '@mik-laj'
 ha_platforms:
   - button
   - diagnostics

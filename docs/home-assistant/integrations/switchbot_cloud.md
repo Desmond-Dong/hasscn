@@ -10,10 +10,10 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @SeraphicRav
-  - @laurence-presland
-  - @Gigatrappeur
-  - @XiaoLing-git
+  - '@SeraphicRav'
+  - '@laurence-presland'
+  - '@Gigatrappeur'
+  - '@XiaoLing-git'
 ha_platforms:
   - binary_sensor
   - button

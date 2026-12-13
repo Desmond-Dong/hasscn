@@ -9,8 +9,8 @@ ha_iot_class: Local Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @kvanzuijlen
-  - @mhuiskes
+  - '@kvanzuijlen'
+  - '@mhuiskes'
 ha_platforms:
   - diagnostics
   - sensor

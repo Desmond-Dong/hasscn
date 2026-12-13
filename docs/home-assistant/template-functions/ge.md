@@ -5,7 +5,7 @@ description: 测试一个值是否大于或等于另一个值。也称为 >=。 
 available_as:
   - test
 aliases:
-  - ">="
+  - '">="'
 category: comparison
 return_type: boolean
 limited: true

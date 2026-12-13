@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @gjohansson-ST
+  - '@gjohansson-ST'
 ha_platforms:
   - diagnostics
   - sensor

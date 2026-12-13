@@ -3,7 +3,7 @@ title: Google Assistant SDK
 ha_release: 2023.1
 ha_domain: google_assistant_sdk
 api: Google Assistant API
-api_link: 'https://console.cloud.google.com/apis/library/embeddedassistant.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/embeddedassistant.googleapis.com
 ha_integration_type: service
 ha_category:
   - Voice assistants
@@ -11,7 +11,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @tronikos
+  - '@tronikos'
 ha_platforms:
   - conversation
   - diagnostics

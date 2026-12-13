@@ -9,7 +9,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @ardaseremet
+  - '@ardaseremet'
 ha_platforms:
   - binary_sensor
   - switch

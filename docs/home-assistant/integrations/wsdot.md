@@ -14,7 +14,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @ucodery
+  - '@ucodery'
 ha_platforms:
   - sensor
 description: 将 WSDOT 数据集成到您家中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

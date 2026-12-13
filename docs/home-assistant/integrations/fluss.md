@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @fluss
-  - @Marcello17
+  - '@fluss'
+  - '@Marcello17'
 ha_platforms:
   - button
   - cover

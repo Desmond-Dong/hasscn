@@ -12,7 +12,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Imeon-Energy
+  - '@Imeon-Energy'
 ha_platforms:
   - select
   - sensor

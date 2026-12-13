@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @pavoni
+  - '@pavoni'
 ha_platforms:
   - event
   - media_player

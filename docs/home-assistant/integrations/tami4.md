@@ -9,7 +9,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @Guy293
+  - '@Guy293'
 ha_platforms:
   - button
   - sensor

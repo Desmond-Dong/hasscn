@@ -4,7 +4,7 @@ ha_release: 2022.12
 ha_domain: homeassistant_hardware
 ha_integration_type: system
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - switch
   - update

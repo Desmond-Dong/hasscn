@@ -10,7 +10,7 @@ ha_iot_class: Assumed State
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @piitaya
+  - '@piitaya'
 ha_platforms:
   - diagnostics
   - fan

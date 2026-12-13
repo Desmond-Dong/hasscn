@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @pschmitt
-  - @pvizeli
-  - @pree
+  - '@pschmitt'
+  - '@pvizeli'
+  - '@pree'
 ha_platforms:
   - binary_sensor
   - diagnostics

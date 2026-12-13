@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @lufton
-  - @tronikos
+  - '@lufton'
+  - '@tronikos'
 ha_platforms:
   - stt
   - tts

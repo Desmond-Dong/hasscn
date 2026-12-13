@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @JeffResc
-  - @funkybunch
+  - '@JeffResc'
+  - '@funkybunch'
 ha_platforms:
   - vacuum
 description: 将您的 Shark IQ 扫地机器人与 Home Assistant 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

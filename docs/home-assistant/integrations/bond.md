@@ -10,10 +10,10 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @bdraco
-  - @prystupa
-  - @joshs85
-  - @marciogranzotto
+  - '@bdraco'
+  - '@prystupa'
+  - '@joshs85'
+  - '@marciogranzotto'
 ha_platforms:
   - button
   - cover

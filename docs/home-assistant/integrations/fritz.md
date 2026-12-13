@@ -13,9 +13,9 @@ ha_iot_class: Local Polling
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @AaronDavidSchneider
-  - @chemelli74
-  - @mib1185
+  - '@AaronDavidSchneider'
+  - '@chemelli74'
+  - '@mib1185'
 ha_platforms:
   - binary_sensor
   - button

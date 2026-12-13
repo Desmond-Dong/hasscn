@@ -9,9 +9,9 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @mib1185
-  - @edenhaus
-  - @Augar
+  - '@mib1185'
+  - '@edenhaus'
+  - '@Augar'
 ha_platforms:
   - binary_sensor
   - button

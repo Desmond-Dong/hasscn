@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @adam-the-hero
+  - '@adam-the-hero'
 ha_platforms:
   - binary_sensor
   - button

@@ -7,7 +7,7 @@ ha_category:
   - Smart home hubs
   - Wireless protocols
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - switch
   - update

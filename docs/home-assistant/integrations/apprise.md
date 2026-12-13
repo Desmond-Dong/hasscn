@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @caronc
+  - '@caronc'
 ha_platforms:
   - notify
 description: 有关如何使用 Apprise 将通知从 Home Assistant 发送到 140 多个通知服务的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

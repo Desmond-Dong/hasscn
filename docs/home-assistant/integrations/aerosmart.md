@@ -7,7 +7,7 @@ ha_categories:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @kayloehmann
+  - '@kayloehmann'
 ha_domain: aerosmart
 ha_platforms:
   - binary_sensor

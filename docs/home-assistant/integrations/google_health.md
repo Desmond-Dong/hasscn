@@ -3,7 +3,7 @@ title: Google Health
 ha_release: 2026.8
 ha_domain: google_health
 api: Google Health API
-api_link: 'https://console.cloud.google.com/apis/library/health.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/health.googleapis.com
 related:
   - url: https://developers.google.com/health
   - title: Google Health API
@@ -16,7 +16,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @allenporter
+  - '@allenporter'
 ha_platforms:
   - diagnostics
   - sensor

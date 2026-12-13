@@ -1,5 +1,5 @@
 ---
-title: "What the Heck?!" 2026：家中人人都有发言权
+title: '"What the Heck?!" 2026：家中人人都有发言权'
 description: Home Assistant 的"What the Heck?!"月将于 2026 年 11 月回归。无论你是亲手搭建的人，还是只是与它共同生活的用户，都来告诉我们是什么让 Home Assistant 难以使用。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 search: false
 ---

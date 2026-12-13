@@ -3,7 +3,7 @@ title: 自动化编辑器
 description: 在 Home Assistant 用户界面中创建和编辑自动化。使用可视化编辑器选择触发器、条件和动作，无需编写代码；或使用 YAML 编辑器编辑自动化的 YAML。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /getting-started/automation/
-  - title: "教程：创建你的第一个自动化"
+  - title: '"教程：创建你的第一个自动化"'
 search: false
 ---
 

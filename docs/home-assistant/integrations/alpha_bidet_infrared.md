@@ -9,7 +9,7 @@ ha_iot_class: Assumed State
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @eseverson
+  - '@eseverson'
 ha_platforms:
   - button
   - select

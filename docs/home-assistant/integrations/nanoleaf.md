@@ -8,11 +8,11 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @milanmeu
-  - @joostlek
-  - @loebi-ch
-  - @JaspervRijbroek
-  - @jonathanrobichaud4
+  - '@milanmeu'
+  - '@joostlek'
+  - '@loebi-ch'
+  - '@JaspervRijbroek'
+  - '@jonathanrobichaud4'
 ha_platforms:
   - button
   - diagnostics

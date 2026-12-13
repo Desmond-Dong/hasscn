@@ -18,8 +18,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @tronikos
-  - @ivanlh
+  - '@tronikos'
+  - '@ivanlh'
 ha_platforms:
   - ai_task
   - conversation

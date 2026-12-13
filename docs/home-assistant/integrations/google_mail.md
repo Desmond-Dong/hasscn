@@ -3,14 +3,14 @@ title: Google Mail
 ha_release: 2023.2
 ha_domain: google_mail
 api: Gmail API
-api_link: 'https://console.cloud.google.com/apis/library/gmail.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/gmail.googleapis.com
 ha_integration_type: service
 ha_category:
   - Email, SMS & calls
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @tkdrob
+  - '@tkdrob'
 ha_platforms:
   - notify
   - sensor

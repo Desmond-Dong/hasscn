@@ -12,10 +12,10 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @bdraco
-  - @ollo69
-  - @pestevez
-  - @tdfountain
+  - '@bdraco'
+  - '@ollo69'
+  - '@pestevez'
+  - '@tdfountain'
 ha_platforms:
   - button
   - diagnostics

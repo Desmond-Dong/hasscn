@@ -9,8 +9,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @bdraco
-  - @h3ss
+  - '@bdraco'
+  - '@h3ss'
 ha_platforms:
   - button
   - sensor

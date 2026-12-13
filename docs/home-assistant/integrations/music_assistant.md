@@ -10,8 +10,8 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @music-assistant
-  - @arturpragacz
+  - '@music-assistant'
+  - '@arturpragacz'
 ha_platforms:
   - button
   - diagnostics

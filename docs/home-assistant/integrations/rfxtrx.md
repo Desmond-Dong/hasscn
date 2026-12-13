@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @danielhiversen
-  - @elupus
-  - @RobBie1221
+  - '@danielhiversen'
+  - '@elupus'
+  - '@RobBie1221'
 ha_platforms:
   - binary_sensor
   - cover

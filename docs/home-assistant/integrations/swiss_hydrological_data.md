@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @fabaff
+  - '@fabaff'
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成瑞士水域水文数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

@@ -10,8 +10,8 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @peterager
-  - @jjlawren
+  - '@peterager'
+  - '@jjlawren'
 ha_platforms:
   - binary_sensor
   - button

@@ -2,9 +2,9 @@
 title: Amazon Alexa 智能家居技能
 ha_release: 0.54
 ha_codeowners:
-  - @home-assistant/cloud
-  - @ochlocracy
-  - @jbouwh
+  - '@home-assistant/cloud'
+  - '@ochlocracy'
+  - '@jbouwh'
 ha_domain: alexa
 ha_integration_type: system
 ha_iot_class: Cloud Push

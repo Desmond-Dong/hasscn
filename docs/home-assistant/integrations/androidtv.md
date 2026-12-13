@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @JeffLIrion
-  - @ollo69
+  - '@JeffLIrion'
+  - '@ollo69'
 ha_platforms:
   - diagnostics
   - media_player

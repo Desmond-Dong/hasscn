@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @rodripf
-  - @MartinHjelmare
+  - '@rodripf'
+  - '@MartinHjelmare'
 ha_platforms:
   - media_player
 description: 关于如何使用 telnet 接口将 VLC 媒体播放器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

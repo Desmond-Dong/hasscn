@@ -8,10 +8,10 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @ehendrix23
-  - @bdraco
-  - @mkeesey
-  - @Aohzan
+  - '@ehendrix23'
+  - '@bdraco'
+  - '@mkeesey'
+  - '@Aohzan'
 ha_platforms:
   - diagnostics
   - remote

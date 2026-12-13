@@ -3,14 +3,14 @@ title: Google Calendar
 ha_release: 0.33
 ha_domain: google
 api: Google Calendar API
-api_link: 'https://console.cloud.google.com/apis/library/calendar-json.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/calendar-json.googleapis.com
 ha_integration_type: service
 ha_category:
   - Calendars & to-dos
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @allenporter
+  - '@allenporter'
 ha_platforms:
   - calendar
   - diagnostics

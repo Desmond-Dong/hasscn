@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @robbiet480
+  - '@robbiet480'
 ha_platforms:
   - notify
   - sensor

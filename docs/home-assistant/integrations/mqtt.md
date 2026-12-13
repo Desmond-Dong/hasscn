@@ -10,9 +10,9 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @emontnemery
-  - @jbouwh
-  - @bdraco
+  - '@emontnemery'
+  - '@jbouwh'
+  - '@bdraco'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

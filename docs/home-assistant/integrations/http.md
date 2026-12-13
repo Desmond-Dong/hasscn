@@ -9,7 +9,7 @@ ha_integration_type: system
 ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: 配置为 Home Assistant 前端和 API 提供服务的 HTTP 服务器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

@@ -9,8 +9,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @Quentame
-  - @mib1185
+  - '@Quentame'
+  - '@mib1185'
 ha_platforms:
   - binary_sensor
   - button

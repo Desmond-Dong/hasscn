@@ -9,7 +9,7 @@ ha_iot_class: Cloud Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Thomas55555
+  - '@Thomas55555'
 ha_platforms:
   - binary_sensor
   - button

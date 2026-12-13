@@ -12,7 +12,7 @@ ha_iot_class: calculated
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - binary_sensor
   - sensor

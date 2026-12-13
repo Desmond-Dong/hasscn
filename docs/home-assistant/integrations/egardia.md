@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @jeroenterheerdt
+  - '@jeroenterheerdt'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

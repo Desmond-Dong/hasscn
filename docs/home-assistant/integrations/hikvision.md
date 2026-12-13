@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @mezz64
-  - @ptarjan
+  - '@mezz64'
+  - '@ptarjan'
 ha_platforms:
   - binary_sensor
   - camera

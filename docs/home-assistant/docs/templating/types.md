@@ -3,13 +3,13 @@ title: 类型与类型转换
 description: 了解模板中的数据类型以及如何在它们之间进行转换。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /template-functions/float/
-  - title: "`float` 过滤器"
+  - title: '"`float` 过滤器"'
   - docs: /template-functions/int/
-  - title: "`int` 过滤器"
+  - title: '"`int` 过滤器"'
   - docs: /template-functions/list/
-  - title: "`list` 过滤器"
+  - title: '"`list` 过滤器"'
   - docs: /template-functions/typeof/
-  - title: "`typeof` 函数"
+  - title: '"`typeof` 函数"'
   - docs: /docs/templating/debugging/
   - title: 调试模板
 search: false

@@ -14,7 +14,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @maretodoric
+  - '@maretodoric'
 description: 允许将通过备份系统创建的备份存储到远程 SFTP 主机上。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

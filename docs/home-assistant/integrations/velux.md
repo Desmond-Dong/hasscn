@@ -9,9 +9,9 @@ ha_iot_class: Local Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Julius2342
-  - @pawlizio
-  - @wollew
+  - '@Julius2342'
+  - '@pawlizio'
+  - '@wollew'
 ha_platforms:
   - binary_sensor
   - button

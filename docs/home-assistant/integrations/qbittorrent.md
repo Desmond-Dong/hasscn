@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @geoffreylagaisse
-  - @finder39
+  - '@geoffreylagaisse'
+  - '@finder39'
 ha_platforms:
   - diagnostics
   - sensor

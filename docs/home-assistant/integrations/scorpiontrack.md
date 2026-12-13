@@ -10,7 +10,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @Herbertmt978
+  - '@Herbertmt978'
 ha_platforms:
   - binary_sensor
   - device_tracker

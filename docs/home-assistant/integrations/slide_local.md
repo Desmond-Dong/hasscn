@@ -9,7 +9,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @dontinelli
+  - '@dontinelli'
 ha_platforms:
   - button
   - cover

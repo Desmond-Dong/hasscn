@@ -5,15 +5,15 @@ related:
   - docs: /docs/templating/types/
   - title: 类型与转换
   - docs: /template-functions/selectattr/
-  - title: "`selectattr` 过滤器"
+  - title: '"`selectattr` 过滤器"'
   - docs: /template-functions/rejectattr/
-  - title: "`rejectattr` 过滤器"
+  - title: '"`rejectattr` 过滤器"'
   - docs: /template-functions/map/
-  - title: "`map` 过滤器"
+  - title: '"`map` 过滤器"'
   - docs: /template-functions/namespace/
-  - title: "`namespace` 函数"
+  - title: '"`namespace` 函数"'
   - docs: /template-functions/from_json/
-  - title: "`from_json` 过滤器"
+  - title: '"`from_json` 过滤器"'
   - docs: /docs/templating/debugging/
   - title: 模板调试
 search: false

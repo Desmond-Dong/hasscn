@@ -5,7 +5,7 @@ ha_domain: repairs
 ha_integration_type: system
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: Home Assistant Repairs（修复）会告知您在 Home Assistant 安装中发现的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

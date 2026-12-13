@@ -11,8 +11,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @andrey-git
-  - @gjohansson-ST
+  - '@andrey-git'
+  - '@gjohansson-ST'
 ha_platforms:
   - binary_sensor
   - button

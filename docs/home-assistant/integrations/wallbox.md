@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @hesselonline
+  - '@hesselonline'
 ha_platforms:
   - button
   - lock

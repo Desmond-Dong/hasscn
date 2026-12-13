@@ -5,11 +5,11 @@ related:
   - docs: /template-functions/
   - title: 模板函数参考
   - docs: /template-functions/upper/
-  - title: "`upper` 过滤器"
+  - title: '"`upper` 过滤器"'
   - docs: /template-functions/replace/
-  - title: "`replace` 过滤器"
+  - title: '"`replace` 过滤器"'
   - docs: /template-functions/join/
-  - title: "`join` 过滤器"
+  - title: '"`join` 过滤器"'
   - docs: /docs/templating/dates-and-times/
   - title: 处理日期和时间
 search: false

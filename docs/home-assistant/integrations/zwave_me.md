@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @lawfulchaos
-  - @Z-Wave-Me
-  - @PoltoS
+  - '@lawfulchaos'
+  - '@Z-Wave-Me'
+  - '@PoltoS'
 ha_platforms:
   - binary_sensor
   - button

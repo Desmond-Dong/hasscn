@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @z0mbieprocess
-  - @marcodutto
+  - '@z0mbieprocess'
+  - '@marcodutto'
 ha_platforms:
   - binary_sensor
   - button

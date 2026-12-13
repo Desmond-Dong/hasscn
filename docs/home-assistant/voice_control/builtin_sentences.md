@@ -17,7 +17,7 @@ related:
   - title: 句子测试用例
   - docs: /voice_control/best_practices/
   - title: Assist 的最佳实践
-description: 'Home Assistant 自带由社区贡献、支持[数十种语言](https://contributors.home-assistant.io/translate/voice/languages/)的[内置句子](https://githu 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: Home Assistant 自带由社区贡献、支持[数十种语言](https://contributors.home-assistant.io/translate/voice/languages/)的[内置句子](https://githu 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---
 

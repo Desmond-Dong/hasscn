@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: calculated
 ha_config_flow: true
 ha_codeowners:
-  - @engrbm87
-  - @cpfair
+  - '@engrbm87'
+  - '@cpfair'
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成 Islamic Prayer Times 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

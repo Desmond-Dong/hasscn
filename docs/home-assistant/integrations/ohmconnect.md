@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @robbiet480
+  - '@robbiet480'
 ha_platforms:
   - sensor
 description: 关于 OhmConnect 传感器的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

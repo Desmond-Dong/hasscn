@@ -17,7 +17,7 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @starkillerOG
+  - '@starkillerOG'
 ha_platforms:
   - binary_sensor
   - button

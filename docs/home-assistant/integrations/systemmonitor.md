@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @gjohansson-ST
+  - '@gjohansson-ST'
 ha_platforms:
   - binary_sensor
   - diagnostics

@@ -9,7 +9,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @chamberlain2007
+  - '@chamberlain2007'
 ha_platforms:
   - climate
   - humidifier

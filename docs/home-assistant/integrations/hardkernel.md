@@ -6,7 +6,7 @@ ha_integration_type: hardware
 ha_category:
   - Boards & hardware interfaces
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: 在 Home Assistant 中显示您的 Hardkernel ODROID 开发板的信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

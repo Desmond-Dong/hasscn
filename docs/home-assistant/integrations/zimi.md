@@ -13,7 +13,7 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @markhannon
+  - '@markhannon'
 ha_platforms:
   - cover
   - fan

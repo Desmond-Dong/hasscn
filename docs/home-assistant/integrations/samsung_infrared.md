@@ -10,7 +10,7 @@ ha_iot_class: Assumed State
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @lmaertin
+  - '@lmaertin'
 ha_platforms:
   - button
   - climate

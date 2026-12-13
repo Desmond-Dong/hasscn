@@ -6,7 +6,7 @@ ha_release: 2026.11
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @wtxu-gs
+  - '@wtxu-gs'
 ha_domain: grandstream_home
 ha_platforms:
   - sensor

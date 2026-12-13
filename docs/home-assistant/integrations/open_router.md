@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @joostlek
-  - @ab3lson
+  - '@joostlek'
+  - '@ab3lson'
 ha_platforms:
   - ai_task
   - conversation

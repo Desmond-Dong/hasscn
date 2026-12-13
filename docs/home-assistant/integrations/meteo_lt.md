@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @xE1H
+  - '@xE1H'
 ha_platforms:
   - weather
 description: 关于如何在 Home Assistant 中集成立陶宛水文气象服务（Meteo.lt）的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

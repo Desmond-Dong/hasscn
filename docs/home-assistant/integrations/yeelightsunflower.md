@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @lindsaymarkward
+  - '@lindsaymarkward'
 ha_platforms:
   - light
 description: 在 Home Assistant 中设置 Yeelight Sunflower 网关和灯泡的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

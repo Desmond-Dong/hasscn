@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @bdraco
-  - @jrester
-  - @daniel-simpson
+  - '@bdraco'
+  - '@jrester'
+  - '@daniel-simpson'
 ha_platforms:
   - binary_sensor
   - sensor

@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Assumed State
 ha_config_flow: true
 ha_codeowners:
-  - @LennP
-  - @jerrybboy
+  - '@LennP'
+  - '@jerrybboy'
 ha_platforms:
   - button
   - cover

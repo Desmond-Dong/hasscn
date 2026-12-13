@@ -10,9 +10,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @SteveGilvarry
-  - @nabbi
-  - @rohankapoorcom
+  - '@SteveGilvarry'
+  - '@nabbi'
+  - '@rohankapoorcom'
 ha_platforms:
   - binary_sensor
   - camera

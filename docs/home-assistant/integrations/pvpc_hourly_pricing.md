@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @azogue
-  - @chiro79
+  - '@azogue'
+  - '@chiro79'
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中设置 PVPC Hourly Pricing 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

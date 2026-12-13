@@ -10,7 +10,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @tr4nt0r
+  - '@tr4nt0r'
 ha_platforms:
   - diagnostics
   - sensor

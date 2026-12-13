@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @mfugate1
-  - @kbickar
+  - '@mfugate1'
+  - '@kbickar'
 ha_platforms:
   - binary_sensor
   - button

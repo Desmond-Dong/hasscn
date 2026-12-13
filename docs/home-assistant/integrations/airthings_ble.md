@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @vincegio
-  - @LaStrada
+  - '@vincegio'
+  - '@LaStrada'
 ha_platforms:
   - sensor
 description: 通过 Bluetooth LE 设置 Airthings 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

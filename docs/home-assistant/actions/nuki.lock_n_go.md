@@ -1,5 +1,5 @@
 ---
-title: 'Lock ''n'' Go（即走即锁）'
+title: Lock 'n' Go（即走即锁）
 action: nuki.lock_n_go
 domain: nuki
 description: 解锁 Nuki 智能锁，等待几秒钟，然后重新上锁。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

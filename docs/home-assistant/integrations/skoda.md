@@ -3,9 +3,9 @@ title: Škoda
 ha_release: 2026.11
 ha_iot_class: Cloud Polling
 ha_codeowners:
-  - @TomVSB
-  - @DavidMagyarics
-  - @dvx76
+  - '@TomVSB'
+  - '@DavidMagyarics'
+  - '@dvx76'
 ha_domain: skoda
 ha_integration_type: device
 ha_config_flow: true

@@ -9,9 +9,9 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @MandusBorjesson
-  - @real-tintin
-  - @simontegelid
+  - '@MandusBorjesson'
+  - '@real-tintin'
+  - '@simontegelid'
 ha_platforms:
   - sensor
 description: 通过适用于 Home Assistant 的 Bitvis Power Hub 集成从智能电表读取实时用电数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

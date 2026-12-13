@@ -12,8 +12,8 @@ ha_iot_class: Local Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @thrawnarn
-  - @LouisChrist
+  - '@thrawnarn'
+  - '@LouisChrist'
 ha_platforms:
   - button
   - media_player

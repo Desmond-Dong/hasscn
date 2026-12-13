@@ -9,8 +9,8 @@ related:
   - docs: /docs/automation/using_blueprints/
   - title: 在自动化中使用蓝图
   - docs: /docs/blueprint/tutorial/
-  - title: "教程：创建自动化蓝图"
-  - title: "蓝图社区论坛"
+  - title: '"教程：创建自动化蓝图"'
+  - title: '"蓝图社区论坛"'
   - url: /get-blueprints
 search: false
 ---

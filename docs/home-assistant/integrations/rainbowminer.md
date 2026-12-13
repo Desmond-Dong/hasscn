@@ -5,7 +5,7 @@ ha_categories:
 ha_release: 2026.11
 ha_iot_class: Local Polling
 ha_codeowners:
-  - @El1t3Mult1pl3x0r
+  - '@El1t3Mult1pl3x0r'
 ha_domain: rainbowminer
 ha_config_flow: true
 ha_platforms:

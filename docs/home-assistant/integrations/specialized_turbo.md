@@ -12,7 +12,7 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @JamieMagee
+  - '@JamieMagee'
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中通过低功耗蓝牙（Bluetooth Low Energy）读取 Specialized Turbo 电动自行车的遥测数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

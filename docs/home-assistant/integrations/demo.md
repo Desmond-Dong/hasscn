@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: calculated
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - air_quality
   - alarm_control_panel

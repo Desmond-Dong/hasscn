@@ -5,8 +5,8 @@ ha_domain: timer_list
 ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
-  - @synesthesiam
+  - '@home-assistant/core'
+  - '@synesthesiam'
 related:
   - docs: /integrations/timer/
   - title: 计时器辅助元素

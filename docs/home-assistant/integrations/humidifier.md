@@ -10,8 +10,8 @@ related:
 ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
-  - @Shulyaka
+  - '@home-assistant/core'
+  - '@Shulyaka'
 description: 在 Home Assistant 中设置湿度控制设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

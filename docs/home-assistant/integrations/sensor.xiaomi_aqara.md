@@ -8,8 +8,8 @@ ha_category:
   - Smart home hubs
 ha_config_flow: true
 ha_codeowners:
-  - @danielhiversen
-  - @syssi
+  - '@danielhiversen'
+  - '@syssi'
 ha_platforms:
   - binary_sensor
   - cover

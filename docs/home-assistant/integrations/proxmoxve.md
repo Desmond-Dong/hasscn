@@ -12,9 +12,9 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @Corbeno
-  - @erwindouna
-  - @CoMPaTech
+  - '@Corbeno'
+  - '@erwindouna'
+  - '@CoMPaTech'
 ha_platforms:
   - binary_sensor
   - button

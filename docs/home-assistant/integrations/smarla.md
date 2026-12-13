@@ -9,8 +9,8 @@ ha_iot_class: Cloud Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @explicatis
-  - @johannes-exp
+  - '@explicatis'
+  - '@johannes-exp'
 ha_platforms:
   - button
   - number

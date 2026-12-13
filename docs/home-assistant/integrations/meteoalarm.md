@@ -9,9 +9,9 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @rolfberkenbosch
-  - @mastermc0
-  - @jjprz
+  - '@rolfberkenbosch'
+  - '@mastermc0'
+  - '@jjprz'
 ha_platforms:
   - binary_sensor
 description: 关于如何在 Home Assistant 中从 MeteoAlarm 获取欧洲地区天气预警的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

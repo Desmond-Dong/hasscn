@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @filcole
+  - '@filcole'
 ha_platforms:
   - binary_sensor
   - button

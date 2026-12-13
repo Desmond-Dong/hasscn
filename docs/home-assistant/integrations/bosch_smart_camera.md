@@ -7,7 +7,7 @@ ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_domain: bosch_smart_camera
 ha_codeowners:
-  - @mosandlt
+  - '@mosandlt'
 ha_platforms:
   - camera
   - diagnostics

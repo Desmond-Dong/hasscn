@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @bachya
+  - '@bachya'
 ha_platforms:
   - camera
 description: 关于如何将视频流（通过 FFmpeg）作为摄像头集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

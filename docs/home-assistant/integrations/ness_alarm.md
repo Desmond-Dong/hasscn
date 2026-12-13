@@ -10,8 +10,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @nickw444
-  - @poshy163
+  - '@nickw444'
+  - '@poshy163'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

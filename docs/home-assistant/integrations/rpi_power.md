@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @shenxn
-  - @swetoast
+  - '@shenxn'
+  - '@swetoast'
 ha_platforms:
   - binary_sensor
 description: 关于如何在 Home Assistant 中集成 Raspberry Pi Power Supply Checker 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

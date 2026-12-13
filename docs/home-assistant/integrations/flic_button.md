@@ -12,7 +12,7 @@ ha_platforms:
 ha_integration_type: device
 ha_quality_scale: bronze
 ha_codeowners:
-  - @50ButtonsEach
+  - '@50ButtonsEach'
 ha_bluetooth: true
 ha_category:
   - Buttons & remotes

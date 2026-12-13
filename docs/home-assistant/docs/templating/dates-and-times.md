@@ -3,13 +3,13 @@ title: 处理日期和时间
 description: 在模板中读取、格式化、比较和计算日期与时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /template-functions/now/
-  - title: "`now` 函数"
+  - title: '"`now` 函数"'
   - docs: /template-functions/strptime/
-  - title: "`strptime` 函数"
+  - title: '"`strptime` 函数"'
   - docs: /template-functions/timestamp_custom/
-  - title: "`timestamp_custom` 过滤器"
+  - title: '"`timestamp_custom` 过滤器"'
   - docs: /template-functions/time_since/
-  - title: "`time_since` 函数"
+  - title: '"`time_since` 函数"'
   - docs: /template-functions/#datetime
   - title: 所有日期和时间函数
   - url: https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes

@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @gleeuwen
-  - @jtodorova23
+  - '@gleeuwen'
+  - '@jtodorova23'
 ha_platforms:
   - button
   - sensor

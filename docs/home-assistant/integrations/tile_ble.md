@@ -6,7 +6,7 @@ ha_categories:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @joostlek
+  - '@joostlek'
 ha_domain: tile_ble
 ha_integration_type: device
 ha_platforms:

@@ -6,8 +6,8 @@ ha_release: 2026.12
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @spdevpro
-  - @bsholy
+  - '@spdevpro'
+  - '@bsholy'
 ha_domain: trimlight
 ha_platforms:
   - light

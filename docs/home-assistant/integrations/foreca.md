@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @EetuPelkonen
-  - @hyvatti-foreca
+  - '@EetuPelkonen'
+  - '@hyvatti-foreca'
 ha_platforms:
   - sensor
   - weather

@@ -12,7 +12,7 @@ ha_iot_class: calculated
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @HarvsG
+  - '@HarvsG'
 ha_platforms:
   - binary_sensor
 description: 将阈值贝叶斯（Bayesian）传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

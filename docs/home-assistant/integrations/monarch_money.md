@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @jeeftor
-  - @bradleyseanf
+  - '@jeeftor'
+  - '@bradleyseanf'
 ha_platforms:
   - sensor
 description: Monarch Money 集成（个人理财）的使用说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

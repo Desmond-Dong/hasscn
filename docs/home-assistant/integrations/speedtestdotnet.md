@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @rohankapoorcom
-  - @engrbm87
+  - '@rohankapoorcom'
+  - '@engrbm87'
 ha_platforms:
   - diagnostics
   - sensor

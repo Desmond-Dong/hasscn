@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @natekspencer
-  - @jeeftor
+  - '@natekspencer'
+  - '@jeeftor'
 ha_platforms:
   - event
   - sensor

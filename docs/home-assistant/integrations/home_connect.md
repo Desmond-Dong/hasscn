@@ -10,9 +10,9 @@ ha_iot_class: Cloud Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @DavidMStraub
-  - @Diegorro98
-  - @MartinHjelmare
+  - '@DavidMStraub'
+  - '@Diegorro98'
+  - '@MartinHjelmare'
 ha_platforms:
   - binary_sensor
   - button

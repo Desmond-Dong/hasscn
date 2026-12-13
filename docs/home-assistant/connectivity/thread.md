@@ -1,6 +1,6 @@
 ---
 title: Thread
-icon: 'cbi:thread-net'
+icon: cbi:thread-net
 description: Thread 是一种面向传感器和开关等设备的低功耗无线网状网络技术。设备使用 Matter 或 Apple HomeKit 等协议进行控制。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /integrations/thread/

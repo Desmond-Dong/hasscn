@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @lawtancool
-  - @davidrecordon
+  - '@lawtancool'
+  - '@davidrecordon'
 ha_platforms:
   - climate
   - cover

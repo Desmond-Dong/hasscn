@@ -5,7 +5,7 @@ ha_categories:
 ha_release: 2026.12
 ha_iot_class: Local Polling
 ha_codeowners:
-  - @AlCalzone
+  - '@AlCalzone'
 ha_domain: e3dc
 ha_config_flow: true
 ha_integration_type: device

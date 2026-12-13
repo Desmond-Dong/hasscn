@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @dr1rrb
-  - @Robbie1221
-  - @Olen
+  - '@dr1rrb'
+  - '@Robbie1221'
+  - '@Olen'
 ha_platforms:
   - diagnostics
   - light

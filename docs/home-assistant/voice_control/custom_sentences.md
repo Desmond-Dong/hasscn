@@ -13,7 +13,7 @@ related:
   - title: 自定义响应
   - url: https://contributors.home-assistant.io/core/internals/built-in-intents/
   - title: 查看现有意图
-description: '您可以通过扩展现有[意图（intent）](https://contributors.home-assistant.io/core/internals/built-in-intents/)或创建新意图，向意图识别器添加自己的句子。您还可以为 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 您可以通过扩展现有[意图（intent）](https://contributors.home-assistant.io/core/internals/built-in-intents/)或创建新意图，向意图识别器添加自己的句子。您还可以为 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---
 

@@ -6,7 +6,7 @@ ha_release: 2026.11
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @mtandersson
+  - '@mtandersson'
 ha_domain: abrp
 ha_platforms:
   - device_tracker

@@ -9,8 +9,8 @@ ha_iot_class: Cloud Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @kclif9
-  - @JagadishDhanamjayam
+  - '@kclif9'
+  - '@JagadishDhanamjayam'
 ha_platforms:
   - binary_sensor
   - climate

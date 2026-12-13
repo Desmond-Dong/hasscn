@@ -3,9 +3,9 @@ title: 在哪里使用模板
 description: 了解 Home Assistant 中可以使用模板的地方。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /template-functions/states/
-  - title: "`states` 函数"
+  - title: '"`states` 函数"'
   - docs: /template-functions/from_json/
-  - title: "`from_json` 函数"
+  - title: '"`from_json` 函数"'
   - docs: /docs/templating/yaml/
   - title: YAML 中的模板
   - docs: /integrations/template/

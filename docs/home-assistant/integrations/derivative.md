@@ -9,8 +9,8 @@ ha_iot_class: calculated
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @afaucogney
-  - @karwosts
+  - '@afaucogney'
+  - '@karwosts'
 ha_platforms:
   - diagnostics
   - sensor

@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @rvmey
+  - '@rvmey'
 ha_platforms:
   - switch
 description: 如何将 TRIGGERcmd 与 Home Assistant 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @ooii
-  - @jb101010-2
+  - '@ooii'
+  - '@jb101010-2'
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 Suez Water 每日数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

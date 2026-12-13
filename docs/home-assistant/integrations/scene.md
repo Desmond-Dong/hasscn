@@ -8,7 +8,7 @@ related:
 ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: 场景（Scene）可以一步将一组实体设置为保存的状态。了解场景集成提供了什么功能、如何在 YAML 中定义场景，以及如何在自动化中使用场景。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

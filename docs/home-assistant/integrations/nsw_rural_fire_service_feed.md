@@ -11,7 +11,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @exxamalte
+  - '@exxamalte'
 ha_platforms:
   - geo_location
 description: 将 NSW Rural Fire Service Incidents（新南威尔士州乡村消防局事件）源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

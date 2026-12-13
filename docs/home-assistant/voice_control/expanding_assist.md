@@ -9,7 +9,7 @@ related:
   - title: Home Assistant Link
   - url: https://support.nabucasa.com/hc/categories/24451727188125
   - title: Voice Preview Edition
-description: '完成[最佳实践](/home-assistant/voice_control/best_practices/)中的步骤后，您已经打好了基础，可以开始使用 Assist 了。本节提供了一些思路，帮助您扩展设置以支持更多使用场景。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 完成[最佳实践](/home-assistant/voice_control/best_practices/)中的步骤后，您已经打好了基础，可以开始使用 Assist 了。本节提供了一些思路，帮助您扩展设置以支持更多使用场景。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---
 

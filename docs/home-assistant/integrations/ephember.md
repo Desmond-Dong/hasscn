@@ -9,8 +9,8 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @ttroy50
-  - @roberty99
+  - '@ttroy50'
+  - '@roberty99'
 ha_platforms:
   - climate
 description: 有关如何在 Home Assistant 中集成 EPH Controls EMBER 温控器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

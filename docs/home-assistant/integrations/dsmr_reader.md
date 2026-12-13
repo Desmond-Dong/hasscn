@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @sorted-bits
-  - @glodenox
-  - @erwindouna
+  - '@sorted-bits'
+  - '@glodenox'
+  - '@erwindouna'
 ha_platforms:
   - diagnostics
   - sensor

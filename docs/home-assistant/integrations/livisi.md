@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @StefanIacobLivisi
-  - @planbnet
+  - '@StefanIacobLivisi'
+  - '@planbnet'
 ha_platforms:
   - binary_sensor
   - climate

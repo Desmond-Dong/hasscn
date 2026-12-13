@@ -3,11 +3,11 @@ title: 循环与条件
 description: 在模板中使用 if、for 和 set 进行判断并重复执行工作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /template-functions/namespace/
-  - title: "`namespace` 函数"
+  - title: '"`namespace` 函数"'
   - docs: /template-functions/range/
-  - title: "`range` 函数"
+  - title: '"`range` 函数"'
   - docs: /template-functions/iif/
-  - title: "`iif` 函数"
+  - title: '"`iif` 函数"'
   - docs: /docs/templating/patterns/
   - title: 常见模板模式
   - docs: /docs/templating/syntax/

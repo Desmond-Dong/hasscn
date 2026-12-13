@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @inytar
+  - '@inytar'
 ha_platforms:
   - media_player
   - switch

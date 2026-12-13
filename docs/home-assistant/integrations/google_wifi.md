@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @EReaso
+  - '@EReaso'
 ha_platforms:
   - sensor
 description: 监控 Google Wifi 或 OnHub 路由器的网络状态和固件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

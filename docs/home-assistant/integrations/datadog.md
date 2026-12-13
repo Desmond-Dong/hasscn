@@ -11,7 +11,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @bm1549
+  - '@bm1549'
 description: 将数据和事件发送到 Datadog。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

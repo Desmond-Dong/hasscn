@@ -6,7 +6,7 @@ available_as:
   - test
 aliases:
   - lessthan
-  - "<"
+  - '"<"'
 category: comparison
 return_type: boolean
 limited: true

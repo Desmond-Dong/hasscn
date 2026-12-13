@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @emlove
+  - '@emlove'
 ha_platforms:
   - light
 description: 将 Brightech Kuler Sky 蓝牙落地灯与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

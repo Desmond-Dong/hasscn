@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @930913
+  - '@930913'
 ha_platforms:
   - binary_sensor
   - sensor

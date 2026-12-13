@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @nickw444
-  - @Bre77
+  - '@nickw444'
+  - '@Bre77'
 ha_platforms:
   - diagnostics
   - sensor

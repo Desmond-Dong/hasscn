@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @Foscam-wangzhengyu
+  - '@Foscam-wangzhengyu'
 ha_platforms:
   - camera
   - number

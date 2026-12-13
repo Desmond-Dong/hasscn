@@ -6,7 +6,7 @@ ha_supporting_domain: neopool
 ha_supporting_integration: NeoPool
 ha_release: 2026.12
 ha_codeowners:
-  - '@svasek'
+  - '''@svasek'''
 ha_config_flow: true
 ha_platforms:
   - binary_sensor

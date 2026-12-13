@@ -1,5 +1,5 @@
 ---
-title: 'Home Assistant 治理 [更新]'
+title: Home Assistant 治理 [更新]
 description: 保护 Home Assistant，为了所有人，现在和未来 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 search: false
 ---

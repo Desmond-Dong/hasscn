@@ -8,7 +8,7 @@ ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @ludeeus
+  - '@ludeeus'
 ha_platforms:
   - binary_sensor
   - diagnostics

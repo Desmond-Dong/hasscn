@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @manzanotti
+  - '@manzanotti'
 ha_platforms:
   - binary_sensor
   - climate

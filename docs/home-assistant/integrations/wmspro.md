@@ -13,7 +13,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @mback2k
+  - '@mback2k'
 ha_platforms:
   - button
   - cover

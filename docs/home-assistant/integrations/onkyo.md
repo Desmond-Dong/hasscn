@@ -9,8 +9,8 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @arturpragacz
-  - @eclair4151
+  - '@arturpragacz'
+  - '@eclair4151'
 ha_platforms:
   - diagnostics
   - media_player

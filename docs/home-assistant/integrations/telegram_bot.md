@@ -9,7 +9,7 @@ ha_iot_class: Cloud Push
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @hanwg
+  - '@hanwg'
 ha_platforms:
   - diagnostics
   - event

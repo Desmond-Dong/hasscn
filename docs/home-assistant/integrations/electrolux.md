@@ -3,7 +3,7 @@ title: Electrolux
 ha_release: 2026.12
 ha_iot_class: Cloud Push
 ha_codeowners:
-  - @electrolux-oss
+  - '@electrolux-oss'
 ha_domain: electrolux
 ha_integration_type: hub
 ha_config_flow: true

@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @bdraco
+  - '@bdraco'
 ha_platforms:
   - sensor
   - switch

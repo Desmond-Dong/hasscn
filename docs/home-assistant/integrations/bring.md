@@ -18,8 +18,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @miaucl
-  - @tr4nt0r
+  - '@miaucl'
+  - '@tr4nt0r'
 ha_platforms:
   - diagnostics
   - event

@@ -3,7 +3,7 @@ title: Leviton Z-Wave
 ha_release: 2021.2
 ha_iot_class: Local Push
 ha_codeowners:
-  - '@home-assistant/z-wave'
+  - '''@home-assistant/z-wave'''
 ha_categories:
   - plugs_switches
   - lighting

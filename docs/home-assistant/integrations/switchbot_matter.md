@@ -35,12 +35,12 @@ ha_category:
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @danielhiversen
-  - @RenierM26
-  - @murtas
-  - @Eloston
-  - @dsypniewski
-  - @zerzhang
+  - '@danielhiversen'
+  - '@RenierM26'
+  - '@murtas'
+  - '@Eloston'
+  - '@dsypniewski'
+  - '@zerzhang'
 description: 使用 Matter 集成连接并控制您的 SwitchBot Matter 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

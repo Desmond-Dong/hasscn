@@ -7,9 +7,9 @@ related:
   - docs: /docs/templating/types/
   - title: 类型与转换
   - docs: /template-functions/typeof/
-  - title: "`typeof` 函数"
+  - title: '"`typeof` 函数"'
   - docs: /template-functions/has_value/
-  - title: "`has_value` 函数"
+  - title: '"`has_value` 函数"'
 search: false
 ---
 

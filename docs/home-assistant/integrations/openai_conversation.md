@@ -19,7 +19,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Shulyaka
+  - '@Shulyaka'
 ha_platforms:
   - ai_task
   - conversation

@@ -1,5 +1,5 @@
 ---
-title: "What the heck?!"月活动总结
+title: '"What the heck?!"月活动总结'
 description: 美好的时光终有尽头，"What the heck?!"月也不例外。那么，这第一届活动办得如何呢？ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 search: false
 ---

@@ -10,7 +10,7 @@ ha_iot_class: calculated
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @karwosts
+  - '@karwosts'
 ha_platforms:
   - diagnostics
   - image

@@ -11,7 +11,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @VandeurenGlenn
+  - '@VandeurenGlenn'
 ha_platforms:
   - climate
   - cover

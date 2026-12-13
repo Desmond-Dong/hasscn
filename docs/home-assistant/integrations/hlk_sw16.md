@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @jameshilliard
+  - '@jameshilliard'
 ha_platforms:
   - switch
 description: 将 HLK-SW16 继电器集成到 Home Assistant 的方法。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

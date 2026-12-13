@@ -7,7 +7,7 @@ ha_category:
   - Store a value
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: 关于如何在 Home Assistant 中使用开关（input boolean）辅助元素的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

@@ -10,7 +10,7 @@ related:
 ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 description: 将家中的报警系统连接到 Home Assistant，实现自动布防、撤防，以及在报警触发时即时通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

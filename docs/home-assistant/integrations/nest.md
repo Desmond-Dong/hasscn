@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @allenporter
+  - '@allenporter'
 ha_platforms:
   - camera
   - climate

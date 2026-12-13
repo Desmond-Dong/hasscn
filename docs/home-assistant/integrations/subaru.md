@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @G-Two
-  - @jpettitt
+  - '@G-Two'
+  - '@jpettitt'
 ha_platforms:
   - binary_sensor
   - button

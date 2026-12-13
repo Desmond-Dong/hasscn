@@ -7,9 +7,9 @@ related:
   - docs: /docs/templating/patterns/
   - title: 常见模板模式
   - docs: /template-functions/selectattr/
-  - title: "`selectattr` 过滤器"
+  - title: '"`selectattr` 过滤器"'
   - docs: /template-functions/float/
-  - title: "`float` 过滤器"
+  - title: '"`float` 过滤器"'
   - docs: /integrations/notify/
   - title: 通知（Notify）动作
 search: false

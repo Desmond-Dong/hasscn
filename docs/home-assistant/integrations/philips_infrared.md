@@ -5,7 +5,7 @@ ha_categories:
 ha_release: 2026.11
 ha_iot_class: Assumed State
 ha_codeowners:
-  - @javitonino
+  - '@javitonino'
 ha_domain: philips_infrared
 ha_config_flow: true
 ha_platforms:

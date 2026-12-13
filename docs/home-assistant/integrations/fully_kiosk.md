@@ -9,7 +9,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @cgarwood
+  - '@cgarwood'
 ha_platforms:
   - binary_sensor
   - button

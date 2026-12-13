@@ -7,7 +7,7 @@ related:
   - docs: /integrations/
   - title: List of integrations
   - docs: /getting-started/integration/
-  - title: "Tutorial: Add your first integration"
+  - title: '"Tutorial: Add your first integration"'
 search: false
 ---
 

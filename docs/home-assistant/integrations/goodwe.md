@@ -11,8 +11,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @mletenay
-  - @starkillerOG
+  - '@mletenay'
+  - '@starkillerOG'
 ha_platforms:
   - button
   - diagnostics

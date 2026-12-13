@@ -9,8 +9,8 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @2Fake
-  - @Shutgun
+  - '@2Fake'
+  - '@Shutgun'
 ha_platforms:
   - binary_sensor
   - climate

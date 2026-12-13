@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @jaapp
+  - '@jaapp'
 ha_platforms:
   - sensor
 description: 监控来自荷兰 Essent 的动态能源价格 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @oblogic7
-  - @bdraco
-  - @flacjacket
+  - '@oblogic7'
+  - '@bdraco'
+  - '@flacjacket'
 ha_platforms:
   - button
   - camera

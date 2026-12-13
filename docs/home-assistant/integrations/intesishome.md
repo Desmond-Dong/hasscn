@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @jnimmo
+  - '@jnimmo'
 ha_platforms:
   - climate
 description: 如何将 IntesisHome 空调设备集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

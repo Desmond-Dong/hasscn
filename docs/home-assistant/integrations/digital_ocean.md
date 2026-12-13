@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @fabaff
+  - '@fabaff'
 ha_platforms:
   - binary_sensor
   - switch

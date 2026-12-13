@@ -3,7 +3,7 @@ title: Google Photos
 ha_release: 2024.10
 ha_domain: google_photos
 api: Google Photos Library API
-api_link: 'https://console.cloud.google.com/apis/library/photoslibrary.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/photoslibrary.googleapis.com
 related:
   - docs: /integrations/media_source
   - title: 媒体来源集成文档
@@ -17,7 +17,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @allenporter
+  - '@allenporter'
 description: 关于如何在 Home Assistant 中使用 Google Photos 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

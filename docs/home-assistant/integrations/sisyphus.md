@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @jkeljo
+  - '@jkeljo'
 ha_platforms:
   - light
   - media_player

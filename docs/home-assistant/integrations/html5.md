@@ -13,8 +13,8 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @alexyao2015
-  - @tr4nt0r
+  - '@alexyao2015'
+  - '@tr4nt0r'
 ha_platforms:
   - event
   - notify

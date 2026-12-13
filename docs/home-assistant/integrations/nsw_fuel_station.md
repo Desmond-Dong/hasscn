@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @nickw444
+  - '@nickw444'
 ha_platforms:
   - sensor
 description: 将新南威尔士州（NSW）加油站油价集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

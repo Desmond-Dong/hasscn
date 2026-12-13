@@ -12,9 +12,9 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @robbiet480
-  - @frenck
-  - @bachya
+  - '@robbiet480'
+  - '@frenck'
+  - '@bachya'
 ha_platforms:
   - button
   - diagnostics

@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Miggets7
+  - '@Miggets7'
 ha_platforms:
   - sensor
 description: 通过 EARN-E P1 Meter 集成实时监控您智能电表的电力和燃气数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Tommatheussen
+  - '@Tommatheussen'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

@@ -25,10 +25,10 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - diagnostics
-description: **Thread** 集成 集成可帮助您跟踪家中的不同 Thread 网络，并管理 Thread 网络凭据（类似于 Wi-Fi 密码）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+description: '**Thread** 集成 集成可帮助您跟踪家中的不同 Thread 网络，并管理 Thread 网络凭据（类似于 Wi-Fi 密码）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
 search: false
 ---
 

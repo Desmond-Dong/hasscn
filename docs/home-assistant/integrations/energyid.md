@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @JrtPec
-  - @Molier
+  - '@JrtPec'
+  - '@Molier'
 ha_platforms:
   - sensor
 description: 将 EnergyID 集成到 Home Assistant 以将传感器数据发送到 EnergyID 平台的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

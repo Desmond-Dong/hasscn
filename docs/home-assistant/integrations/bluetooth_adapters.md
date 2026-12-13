@@ -6,7 +6,7 @@ ha_integration_type: system
 ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_codeowners:
-  - @bdraco
+  - '@bdraco'
 description: 蓝牙适配器提供对本地和远程蓝牙适配器的访问 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

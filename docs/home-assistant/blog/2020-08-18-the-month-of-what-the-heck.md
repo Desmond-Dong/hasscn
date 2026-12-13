@@ -1,5 +1,5 @@
 ---
-title: "什么鬼？！（2020）"月
+title: '"什么鬼？！（2020）"月'
 description: 你是否有过"Home Assistant 什么鬼？！"的时刻？这个月，我们想了解你的"什么鬼？！"瞬间…… 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 search: false
 ---

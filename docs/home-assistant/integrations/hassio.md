@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/supervisor
+  - '@home-assistant/supervisor'
 ha_platforms:
   - binary_sensor
   - diagnostics

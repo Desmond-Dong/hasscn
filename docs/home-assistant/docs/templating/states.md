@@ -5,13 +5,13 @@ related:
   - docs: /docs/templating/types/
   - title: 类型与转换
   - docs: /template-functions/states/
-  - title: "`states` 函数"
+  - title: '"`states` 函数"'
   - docs: /template-functions/state_attr/
-  - title: "`state_attr` 函数"
+  - title: '"`state_attr` 函数"'
   - docs: /template-functions/is_state/
-  - title: "`is_state` 函数"
+  - title: '"`is_state` 函数"'
   - docs: /template-functions/has_value/
-  - title: "`has_value` 函数"
+  - title: '"`has_value` 函数"'
   - docs: /template-functions/#state
   - title: 所有状态函数
   - docs: /template-functions/#entity

@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @elafargue
+  - '@elafargue'
 ha_platforms:
   - sensor
 description: 集成 International Medcom 辐射监测仪 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

@@ -12,7 +12,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @jdejaegh
+  - '@jdejaegh'
 ha_platforms:
   - binary_sensor
   - diagnostics

@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @kellerza
-  - @rklomp
-  - @erwindouna
+  - '@kellerza'
+  - '@rklomp'
+  - '@erwindouna'
 ha_platforms:
   - diagnostics
   - sensor

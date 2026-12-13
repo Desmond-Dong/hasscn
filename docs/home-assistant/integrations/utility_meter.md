@@ -10,7 +10,7 @@ ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @dgomes
+  - '@dgomes'
 ha_platforms:
   - diagnostics
   - select

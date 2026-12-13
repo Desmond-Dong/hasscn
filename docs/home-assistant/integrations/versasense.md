@@ -1,6 +1,6 @@
 ---
 title: VersaSense
-date: '2019-11-19 14:00'
+date: 2019-11-19 14:00
 ha_release: 0.103
 ha_domain: versasense
 related:
@@ -12,7 +12,7 @@ ha_category:
 ha_iot_class: Local Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @imstevenxyz
+  - '@imstevenxyz'
 ha_platforms:
   - sensor
   - switch

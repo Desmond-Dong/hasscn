@@ -7,7 +7,7 @@ ha_category:
   - Wireless protocols
 ha_config_flow: true
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - diagnostics
   - switch

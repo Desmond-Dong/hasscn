@@ -5,8 +5,8 @@ ha_categories:
 ha_release: 2026.12
 ha_iot_class: Local Polling
 ha_codeowners:
-  - @truetug
-  - @gornekich
+  - '@truetug'
+  - '@gornekich'
 ha_domain: busybar
 ha_config_flow: true
 ha_zeroconf: true

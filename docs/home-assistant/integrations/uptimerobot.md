@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @ludeeus
-  - @chemelli74
+  - '@ludeeus'
+  - '@chemelli74'
 ha_platforms:
   - binary_sensor
   - diagnostics

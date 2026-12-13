@@ -20,7 +20,7 @@ related:
 ha_integration_type: system
 ha_quality_scale: internal
 ha_codeowners:
-  - @hunterjm
+  - '@hunterjm'
 description: 有关如何使用 Home Assistant 访问媒体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

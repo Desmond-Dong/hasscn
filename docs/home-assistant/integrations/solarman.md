@@ -10,7 +10,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @solarmanpv
+  - '@solarmanpv'
 ha_platforms:
   - sensor
 description: 将您的 Solarman 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

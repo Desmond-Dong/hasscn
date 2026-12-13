@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @atmurray
+  - '@atmurray'
 ha_platforms:
   - cover
   - sensor

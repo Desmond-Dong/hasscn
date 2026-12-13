@@ -14,8 +14,8 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @echoromeo
-  - @oyvindwe
+  - '@echoromeo'
+  - '@oyvindwe'
 ha_platforms:
   - climate
   - diagnostics

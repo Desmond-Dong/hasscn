@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @fabaff
-  - @miaucl
+  - '@fabaff'
+  - '@miaucl'
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成瑞士境内出行时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

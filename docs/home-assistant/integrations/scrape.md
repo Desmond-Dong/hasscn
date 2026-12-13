@@ -10,8 +10,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @fabaff
-  - @gjohansson-ST
+  - '@fabaff'
+  - '@gjohansson-ST'
 ha_platforms:
   - diagnostics
   - sensor

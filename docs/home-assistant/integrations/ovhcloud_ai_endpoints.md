@@ -14,7 +14,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Crocmagnon
+  - '@Crocmagnon'
 ha_platforms:
   - conversation
   - diagnostics

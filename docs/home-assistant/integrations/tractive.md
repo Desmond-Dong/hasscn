@@ -9,9 +9,9 @@ ha_iot_class: Cloud Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Danielhiversen
-  - @zhulik
-  - @bieniu
+  - '@Danielhiversen'
+  - '@zhulik'
+  - '@bieniu'
 ha_platforms:
   - binary_sensor
   - device_tracker

@@ -12,7 +12,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @shirok1
+  - '@shirok1'
 ha_platforms:
   - weather
 description: 在 Home Assistant 中使用小米天气获取中国大陆城市的当前天气和预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

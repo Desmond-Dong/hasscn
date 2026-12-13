@@ -9,7 +9,7 @@ ha_iot_class: Assumed State
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @Dr-Blank
+  - '@Dr-Blank'
 ha_platforms:
   - climate
   - diagnostics

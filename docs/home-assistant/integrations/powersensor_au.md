@@ -13,8 +13,8 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @jasaw
-  - @alex-romanenko
+  - '@jasaw'
+  - '@alex-romanenko'
 ha_platforms:
   - sensor
 description: 如何将 Powersensor 插座和传感器与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

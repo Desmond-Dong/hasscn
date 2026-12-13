@@ -1,7 +1,7 @@
 ---
 title: Matter
 connectivity: matter
-icon: 'material-symbols:matter'
+icon: material-symbols:matter
 description: Matter 是一项智能家居标准，让设备可以在多个平台上协同工作。它支持通过 Wi-Fi、以太网或 Thread 进行本地控制。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /integrations/matter/

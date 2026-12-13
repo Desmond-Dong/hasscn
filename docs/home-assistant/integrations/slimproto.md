@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @marcelveldt
+  - '@marcelveldt'
 ha_platforms:
   - media_player
 description: 关于如何将基于 SlimProto 的播放器（例如 Squeezebox）集成到 Home Assistant 中，而无需媒体服务器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

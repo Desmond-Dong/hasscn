@@ -9,7 +9,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @danielhiversen
+  - '@danielhiversen'
 ha_platforms:
   - binary_sensor
   - diagnostics

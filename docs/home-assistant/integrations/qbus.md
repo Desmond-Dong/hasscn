@@ -9,8 +9,8 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Qbus-iot
-  - @thomasddn
+  - '@Qbus-iot'
+  - '@thomasddn'
 ha_platforms:
   - binary_sensor
   - climate

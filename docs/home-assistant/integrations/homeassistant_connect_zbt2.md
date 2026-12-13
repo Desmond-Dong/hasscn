@@ -8,7 +8,7 @@ ha_category:
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - diagnostics
   - switch

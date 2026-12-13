@@ -11,8 +11,8 @@ ha_category:
 ha_iot_class: Assumed State
 ha_config_flow: true
 ha_codeowners:
-  - @dunnmj
-  - @saty9
+  - '@dunnmj'
+  - '@saty9'
 ha_platforms:
   - remote
 description: Sky Remote 集成允许您通过 Home Assistant 控制 Sky 机顶盒。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

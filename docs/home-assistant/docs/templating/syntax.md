@@ -11,9 +11,9 @@ related:
   - docs: /template-functions/
   - title: 模板函数参考
   - docs: /template-functions/float/
-  - title: "`float` 过滤器"
+  - title: '"`float` 过滤器"'
   - docs: /template-functions/default/
-  - title: "`default` 过滤器"
+  - title: '"`default` 过滤器"'
 search: false
 ---
 

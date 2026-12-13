@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @mikey0000
+  - '@mikey0000'
 ha_platforms:
   - select
   - sensor

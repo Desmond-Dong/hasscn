@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @Sibgatulin
-  - @dl2080
+  - '@Sibgatulin'
+  - '@dl2080'
 ha_platforms:
   - diagnostics
   - number

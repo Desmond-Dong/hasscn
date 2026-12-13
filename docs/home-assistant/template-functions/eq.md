@@ -6,7 +6,7 @@ available_as:
   - test
 aliases:
   - equalto
-  - "=="
+  - '"=="'
 category: comparison
 return_type: boolean
 limited: true

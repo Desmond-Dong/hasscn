@@ -5,9 +5,9 @@ ha_domain: assist_satellite
 ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
-  - @synesthesiam
-  - @arturpragacz
+  - '@home-assistant/core'
+  - '@synesthesiam'
+  - '@arturpragacz'
 description: 使用 Assist 的远程卫星设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

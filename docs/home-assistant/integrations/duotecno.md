@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @cereal2nd
+  - '@cereal2nd'
 ha_platforms:
   - binary_sensor
   - climate

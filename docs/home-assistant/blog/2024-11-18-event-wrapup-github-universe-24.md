@@ -1,5 +1,5 @@
 ---
-title: '活动回顾：GitHub Universe ''24'
+title: 活动回顾：GitHub Universe '24
 description: Home Assistant 在今年的 GitHub Universe 上声势浩大，以下是精彩亮点 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
 search: false
 ---

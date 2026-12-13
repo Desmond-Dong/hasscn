@@ -9,8 +9,8 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @Cereal2nd
-  - @brefra
+  - '@Cereal2nd'
+  - '@brefra'
 ha_platforms:
   - binary_sensor
   - button

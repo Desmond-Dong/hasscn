@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @sergeymaysak
+  - '@sergeymaysak'
 ha_platforms:
   - binary_sensor
   - sensor

@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 ha_codeowners:
-  - @joostlek
-  - @jgatto1
-  - @JakeBosh
+  - '@joostlek'
+  - '@jgatto1'
+  - '@JakeBosh'
 ha_platforms:
   - diagnostics
   - event

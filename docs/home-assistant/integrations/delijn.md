@@ -10,8 +10,8 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @bollewolle
-  - @Emilv2
+  - '@bollewolle'
+  - '@Emilv2'
 ha_platforms:
   - sensor
 description: 将 De Lijn（法兰德斯公共交通公司）的发车时间集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

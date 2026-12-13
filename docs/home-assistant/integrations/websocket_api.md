@@ -5,7 +5,7 @@ ha_domain: websocket_api
 ha_integration_type: system
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
+  - '@home-assistant/core'
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中设置 WebSocket API 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

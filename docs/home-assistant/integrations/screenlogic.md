@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @dieselrabbit
-  - @bdraco
+  - '@dieselrabbit'
+  - '@bdraco'
 ha_platforms:
   - binary_sensor
   - climate

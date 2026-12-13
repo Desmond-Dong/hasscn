@@ -3,10 +3,10 @@ title: 创建自动化蓝图
 description: 关于创建自动化蓝图的教程。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related:
   - docs: /docs/configuration/
-  - title: "编辑配置文件"
+  - title: '"编辑配置文件"'
   - docs: /docs/configuration/yaml/
   - docs: /docs/automation/yaml/
-  - title: "自动化中使用的 YAML"
+  - title: '"自动化中使用的 YAML"'
   - docs: /docs/script/
   - title: 脚本
   - docs: /docs/blueprint/selectors/

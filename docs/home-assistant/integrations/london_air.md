@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_config_flow: true
 ha_codeowners:
-  - @MichaelMKKelly
+  - '@MichaelMKKelly'
 ha_platforms:
   - sensor
 description: 按区域和污染物类型显示伦敦空气质量的当前状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

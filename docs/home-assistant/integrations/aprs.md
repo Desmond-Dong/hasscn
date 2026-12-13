@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @PhilRW
+  - '@PhilRW'
 ha_platforms:
   - device_tracker
 description: 关于如何在 Home Assistant 中使用 APRS 跟踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

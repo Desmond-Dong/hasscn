@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @balloob
+  - '@balloob'
 ha_platforms:
   - media_player
 description: 介绍如何通过 RS-232 串口将 Marantz 功放集成到 Home Assistant 中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

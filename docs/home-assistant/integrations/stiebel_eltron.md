@@ -13,8 +13,8 @@ ha_iot_class: Local Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @fucm
-  - @ThyMYthOS
+  - '@fucm'
+  - '@ThyMYthOS'
 ha_platforms:
   - climate
   - diagnostics

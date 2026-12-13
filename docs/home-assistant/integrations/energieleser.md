@@ -13,9 +13,9 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @AjinkyaGokhale
-  - @NiccoFink
-  - @rohit0407org
+  - '@AjinkyaGokhale'
+  - '@NiccoFink'
+  - '@rohit0407org'
 ha_platforms:
   - diagnostics
   - sensor

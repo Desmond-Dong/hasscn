@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @Drafteed
-  - @splinter98
+  - '@Drafteed'
+  - '@splinter98'
 ha_platforms:
   - media_player
   - remote

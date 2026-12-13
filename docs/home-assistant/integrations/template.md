@@ -22,8 +22,8 @@ ha_iot_class: Local Push
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @Petro31
-  - @home-assistant/core
+  - '@Petro31'
+  - '@home-assistant/core'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

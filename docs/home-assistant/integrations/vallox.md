@@ -8,10 +8,10 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @andre-richter
-  - @slovdahl
-  - @viiru-
-  - @yozik04
+  - '@andre-richter'
+  - '@slovdahl'
+  - '@viiru-'
+  - '@yozik04'
 ha_platforms:
   - binary_sensor
   - date

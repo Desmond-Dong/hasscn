@@ -6,7 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: yale
 ha_supporting_integration: Yale
 ha_codeowners:
-  - '@bdraco'
+  - '''@bdraco'''
 ha_config_flow: true
 ha_platforms:
   - binary_sensor

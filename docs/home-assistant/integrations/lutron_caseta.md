@@ -11,9 +11,9 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @swails
-  - @danaues
-  - @eclair4151
+  - '@swails'
+  - '@danaues'
+  - '@eclair4151'
 ha_platforms:
   - binary_sensor
   - button

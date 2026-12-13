@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @g4bri3lDev
+  - '@g4bri3lDev'
 ha_platforms:
   - binary_sensor
   - diagnostics

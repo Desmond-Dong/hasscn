@@ -10,8 +10,8 @@ ha_iot_class: Cloud Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Gentex-Corporation/Homelink
-  - @rjones-gentex
+  - '@Gentex-Corporation/Homelink'
+  - '@rjones-gentex'
 ha_platforms:
   - event
 description: 有关如何将 HomeLink 设备与 Home Assistant 配合使用的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

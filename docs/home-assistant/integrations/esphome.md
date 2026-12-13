@@ -10,10 +10,10 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @jesserockz
-  - @kbx81
-  - @bdraco
-  - @arturpragacz
+  - '@jesserockz'
+  - '@kbx81'
+  - '@bdraco'
+  - '@arturpragacz'
 ha_platforms:
   - alarm_control_panel
   - assist_satellite

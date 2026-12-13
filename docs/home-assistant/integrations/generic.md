@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @davet2001
+  - '@davet2001'
 ha_platforms:
   - camera
   - diagnostics

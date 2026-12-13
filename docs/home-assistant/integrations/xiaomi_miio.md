@@ -10,9 +10,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @rytilahti
-  - @syssi
-  - @starkillerOG
+  - '@rytilahti'
+  - '@syssi'
+  - '@starkillerOG'
 ha_platforms:
   - air_quality
   - alarm_control_panel

@@ -7,7 +7,7 @@ ha_ssdp: true
 ha_integration_type: device
 ha_release: 2026.11
 ha_codeowners:
-  - @drsound
+  - '@drsound'
 ha_config_flow: true
 ha_platforms:
   - media_player

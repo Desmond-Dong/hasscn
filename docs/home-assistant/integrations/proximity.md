@@ -9,7 +9,7 @@ ha_iot_class: calculated
 ha_quality_scale: internal
 ha_config_flow: true
 ha_codeowners:
-  - @mib1185
+  - '@mib1185'
 ha_platforms:
   - diagnostics
   - sensor

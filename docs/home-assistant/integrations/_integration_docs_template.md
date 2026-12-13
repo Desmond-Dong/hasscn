@@ -3,7 +3,7 @@ title: My 集成
 ha_release: 2025.3
 ha_iot_class: Local Push
 ha_codeowners:
-  - '@home-assistant/core'
+  - '''@home-assistant/core'''
 ha_domain: my_integration
 ha_integration_type: hub
 related:

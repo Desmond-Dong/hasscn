@@ -9,7 +9,7 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @Linkplay2020
+  - '@Linkplay2020'
 ha_platforms:
   - diagnostics
   - media_player

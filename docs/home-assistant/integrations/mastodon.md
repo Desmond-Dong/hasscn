@@ -9,8 +9,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @fabaff
-  - @andrew-codechimp
+  - '@fabaff'
+  - '@andrew-codechimp'
 ha_platforms:
   - binary_sensor
   - diagnostics

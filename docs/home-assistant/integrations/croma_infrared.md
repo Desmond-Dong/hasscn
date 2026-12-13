@@ -5,7 +5,7 @@ ha_categories:
 ha_release: 2026.12
 ha_iot_class: Assumed State
 ha_codeowners:
-  - @Dr-Blank
+  - '@Dr-Blank'
 ha_domain: croma_infrared
 ha_config_flow: true
 ha_platforms:

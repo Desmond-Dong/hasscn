@@ -8,7 +8,7 @@ ha_category:
 ha_iot_class: calculated
 ha_quality_scale: internal
 ha_codeowners:
-  - @frenck
+  - '@frenck'
 description: 在 Home Assistant 内运行 Python 代码，以开发和调试其运行中的内部机制。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

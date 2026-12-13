@@ -10,7 +10,7 @@ ha_iot_class: Local Polling
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @chemelli74
+  - '@chemelli74'
 ha_platforms:
   - alarm_control_panel
   - binary_sensor

@@ -5,8 +5,8 @@ ha_domain: wake_word
 ha_integration_type: entity
 ha_quality_scale: internal
 ha_codeowners:
-  - @home-assistant/core
-  - @synesthesiam
+  - '@home-assistant/core'
+  - '@synesthesiam'
 description: 在流式音频中检测唤醒词。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---

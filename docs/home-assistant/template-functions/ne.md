@@ -5,7 +5,7 @@ description: 测试两个值是否不相等。也称为 !=。 本页属于 Home 
 available_as:
   - test
 aliases:
-  - "!="
+  - '"!="'
 category: comparison
 return_type: boolean
 limited: true

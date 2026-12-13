@@ -3,14 +3,14 @@ title: YouTube
 ha_release: 2023.6
 ha_domain: youtube
 api: YouTube Data API v3
-api_link: 'https://console.cloud.google.com/apis/library/youtube.googleapis.com'
+api_link: https://console.cloud.google.com/apis/library/youtube.googleapis.com
 ha_integration_type: service
 ha_category:
   - News & social media
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @joostlek
+  - '@joostlek'
 ha_platforms:
   - diagnostics
   - sensor

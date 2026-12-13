@@ -16,7 +16,7 @@ ha_iot_class: Local Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @tomer-w
+  - '@tomer-w'
 ha_platforms:
   - binary_sensor
   - button

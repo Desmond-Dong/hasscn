@@ -12,7 +12,7 @@ ha_iot_class: Local Push
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @niracler
+  - '@niracler'
 ha_platforms:
   - binary_sensor
   - button

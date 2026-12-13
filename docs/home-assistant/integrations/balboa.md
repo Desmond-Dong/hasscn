@@ -8,8 +8,8 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 ha_codeowners:
-  - @garbled1
-  - @natekspencer
+  - '@garbled1'
+  - '@natekspencer'
 ha_platforms:
   - binary_sensor
   - climate

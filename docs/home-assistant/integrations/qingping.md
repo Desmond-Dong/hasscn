@@ -10,8 +10,8 @@ ha_iot_class: Local Push
 ha_quality_scale: gold
 ha_config_flow: true
 ha_codeowners:
-  - @bdraco
-  - @tengfeili-qingping
+  - '@bdraco'
+  - '@tengfeili-qingping'
 ha_platforms:
   - binary_sensor
   - diagnostics

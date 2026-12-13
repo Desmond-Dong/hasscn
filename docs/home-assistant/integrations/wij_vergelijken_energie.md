@@ -8,7 +8,7 @@ ha_integration_type: virtual
 ha_supporting_domain: earn_e_p1
 ha_supporting_integration: EARN-E P1 Meter
 ha_codeowners:
-  - '@Miggets7'
+  - '''@Miggets7'''
 ha_config_flow: true
 ha_platforms:
   - sensor

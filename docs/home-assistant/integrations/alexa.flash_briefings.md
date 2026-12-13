@@ -5,9 +5,9 @@ ha_domain: alexa
 ha_integration_type: system
 ha_iot_class: Cloud Push
 ha_codeowners:
-  - @home-assistant/cloud
-  - @ochlocracy
-  - @jbouwh
+  - '@home-assistant/cloud'
+  - '@ochlocracy'
+  - '@jbouwh'
 ha_platforms:
   - diagnostics
 description: 有关如何使用 Home Assistant 创建快讯简报技能的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

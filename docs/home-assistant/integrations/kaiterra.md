@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @Michsior14
+  - '@Michsior14'
 ha_platforms:
   - air_quality
   - sensor

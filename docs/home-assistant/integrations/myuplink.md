@@ -12,8 +12,8 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @pajzo
-  - @astrandb
+  - '@pajzo'
+  - '@astrandb'
 ha_platforms:
   - binary_sensor
   - diagnostics

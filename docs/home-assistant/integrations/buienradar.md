@@ -8,9 +8,9 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
-  - @mjj4791
-  - @ties
-  - @Robbie1221
+  - '@mjj4791'
+  - '@ties'
+  - '@Robbie1221'
 ha_platforms:
   - camera
   - sensor

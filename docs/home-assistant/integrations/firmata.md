@@ -7,7 +7,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_quality_scale: legacy
 ha_codeowners:
-  - @DaAwesomeP
+  - '@DaAwesomeP'
 ha_platforms:
   - binary_sensor
   - light

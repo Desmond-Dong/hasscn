@@ -1,5 +1,5 @@
 ---
-title: 'Vogel''s MotionMount'
+title: Vogel's MotionMount
 ha_release: 2024.1
 ha_domain: motionmount
 ha_integration_type: device
@@ -9,13 +9,13 @@ ha_iot_class: Local Push
 ha_quality_scale: bronze
 ha_config_flow: true
 ha_codeowners:
-  - @Wernes-vogels
+  - '@Wernes-vogels'
 ha_platforms:
   - binary_sensor
   - number
   - select
   - sensor
-description: '将 Vogel''s MotionMount 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+description: 将 Vogel's MotionMount 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 search: false
 ---
 

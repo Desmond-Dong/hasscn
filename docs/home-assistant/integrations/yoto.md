@@ -9,8 +9,8 @@ ha_iot_class: Cloud Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @cdnninja
-  - @piitaya
+  - '@cdnninja'
+  - '@piitaya'
 ha_platforms:
   - binary_sensor
   - diagnostics

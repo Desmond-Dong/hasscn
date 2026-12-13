@@ -8,7 +8,7 @@ ha_domain: google_assistant
 ha_integration_type: system
 ha_iot_class: Cloud Push
 ha_codeowners:
-  - @home-assistant/cloud
+  - '@home-assistant/cloud'
 ha_platforms:
   - button
   - diagnostics

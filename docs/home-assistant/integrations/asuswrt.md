@@ -9,9 +9,9 @@ ha_category:
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
-  - @kennedyshead
-  - @ollo69
-  - @Vaskivskyi
+  - '@kennedyshead'
+  - '@ollo69'
+  - '@Vaskivskyi'
 ha_platforms:
   - device_tracker
   - diagnostics

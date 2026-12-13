@@ -10,7 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 ha_codeowners:
-  - @UgaitzEtxebarria
+  - '@UgaitzEtxebarria'
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成 Bizkaibus 出行时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

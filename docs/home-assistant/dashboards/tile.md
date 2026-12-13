@@ -8,7 +8,7 @@ related:
   - title: 卡片操作
   - docs: /dashboards/naming/
   - title: 实体与卡片命名
-  - docs:  /dashboards/features/
+  - docs: /dashboards/features/
   - title: 卡片功能
   - docs: /dashboards/cards/
   - title: 仪表盘卡片

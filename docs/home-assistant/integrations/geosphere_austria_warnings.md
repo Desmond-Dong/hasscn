@@ -9,7 +9,7 @@ ha_iot_class: Cloud Polling
 ha_quality_scale: silver
 ha_config_flow: true
 ha_codeowners:
-  - @tklecka
+  - '@tklecka'
 ha_platforms:
   - sensor
 description: 如何在 Home Assistant 中集成 GeoSphere Austria 官方天气预警的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。

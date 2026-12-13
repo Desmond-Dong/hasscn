@@ -11,7 +11,7 @@ ha_domain: nature_remo
 ha_platforms:
   - sensor
 ha_codeowners:
-  - @tnj
+  - '@tnj'
 ha_integration_type: hub
 ha_quality_scale: bronze
 ha_category:

@@ -7,11 +7,11 @@ related:
   - docs: /docs/templating/types/
   - title: 类型与转换
   - docs: /template-functions/typeof/
-  - title: "`typeof` 函数"
+  - title: '"`typeof` 函数"'
   - docs: /template-functions/has_value/
-  - title: "`has_value` 函数"
+  - title: '"`has_value` 函数"'
   - docs: /template-functions/default/
-  - title: "`default` 过滤器"
+  - title: '"`default` 过滤器"'
   - docs: /docs/templating/yaml/
   - title: YAML 中的模板
   - url: https://community.home-assistant.io/

@@ -9,7 +9,7 @@ ha_iot_class: Cloud Push
 ha_quality_scale: platinum
 ha_config_flow: true
 ha_codeowners:
-  - @tr4nt0r
+  - '@tr4nt0r'
 ha_platforms:
   - diagnostics
   - event
