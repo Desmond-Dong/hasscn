@@ -9,7 +9,7 @@ description: AI 风头正劲，人人都在把它加进各种东西。我们做�
 
 过去人们常说_计算机不会说谎_。它们是确定性的，零和一按照我们给定的规则执行。而 AI 则恰恰相反。AI 模型会产生幻觉，其输出无法被完全信任——然而当前的潮流却是把 AI 塞进所有能想象到的产品中。Home Assistant 不会追逐最新的潮流，而是专注于打造持久且可持续的智能家居。我们对此确实有自己的想法，所以让我们来聊聊智能家居中的 AI。
 
-Home Assistant 在成为 AI 智能家居平台方面具有得天独厚的优势。作为[我们开放家庭（Open Home）价值观](https://www.openhomefoundation.org/)的一部分，我们相信用户拥有自己的数据（我们知道这是个新颖的概念），并且可以决定如何处理这些数据。这就是为什么 Home Assistant 将所有用户数据存储在本地，包括丰富的历史记录，并为任何人提供强大的 API，让他们可以在其之上构建任何东西——没有任何限制。[赋予用户对家庭的真正控制权](/home-assistant/blog/2016/01/19/perfect-home-automation/#limit-the-impact-of-false-positives-and-negatives)是我们 DNA 的一部分，这也有助于减少由幻觉导致的误报的影响。所有这些使 Home Assistant 成为任何想要为智能家居构建强大 AI 解决方案的人的完美基础——这是其他任何大型平台都无法做到的。
+Home Assistant 在成为 AI 智能家居平台方面具有得天独厚的优势。作为[我们开放家庭（Open Home）价值观](https://www.openhomefoundation.org/)的一部分，我们相信用户拥有自己的数据（我们知道这是个新颖的概念），并且可以决定如何处理这些数据。这就是为什么 Home Assistant 将所有用户数据存储在本地，包括丰富的历史记录，并为任何人提供强大的 API，让他们可以在其之上构建任何东西——没有任何限制。[赋予用户对家庭的真正控制权](/home-assistant/blog/2016-01-19-perfect-home-automation/#limit-the-impact-of-false-positives-and-negatives)是我们 DNA 的一部分，这也有助于减少由幻觉导致的误报的影响。所有这些使 Home Assistant 成为任何想要为智能家居构建强大 AI 解决方案的人的完美基础——这是其他任何大型平台都无法做到的。
 
 在我们研究了 AI 之后（[更多信息见下文](#the-foundation-for-ai-experimentation-in-the-smart-home)），我们得出结论：目前_还没有_值得使用的 AI 驱动的解决方案。如果它可能出错、让你花钱，甚至[伤害地球](https://www.theguardian.com/commentisfree/article/2024/may/30/ugly-truth-ai-chatgpt-guzzling-resources-environment)，你还会想要在仪表盘顶部显示你家的摘要吗？
 
@@ -23,11 +23,11 @@ _特别感谢以下贡献者：[@shulyaka](https://github.com/Shulyaka)、[@tron
 
 ## 智能家居中 AI 实验的基础
 
-我们希望让 LLM 与 Home Assistant 一起使用变得简单。到目前为止，Home Assistant 允许你配置由 LLM 驱动的 [AI 智能体](#ai-agents)，你可以与之对话，但 LLM 无法控制 Home Assistant。随着 [Home Assistant 2024.6](/home-assistant/blog/2024/06/05/release-20246/) 的发布，这一切在本周发生了改变，它使来自 Google Gemini 和 OpenAI ChatGPT 的 AI 智能体能够与你的家进行交互。你可以在 Assist（[我们的语音助手](/home-assistant/voice_control/)）中使用它，或者在脚本和自动化中与智能体交互，以做出决策或标注数据。
+我们希望让 LLM 与 Home Assistant 一起使用变得简单。到目前为止，Home Assistant 允许你配置由 LLM 驱动的 [AI 智能体](#ai-agents)，你可以与之对话，但 LLM 无法控制 Home Assistant。随着 [Home Assistant 2024.6](/home-assistant/blog/2024-06-05-release-20246/) 的发布，这一切在本周发生了改变，它使来自 Google Gemini 和 OpenAI ChatGPT 的 AI 智能体能够与你的家进行交互。你可以在 Assist（[我们的语音助手](/home-assistant/voice_control/)）中使用它，或者在脚本和自动化中与智能体交互，以做出决策或标注数据。
 
 在 Assist 中使用智能体，你可以告诉 Home Assistant 要做什么，而不必担心确切的命令语句是否被理解。甚至组合命令和引用之前的命令也能正常工作！
 
-而且因为这_只是_ Assist，它可以在 [Android](/home-assistant/blog/2023/07/20/year-of-the-voice-chapter-3/)、[iOS](/home-assistant/blog/2024/05/22/companion-app-for-ios-20245-assist/#assist-on-ios)、[传统座机电话](/home-assistant/voice_control/worlds-most-private-voice-assistant/)和[13 美元的语音卫星设备](/home-assistant/voice_control/thirteen-usd-voice-remote/)上运行 😁
+而且因为这_只是_ Assist，它可以在 [Android](/home-assistant/blog/2023-07-20-year-of-the-voice-chapter-3/)、[iOS](/home-assistant/blog/2024-05-22-companion-app-for-ios-20245-assist/#assist-on-ios)、[传统座机电话](/home-assistant/voice_control/worlds-most-private-voice-assistant/)和[13 美元的语音卫星设备](/home-assistant/voice_control/thirteen-usd-voice-remote/)上运行 😁
 
 <p class="img"><img src='/home-assistant/images/blog/2024-06-ai-agents-for-the-smart-home/01-assist.png' alt='Assist interface showing LLM command processing'/>LLM 让 Assist 能够理解更丰富多样的命令。</p>
 
@@ -78,7 +78,7 @@ Nigel 和 Sean 曾试验过让 AI 负责多个任务。他们的测试表明，�
 
 ## 定义 AI 智能体
 
-作为去年[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)的一部分，我们开发了一个对话集成，允许用户通过对话智能体与 Home Assistant 聊天和交谈。除了 Home Assistant 使用字符串匹配的对话引擎之外，用户还可以选择要与之对话的 LLM 提供商。这些是我们的第一批 AI 智能体。
+作为去年[语音之年](/home-assistant/blog/2022-12-20-year-of-voice/)的一部分，我们开发了一个对话集成，允许用户通过对话智能体与 Home Assistant 聊天和交谈。除了 Home Assistant 使用字符串匹配的对话引擎之外，用户还可以选择要与之对话的 LLM 提供商。这些是我们的第一批 AI 智能体。
 
 设置 [Google Generative AI](/home-assistant/integrations/google_generative_ai_conversation/)、[OpenAI](/home-assistant/integrations/openai_conversation/) 或 [Ollama](/home-assistant/integrations/ollama/)，你就会得到一个在 Home Assistant 中表示为对话实体的 AI 智能体。对于每个智能体，用户都可以配置 LLM 模型和指令提示词。提示词可以设置为一个即时渲染的模板，允许用户与 LLM 分享关于他们房子的实时信息。
 

@@ -9,13 +9,13 @@ description: 我们已认证 4 款 Aqara 设备，它们均为首批使用"Works
 
 我们很高兴地宣布，Aqara 将把多款设备加入我们的 [Works with Home Assistant](https://partner.home-assistant.io/) 认证计划。我们知道，Aqara 是社区中许多人乐于推荐的品牌，因为它在 Zigbee 和 Matter 方面提供了可靠的选择。
 
-这是自[我们最近更新该计划](/home-assistant/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/)以来首个加入的合作伙伴，意味着它是第一个加入"对特定设备进行认证"的合作伙伴，让你更容易看出哪些设备能在 Home Assistant 中带来最佳体验。它也将是首个使用我们"Works via Matter with Home Assistant"徽章的合作伙伴，为配合 Home Assistant [业界领先的 Matter 支持](https://www.matteralpha.com/news/new-home-assistant-update-matter-1-3-ai-automation)提供了一些出色的选择。
+这是自[我们最近更新该计划](/home-assistant/blog/2024-08-08-works-with-home-assistant-becomes-part-ohf/)以来首个加入的合作伙伴，意味着它是第一个加入"对特定设备进行认证"的合作伙伴，让你更容易看出哪些设备能在 Home Assistant 中带来最佳体验。它也将是首个使用我们"Works via Matter with Home Assistant"徽章的合作伙伴，为配合 Home Assistant [业界领先的 Matter 支持](https://www.matteralpha.com/news/new-home-assistant-update-matter-1-3-ai-automation)提供了一些出色的选择。
 
 <!--more-->
 
 ## Matter 落地成真
 
-Aqara 是 Matter 的早期采用者，其许多新产品都支持该标准，这对于[连接到 Home Assistant](/home-assistant/blog/2024/01/25/matter-livestream-blog/) 来说非常棒。Matter 允许通过将设备直接连接到 Home Assistant 来实现本地控制，让你的智能家居数据保留在家中。Matter 是一个完全基于本地 IP 的协议，利用你现有的以太网和 Wi-Fi 网络，但它也可以使用 [Thread](/home-assistant/integrations/thread/)，许多 Aqara 设备都利用了这一点。Thread 设备可以使用 [Connect ZBT-1](https://www.home-assistant.io/connectzbt1) 直接连接到 Home Assistant，也可以通过你可能已经拥有的其他[智能家居生态系统](/home-assistant/connectivity/thread/#google)的现有集线器（Thread 边界路由器）连接到 Home Assistant，包括 Aqara Hub M3。
+Aqara 是 Matter 的早期采用者，其许多新产品都支持该标准，这对于[连接到 Home Assistant](/home-assistant/blog/2024-01-25-matter-livestream-blog/) 来说非常棒。Matter 允许通过将设备直接连接到 Home Assistant 来实现本地控制，让你的智能家居数据保留在家中。Matter 是一个完全基于本地 IP 的协议，利用你现有的以太网和 Wi-Fi 网络，但它也可以使用 [Thread](/home-assistant/integrations/thread/)，许多 Aqara 设备都利用了这一点。Thread 设备可以使用 [Connect ZBT-1](https://www.home-assistant.io/connectzbt1) 直接连接到 Home Assistant，也可以通过你可能已经拥有的其他[智能家居生态系统](/home-assistant/connectivity/thread/#google)的现有集线器（Thread 边界路由器）连接到 Home Assistant，包括 Aqara Hub M3。
 
 与其他标准相比，Matter 的一大超能力是能够同时通过多个不同的生态系统控制这些设备。例如，Aqara 门锁可以通过 Home Assistant 自动化解锁，然后通过向 Apple Homepod 发出的语音指令上锁。
 

@@ -76,7 +76,7 @@ GitHub 发布了他们的 [State of the Octoverse](https://octoverse.github.com/
 
 <p class='img'><img src='/home-assistant/images/blog/2019-11-state-of-the-union/almond.png' alt='Short description of what Almond is.'>Almond 的简要介绍。</p>
 
-更多信息请查看[发布公告博客](/home-assistant/blog/2019/11/20/privacy-focused-voice-assistant/)。
+更多信息请查看[发布公告博客](/home-assistant/blog/2019-11-20-privacy-focused-voice-assistant/)。
 
 ### Ada，由 Home Assistant 驱动的语音助手
 
@@ -84,7 +84,7 @@ GitHub 发布了他们的 [State of the Octoverse](https://octoverse.github.com/
 
 你可以独立运行它，或作为 hass.io 附加组件运行。
 
-更多信息请查看[发布公告博客](/home-assistant/blog/2019/11/20/privacy-focused-voice-assistant/)。
+更多信息请查看[发布公告博客](/home-assistant/blog/2019-11-20-privacy-focused-voice-assistant/)。
 
 [源代码](https://github.com/home-assistant/ada)。
 

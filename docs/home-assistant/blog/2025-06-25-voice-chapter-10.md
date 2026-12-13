@@ -44,7 +44,7 @@ ESPHome 2025.5.0 版本已包含所有这些组件！我们不仅仅是把代码
 
 ### Speech-to-Phrase 更加流畅
 
-[如果你错过了](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，我们构建了自己的本地运行的语音转文本（STT）工具，即使在硬件受限的设备上也能快速运行。[Speech-to-Phrase](https://github.com/OHF-Voice/speech-to-phrase) 的工作方式与其他 STT 工具略有不同，它只接受特定的预定短语，因此得名。我们一直在大步前进，使其成为家庭本地隐私语音控制的最佳选择。
+[如果你错过了](/home-assistant/blog/2025-02-13-voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，我们构建了自己的本地运行的语音转文本（STT）工具，即使在硬件受限的设备上也能快速运行。[Speech-to-Phrase](https://github.com/OHF-Voice/speech-to-phrase) 的工作方式与其他 STT 工具略有不同，它只接受特定的预定短语，因此得名。我们一直在大步前进，使其成为家庭本地隐私语音控制的最佳选择。
 
 Speech-to-Phrase 的句子格式正在升级！除了让社区成员更容易贡献之外，它现在还允许更全面的测试，以确保与现有 Home Assistant 命令的兼容性。
 

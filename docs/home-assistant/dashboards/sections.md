@@ -269,7 +269,7 @@ views:
 
 ## 关于分区视图布局
 
-要了解有关分区视图的设计决策和网格布局的所有信息，请参阅[仪表盘第一章博客文章](/home-assistant/blog/2024/03/04/dashboard-chapter-1/)。
+要了解有关分区视图的设计决策和网格布局的所有信息，请参阅[仪表盘第一章博客文章](/home-assistant/blog/2024-03-04-dashboard-chapter-1/)。
 
 ## YAML 配置
 

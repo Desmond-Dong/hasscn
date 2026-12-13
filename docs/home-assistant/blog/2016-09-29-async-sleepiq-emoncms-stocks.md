@@ -25,7 +25,7 @@ description: 迁移至异步架构，支持 SleepIQ、OpenALPR 和 EmonCMS，以
 
 ### 隐藏自动化规则
 
-从 0.28 开始，[自动化规则](/home-assistant/blog/2016/09/10/notify-group-reload-api-pihole/#reload-automation-rules)可以直接从前端重新加载。
+从 0.28 开始，[自动化规则](/home-assistant/blog/2016-09-10-notify-group-reload-api-pihole/#reload-automation-rules)可以直接从前端重新加载。
 
 ### 所有更改
 

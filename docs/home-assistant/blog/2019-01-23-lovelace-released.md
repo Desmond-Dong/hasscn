@@ -5,7 +5,7 @@ description: 经过 8 个月的开发，我们自豪地发布全新的 Lovelace 
 
 # Lovelace UI released!
 
-今天，我们很高兴地宣布，在过去 8 个月里一直处于测试阶段的新 Lovelace UI，将成为 [Home Assistant 0.86](/home-assistant/blog/2019/01/23/release-86/) 的新默认界面。借助 Lovelace，我们为 Home Assistant 采用了构建用户界面的全新方式。我们不再将您 UI 的外观和风格存储在 configuration.yaml 中，也不再需要为更改而重启。借助 Lovelace，我们将 UI 相关的事务保留在 UI<sup>1</sup> 中，从而解锁了一整套全新的功能：
+今天，我们很高兴地宣布，在过去 8 个月里一直处于测试阶段的新 Lovelace UI，将成为 [Home Assistant 0.86](/home-assistant/blog/2019-01-23-release-86/) 的新默认界面。借助 Lovelace，我们为 Home Assistant 采用了构建用户界面的全新方式。我们不再将您 UI 的外观和风格存储在 configuration.yaml 中，也不再需要为更改而重启。借助 Lovelace，我们将 UI 相关的事务保留在 UI<sup>1</sup> 中，从而解锁了一整套全新的功能：
 
  - [24 种卡片](/home-assistant/dashboards/alarm-panel/)，供您随心放置和配置。
  - UI 编辑器。一个用于管理 Lovelace UI 的配置界面，编辑卡片时还支持实时预览。

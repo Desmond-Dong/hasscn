@@ -17,6 +17,6 @@ Home Assistant 中的 KNX 集成让用户能够借助 Home Assistant 的强大�
 <img src='/home-assistant/images/blog/2023-06-27-knx-collaboration/panel.png' alt="The KNX panel in Home Assistant" class='no-shadow'>
 <br><br>
 
-Home Assistant 于 2016 年 7 月在 [Home Assistant 0.24](/home-assistant/blog/2016/07/16/sqlalchemy-knx-join-simplisafe/) 中引入了 KNX 集成。自 7 年前推出以来，社区一直在持续改进它。该开发目前由 [marvin-w](https://github.com/marvin-w) 和 [farmio](https://github.com/farmio) 领导，他们将此集成提升到了白金质量级别。
+Home Assistant 于 2016 年 7 月在 [Home Assistant 0.24](/home-assistant/blog/2016-07-16-sqlalchemy-knx-join-simplisafe/) 中引入了 KNX 集成。自 7 年前推出以来，社区一直在持续改进它。该开发目前由 [marvin-w](https://github.com/marvin-w) 和 [farmio](https://github.com/farmio) 领导，他们将此集成提升到了白金质量级别。
 
 像 KNX 这样的组织优先考虑与 Home Assistant 的无缝集成，并与集成开发者直接合作，这是一个激动人心的时刻。我们对目前的发展方向感到无比高兴。

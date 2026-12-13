@@ -25,4 +25,4 @@ HomeSeer Z-Wave 设备可在本地工作，并与 Home Assistant 中的 Z-Wave �
 
 PS：我们正在积极努力，让 HomeSeer [Z-NET G3](https://shop.homeseer.com/collections/z-wave-products/products/z-net-g3-remote-z-wave-interface) 更容易集成到 Home Assistant 中
 
-_[了解有关 Works with Home Assistant 合作伙伴计划的更多信息。](/home-assistant/blog/2022/07/12/partner-program/)_
+_[了解有关 Works with Home Assistant 合作伙伴计划的更多信息。](/home-assistant/blog/2022-07-12-partner-program/)_

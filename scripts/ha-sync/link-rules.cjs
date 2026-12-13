@@ -1,5 +1,7 @@
 // 站内链接重命名规则（单一来源）：渲染后修补与一次性死链修复共用
 // 每条规则匹配旧路径（含尾部分界），替换为本站当前在用的路由。
+const fs = require('fs');
+const path = require('path');
 const RENAMES = [
   // 连接方式 slug 改名
   { re: /\/home-assistant\/connectivity\/rf(?![A-Za-z0-9_.-])/g, to: '/home-assistant/connectivity/radio-frequency' },
@@ -15,6 +17,11 @@ const RENAMES = [
   { re: /\/home-assistant\/dashboards\/changelog(?![A-Za-z0-9_.-])/g, to: '/home-assistant/dashboards' },
   // 旧博客永久链接
   { re: /\/home-assistant\/blog\/2021\/01\/22\/security-disclosure(?![A-Za-z0-9_.-])/g, to: '/home-assistant/blog/2021-01-21-security-disclosure' },
+  // 其余旧日期式博客链接 /blog/YYYY/MM/DD/slug → /blog/YYYY-MM-DD-slug
+  {
+    re: /\/home-assistant\/blog\/(\d{4})\/(\d{2})\/(\d{2})\/([^/?#\s)<>]+)/g,
+    to: '/home-assistant/blog/$1-$2-$3-$4',
+  },
   // 文档迁移
   { re: /\/home-assistant\/docs\/mqtt\/discovery(?![A-Za-z0-9_.-])/g, to: '/home-assistant/integrations/mqtt' },
   { re: /\/home-assistant\/docs\/mqtt(?![A-Za-z0-9_.-])/g, to: '/home-assistant/integrations/mqtt' },
@@ -52,4 +59,39 @@ function applyRenames(text) {
   return out;
 }
 
-module.exports = { RENAMES, COMPONENTS_RE, applyRenames };
+// 上游正文/包含文件里存在以站点根开头的相对链接（/images/...、/integrations/... 等），
+// 本站文档挂在 /home-assistant 下，需要整体加前缀。仅在目标确实存在时改写，
+// 避免误伤代码示例（如 /local/my_image.jpg）或站外路径。
+function makeRootResolver(tgtDir, pubDir) {
+  return (p) => {
+    if (!p.startsWith('/') || p.startsWith('//')) return p;
+    if (p === '/home-assistant' || p.startsWith('/home-assistant/')) return p;
+    const clean = p.replace(/[?#].*$/, '');
+    const rel = clean.slice(1).replace(/\/$/, '');
+    if (!rel) return p;
+    let hit = false;
+    try {
+      hit =
+        fs.existsSync(path.join(pubDir, rel)) ||
+        fs.existsSync(path.join(tgtDir, `${rel}.md`)) ||
+        fs.existsSync(path.join(tgtDir, rel, 'index.md')) ||
+        fs.existsSync(path.join(tgtDir, rel));
+    } catch {
+      hit = false;
+    }
+    return hit ? `/home-assistant${p}` : p;
+  };
+}
+
+function prefixRootRelative(text, tgtDir, pubDir) {
+  const resolve = makeRootResolver(tgtDir, pubDir);
+  const keep = [];
+  const keepTok = (m) => `\u0001${keep.push(m) - 1}\u0001`;
+  // 围栏代码与行内代码不参与改写
+  let out = text.replace(/```[\s\S]*?```/g, keepTok).replace(/`[^`\n]*`/g, keepTok);
+  out = out.replace(/\]\((\/[^)\s]+)\)/g, (m, p) => `](${resolve(p)})`);
+  out = out.replace(/(\b(?:src|href)=)(['"])(\/[^'"\s>]+)\2/g, (m, a, q, p) => `${a}${q}${resolve(p)}${q}`);
+  return out.replace(/\u0001(\d+)\u0001/g, (_, i) => keep[Number(i)]);
+}
+
+module.exports = { RENAMES, COMPONENTS_RE, applyRenames, prefixRootRelative };

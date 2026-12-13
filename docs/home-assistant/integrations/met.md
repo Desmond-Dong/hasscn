@@ -50,9 +50,9 @@ description: 如何将 Met.no 集成到 Home Assistant 的说明。 本页属于
 在初始设置期间，如果您设置了家庭位置，Home Assistant 会为该位置设置此集成。
 此预报跟随您的家庭位置。
 当您更改家庭位置时，预报也会随之更改。
-要更改您的家庭位置，请按照[编辑家庭信息](/docs/configuration/basic/#editing-the-home-information)中的步骤操作。
+要更改您的家庭位置，请按照[编辑家庭信息](/home-assistant/docs/configuration/basic/#editing-the-home-information)中的步骤操作。
 
-要为更多地点获取预报，请为每个地点[添加一个服务](/common-tasks/general/integrations/#adding-another-instance-of-an-integration)。
+要为更多地点获取预报，请为每个地点[添加一个服务](/home-assistant/common-tasks/general/integrations/#adding-another-instance-of-an-integration)。
 **位置**地图从您的家庭位置开始。
 您自行添加的预报会保留在其所在位置，即使您之后更改了家庭位置也是如此。
 
@@ -61,7 +61,7 @@ description: 如何将 Met.no 集成到 Home Assistant 的说明。 本页属于
 如果没有名称，它会显示该地点的坐标，例如 `Met.no (59.91, 10.75)`。
 对于其他地点的预报，您通常不需要 区域。
 当该地点属于您的家庭时，区域会很有帮助，例如您设置为区域的度假屋。
-要了解更多信息，请参阅[区域](/docs/organizing/areas/)。
+要了解更多信息，请参阅[区域](/home-assistant/docs/organizing/areas/)。
 
 ## 配置选项
 

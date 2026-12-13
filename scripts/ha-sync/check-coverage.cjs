@@ -57,7 +57,11 @@ function walk(dir) {
 }
 
 // 比较时忽略链接目标差异（外链化/剥离后的链接文字保持不变）
-const normLine = (l) => l.replace(/\[([^\]\n]+)\]\([^)\s]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+const normLine = (l) => l
+  .replace(/\[([^\]\n]+)\]\([^)\s]*\)/g, '$1')
+  .replace(/(href|src)="[^"]*"/gi, '$1')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 const rows = [];
 // 手工/脚本生成的跳转页不按源文覆盖率校验

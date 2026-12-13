@@ -29,4 +29,4 @@ Paulus
 
 **编辑：2021 年 1 月 22 日**：更多详细信息现已发布在[披露文章](/home-assistant/blog/2021-01-21-security-disclosure/)中。
 
-**编辑：2021 年 1 月 23 日**：此[第二篇披露文章](/home-assistant/blog/2021/01/23/security-disclosure2/)中披露了更多安全漏洞。
+**编辑：2021 年 1 月 23 日**：此[第二篇披露文章](/home-assistant/blog/2021-01-23-security-disclosure2/)中披露了更多安全漏洞。

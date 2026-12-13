@@ -78,7 +78,7 @@ description: 使用可视化编辑器构建你的第一个 Home Assistant 自动
    - 例如，`Dim living room light the night before a workday`。
 7. [测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
 
-<a href="/getting-started/presence-detection/" class="link-card next-step">
+<a href="/home-assistant/getting-started/presence-detection/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Presence detection</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

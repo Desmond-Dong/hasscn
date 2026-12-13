@@ -60,7 +60,7 @@ Paulus 和 Frenck 在周五、周日和周一参加了主题演讲彩排，为�
 
 第一天我们在[开源展区](https://github.blog/open-source/10-projects-in-the-open-source-zone-at-github-universe-2024/)设有展位，同时我还要代表 Home Assistant 参加一个小组讨论。该环节名为 [Cha-ching! How to attract funding for your open source projects](https://reg.githubuniverse.com/flow/github/universe24/attendee-portal/page/sessioncatalog/session/1715376172449001OEqW)；我非常兴奋能讲述我们的故事，因为 Home Assistant 是由你们——社区——通过我们的 [Home Assistant Link 订阅](/home-assistant/cloud/)（前身为 Home Assistant Cloud）资助的，而不是投资者。令我惊喜的是，小组中的其他人也分享了与我们相同的理念，即通过社区支持来构建可持续的项目！我与几位从事其他开源项目（如 Homebrew 和 Ladybird）的人进行了愉快的交流。
 
-我们的展位非常成功，许多社区成员来到我们面前，告诉我们他们有多热爱 Home Assistant，还有一些从未听说过我们的人也好奇地想了解更多。我们惊讶地听到，有些人还没有尝试过我们在展位上演示的[新版 Sections 仪表盘](/home-assistant/blog/2024/11/06/release-202411/#sections-dashboard-no-longer-experimental)。能当面获得这些反馈真的非常有用。他们所有人都拿了贴纸。😆
+我们的展位非常成功，许多社区成员来到我们面前，告诉我们他们有多热爱 Home Assistant，还有一些从未听说过我们的人也好奇地想了解更多。我们惊讶地听到，有些人还没有尝试过我们在展位上演示的[新版 Sections 仪表盘](/home-assistant/blog/2024-11-06-release-202411/#sections-dashboard-no-longer-experimental)。能当面获得这些反馈真的非常有用。他们所有人都拿了贴纸。😆
 
 <p class='img'><img src='/home-assistant/images/blog/2024-11-universe/booth.jpg' alt="Our booth in the Open Source Zone">我们在<a href="https://github.blog/open-source/10-projects-in-the-open-source-zone-at-github-universe-2024/">开源展区</a>的展位</p>
 

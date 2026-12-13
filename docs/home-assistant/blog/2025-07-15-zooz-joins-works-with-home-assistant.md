@@ -15,7 +15,7 @@ description: Z-Wave 设备种类丰富，部分设备在特定地区支持 Long-
 
 Zooz 起初并不是制造商，而是智能设备的零售商。他们对客户支持如此专注，以至于很快意识到自己可以比市场上现有的制造商做得更好，于是转而打造自己的产品。他们专注于 Z-Wave，看重其互操作性和安全性，并为这些设备提供易于理解的安装指南。他们的网站上还有丰富的知识库，以及响应非常迅速的支持团队。
 
-作为 Z-Wave 专家，他们是 Z-Wave Alliance 的成员（[Paulus 也是该组织的成员](/home-assistant/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，代表开源社区发声）。虽然 Zooz 总部位于美国，但他们的许多产品在全球范围内都有销售。
+作为 Z-Wave 专家，他们是 Z-Wave Alliance 的成员（[Paulus 也是该组织的成员](/home-assistant/blog/2024-09-24-we-are-joining-the-z-wave-alliance-board/)，代表开源社区发声）。虽然 Zooz 总部位于美国，但他们的许多产品在全球范围内都有销售。
 
 ## 有 Zooz 才行
 

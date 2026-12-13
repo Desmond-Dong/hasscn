@@ -9,7 +9,7 @@ description: 我们为 Home Assistant 推出了焕然一新、更加精致的标
 
 大家好，我是 Madelena。你们也许通过[我](https://www.reddit.com/r/homeassistant/comments/uc79cv/a_maximalist_approach_on_designing_the_ha/)[之前](https://www.reddit.com/r/homeassistant/comments/vncni6/eink_displays_are_great_for_blending_in_with_the/)的[一些](https://madelenamak.com/design/)[项目](https://github.com/Madelena)认识我。🙂
 
-正如你们可能已经从我们庆祝 [Home Assistant 十周年](/home-assistant/blog/2023/09/17/10-years-home-assistant/)的活动中听到的，我们正在对 logo 进行一些调整！这可不是小事，因为 logo 是 Home Assistant 品牌形象的重要组成部分，也代表着我们社区的贡献。这个 logo 已经陪伴我们走过了 8 年。当我们看到它时，它代表着我们所有人都为之自豪的工作成果。
+正如你们可能已经从我们庆祝 [Home Assistant 十周年](/home-assistant/blog/2023-09-17-10-years-home-assistant/)的活动中听到的，我们正在对 logo 进行一些调整！这可不是小事，因为 logo 是 Home Assistant 品牌形象的重要组成部分，也代表着我们社区的贡献。这个 logo 已经陪伴我们走过了 8 年。当我们看到它时，它代表着我们所有人都为之自豪的工作成果。
 
 _对于想要使用我们 logo 的朋友，以及想了解更多细节的朋友，最新的品牌指南和 logo 素材可以在[我们的设计仓库中找到。](https://design.home-assistant.io/#brand/logo)_
 
@@ -27,7 +27,7 @@ _对于想要使用我们 logo 的朋友，以及想了解更多细节的朋友�
 
 随着 Home Assistant 变得越来越强大，它的用户群也开始扩大。来自各行各业的用户开始用 Home Assistant 打造自己的智能家居，人们开始热议它，贡献者也围绕它聚集起来。项目的品牌形象自然而然地形成了。我们用户的家人和室友也开始使用 Home Assistant，因此需要一个更友好、更令人印象深刻的使用体验。
 
-2015 年，[Jeremy Geltman 挺身而出](/home-assistant/blog/2015/03/08/new-logo/)，为 Home Assistant 贡献了一个全新的 logo。新 logo 遵循了 Google 的 Material Design 设计语言。Home Assistant 是伴随着 Material Design 一起成长的——它在发布时就采用了第一版 Material Design，因此同样的设计语言也被应用到了我们的 logo 上。它使用了 Home Assistant 界面中的蓝色，并提供了两个版本：一个高细节版本（用于主屏幕图标等）和一个简洁版本（用于网站图标等）。
+2015 年，[Jeremy Geltman 挺身而出](/home-assistant/blog/2015-03-08-new-logo/)，为 Home Assistant 贡献了一个全新的 logo。新 logo 遵循了 Google 的 Material Design 设计语言。Home Assistant 是伴随着 Material Design 一起成长的——它在发布时就采用了第一版 Material Design，因此同样的设计语言也被应用到了我们的 logo 上。它使用了 Home Assistant 界面中的蓝色，并提供了两个版本：一个高细节版本（用于主屏幕图标等）和一个简洁版本（用于网站图标等）。
 
 <img class='no-shadow' src='/home-assistant/images/blog/2023-09-ha10/logo 2.png' alt='The material design Home Assistant logo.'>
 

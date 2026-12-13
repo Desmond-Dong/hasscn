@@ -27,13 +27,13 @@ description: MicroWakeWord v2 带来了巨大改进，我们还推出了高级�
 
 [Kevin Ahrendt](https://github.com/kahrendt) 曾是一位数学教授，他在业余时间承担了这项任务，创建了 [microWakeWord](https://github.com/kahrendt/microWakeWord)。这是一个针对微控制器优化的唤醒词引擎，能够快速、可靠地运行。它是为 ESPHome 开发的，但也可以独立使用，并采用 Apache 2.0 开源许可证。从此再也不会有人需要为唤醒词付费了。
 
-在[第六章直播](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-LpcRLiMjGg3&t=863)中，我们深入探讨了如何在如此精简的硬件上实现这种语音处理（我们说的是上世纪 90 年代末 PC 级别的内存和 CPU 性能）。正是在上一章中，我们发布了 [microWakeWord v1](/home-assistant/blog/2024/02/21/voice-chapter-6/)，当时它只能在 ESP32-S3 芯片上运行。从那以后发生了很多事情，而且一切都*棒极了*。
+在[第六章直播](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-LpcRLiMjGg3&t=863)中，我们深入探讨了如何在如此精简的硬件上实现这种语音处理（我们说的是上世纪 90 年代末 PC 级别的内存和 CPU 性能）。正是在上一章中，我们发布了 [microWakeWord v1](/home-assistant/blog/2024-02-21-voice-chapter-6/)，当时它只能在 ESP32-S3 芯片上运行。从那以后发生了很多事情，而且一切都*棒极了*。
 
 ### microWakeWord 和 Kevin 加入团队 <!-- omit in toc -->
 
 我们自豪地宣布，microWakeWord 已成为[开放之家基金会](https://www.openhomefoundation.org/)（OHF）的合作伙伴。该基金会拥有并支持 Home Assistant、ESPHome 以及我们的文本转语音引擎 Piper。合作伙伴地位认可了 microWakeWord 作为开放之家的重要技术。
 
-Home Assistant Link（前身为 Home Assistant Cloud）背后的公司 Nabu Casa 没有任何投资者，其唯一宗旨是服务于开放之家基金会。它赚取的收入用于聘请开发人员从事 Home Assistant 和其他开放之家项目的开发。他们一直是语音开发的推动力量，并正在构建自己的[基于 ESPHome 的语音硬件](/home-assistant/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with)，让任何人都能享受注重隐私的语音助手。
+Home Assistant Link（前身为 Home Assistant Cloud）背后的公司 Nabu Casa 没有任何投资者，其唯一宗旨是服务于开放之家基金会。它赚取的收入用于聘请开发人员从事 Home Assistant 和其他开放之家项目的开发。他们一直是语音开发的推动力量，并正在构建自己的[基于 ESPHome 的语音硬件](/home-assistant/blog/2024-06-12-roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with)，让任何人都能享受注重隐私的语音助手。
 
 Kevin 的贡献对我们语音相关的工作已经非常宝贵。因此，我们非常兴奋地宣布，Kevin 已加入 Nabu Casa，初期将专注于 microWakeWord 以及 ESPHome 中的语音处理。
 
@@ -58,7 +58,7 @@ microWakeWord 的下一步是提高对非英语母语人士的准确率。这需
 
 ## 计时器来了！
 
-有求必应——今年二月，[我们询问了社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)希望语音助手具备哪些功能，除了控制设备和响应唤醒词之外，计时器是呼声第三高的功能。这只是[我们的路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)帮助我们发现差距并构建解决方案的一个例子。
+有求必应——今年二月，[我们询问了社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)希望语音助手具备哪些功能，除了控制设备和响应唤醒词之外，计时器是呼声第三高的功能。这只是[我们的路线图](/home-assistant/blog/2024-06-12-roadmap-2024h1/)帮助我们发现差距并构建解决方案的一个例子。
 
 先说重要的部分：**是的，你可以拥有多个计时器**。这些短期计时器让用户可以在一段时间后收到提醒。例如，如果你在煮鸡蛋，可以设置一个计时器来提醒你把鸡蛋取出来。每个计时器都有一个时长，还可以选择一个名称。
 
@@ -92,7 +92,7 @@ microWakeWord 的下一步是提高对非英语母语人士的准确率。这需
 
 ## AI 掌控
 
-说到 LLM，我们的 Home Assistant 2024.6 更新允许 [AI 代理控制你的设备](/home-assistant/blog/2024/06/05/release-20246/#voice--assist)。这是我们在[最近的一篇博客](/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/)中概述的更广泛 AI 战略的一部分。它将成为未来智能家居的重要组成部分，而 Home Assistant 因其对隐私和选择的重视，将成为 AI 的最佳平台。我们知道它并不适合所有人，也尚未准备好被大规模采用，但我们正在让它可供实验。今天就在你的语音硬件上试试吧，设备控制目前可在 [Google AI](/home-assistant/integrations/google_generative_ai_conversation/) 和 [OpenAI](/home-assistant/integrations/openai_conversation/) 上使用。
+说到 LLM，我们的 Home Assistant 2024.6 更新允许 [AI 代理控制你的设备](/home-assistant/blog/2024-06-05-release-20246/#voice--assist)。这是我们在[最近的一篇博客](/home-assistant/blog/2024-06-07-ai-agents-for-the-smart-home/)中概述的更广泛 AI 战略的一部分。它将成为未来智能家居的重要组成部分，而 Home Assistant 因其对隐私和选择的重视，将成为 AI 的最佳平台。我们知道它并不适合所有人，也尚未准备好被大规模采用，但我们正在让它可供实验。今天就在你的语音硬件上试试吧，设备控制目前可在 [Google AI](/home-assistant/integrations/google_generative_ai_conversation/) 和 [OpenAI](/home-assistant/integrations/openai_conversation/) 上使用。
 
 ## 用脚本扩展 LLM
 

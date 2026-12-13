@@ -39,7 +39,7 @@ State of the Open Home 是我们一年一度的机会，用于分享最新进展
 
 正是在去年的 State of the Open Home 上，[我们宣布成立了 Open Home Foundation](https://www.openhomefoundation.org/blog/announcing-the-open-home-foundation/)。我将 Home Assistant 捐赠给了基金会，社区中的其他人也纷纷效仿，贡献了构成 Open Home 生态系统核心的重要项目。我们也在那时确立了使命：为隐私（你的数据属于你）、选择（无供应商锁定）和可持续性（打造经久耐用的设备）而奋斗。
 
-基金会不仅仅是纸面上的工作——它让我们从"只是"一堆（非常庞大的）开源 GitHub 项目，转变为被视为严肃的行业参与者。我们现在被公认为同行，受邀在[CES 的 Connections 峰会](https://www.youtube.com/watch?v=VMif_tYODNU)等活动中演讲，加入[Z-Wave Alliance 董事会](/home-assistant/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，甚至被 [Fast Company 评为顶级创新者](https://www.fastcompany.com/91269253/consumer-electronics-most-innovative-companies-2025)——这一切都是因为我们尊重用户数据！人们一直知道我们在构建很酷的东西，但现在他们明白了我们为什么要这样做。
+基金会不仅仅是纸面上的工作——它让我们从"只是"一堆（非常庞大的）开源 GitHub 项目，转变为被视为严肃的行业参与者。我们现在被公认为同行，受邀在[CES 的 Connections 峰会](https://www.youtube.com/watch?v=VMif_tYODNU)等活动中演讲，加入[Z-Wave Alliance 董事会](/home-assistant/blog/2024-09-24-we-are-joining-the-z-wave-alliance-board/)，甚至被 [Fast Company 评为顶级创新者](https://www.fastcompany.com/91269253/consumer-electronics-most-innovative-companies-2025)——这一切都是因为我们尊重用户数据！人们一直知道我们在构建很酷的东西，但现在他们明白了我们为什么要这样做。
 <p class="img"><lite-youtube videoid="q20H9qOX1Ss" videotitle="The fake promise of better Siri" videoStartAt="5750"></lite-youtube>Vergecast 谈到意识到 Home Assistant 是货真价实的产品！</p>
 
 ## 为 Open Home 提供动力
@@ -96,7 +96,7 @@ Open Home Foundation 的 Home Assistant 负责人 [Franck Nijhof](https://github
 
 <p class="img"><img src='/home-assistant/images/blog/2025-04-SOTOH/runar.jpg' alt="Rúnar Björn Herrera using Home Assistant in his home"/>看看 Rúnar Björn Herrera 如何 <a href="https://www.youtube.com/live/o4Vctz1_KYE?si=D57cJ7Moy2nd5g-z&t=3788">让他的家更无障碍</a>，并与社区分享他的专业知识。<a href="https://www.youtube.com/live/o4Vctz1_KYE?si=D57cJ7Moy2nd5g-z&t=3788">(01:03:08)</a></p>
 
-Franck 宣布的一个重大消息是，2024 年我们的活跃安装量从 100 万增长到超过 200 万！Franck 解释说，利用这种社区力量的关键在于积极倾听，并与用户共同构建，而不仅仅是为他们构建。像["Month of What The Heck?!"](https://www.home-assistant.io/blog/2024/11/30/the-month-of-what-the-heck/) 这样的举措，以及根据反馈调整计划（例如备份功能），都体现了这种共同迭代的承诺，即使最初的想法需要调整。
+Franck 宣布的一个重大消息是，2024 年我们的活跃安装量从 100 万增长到超过 200 万！Franck 解释说，利用这种社区力量的关键在于积极倾听，并与用户共同构建，而不仅仅是为他们构建。像["Month of What The Heck?!"](https://www.home-assistant.io/blog/2024-11-30-the-month-of-what-the-heck/) 这样的举措，以及根据反馈调整计划（例如备份功能），都体现了这种共同迭代的承诺，即使最初的想法需要调整。
 
 <p class="img"><img src='/home-assistant/images/blog/2025-04-SOTOH/HA-community-day.jpg' alt="Home Assistant Community Day will be on May 24th 2025"/></p>
 
@@ -139,7 +139,7 @@ Mike 谈到了未来的计划，包括更多对话式交互以及与 Music Assis
 
 我们以与 Annika Schulz、Franck Nijhof 和 Madelena Mak 聚焦于我们价值观的讨论作为收尾。我们谈到了 Annika 发现的用户隐私问题，Franck 眼中"选择"的多种表现形式（不仅仅是协议，还包括本地 API），以及正如 Madelena 所解释的，可持续性如何与耐用性、能源管理和维修权相关联。
 
-最后，我们与 [Madelena Mak](https://github.com/madelena) 一起回顾了我们的 2024 年[路线图](/home-assistant/blog/2024/06/12/roadmap-introduction/)——我很自豪我们几乎完成了所有计划要做的事情，包括社区最迫切的需求。这建立了信任。我们还[预览了 2025 年路线图](https://www.youtube.com/live/o4Vctz1_KYE?si=zc_AKoWOKtx4zIB1&t=7855)（[02:16:51](https://www.youtube.com/live/o4Vctz1_KYE?si=H1jmjDisJ4tckLak&t=8211)），包括利用我们集体智慧的新重点。这将由一种新的信息架构驱动，通过设备数据库为设备提供上下文（敬请期待关于 2025 年路线图的详细文章！）。
+最后，我们与 [Madelena Mak](https://github.com/madelena) 一起回顾了我们的 2024 年[路线图](/home-assistant/blog/2024-06-12-roadmap-introduction/)——我很自豪我们几乎完成了所有计划要做的事情，包括社区最迫切的需求。这建立了信任。我们还[预览了 2025 年路线图](https://www.youtube.com/live/o4Vctz1_KYE?si=zc_AKoWOKtx4zIB1&t=7855)（[02:16:51](https://www.youtube.com/live/o4Vctz1_KYE?si=H1jmjDisJ4tckLak&t=8211)），包括利用我们集体智慧的新重点。这将由一种新的信息架构驱动，通过设备数据库为设备提供上下文（敬请期待关于 2025 年路线图的详细文章！）。
 
 ## 总结
 

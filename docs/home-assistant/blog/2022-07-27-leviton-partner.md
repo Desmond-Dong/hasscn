@@ -24,4 +24,4 @@ Leviton Decora Smart Z-Wave 设备包括 DZ6HD 调光器、DZ15S 开关、ZW4SF 
 
 如果您想进一步了解 Leviton 的产品和集成，请查看他们的[集成页面](/home-assistant/integrations/leviton_z_wave)！Leviton 还将出现在 Home Assistant 2022.8 版本的集成列表中！
 
-如果您错过了 Works with Home Assistant 合作伙伴计划的公告，请务必查看这篇[博客文章](/home-assistant/blog/2022/07/12/partner-program/)。
+如果您错过了 Works with Home Assistant 合作伙伴计划的公告，请务必查看这篇[博客文章](/home-assistant/blog/2022-07-12-partner-program/)。

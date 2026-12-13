@@ -16,4 +16,4 @@ description: Ultraloq Z-Wave 系列以 Z-Wave 合作伙伴身份加入 Works wit
 
 Ultraloq 智能门锁通过 Z-Wave 集成（需要 Z-Wave 适配器）连接并集成到 Home Assistant。这意味着已连接的门锁完全在本地运行，设备传来的更新会即时反映在 Home Assistant 中。这为您构建智能家居时提供了最佳的用户体验。
 
-_[了解更多关于 Works with Home Assistant 合作伙伴计划的信息。](/home-assistant/blog/2022/07/12/partner-program/)_
+_[了解更多关于 Works with Home Assistant 合作伙伴计划的信息。](/home-assistant/blog/2022-07-12-partner-program/)_

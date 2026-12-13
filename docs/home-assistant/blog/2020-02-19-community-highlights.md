@@ -62,7 +62,7 @@ mysql -D homeassistant -e "SELECT entity_id, state, last_updated FROM states LIM
 
 ## 测试版时间！
 
-今天我们发布了 Home Assistant Core 0.106 的第一个测试版。它包含了许多出色的功能。想先睹为快即将推出的内容，请查看[测试版发布说明](/home-assistant/blog/2020/02/26/release-106/)。
+今天我们发布了 Home Assistant Core 0.106 的第一个测试版。它包含了许多出色的功能。想先睹为快即将推出的内容，请查看[测试版发布说明](/home-assistant/blog/2020-02-26-release-106/)。
 
 我个人最兴奋的是扩展后的安全模式。它将保证前端始终能够加载，无论你的配置损坏到什么程度。
 

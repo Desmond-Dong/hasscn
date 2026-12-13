@@ -85,7 +85,7 @@ optimistic:
 ```
 
 :::warning
-强烈不建议在未使用加密的情况下使用此平台；否则，你的 API 密码将通过 IFTTT Webhooks 以未加密的方式发送。建议[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)。
+强烈不建议在未使用加密的情况下使用此平台；否则，你的 API 密码将通过 IFTTT Webhooks 以未加密的方式发送。建议[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017-09-27-effortless-encryption-with-lets-encrypt-and-duckdns/)。
 :::
 
 ### 必需的 IFTTT 小程序

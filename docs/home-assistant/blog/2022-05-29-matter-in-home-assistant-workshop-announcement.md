@@ -5,7 +5,7 @@ description: 6月15日，我们将展示 Matter 的运作方式，并指导你�
 
 # Home Assistant 中的 Matter 工作坊公告
 
-<!--<img src='/images/blog/2022-05-matter-in-home-assistant-workshop-announcement/header.png' alt="Decorative header." class='no-shadow'>-->
+<!--<img src='/home-assistant/images/blog/2022-05-matter-in-home-assistant-workshop-announcement/header.png' alt="Decorative header." class='no-shadow'>-->
 
 <lite-youtube videoid="9fOHBl5w0_k" videotitle="Matter in Home Assistant workshop"></lite-youtube>
 

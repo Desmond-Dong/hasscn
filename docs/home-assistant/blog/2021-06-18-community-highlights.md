@@ -20,7 +20,7 @@ description: 又一款天黑时控制灯光的新蓝图，带你入门 3D 平面
     <iframe width="560" height="315" src="https://www.youtube.com/embed/du38Oir_xp8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-说到有趣的东西，你有没有看到 [ESPHome][esphome] 带来了哪些酷炫的新功能？在[这篇博客](/home-assistant/blog/2021/06/16/power-up-your-esp-projects/)中了解更多。
+说到有趣的东西，你有没有看到 [ESPHome][esphome] 带来了哪些酷炫的新功能？在[这篇博客](/home-assistant/blog/2021-06-16-power-up-your-esp-projects/)中了解更多。
 
 ## 本周蓝图
 ------

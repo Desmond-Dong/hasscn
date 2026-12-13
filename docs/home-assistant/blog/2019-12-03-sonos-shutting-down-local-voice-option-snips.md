@@ -5,7 +5,7 @@ description: 在收购 Snips 之后，Sonos 决定关停构建本地语音控制
 
 # Sonos 将关停本地语音选项 Snips
 
-又到了一年中的这个时候。外面寒冷，屋里温馨，我们与朋友和家人共度时光，也是大公司放弃本地可访问技术的时候（[2015](/home-assistant/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)、[2018](/home-assistant/blog/2018/12/17/logitech-harmony-removes-local-api/)）。
+又到了一年中的这个时候。外面寒冷，屋里温馨，我们与朋友和家人共度时光，也是大公司放弃本地可访问技术的时候（[2015](/home-assistant/blog/2015-12-12-philips-hue-blocks-3rd-party-bulbs/)、[2018](/home-assistant/blog/2018-12-17-logitech-harmony-removes-local-api/)）。
 
 2019 年 11 月 20 日，Sonos [宣布](https://investors.sonos.com/news-and-events/investor-news/latest-news/2019/Sonos-Announces-Acquisition-of-Snips/default.aspx)已于当月早些时候收购了 Snips。Snips 曾是许多人在家中实现本地语音控制的热门选择。
 

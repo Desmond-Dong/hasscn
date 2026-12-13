@@ -5,7 +5,7 @@ description: 在 Orange Pi Zero 上使用 armbian 安装 Home Assistant。 本�
 
 # 在 Orange Pi Zero 上运行 Home Assistant
 
-这篇博文介绍如何在 [Orange Pi Zero](http://www.orangepi.org/orangepizero/) 上搭建 Home Assistant。就像在 [Raspberry Pi Zero](/home-assistant/blog/2017/05/01/home-assistant-on-raspberry-pi-zero-in-30-minutes/) 上搭建一样，只需几分钟就能得到一个功能齐全、超级便宜（含外壳和电源不到 18 欧元）的 Home Assistant 中心。除了价格之外，使用 Orange Pi Zero 的原因还有它内置的以太网端口以及货源充足。
+这篇博文介绍如何在 [Orange Pi Zero](http://www.orangepi.org/orangepizero/) 上搭建 Home Assistant。就像在 [Raspberry Pi Zero](/home-assistant/blog/2017-05-01-home-assistant-on-raspberry-pi-zero-in-30-minutes/) 上搭建一样，只需几分钟就能得到一个功能齐全、超级便宜（含外壳和电源不到 18 欧元）的 Home Assistant 中心。除了价格之外，使用 Orange Pi Zero 的原因还有它内置的以太网端口以及货源充足。
 
 <p class="img">
   <img src="/home-assistant/images/blog/2017-05-orangepi/orangie-pi-setup.png" />

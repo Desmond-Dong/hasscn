@@ -57,7 +57,7 @@ related:
 如果你无法远程访问你的 Home Assistant 安装，请记得检查你的 ISP 是否为你提供了专用 IP，而不是通过 [CG-NAT](https://en.wikipedia.org/wiki/Carrier-grade_NAT) 与其他用户共享的 IP。由于 IPv4 地址短缺，这种情况如今已相当普遍。一些（甚至大多数）ISP 会要求你支付额外费用才能分配到专用的 IPv4 地址。
 
 :::caution
-仅仅开放一个端口并不安全。如果你要远程访问 Home Assistant 安装，你绝对应该考虑对流量进行加密。详情请查看[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)的博客文章，或这篇关于在 Home Assistant 中使用 Let's Encrypt 的[详细指南](https://community.home-assistant.io/t/196970)。
+仅仅开放一个端口并不安全。如果你要远程访问 Home Assistant 安装，你绝对应该考虑对流量进行加密。详情请查看[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017-09-27-effortless-encryption-with-lets-encrypt-and-duckdns/)的博客文章，或这篇关于在 Home Assistant 中使用 Let's Encrypt 的[详细指南](https://community.home-assistant.io/t/196970)。
 :::
 
 ## 将远程 URL 添加到 Home Assistant

@@ -13,7 +13,7 @@ description: 探索我们最新合作伙伴的 Everything Presence 系列：三�
 
 如果你的智能家居之旅曾在 YouTube 上流连忘返，那么你很可能已经见过 <a href="https://www.youtube.com/@EverythingSmartHome/featured" target="_blank" rel="noopener">Everything Smart Home</a>。如果还没有，那就让我们来介绍一下吧！来自英国的 Lewis 于 2020 年创建了这个 YouTube 频道。从那时起，他通过每月发布 Home Assistant 版本回顾，以及大量关于家庭自动化的技巧、窍门和指南，在我们的社区内外赢得了良好的声誉。
 
-Lewis 的视频深受 Home Assistant DIY 爱好者和发烧友的喜爱，以至于在 2022 年，Everything Smart Home 成为我们 <a href="https://creators.home-assistant.io/" target="_blank" rel="noopener">Home Assistant Creator Network</a> 的[首批成员之一](https://www.home-assistant.io/blog/2022/04/29/creator-network-launched/)。同年，Lewis 和身为电气工程师的 Dave 创立了 <a href="https://shop.everythingsmart.io" target="_blank" rel="noopener">Everything Smart Technology</a>，销售他们真正信赖的智能家居设备（包括来自 <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的官方 Home Assistant 硬件！）。但他们并没有止步于此。Lewis 还想打造他自己家中会使用的设备，具备他在其他地方找不到的功能。于是，Everything Presence 传感器系列应运而生 ⚒️
+Lewis 的视频深受 Home Assistant DIY 爱好者和发烧友的喜爱，以至于在 2022 年，Everything Smart Home 成为我们 <a href="https://creators.home-assistant.io/" target="_blank" rel="noopener">Home Assistant Creator Network</a> 的[首批成员之一](https://www.home-assistant.io/blog/2022-04-29-creator-network-launched/)。同年，Lewis 和身为电气工程师的 Dave 创立了 <a href="https://shop.everythingsmart.io" target="_blank" rel="noopener">Everything Smart Technology</a>，销售他们真正信赖的智能家居设备（包括来自 <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的官方 Home Assistant 硬件！）。但他们并没有止步于此。Lewis 还想打造他自己家中会使用的设备，具备他在其他地方找不到的功能。于是，Everything Presence 传感器系列应运而生 ⚒️
 
 ## 专为 ESP 你而造
 

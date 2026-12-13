@@ -49,7 +49,7 @@ LEDVANCE 的认证设备涵盖一切：从灯丝造型灯泡、射灯、嵌入�
 
 ## 万家 _灯明_
 
-我们非常高兴 LEDVANCE 加入我们的社区，迫不及待想看到你用他们的设备点亮什么。想看到更多这样的合作伙伴加入吗？订阅 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（[前身为 Home Assistant Cloud](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)）可为你提供安全、远程的智能家居访问，并直接支持 Open Home Foundation 扩展我们的计划。因为加入的品牌越多，你拥有的选择就越多，才能完全按照 _你喜欢的方式_ 打造你的空间。为更多灯火通明的家庭干杯 💡 欢迎，LEDVANCE！
+我们非常高兴 LEDVANCE 加入我们的社区，迫不及待想看到你用他们的设备点亮什么。想看到更多这样的合作伙伴加入吗？订阅 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（[前身为 Home Assistant Cloud](/home-assistant/blog/2026-10-02-big-tech-ruined-the-cloud-so-were-renaming-ours/)）可为你提供安全、远程的智能家居访问，并直接支持 Open Home Foundation 扩展我们的计划。因为加入的品牌越多，你拥有的选择就越多，才能完全按照 _你喜欢的方式_ 打造你的空间。为更多灯火通明的家庭干杯 💡 欢迎，LEDVANCE！
 
 ## 常见问题
 

@@ -61,7 +61,7 @@ description: 将 EnergyID 集成到 Home Assistant 以将传感器数据发送�
 ### 初始设置步骤
 
 1. 添加集成后，输入你的 **Provisioning Key** 和 **Secret**。
-    <p class='img'><img src='/images/integrations/energyid/image-2.png' alt="Screenshot of the EnergyID connection screen in Home Assistant, asking for Provisioning Key and Secret."/></p>
+    <p class='img'><img src='/home-assistant/images/integrations/energyid/image-2.png' alt="Screenshot of the EnergyID connection screen in Home Assistant, asking for Provisioning Key and Secret."/></p>
 2. 如果这是你首次连接此 Home Assistant 实例，你将被引导至 EnergyID 网站。认领你的设备。此步骤会将你的 Home Assistant 实例关联到你的 EnergyID 账户中的特定记录（例如你的房屋）。
 3. 认领设备后，设置会自动继续。
 4. 可选：选择是否接收 EnergyID 指令。之后可以通过集成的选项更改此设置。更多信息，请参阅[接收指令](#receiving-directives)。
@@ -111,7 +111,7 @@ EnergyID 记录可以被授予访问指令的权限，这些指令会告诉你�
 3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
    - 如果卡片上没有齿轮图标，则该集成不支持此服务的选项。
 
-   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/service-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/home-assistant/images/screenshots/service-options.png)
 
 4. 编辑选项，然后选择 **提交** 以保存更改。
 

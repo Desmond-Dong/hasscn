@@ -11,7 +11,7 @@ TL;DR：我们将于 1 月 17 日至 3 月 10 日举办语音助手大赛。你�
 
 <lite-youtube videoid="99lGuB4J-4o" videotitle="Voice Assistant Contest"></lite-youtube>
 
-2023 年是[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)。我们的年度目标是**让用户用自己的语言控制 Home Assistant**。
+2023 年是[语音之年](/home-assistant/blog/2022-12-20-year-of-voice/)。我们的年度目标是**让用户用自己的语言控制 Home Assistant**。
 这一年里我们打造了许多令人惊叹的东西：从专门针对 Raspberry Pi 4 这类小型计算机优化、功能强大的意图识别器，到由我们社区创建的自定义唤醒词。
 
 事实上，我们相信在语音之年间构建的成果，几乎能让任何人打造出一个完美体现我们开放之家（Open Home）价值观的语音助手：个性化、私密且可持续。

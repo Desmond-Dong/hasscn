@@ -74,7 +74,7 @@ wemo:
 
 ![Device Options](/home-assistant/images/integrations/wemo/device_options.png)
 
-**Subscribe to device local push updates**（订阅设备本地推送更新）：WeMo 设备同时支持 *Local Push*（本地推送）和 *Local Polling*（本地轮询）[IoT 类别](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)。Home Assistant 默认会订阅来自 WeMo 设备的事件通知，并使用 Local Push IoT 类别。如果 Local Push 不起作用，Home Assistant 将回退使用 Local Polling。已知某些设备与 Local Push 配合不佳。WeMo 设备要求与 Home Assistant 处于同一子网，否则将无法使用 Local Push。对于已知无法与 Local Push 配合的设备，可以禁用 **Subscribe to local push updates**（订阅本地推送更新）选项，以强制仅使用 Local Polling。
+**Subscribe to device local push updates**（订阅设备本地推送更新）：WeMo 设备同时支持 *Local Push*（本地推送）和 *Local Polling*（本地轮询）[IoT 类别](https://www.home-assistant.io/blog/2016-02-12-classifying-the-internet-of-things/#classifiers)。Home Assistant 默认会订阅来自 WeMo 设备的事件通知，并使用 Local Push IoT 类别。如果 Local Push 不起作用，Home Assistant 将回退使用 Local Polling。已知某些设备与 Local Push 配合不佳。WeMo 设备要求与 Home Assistant 处于同一子网，否则将无法使用 Local Push。对于已知无法与 Local Push 配合的设备，可以禁用 **Subscribe to local push updates**（订阅本地推送更新）选项，以强制仅使用 Local Polling。
 
 禁用 **Subscribe to device local push updates** 有一些缺点：
 

@@ -17,9 +17,9 @@ Home Assistant Connect ZBT-1 就是我们熟知并喜爱的同一款优秀产品
 
 ## 为什么要更改名称？
 
-在 Home Assistant，我们热爱开放标准，因为它们让您可以在本地连接和控制设备，同时提供广泛的兼容性和长久的生命力。在[我们的路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/#open-standards-certified-quality)中，我们说明了如何进一步加强对开放标准本已强大的支持，而此次更名只是朝着这个方向迈出的必要一步。
+在 Home Assistant，我们热爱开放标准，因为它们让您可以在本地连接和控制设备，同时提供广泛的兼容性和长久的生命力。在[我们的路线图](/home-assistant/blog/2024-06-12-roadmap-2024h1/#open-standards-certified-quality)中，我们说明了如何进一步加强对开放标准本已强大的支持，而此次更名只是朝着这个方向迈出的必要一步。
 
-我们正在打造全新的 Connect 产品线，具体来说，我们正在开发一款即将推出的 [Z-Wave Connect](/home-assistant/blog/2024/06/12/roadmap-2024h1/#z-wave) 产品。未来，如果我们发现开放标准方面存在需要更无缝、更稳定体验的产品空白，它们也可能加入 Connect 产品线。
+我们正在打造全新的 Connect 产品线，具体来说，我们正在开发一款即将推出的 [Z-Wave Connect](/home-assistant/blog/2024-06-12-roadmap-2024h1/#z-wave) 产品。未来，如果我们发现开放标准方面存在需要更无缝、更稳定体验的产品空白，它们也可能加入 Connect 产品线。
 
 ## 有什么变化？
 

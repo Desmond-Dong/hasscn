@@ -86,9 +86,9 @@ description: 首次设置 Home Assistant。创建您的账户、从备份恢复�
 
 当您创建新安装时，入门引导会为您设置以下内容：
 
-- 所有者账户，以及一个同名的[人员](/integrations/person/)
-- 三个[区域](/getting-started/concepts-terminology/#areas)：**Living Room**、**Kitchen** 和 **Bedroom**
-- [家庭地理位置区域](/integrations/zone/#about-the-home-zone)，位于您家的位置
+- 所有者账户，以及一个同名的[人员](/home-assistant/integrations/person/)
+- 三个[区域](/home-assistant/getting-started/concepts-terminology/#areas)：**Living Room**、**Kitchen** 和 **Bedroom**
+- [家庭地理位置区域](/home-assistant/integrations/zone/#about-the-home-zone)，位于您家的位置
 - 侧边栏中的 **Map** 仪表盘
 - 四个集成：
   - [Google Translate 文本转语音](/home-assistant/integrations/google_translate/)
@@ -96,7 +96,7 @@ description: 首次设置 Home Assistant。创建您的账户、从备份恢复�
   - [Radio Browser](/home-assistant/integrations/radio_browser/)
   - [购物清单](/home-assistant/integrations/shopping_list/)
 
-<a href="/getting-started/concepts-terminology/" class="link-card next-step">
+<a href="/home-assistant/getting-started/concepts-terminology/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Concepts & Terminology</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

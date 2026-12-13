@@ -4,7 +4,7 @@ description: 在基于 ESP8266 的设备上使用 MicroPython 和 MQTT，并配�
 ---
 
 <img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-好吧，[ESP8266 与 MicroPython](/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
+好吧，[ESP8266 与 MicroPython](/home-assistant/blog/2016-07-28-esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
 
 <!--more-->
 

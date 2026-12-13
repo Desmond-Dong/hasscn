@@ -13,7 +13,7 @@ description: 三种新型锁具即将加入，均经过我们团队认证，为�
 
 Nuki 创立于十多年前，他们的第一款智能门锁被称为"神奇黑盒子"。正是这款屡获殊荣的设计，演变成了如今时尚的 Nuki 智能门锁。这个品牌由 Martin 和 Jürgen 兄弟二人创立，一切都在家族中传承。由于厌倦了运动时携带门钥匙的麻烦，兄弟俩发起了一次成功的 Kickstarter 众筹，并从此不断创新。他们在奥地利设计智能门锁，并在欧洲制造。他们的门锁在欧洲各地均有销售，并于七月初在美国推出了 Nuki Smart Lock。
 
-Nuki 设备已通过认证，可与 [Home Assistant Matter 集成](/home-assistant/integrations/matter/)配合使用，该集成现已[获得官方认证](/home-assistant/blog/2025/03/10/matter-certification/)。与所有"Works with"认证设备一样，Nuki 门锁优先考虑本地控制，因此您无需依赖云连接即可管理日常家庭安全。
+Nuki 设备已通过认证，可与 [Home Assistant Matter 集成](/home-assistant/integrations/matter/)配合使用，该集成现已[获得官方认证](/home-assistant/blog/2025-03-10-matter-certification/)。与所有"Works with"认证设备一样，Nuki 门锁优先考虑本地控制，因此您无需依赖云连接即可管理日常家庭安全。
 
 <div class="alert">
     <p>"加入'Works with Home Assistant'计划对我们来说是合乎逻辑的一步。我们坚信开放生态系统的力量，以及将控制权交给客户的重要性。Home Assistant 代表着一个致力于创新和定制的充满活力的社区，我们非常高兴能让我们的产品与这一愿景保持一致。这一集成确保我们的客户能够使用他们信赖的产品，打造他们想要的智能家居。'Works with Home Assistant'认证让客户确信 Nuki 的产品已经过兼容性测试，并能提供流畅的集成体验。"</p>

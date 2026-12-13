@@ -27,6 +27,6 @@ description: 在 Home Assistant 中使用模板获取秒和年份。 本页属�
 
 获取年份可以写成：`{{ now().year }}`。我想 `now().resolution`、`now().min` 和 `now().max` 应该也很少有用到的情况。
 
-[Hacktoberfest](/home-assistant/blog/2017/09/29/hacktoberfest/) 仍在进行中。为文档做贡献非常简单。如果你知道一个不错的[技巧](https://www.home-assistant.io/examples/)，想帮助改进某个平台的页面，或者只是想修复一个错别字，那就请动手吧。我们的[网站/文档部分](https://www.home-assistant.io/developers/documentation/)包含一些要求，这些要求定义在[文档标准](https://www.home-assistant.io/developers/documentation/standards/)和"[创建页面](https://www.home-assistant.io/developers/documentation/create_page/)"文档中，其中还有其他有用的细节。
+[Hacktoberfest](/home-assistant/blog/2017-09-29-hacktoberfest/) 仍在进行中。为文档做贡献非常简单。如果你知道一个不错的[技巧](https://www.home-assistant.io/examples/)，想帮助改进某个平台的页面，或者只是想修复一个错别字，那就请动手吧。我们的[网站/文档部分](https://www.home-assistant.io/developers/documentation/)包含一些要求，这些要求定义在[文档标准](https://www.home-assistant.io/developers/documentation/standards/)和"[创建页面](https://www.home-assistant.io/developers/documentation/create_page/)"文档中，其中还有其他有用的细节。
 
 感谢 [Egor Tsinko](https://github.com/etsinko) 让我们注意到这个问题。

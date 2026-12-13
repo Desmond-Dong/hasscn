@@ -7,7 +7,7 @@ description: 万物皆可 3D！ 本页属于 Home Assistant 中文博客与更�
 
 对于第 4 期，我觉得把社区亮点献给 3D 主题正合适！
 
-_其实这是个谎言，[第 3 期](/home-assistant/blog/2020/02/19/community-highlights/)本来会更合适，但被 Paulus 抢占了 ;)
+_其实这是个谎言，[第 3 期](/home-assistant/blog/2020-02-19-community-highlights/)本来会更合适，但被 Paulus 抢占了 ;)
 至少这是我的第 3 篇社区亮点文章，所以也算数，对吧？_
 
 准备好欣赏一些极具启发性、令人惊叹的 3D 创作了吗？

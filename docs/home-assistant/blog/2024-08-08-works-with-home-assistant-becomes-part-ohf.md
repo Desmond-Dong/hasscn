@@ -15,11 +15,11 @@ description: 该计划的多项变更旨在为智能家居打造更完善的硬�
 
 ## 什么是 Works with Home Assistant
 
-当你想为智能家居添加新设备时，选择之多可能令人望而生畏；我们希望拥有稳定、有支持保障、且建立在持久标准之上的设备。我们深知要在其中 navigate 有多难，因此于 2022 年[设立了 Works with Home Assistant](/home-assistant/blog/2022/07/12/partner-program/)，向用户明确指出哪些品牌能提供最佳的智能家居体验，并将持续如此。同时也鼓励品牌提升其开放性、兼容性和长期支持。
+当你想为智能家居添加新设备时，选择之多可能令人望而生畏；我们希望拥有稳定、有支持保障、且建立在持久标准之上的设备。我们深知要在其中 navigate 有多难，因此于 2022 年[设立了 Works with Home Assistant](/home-assistant/blog/2022-07-12-partner-program/)，向用户明确指出哪些品牌能提供最佳的智能家居体验，并将持续如此。同时也鼓励品牌提升其开放性、兼容性和长期支持。
 
 <p class='img'><img src='/home-assistant/images/blog/2024-08-wwha-update/wwha-company-logos.png' style='border: 0;box-shadow: none;' alt="Full list of Works with Home Assistant company logos"></p>
 
-该计划已取得相当大的成功，目前包括七家公司：[Leviton](/home-assistant/blog/2022/07/27/leviton-partner/)、[Third Reality](/home-assistant/blog/2022/10/13/third-reality-partner/)、[Ultraloq](/home-assistant/blog/2022/10/25/ultraloq-partner/)、[Jasco](https://www.home-assistant.io/blog/2022/10/26/jasco-partner/)、[Heltun](/home-assistant/blog/2023/03/03/heltun-partner/)、[HomeSeer](/home-assistant/blog/2023/04/11/homeseer-partner/) 和 [HomeWizard](/home-assistant/blog/2023/12/07/homewizard-joins-works-with-home-assistant-program/)。我们的社区经常推荐该计划中的品牌，不仅因为它们带有 "Works with" 标志，更因为它们确实好用。这种无缝体验是因为 Nabu Casa 会对设备进行测试，并与品牌合作，确保其软件满足我们的要求，从而提供我们认为最佳的 Home Assistant 体验。品牌在加入时还承诺会解决问题，并长期保持对 Home Assistant 的支持。
+该计划已取得相当大的成功，目前包括七家公司：[Leviton](/home-assistant/blog/2022-07-27-leviton-partner/)、[Third Reality](/home-assistant/blog/2022-10-13-third-reality-partner/)、[Ultraloq](/home-assistant/blog/2022-10-25-ultraloq-partner/)、[Jasco](https://www.home-assistant.io/blog/2022-10-26-jasco-partner/)、[Heltun](/home-assistant/blog/2023-03-03-heltun-partner/)、[HomeSeer](/home-assistant/blog/2023-04-11-homeseer-partner/) 和 [HomeWizard](/home-assistant/blog/2023-12-07-homewizard-joins-works-with-home-assistant-program/)。我们的社区经常推荐该计划中的品牌，不仅因为它们带有 "Works with" 标志，更因为它们确实好用。这种无缝体验是因为 Nabu Casa 会对设备进行测试，并与品牌合作，确保其软件满足我们的要求，从而提供我们认为最佳的 Home Assistant 体验。品牌在加入时还承诺会解决问题，并长期保持对 Home Assistant 的支持。
 
 我们从计划中的品牌那里收到了许多积极反馈。首先，如果你本来就在做正确的事情，即专注于本地控制、支持用户并保持软件兼容，那么加入该计划相对容易。与其他合作伙伴计划相比，它的费用也明显更低。我们希望将用户与优质硬件连接起来，并帮助奖励那些做出正确决策的品牌：双赢。
 

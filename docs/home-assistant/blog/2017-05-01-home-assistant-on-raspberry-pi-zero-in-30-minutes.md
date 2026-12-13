@@ -13,7 +13,7 @@ description: 在 Pi Zero W 上安装 Home Assistant（Hassbian） 本页属于 H
 ***本文是一篇非常过时的***指南。如果你按照本文操作，你将安装一个非常过时的 Hassbian 版本，而且所用的硬件平台也只适合测试。***我们强烈建议你不要按照本文操作***。
 :::
 
-昨天看到 [HASSbian 1.21 的发布公告](/home-assistant/blog/2017/04/30/hassbian-1.21-its-about-time/)，是不是超级兴奋？
+昨天看到 [HASSbian 1.21 的发布公告](/home-assistant/blog/2017-04-30-hassbian-1.21-its-about-time/)，是不是超级兴奋？
 
 今天我们将把最新的 HASSbian 刷写到 [Raspberry Pi Zero W](https://www.raspberrypi.org/products/raspberry-pi-zero/) 上。
 **还有一个额外的好处**：除了一根用于供电的 USB 线之外，不需要任何其他线缆！

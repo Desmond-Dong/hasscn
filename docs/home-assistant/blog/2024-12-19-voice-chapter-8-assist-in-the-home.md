@@ -37,7 +37,7 @@ description: 了解如今使用 Assist 能做的所有事情，以及我们的�
 
 <p class='img'><img src='/home-assistant/images/blog/2024-12-voice-chapter-8/assist.png' style='border: 0;box-shadow: none;' alt="Early Assist being used in chat">通过聊天使用的早期版本 Assist——如今已今非昔比</p>
 
-Home Assistant 的语音控制可以追溯到比大多数人想象的更早的时候，我们今天使用的一些基础工作早在 [2017 年就已添加](/home-assistant/blog/2017/07/29/release-50/)。重大转折点出现在我们重新聚焦努力方向、宣布 2023 年为[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)之时。这是一项旨在聚焦开发、寻找社区能产生最大影响领域的行动。在语音之年期间，[Assist](/home-assistant/voice_control/) 被添加到语音功能中，意图得到改进，语言不断增加，唤醒词被创建出来，我们还建立了出色的本地和云端语音运行方案。语音之年之后不久，更多功能被添加进来，包括集成的 AI、计时器，以及更好的唤醒词。语音之年让一切开始滚动起来，而 Voice Preview Edition 将延续这一势头。
+Home Assistant 的语音控制可以追溯到比大多数人想象的更早的时候，我们今天使用的一些基础工作早在 [2017 年就已添加](/home-assistant/blog/2017-07-29-release-50/)。重大转折点出现在我们重新聚焦努力方向、宣布 2023 年为[语音之年](/home-assistant/blog/2022-12-20-year-of-voice/)之时。这是一项旨在聚焦开发、寻找社区能产生最大影响领域的行动。在语音之年期间，[Assist](/home-assistant/voice_control/) 被添加到语音功能中，意图得到改进，语言不断增加，唤醒词被创建出来，我们还建立了出色的本地和云端语音运行方案。语音之年之后不久，更多功能被添加进来，包括集成的 AI、计时器，以及更好的唤醒词。语音之年让一切开始滚动起来，而 Voice Preview Edition 将延续这一势头。
 
 ### 命令
 
@@ -52,7 +52,7 @@ Home Assistant 的语音控制可以追溯到比大多数人想象的更早的�
   </video>
 </div>
 
-当我们[询问社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)时，计时器是最受期待的功能之一。您不仅可以设置计时器、暂停、增加、减少或取消它，还可以设置命令[在指定时间后触发](/home-assistant/blog/2024/06/26/voice-chapter-7/#timers-control-devices)，例如"15 分钟后关掉电视"。您也可以不喊唤醒词，直接说"停止"来让计时器闹铃静音。在 Voice Preview Edition 上，当您设置计时器时，LED 灯环会在最后几秒进行倒计时，并在结束时闪烁。
+当我们[询问社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)时，计时器是最受期待的功能之一。您不仅可以设置计时器、暂停、增加、减少或取消它，还可以设置命令[在指定时间后触发](/home-assistant/blog/2024-06-26-voice-chapter-7/#timers-control-devices)，例如"15 分钟后关掉电视"。您也可以不喊唤醒词，直接说"停止"来让计时器闹铃静音。在 Voice Preview Edition 上，当您设置计时器时，LED 灯环会在最后几秒进行倒计时，并在结束时闪烁。
 
 ### 公开设备与别名
 
@@ -64,9 +64,9 @@ Home Assistant 的语音控制可以追溯到比大多数人想象的更早的�
 
 ### 唤醒词
 
-<p class='img'><img src='/home-assistant/images/blog/2024-12-voice-chapter-8/wake-word.webp' style="max-width: 100%; height: auto; display: inline-block;" alt="Timer animation video"><br>我们的社区正在通过 <a href="/home-assistant/blog/2024/10/24/wake-word-collective/" target="_blank">我们的工具</a> 捐献少量时间来改进唤醒词。</br></a>
+<p class='img'><img src='/home-assistant/images/blog/2024-12-voice-chapter-8/wake-word.webp' style="max-width: 100%; height: auto; display: inline-block;" alt="Timer animation video"><br>我们的社区正在通过 <a href="/home-assistant/blog/2024-10-24-wake-word-collective/" target="_blank">我们的工具</a> 捐献少量时间来改进唤醒词。</br></a>
 
-唤醒词是启动语音助手开始监听并处理命令的独特短语。唤醒词最初必须通过 openWakeWord 等附加组件在 Home Assistant 上处理，这意味着 Assist 硬件需要持续向 Home Assistant 传输音频。语音之年之后不久，[microWakeWord](/home-assistant/blog/2024/02/21/voice-chapter-6/#microwakeword) 发布了，它将唤醒词处理移到了设备端，从而实现更快的响应。得益于我们的社区使用我们[快速简便的工具](/home-assistant/blog/2024/10/24/wake-word-collective/)捐献自己的语音样本，它正在快速改进。唤醒词列表在不断增长，设备端选项包括"Okay Nabu"（默认且最可靠）、"Hey Jarvis"和"Hey Mycroft"。这两个唤醒词引擎都由 Home Assistant 社区构建并且开源，为世界提供了两个出色的免费开放唤醒词引擎！
+唤醒词是启动语音助手开始监听并处理命令的独特短语。唤醒词最初必须通过 openWakeWord 等附加组件在 Home Assistant 上处理，这意味着 Assist 硬件需要持续向 Home Assistant 传输音频。语音之年之后不久，[microWakeWord](/home-assistant/blog/2024-02-21-voice-chapter-6/#microwakeword) 发布了，它将唤醒词处理移到了设备端，从而实现更快的响应。得益于我们的社区使用我们[快速简便的工具](/home-assistant/blog/2024-10-24-wake-word-collective/)捐献自己的语音样本，它正在快速改进。唤醒词列表在不断增长，设备端选项包括"Okay Nabu"（默认且最可靠）、"Hey Jarvis"和"Hey Mycroft"。这两个唤醒词引擎都由 Home Assistant 社区构建并且开源，为世界提供了两个出色的免费开放唤醒词引擎！
 
 ## 语音处理
 
@@ -104,7 +104,7 @@ Assist 的目标是支持比其他语音助手更多的语言，这对我们的�
 
 过去几个月里，Assist 迎来了如此多的新创新和改进，这证明了拥有优秀硬件来承载我们软件的力量。Voice Preview Edition 是当今最好的开源语音硬件，即使目前只有几百人拥有它，它也已经带来了显著的变化。无论是编写代码、改进语言支持、制作蓝图，还是仅仅报告错误。当它进入数千人手中时，我们将积累的势头将改变游戏规则——这就是为什么我们宣布开放语音助手的时代已经到来。
 
-在评论区，总有一些人说"但我不使用语音，（这个或那个）的改进呢"。好消息是，改进 Assist 和 Home Assistant 的其他功能已经在同步进行（请查看[我们的路线图](https://www.home-assistant.io/blog/2024/11/15/roadmap-2024h2/)以了解我们优先事项的全貌）。归根结底，我们的开发工作只有一小部分用于语音，而我们的预算大概只相当于 Amazon 语音团队花在披萨派对上的钱 😆。一个很好的附带效果是，我们在语音方面解决的问题也让 Home Assistant 的其他部分受益，例如，我们的 AI 集成就是由语音驱动的。
+在评论区，总有一些人说"但我不使用语音，（这个或那个）的改进呢"。好消息是，改进 Assist 和 Home Assistant 的其他功能已经在同步进行（请查看[我们的路线图](https://www.home-assistant.io/blog/2024-11-15-roadmap-2024h2/)以了解我们优先事项的全貌）。归根结底，我们的开发工作只有一小部分用于语音，而我们的预算大概只相当于 Amazon 语音团队花在披萨派对上的钱 😆。一个很好的附带效果是，我们在语音方面解决的问题也让 Home Assistant 的其他部分受益，例如，我们的 AI 集成就是由语音驱动的。
 
 我们真心认为语音是完善智能家居生态系统不可或缺的一部分。它对于提升所有家庭成员控制家居的无障碍性尤为重要。这个领域需要真正的选择，最重要的是那些让您拥有完全控制权并在隐私方面拥有真正选择权的产品。
 

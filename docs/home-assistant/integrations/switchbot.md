@@ -1002,7 +1002,7 @@ art frame 会添加 button 实体。
 
 ## 数据更新
 
-SwitchBot 设备使用[本地推送](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)策略来保持实时状态更新。当设备检测到状态变化时，它们会主动将更新推送到 Home Assistant 以实现即时同步。对于用户通过 Home Assistant 发起的操作（例如打开/关闭设备），该集成会额外执行一次主动状态获取，以确保新状态得到即时确认。
+SwitchBot 设备使用[本地推送](https://www.home-assistant.io/blog/2016-02-12-classifying-the-internet-of-things/#classifiers)策略来保持实时状态更新。当设备检测到状态变化时，它们会主动将更新推送到 Home Assistant 以实现即时同步。对于用户通过 Home Assistant 发起的操作（例如打开/关闭设备），该集成会额外执行一次主动状态获取，以确保新状态得到即时确认。
 该集成在本地连接设备，无需经由 SwitchBot 云端。
 
 ## 已知限制

@@ -10,14 +10,14 @@ _**TL;DR**：我们在 2023 年的目标是让用户用自己的语言控制 Hom
 **更新：**
 
  - [语音之年 - 第一章](https://www.home-assistant.io/blog/2023/01/26/year-of-the-voice-chapter-1/)（2023 年 1 月 26 日）
- - [语音之年 - 第二章](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/)（2023 年 4 月 27 日）
- - [语音之年 - 第三章](/home-assistant/blog/2023/07/20/year-of-the-voice-chapter-3/)（2023 年 7 月 20 日）
- - [语音之年 - 第四章](/home-assistant/blog/2023/10/12/year-of-the-voice-chapter-4-wakewords/)（2023 年 10 月 12 日）
- - [语音之年 - 第五章](/home-assistant/blog/2023/12/13/year-of-the-voice-chapter-5/)（2023 年 12 月 13 日）
- - [语音 - 第六章](/home-assistant/blog/2024/02/21/voice-chapter-6/)（2024 年 2 月 21 日）
- - [语音 - 第七章](/home-assistant/blog/2024/06/26/voice-chapter-7/)（2024 年 6 月 26 日）
- - [语音 - 第八章](/home-assistant/blog/2024/12/19/voice-chapter-8-assist-in-the-home/)（2024 年 12 月 19 日）
- - [语音 - 第九章](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)（2024 年 2 月 13 日）
+ - [语音之年 - 第二章](/home-assistant/blog/2023-04-27-year-of-the-voice-chapter-2/)（2023 年 4 月 27 日）
+ - [语音之年 - 第三章](/home-assistant/blog/2023-07-20-year-of-the-voice-chapter-3/)（2023 年 7 月 20 日）
+ - [语音之年 - 第四章](/home-assistant/blog/2023-10-12-year-of-the-voice-chapter-4-wakewords/)（2023 年 10 月 12 日）
+ - [语音之年 - 第五章](/home-assistant/blog/2023-12-13-year-of-the-voice-chapter-5/)（2023 年 12 月 13 日）
+ - [语音 - 第六章](/home-assistant/blog/2024-02-21-voice-chapter-6/)（2024 年 2 月 21 日）
+ - [语音 - 第七章](/home-assistant/blog/2024-06-26-voice-chapter-7/)（2024 年 6 月 26 日）
+ - [语音 - 第八章](/home-assistant/blog/2024-12-19-voice-chapter-8-assist-in-the-home/)（2024 年 12 月 19 日）
+ - [语音 - 第九章](/home-assistant/blog/2025-02-13-voice-chapter-9-speech-to-phrase/)（2024 年 2 月 13 日）
 
 <hr>
 
@@ -41,7 +41,7 @@ _**TL;DR**：我们在 2023 年的目标是让用户用自己的语言控制 Hom
 
 如果你关注新闻，可能会觉得语音助手已经失败了。Amazon 预计今年将在 Alexa 上[亏损 100 亿美元](https://arstechnica.com/gadgets/2022/11/amazon-alexa-is-a-colossal-failure-on-pace-to-lose-10-billion-this-year/)，并计划裁员。Google 也在削减成本，减少对 [Google Assistant 的支持](https://arstechnica.com/gadgets/2022/10/report-google-doubles-down-on-pixel-hardware-cuts-google-assistant-support/)。事实是，语音作为下一个能带来数十亿美元额外收入的计算平台，已经失败了。相反，用户主要使用语音助手来管理购物清单、设置定时器、播放音乐和控制他们的家。语音作为收入来源失败了，但它并没有辜负它的用户。
 
-在 Home Assistant 中，我们一直对语音很感兴趣。我们曾经与 [Snips](https://snips.ai/) 合作，但他们被收购并关闭了。我们与 Stanford 合作过他们的 [Almond/Genie 平台](/home-assistant/blog/2021/12/21/stanford-genie/)，但这是一个研究驱动的项目，从未达到生产可用状态。当然，你可以使用 Home Assistant 将所有数据发送到 Google 和 Amazon 的云端，以使用他们的语音助手，但你不应该为了用语音开灯而放弃自己的隐私。
+在 Home Assistant 中，我们一直对语音很感兴趣。我们曾经与 [Snips](https://snips.ai/) 合作，但他们被收购并关闭了。我们与 Stanford 合作过他们的 [Almond/Genie 平台](/home-assistant/blog/2021-12-21-stanford-genie/)，但这是一个研究驱动的项目，从未达到生产可用状态。当然，你可以使用 Home Assistant 将所有数据发送到 Google 和 Amazon 的云端，以使用他们的语音助手，但你不应该为了用语音开灯而放弃自己的隐私。
 
 目前最有前景的项目是由 [Mike Hansen](https://github.com/synesthesiam) 创建的 [Rhasspy](https://rhasspy.readthedocs.io/en/latest/)。这个项目让人们能够构建自己的本地语音助手，并且还可以与 Home Assistant 集成。Rhasspy 之所以在其他开源语音项目中脱颖而出，是因为 Mike 并不只专注于英语。相反，他的目标是让它适用于所有人。这进展得很顺利，因为 Rhasspy 如今已经支持 16 种不同的语言。
 

@@ -7,7 +7,7 @@ description: Heiman 为 Works with Home Assistant 带来价格实惠、支持本
 
 <img src="/home-assistant/images/blog/2026-02-heiman/art.webp" style="border: 0;box-shadow: none;" alt="Heiman joins Works with Home Assistant">
 
-在精彩纷呈的 2025 年，我们迎来了 [12 家新的 Works with Home Assistant 合作伙伴](/home-assistant/blog/2025/12/09/wwha-2025-recap/)加入该计划，现在是时候向今年加入我们的第一位合作伙伴说一声"Hei"了：<a href="https://www.heimantech.com" target="_blank" rel="noopener">Heiman</a>。
+在精彩纷呈的 2025 年，我们迎来了 [12 家新的 Works with Home Assistant 合作伙伴](/home-assistant/blog/2025-12-09-wwha-2025-recap/)加入该计划，现在是时候向今年加入我们的第一位合作伙伴说一声"Hei"了：<a href="https://www.heimantech.com" target="_blank" rel="noopener">Heiman</a>。
 
 Heiman 成立于 2005 年，专注于智能家居安防设备，为该计划带来了一系列令人印象深刻的以安全为核心的传感器和警报器：包括首批获得认证的 Matter 一氧化碳报警器，以及面向国际市场设计的烟雾报警器。<!--more-->
 

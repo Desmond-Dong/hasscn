@@ -23,7 +23,7 @@ Home Assistant 从早期就开始集成 Z-Wave。我们最初依赖 OpenZWave，
 
 ## 开放之家
 
-通过 Home Assistant，我们对智能家居有一个愿景，我们称之为[开放之家（the Open Home）](/home-assistant/blog/2021/12/23/the-open-home/)。它围绕三个核心价值观：隐私、选择和可持续性。任何符合这些价值观的事物都值得被我们的社区采纳。正因如此，我们此前[加入了 Connectivity Standards Alliance（CSA）](/home-assistant/blog/2023/12/04/nabu-casa-at-the-matter-member-meeting/)参与 Matter 和 Zigbee 的开发，如今又加入了 Z-Wave Alliance。
+通过 Home Assistant，我们对智能家居有一个愿景，我们称之为[开放之家（the Open Home）](/home-assistant/blog/2021-12-23-the-open-home/)。它围绕三个核心价值观：隐私、选择和可持续性。任何符合这些价值观的事物都值得被我们的社区采纳。正因如此，我们此前[加入了 Connectivity Standards Alliance（CSA）](/home-assistant/blog/2023-12-04-nabu-casa-at-the-matter-member-meeting/)参与 Matter 和 Zigbee 的开发，如今又加入了 Z-Wave Alliance。
 
 Z-Wave 与这三个价值观相契合：你的数据保留在本地，你可以组合来自任何制造商的 Z-Wave 设备，即使设备背后的公司不复存在，设备仍能继续运行。它是开放之家的一项重要标准。
 

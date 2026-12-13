@@ -116,7 +116,7 @@ Assist 可以完全在您自己的硬件上运行。您的语音指令永远不�
 
 ## 了解更多关于 Speech-to-Phrase 的信息
 
-您可以查看 [Voice Chapter 9](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)，了解我们为什么推出 Speech-to-Phrase，以及为什么它是家庭控制的绝佳选择。
+您可以查看 [Voice Chapter 9](/home-assistant/blog/2025-02-13-voice-chapter-9-speech-to-phrase/)，了解我们为什么推出 Speech-to-Phrase，以及为什么它是家庭控制的绝佳选择。
 
 <lite-youtube videoid="k6VvzDSI8RU" videotitle="Voice Chapter 9"></lite-youtube>
 

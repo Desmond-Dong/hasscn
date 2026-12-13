@@ -11,7 +11,7 @@ Home Assistant 中的 Matter 已正式获得认证！🎉 连接标准联盟（C
 
 Home Assistant 作为 [Open Home Foundation](https://www.openhomefoundation.org/) 的一部分，坚信开放标准。这些标准体现了我们在智能家居中对选择、隐私和可持续性的价值观。当一个标准得到良好支持时，消费者就能接触到种类繁多的智能家居设备，这些设备在未来很长时间内都能正常工作，这对可持续性大有裨益。最棒的是，它们可以在本地运行，让你的智能家居数据留在你的家中。
 
-所有这些好处促使我们将开放标准认证[纳入我们的路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/#open-standards-certified-quality)。Home Assistant 对 Matter、Zigbee 和 Z-Wave 的实现已经处于行业领先地位，因此明确传达这一点、让用户放心我们提供真正的兼容性，是顺理成章的事。这次最新的认证不仅对 Home Assistant 意义重大，请继续阅读，了解它如何帮助任何想要使用 Matter 的开源项目。
+所有这些好处促使我们将开放标准认证[纳入我们的路线图](/home-assistant/blog/2024-06-12-roadmap-2024h1/#open-standards-certified-quality)。Home Assistant 对 Matter、Zigbee 和 Z-Wave 的实现已经处于行业领先地位，因此明确传达这一点、让用户放心我们提供真正的兼容性，是顺理成章的事。这次最新的认证不仅对 Home Assistant 意义重大，请继续阅读，了解它如何帮助任何想要使用 Matter 的开源项目。
 
 <!--more-->
 
@@ -23,9 +23,9 @@ Matter 是最新的智能家居开放标准，旨在连接和控制智能家居�
 
 如果你对 Matter 不太熟悉，我不感到意外。尽管它的采用率正在增长，但它也才诞生[几年时间](https://csa-iot.org/newsroom/matter-arrives/)。智能家居领域最重要的公司都已加入这一标准，但支持仍在不断增长并趋于一致。如果它能兑现承诺，任何智能家居产品都应该能与你所选的生态系统协同工作，这让我们对其未来充满乐观。
 
-越来越多的 Matter 设备进入市场，如果你正在购买新的智能设备，那么拥有一个 Matter 设备只是时间问题 😉。到目前为止，Matter 设备甚至已成为我们 [Works with Home Assistant](https://partner.home-assistant.io/) 计划的一部分。[Aqara 是第一个](/home-assistant/blog/2024/09/03/aqara-joins-works-with-home-assistant/)携 Matter 设备加入我们计划的品牌，我们亲自测试了这些设备，以确保它们在 Home Assistant 中提供尽可能好的体验。今年，我们预计会有更多 Matter 设备加入该计划，很快就会有更多更新。
+越来越多的 Matter 设备进入市场，如果你正在购买新的智能设备，那么拥有一个 Matter 设备只是时间问题 😉。到目前为止，Matter 设备甚至已成为我们 [Works with Home Assistant](https://partner.home-assistant.io/) 计划的一部分。[Aqara 是第一个](/home-assistant/blog/2024-09-03-aqara-joins-works-with-home-assistant/)携 Matter 设备加入我们计划的品牌，我们亲自测试了这些设备，以确保它们在 Home Assistant 中提供尽可能好的体验。今年，我们预计会有更多 Matter 设备加入该计划，很快就会有更多更新。
 
-从技术角度来看，Matter 非常有趣——它可以同时与不同的智能家居系统协同工作。它还将设备的连接和通信方式分离开来，使其能够通过 Wi-Fi、以太网和 [Thread](/home-assistant/integrations/thread/)（一种面向智能设备的新型网状网络技术）连接到设备。请阅读我们的 [State of Matter 博客](/home-assistant/blog/2024/01/25/matter-livestream-blog/)，或观看 Paulus 在 [the Vergecast Matter Holiday Spec-Tacular](https://youtu.be/0Y75XEXAXfY?si=nSDpP6THkWhkARuc&t=3493) 上的亮相，以更深入地了解这一标准。
+从技术角度来看，Matter 非常有趣——它可以同时与不同的智能家居系统协同工作。它还将设备的连接和通信方式分离开来，使其能够通过 Wi-Fi、以太网和 [Thread](/home-assistant/integrations/thread/)（一种面向智能设备的新型网状网络技术）连接到设备。请阅读我们的 [State of Matter 博客](/home-assistant/blog/2024-01-25-matter-livestream-blog/)，或观看 Paulus 在 [the Vergecast Matter Holiday Spec-Tacular](https://youtu.be/0Y75XEXAXfY?si=nSDpP6THkWhkARuc&t=3493) 上的亮相，以更深入地了解这一标准。
 
 ## 认证带来了什么
 
@@ -63,7 +63,7 @@ Matter 是最新的智能家居开放标准，旨在连接和控制智能家居�
 
 在我们持续改进 Matter 实现的同时，Matter 标准本身也在不断演进。尽管它在过去一年取得了进展，但仍有挑战需要克服。Matter 完全构建在 IPv6 之上，而它的推广正暴露出当今网络硬件对 IPv6 支持的糟糕状况。此外，由于它是一个复杂的标准，向普通用户解释 Thread 和 Fabric 等概念可能比较困难，但希望未来用户无需成为专家，也能在家中充分利用 Matter。
 
-有人可能称 Matter 为取代所有其他标准的智能家居标准，但我们相信多种标准都有存在的空间，每种标准都能提供其独特的优势。我们专注于为所有本地智能家居标准提供最高水平的支持（[认证其他标准已列入我们的路线图](https://www.home-assistant.io/blog/2024/11/15/roadmap-2024h2/#open-protocols)），并确保它们在未来很长时间内都能正常工作，这对消费者的选择和可持续性都大有裨益。
+有人可能称 Matter 为取代所有其他标准的智能家居标准，但我们相信多种标准都有存在的空间，每种标准都能提供其独特的优势。我们专注于为所有本地智能家居标准提供最高水平的支持（[认证其他标准已列入我们的路线图](https://www.home-assistant.io/blog/2024-11-15-roadmap-2024h2/#open-protocols)），并确保它们在未来很长时间内都能正常工作，这对消费者的选择和可持续性都大有裨益。
 
 随着 Home Assistant 的成长并迈出认证等重要步伐，我们在行业中获得的公信力也越来越多——这是一个良性循环，帮助我们和 Open Home 项目持续改进。感谢你的支持，帮助我们实现这一切 🙏。
 

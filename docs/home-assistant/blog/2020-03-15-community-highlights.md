@@ -24,7 +24,7 @@ description: DIY 智能钥匙架、海水水族箱和实时能耗 本页属于 H
   Kevin's impressive setup for his 7 aquariums.
 </p>
 
-Kevin，这些视图可真不少！我相信你会对 Home Assistant Core 0.107 中即将推出的新 Lovelace 功能感到满意。它将帮助你把这一切精简为多个 Lovelace 仪表盘（目前处于[测试阶段，先睹为快？](/home-assistant/blog/2020/03/18/release-107/)）。
+Kevin，这些视图可真不少！我相信你会对 Home Assistant Core 0.107 中即将推出的新 Lovelace 功能感到满意。它将帮助你把这一切精简为多个 Lovelace 仪表盘（目前处于[测试阶段，先睹为快？](/home-assistant/blog/2020-03-18-release-107/)）。
 
 [点击这里查看 Kevin 在我们 Facebook 群组中的帖子。](https://www.facebook.com/groups/HomeAssistant/permalink/2597624533842234/)
 

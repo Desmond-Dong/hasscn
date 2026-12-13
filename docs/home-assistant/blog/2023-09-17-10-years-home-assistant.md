@@ -48,17 +48,17 @@ Gitter 上的 Home Assistant 频道，2015 年 12 月 3 日
 2019 年初，我们仍然每 2 周发布一次
 </p>
 
-两周一次的日程的缺点是开发者和社区成员会把自己累垮。每次发布都以一场小型冲刺收尾，然后是一段快速修复不可避免出现的 bug 的时期。我们在跑马拉松，却一直在冲刺；这是不可持续的。我们决定改为每月发布一次，并在 [Home Assistant 2022.12](/home-assistant/blog/2020/12/13/release-202012/) 中采用了基于日期的版本号。
+两周一次的日程的缺点是开发者和社区成员会把自己累垮。每次发布都以一场小型冲刺收尾，然后是一段快速修复不可避免出现的 bug 的时期。我们在跑马拉松，却一直在冲刺；这是不可持续的。我们决定改为每月发布一次，并在 [Home Assistant 2022.12](/home-assistant/blog/2020-12-13-release-202012/) 中采用了基于日期的版本号。
 
 即便如此，即使每年发布 12 次，仍然没有其他智能家居平台能像 Home Assistant 这样快速演进。每个月都有许多新功能到来，让用户能从智能家居中获得更多。
 
 ## 操作系统
 
-Home Assistant 最初的受众是铁杆技术极客。你必须手动安装 Python、Home Assistant 及其所有依赖项。当 Pascal Vizeli [推出 Home Assistant Operating System](/home-assistant/blog/2017/07/25/introducing-hassio/)（当时称为 hass.io）时，让非技术用户使用 Home Assistant 迈出了第一步。现在用户可以将 Home Assistant 安装到 SD 卡上，插入 Raspberry Pi，就拥有了一个可以通过用户界面更新的、完全可用的家庭自动化集线器。用户可以完全专注于自动化自己的家。
+Home Assistant 最初的受众是铁杆技术极客。你必须手动安装 Python、Home Assistant 及其所有依赖项。当 Pascal Vizeli [推出 Home Assistant Operating System](/home-assistant/blog/2017-07-25-introducing-hassio/)（当时称为 hass.io）时，让非技术用户使用 Home Assistant 迈出了第一步。现在用户可以将 Home Assistant 安装到 SD 卡上，插入 Raspberry Pi，就拥有了一个可以通过用户界面更新的、完全可用的家庭自动化集线器。用户可以完全专注于自动化自己的家。
 
 ## 志存高远
 
-当 Home Assistant 五岁时，[我们推出了 Nabu Casa](/home-assistant/blog/2018/09/17/thinking-big/)。Nabu Casa 的目标是让 Home Assistant 的开发可持续。Nabu Casa 来得正是时候，它让我们的开发者有了喘息的时间。我们增长到大约 10 个人之后，Pascal 和我才觉得所有的日常任务都可以分担了。
+当 Home Assistant 五岁时，[我们推出了 Nabu Casa](/home-assistant/blog/2018-09-17-thinking-big/)。Nabu Casa 的目标是让 Home Assistant 的开发可持续。Nabu Casa 来得正是时候，它让我们的开发者有了喘息的时间。我们增长到大约 10 个人之后，Pascal 和我才觉得所有的日常任务都可以分担了。
 
 Home Assistant 是 GitHub 上第二活跃的开源项目（[来源](https://octoverse.github.com/2022/state-of-open-source)）。运营这么大的项目需要大量的管理、流程、结构和维护。这些由 Nabu Casa 的全职员工提供，让贡献者可以专注于有趣的部分：构建 Home Assistant。
 

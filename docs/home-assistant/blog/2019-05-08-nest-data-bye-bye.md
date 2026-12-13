@@ -13,7 +13,7 @@ description: Nest 宣布将于 8 月关闭其 API，不再允许您访问自己�
 
 唉。又来一个。而且这次还不是个小角色：Nest 正在停用他们的 API。
 
-我们早在 1 月就[看到了不祥之兆](/home-assistant/blog/2019/01/24/nest-cannot-access-data/)，而现在[官方已经证实](https://developers.nest.com/)：Google 宣布 Nest API 将于 2019 年 8 月底关闭。这意味着，再过三个多月，你就无法再获取 Google 在你家中收集的、属于你自己的数据，也无法再按自己的意愿使用它。
+我们早在 1 月就[看到了不祥之兆](/home-assistant/blog/2019-01-24-nest-cannot-access-data/)，而现在[官方已经证实](https://developers.nest.com/)：Google 宣布 Nest API 将于 2019 年 8 月底关闭。这意味着，再过三个多月，你就无法再获取 Google 在你家中收集的、属于你自己的数据，也无法再按自己的意愿使用它。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2019-05-nest-data-bye-bye/notice.png' alt='Screenshot of the Nest developer website.'>

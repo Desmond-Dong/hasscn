@@ -43,7 +43,7 @@ output:
 
 <img alt="ESPHome logo" src="/home-assistant/images/sponsors/esphome.svg" class='no-shadow' />
 
-Otto 的愿景是正确的，ESPHome 已成为人们将 ESP 设备集成到 Home Assistant 中的最简单方式。例如，[标签读取器](/home-assistant/blog/2020/09/15/home-assistant-tags/#standalone-tag-reader)就是基于 ESPHome 的，还有许多其他项目也是如此。
+Otto 的愿景是正确的，ESPHome 已成为人们将 ESP 设备集成到 Home Assistant 中的最简单方式。例如，[标签读取器](/home-assistant/blog/2020-09-15-home-assistant-tags/#standalone-tag-reader)就是基于 ESPHome 的，还有许多其他项目也是如此。
 
 随着项目的成长，Otto 在个人生活中的责任也日益增加，直到两者无法兼顾。通过此次收购，Nabu Casa 现在拥有 Otto 代码的版权以及 GitHub、Docker 等平台上的 ESPHome 组织。Otto 已关闭他的 Patreon 账户。Otto 将退出项目管理工作。该项目将在现有 ESPHome 开发团队 [@jesserockz](https://github.com/jesserockz) 和 [@glmnet](https://github.com/glmnet) 的带领下继续作为开源项目发展。Otto 仍会留在社区中，并在时间允许的情况下协助开发工作。
 

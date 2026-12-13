@@ -7,7 +7,7 @@ description: 一份关于如何使用 iBeacons 追踪非智能设备的分步指
 
 _本文作者是 Home Assistant 贡献者 [Greg Dowling](https://github.com/pavoni)。_
 
-在[第 1 部分](/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中，我讨论了如何使用 iBeacons 改善存在检测。在第 2 部分中，我将介绍如何利用 iBeacons 追踪钥匙之类无法自我追踪的物品。
+在[第 1 部分](/home-assistant/blog/2016-04-30-ibeacons-part-1-making-presence-detection-work-better)中，我讨论了如何使用 iBeacons 改善存在检测。在第 2 部分中，我将介绍如何利用 iBeacons 追踪钥匙之类无法自我追踪的物品。
 
 ### 使用 iBeacons 追踪物品
 在第一部分中，我提到 iBeacons 只会发出 *我在这里* 数据包，我们利用这一点在手机靠近固定信标（beacon）时触发更新。
@@ -134,10 +134,10 @@ script:
 较大的 Blue Sense Network 信标似乎比 Estimote 信标更善于保持连接——不过这也许是因为对于无法更换电池的 Estimote 信标，我不太愿意把功率调到最大并缩短发送数据包之间的间隔！
 
 ### 结论
-正如我在[第 1 部分](/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中所说，我发现 iBeacons 是改善存在检测的好方法。我还用它们追踪我的汽车和钥匙之类无法自我追踪的设备。
+正如我在[第 1 部分](/home-assistant/blog/2016-04-30-ibeacons-part-1-making-presence-detection-work-better)中所说，我发现 iBeacons 是改善存在检测的好方法。我还用它们追踪我的汽车和钥匙之类无法自我追踪的设备。
 
 我仍在试验，所以希望能用 iBeacons 做更多事情。我希望这也能鼓励你这样做。如果你这样做了，请分享你的经验。
 
 ### 备注
 
-请参阅[第 1 部分末尾的备注](/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/#tips)，了解文档相关信息。
+请参阅[第 1 部分末尾的备注](/home-assistant/blog/2016-04-30-ibeacons-part-1-making-presence-detection-work-better/#tips)，了解文档相关信息。

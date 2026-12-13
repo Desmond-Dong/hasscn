@@ -5,7 +5,7 @@ description: 伴侣应用的新功能及正在开发中的内容 本页属于 Ho
 
 # Home Assistant 伴侣应用：新功能与即将推出的功能
 
-大家好，距离上次向大家介绍 Home Assistant Android 和 iOS 伴侣应用的众多精彩功能已经有一段时间了，现在正好来弥补一下，因为有许多令人兴奋的更新。不过在开始之前，iOS 用户请花点时间阅读[这篇博客文章](/home-assistant/blog/2020/07/28/ios-app-migration)，其中包含关于即将到来的一项小改动的重要信息。
+大家好，距离上次向大家介绍 Home Assistant Android 和 iOS 伴侣应用的众多精彩功能已经有一段时间了，现在正好来弥补一下，因为有许多令人兴奋的更新。不过在开始之前，iOS 用户请花点时间阅读[这篇博客文章](/home-assistant/blog/2020-07-28-ios-app-migration)，其中包含关于即将到来的一项小改动的重要信息。
 
 ## 关于隐私的说明
 

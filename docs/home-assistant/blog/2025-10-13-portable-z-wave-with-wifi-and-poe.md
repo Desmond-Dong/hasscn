@@ -7,7 +7,7 @@ description: 隆重推出 Portable Z-Wave，这是一款实验性固件，让您
 
 <img src='/home-assistant/images/blog/2025-10-z-wave-portable/art.png' style='border: 0;box-shadow: none;' alt="Portable Z-Wave">
 
-上个月，我们发布了 [Home Assistant Connect ZWA-2](/home-assistant/blog/2025/08/13/home-assistant-connect-zwa-2)，这是我们对最佳 Z-Wave 适配器的诠释。[从](https://www.theverge.com/tech/759542/home-assistant-connect-zwa-2-z-wave-long-range-antenna)[各方](https://www.xda-developers.com/home-assistant-connect-zwa-2-review/)[评测](https://youtu.be/vEsLghjVCo4?si=qSnGQ9aso8ZBGGiF)[来看](https://youtu.be/AyE0_6N21h4?si=TuuZ_O4yZLcP40oT)，我们似乎达到了目标 😎。今天，我们宣布推出一款全新的实验性固件，让你能用这款终极 Z-Wave 适配器做更多事情。
+上个月，我们发布了 [Home Assistant Connect ZWA-2](/home-assistant/blog/2025-08-13-home-assistant-connect-zwa-2)，这是我们对最佳 Z-Wave 适配器的诠释。[从](https://www.theverge.com/tech/759542/home-assistant-connect-zwa-2-z-wave-long-range-antenna)[各方](https://www.xda-developers.com/home-assistant-connect-zwa-2-review/)[评测](https://youtu.be/vEsLghjVCo4?si=qSnGQ9aso8ZBGGiF)[来看](https://youtu.be/AyE0_6N21h4?si=TuuZ_O4yZLcP40oT)，我们似乎达到了目标 😎。今天，我们宣布推出一款全新的实验性固件，让你能用这款终极 Z-Wave 适配器做更多事情。
 
 我是 [Keith](https://github.com/kbx81)，[Nabu Casa](https://www.nabucasa.com/) 的高级软硬件工程师，你可能也通过 ESPHome 项目的工作认识我。如果你还不了解，Nabu Casa 是 Open Home Foundation 的商业合作伙伴，也是帮助打造官方 Home Assistant 硬件的组织。
 

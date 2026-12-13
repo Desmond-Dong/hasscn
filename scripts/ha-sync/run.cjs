@@ -11,7 +11,7 @@ const {
 } = require('./context.cjs');
 const { renderLiquid } = require('./liquid.cjs');
 const { collapseGloss, spaceCjkLatin } = require('./text-normalize.cjs');
-const { applyRenames } = require('./link-rules.cjs');
+const { applyRenames, prefixRootRelative } = require('./link-rules.cjs');
 
 const APPLY = process.argv.includes('--apply');
 const FORCE = process.env.HA_FORCE === '1'; // 强制按当前渲染重写（文本级改动不改签名时使用）
@@ -74,6 +74,8 @@ function patchRendered(body, flags) {
   out = spaceCjkLatin(out);
   // 上游改名后的站内路由（与 link-rules.cjs 共用规则）
   out = applyRenames(out);
+  // 上游以站点根开头的相对资源/页面链接补 /home-assistant 前缀
+  out = prefixRootRelative(out, TGT, path.join(__dirname, '..', '..', 'docs', 'public', 'home-assistant'));
   // 上游偶发未闭合围栏（如 omnilogic 文末 debug 配置），补齐收尾
   if (((out.match(/^\s*```/gm) || []).length) % 2 === 1) out = `${out.replace(/\s+$/, '')}\n\`\`\``;
   return out;

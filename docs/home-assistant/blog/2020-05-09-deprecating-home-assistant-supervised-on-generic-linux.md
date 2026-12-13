@@ -7,7 +7,7 @@ description: Home Assistant Supervised 不再是受支持的安装选项。 本�
 
 **[5月26日更新]**
 
-[已发布关于后续步骤的新博客文章。](/home-assistant/blog/2020/05/26/installation-methods-and-community-guides-wiki/)
+[已发布关于后续步骤的新博客文章。](/home-assistant/blog/2020-05-26-installation-methods-and-community-guides-wiki/)
 
 **[5月10日更新]**
 

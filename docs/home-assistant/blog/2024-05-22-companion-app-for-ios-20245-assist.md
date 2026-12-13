@@ -5,7 +5,7 @@ description: 迄今为止 Assist 在 iOS 和伴侣应用方面的进展。 本�
 
 # iOS 伴侣应用 2024.5：让 Assist 来帮你 🍎
 
-大家好，我是 Bruno。加入 Nabu Casa 全职从事 Home Assistant iOS 应用开发已经过去了几个月，再次感谢 Home Assistant Link（前身为 Home Assistant Cloud）订阅者让这一切成为可能。今天，我想回顾一下自[版本 2024.1 的上一篇博客文章](/home-assistant/blog/2024/01/29/companion-app-for-ios-20241-carplay/)以来引入的功能，并进一步讨论 Assist 如何集成到 Apple 生态系统中，同时介绍应用的其他一些改进。
+大家好，我是 Bruno。加入 Nabu Casa 全职从事 Home Assistant iOS 应用开发已经过去了几个月，再次感谢 Home Assistant Link（前身为 Home Assistant Cloud）订阅者让这一切成为可能。今天，我想回顾一下自[版本 2024.1 的上一篇博客文章](/home-assistant/blog/2024-01-29-companion-app-for-ios-20241-carplay/)以来引入的功能，并进一步讨论 Assist 如何集成到 Apple 生态系统中，同时介绍应用的其他一些改进。
 
 ![Companion App for iOS 2024.5](/home-assistant/images/blog/2024-05-ios-assist/ios-og.jpg)
 

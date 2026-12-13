@@ -55,7 +55,7 @@ Speech-to-Phrase 发布时支持英语、法语、德语、荷兰语、西班牙
 
 当我们发布 Home Assistant Voice Preview Edition 时，我们不仅仅是发布了一款产品；我们启动了一个生态系统。我们通过开源所有部件来实现这一点，并确保内置于 Home Assistant 的语音体验不与单一产品绑定。任何为开放家庭（Open Home）生态系统构建的语音助手都可以利用所有这些成果。甚至包括你 DIY 的那些！
 
-随着我们下周发布的 ESPHome 2025.2，任何基于 ESPHome 的语音助手都将支持[广播](/home-assistant/blog/2025/02/05/release-20252/#new-broadcast-intent)（详见下文），并且它们还可以使用我们新的语音向导，确保新用户拥有入门所需的一切。
+随着我们下周发布的 ESPHome 2025.2，任何基于 ESPHome 的语音助手都将支持[广播](/home-assistant/blog/2025-02-05-release-20252/#new-broadcast-intent)（详见下文），并且它们还可以使用我们新的语音向导，确保新用户拥有入门所需的一切。
 
 这包括我们在语音之年期间用于开发的 [$13 Atom Echo](/home-assistant/voice_control/thirteen-usd-voice-remote/) 和 ESP32-S3-Box-3 设备的更新！
 
@@ -63,11 +63,11 @@ Speech-to-Phrase 发布时支持英语、法语、德语、荷兰语、西班牙
 
 ## 大语言模型改进
 
-我们的目标是让 Home Assistant 成为[智能家居中 AI 实验的乐园](/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/)。我们支持广泛的模型，包括本地和云端模型，并不断改进人们与它们交互的各种方式。我们一直在运行[基准测试](https://github.com/allenporter/home-assistant-datasets/tree/main/reports)来追踪最佳模型，并确保我们的改动带来更好的体验。
+我们的目标是让 Home Assistant 成为[智能家居中 AI 实验的乐园](/home-assistant/blog/2024-06-07-ai-agents-for-the-smart-home/)。我们支持广泛的模型，包括本地和云端模型，并不断改进人们与它们交互的各种方式。我们一直在运行[基准测试](https://github.com/allenporter/home-assistant-datasets/tree/main/reports)来追踪最佳模型，并确保我们的改动带来更好的体验。
 
-如果你设置了 [Assist](/home-assistant/voice_control/)（Home Assistant 内置的语音助手）并将其配置为使用大语言模型，你可能已经注意到最近有一些新功能上线。一个重大变化是新的"[优先在本地处理命令](/home-assistant/blog/2024/12/04/release-202412/#let-your-voice-assistant-fall-back-to-an-llm-based-agent)"设置，它总是先尝试用内置对话代理运行命令，然后再发送给大语言模型。我们注意到许多易于执行的命令被发送给了大语言模型，这会拖慢速度并浪费 token。如果 Home Assistant 能理解该命令（例如，打开灯），它就会执行必要的动作，只有在它无法理解命令时（例如，现在的空气质量如何）才会传递给你选择的大语言模型。
+如果你设置了 [Assist](/home-assistant/voice_control/)（Home Assistant 内置的语音助手）并将其配置为使用大语言模型，你可能已经注意到最近有一些新功能上线。一个重大变化是新的"[优先在本地处理命令](/home-assistant/blog/2024-12-04-release-202412/#let-your-voice-assistant-fall-back-to-an-llm-based-agent)"设置，它总是先尝试用内置对话代理运行命令，然后再发送给大语言模型。我们注意到许多易于执行的命令被发送给了大语言模型，这会拖慢速度并浪费 token。如果 Home Assistant 能理解该命令（例如，打开灯），它就会执行必要的动作，只有在它无法理解命令时（例如，现在的空气质量如何）才会传递给你选择的大语言模型。
 
-添加上述功能让我们意识到，大语言模型需要理解在本地处理的命令。现在，[对话历史会与大语言模型共享](/home-assistant/blog/2025/02/05/release-20252/#shared-history-between-the-default-conversation-agent-and-its-llm-based-fallback)。借助这些上下文，你可以向大语言模型提出与最近命令相关的后续问题，无论这些命令是否由它协助处理。
+添加上述功能让我们意识到，大语言模型需要理解在本地处理的命令。现在，[对话历史会与大语言模型共享](/home-assistant/blog/2025-02-05-release-20252/#shared-history-between-the-default-conversation-agent-and-its-llm-based-fallback)。借助这些上下文，你可以向大语言模型提出与最近命令相关的后续问题，无论这些命令是否由它协助处理。
 
 <img src='/home-assistant/images/blog/2025-02-voice-chapter-9/shared-history.png' style='border: 0;box-shadow: none;' alt="Speech-to-Phrase logo">
 <p align="center"><em>左：不共享对话。右：共享对话让 GPT 能够理解上下文。</em></p>
@@ -96,7 +96,7 @@ Speech-to-Phrase 发布时支持英语、法语、德语、荷兰语、西班牙
 
 #### "广播一下该吃晚饭了"<!-- omit in toc -->
 
-新的[广播](/home-assistant/blog/2025/02/05/release-20252/#new-broadcast-intent)功能让你可以快速向家中的其他 Assist 卫星设备发送消息。这样就可以宣布该吃晚饭了，或者宣布你的孩子们之间的"战斗" 😅。
+新的[广播](/home-assistant/blog/2025-02-05-release-20252/#new-broadcast-intent)功能让你可以快速向家中的其他 Assist 卫星设备发送消息。这样就可以宣布该吃晚饭了，或者宣布你的孩子们之间的"战斗" 😅。
 
 #### "把温度设为 19 度"<!-- omit in toc -->
 

@@ -21,7 +21,7 @@ AUX-2 不仅仅是让旧设备变得更好。很多*新*设备也能借此获得
 
 ## 每个接口都有其用途
 
-Connect AUX-2 最初源于一个简单得多的想法。去年十月我们展示了[便携式 Z-Wave](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/) 之后，最初的概念是一个紧凑的小盒子，让 Connect ZWA-2 或 ZBT-2 能够通过以太网供电运行。大约在同一时间，我们也在探索如何把串口设备接入 Home Assistant。由于 PoE 占了 Connect AUX-2 大部分硬件成本，增加额外的接口竟然出奇地便宜。
+Connect AUX-2 最初源于一个简单得多的想法。去年十月我们展示了[便携式 Z-Wave](/home-assistant/blog/2025-10-13-portable-z-wave-with-wifi-and-poe/) 之后，最初的概念是一个紧凑的小盒子，让 Connect ZWA-2 或 ZBT-2 能够通过以太网供电运行。大约在同一时间，我们也在探索如何把串口设备接入 Home Assistant。由于 PoE 占了 Connect AUX-2 大部分硬件成本，增加额外的接口竟然出奇地便宜。
 
 <p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-features.webp" alt="Diagram of Connect AUX-2 showing its Bluetooth antenna, digital and analog audio jack, Grove port, two serial ports, and USB-A port"/>接口众多，可能性更多</p>
 
@@ -63,7 +63,7 @@ Home Assistant 已经支持一份快速增长的串口设备列表，而且它�
 
 ***需要注意的重要一点：*** 我们已经用这种方案测试 Z-Wave 好几个月了，效果非常好。Zigbee 仍然很新，所以我们目前没有在营销页面上宣传这项功能。它确实能用，但我们希望有更多人测试之后，再宣传它适合日常使用。所以，任何能够测试的人，请在评论中告诉我们你的体验。
 
-我们强烈建议通过有线连接使用这些设备，而 PoE 能带来非常简洁的部署方案。虽然也可以使用 Wi-Fi（我们对 Connect ZWA-2 的测试显示[延迟仅有轻微增加](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/#performance)），但仍然存在不稳定的可能，或者在 Zigbee 的情况下干扰会增加。
+我们强烈建议通过有线连接使用这些设备，而 PoE 能带来非常简洁的部署方案。虽然也可以使用 Wi-Fi（我们对 Connect ZWA-2 的测试显示[延迟仅有轻微增加](/home-assistant/blog/2025-10-13-portable-z-wave-with-wifi-and-poe/#performance)），但仍然存在不稳定的可能，或者在 Zigbee 的情况下干扰会增加。
 
 <p class="img"><img src="/home-assistant/images/blog/2026-11-no-device-left-behind-home-assistant-connect-aux-2/aux-2-zwa-2.webp" alt="Connect AUX-2 with a Connect ZWA-2 plugged into its USB port, using a single Ethernet cable for power and data"/>PoE 让你获得相当干净的双线缆方案。</p>
 

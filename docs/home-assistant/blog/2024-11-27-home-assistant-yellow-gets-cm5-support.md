@@ -47,7 +47,7 @@ description: 我们已在 Home Assistant Yellow 上测试了 CM5，运行正常�
 
 <img src='/home-assistant/images/blog/2024-11-cm5/analytics.png' style='border: 0;box-shadow: none;' alt="In our analytics Pi 4 class hardware is the most used SBC">
 
-事实上，根据我们的[自愿参与的分析数据](https://analytics.home-assistant.io/)，使用 Pi 3 硬件的人比使用 Pi 5 硬件的人还多（当然，Pi 5 自[今年 2 月](/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/)起才获得官方支持）。Home Assistant 持续推出能在所有硬件上提升速度的更新，最近就有[更快的备份](/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups)和[重启](/home-assistant/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)。这让人们能够将硬件使用更长时间，而这正是我们的最终目标 🌎。
+事实上，根据我们的[自愿参与的分析数据](https://analytics.home-assistant.io/)，使用 Pi 3 硬件的人比使用 Pi 5 硬件的人还多（当然，Pi 5 自[今年 2 月](/home-assistant/blog/2024-02-26-home-assistant-os-12-support-for-raspberry-pi-5/)起才获得官方支持）。Home Assistant 持续推出能在所有硬件上提升速度的更新，最近就有[更快的备份](/home-assistant/blog/2024-02-26-home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups)和[重启](/home-assistant/blog/2024-03-06-release-20243/#home-assistant-boots-twice-as-fast)。这让人们能够将硬件使用更长时间，而这正是我们的最终目标 🌎。
 
 CM4 不仅对大多数用户来说足够强大，而且还有很长的生命周期。Raspberry Pi 甚至确认他们将**[在 2034 年之前](https://www.raspberrypi.com/products/compute-module-4/?variant=raspberry-pi-cm4001000#:~:text=Obsolescence%20Statement)💪完全支持 CM4**，并会继续生产。
 

@@ -13,13 +13,13 @@ description: 他们已有多款 Matter-over-Thread 设备通过认证，其中�
 
 Eve 总部位于德国，是 ABB 旗下公司，以制造高品质智能家居设备而闻名。他们是 Matter 的早期倡导者，因为 Matter 与其本地化和隐私控制的理念高度契合。用他们自己的话说：*"没有 Eve 云端，无需注册，也没有追踪，因此您的数据不会被泄露。Eve 设备与智能手机或集线器之间具备本地智能和直接通信，完全不依赖云端。"*<!--more-->
 
-Eve 已有多款设备获得 Works with Home Assistant 认证，所有这些设备都通过 Matter 直接连接到 Home Assistant。如果您还不了解，Matter 是一个开放的智能家居标准，允许设备直接连接到 Home Assistant 实现本地控制，将您的智能家居数据保留在家中。顺便一提，Home Assistant 现已获得 [Matter 认证](/home-assistant/blog/2025/03/10/matter-certification/)！
+Eve 已有多款设备获得 Works with Home Assistant 认证，所有这些设备都通过 Matter 直接连接到 Home Assistant。如果您还不了解，Matter 是一个开放的智能家居标准，允许设备直接连接到 Home Assistant 实现本地控制，将您的智能家居数据保留在家中。顺便一提，Home Assistant 现已获得 [Matter 认证](/home-assistant/blog/2025-03-10-matter-certification/)！
 
 <p class="img"><img src='/home-assistant/images/blog/2025-04-eve/eve-weather.jpg' alt="Eve Weather"/>专为户外天气感应、Matter 和一块很酷的分段式 LCD 显示屏而打造——我必须入手</p>
 
 Matter 可以通过以太网和 Wi-Fi 网络连接设备，但也可以使用 [Thread](/home-assistant/integrations/thread/)，而今天获得认证的每一款 Eve 设备都使用了 Thread。Thread 设备可以使用 [Connect ZBT-1](https://www.home-assistant.io/connectzbt1) 等设备直接连接到 Home Assistant，也可以通过您可能已经拥有的其他[智能家居生态系统](/home-assistant/connectivity/thread/#google)的现有集线器（Thread 边界路由器）连接到 Home Assistant。Thread 的设计以高效为核心，非常适合低功耗或电池供电的设备。此外，即使您的智能家居膨胀到一百台设备（或更多 😅），也不会让您的 Wi-Fi 路由器不堪重负，因为 Thread 是独立运行的。
 
-Eve 不仅仅是 Matter 的拥护者，他们还在积极塑造这一标准。他们的团队深度参与 Matter 和连接标准联盟（CSA）的开发工作，我们也很高兴在最近于芝加哥举行的 CSA 会议上与他们进行了交流。他们的投入如此之深，以至于 Eve 将其技术授权给其他制造商，帮助他们拥抱 Matter。事实上，同为 Works with Home Assistant 合作伙伴的 [Motionblinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/) 就使用了 Eve 的技术，并在其认证电机上自豪地展示"Powered by Eve"字样。
+Eve 不仅仅是 Matter 的拥护者，他们还在积极塑造这一标准。他们的团队深度参与 Matter 和连接标准联盟（CSA）的开发工作，我们也很高兴在最近于芝加哥举行的 CSA 会议上与他们进行了交流。他们的投入如此之深，以至于 Eve 将其技术授权给其他制造商，帮助他们拥抱 Matter。事实上，同为 Works with Home Assistant 合作伙伴的 [Motionblinds](/home-assistant/blog/2025-03-27-motionblinds-joins-wwha/) 就使用了 Eve 的技术，并在其认证电机上自豪地展示"Powered by Eve"字样。
 
 <div class="alert">
     <p>"Eve 和 Home Assistant 是本地优先、以隐私为核心的智能家居的完美组合。Eve 设备具备 Matter、Thread 且完全不连接云端，再结合 Home Assistant 强大的本地自动化能力，现在每个人都能以智能家居本该有的方式享受它：由您掌控。" <em style="text-align: right; display: block;">——Eve Systems 首席执行官 Jerome Gackel</em>

@@ -7,7 +7,7 @@ description: 我们正在简化 Home Assistant 的命名。您的实体 ID 和�
 
 <img src="/home-assistant/images/blog/2026-11-naming-things-in-home-assistant/art.webp" alt="Naming things in Home Assistant, shaped by your feedback" style="border: 0;box-shadow: none;">
 
-就在 [2026.4 版本](/home-assistant/blog/2026/04/01/release-20264/)发布前夕，我们撤回了一项关于 Home Assistant 实体命名的改动。你们在 beta 版中测试过它，告诉我们不喜欢的地方，我们听取了意见。虽然多花了几个月，但我们相信现在它处于一个更好的状态。
+就在 [2026.4 版本](/home-assistant/blog/2026-04-01-release-20264/)发布前夕，我们撤回了一项关于 Home Assistant 实体命名的改动。你们在 beta 版中测试过它，告诉我们不喜欢的地方，我们听取了意见。虽然多花了几个月，但我们相信现在它处于一个更好的状态。
 
 我们已经填补了你们发现的空白，包括那些没有显示足够上下文的界面。我们还添加了子设备，让设备的每个部分——比如插线板上的插座——都拥有自己的名称和区域。
 

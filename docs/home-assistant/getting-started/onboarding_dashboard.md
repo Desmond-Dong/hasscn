@@ -18,7 +18,7 @@ description: 了解 Home Assistant 为你构建的概览仪表盘，并为厨房
 卡片显示一个 设备 或一个 实体，并且通常让您控制它。
 例如，一张卡片可以显示一个 light，并让您打开或关闭它。
 
-Home Assistant 自带几个[内置仪表盘](/dashboards/dashboards/#home-assistant-built-in-dashboards)。
+Home Assistant 自带几个[内置仪表盘](/home-assistant/dashboards/dashboards/#home-assistant-built-in-dashboards)。
 例如 **概览**、**能源** 和 **历史**。
 
 ## 概览仪表盘
@@ -26,23 +26,23 @@ Home Assistant 自带几个[内置仪表盘](/dashboards/dashboards/#home-assist
 **概览** 仪表盘是您在初始设置后看到的第一个页面。
 Home Assistant 根据您的 设备 和 区域 构建它，并保持其更新。
 
-![概览仪表盘，包含欢迎消息、收藏夹部分、按楼层分组的区域磁贴，以及灯光、气候、安防、媒体播放器、维护和能源的摘要](/images/dashboards/overview-dashboard.png)
+![概览仪表盘，包含欢迎消息、收藏夹部分、按楼层分组的区域磁贴，以及灯光、气候、安防、媒体播放器、维护和能源的摘要](/home-assistant/images/dashboards/overview-dashboard.png)
 
 顶部是您的收藏夹。
 在它们下方，每个区域都有一个磁贴，按 楼层 分组。
 没有区域的设备位于 **设备** 磁贴后面。
 诸如 **灯光** 和 **气候** 之类的摘要会告诉您正在发生什么。
 
-要充分利用 **概览** 仪表盘，请[创建您的区域](/docs/organizing/areas/#creating-an-area)并[将您的设备分配到这些区域](/docs/organizing/areas/#assigning-an-area-to-multiple-items)。
+要充分利用 **概览** 仪表盘，请[创建您的区域](/home-assistant/docs/organizing/areas/#creating-an-area)并[将您的设备分配到这些区域](/home-assistant/docs/organizing/areas/#assigning-an-area-to-multiple-items)。
 
 ## 更改概览仪表盘
 
 要更改 **概览** 仪表盘，请使用以下任务之一：
 
-- [个性化概览仪表盘](/dashboards/dashboards/#personalizing-the-overview-dashboard)
-- [在概览仪表盘上添加、移除和重新排序收藏夹](/dashboards/dashboards/#adding-removing-and-reordering-favorites-on-the-overview-dashboard)
-- [在概览仪表盘上移动卡片](/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard)
-- [从概览仪表盘删除卡片](/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard)
+- [个性化概览仪表盘](/home-assistant/dashboards/dashboards/#personalizing-the-overview-dashboard)
+- [在概览仪表盘上添加、移除和重新排序收藏夹](/home-assistant/dashboards/dashboards/#adding-removing-and-reordering-favorites-on-the-overview-dashboard)
+- [在概览仪表盘上移动卡片](/home-assistant/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard)
+- [从概览仪表盘删除卡片](/home-assistant/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard)
 
 ## 教程：创建厨房仪表盘
 
@@ -62,17 +62,17 @@ Home Assistant 根据您的 设备 和 区域 构建它，并保持其更新。
 ### 第 1 步：创建仪表盘
 
 1. 从头创建一个新仪表盘，标题为 `Kitchen`。
-   - 有关步骤，请参阅[创建新仪表盘](/dashboards/dashboards/#creating-a-new-dashboard)。
+   - 有关步骤，请参阅[创建新仪表盘](/home-assistant/dashboards/dashboards/#creating-a-new-dashboard)。
 2. 打开 **厨房** 仪表盘，然后在右上角选择 **编辑仪表盘** [mdi:pencil]。
    - 结果：该仪表盘有一个分区，名为 **新分区**。
 
 ### 第 2 步：添加天气预报
 
 天气预报针对您在初始设置期间选择的家庭位置。
-要更改位置，请按照[编辑家庭信息](/docs/configuration/basic/#editing-the-home-information)中的步骤操作。
+要更改位置，请按照[编辑家庭信息](/home-assistant/docs/configuration/basic/#editing-the-home-information)中的步骤操作。
 预报会自动跟随新位置。
 如果您在初始设置期间没有选择位置，则您还没有天气预报。
-在这种情况下，请先设置您的家庭位置，然后添加 [Met.no](/integrations/met/) 集成。
+在这种情况下，请先设置您的家庭位置，然后添加 [Met.no](/home-assistant/integrations/met/) 集成。
 
 1. 在该分区中，选择 **添加卡片** [mdi:plus]。
 2. 在 **按实体** 标签页上，选择您家的天气 实体。
@@ -108,13 +108,13 @@ Home Assistant 根据您的 设备 和 区域 构建它，并保持其更新。
 2. 在右上角，选择 **完成**。
    - 结果：您的厨房仪表盘显示时间、天气预报和您的购物清单。
 
-要添加更多卡片并在以后更改它们，请参阅[仪表盘卡片](/dashboards/cards/)。
+要添加更多卡片并在以后更改它们，请参阅[仪表盘卡片](/home-assistant/dashboards/cards/)。
 
 ## 下一步：集成
 
 要继续本教程，请选择下面的按钮以了解 集成。
 
-<a href="/getting-started/integration/" class="link-card next-step">
+<a href="/home-assistant/getting-started/integration/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Integrations</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -124,10 +124,10 @@ Home Assistant 根据您的 设备 和 区域 构建它，并保持其更新。
 
 ## 相关主题
 
-- [仪表盘](/dashboards/)
-- [管理仪表盘](/dashboards/dashboards/)
-- [仪表盘卡片](/dashboards/cards/)
-- [区域](/docs/organizing/areas/)
-- [Meteorologisk institutt (Met.no)](/integrations/met/)
-- [购物清单](/integrations/shopping_list/)
-- [时钟卡片](/dashboards/clock/)
+- [仪表盘](/home-assistant/dashboards/)
+- [管理仪表盘](/home-assistant/dashboards/dashboards/)
+- [仪表盘卡片](/home-assistant/dashboards/cards/)
+- [区域](/home-assistant/docs/organizing/areas/)
+- [Meteorologisk institutt (Met.no)](/home-assistant/integrations/met/)
+- [购物清单](/home-assistant/integrations/shopping_list/)
+- [时钟卡片](/home-assistant/dashboards/clock/)

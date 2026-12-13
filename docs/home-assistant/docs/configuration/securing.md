@@ -48,7 +48,7 @@ Home Assistant 运行在您自己的硬件上，不依赖任何云服务即可�
 
 - 另一种选择是通过 [Duck DNS](/home-assistant/integrations/duckdns/) 应用集成 Let's Encrypt 来使用 TLS/SSL。
 
-- 要远程访问您的实例，请使用 [VPN](https://pivpn.io) 或 [SSH 隧道](/home-assistant/blog/2017/11/02/secure-shell-tunnel/)。请确保在路由器上转发所需的端口。
+- 要远程访问您的实例，请使用 [VPN](https://pivpn.io) 或 [SSH 隧道](/home-assistant/blog/2017-11-02-secure-shell-tunnel/)。请确保在路由器上转发所需的端口。
 
 有关每种选项的更多说明，请参阅[远程访问](/home-assistant/docs/configuration/remote/)。
 

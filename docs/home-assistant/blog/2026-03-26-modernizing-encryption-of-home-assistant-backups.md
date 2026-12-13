@@ -75,7 +75,7 @@ SecureTar v3 设计的亮点：
 
 如果你想了解类似的过往工作，请参阅我们的一些其他文章：
 
-- [我们过去的一次安全审计](/home-assistant/blog/2023/10/19/security-audits-of-home-assistant/)
+- [我们过去的一次安全审计](/home-assistant/blog/2023-10-19-security-audits-of-home-assistant/)
 - Home Assistant 2026.4 即将发布的版本说明
 
 通过保持 Home Assistant 的安全，我们让这个平台对整个社区来说更安全、更值得信赖、也更令人愉悦。谢谢。

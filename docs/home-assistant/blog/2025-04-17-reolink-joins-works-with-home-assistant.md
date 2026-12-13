@@ -9,7 +9,7 @@ description: 提供该计划首批认证的摄像头和门铃。 本页属于 Ho
 
 我们很高兴地宣布，[Reolink](https://reolink.com/) 是最新加入 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划的合作伙伴。
 
-就在不久前，我们迎来了[加入该计划的窗帘](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/)，而现在 Reolink 带来了首批通过认证的摄像头和门铃。Reolink 认证了种类繁多的设备，包括电池供电和有线供电的产品，以及支持以太网供电（PoE）和 Wi-Fi 连接的设备。
+就在不久前，我们迎来了[加入该计划的窗帘](/home-assistant/blog/2025-03-27-motionblinds-joins-wwha/)，而现在 Reolink 带来了首批通过认证的摄像头和门铃。Reolink 认证了种类繁多的设备，包括电池供电和有线供电的产品，以及支持以太网供电（PoE）和 Wi-Fi 连接的设备。
 
 当 Home Assistant 社区中有人寻求摄像头推荐时，Reolink 往往名列前茅。这一良好口碑实至名归，因为他们优先考虑本地控制，其高级功能不依赖云连接，并尽可能支持开放协议。<!--more-->
 
@@ -43,4 +43,4 @@ Reolink 是我们活跃且热情参与的社区的忠实拥趸，加入 Works wi
 
 ## 监控之外
 
-你可能已经注意到，Works with Home Assistant 在今年伊始就取得了丰硕成果（Reolink、[Apollo Automations](/home-assistant/blog/2025/02/27/apollo-joins-wwha/) 和 [Motionblinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/)），这要归功于你的支持。这股势头才刚刚开始，我们还有更多公告即将发布！如果你错过了，我们上周末的 State of the Open Home 活动中还有许多关于 Works with Home Assistant 的其他更新。请[点击此处观看](/home-assistant/blog/2025/04/16/state-of-the-open-home-recap/#works-with-home-assistant)！
+你可能已经注意到，Works with Home Assistant 在今年伊始就取得了丰硕成果（Reolink、[Apollo Automations](/home-assistant/blog/2025-02-27-apollo-joins-wwha/) 和 [Motionblinds](/home-assistant/blog/2025-03-27-motionblinds-joins-wwha/)），这要归功于你的支持。这股势头才刚刚开始，我们还有更多公告即将发布！如果你错过了，我们上周末的 State of the Open Home 活动中还有许多关于 Works with Home Assistant 的其他更新。请[点击此处观看](/home-assistant/blog/2025-04-16-state-of-the-open-home-recap/#works-with-home-assistant)！

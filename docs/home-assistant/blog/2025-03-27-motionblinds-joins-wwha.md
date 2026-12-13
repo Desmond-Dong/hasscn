@@ -25,7 +25,7 @@ Motionblinds 无疑是智能窗帘领域的领导者，并与智能家居设备�
 
 <p class='img'><img src='/home-assistant/images/blog/2025-03-motionblinds/matter-hub.jpg' style='border: 0;box-shadow: none;' alt="Motionblinds Matter Bridge">Motionblinds Matter Bridge (CM-55)</p>
 
-Home Assistant 最近获得了 [Matter 认证](/home-assistant/blog/2025/03/10/matter-certification/)，而这些窗帘也经过认证可与 Home Assistant 配合使用，因此这些设备将提供端到端的无缝体验。每一款 Works with Home Assistant 产品都经过我们团队的测试，可在本地运行，并且品牌承诺提供出色的长期支持。
+Home Assistant 最近获得了 [Matter 认证](/home-assistant/blog/2025-03-10-matter-certification/)，而这些窗帘也经过认证可与 Home Assistant 配合使用，因此这些设备将提供端到端的无缝体验。每一款 Works with Home Assistant 产品都经过我们团队的测试，可在本地运行，并且品牌承诺提供出色的长期支持。
 
 ### 哪些设备已获得认证？
 

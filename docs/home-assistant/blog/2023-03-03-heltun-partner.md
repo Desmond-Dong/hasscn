@@ -9,7 +9,7 @@ description: HELTUN 以 Z-Wave 合作伙伴身份加入 Works with Home Assistan
   <p class="alert-title"><iconify-icon inline="" icon="mdi:lightbulb-outline"></iconify-icon> 已过时</p>
   <div class="alert-content">
     <p>
-    这篇博客文章已过时。欲了解更多信息，请阅读更新内容 <a href="/home-assistant/blog/2026/01/13/partner-update-heltun">此处</a>。
+    这篇博客文章已过时。欲了解更多信息，请阅读更新内容 <a href="/home-assistant/blog/2026-01-13-partner-update-heltun">此处</a>。
     </p>
   </div>
 </div>
@@ -30,4 +30,4 @@ HELTUN 是一家亚美尼亚-美国高科技硬件公司，专注于基于 Z-Wav
 
 我们很自豪能够提供这一全新集成，并迫不及待地想看到您基于它构建的作品。欲了解 HELTUN 产品的更多信息，请访问他们的[网站](https://www.heltun.com/)。
 
-_[了解有关 Works with Home Assistant 合作伙伴计划的更多信息。](/home-assistant/blog/2022/07/12/partner-program/)_
+_[了解有关 Works with Home Assistant 合作伙伴计划的更多信息。](/home-assistant/blog/2022-07-12-partner-program/)_

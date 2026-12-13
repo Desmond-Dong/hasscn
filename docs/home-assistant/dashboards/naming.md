@@ -45,7 +45,7 @@ Home Assistant 会根据实体的实体名称、设备名称和父设备名称�
 在 **Overview** 仪表盘以及 Home Assistant 为您生成的其他仪表盘上，您无法为单张卡片设置名称。
 这些仪表盘会显示每个实体的默认名称。在按设备分组的卡片上，它们只显示实体名称。
 要为单张卡片设置名称，请使用您自己创建的仪表盘。
-如果您是从模板（例如 **Overview (Legacy)**）创建的，请先[接管](/dashboards/dashboards/#taking-control-of-a-generated-dashboard)它。
+如果您是从模板（例如 **Overview (Legacy)**）创建的，请先[接管](/home-assistant/dashboards/dashboards/#taking-control-of-a-generated-dashboard)它。
 接管后，仪表盘将不再自动更新，例如当您添加新设备时。
 
 ## 在仪表盘编辑器中更改名称

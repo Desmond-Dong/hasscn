@@ -5,7 +5,7 @@ description: Home Assistant Companion for macOS 正式发布。 本页属于 Hom
 
 # 还有一件事……
 
-哇，这个生日周真是精彩纷呈！我们发布了[新的 Supervisor 版本](/home-assistant/blog/2020/09/16/supervisor-joins-the-party)，得益于["What The Heck 月份"](/home-assistant/blog/2020/08/18/the-month-of-what-the-heck/)，还推出了规模最大、最由用户驱动的核心[版本](/home-assistant/blog/2020/09/17/release-115)之一。我们甚至将 [RFID 标签](/home-assistant/blog/2020/09/15/home-assistant-tags)直接带入了 Home Assistant 的核心，但我们还没完！我们还有"One more thing……"
+哇，这个生日周真是精彩纷呈！我们发布了[新的 Supervisor 版本](/home-assistant/blog/2020-09-16-supervisor-joins-the-party)，得益于["What The Heck 月份"](/home-assistant/blog/2020-08-18-the-month-of-what-the-heck/)，还推出了规模最大、最由用户驱动的核心[版本](/home-assistant/blog/2020-09-17-release-115)之一。我们甚至将 [RFID 标签](/home-assistant/blog/2020-09-15-home-assistant-tags)直接带入了 Home Assistant 的核心，但我们还没完！我们还有"One more thing……"
 
 ## 推出适用于 macOS 的 Home Assistant Companion
 

@@ -8,7 +8,7 @@ description: Home Assistant 的"What the Heck?!"月将于 2026 年 11 月回归�
 <div class="wth-blog-hero-wrap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" />
 <link rel="stylesheet" href="/home-assistant/stylesheets/homeassistant/pages/wth-blog-header/index.css" />
-<img class="wth-blog-hero-fallback" src="/images/blog/2026-10-what-the-heck/art.webp" alt="“What the Heck?!” 2026: Everyone at home gets a say" width="1200" height="630" style="border: 0;box-shadow: none;height: auto;">
+<img class="wth-blog-hero-fallback" src="/home-assistant/images/blog/2026-10-what-the-heck/art.webp" alt="“What the Heck?!” 2026: Everyone at home gets a say" width="1200" height="630" style="border: 0;box-shadow: none;height: auto;">
 <template id="wth-blog-hero">
 <div class="wth-blog-hero" role="img" aria-label="“What the Heck?!” 2026: Everyone at home gets a say">
 
@@ -218,7 +218,7 @@ description: Home Assistant 的"What the Heck?!"月将于 2026 年 11 月回归�
 
 很长一段时间里，你在 Home Assistant 中的个人头像其实并不归你自己改。只有管理员才能改，而且藏在设置里。所以如果我们家有人想换头像，每次都得来找我。对于一张字面意义上就是"你的脸"的东西来说，这有点奇怪，不是吗？
 
-从 [Home Assistant 2026.10](/home-assistant/blog/2026/10/07/release-202610/#a-tidier-profile-page) 开始，每个用户，无论是不是管理员，都可以直接在自己的个人资料中更改头像。一个很小的改动，对吧？然而，我 13 岁的女儿 Lilly 现在大约每周就换一次头像。我正式丢掉了"家庭头像管理员"这份工作。史上最棒的降职 😄
+从 [Home Assistant 2026.10](/home-assistant/blog/2026-10-07-release-202610/#a-tidier-profile-page) 开始，每个用户，无论是不是管理员，都可以直接在自己的个人资料中更改头像。一个很小的改动，对吧？然而，我 13 岁的女儿 Lilly 现在大约每周就换一次头像。我正式丢掉了"家庭头像管理员"这份工作。史上最棒的降职 😄
 
 这么小的一件事，却大大提升了她在 Home Assistant 中的归属感。而这正是我们每天埋头开发时最容易忽视的东西。
 

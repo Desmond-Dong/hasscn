@@ -11,7 +11,7 @@ description: 我们的全球分销商网络已重新上架 Home Assistant Green�
 
 ![Home Assistant Green 的照片](/home-assistant/images/blog/2023-11-green-release/green-image.jpg)
 <!--more-->
-当我们在[十周年生日直播](/home-assistant/blog/2023/09/17/10-years-home-assistant/)期间发布 Home Assistant Green 时，我们准备了 1000 台的周年纪念批次，很快就销售一空。如果您错过了那个周年纪念批次，那么您要么一直在等待新库存到货，要么已经从我们的某家分销商处预购。好消息是，我们的许多分销商现在已有现货，您的预购订单应该很快就会发货！对于一直在等待新库存的朋友，现在是订购 Home Assistant Green 的好机会。我们的分销商从美国、欧盟、英国、澳大利亚和中国发货。
+当我们在[十周年生日直播](/home-assistant/blog/2023-09-17-10-years-home-assistant/)期间发布 Home Assistant Green 时，我们准备了 1000 台的周年纪念批次，很快就销售一空。如果您错过了那个周年纪念批次，那么您要么一直在等待新库存到货，要么已经从我们的某家分销商处预购。好消息是，我们的许多分销商现在已有现货，您的预购订单应该很快就会发货！对于一直在等待新库存的朋友，现在是订购 Home Assistant Green 的好机会。我们的分销商从美国、欧盟、英国、澳大利亚和中国发货。
 
 有关 Home Assistant Green 的更多信息，请访问我们的[产品页面](https://www.home-assistant.io/green)，或在我们的周年纪念视频中观看 Nabu Casa 团队介绍 Home Assistant Green 的开发和功能。
 

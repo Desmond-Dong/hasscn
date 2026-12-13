@@ -478,13 +478,13 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 
 ## 子设备
 
-一些具有多个通道的 Z-Wave 设备，例如双联墙壁开关或电源插排，会为其通道添加[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)。
+一些具有多个通道的 Z-Wave 设备，例如双联墙壁开关或电源插排，会为其通道添加[子设备](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices)。
 当 Z-Wave JS 中的设备配置描述了设备的通道时，就会出现这种情况。
 根据该描述，每个通道会获得自己的子设备，或者属于同一组的通道共享一个子设备，例如电能表一个钳位的通道。
 并非每个具有多个通道的设备都会获得子设备。如果您的设备没有，其所有通道的实体都会保留在主设备上。
 
 Home Assistant 会在子设备的实体名称前显示父设备的名称。
-为了区分各个通道，您可以[重命名子设备](/docs/configuration/customizing-entities/#renaming-a-device)，例如重命名为 `Lamp`，或者[为其分配自己的区域](/docs/organizing/areas/#to-assign-a-device-to-an-area)。
+为了区分各个通道，您可以[重命名子设备](/home-assistant/docs/configuration/customizing-entities/#renaming-a-device)，例如重命名为 `Lamp`，或者[为其分配自己的区域](/home-assistant/docs/organizing/areas/#to-assign-a-device-to-an-area)。
 当子设备拥有自己的区域时，Home Assistant 会省略父设备的名称。
 
 ## 仅在 UI 中可用的功能

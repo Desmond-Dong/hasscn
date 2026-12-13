@@ -40,7 +40,7 @@ Bill Gates 最近接受了 Marques Brownlee（MKBHD）的采访，谈到了为�
 
 ## 能源仪表盘
 
-今天发布的 [Home Assistant Core 2021.8](/home-assistant/blog/2021/08/04/release-20218/) 包含了一个新的能源仪表盘（[演示](https://demo.home-assistant.io/#/energy)）。其目标是让用户能够非常轻松地了解自己的能源使用情况。该仪表盘的设计让你可以一目了然地查看今天的用电情况，还可以按小时细分，查看什么时间发生了什么。它还包含一些指标，帮助你了解自己对电网的依赖程度，以及添加储能设备是否能改善你的情况。
+今天发布的 [Home Assistant Core 2021.8](/home-assistant/blog/2021-08-04-release-20218/) 包含了一个新的能源仪表盘（[演示](https://demo.home-assistant.io/#/energy)）。其目标是让用户能够非常轻松地了解自己的能源使用情况。该仪表盘的设计让你可以一目了然地查看今天的用电情况，还可以按小时细分，查看什么时间发生了什么。它还包含一些指标，帮助你了解自己对电网的依赖程度，以及添加储能设备是否能改善你的情况。
 
 <p class='img'>
 <img src='/home-assistant/images/blog/2021-08-energy/sidebar-widgets.png'>

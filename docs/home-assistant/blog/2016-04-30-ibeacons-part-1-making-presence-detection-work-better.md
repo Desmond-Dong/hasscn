@@ -131,4 +131,4 @@ iBeacons 有一个 `UUID`（对于同一制造商的信标，通常设置为相�
 
 你可以通过使用相同的 `UUID` 但不同的 `major` / `minor` 编号，并告诉 OwnTracks 不必关心某个特定区域的 `minor` / `major` 编号（将它们设为 0），来实现同样的效果。
 
-_也请务必查看 [第 II 部分](/home-assistant/blog/2016/05/26/ibeacons-how-to-track-things-that-cant-track-themselves-part-ii/)，我在其中介绍了如何使用 iBeacons 跟踪任何物体。_
+_也请务必查看 [第 II 部分](/home-assistant/blog/2016-05-26-ibeacons-how-to-track-things-that-cant-track-themselves-part-ii/)，我在其中介绍了如何使用 iBeacons 跟踪任何物体。_

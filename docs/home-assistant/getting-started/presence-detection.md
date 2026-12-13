@@ -70,7 +70,7 @@ description: 在 Home Assistant 中设置存在检测，以便在人们到家或
 2. 前往 [![Open **Settings** > **People** in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/) 并选择该人员。
 3. 向下滚动，在**选择属于此人员的设备**下，选择该设备。
 
-<a href="/getting-started/join-the-community/" class="link-card next-step">
+<a href="/home-assistant/getting-started/join-the-community/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Join the Community</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

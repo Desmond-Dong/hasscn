@@ -20,7 +20,7 @@ frient 品牌总部位于丹麦，由 Onics（前身为 Develco Products）开�
 <em style="text-align: right; display: block;">- frient 国际业务发展经理 Martin Langballe</em>
 </div>
 
-要在 Home Assistant 中开始使用 Zigbee，您只需要一个 Zigbee 适配器或"加密狗"，例如 [Home Assistant Connect ZBT-1](https://www.home-assistant.io/connectzbt1/)（哇，我们在 2022 年发布了它，不知道什么时候才会推出继任者？😉）。将适配器插入 Home Assistant 系统的 USB 端口后，系统应会发现该设备并添加 [ZHA 集成](/home-assistant/integrations/frient/)。设置完成后，您就可以开始向 Zigbee 网络添加设备了。我们甚至添加了一个很酷的[新可视化功能](/home-assistant/blog/2025/06/11/release-20256/#making-sense-of-bluetooth)，让您可以看到 Zigbee 设备之间如何相互交互。
+要在 Home Assistant 中开始使用 Zigbee，您只需要一个 Zigbee 适配器或"加密狗"，例如 [Home Assistant Connect ZBT-1](https://www.home-assistant.io/connectzbt1/)（哇，我们在 2022 年发布了它，不知道什么时候才会推出继任者？😉）。将适配器插入 Home Assistant 系统的 USB 端口后，系统应会发现该设备并添加 [ZHA 集成](/home-assistant/integrations/frient/)。设置完成后，您就可以开始向 Zigbee 网络添加设备了。我们甚至添加了一个很酷的[新可视化功能](/home-assistant/blog/2025-06-11-release-20256/#making-sense-of-bluetooth)，让您可以看到 Zigbee 设备之间如何相互交互。
 
 ZHA 是在 Open Home Foundation 的支持下构建的，甚至有一名全职开发者（[@puddly](https://github.com/puddly)）致力于改进它并帮助认证新的 Works with 合作伙伴设备。您的支持让这一切成为可能，无论是通过 Home Assistant Link（前身为 Home Assistant Cloud）订阅还是购买官方硬件。
 

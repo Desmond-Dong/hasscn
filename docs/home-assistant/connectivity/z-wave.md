@@ -32,7 +32,7 @@ Home Assistant 通过内置的 [Z-Wave](/home-assistant/integrations/zwave_js/) 
 
 推荐的方式是将 [Home Assistant Connect ZWA-2](https://www.home-assistant.io/connect/zwa-2) 插入 [Home Assistant Connect AUX-2](https://www.home-assistant.io/connect/aux-2/)，并使用以太网供电（PoE）为 Connect AUX-2 供电。这样，一根以太网线即可同时提供电源和网络连接。
 
-您也可以在 Connect ZWA-2 本身上安装 [Portable Z-Wave](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/) 固件。此时适配器将通过其内置的 Wi-Fi 连接到 Home Assistant。要安装该固件，请使用 [Open Home Foundation toolbox](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。
+您也可以在 Connect ZWA-2 本身上安装 [Portable Z-Wave](/home-assistant/blog/2025-10-13-portable-z-wave-with-wifi-and-poe/) 固件。此时适配器将通过其内置的 Wi-Fi 连接到 Home Assistant。要安装该固件，请使用 [Open Home Foundation toolbox](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。
 
 通过网络连接时，Z-Wave 设备的响应会比通过 USB 连接时稍慢一些。在大多数家庭网络中，您不会注意到这种差异。但在繁忙的网络或 Wi-Fi 信号较弱的情况下，延迟可能会变得明显。
 

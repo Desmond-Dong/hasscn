@@ -6,7 +6,7 @@ description: 关于如何使用 Home Assistant 加密连接的教程。 本页�
 # 使用 Let's Encrypt 设置加密
 
 :::note
-本博客文章中的说明已过时。请查看<a href='/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/'>新的说明</a>。
+本博客文章中的说明已过时。请查看<a href='/home-assistant/blog/2017-09-27-effortless-encryption-with-lets-encrypt-and-duckdns/'>新的说明</a>。
 :::
 
 将你的 Home Assistant 实例暴露在网络之外一直都不是件容易的事。你必须在路由器上设置端口转发，而且很可能还要添加动态 DNS 服务，以应对你的 ISP 更改你的 IP 地址。完成这些之后，你就可以在任何地方使用 Home Assistant 了，但有一个很大的隐患：没有加密。

@@ -13,9 +13,9 @@ Home Assistant 有自己的一套词汇。其中大部分在日常使用中都�
 
 ### Action
 
-动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。仪表盘卡片也可以在您点击时执行动作。这是多种[仪表盘动作](/dashboards/actions/)之一，其他动作还包括打开另一个仪表盘等。事件则不同：事件告诉您某件事情发生了。更多信息请参阅[事件与动作](/docs/configuration/events/#events-and-actions)。
+动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。仪表盘卡片也可以在您点击时执行动作。这是多种[仪表盘动作](/home-assistant/dashboards/actions/)之一，其他动作还包括打开另一个仪表盘等。事件则不同：事件告诉您某件事情发生了。更多信息请参阅[事件与动作](/home-assistant/docs/configuration/events/#events-and-actions)。
 
-[了解更多：_Action_](/docs/automation/action/)
+[了解更多：_Action_](/home-assistant/docs/automation/action/)
 
 ## ACTOR
 
@@ -34,7 +34,7 @@ Home Assistant 有自己的一套词汇。其中大部分在日常使用中都�
 通过 Model Context Protocol 集成连接到 Home Assistant 的第三方软件。
 AI 应用可以使用您允许的 AI 工具。
 
-[了解更多：_AI app_](/integrations/mcp_server/)
+[了解更多：_AI app_](/home-assistant/integrations/mcp_server/)
 
 ## AI TOOL
 
@@ -45,7 +45,7 @@ AI 应用可以使用您允许的 AI 工具。
 对话代理和 AI 应用可用来读取信息、控制实体或管理 Home Assistant 的功能。
 AI 工具按集合分组。每个集合提供不同的功能。有些集合仅对管理员可用。
 
-[了解更多：_AI tool_](/integrations/llm/)
+[了解更多：_AI tool_](/home-assistant/integrations/llm/)
 
 ## ANY
 
@@ -63,7 +63,7 @@ AI 工具按集合分组。每个集合提供不同的功能。有些集合仅�
 
 应用（App），以前称为加载项（add-on），是可以安装在 Home Assistant OS 上的额外独立第三方软件包。这些应用大多可以通过集成接入 Home Assistant。应用的例子有：MQTT 代理、数据库服务或文件服务器。
 
-[了解更多：_App_](/getting-started/concepts-terminology/#apps)
+[了解更多：_App_](/home-assistant/getting-started/concepts-terminology/#apps)
 
 ## AREA
 
@@ -71,9 +71,9 @@ AI 工具按集合分组。每个集合提供不同的功能。有些集合仅�
 
 ### Area
 
-Home Assistant 中的区域是设备和实体的[逻辑分组](/docs/organizing/)，代表您家中的一个房间或空间，例如客厅、厨房或车库。区域让您可以一次性对整组设备进行操作，例如关闭客厅的所有灯。它们还为语音助手提供上下文，以理解诸如“打开厨房的灯”之类的命令。区域可以分配给楼层，并用于自动化、脚本以及仪表盘卡片，例如[区域卡片](/dashboards/area/)。
+Home Assistant 中的区域是设备和实体的[逻辑分组](/home-assistant/docs/organizing/)，代表您家中的一个房间或空间，例如客厅、厨房或车库。区域让您可以一次性对整组设备进行操作，例如关闭客厅的所有灯。它们还为语音助手提供上下文，以理解诸如“打开厨房的灯”之类的命令。区域可以分配给楼层，并用于自动化、脚本以及仪表盘卡片，例如[区域卡片](/home-assistant/dashboards/area/)。
 
-[了解更多：_Area_](/docs/organizing/areas/)
+[了解更多：_Area_](/home-assistant/docs/organizing/areas/)
 
 ## ASSIST
 
@@ -84,7 +84,7 @@ Home Assistant 中的区域是设备和实体的[逻辑分组](/docs/organizing/
 Home Assistant 内置的语音助手。
 您可以通过在 Home Assistant 网页界面和 Home Assistant Companion 应用中说话或输入来使用 Assist。您也可以通过语音卫星设备进行对话来使用它。您可以设置多个助手，每个助手都有自己的语言和对话代理。
 
-[了解更多：_Assist_](/voice_control/)
+[了解更多：_Assist_](/home-assistant/voice_control/)
 
 ## ASSISTANT
 
@@ -101,9 +101,9 @@ Assist 的一种配置，拥有自己的名称、语言和对话代理。
 
 ### Automation
 
-自动化以“当触发器发生时执行动作”的方式，将一个或多个触发器连接到一个或多个动作，并带有可选的附加条件。例如，一个自动化可以将触发器“日落”连接到动作“打开灯”，但仅当满足条件“有人在家”时才执行。针对常见用例的预制自动化可通过[蓝图功能](/docs/automation/using_blueprints/)获取。
+自动化以“当触发器发生时执行动作”的方式，将一个或多个触发器连接到一个或多个动作，并带有可选的附加条件。例如，一个自动化可以将触发器“日落”连接到动作“打开灯”，但仅当满足条件“有人在家”时才执行。针对常见用例的预制自动化可通过[蓝图功能](/home-assistant/docs/automation/using_blueprints/)获取。
 
-[了解更多：_Automation_](/docs/automation/)
+[了解更多：_Automation_](/home-assistant/docs/automation/)
 
 ## BACKUP
 
@@ -111,9 +111,9 @@ Assist 的一种配置，拥有自己的名称、语言和对话代理。
 
 ### Backup
 
-Home Assistant 内置了创建包含配置副本文件的功能。这可用于恢复您的 Home Assistant 以及迁移到新系统。备份功能适用于所有[安装类型](/installation/#about-installation-types)。
+Home Assistant 内置了创建包含配置副本文件的功能。这可用于恢复您的 Home Assistant 以及迁移到新系统。备份功能适用于所有[安装类型](/home-assistant/installation/#about-installation-types)。
 
-[了解更多：_Backup_](/common-tasks/general/backups/)
+[了解更多：_Backup_](/home-assistant/common-tasks/general/backups/)
 
 ## BINARY SENSOR
 
@@ -123,7 +123,7 @@ Home Assistant 内置了创建包含配置副本文件的功能。这可用于�
 
 二进制传感器是一种报告两个互斥状态（开或关）之一的实体。设备类别决定了这些状态在界面中的标注方式。例如，门显示为打开/关闭，运动显示为检测到/无异常。
 
-[了解更多：_Binary sensor_](/integrations/binary_sensor)
+[了解更多：_Binary sensor_](/home-assistant/integrations/binary_sensor)
 
 ## BLUEPRINT
 
@@ -131,9 +131,9 @@ Home Assistant 内置了创建包含配置副本文件的功能。这可用于�
 
 ### Blueprint
 
-蓝图是一种[脚本](/getting-started/concepts-terminology/#scripts)、[自动化](/getting-started/concepts-terminology/#automation)或[模板](/integrations/template/)实体配置，其中某些部分被标记为可配置。这使您可以基于同一蓝图创建多个脚本、自动化或模板实体，每个实体都有自己特定的配置设置。蓝图由社区在论坛的[蓝图交流区](https://community.home-assistant.io/c/53)分享。
+蓝图是一种[脚本](/home-assistant/getting-started/concepts-terminology/#scripts)、[自动化](/home-assistant/getting-started/concepts-terminology/#automation)或[模板](/home-assistant/integrations/template/)实体配置，其中某些部分被标记为可配置。这使您可以基于同一蓝图创建多个脚本、自动化或模板实体，每个实体都有自己特定的配置设置。蓝图由社区在论坛的[蓝图交流区](https://community.home-assistant.io/c/53)分享。
 
-[了解更多：_Blueprint_](/docs/blueprint/)
+[了解更多：_Blueprint_](/home-assistant/docs/blueprint/)
 
 ## BOOLEAN
 
@@ -151,7 +151,7 @@ Home Assistant 内置了创建包含配置副本文件的功能。这可用于�
 
 按钮实体就像一个物理按钮：按下它可以让某件事发生，例如重启设备或触发自动化。按钮没有 `on` 或 `off` 状态，但它会记住上次被按下的时间。这让你可以查看它上次被使用的时间，并设置基于时间的条件，例如仅在过去一分钟内未按下按钮时才运行自动化。
 
-[了解更多：_Button_](/integrations/button)
+[了解更多：_Button_](/home-assistant/integrations/button)
 
 ## CALENDAR ENTITY
 
@@ -161,7 +161,7 @@ Home Assistant 内置了创建包含配置副本文件的功能。这可用于�
 
 日历实体表示来自本地或外部日历源的事件日程。它可用于根据事件的开始或结束触发自动化、响应偏移量（例如提前 15 分钟），或通过服务获取事件详情。
 
-[了解更多：_Calendar entity_](/integrations/calendar)
+[了解更多：_Calendar entity_](/home-assistant/integrations/calendar)
 
 ## CATEGORY
 
@@ -169,9 +169,9 @@ Home Assistant 内置了创建包含配置副本文件的功能。这可用于�
 
 ### Category
 
-类别是一种组织工具，允许在表格中对项目进行[分组](/docs/organizing/)。与标签类似，类别允许不考虑项目的物理位置进行分组。例如，在自动化页面上，你可以创建“通知”或“NFC 标签”等类别，以分组或筛选的方式查看你的自动化。类别对于每个表格是唯一的。自动化页面的类别可以与场景、脚本或辅助元素设置页面的类别不同。
+类别是一种组织工具，允许在表格中对项目进行[分组](/home-assistant/docs/organizing/)。与标签类似，类别允许不考虑项目的物理位置进行分组。例如，在自动化页面上，你可以创建“通知”或“NFC 标签”等类别，以分组或筛选的方式查看你的自动化。类别对于每个表格是唯一的。自动化页面的类别可以与场景、脚本或辅助元素设置页面的类别不同。
 
-[了解更多：_Category_](/docs/organizing/categories/)
+[了解更多：_Category_](/home-assistant/docs/organizing/categories/)
 
 ## CLIMATE
 
@@ -181,7 +181,7 @@ Home Assistant 内置了创建包含配置副本文件的功能。这可用于�
 
 气候（Climate）实体允许你控制和监控 HVAC（供暖、通风和空调）设备以及恒温器。
 
-[了解更多：_Climate_](/integrations/climate)
+[了解更多：_Climate_](/home-assistant/integrations/climate)
 
 ## CLOUD-INDEPENDENT
 
@@ -199,7 +199,7 @@ Home Assistant 不依赖云端，这意味着它无需互联网连接或厂商�
 
 在 Matter 设备的语境中，*调试配网（commissioning）*是将设备添加到 Matter 控制器的过程。它相当于 Zigbee 或 Z-Wave 中的设备配对。调试配网通过扫描二维码或手动输入代码来完成。该代码印在设备或其包装上。代码包含设备的相关信息，例如其类型、制造商和序列号。控制器使用这些信息来识别设备，并下载控制该设备所需的信息。例如，控制器会下载设备的功能，如支持的命令和可用的属性。控制器还会下载设备的配置，例如设备的名称和位置。
 
-[了解更多：_Commissioning_](/integrations/matter/)
+[了解更多：_Commissioning_](/home-assistant/integrations/matter/)
 
 ## COMPONENT
 
@@ -217,7 +217,7 @@ Home Assistant 不依赖云端，这意味着它无需互联网连接或厂商�
 
 条件用于检查某一时刻某事是否为真，例如门是否已关闭。你可以在自动化和脚本中使用条件。如果条件不满足，则同一序列中位于其后的动作不会运行。在自动化或脚本的顶层，这会停止该自动化或脚本。
 
-[了解更多：_Condition_](/docs/automation/condition/)
+[了解更多：_Condition_](/home-assistant/docs/automation/condition/)
 
 ## CONFIGURATION FILE
 
@@ -227,7 +227,7 @@ Home Assistant 不依赖云端，这意味着它无需互联网连接或厂商�
 
 configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在 UI 中进行配置。
 
-[了解更多：_Configuration file_](/docs/configuration/)
+[了解更多：_Configuration file_](/home-assistant/docs/configuration/)
 
 ## CONVERSATION AGENT
 
@@ -237,7 +237,7 @@ configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要
 
 Home Assistant 用来理解请求并决定做什么的软件。Home Assistant 内置了一个对话代理。集成可以添加其他对话代理，包括使用 AI 的对话代理。使用 AI 的对话代理还可以使用 AI 工具。每个助手都使用一个对话代理。
 
-[了解更多：_Conversation agent_](/integrations/conversation/)
+[了解更多：_Conversation agent_](/home-assistant/integrations/conversation/)
 
 ## COVER
 
@@ -247,7 +247,7 @@ Home Assistant 用来理解请求并决定做什么的软件。Home Assistant �
 
 卷帘（Cover）是指百叶窗、车库门等可以打开和关闭、并可选择设置到特定位置的设备。
 
-[了解更多：_Cover_](/integrations/cover)
+[了解更多：_Cover_](/home-assistant/integrations/cover)
 
 ## CUSTOM INTEGRATION
 
@@ -257,7 +257,7 @@ Home Assistant 用来理解请求并决定做什么的软件。Home Assistant �
 
 自定义集成（Custom integration）是由 Home Assistant 社区成员创建并发布供他人自行承担风险使用的集成。你可以从 Marketplace 安装自定义集成。自定义集成不受 Home Assistant 项目支持。它们未经 Home Assistant 开发团队审核或测试，因此可能会对你的 Home Assistant 实例的稳定性产生负面影响。自定义集成的一个例子是 [Spook](https://spook.boo/) 集成。
 
-[了解更多：_Custom integration_](/integrations/marketplace/)
+[了解更多：_Custom integration_](/home-assistant/integrations/marketplace/)
 
 ## CUSTOMIZE
 
@@ -291,7 +291,7 @@ Home Assistant 用来理解请求并决定做什么的软件。Home Assistant �
 
 设备跟踪器用于跟踪设备的存在状态或位置。
 
-[了解更多：_Device tracker_](/integrations/device_tracker)
+[了解更多：_Device tracker_](/home-assistant/integrations/device_tracker)
 
 ## DIAGNOSTICS
 
@@ -301,7 +301,7 @@ Home Assistant 用来理解请求并决定做什么的软件。Home Assistant �
 
 诊断集成提供了一种从设备或集成下载诊断数据的方式，以便在问题报告中共享。在报告问题时共享诊断数据可以让开发者更快地诊断并修复您报告的问题。
 
-[了解更多：_Diagnostics_](/integrations/diagnostics)
+[了解更多：_Diagnostics_](/home-assistant/integrations/diagnostics)
 
 ## DISCOVERY
 
@@ -317,7 +317,7 @@ Home Assistant 用来理解请求并决定做什么的软件。Home Assistant �
 
 ### Domain
 
-Home Assistant 中的每个集成都有一个唯一标识符：域名（domain）。Home Assistant 中所有可用的实体和动作都由集成提供，因此都属于某个域名。实体或动作的第一部分（`.` 之前）显示它们所属的域名。例如 `light.kitchen` 是 [light 集成](/integrations/light) 的 `light` 域名下的一个实体，而 `hue.activate_scene` 是 `hue` 域名下的 `activate_scene` 动作，该域名属于 [Hue 集成](/integrations/hue)。
+Home Assistant 中的每个集成都有一个唯一标识符：域名（domain）。Home Assistant 中所有可用的实体和动作都由集成提供，因此都属于某个域名。实体或动作的第一部分（`.` 之前）显示它们所属的域名。例如 `light.kitchen` 是 [light 集成](/home-assistant/integrations/light) 的 `light` 域名下的一个实体，而 `hue.activate_scene` 是 `hue` 域名下的 `activate_scene` 动作，该域名属于 [Hue 集成](/home-assistant/integrations/hue)。
 
 ## ENTITY
 
@@ -337,7 +337,7 @@ Home Assistant 中的每个集成都有一个唯一标识符：域名（domain�
 属性与状态相关。实体具有可选
 属性，例如友好名称、测量单位，以及可在前端显示的图标或图片。
 
-[了解更多：_Entity_](/docs/configuration/entities_domains/)
+[了解更多：_Entity_](/home-assistant/docs/configuration/entities_domains/)
 
 ## EVENT
 
@@ -347,7 +347,7 @@ Home Assistant 中的每个集成都有一个唯一标识符：域名（domain�
 
 每当 Home Assistant 中发生某些事情时，就会触发一个事件。例如，当实体的状态发生变化、执行诸如 `light.turn_on` 之类的动作，或 Home Assistant 启动时，都会触发不同类型的事件。所有实体都会产生状态变化事件。每当实体的状态或属性发生变化时，就会产生一个状态变化事件。事件可用于触发自动化。例如，当某个房间中的灯打开时，你可以触发自动化来打开该房间的扬声器。
 
-[了解更多：_Event_](/docs/configuration/events/)
+[了解更多：_Event_](/home-assistant/docs/configuration/events/)
 
 ## EVENT ENTITY
 
@@ -357,7 +357,7 @@ Home Assistant 中的每个集成都有一个唯一标识符：域名（domain�
 
 事件实体表示一个没有持续状态的瞬时发生的事件，例如，当你按下门铃或遥控器上的按钮时。事件实体不保存诸如开或关之类的状态，而是记录最后一次检测到事件的时间及其事件类型，例如单击或长按。
 
-[了解更多：_Event entity_](/integrations/event/)
+[了解更多：_Event entity_](/home-assistant/integrations/event/)
 
 ## FLOAT
 
@@ -373,9 +373,9 @@ Home Assistant 中的每个集成都有一个唯一标识符：域名（domain�
 
 ### Floor
 
-Home Assistant 中的楼层是对区域的[逻辑分组](/docs/organizing/)，用于对应你家中的实际楼层。设备与实体不分配给楼层，而是分配给区域。楼层具有以下属性：楼层 ID、名称、别名（供语音助手使用）、图标和楼层级别。其中一些属性是可选的。级别编号可以为负数，以表示地下室以下的楼层。楼层可以在自动化和脚本中用作动作的目标。例如，在你上床睡觉时关闭楼下所有灯。
+Home Assistant 中的楼层是对区域的[逻辑分组](/home-assistant/docs/organizing/)，用于对应你家中的实际楼层。设备与实体不分配给楼层，而是分配给区域。楼层具有以下属性：楼层 ID、名称、别名（供语音助手使用）、图标和楼层级别。其中一些属性是可选的。级别编号可以为负数，以表示地下室以下的楼层。楼层可以在自动化和脚本中用作动作的目标。例如，在你上床睡觉时关闭楼下所有灯。
 
-[了解更多：_Floor_](/docs/organizing/floors/)
+[了解更多：_Floor_](/home-assistant/docs/organizing/floors/)
 
 ## FRONTEND
 
@@ -385,7 +385,7 @@ Home Assistant 中的楼层是对区域的[逻辑分组](/docs/organizing/)，�
 
 前端是用户界面的必要组件，也是你定义主题的地方。
 
-[了解更多：_Frontend_](/integrations/frontend/)
+[了解更多：_Frontend_](/home-assistant/integrations/frontend/)
 
 ## GROUP
 
@@ -395,7 +395,7 @@ Home Assistant 中的楼层是对区域的[逻辑分组](/docs/organizing/)，�
 
 分组是将你的实体组织成单一单元的一种方式。
 
-[了解更多：_Group_](/integrations/group/)
+[了解更多：_Group_](/home-assistant/integrations/group/)
 
 ## HASS
 
@@ -423,7 +423,7 @@ Home Assistant Operating System 的另一个名称
 
 辅助元素是你在 Home Assistant 中创建的虚拟实体。它不由物理设备支持。辅助元素存储数值、跟踪状态，或执行你的自动化和仪表盘所需的计算。一些辅助元素包括开关、数字滑块、下拉列表、文本字段、日期/时间选择器、计数器、计时器和日程。其他辅助元素的值来自其他实体。例如，计算最小值或最大值、跟踪趋势、测量公用事业消耗，或应用过滤器。根据类型，你可以在 **设置** > **设备与服务** > **辅助元素** 中创建辅助元素，或通过 YAML 配置创建。辅助元素显示为普通实体，可用于自动化、条件、仪表盘和模板。
 
-[了解更多：_Helper_](/docs/configuration/helpers/)
+[了解更多：_Helper_](/home-assistant/docs/configuration/helpers/)
 
 ## HOME ASSISTANT COMPANION APP
 
@@ -443,7 +443,7 @@ Home Assistant Operating System 的另一个名称
 
 Home Assistant Container 是 Home Assistant Core 的独立基于容器的安装方式。可以使用任何 [OCI](https://opencontainers.org/) 兼容的运行时，但文档主要关注 Docker。
 
-[了解更多：_Home Assistant Container_](/installation/#about-installation-types)
+[了解更多：_Home Assistant Container_](/home-assistant/installation/#about-installation-types)
 
 ## HOME ASSISTANT CORE
 
@@ -495,7 +495,7 @@ Home Assistant Supervisor 是一个管理 Home Assistant 安装的程序，负�
 
 图像集成允许其他集成显示静态图像。
 
-[了解更多：_Image_](/integrations/image)
+[了解更多：_Image_](/home-assistant/integrations/image)
 
 ## INTEGER
 
@@ -511,9 +511,9 @@ Home Assistant Supervisor 是一个管理 Home Assistant 安装的程序，负�
 
 ### Integration
 
-集成将 Home Assistant 与设备、服务等连接和整合起来。它们包含处理厂商和设备特定实现的全部逻辑，例如身份验证或特定协议。集成以标准化的方式将这些设备特定的元素引入 Home Assistant。例如，[Hue](/integrations/hue) 集成将 Philips Hue 桥接器及其连接的灯泡整合到 Home Assistant 中，使它们成为你可以控制的 Home Assistant 灯光实体。
+集成将 Home Assistant 与设备、服务等连接和整合起来。它们包含处理厂商和设备特定实现的全部逻辑，例如身份验证或特定协议。集成以标准化的方式将这些设备特定的元素引入 Home Assistant。例如，[Hue](/home-assistant/integrations/hue) 集成将 Philips Hue 桥接器及其连接的灯泡整合到 Home Assistant 中，使它们成为你可以控制的 Home Assistant 灯光实体。
 
-[了解更多：_Integration_](/getting-started/concepts-terminology/#integrations)
+[了解更多：_Integration_](/home-assistant/getting-started/concepts-terminology/#integrations)
 
 ## INTENT
 
@@ -539,9 +539,9 @@ Home Assistant Supervisor 是一个管理 Home Assistant 安装的程序，负�
 
 ### Label
 
-Home Assistant 中的标签允许[分组](/docs/organizing/)元素，而不受其物理位置或类型的限制。标签可以分配给区域、设备、实体、自动化、场景、脚本和辅助元素。标签可以在自动化和脚本中用作动作的目标。标签还可用于过滤数据。例如，您可以过滤设备列表，仅显示带有 `heavy energy usage` 标签的设备，或者在太阳能不足时关闭这些设备。
+Home Assistant 中的标签允许[分组](/home-assistant/docs/organizing/)元素，而不受其物理位置或类型的限制。标签可以分配给区域、设备、实体、自动化、场景、脚本和辅助元素。标签可以在自动化和脚本中用作动作的目标。标签还可用于过滤数据。例如，您可以过滤设备列表，仅显示带有 `heavy energy usage` 标签的设备，或者在太阳能不足时关闭这些设备。
 
-[了解更多：_Label_](/docs/organizing/labels/)
+[了解更多：_Label_](/home-assistant/docs/organizing/labels/)
 
 ## LIGHT
 
@@ -551,7 +551,7 @@ Home Assistant 中的标签允许[分组](/docs/organizing/)元素，而不受�
 
 灯具有可控制的亮度，还可以选择支持色温或 RGB 颜色控制。
 
-[了解更多：_Light_](/integrations/light)
+[了解更多：_Light_](/home-assistant/integrations/light)
 
 ## LIST
 
@@ -577,7 +577,7 @@ Home Assistant 中的标签允许[分组](/docs/organizing/)元素，而不受�
 
 Home Assistant 会为具有状态类别（如 measurement、total 或 total increasing）的传感器保存统计数据。每 5 分钟保存一次短期统计数据，默认在 10 天后删除。每小时保存一次长期统计数据，这些数据不会被自动删除。能源仪表盘和统计卡片会使用这些数据。
 
-[了解更多：_Long-term statistics_](/docs/configuration/long-term-statistics/)
+[了解更多：_Long-term statistics_](/home-assistant/docs/configuration/long-term-statistics/)
 
 ## LOVELACE
 
@@ -585,7 +585,7 @@ Home Assistant 会为具有状态类别（如 measurement、total 或 total incr
 
 ### Lovelace
 
-Lovelace 是现在被称为 [Home Assistant 仪表盘](/dashboards)的用户界面的原始代号。
+Lovelace 是现在被称为 [Home Assistant 仪表盘](/home-assistant/dashboards)的用户界面的原始代号。
 
 ## MATTER
 
@@ -595,7 +595,7 @@ Lovelace 是现在被称为 [Home Assistant 仪表盘](/dashboards)的用户界�
 
 Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控制智能家居设备。该标准旨在提高安全性，并使设备能够跨厂商互操作，取代智能家居生态系统的专有协议。与其他标准不同，Matter 允许将同一设备接入多个控制器。例如，您可以同时将一个灯添加到 Google Home、Apple Home 和 Home Assistant。桥接设备可用于连接运行其他智能家居技术（如 Zigbee 或 Z-Wave）的设备。
 
-[了解更多：_Matter_](/integrations/matter)
+[了解更多：_Matter_](/home-assistant/integrations/matter)
 
 ## MORE INFO DIALOG
 
@@ -613,7 +613,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 您可以使用通知向设备发送消息、图片等内容。
 
-[了解更多：_Notification_](/integrations/#notifications)
+[了解更多：_Notification_](/home-assistant/integrations/#notifications)
 
 ## PACKAGE
 
@@ -623,7 +623,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 软件包允许你将不同的组件配置捆绑在一起。
 
-[了解更多：_Package_](/docs/configuration/packages/)
+[了解更多：_Package_](/home-assistant/docs/configuration/packages/)
 
 ## PLATFORM
 
@@ -631,9 +631,9 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 ### Platform
 
-平台是某些集成提供的构建模块，供其他集成使用。例如，[Light](/integrations/light) 集成提供了 `light platform`，所有提供 `light` 实体的集成都会使用它，例如 [Hue](/integrations/hue)。
+平台是某些集成提供的构建模块，供其他集成使用。例如，[Light](/home-assistant/integrations/light) 集成提供了 `light platform`，所有提供 `light` 实体的集成都会使用它，例如 [Hue](/home-assistant/integrations/hue)。
 
-[了解更多：_Platform_](/docs/configuration/platform_options/)
+[了解更多：_Platform_](/home-assistant/docs/configuration/platform_options/)
 
 ## POLLING
 
@@ -643,7 +643,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 数据轮询是定期查询设备或服务以检查更新或获取数据的过程。通过定义自定义轮询间隔，你可以控制系统检查新数据的频率，这有助于优化性能并减少不必要的网络流量。
 
-[了解更多：_Polling_](/common-tasks/general/#defining-a-custom-polling-interval)
+[了解更多：_Polling_](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)
 
 ## RELOAD
 
@@ -653,7 +653,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 应用对 Home Assistant 配置文件所做的更改。更改通常会自动更新。但是，在前端之外所做的更改不会反映到 Home Assistant 中，需要重新加载。要重新加载，请前往 **设置** > **系统**，选择右上角的电源图标，然后选择 **快速重新加载**。若只需重新加载部分内容，请前往 **设置** > **工具** > **YAML**。
 
-[了解更多：_Reload_](/common-tasks/general/restarting/#reloading-the-yaml-configuration)
+[了解更多：_Reload_](/home-assistant/common-tasks/general/restarting/#reloading-the-yaml-configuration)
 
 ## SCENE
 
@@ -663,7 +663,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 场景用于捕获您希望某些实体处于的状态。例如，一个场景可以指定灯 A 应该打开，而灯 B 应该是亮红色。
 
-[了解更多：_Scene_](/integrations/scene/)
+[了解更多：_Scene_](/home-assistant/integrations/scene/)
 
 ## SCRIPT
 
@@ -673,7 +673,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 脚本是一组已保存的步骤列表，在您启动它时运行，例如从仪表盘、通过 Assist 或从自动化中启动。与自动化不同，脚本没有触发器，因此不会自行启动。
 
-[了解更多：_Script_](/docs/script/)
+[了解更多：_Script_](/home-assistant/docs/script/)
 
 ## SELECTOR
 
@@ -683,7 +683,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 选择器是用户界面的组件。例如，某些选择器可以显示一个开关按钮来打开或关闭某个东西，而另一些选择器可以过滤设备列表，只显示具有运动感应能力的设备。
 
-[了解更多：_Selector_](/docs/blueprint/selectors/)
+[了解更多：_Selector_](/home-assistant/docs/blueprint/selectors/)
 
 ## SENSOR
 
@@ -693,7 +693,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 传感器返回关于某个事物的信息，例如水箱中的水位。
 
-[了解更多：_Sensor_](/integrations/sensor/)
+[了解更多：_Sensor_](/home-assistant/integrations/sensor/)
 
 ## SERVICE
 
@@ -703,7 +703,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 >- 表示某个并不附带硬件事物的实体的条目。服务可以代表在线提供商、某个程序， 或 Home Assistant 自行计算出的值。集成页面也将该术语用于每次设置仅提供一项服务的集成。 在 Home Assistant 2024.8 之前，动作曾被称为服务。
 
-[了解更多：_Service_](/getting-started/concepts-terminology/#devices-and-services)
+[了解更多：_Service_](/home-assistant/getting-started/concepts-terminology/#devices-and-services)
 
 ## SPEECH-TO-TEXT
 
@@ -713,7 +713,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 将语音转换为文本的技术。Assist 在与你对话时使用语音转文本。集成提供语音转文本功能，有些在本地运行，有些在云端运行。
 
-[了解更多：_Speech-to-text_](/integrations/stt/)
+[了解更多：_Speech-to-text_](/home-assistant/integrations/stt/)
 
 ## STATE
 
@@ -721,9 +721,9 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 ### State
 
-状态保存实体的相关信息。例如，灯是开还是关、当前温度或已使用的能量。状态对象存储与状态相关的 3 个时间戳：`last_updated`、`last_changed` 和 `last_reported`。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性。例如，灯的状态为 _on_，相关的状态属性可以是当前的亮度和颜色值。要在状态变化时启动自动化，请使用 [**状态变化**触发器](/triggers/state/)。当前状态可用于条件判断。
+状态保存实体的相关信息。例如，灯是开还是关、当前温度或已使用的能量。状态对象存储与状态相关的 3 个时间戳：`last_updated`、`last_changed` 和 `last_reported`。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性。例如，灯的状态为 _on_，相关的状态属性可以是当前的亮度和颜色值。要在状态变化时启动自动化，请使用 [**状态变化**触发器](/home-assistant/triggers/state/)。当前状态可用于条件判断。
 
-[了解更多：_State_](/docs/configuration/state_object/)
+[了解更多：_State_](/home-assistant/docs/configuration/state_object/)
 
 ## STATE OBJECT
 
@@ -733,7 +733,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 状态对象是实体在特定时刻的状态及其他数据的记录。它包含状态、属性、实体 ID、三个时间戳和上下文。关于实体的其他信息（如其设备和区域）不属于状态对象。模板、自动化和前端可以访问状态对象。
 
-[了解更多：_State object_](/docs/configuration/state_object/)
+[了解更多：_State object_](/home-assistant/docs/configuration/state_object/)
 
 ## STRING
 
@@ -751,7 +751,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 开关是具有两种可选状态的设备，例如打开或关闭插座。
 
-[了解更多：_Switch_](/integrations/switch/)
+[了解更多：_Switch_](/home-assistant/integrations/switch/)
 
 ## TEMPLATE
 
@@ -761,7 +761,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。
 
-[了解更多：_Template_](/docs/automation/trigger-data/)
+[了解更多：_Template_](/home-assistant/docs/automation/trigger-data/)
 
 ## TEMPLATE FILTER
 
@@ -771,7 +771,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 模板过滤器使用管道（|）运算符来转换值。它接收左侧的值并返回修改后的结果。例如，states("sensor.temperature") | float 将状态转换为数字。
 
-[了解更多：_template filter_](/template-functions/)
+[了解更多：_template filter_](/home-assistant/template-functions/)
 
 ## TEMPLATE FUNCTION
 
@@ -781,7 +781,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 模板函数通过名称加括号调用，例如 states("sensor.temperature") 或 now()。它以参数形式接收输入值并返回结果。
 
-[了解更多：_template function_](/template-functions/)
+[了解更多：_template function_](/home-assistant/template-functions/)
 
 ## TEMPLATE TEST
 
@@ -791,7 +791,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 模板测试使用 "is" 关键字检查条件并返回 true 或 false。例如，value is number 检查一个值是否为数字。
 
-[了解更多：_template test_](/template-functions/)
+[了解更多：_template test_](/home-assistant/template-functions/)
 
 ## TEXT-TO-SPEECH
 
@@ -801,7 +801,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 将文本转换为语音的技术。Assist 使用文本转语音进行语音回复。Home Assistant 也可以使用它在媒体播放器和语音卫星设备上进行播报。集成提供文本转语音功能。有些在本地运行，有些在云端运行。
 
-[了解更多：_Text-to-speech_](/integrations/tts/)
+[了解更多：_Text-to-speech_](/home-assistant/integrations/tts/)
 
 ## THREAD
 
@@ -811,7 +811,7 @@ Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控�
 
 Thread 是一种专为智能家居应用设计的低功耗网状网络标准。它是一种定义设备如何通信的协议。*网状*拓扑意味着设备可以直接相互通信，而无需先经过中央控制器。Thread 使用与 Zigbee 相同的射频（RF）技术，但提供类似 Wi-Fi 的 IP 连接。与 Zigbee 不同，Thread 并不规定如何控制设备。支持 Thread 的设备如何受控由更高层级的协议（如 HomeKit 或 Matter）规定。
 
-[了解更多：_Thread_](/integrations/thread/)
+[了解更多：_Thread_](/home-assistant/integrations/thread/)
 
 ## THREAD BORDER ROUTER
 
@@ -821,7 +821,7 @@ Thread 是一种专为智能家居应用设计的低功耗网状网络标准。�
 
 Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据包。这使得 Thread 网络中的智能家居设备能够与本地网络中支持 IPv6 的设备进行通信。Thread 边界路由器通过 Wi-Fi 或以太网连接到您的网络，并使用其射频（RF）无线电与 Thread 网状网络通信。在 Matter 的情况下，转发的数据是加密的。Thread 边界路由器的示例包括 Nest Hub（第 2 代）、HomePod mini，以及 Home Assistant Connect&nbsp;ZBT-2 配合 OpenThread Border Router 应用。
 
-[了解更多：_Thread border router_](/connectivity/thread/#about-thread-border-routers)
+[了解更多：_Thread border router_](/home-assistant/connectivity/thread/#about-thread-border-routers)
 
 ## TRIGGER
 
@@ -831,7 +831,7 @@ Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据�
 
 触发器是自动化的一个组成部分，当特定事件发生时使自动化启动，例如，日落时、门打开时，或按钮被按下时。
 
-[了解更多：_Trigger_](/docs/automation/trigger/)
+[了解更多：_Trigger_](/home-assistant/docs/automation/trigger/)
 
 ## UPDATE
 
@@ -841,7 +841,7 @@ Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据�
 
 更新实体是一种指示设备或服务是否有可用更新的实体。这可以是任何更新，无论是灯泡或路由器等设备的固件更新，还是应用或容器的软件更新。
 
-[了解更多：_Update_](/integrations/update)
+[了解更多：_Update_](/home-assistant/integrations/update)
 
 ## VALVE
 
@@ -851,7 +851,7 @@ Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据�
 
 阀门是用于控制液体和气体流动的设备。Home Assistant 中的所有阀门都可以打开和关闭。有些阀门还可以设置到特定位置。
 
-[了解更多：_Valve_](/integrations/valve)
+[了解更多：_Valve_](/home-assistant/integrations/valve)
 
 ## VARIABLES
 
@@ -861,7 +861,7 @@ Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据�
 
 变量用于在内存中存储值，例如可以在脚本中进行处理。
 
-[了解更多：_Variables_](/building-blocks/variables/)
+[了解更多：_Variables_](/home-assistant/building-blocks/variables/)
 
 ## VOICE SATELLITE
 
@@ -880,7 +880,7 @@ Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据�
 
 YAML 是一种人类可读的数据序列化语言。它用于以结构化格式存储和传输数据。在 Home Assistant 中，YAML 用于配置，例如在 `configuration.yaml` 或 `automations.yaml` 文件中。
 
-[了解更多：_YAML_](/docs/configuration/yaml/)
+[了解更多：_YAML_](/home-assistant/docs/configuration/yaml/)
 
 ## ZONE
 
@@ -890,4 +890,4 @@ YAML 是一种人类可读的数据序列化语言。它用于以结构化格式
 
 区域（Zone）允许您在地图上指定特定区域。它们支持区域存在检测，并可用于自动化中。例如，在您离开家后启动吸尘器，或在离开办公室时启动家中的供暖。
 
-[了解更多：_Zone_](/integrations/zone/)
+[了解更多：_Zone_](/home-assistant/integrations/zone/)

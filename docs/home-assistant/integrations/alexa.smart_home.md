@@ -108,7 +108,7 @@ Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化
 
 ## 需求
 
-- Alexa 智能家居 API 要求你的 Home Assistant 实例可通过互联网使用 SSL/TLS 证书在端口 443 上通过 HTTPS 访问。自签名证书将无法使用，但公共受信任证书或由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport) 签名的证书应该可以使用。阅读 [我们的博客](/home-assistant/blog/2015/12/13/setup-encryption-using-lets-encrypt/) 了解更多关于如何为 Home Assistant 设置加密的信息。运行 Home Assistant 时，使用 [Duck DNS](https://www.home-assistant.io/addons/duckdns/) 加载项是最简单的方法。
+- Alexa 智能家居 API 要求你的 Home Assistant 实例可通过互联网使用 SSL/TLS 证书在端口 443 上通过 HTTPS 访问。自签名证书将无法使用，但公共受信任证书或由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport) 签名的证书应该可以使用。阅读 [我们的博客](/home-assistant/blog/2015-12-13-setup-encryption-using-lets-encrypt/) 了解更多关于如何为 Home Assistant 设置加密的信息。运行 Home Assistant 时，使用 [Duck DNS](https://www.home-assistant.io/addons/duckdns/) 加载项是最简单的方法。
 - Amazon Developer 账户。在[此处](https://developer.amazon.com)注册。
 - 需要 [Amazon Web Services (AWS)](https://aws.amazon.com/free/) 账户来托管 Alexa 智能家居技能的 Lambda 函数。[AWS Lambda](https://aws.amazon.com/lambda/pricing/) 每月最多 100 万次请求和 1GB 出站数据传输可免费使用。
 

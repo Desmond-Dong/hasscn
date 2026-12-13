@@ -13,7 +13,7 @@ description: 认识 zunzunbee Slate Switch：一款电池供电的 Zigbee 场景
 
 ## 开关的全新起点
 
-虽然 zunzunbee 是市场新秀，但创始人 Harish Raman 在照明和互联系统领域拥有超过 18 年的经验——包括在 [Leviton](/home-assistant/blog/2022/07/27/leviton-partner/) 和 Philips 担任高级工程职位。Harish 设计 Slate Switch 的目的，是消除智能家居中有时存在的复杂性，重新带来简单、直观的触感控制，而且没有任何安装烦恼。由于它是在你现有开关的基础上构建而非替换，这意味着更少的浪费，也能让你已有的物品发挥更多价值。
+虽然 zunzunbee 是市场新秀，但创始人 Harish Raman 在照明和互联系统领域拥有超过 18 年的经验——包括在 [Leviton](/home-assistant/blog/2022-07-27-leviton-partner/) 和 Philips 担任高级工程职位。Harish 设计 Slate Switch 的目的，是消除智能家居中有时存在的复杂性，重新带来简单、直观的触感控制，而且没有任何安装烦恼。由于它是在你现有开关的基础上构建而非替换，这意味着更少的浪费，也能让你已有的物品发挥更多价值。
 
 <div class="alert">
 <p>"在 zunzunbee，我们相信智能家居控制应该是自然、可靠的，并且始终掌握在用户手中。Home Assistant 社区秉持着同样的理念，注重本地控制、灵活性和深度自定义。</p>

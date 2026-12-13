@@ -21,7 +21,7 @@ Home Assistant 围绕一小组构建模块构建：集成、设备、实体、�
 - 文件图标 [mdi:file-code-outline] 表示此集成不是通过 UI 设置的。您要么在 `configuration.yaml` 文件中设置了它，要么它是由另一个集成设置的依赖项。如果要配置它，您需要在 `configuration.yaml` 文件中进行配置。
 - 自定义图标 [mdi:package-variant] 表示这不是官方的 Home Assistant 集成，而是自定义制作的。它可以从其他来源安装，例如从[市场](/home-assistant/integrations/marketplace/)（以前称为 HACS）安装。
 
-有关兼容 集成 的完整列表，请参阅[集成](/integrations/)文档。
+有关兼容 集成 的完整列表，请参阅[集成](/home-assistant/integrations/)文档。
 
 添加 集成 后，硬件和/或数据会在 Home Assistant 中表示为[设备和实体](#devices-and-services)。
 
@@ -31,7 +31,7 @@ Home Assistant 围绕一小组构建模块构建：集成、设备、实体、�
 它会在您的网络上、插入系统的 USB 适配器上以及通过蓝牙查找它们。
 您可以在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下的 **已发现** 部分看到结果。
 **已发现** 部分中显示的项目在您选择 **添加** 并按照屏幕上的步骤操作之前不会被添加。
-要了解如何添加集成，请参阅[添加集成](/common-tasks/general/integrations/#adding-an-integration)。
+要了解如何添加集成，请参阅[添加集成](/home-assistant/common-tasks/general/integrations/#adding-an-integration)。
 
 ## 设备和服务
 
@@ -42,7 +42,7 @@ Home Assistant 围绕一小组构建模块构建：集成、设备、实体、�
 例如，Met.no 天气服务提供包含您家天气预报的实体。
 在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下，每个集成显示它拥有多少设备和服务。
 
-![浴室中 Zigbee 运动传感器的设备页面。它显示设备信息、运动、照度和占用传感器实体、一个配置实体、电池电量等诊断实体以及最近活动。](/images/getting-started/home-assistant-device_01.png)
+![浴室中 Zigbee 运动传感器的设备页面。它显示设备信息、运动、照度和占用传感器实体、一个配置实体、电池电量等诊断实体以及最近活动。](/home-assistant/images/getting-started/home-assistant-device_01.png)
 
 设备和实体在整个 Home Assistant 中都有使用。举几个例子：
 
@@ -50,7 +50,7 @@ Home Assistant 围绕一小组构建模块构建：集成、设备、实体、�
 - [自动化](#automations)可以由某个 实体 的状态变化触发。例如，运动传感器实体检测到运动并触发灯打开。
 - 灯的预定义颜色和亮度设置可以保存为[场景](#scenes)。
 
-<p class='img' style='padding: 16px'><img src='/images/getting-started/home-assistant-device_02.png' alt="Outdoor area on a dashboard with tiles for a door light, a flood light, a motion sensor, an illuminance sensor, and a temperature graph."></p>
+<p class='img' style='padding: 16px'><img src='/home-assistant/images/getting-started/home-assistant-device_02.png' alt="Outdoor area on a dashboard with tiles for a door light, a flood light, a motion sensor, an illuminance sensor, and a temperature graph."></p>
 
 ## 实体
 
@@ -60,7 +60,7 @@ Home Assistant 围绕一小组构建模块构建：集成、设备、实体、�
 例如，灯是 `on` 或 `off`，温度传感器显示 `21.5`。
 每个实体还有一个实体 ID，例如 `light.living_room_lamp`。
 Home Assistant 使用实体 ID 来引用实体，例如在自动化中。
-要了解更多信息，请参阅[实体与域](/docs/configuration/entities_domains/)和[状态对象](/docs/configuration/state_object/)。
+要了解更多信息，请参阅[实体与域](/home-assistant/docs/configuration/entities_domains/)和[状态对象](/home-assistant/docs/configuration/state_object/)。
 
 <p class='img'><img src='/home-assistant/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Entities table">实体表。每一行代表一个实体。</p>
 
@@ -68,21 +68,21 @@ Home Assistant 使用实体 ID 来引用实体，例如在自动化中。
 
 Home Assistant 中的区域是对 设备 和 实体 的逻辑分组，旨在匹配物理世界中的区域（或房间）：您的家。例如，`living room` 区域将您客厅中的设备和实体分组。区域允许您针对整组设备执行动作。例如，关闭客厅中的所有灯。
 区域可以分配给 楼层。
-区域也可用于自动生成的卡片，例如[区域卡片](/dashboards/area/)。
+区域也可用于自动生成的卡片，例如[区域卡片](/home-assistant/dashboards/area/)。
 
 ## 地理位置区域
 
 地理位置区域是地图上围绕某个地点（例如您的家、办公室或学校）的圆形范围。
-Home Assistant 使用地理位置区域进行[存在检测](/getting-started/presence-detection/)，以了解人员所在的位置。
+Home Assistant 使用地理位置区域进行[存在检测](/home-assistant/getting-started/presence-detection/)，以了解人员所在的位置。
 例如，当有人离开家时可以启动自动化。
 
 地理位置区域与[区域](#areas)不同。
 区域是您家的一部分，例如厨房或花园，并对其中的设备进行分组。
 地理位置区域是地图上的一个位置。
 
-在初始设置期间，Home Assistant 会在您家的位置创建[家庭地理位置区域](/integrations/zone/#about-the-home-zone)。
+在初始设置期间，Home Assistant 会在您家的位置创建[家庭地理位置区域](/home-assistant/integrations/zone/#about-the-home-zone)。
 您可以在 [![Open **Settings** > **Areas, labels & zones** in your Home Assistant instance.](https://my.home-assistant.io/badges/zones.svg)](https://my.home-assistant.io/redirect/zones/) 下添加自己的地理位置区域。
-要了解如何添加和编辑地理位置区域，请参阅[地理位置区域](/integrations/zone/)。
+要了解如何添加和编辑地理位置区域，请参阅[地理位置区域](/home-assistant/integrations/zone/)。
 
 ## 自动化
 
@@ -96,7 +96,7 @@ Home Assistant 使用地理位置区域进行[存在检测](/getting-started/pre
   - 动作是自动化所做的事情，例如，打开灯、发送通知或激活场景。
   - 您还可以在动作之间添加条件。只有当条件为真时，其后的动作才会运行。
 
-要了解 自动化 的基础知识，请参阅[自动化基础](/docs/automation/basics/)页面，或自己尝试[创建自动化](/getting-started/automation/)。
+要了解 自动化 的基础知识，请参阅[自动化基础](/home-assistant/docs/automation/basics/)页面，或自己尝试[创建自动化](/home-assistant/getting-started/automation/)。
 
 ## 脚本
 
@@ -116,7 +116,7 @@ Home Assistant 使用地理位置区域进行[存在检测](/getting-started/pre
 
 应用（App）是与 Home Assistant 在同一系统上运行的应用程序，例如文件编辑器。应用仅在 Home Assistant Operating System 上可用。详情请参阅[应用与集成](/home-assistant/docs/apps-and-integrations/#apps)。
 
-最常用的应用之一是提供 Home Assistant 中[文件访问和编辑文件](/docs/configuration/#to-set-up-file-access-and-prepare-an-editor)功能的应用。
+最常用的应用之一是提供 Home Assistant 中[文件访问和编辑文件](/home-assistant/docs/configuration/#to-set-up-file-access-and-prepare-an-editor)功能的应用。
 
 ## 人员与用户
 
@@ -135,9 +135,9 @@ Home Assistant 使用地理位置区域进行[存在检测](/getting-started/pre
 - 其他用户可以使用仪表盘，但无法打开 **设置**。
 
 您在 [![Open **Settings** > **People** in your Home Assistant instance.](https://my.home-assistant.io/badges/people.svg)](https://my.home-assistant.io/redirect/people/) 下管理人员和用户。
-要了解如何添加和管理他们，请参阅[人员与用户配置](/docs/configuration/user-configuration/)。
+要了解如何添加和管理他们，请参阅[人员与用户配置](/home-assistant/docs/configuration/user-configuration/)。
 
-<a href="/getting-started/onboarding_dashboard/" class="link-card next-step">
+<a href="/home-assistant/getting-started/onboarding_dashboard/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Edit the dashboard</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

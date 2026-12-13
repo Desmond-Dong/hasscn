@@ -7,7 +7,7 @@ description: 使用本教程在 Docker 容器中搭建 InfluxDB 和 Grafana，�
 
 Home Assistant 会收集大量的（时间序列）数据，非常适合用来绘制精美的图表。虽然[历史](/home-assistant/integrations/history/)组件已经提供了一些不错的图表，但我相信你一定一直想要那些精美的 [Grafana](https://grafana.com/) 图表。然而问题在于，我们大多数人用来运行 Home Assistant 的低功耗设备（如 Raspberry Pi）并不太适合执行这类操作。
 
-与其在 Raspberry Pi 或其他系统上运行 [InfluxDB](https://www.influxdata.com/) 和 Grafana，并经历[分别安装这两个工具的经典方法](/home-assistant/blog/2015/12/07/influxdb-and-grafana/)，你可以在另一台机器上的 Docker 容器中运行它们。在本教程中，我使用的是 Synology NAS，但这些步骤应该也适用于其他可以运行 Docker 的设备。只需按照以下步骤操作：
+与其在 Raspberry Pi 或其他系统上运行 [InfluxDB](https://www.influxdata.com/) 和 Grafana，并经历[分别安装这两个工具的经典方法](/home-assistant/blog/2015-12-07-influxdb-and-grafana/)，你可以在另一台机器上的 Docker 容器中运行它们。在本教程中，我使用的是 Synology NAS，但这些步骤应该也适用于其他可以运行 Docker 的设备。只需按照以下步骤操作：
 
 1.	通过 SSH 连接到你的 NAS。如果遇到权限错误，可能需要运行 `sudo su`。
 2.	使用以下命令下载 [docker-statsd-influxdb-grafana]( https://hub.docker.com/r/samuelebistoletti/docker-statsd-influxdb-grafana/) 镜像：

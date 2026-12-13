@@ -11,7 +11,7 @@ description: Spotify Connect、Assist 流媒体播放、播客、有声书、App
 从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
 :::
 
-在过去几个月里，[Music Assistant](https://www.music-assistant.io/) 一直表现出色，新功能不断涌现，稳定性大幅提升，贡献者队伍也在不断壮大，持续推动项目向前发展。如果你还[不熟悉 Music Assistant](/home-assistant/blog/2024/05/09/music-assistant-2/#what-is-music-assistant)，它可以将来自主流音频流媒体服务商和本地文件的媒体库合并在一起，让你在最流行的智能音箱上播放这些内容。自我们[上次更新](/home-assistant/blog/2024/05/09/music-assistant-2/)以来，Music Assistant 已经发布了几个重要版本，而最近这次或许就是我们的白金唱片 💿，2.4 版本带来了大量新功能。如果你错过了之前的几次更新，下面是其中最重要的新增内容。
+在过去几个月里，[Music Assistant](https://www.music-assistant.io/) 一直表现出色，新功能不断涌现，稳定性大幅提升，贡献者队伍也在不断壮大，持续推动项目向前发展。如果你还[不熟悉 Music Assistant](/home-assistant/blog/2024-05-09-music-assistant-2/#what-is-music-assistant)，它可以将来自主流音频流媒体服务商和本地文件的媒体库合并在一起，让你在最流行的智能音箱上播放这些内容。自我们[上次更新](/home-assistant/blog/2024-05-09-music-assistant-2/)以来，Music Assistant 已经发布了几个重要版本，而最近这次或许就是我们的白金唱片 💿，2.4 版本带来了大量新功能。如果你错过了之前的几次更新，下面是其中最重要的新增内容。
 
 **目录**
 - [针对 Assist 优化](#say-my-name)
@@ -67,7 +67,7 @@ description: Spotify Connect、Assist 流媒体播放、播客、有声书、App
 ### "Master of Puppets"
 <h4 style="margin-top: -1em; opacity: .67;">Home Assistant 改进</h4>
 
-Home Assistant 从一开始就被设计为与 Music Assistant 无缝协作，而且这种协作只会越来越好。在 [Home Assistant 2024.12 版本](/home-assistant/blog/2024/12/04/release-202412/#new-integrations)中，我们送给社区一份圣诞礼物——Music Assistant 从 HACS 迁移为原生集成（[如果你还没有迁移，请尽快迁移](https://www.music-assistant.io/integration/migrate/)）。
+Home Assistant 从一开始就被设计为与 Music Assistant 无缝协作，而且这种协作只会越来越好。在 [Home Assistant 2024.12 版本](/home-assistant/blog/2024-12-04-release-202412/#new-integrations)中，我们送给社区一份圣诞礼物——Music Assistant 从 HACS 迁移为原生集成（[如果你还没有迁移，请尽快迁移](https://www.music-assistant.io/integration/migrate/)）。
 
 现在许多人会先将所有播放器添加到 Music Assistant，然后再将 Music Assistant 集成到 Home Assistant，从而无需单独添加每台设备。最新版本增加了将任何播放器控制（包括音量或开/关）外包给 Home Assistant 实体的功能。将两者结合使用还有其他好处，例如 Music Assistant 可以在播报后[恢复音频播放](https://www.music-assistant.io/integration/announcements/)，或者使用 Assist 查找并播放歌曲（[无论是否使用 LLM](https://github.com/music-assistant/voice-support)）。
 

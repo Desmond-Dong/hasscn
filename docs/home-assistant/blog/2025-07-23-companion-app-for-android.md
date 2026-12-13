@@ -9,7 +9,7 @@ description: 该应用现在将拥有一位专职开发者。我们回顾了过�
 
 Home Assistant 的 Android 伴侣应用每次发布都在不断进步，最近，它还获得了一些专门的支持来加速其开发。几个月前，我（Timothy Nibeaudeau，也被称为 [@TimoPtr](https://github.com/TimoPtr)）加入了 Open Home Foundation，成为我们专职的 Android 开发者 🎉。
 
-距离我们上次就应用开发向社区发布专门更新已经[超过两年](https://www.home-assistant.io/blog/2023/03/30/android-20233/)了，期间安装量已达数十万，我想向大家快速介绍一下近期的改进以及接下来的计划。<!--more-->
+距离我们上次就应用开发向社区发布专门更新已经[超过两年](https://www.home-assistant.io/blog/2023-03-30-android-20233/)了，期间安装量已达数十万，我想向大家快速介绍一下近期的改进以及接下来的计划。<!--more-->
 
 ## 幕后故事
 
@@ -23,7 +23,7 @@ Home Assistant 的 Android 伴侣应用每次发布都在不断进步，最近�
 
 他们在完成所有这些工作的同时，安装量已接近 **150 万**，多年来的总安装量超过 600 万。目前有 40 万日活跃用户和 100 万月活跃用户。手机应用在 [Play Store](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android) 上还获得了非常不错的 **4.3 星评分**，在 [GitHub](https://github.com/home-assistant/android) 上有 **2,800 颗星** 🤩。这些反馈真正帮助我们不断改进。
 
-自从出色的 [Bruno Pantaleão](/home-assistant/blog/2023/12/27/companion-app-for-ios-202312-lets-go/) 😎 加入、Apple 伴侣应用拥有全职开发者以来，已经过去一年半多了。大约在 Bruno 被聘用的同时，我们开始寻找一名 Android 开发者，可以说这花了更长的时间。
+自从出色的 [Bruno Pantaleão](/home-assistant/blog/2023-12-27-companion-app-for-ios-202312-lets-go/) 😎 加入、Apple 伴侣应用拥有全职开发者以来，已经过去一年半多了。大约在 Bruno 被聘用的同时，我们开始寻找一名 Android 开发者，可以说这花了更长的时间。
 
 我叫 Timothy Nibeaudeau，正如开头所说，我是你们新的专职 Android 工程师。作为一个从 2018 年就开始使用 Home Assistant 的人，我对开源和智能家居技术充满热情。我从事软件开发工作已近十年，为各种项目开发应用，从医疗级 IoT 产品到智能牙刷 🪥。
 
@@ -39,7 +39,7 @@ Home Assistant 的 Android 伴侣应用每次发布都在不断进步，最近�
 
 - 新增了与 Android 手机关联的 Health Connect 传感器，包括心率、健身数据和血糖水平（一如既往，你可以完全控制与 Home Assistant 实例共享的内容，并且这些数据保留在本地）。
 
-- 通过[原生](/home-assistant/blog/2023/07/20/year-of-the-voice-chapter-3/#native-assist-on-android)方式与 Android 集成，Assist 现在可以取代你手机（或 Wear OS 设备）的语音助手。
+- 通过[原生](/home-assistant/blog/2023-07-20-year-of-the-voice-chapter-3/#native-assist-on-android)方式与 Android 集成，Assist 现在可以取代你手机（或 Wear OS 设备）的语音助手。
 
 - 你现在可以将 Home Assistant 应用设置为设备的默认启动器，这对墙面面板设置非常有用。
 

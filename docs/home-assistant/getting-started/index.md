@@ -13,7 +13,7 @@ show_title: true
 跟随本指南操作，您无需编写代码或编辑配置文件。几乎所有操作都可以在用户界面中完成。从全新安装到拥有一个可用的智能家居，大多数人只需一个下午的时间。
 
 <!-- textlint-disable -->
-<a href="/installation/" class="link-card next-step">
+<a href="/home-assistant/installation/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="simple-icons:homeassistant"></iconify-icon>&nbsp;&nbsp;Installation</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -22,7 +22,7 @@ show_title: true
 </a>
 
 <!-- textlint-enable -->
-<a href="/getting-started/onboarding/" class="link-card next-step">
+<a href="/home-assistant/getting-started/onboarding/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="fluent-mdl2:onboarding"></iconify-icon>&nbsp;&nbsp;Onboarding</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -30,7 +30,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/concepts-terminology/" class="link-card next-step">
+<a href="/home-assistant/getting-started/concepts-terminology/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="material-symbols:dictionary"></iconify-icon>&nbsp;&nbsp;Concepts and terminology</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -38,7 +38,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/onboarding_dashboard/" class="link-card next-step">
+<a href="/home-assistant/getting-started/onboarding_dashboard/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="mdi:view-dashboard-edit"></iconify-icon>&nbsp;&nbsp;Edit the dashboard</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -46,7 +46,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/integration/" class="link-card next-step">
+<a href="/home-assistant/getting-started/integration/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="mdi:devices"></iconify-icon>&nbsp;&nbsp;Integration</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -54,7 +54,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/automation/" class="link-card next-step">
+<a href="/home-assistant/getting-started/automation/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="mdi:robot-happy"></iconify-icon>&nbsp;&nbsp;Automation</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -62,7 +62,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/presence-detection/" class="link-card next-step">
+<a href="/home-assistant/getting-started/presence-detection/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="mdi:motion-detector"></iconify-icon>&nbsp;&nbsp;Presence detection</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -70,7 +70,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/join-the-community/" class="link-card next-step">
+<a href="/home-assistant/getting-started/join-the-community/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="mdi:people-group-outline"></iconify-icon>&nbsp;&nbsp;Join the community</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>
@@ -78,7 +78,7 @@ show_title: true
     </div>
 </a>
 
-<a href="/getting-started/configuration/" class="link-card next-step">
+<a href="/home-assistant/getting-started/configuration/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon="mdi:cog"></iconify-icon>&nbsp;&nbsp;Next steps</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

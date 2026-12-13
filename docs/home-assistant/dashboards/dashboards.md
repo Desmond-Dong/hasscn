@@ -118,7 +118,7 @@ Home Assistant 会为您安排**概览**仪表盘上的卡片，因此您无法�
 您可以通过以下方式更改卡片的顺序：
 
 - 要在仪表盘顶部显示某个实体，请[将其添加到您的收藏夹](#adding-removing-and-reordering-favorites-on-the-overview-dashboard)。
-- 要更改楼层和区域的顺序，请按照[在内置仪表盘上重新排序区域](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards)中的步骤操作。
+- 要更改楼层和区域的顺序，请按照[在内置仪表盘上重新排序区域](/home-assistant/docs/organizing/areas/#reordering-areas-on-built-in-dashboards)中的步骤操作。
 
 要自行安排每张卡片，请使用您自己创建的仪表盘。
 有关步骤，请参阅[创建新仪表盘](#creating-a-new-dashboard)。
@@ -258,7 +258,7 @@ Home Assistant 会为您创建**概览**仪表盘上的卡片，因此您无法�
 1. 前往 [![Open **User profile** > **Appearance** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_preferences.svg)](https://my.home-assistant.io/redirect/profile_preferences/)。
 2. 在**仪表盘**旁边，选择您的默认仪表盘。
 
-   ![更改您自己的默认仪表盘](/images/dashboards/dashboard-change-your-default.png)
+   ![更改您自己的默认仪表盘](/home-assistant/images/dashboards/dashboard-change-your-default.png)
    - 要再次使用所有用户的默认仪表盘，请选择**自动（使用系统设置）**。
 
 要在壁挂平板上使用不同的默认仪表盘，请使用单独的用户在壁挂平板上登录。
@@ -379,7 +379,7 @@ Home Assistant 会为您创建**概览**仪表盘上的卡片，因此您无法�
 
 ## 从侧边栏添加或移除仪表盘
 
-除内置的**概览**外，列在 [![Open **Settings** > **Dashboards** in your Home Assistant instance.](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/) 中的任何仪表盘都可以随时添加到 Home Assistant UI 左侧的垂直栏中或从中移除。这与[重新排序或隐藏已在侧边栏中的项目](/dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items)不同。
+除内置的**概览**外，列在 [![Open **Settings** > **Dashboards** in your Home Assistant instance.](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/) 中的任何仪表盘都可以随时添加到 Home Assistant UI 左侧的垂直栏中或从中移除。这与[重新排序或隐藏已在侧边栏中的项目](/home-assistant/dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items)不同。
 
 要从侧边栏添加或移除仪表盘：
 

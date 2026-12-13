@@ -27,9 +27,9 @@ description: 我们发布最新硬件，帮助将 Zigbee、Thread 或 Matter 设
 
 简而言之，它们都是开放标准，可以让智能设备直接与你选择的智能集线器（如 Home Assistant）通信。我们热爱开放标准，因为它们不依赖云端，这意味着你的设备在家中完全由你掌控，即使制造商厌倦了支付服务器费用，也不会有设备变成"砖头"的风险。此外，与 Home Assistant 一起使用时，你的智能家居数据永远无需离开你的家，这对隐私总是更有利的。
 
-**Zigbee** 是一项无线标准，近二十年来一直是智能家居技术的基石，拥有来自 Philips Hue、IKEA、Aqara、Sonoff、[frient](/home-assistant/blog/2025/09/02/frient-joins-works-with-home-assistant/) 和 [ThirdReality](/home-assistant/blog/2022/10/13/third-reality-partner/) 等品牌的数千种设备。你家里很可能已经有一些这样的设备，它们配有各自的集线器，坦白说这些集线器只是在占用额外空间，因为一切都直接连接到 Home Assistant 会更好 😉。
+**Zigbee** 是一项无线标准，近二十年来一直是智能家居技术的基石，拥有来自 Philips Hue、IKEA、Aqara、Sonoff、[frient](/home-assistant/blog/2025-09-02-frient-joins-works-with-home-assistant/) 和 [ThirdReality](/home-assistant/blog/2022-10-13-third-reality-partner/) 等品牌的数千种设备。你家里很可能已经有一些这样的设备，它们配有各自的集线器，坦白说这些集线器只是在占用额外空间，因为一切都直接连接到 Home Assistant 会更好 😉。
 
-**Matter** 是全新的重要标准——[其技术非常前沿](/home-assistant/connectivity/matter/#what-does-thread-have-to-do-with-matter)，而且发展迅速。它可以使用 Wi-Fi 与设备通信，但如果设备是电池供电的，它可能会改用 **Thread**。使用 Thread 的 Matter 设备正变得越来越好，其中许多已获得 [Works with Home Assistant](https://works-with.home-assistant.io/) 认证，包括来自 [Nuki](/home-assistant/blog/2025/07/03/nuki-joins-works-with-home-assistant/)、[Eve](/home-assistant/blog/2025/04/29/eve-joins-works-with-home-assistant/)、[MotionBlinds](/home-assistant/blog/2025/03/27/motionblinds-joins-wwha/) 和 [Aqara](/home-assistant/blog/2024/09/03/aqara-joins-works-with-home-assistant/) 的设备。
+**Matter** 是全新的重要标准——[其技术非常前沿](/home-assistant/connectivity/matter/#what-does-thread-have-to-do-with-matter)，而且发展迅速。它可以使用 Wi-Fi 与设备通信，但如果设备是电池供电的，它可能会改用 **Thread**。使用 Thread 的 Matter 设备正变得越来越好，其中许多已获得 [Works with Home Assistant](https://works-with.home-assistant.io/) 认证，包括来自 [Nuki](/home-assistant/blog/2025-07-03-nuki-joins-works-with-home-assistant/)、[Eve](/home-assistant/blog/2025-04-29-eve-joins-works-with-home-assistant/)、[MotionBlinds](/home-assistant/blog/2025-03-27-motionblinds-joins-wwha/) 和 [Aqara](/home-assistant/blog/2024-09-03-aqara-joins-works-with-home-assistant/) 的设备。
 
 无论你将 Connect ZBT-2 设置为使用 Zigbee 还是 Thread，都不会出错，因为这两种标准都拥有几乎能满足所有智能家居需求的设备。两者都能为设备提供出色的电池续航，减轻 Wi-Fi 的负担，而且与直觉相反的是，[设备越多](/home-assistant/connectivity/zigbee/#using-router-devices-to-add-more-devices)，覆盖范围和稳定性反而可能越好。
 
@@ -37,7 +37,7 @@ description: 我们发布最新硬件，帮助将 Zigbee、Thread 或 Matter 设
 
 ## 站在巨人的肩膀上
 
-2022 年，我们发布了 [Home Assistant Connect ZBT-1](https://www.home-assistant.io/connectzbt1/)（最初名为 [SkyConnect](/home-assistant/blog/2024/06/13/zbt1-annoucement/)），这是 Connect 产品线的首款产品，也是我们的首款 USB 适配器。Connect ZBT-1 的设计初衷是成为将 Zigbee 设备连接到 Home Assistant 的最简单、最稳定的方式。它还附带 Thread 连接支持，这在当时是非常新的技术。这么多年过去了，它仍在持续获得软件支持，并深受社区喜爱。
+2022 年，我们发布了 [Home Assistant Connect ZBT-1](https://www.home-assistant.io/connectzbt1/)（最初名为 [SkyConnect](/home-assistant/blog/2024-06-13-zbt1-annoucement/)），这是 Connect 产品线的首款产品，也是我们的首款 USB 适配器。Connect ZBT-1 的设计初衷是成为将 Zigbee 设备连接到 Home Assistant 的最简单、最稳定的方式。它还附带 Thread 连接支持，这在当时是非常新的技术。这么多年过去了，它仍在持续获得软件支持，并深受社区喜爱。
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-11-home-assistant-connect-zbt-2/zbt-1-x-zbt-2.webp" alt="The Connect ZBT-1 next to the Connect ZBT-2" style="width:100%;max-width:700px;">
@@ -91,7 +91,7 @@ Home Assistant Connect ZBT-2 支持 Zigbee 3.0（是的，我们也在研究 Zig
 
 我们的第二代 Connect 产品线产品都以开放和高性能为核心，而实现这一承诺的一项新增功能就是我们加入了 ESP32 芯片。Connect ZBT-2 包含一颗 ESP32-S3 作为其 USB 控制器，这对这项工作来说有点大材小用，但却开启了无限可能。
 
-ESP32 设备不仅为我们的团队所熟知，也为社区所熟知。这意味着任何人都可以更改该芯片上的固件，并可能解锁酷炫的新功能。例如，我们最近发布的 <a href="/home-assistant/connect/zwa-2">Connect ZWA-2</a> 就使用同一款芯片来支持[实验性固件](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/)，从而增加新功能。这并不是说我们会对 Connect ZBT-2 做完全相同的事情；而是想说我们第二代产品的潜力是无限的。它出厂自带的固件只是一个开始，我们正在酝酿一些关于下一步可以做什么的酷炫想法。
+ESP32 设备不仅为我们的团队所熟知，也为社区所熟知。这意味着任何人都可以更改该芯片上的固件，并可能解锁酷炫的新功能。例如，我们最近发布的 <a href="/home-assistant/connect/zwa-2">Connect ZWA-2</a> 就使用同一款芯片来支持[实验性固件](/home-assistant/blog/2025-10-13-portable-z-wave-with-wifi-and-poe/)，从而增加新功能。这并不是说我们会对 Connect ZBT-2 做完全相同的事情；而是想说我们第二代产品的潜力是无限的。它出厂自带的固件只是一个开始，我们正在酝酿一些关于下一步可以做什么的酷炫想法。
 
 ### 开放式设计
 
@@ -106,7 +106,7 @@ ESP32 设备不仅为我们的团队所熟知，也为社区所熟知。这意�
 
 ### 为什么选择 USB？
 
-在你到评论区询问以太网供电（PoE）之前……我们完全同意它很酷，但这次我们并没有选择这个方向。是的，PoE 已经变得更容易使用，如果实现得当，其性能可以相当不错（我们对 Connect ZWA-2 的测试显示[速度损失相当小](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/#performance)）。Connect ZBT-2 专注于易用性和纯粹的性能。话虽如此，基金会里有很多 PoE 爱好者，而且产品销售有助于资助开发，所以谁知道呢，也许我们会找到一种让所有人都满意的方法。
+在你到评论区询问以太网供电（PoE）之前……我们完全同意它很酷，但这次我们并没有选择这个方向。是的，PoE 已经变得更容易使用，如果实现得当，其性能可以相当不错（我们对 Connect ZWA-2 的测试显示[速度损失相当小](/home-assistant/blog/2025-10-13-portable-z-wave-with-wifi-and-poe/#performance)）。Connect ZBT-2 专注于易用性和纯粹的性能。话虽如此，基金会里有很多 PoE 爱好者，而且产品销售有助于资助开发，所以谁知道呢，也许我们会找到一种让所有人都满意的方法。
 
 ### 别把它藏起来
 

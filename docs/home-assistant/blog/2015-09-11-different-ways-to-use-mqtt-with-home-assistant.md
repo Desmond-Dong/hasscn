@@ -7,7 +7,7 @@ description: 本文介绍了在 Home Assistant 中使用 MQTT 的三种不同方
 
 <img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='80' /> [MQTT](https://en.wikipedia.org/wiki/MQTT) 支持最近已被添加到 Home Assistant 中。[MQTT 组件](/home-assistant/integrations/mqtt/)（component）能让你做各种各样的事情。你很可能会用它来与你的设备进行通信。但 Home Assistant 并不关心数据来自哪里，也不局限于真实的硬件，只要支持 MQTT 即可。这意味着无论数据是来自人类、网络服务还是设备，都没有关系。
 
-本博客中的[洗衣自动化](/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/)文章展示了一个很好的例子。
+本博客中的[洗衣自动化](/home-assistant/blog/2015-08-26-laundry-automation-with-moteino-mqtt-and-home-assistant/)文章展示了一个很好的例子。
 
 本文将简要介绍在 Home Assistant 中使用 MQTT 的一些其他可能性。
 

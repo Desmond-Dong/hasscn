@@ -113,6 +113,6 @@ Home Assistant 和 ESPHome 的美妙之处在于，在修复问题或添加功�
 
 Home Assistant ~~重视~~ 崇尚选择。今天，我们提供了语音硬件的最佳选择之一——一个真正私有且完全开放的选择。我为团队打造出这样一款工作出色、手感极佳的硬件感到无比自豪——这是语音硬件领域的一次巨大飞跃。我预计它将成为未来数年开放语音项目的硬件标杆。我还要感谢我们的语言负责人，他们正在扩大这个项目的影响力；感谢这款 Preview Edition 的测试者们；也感谢过去几年里参与我们语音工作的每一个人。
 
-硬件其实只是故事的一半，真正将这一切凝聚在一起的是软件。Mike Hansen 刚刚撰写了配合本次发布的 [Voice Chapter 8 博客](/home-assistant/blog/2024/12/19/voice-chapter-8-assist-in-the-home/)，其中介绍了我们在过去两年中为让 Assist 今天就能在家庭中工作而构建的所有内容。他还重点介绍了 Voice Preview Edition 旨在帮助加速开发的所有方面。
+硬件其实只是故事的一半，真正将这一切凝聚在一起的是软件。Mike Hansen 刚刚撰写了配合本次发布的 [Voice Chapter 8 博客](/home-assistant/blog/2024-12-19-voice-chapter-8-assist-in-the-home/)，其中介绍了我们在过去两年中为让 Assist 今天就能在家庭中工作而构建的所有内容。他还重点介绍了 Voice Preview Edition 旨在帮助加速开发的所有方面。
 
-### [看看语音今天能做什么](/home-assistant/blog/2024/12/19/voice-chapter-8-assist-in-the-home/)
+### [看看语音今天能做什么](/home-assistant/blog/2024-12-19-voice-chapter-8-assist-in-the-home/)

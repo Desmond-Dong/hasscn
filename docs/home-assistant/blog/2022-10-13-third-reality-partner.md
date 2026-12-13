@@ -18,4 +18,4 @@ Third Reality 设备可以通过 Zigbee Home Automation 集成轻松连接并集
 
 他们的智能家居产品组合包括开关、运动传感器、门窗传感器、水浸传感器、插座、窗帘，以及新近推出的按钮，为用户提供了完整的智能家居产品目录。欲了解有关 Third Reality 的更多信息和产品，您可以访问[他们的网站](https://www.3reality.com/)。
 
-如果您错过了 Works with Home Assistant 合作伙伴计划的公告，请务必查看[这篇博客文章](/home-assistant/blog/2022/07/12/partner-program/)。
+如果您错过了 Works with Home Assistant 合作伙伴计划的公告，请务必查看[这篇博客文章](/home-assistant/blog/2022-07-12-partner-program/)。

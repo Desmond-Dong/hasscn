@@ -41,7 +41,7 @@ Home Assistant 中的每个 实体都有一个状态。状态告诉你实体当�
 - `friendly_name`: Full name of the entity. By default, if the entity belongs to a device, the name starts with the device name. Example: `Thermostat Temperature`. To get the entity name, device name, or area name separately in a template, use [`entity_name`](/home-assistant/template-functions/entity_name/), [`device_name`](/home-assistant/template-functions/device_name/), or [`area_name`](/home-assistant/template-functions/area_name/). For an entity without a [unique ID](/home-assistant/faq/unique_id/), `entity_name` returns the `friendly_name`.
 - `icon`: Icon to use for the entity in the frontend. Example: `mdi:home`.
 - `entity_picture`: URL to a picture that is shown instead of the domain icon. Example: `http://example.com/picture.jpg`.
-- `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/#classifiers).
+- `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](https://www.home-assistant.io/blog/2016-02-12-classifying-the-internet-of-things/#classifiers).
 - `unit_of_measurement`: The unit the state is expressed in. Used for grouping graphs or understanding the entity. Example: `°C`.
 - `attribution`: The provider of the data. Example: `Data provided by openSenseMap`.
 - `device_class`: The type of device that an entity represents. Used to show device-specific information in the UI.

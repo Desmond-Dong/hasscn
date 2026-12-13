@@ -106,7 +106,7 @@ FRITZ!Powerline 设备不会验证 **Username** 值。只检查 **Password** 值
 3. 在卡片上，选择齿轮图标 [mdi:cog-outline]。
    - 如果卡片上没有齿轮图标，则该集成不支持此设备的选项。
 
-   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/images/screenshots/device-options.png)
+   ![屏幕截图：显示"设置 > 设备与服务"页面中集成卡片上的齿轮图标](/home-assistant/images/screenshots/device-options.png)
 
 4. 编辑选项，然后选择 **提交** 以保存更改。
 

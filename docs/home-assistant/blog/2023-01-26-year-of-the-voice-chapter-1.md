@@ -77,7 +77,7 @@ Home Assistant 2023.2 版本包含两个可供启用的替代 Assist 引擎：Go
 
 <lite-youtube videoid="orgTMVy0TrI" videotitle="Google Assistant on Apple HomePod"></lite-youtube>
 
-OpenAI GPT-3 Assist 引擎将使用 GPT-3（臭名昭著的 ChatGPT 的兄弟）处理你的所有交互。它无法控制你的家，也无法[帮助你实现家居自动化](/home-assistant/blog/2023/01/23/help-others-leave-ai-at-the-dor/)。你问它的任何内容可能正确，也可能不正确。但它可能很有趣！
+OpenAI GPT-3 Assist 引擎将使用 GPT-3（臭名昭著的 ChatGPT 的兄弟）处理你的所有交互。它无法控制你的家，也无法[帮助你实现家居自动化](/home-assistant/blog/2023-01-23-help-others-leave-ai-at-the-dor/)。你问它的任何内容可能正确，也可能不正确。但它可能很有趣！
 
 _在未来的版本中，我们计划支持配置多个 Assist 引擎来处理交互。_
 

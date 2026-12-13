@@ -40,7 +40,7 @@ related:
    - 按住侧边栏标题，即显示 **Home Assistant** 的位置。
    - 前往 [![Open **User profile** > **Appearance** in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_preferences.svg)](https://my.home-assistant.io/redirect/profile_preferences/)。在**更改顺序并从侧边栏隐藏项目**旁边，选择**编辑**。
 
-   ![编辑侧边栏对话框。每个项目都有一个拖动手柄。除默认仪表盘外，每个项目还有一个隐藏按钮。](/images/dashboards/sidebar-edit-dialog.png)
+   ![编辑侧边栏对话框。每个项目都有一个拖动手柄。除默认仪表盘外，每个项目还有一个隐藏按钮。](/home-assistant/images/dashboards/sidebar-edit-dialog.png)
 2. 要移动项目，请通过其手柄 [mdi:drag-horizontal-variant] 将其拖动到新位置。
 3. 要隐藏项目，请选择其旁边的隐藏 [mdi:eye] 按钮。
    - 结果：该项目变灰并移到列表末尾。
@@ -103,13 +103,13 @@ related:
 ## 将仪表盘添加到侧边栏
 
 管理员决定所有用户的侧边栏中提供哪些仪表盘。
-要添加或移除仪表盘，请参阅[从侧边栏添加或移除仪表盘](/dashboards/dashboards/#adding-or-removing-a-dashboard-from-the-sidebar)。
+要添加或移除仪表盘，请参阅[从侧边栏添加或移除仪表盘](/home-assistant/dashboards/dashboards/#adding-or-removing-a-dashboard-from-the-sidebar)。
 每个用户仍可以在自己的侧边栏中隐藏它。
 
 ## 使用键盘打开侧边栏项目
 
 没有用于打开、折叠或编辑侧边栏的键盘快捷键。
-要在没有鼠标的情况下打开其中的项目，请使用[快速搜索](/docs/tools/quick-search/)。
+要在没有鼠标的情况下打开其中的项目，请使用[快速搜索](/home-assistant/docs/tools/quick-search/)。
 
 前提条件：
 

@@ -18,7 +18,7 @@ sidebar: false
 
 ## 标志
 
-标志在 2023 年为庆祝 Home Assistant 十周年而进行了更新。您可以在[博客文章](/home-assistant/blog/2023/09/17/a-refreshed-logo-for-home-assistant/)中了解更多详情。
+标志在 2023 年为庆祝 Home Assistant 十周年而进行了更新。您可以在[博客文章](/home-assistant/blog/2023-09-17-a-refreshed-logo-for-home-assistant/)中了解更多详情。
 
 ## 许可证
 

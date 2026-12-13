@@ -7,7 +7,7 @@ description: Nolan 介绍了他如何在洗衣完成时收到通知。 本页属
 
 _这是 Home Assistant 用户兼贡献者 [Nolan Gilley](https://github.com/nkgilley) 的客座文章。_
 
-今天我将向你展示如何使用 Home Assistant、一块 NodeMCU（ESP8266）和两个加速度计来自动化我们的洗衣房。这是对[一篇旧文章](/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/)的重写，当时我使用 Moteino 和 Raspberry Pi 实现了同样的功能。而这个版本只需要一块 NodeMCU。
+今天我将向你展示如何使用 Home Assistant、一块 NodeMCU（ESP8266）和两个加速度计来自动化我们的洗衣房。这是对[一篇旧文章](/home-assistant/blog/2015-08-26-laundry-automation-with-moteino-mqtt-and-home-assistant/)的重写，当时我使用 Moteino 和 Raspberry Pi 实现了同样的功能。而这个版本只需要一块 NodeMCU。
 
 我们有一台较旧的洗衣机和烘干机，它们在任何洗涤程序完成时都没有任何形式的通知。Home Assistant 显然是解决方案，我只需要为洗衣机和烘干机创建传感器。我尝试过使用声音传感器，但发现它们不可靠。最终我在每台电器的背面安装了一个加速度计。我还在洗衣机和烘干机的门上安装了磁簧开关，用于检测门是开着还是关着。我将加速度计和磁簧开关连接到一块 NodeMCU 上，它会把数据转发到我的 MQTT 服务器。
 

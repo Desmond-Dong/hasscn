@@ -83,7 +83,7 @@ installation_type: raspberrypi
 
 在 Home Assistant Operating System 安装完成并可访问后，您现在可以继续进行入门引导（onboarding）。
 
-<a href="/getting-started/onboarding/" class="link-card next-step">
+<a href="/home-assistant/getting-started/onboarding/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Onboarding</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

@@ -11,7 +11,7 @@ description: 过去一年，我们在让 AI 成为家中的强大工具方面取
 从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
 :::
 
-去年，我们阐述了[我们对智能家居中 AI 的愿景](/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/)，为在 Home Assistant 中试验 AI 打开了大门。在那次更新中，我们让集成各类本地和云端 AI 工具变得更加容易，并提供了使用它们来控制和自动化您家庭的方式。一年过去了，AI 领域发生了许多变化，而我们的社区也确保 Home Assistant 始终站在前沿。
+去年，我们阐述了[我们对智能家居中 AI 的愿景](/home-assistant/blog/2024-06-07-ai-agents-for-the-smart-home/)，为在 Home Assistant 中试验 AI 打开了大门。在那次更新中，我们让集成各类本地和云端 AI 工具变得更加容易，并提供了使用它们来控制和自动化您家庭的方式。一年过去了，AI 领域发生了许多变化，而我们的社区也确保 Home Assistant 始终站在前沿。
 
 我们抢在了大型科技公司前面；我们是第一个让 AI 在家庭中真正有用的。我们的做法是让社区完全掌控如何以及何时使用 AI，使 AI 成为家庭中强大的_工具_，而不是接管您家庭的东西。我们的社区正在利用 AI 的独特能力（例如图像识别或总结技能），同时也可以将其排除在他们不希望 AI 处理的关键任务之外。最棒的是，这一切都可以在本地运行，任何数据都不会离开您的家！
 
@@ -31,7 +31,7 @@ description: 过去一年，我们在让 AI 成为家中的强大工具方面取
 
 ## 用 AI 超级增强语音控制
 
-在 AI 还不流行的时候，我们就在做语音助手了。2023 年，我们启动了[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)。从那时起，我们一直朝着构建本地、开放且私密的语音助手所需的所有组件这一目标努力。当 AI 大热时，我们迅速将其集成进来。
+在 AI 还不流行的时候，我们就在做语音助手了。2023 年，我们启动了[语音之年](/home-assistant/blog/2022-12-20-year-of-voice/)。从那时起，我们一直朝着构建本地、开放且私密的语音助手所需的所有组件这一目标努力。当 AI 大热时，我们迅速将其集成进来。
 
 如今，用户可以与集成到 Home Assistant 中的任何大语言模型（LLM）对话，无论是云端的，还是通过 [Ollama](/home-assistant/integrations/ollama/) 等服务在本地运行的。[Assist](/home-assistant/voice_control/) 是我们自研的（非 AI）语音助手代理，专注于一组预定义的、以家庭控制为主的命令；而 AI 则允许您提出更开放的问题。总结您[暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/) 的智能家居传感器上正在发生的事情，或者回答一些冷知识问题。您甚至可以[给您的 LLM 赋予个性](/home-assistant/voice_control/assist_create_open_ai_personality/)！
 
@@ -61,7 +61,7 @@ AI 促使我们彻底改造了文本转语音（TTS）系统，以利用 LLM 的
 
 ## 适合与 AI 协作的出色硬件
 
-人们制作了一些非常酷的语音硬件，从固定电话到会说话的小机器人，但它过于 DIY 的特性始终是一道入门门槛。为了让我们的语音助手面向所有人，我们发布了 [Home Assistant Voice Preview Edition](/home-assistant/blog/2024/12/19/voice-preview-edition-the-era-of-open-voice/)。这是体验 Home Assistant Voice 的一种简单且实惠的方式。它时尚的外壳内装有一些非常强大的音频处理硬件。如果您还在犹豫是否要尝试语音功能，这确实是[最佳的入门方式](https://www.home-assistant.io/voice-pe/)。
+人们制作了一些非常酷的语音硬件，从固定电话到会说话的小机器人，但它过于 DIY 的特性始终是一道入门门槛。为了让我们的语音助手面向所有人，我们发布了 [Home Assistant Voice Preview Edition](/home-assistant/blog/2024-12-19-voice-preview-edition-the-era-of-open-voice/)。这是体验 Home Assistant Voice 的一种简单且实惠的方式。它时尚的外壳内装有一些非常强大的音频处理硬件。如果您还在犹豫是否要尝试语音功能，这确实是[最佳的入门方式](https://www.home-assistant.io/voice-pe/)。
 
 <p class="img">
     <img src="/home-assistant/images/blog/2025-09-ai/voice-pe.webp" style='border: 0;box-shadow: none;' alt="Home Assistant Voice Preview Edition">
@@ -72,7 +72,7 @@ AI 促使我们彻底改造了文本转语音（TTS）系统，以利用 LLM 的
 
 ## AI 驱动的建议
 
-[上个月](/home-assistant/blog/2025/08/06/release-20258/)，Home Assistant 推出了一项新的可选功能，在使用 Home Assistant 进行自动化时借助 AI 的力量。其目标是缩短从一张白纸到完成您的想法的旅程。
+[上个月](/home-assistant/blog/2025-08-06-release-20258/)，Home Assistant 推出了一项新的可选功能，在使用 Home Assistant 进行自动化时借助 AI 的力量。其目标是缩短从一张白纸到完成您的想法的旅程。
 
 在保存自动化或脚本时，用户现在可以使用新的"建议"按钮：<img src="/home-assistant/images/blog/2025-09-ai/suggest.webp" style='border: 0;box-shadow: none;'> 点击后，它会将您的自动化配置以及现有自动化的标题和标签发送给 AI，为您的新自动化建议名称、描述、类别和标签。在接下来的几个月里，我们将探索还有哪些功能可以从 AI 建议中受益。
 

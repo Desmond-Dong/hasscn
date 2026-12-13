@@ -25,7 +25,7 @@ Paulus（[@balloob]）本周在欧洲度假，所以这次发布博客将由我�
 
 ## 奖杯
 
-Paulus（[@balloob]）在 [0.26 博客文章](/home-assistant/blog/2016/08/13/foursquare-fast-com-ffmpeg-gpsd/)中分享了他 50 万页面浏览量的数据，我觉得自己必须在某种程度上超越他，所以在过去两周里，我鞭策自己和整个开发社区，为 Home Assistant 倾注了大量心血，为这次发布带来了不是一个，而是六个 **#Amazing** 的数据。截至 0.27，我们已经超越了以下里程碑：
+Paulus（[@balloob]）在 [0.26 博客文章](/home-assistant/blog/2016-08-13-foursquare-fast-com-ffmpeg-gpsd/)中分享了他 50 万页面浏览量的数据，我觉得自己必须在某种程度上超越他，所以在过去两周里，我鞭策自己和整个开发社区，为 Home Assistant 倾注了大量心血，为这次发布带来了不是一个，而是六个 **#Amazing** 的数据。截至 0.27，我们已经超越了以下里程碑：
 
 - Travis 上的 [10,000](https://travis-ci.org/home-assistant/home-assistant/builds/154660811) 次构建（恭喜 [@BluGeni]）
 - [3,000](https://github.com/home-assistant/home-assistant/pull/3000) 个 issue 和 pull request（谢谢 [@kellerza]！）

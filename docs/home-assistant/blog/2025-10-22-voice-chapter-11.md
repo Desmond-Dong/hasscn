@@ -11,19 +11,19 @@ description: 我们的助手现在可以控制更多设备，还能同时使用�
 
 ## 多语言助手
 
-我们在 [2023 年语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)的最初目标是"让用户用自己的语言控制 Home Assistant"。我们已经朝这个目标走了很远，并大大拓宽了语言支持。我们还提供了多种选项，让用户可以使用最能支持其语言的服务来自定义语音助手管道，无论是在本地运行还是在他们选择的云端运行。但如果您在家中说两种语言呢？
+我们在 [2023 年语音之年](/home-assistant/blog/2022-12-20-year-of-voice/)的最初目标是"让用户用自己的语言控制 Home Assistant"。我们已经朝这个目标走了很远，并大大拓宽了语言支持。我们还提供了多种选项，让用户可以使用最能支持其语言的服务来自定义语音助手管道，无论是在本地运行还是在他们选择的云端运行。但如果您在家中说两种语言呢？
 
 一段时间以来，用户已经可以在 Home Assistant 中为不同语言创建 [Assist](/home-assistant/voice_control/) 语音助手管道，但与不同管道交互要么需要多个语音卫星设备（每种语言一个），要么需要某种自动化[触发器来切换语言](https://www.youtube.com/live/ZgoaoTpIhm8?t=3902)。
 
-由于我们支持的即使是最小巧的语音卫星硬件现在也能够运行[多个唤醒词](/home-assistant/blog/2024/06/26/voice-chapter-7/#3x-wake-words-and-2x-accuracy)，我们在 2025.10 中添加了对在每个 Assist 卫星上配置**最多两个唤醒词**和语音助手管道的支持！这使得支持双语家庭变得非常简单，只需为不同语言分配不同的唤醒词。例如，"Okay Nabu"可以运行英语语音助手管道，而"Hey Jarvis"用于法语。
+由于我们支持的即使是最小巧的语音卫星硬件现在也能够运行[多个唤醒词](/home-assistant/blog/2024-06-26-voice-chapter-7/#3x-wake-words-and-2x-accuracy)，我们在 2025.10 中添加了对在每个 Assist 卫星上配置**最多两个唤醒词**和语音助手管道的支持！这使得支持双语家庭变得非常简单，只需为不同语言分配不同的唤醒词。例如，"Okay Nabu"可以运行英语语音助手管道，而"Hey Jarvis"用于法语。
 
-多个唤醒词和管道还可以用于其他目的。想让本地和基于云的语音助手分开使用？很简单！将"Okay Nabu"这样的唤醒词分配给一个完全本地的管道，使用我们自己的 [Speech-to-Phrase](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/) 和 [Piper](https://github.com/home-assistant/addons/blob/master/piper/DOCS.md)。这个管道仅限于基本的语音命令，但不需要在 Home Assistant 服务器之外运行任何东西。与此同时，"Hey Jarvis"可以分配给另一个管道，使用 Home Assistant Link（前身为 Home Assistant Cloud）和 LLM 等外部服务来回答问题或执行复杂操作。
+多个唤醒词和管道还可以用于其他目的。想让本地和基于云的语音助手分开使用？很简单！将"Okay Nabu"这样的唤醒词分配给一个完全本地的管道，使用我们自己的 [Speech-to-Phrase](/home-assistant/blog/2025-02-13-voice-chapter-9-speech-to-phrase/) 和 [Piper](https://github.com/home-assistant/addons/blob/master/piper/DOCS.md)。这个管道仅限于基本的语音命令，但不需要在 Home Assistant 服务器之外运行任何东西。与此同时，"Hey Jarvis"可以分配给另一个管道，使用 Home Assistant Link（前身为 Home Assistant Cloud）和 LLM 等外部服务来回答问题或执行复杂操作。
 
 我们很乐意听到您计划如何在家中多个唤醒词和语音助手的反馈！
 
 ## 无需 AI 的语音
 
-整个世界都被 AI 的热潮所笼罩，并把它加到所有东西上——[我们对自己用 AI 做的酷事也并不低调。](/home-assistant/blog/2025/09/11/ai-in-home-assistant/)虽然用 AI/LLM 驱动语音助手使其更加灵活和强大，但这也有代价：付费使用 OpenAI 和 Google 等基于云的服务，或者用昂贵的硬件和能源通过 Ollama 等系统运行本地模型。我们在 AI 兴起之前就开始构建语音助手，因此它的设计并不需要 AI。我们继续为希望家中不使用 AI 的用户稳步推进，提供可靠的语音体验——保持 [AI 仅为可选而非必需](https://newsletter.openhomefoundation.org/ai-is-optional-privacy-isnt/)是我们遵循的准则。
+整个世界都被 AI 的热潮所笼罩，并把它加到所有东西上——[我们对自己用 AI 做的酷事也并不低调。](/home-assistant/blog/2025-09-11-ai-in-home-assistant/)虽然用 AI/LLM 驱动语音助手使其更加灵活和强大，但这也有代价：付费使用 OpenAI 和 Google 等基于云的服务，或者用昂贵的硬件和能源通过 Ollama 等系统运行本地模型。我们在 AI 兴起之前就开始构建语音助手，因此它的设计并不需要 AI。我们继续为希望家中不使用 AI 的用户稳步推进，提供可靠的语音体验——保持 [AI 仅为可选而非必需](https://newsletter.openhomefoundation.org/ai-is-optional-privacy-isnt/)是我们遵循的准则。
 
 我们内置的语音助手 [Assist](/home-assistant/voice_control/) 无需 AI 就能做很多很酷的事情！这包括[数十种语言的大量语音命令](/home-assistant/voice_control/builtin_sentences/)，可用于：
 
@@ -45,7 +45,7 @@ description: 我们的助手现在可以控制更多设备，还能同时使用�
 对于希望将所有语音处理保留在本地的用户，我们提供语音转文本和文本转语音的附加组件：
 
 * [Whisper](https://github.com/home-assistant/addons/blob/master/whisper/DOCS.md) 是一个强大的语音转文本系统，提供[不同大小、硬件要求各异的版本](https://github.com/openai/whisper#available-models-and-languages)
-* [Speech-to-Phrase](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/) 是我们的语音转文本系统，以灵活性换取速度
+* [Speech-to-Phrase](/home-assistant/blog/2025-02-13-voice-chapter-9-speech-to-phrase/) 是我们的语音转文本系统，以灵活性换取速度
 * [Piper](https://github.com/home-assistant/addons/blob/master/piper/DOCS.md) 是我们快速的神经文本转语音系统，具有[广泛的语言支持](https://rhasspy.github.io/piper-samples/)
 
 所有这些加在一起表明，即使 AI 可以做[一些非常惊人的事情](https://youtu.be/mLtFUG4YG1A)，不使用 AI 也能完成很多工作。我们还在继续缩小差距，本篇博文中重点介绍的功能包括多语言助手、改进的句子匹配，以及从自动化中提问的能力。
@@ -70,7 +70,7 @@ description: 我们的助手现在可以控制更多设备，还能同时使用�
     <img src="/home-assistant/images/blog/2025-10-voice-chapter-11/automation.webp" alt="Ask Question LLM in action" style="width:100%;max-width:unset;">
 </div>
 
-在自动化中，[提问](/home-assistant/blog/2025/07/02/release-20257/#let-assist-ask-the-questions)动作允许您在语音卫星上播报一条消息，将响应与可能的答案列表进行匹配，并根据用户的回答执行操作。答案可以是开放式的，例如音乐家或流派，但限制可能的答案可以让您使用完全本地的 [Speech-to-Phrase](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/) 在没有互联网连接的情况下识别语音。
+在自动化中，[提问](/home-assistant/blog/2025-07-02-release-20257/#let-assist-ask-the-questions)动作允许您在语音卫星上播报一条消息，将响应与可能的答案列表进行匹配，并根据用户的回答执行操作。答案可以是开放式的，例如音乐家或流派，但限制可能的答案可以让您使用完全本地的 [Speech-to-Phrase](/home-assistant/blog/2025-02-13-voice-chapter-9-speech-to-phrase/) 在没有互联网连接的情况下识别语音。
 
 ## 改进的句子匹配
 
@@ -80,7 +80,7 @@ Assist 的设计目标是在 Raspberry Pi 4 等硬件上为多种语言快速、
     <img src="/home-assistant/images/blog/2025-10-voice-chapter-11/sentence-matching.webp" alt="Conversation with sentence matching" style="width:100%;max-width:420px;">
 </div>
 
-从 [Home Assistant 2025.9](/home-assistant/blog/2025/09/03/release-20259/) 开始，我们加入了一个改进的"模糊匹配器"，它能更好地处理多余的词语或我们支持的语音命令的其他表达方式。
+从 [Home Assistant 2025.9](/home-assistant/blog/2025-09-03-release-20259/) 开始，我们加入了一个改进的"模糊匹配器"，它能更好地处理多余的词语或我们支持的语音命令的其他表达方式。
 
 <div class="contain">
     <img src="/home-assistant/images/blog/2025-10-voice-chapter-11/fuzzy-matching.webp" alt="Conversation with fuzzy matcher" style="width:100%;max-width:420px;">
@@ -92,7 +92,7 @@ Assist 的设计目标是在 Raspberry Pi 4 等硬件上为多种语言快速、
 
 在语音命令之后，Assist 会以简短的确认进行响应，例如"已打开灯"或"亮度已设置"。这让您知道它理解了您的命令并采取了相应的操作。但是，如果您与语音助手在同一个房间，这种确认就是多余的；您可以看到或听到相应的操作已经执行。
 
-从 [Home Assistant 2025.10](/home-assistant/blog/2025/10/01/release-202510/) 开始，Assist 将检测语音命令的操作是否全部发生在与卫星设备相同的区域内。如果是，将播放简短的确认"哔"声，而不是完整的语音响应。除了更简洁之外，这也提醒您语音命令只影响了当前区域。
+从 [Home Assistant 2025.10](/home-assistant/blog/2025-10-01-release-202510/) 开始，Assist 将检测语音命令的操作是否全部发生在与卫星设备相同的区域内。如果是，将播放简短的确认"哔"声，而不是完整的语音响应。除了更简洁之外，这也提醒您语音命令只影响了当前区域。
 
 非语音确认不会在带有 LLM 的语音助手管道中使用，因为用户可能在提示中给出了特定指令，例如"像海盗一样回答"，我们可不想剥夺您有趣的回应，我的船友们 🏴‍☠️。
 
@@ -102,7 +102,7 @@ Assist 的设计目标是在 Raspberry Pi 4 等硬件上为多种语言快速、
 
 解决这个问题需要对 TTS 架构进行彻底改造以支持**流式传输**。我们不再等待整个音频消息合成完毕后再播放，而是使 Home Assistant 内的 TTS 服务能够处理文本块（输入）和音频块（输出）。当文本块从 LLM 流式传入时，TTS 服务可以合成音频块并立即发送出去播放。
 
-为了展示流式传输的好处，我们让 LLM"[讲一个关于青蛙的长故事](/home-assistant/blog/2025/09/11/ai-in-home-assistant/#:~:text=Prompt%3A%20%E2%80%9CTell%20me%20a%20long%20story%20about%20a%20frog%E2%80%9D)"，并计时开始朗读（多段落）响应所需的时间。在没有流式传输的情况下，Home Assistant Link 和 Piper 都需要超过五秒才能响应！这足以让您怀疑语音助手是否听到了您的话 😄 启用流式传输后，两个 TTS 服务都只需大约半秒即可开始说话。延迟提升了 10 倍！
+为了展示流式传输的好处，我们让 LLM"[讲一个关于青蛙的长故事](/home-assistant/blog/2025-09-11-ai-in-home-assistant/#:~:text=Prompt%3A%20%E2%80%9CTell%20me%20a%20long%20story%20about%20a%20frog%E2%80%9D)"，并计时开始朗读（多段落）响应所需的时间。在没有流式传输的情况下，Home Assistant Link 和 Piper 都需要超过五秒才能响应！这足以让您怀疑语音助手是否听到了您的话 😄 启用流式传输后，两个 TTS 服务都只需大约半秒即可开始说话。延迟提升了 10 倍！
 
 ## 新的 Piper 语音
 

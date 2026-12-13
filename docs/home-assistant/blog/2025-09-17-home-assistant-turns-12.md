@@ -59,7 +59,7 @@ description: 今年我们将分享一些来自社区的故事，以及一些关�
 
 诚然，我们的社区不仅仅是开发者。但如果没有一个充满活力且活跃的开发者社区，我们也不会成为 GitHub 上[最大的开源项目](https://github.blog/news-insights/octoverse/octoverse-2024/)。这艘大船之所以能航行，很大程度上归功于他们的贡献，我们真心感谢他们的所有努力。
 
-这就是为什么当基金会开放新职位时，我们热衷于面试社区成员。我们聘用了像 [Joostlek](https://github.com/joostlek)（设计了新的[集成质量量表](https://developers.home-assistant.io/docs/core/integration-quality-scale/)并帮助将新集成引入 Core）、[Timo](https://github.com/TimoPtr)（我们的第一位 Android 开发者，专注于[打磨 Android 应用](/home-assistant/blog/2025/07/23/companion-app-for-android/)）和 [Maxim](https://github.com/maximmaxim345)（一位来自 Music Assistant 社区的优秀开发者，同时参与 Music Assistant 和 ESPHome 的开发，也是我们团队最新的成员之一）这样的社区成员。他们的贡献帮助塑造了这里的运作方式，但正是他们作为社区成员的贡献为他们加入基金会铺平了道路。这些只是基金会*众多*新员工中曾是活跃社区成员的少数几位。
+这就是为什么当基金会开放新职位时，我们热衷于面试社区成员。我们聘用了像 [Joostlek](https://github.com/joostlek)（设计了新的[集成质量量表](https://developers.home-assistant.io/docs/core/integration-quality-scale/)并帮助将新集成引入 Core）、[Timo](https://github.com/TimoPtr)（我们的第一位 Android 开发者，专注于[打磨 Android 应用](/home-assistant/blog/2025-07-23-companion-app-for-android/)）和 [Maxim](https://github.com/maximmaxim345)（一位来自 Music Assistant 社区的优秀开发者，同时参与 Music Assistant 和 ESPHome 的开发，也是我们团队最新的成员之一）这样的社区成员。他们的贡献帮助塑造了这里的运作方式，但正是他们作为社区成员的贡献为他们加入基金会铺平了道路。这些只是基金会*众多*新员工中曾是活跃社区成员的少数几位。
 
 （你最近有没有查看我们的[招聘页面](https://jobs.ashbyhq.com/openhomefoundation/)，看看有哪些职位开放？👀）
 

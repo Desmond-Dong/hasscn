@@ -169,7 +169,7 @@ template:
 
 ### Digispark USB Development Board
 
-这篇[博客文章](/home-assistant/blog/2017/10/23/simple-analog-sensor/)介绍了使用 Digispark USB Development Board 进行设置的方法。
+这篇[博客文章](/home-assistant/blog/2017-10-23-simple-analog-sensor/)介绍了使用 Digispark USB Development Board 进行设置的方法。
 
 ## 故障排查
 

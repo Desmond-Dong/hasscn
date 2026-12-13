@@ -28,7 +28,7 @@ description: 关于如何构建您的 Alexa/Amazon Echo 自定义命令以连接
 
 - Amazon 开发者账户。您可以[在此](https://developer.amazon.com)注册。
 - 如果您想使用 Alexa 自定义技能 API，需要一个 [AWS 账户](https://aws.amazon.com/free/)。您的 Alexa 自定义技能的一部分将托管在 [AWS Lambda](https://aws.amazon.com/lambda/pricing/) 上。不过，您无需担心费用，因为 AWS Lambda 每月免费提供多达 100 万次请求和 1GB 的出站数据传输。
-- Alexa 自定义技能 API 还要求您的 Home Assistant 实例能够通过互联网使用由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport)签署的证书，通过端口 443 上的 HTTPS 访问。这是为了能够进行账户关联。请阅读[我们的博客](/home-assistant/blog/2015/12/13/setup-encryption-using-lets-encrypt/)了解如何为 Home Assistant 设置加密。在运行 Home Assistant Operating System 时，使用 [Duck DNS](https://www.home-assistant.io/addons/duckdns/) 附加组件（add-on）是最简单的方法。
+- Alexa 自定义技能 API 还要求您的 Home Assistant 实例能够通过互联网使用由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport)签署的证书，通过端口 443 上的 HTTPS 访问。这是为了能够进行账户关联。请阅读[我们的博客](/home-assistant/blog/2015-12-13-setup-encryption-using-lets-encrypt/)了解如何为 Home Assistant 设置加密。在运行 Home Assistant Operating System 时，使用 [Duck DNS](https://www.home-assistant.io/addons/duckdns/) 附加组件（add-on）是最简单的方法。
 
 ### 创建您的 Amazon Alexa 自定义技能
 

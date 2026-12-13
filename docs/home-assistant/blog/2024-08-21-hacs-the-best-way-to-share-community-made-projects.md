@@ -72,7 +72,7 @@ HACS 是 *Home Assistant Community Store* 的缩写，尽管名字如此，它�
 
 **高级集成** - 一些 HACS 集成是其核心对应版本的更复杂、更高级的版本，而另一些集成则组合多个传感器以提供新的数据点。其中一些"集成"甚至为 Home Assistant 提供了高级的新功能和设置。它还支持快速开发，因为可以在 Home Assistant 的更新周期之外推送更新。
 
-**卡片和主题** - 社区开发者和设计师正在构建一些令人惊叹的卡片、UI 和主题——顺便说一句，如果你就是其中之一，[我们的前端团队需要你的帮助](/home-assistant/blog/2024/07/26/dashboard-chapter-2/#process-how-can-we-work-together)。HACS 让这些设计的安装和更新变得非常简单快捷。
+**卡片和主题** - 社区开发者和设计师正在构建一些令人惊叹的卡片、UI 和主题——顺便说一句，如果你就是其中之一，[我们的前端团队需要你的帮助](/home-assistant/blog/2024-07-26-dashboard-chapter-2/#process-how-can-we-work-together)。HACS 让这些设计的安装和更新变得非常简单快捷。
 
 **脚本和模板** - 这是分享脚本和模板最简单的方式，同时还能通过更新向用户推送新的改进。
 

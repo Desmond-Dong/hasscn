@@ -45,7 +45,7 @@ _最后更新：2018 年 2 月 22 日_
 
 #### 我记得 Home Assistant 团队不喜欢云端？
 
-您说得对，[我们确实不喜欢](/home-assistant/blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud)！Home Assistant Link 并不是运行本地 Home Assistant 实例的替代方案。所有控制和自动化（automation）仍然在本地运行。
+您说得对，[我们确实不喜欢](/home-assistant/blog/2016-01-19-perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud)！Home Assistant Link 并不是运行本地 Home Assistant 实例的替代方案。所有控制和自动化（automation）仍然在本地运行。
 
 相反，Home Assistant Link 是您本地实例的扩展。它允许与那些迫使我们通过公开可用的云端端点进行通信的公司（如 Amazon Alexa 和 Google Assistant）进行通信。
 

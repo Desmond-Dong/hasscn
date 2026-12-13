@@ -82,4 +82,4 @@ description: Home Assistant 0.12 带来了改进的组织工具，并使使用 P
 
 ### 向后不兼容的更改
  - Nest 配置已从 thermostat 移至 [Nest 组件][Nest]。
- - Z-Wave 设备的实体 ID 现在以确定性方式生成，导致从本版本开始所有 ID 都会改变。这是一次性更改。[（在 0.31 中再次更改）](/home-assistant/blog/2016/10/22/flash-briefing-updater-hacktoberfest/)
+ - Z-Wave 设备的实体 ID 现在以确定性方式生成，导致从本版本开始所有 ID 都会改变。这是一次性更改。[（在 0.31 中再次更改）](/home-assistant/blog/2016-10-22-flash-briefing-updater-hacktoberfest/)

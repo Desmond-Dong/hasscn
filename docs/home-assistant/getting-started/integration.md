@@ -78,7 +78,7 @@ You've added your first integration. You're now ready to use **Workday** in an a
   - To only show integrations that work without a cloud service, select **Connection: All** and select **Local**. To only show integrations that use a cloud service, select **Cloud**.
 - Browse the [list of integrations](/home-assistant/integrations/).
 
-<a href="/getting-started/automation/" class="link-card next-step">
+<a href="/home-assistant/getting-started/automation/" class="link-card next-step">
     <div class="material-card text">
         <p><iconify-icon inline icon=""></iconify-icon>&nbsp;&nbsp;Automate Home Assistant</p>
         <svg viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" /></svg>

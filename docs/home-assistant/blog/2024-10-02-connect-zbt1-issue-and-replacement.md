@@ -26,7 +26,7 @@ description: 经过大量测试，我们发现了故障，但我们正在建立�
 
 ## 背景
 
-大约一个月前，有客户联系我们，反映我们最新（[最近更名](/home-assistant/blog/2024/06/13/zbt1-annoucement/)）的 Home Assistant Connect ZBT-1 无法被检测到，并且外壳出现变形。随后又报告了几起类似问题，我们开始与受影响的少数用户进行沟通，让他们把设备寄给我们进行测试。
+大约一个月前，有客户联系我们，反映我们最新（[最近更名](/home-assistant/blog/2024-06-13-zbt1-annoucement/)）的 Home Assistant Connect ZBT-1 无法被检测到，并且外壳出现变形。随后又报告了几起类似问题，我们开始与受影响的少数用户进行沟通，让他们把设备寄给我们进行测试。
 
 <p class='img'><img src='/home-assistant/images/blog/2024-10-zbt1-issue/zbt1-issue.jpg' style='border: 0;box-shadow: none;' alt="ZBT-1 case deformation and faulty voltage regulator">红圈标出的是外壳上的变形，电路板上显示的是失效的芯片</p>
 

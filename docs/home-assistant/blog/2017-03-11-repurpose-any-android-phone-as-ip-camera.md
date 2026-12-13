@@ -77,7 +77,7 @@ twilio:
 
 ### 0.40.2 版本 - 3 月 22 日
 
-用于修复依赖问题的热修复版本。有关该问题的更多详细信息，请参阅[这篇博客文章](/home-assistant/blog/2017/03/22/broken-dependencies/)。
+用于修复依赖问题的热修复版本。有关该问题的更多详细信息，请参阅[这篇博客文章](/home-assistant/blog/2017-03-22-broken-dependencies/)。
 
 - 防止按需安装的依赖安装不同版本的核心依赖（[@balloob] - [#6738]）
 - 升级 PyChromecast 以消除一些无害的错误（[@balloob] - [#6702]）

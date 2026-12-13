@@ -19,7 +19,7 @@ description: Home Assistant Yellow 仍将是我们的旗舰产品，该产品线
 
 ## 背景
 
-在推出 Home Assistant Yellow 时，我们的设计就考虑了可扩展性。它内置 Zigbee/Thread 无线电模块、用于更强大存储的 M.2 插槽，以及用于增加更多连接性的 USB 接口（例如添加我们未来的 [Z-Wave 设备](/home-assistant/blog/2024/06/12/roadmap-2024h1/#next-priority-home-assistant-connect-hardware-for-z-wave)）。最重要的是，你可以通过更换 Raspberry Pi Compute Module 4（CM4）来改变设备的核心规格。这使用户能够增加 RAM、添加 eMMC 存储，甚至添加内置的 Wi-Fi/蓝牙。
+在推出 Home Assistant Yellow 时，我们的设计就考虑了可扩展性。它内置 Zigbee/Thread 无线电模块、用于更强大存储的 M.2 插槽，以及用于增加更多连接性的 USB 接口（例如添加我们未来的 [Z-Wave 设备](/home-assistant/blog/2024-06-12-roadmap-2024h1/#next-priority-home-assistant-connect-hardware-for-z-wave)）。最重要的是，你可以通过更换 Raspberry Pi Compute Module 4（CM4）来改变设备的核心规格。这使用户能够增加 RAM、添加 eMMC 存储，甚至添加内置的 Wi-Fi/蓝牙。
 
 所有这些可扩展性都很棒，但我们发现许多用户希望有更简单直接的方式来开始使用 Home Assistant。这就是我们创建 Home Assistant Yellow Standard 版本的原因，它包含一块已将 Home Assistant 预装到板上的 CM4——与我们的套件不同，无需任何组装。这意味着你只需插上网线和电源，就可以立即开始使用。
 

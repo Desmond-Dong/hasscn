@@ -77,7 +77,7 @@ Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——
 
 <p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/methods.png' alt="Installation methods and their functionality">绿色为保留，红色为弃用。</p>
 
-如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：[创建备份](/home-assistant/common-tasks/general/#backups)、下载它，然后在新系统初始化期间[恢复](/home-assistant/common-tasks/general/#restoring-a-backup)它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以[仅凭密码](/home-assistant/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup)恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（[这让网上的折腾爱好者颇为失望](https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/)）。我们的文档中有一份完整的指南列表，介绍[如何在不同硬件上安装 Home Assistant](/home-assistant/installation/)。
+如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：[创建备份](/home-assistant/common-tasks/general/#backups)、下载它，然后在新系统初始化期间[恢复](/home-assistant/common-tasks/general/#restoring-a-backup)它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以[仅凭密码](/home-assistant/blog/2025-04-02-release-20254/#onboarding-with-a-home-assistant-link-backup)恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（[这让网上的折腾爱好者颇为失望](https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/)）。我们的文档中有一份完整的指南列表，介绍[如何在不同硬件上安装 Home Assistant](/home-assistant/installation/)。
 
 在考虑迁移到其他安装方法之前，您始终可以选择保持现状。即使它不再受 Home Assistant 项目支持，也不意味着您不能像今天这样继续运行它。这个选择权在您手中。
 

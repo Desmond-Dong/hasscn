@@ -76,7 +76,7 @@ Home Assistant Cloud 的初衷是让更多人更轻松地使用 Home Assistant�
 
 <p class="img"><img src="/home-assistant/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image2.webp" alt="The new Nabu Casa account page"/>在我们全新的账户页面上，一切尽收眼底。</p>
 
-我们还在不断[改进这项服务](/home-assistant/blog/2026/09/02/release-20269/#home-assistant-link)，目前正在努力添加新功能。你可能已经注意到全新的、更易用的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener">账户页面</a>、[语音转文字 Labs 测试](/home-assistant/blog/2026/09/02/release-20269/#test-the-new-voice-processing)，或者 Home Assistant 中带有设置向导的[全新设置页面](/home-assistant/blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore)。你可能不会注意到的是，为了提升远程访问的响应速度而进行的大规模后端更新（我们已迁移到全新的裸机架构，它总是尽力让你连接到最近的服务器，而且*非常快* 🏎️）。最重要的是，这些更新让我们能够添加新的安全功能、账户管理工具等等。
+我们还在不断[改进这项服务](/home-assistant/blog/2026-09-02-release-20269/#home-assistant-link)，目前正在努力添加新功能。你可能已经注意到全新的、更易用的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener">账户页面</a>、[语音转文字 Labs 测试](/home-assistant/blog/2026-09-02-release-20269/#test-the-new-voice-processing)，或者 Home Assistant 中带有设置向导的[全新设置页面](/home-assistant/blog/2026-08-05-release-20268/#home-assistant-link-now-easier-to-explore)。你可能不会注意到的是，为了提升远程访问的响应速度而进行的大规模后端更新（我们已迁移到全新的裸机架构，它总是尽力让你连接到最近的服务器，而且*非常快* 🏎️）。最重要的是，这些更新让我们能够添加新的安全功能、账户管理工具等等。
 
 ## 名字里有什么？
 

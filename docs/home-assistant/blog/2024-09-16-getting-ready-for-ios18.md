@@ -25,7 +25,7 @@ Bruno 又来啦，为你带来你最喜爱的 iOS 应用的一系列新消息 �
 
 借助这些选项，你可以更快地使用 Home Assistant 的功能，从向 Assist 提问到运行完整的脚本流程。
 
-这些控制项也可用于 iPhone 15 Pro 和 16 系列上的操作按钮。在[上一版发布博客](/home-assistant/blog/2024/05/22/companion-app-for-ios-20245-assist/)中，我们曾提到这是访问 Assist 的绝佳方式，与你通过电源按钮触发 Siri 的方式非常相似。而这次发布不再使用快捷指令，大大加快了这一过程。来看看两者的区别吧。
+这些控制项也可用于 iPhone 15 Pro 和 16 系列上的操作按钮。在[上一版发布博客](/home-assistant/blog/2024-05-22-companion-app-for-ios-20245-assist/)中，我们曾提到这是访问 Assist 的绝佳方式，与你通过电源按钮触发 Siri 的方式非常相似。而这次发布不再使用快捷指令，大大加快了这一过程。来看看两者的区别吧。
 
 <p class='img'><lite-youtube videoid="v7NXQJMUK2c" videotitle="Comparing Assist launch from Shortcuts and iOS 18 Control"></lite-youtube>在 iOS 18 控制项（右）与通过快捷指令（左）打开 Assist 的对比</p>
 

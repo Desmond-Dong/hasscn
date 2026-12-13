@@ -5,7 +5,7 @@ description: Home Assistant 行为准则已更新，从现在到未来持续守�
 
 # Home Assistant Code of Conduct 2.0
 
-2017年1月21日，Home Assistant [宣布](/home-assistant/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
+2017年1月21日，Home Assistant [宣布](/home-assistant/blog/2017-01-21-home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
 
 ## 为什么需要行为准则？
 
