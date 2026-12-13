@@ -1,6 +1,7 @@
 ---
 title: 社区亮点：第二期
 description: DIY 智能蜡烛、房车自动化、自动生成的 Lovelace 主题以及用 Grafana 进行可视化 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点：第二期

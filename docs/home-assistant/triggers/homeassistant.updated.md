@@ -6,6 +6,7 @@ description: 在 Home Assistant 以与之前不同的版本启动后触发一次
 related_triggers:
   - homeassistant
   - homeassistant.restart_required
+search: false
 ---
 
 # Home Assistant 已更新

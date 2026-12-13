@@ -3,6 +3,7 @@ title: 重新加载网络存储挂载
 action: hassio.mount_reload
 domain: hassio
 description: 重新加载网络存储挂载。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 重新加载网络存储挂载

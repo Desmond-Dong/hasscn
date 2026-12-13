@@ -5,6 +5,7 @@ domain: squeezebox
 description: 在 Lyrion Music Server 上调用自定义的 Squeezebox JSON-RPC API 命令。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - squeezebox.call_query
+search: false
 ---
 
 # 调用方法

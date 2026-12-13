@@ -14,6 +14,7 @@ ha_platforms:
   - lock
   - sensor
 description: 集成 igloohome 智能门禁设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # igloohome

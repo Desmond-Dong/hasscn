@@ -6,6 +6,7 @@ description: 将 Elk-M1 面板时钟设置为与 Home Assistant 一致。 本页
 related_actions:
   - elkm1.speak_phrase
   - elkm1.speak_word
+search: false
 ---
 
 # 设置时间

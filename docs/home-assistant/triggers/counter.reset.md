@@ -8,6 +8,7 @@ related_triggers:
   - counter.decremented
   - counter.maximum_reached
   - counter.minimum_reached
+search: false
 ---
 
 # 计数器重置

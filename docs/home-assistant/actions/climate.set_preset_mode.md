@@ -7,6 +7,7 @@ related_actions:
   - climate.set_hvac_mode
   - climate.set_temperature
   - climate.set_fan_mode
+search: false
 ---
 
 # 设置温控器预设模式

@@ -1,6 +1,7 @@
 ---
 title: ESP8266 与 MicroPython - 第 2 部分
 description: 在基于 ESP8266 的设备上使用 MicroPython 和 MQTT，并配合 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 <img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />

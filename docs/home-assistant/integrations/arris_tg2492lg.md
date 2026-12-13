@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 有关如何将 Arris TG2492LG 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此 集成 允许您通过查看连接到 Arris TG2492LG 路由器的设备来检测是否有人在家。

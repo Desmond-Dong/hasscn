@@ -5,6 +5,7 @@ domain: logger
 description: 为没有显式级别的记录器设置默认日志级别。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - logger.set_level
+search: false
 ---
 
 # 设置记录器默认级别

@@ -6,6 +6,7 @@ description: 打开或关闭媒体播放器。 本页属于 Home Assistant 中�
 related_actions:
   - media_player.turn_on
   - media_player.turn_off
+search: false
 ---
 
 # 切换媒体播放器

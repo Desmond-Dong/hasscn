@@ -12,6 +12,7 @@ related_functions:
   - state_attr
   - device_attr
   - map
+search: false
 ---
 
 # 获取对象属性：attr

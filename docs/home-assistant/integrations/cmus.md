@@ -9,6 +9,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - media_player
 description: 将 cmus 音乐播放器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **cmus** 集成 集成允许您从 Home Assistant 控制远程或本地机器上的 [cmus](https://cmus.github.io/) 音乐播放器。

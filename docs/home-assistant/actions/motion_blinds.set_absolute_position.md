@@ -3,6 +3,7 @@ title: 设置绝对位置
 action: motion_blinds.set_absolute_position
 domain: motion_blinds
 description: 将 Motionblinds 窗帘移动到精确位置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置绝对位置

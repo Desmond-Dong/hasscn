@@ -3,6 +3,7 @@ title: 发送
 action: rfxtrx.send
 domain: rfxtrx
 description: 通过 RFXtrx 设备以无线电方式发送原始事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送

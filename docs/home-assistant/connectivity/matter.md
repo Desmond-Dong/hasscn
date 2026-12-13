@@ -8,6 +8,7 @@ related:
   - title: Matter 集成
   - docs: /connectivity/thread/
   - title: 关于 Thread
+search: false
 ---
 
 # Matter

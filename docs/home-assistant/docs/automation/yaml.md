@@ -1,6 +1,7 @@
 ---
 title: YAML 格式的自动化
 description: 面向高级用户的参考文档，介绍如何直接用 YAML 编写自动化，包括完整结构、附加选项，以及如何从 configuration.yaml 管理自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 自动化通常通过 Home Assistant 的用户界面创建，但以 YAML 格式存储。如果你想编辑某个自动化的 YAML，请选择该自动化，点击右上角的菜单按钮，然后选择 **Edit in YAML**（以 YAML 编辑）。

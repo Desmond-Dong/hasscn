@@ -8,6 +8,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @arturpragacz
 description: 关于如何设置脚本以响应意图（intent）的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Intent Script** 集成允许用户配置针对意图的动作和响应。意图可以由任何支持该功能的集成触发。例如 [Alexa](/home-assistant/integrations/alexa/)（Amazon Echo）和 [Dialogflow](/home-assistant/integrations/dialogflow/)（Google Assistant）。在内部，它们也可以由[自定义句子](/home-assistant/voice_control/custom_sentences_yaml/)触发。

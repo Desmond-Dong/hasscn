@@ -9,6 +9,7 @@ related_actions:
   - adguard.remove_url
   - adguard.enable_url
   - adguard.disable_url
+search: false
 ---
 
 # 暂停保护

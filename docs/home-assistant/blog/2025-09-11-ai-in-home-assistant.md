@@ -1,6 +1,7 @@
 ---
 title: 打造 AI 驱动的本地智能家居
 description: 过去一年，我们在让 AI 成为家中的强大工具方面取得了重大进展 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 打造 AI 驱动的本地智能家居

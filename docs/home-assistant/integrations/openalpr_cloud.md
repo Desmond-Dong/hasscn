@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - image_processing
 description: 如何将 OpenALPR 云端的车牌识别集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Home Assistant 的 [OpenALPR](https://www.openalpr.com/) 集成 允许您处理摄像头拍摄的车牌。这使您可以根据车牌打开车库门或触发任何其他[自动化](/home-assistant/docs/automation/)。

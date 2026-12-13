@@ -6,6 +6,7 @@ description: 按定义的时间间隔周期性触发。 本页属于 Home Assist
 related_triggers:
   - time
   - homeassistant
+search: false
 ---
 
 # 时间模式

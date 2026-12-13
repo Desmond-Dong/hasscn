@@ -6,6 +6,7 @@ description: 为指定的房屋代码发送 X10 全部关灯命令。 本页属�
 related_actions:
   - insteon.x10_all_lights_on
   - insteon.x10_all_units_off
+search: false
 ---
 
 # X10 全部关灯

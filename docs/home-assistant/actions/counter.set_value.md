@@ -7,6 +7,7 @@ related_actions:
   - counter.increment
   - counter.decrement
   - counter.reset
+search: false
 ---
 
 # 设置计数器数值

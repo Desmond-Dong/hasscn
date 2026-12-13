@@ -17,6 +17,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 在 Home Assistant 中跟踪太阳的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **太阳（Sun）**集成 会根据您配置的家庭位置计算与太阳相关的时间，例如日出、日落、黎明和黄昏。这意味着所有基于时间的计算和触发器都将针对您在[基本配置](/home-assistant/docs/configuration/basic/)中定义的特定位置而准确无误。

@@ -14,6 +14,7 @@ related_functions:
   - remap
   - min
   - max
+search: false
 ---
 
 # 将数值限制（钳制）在范围内：clamp

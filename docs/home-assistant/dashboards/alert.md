@@ -10,6 +10,7 @@ related:
   - title: 警报徽章
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 警报卡片

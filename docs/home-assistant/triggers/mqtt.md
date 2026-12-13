@@ -6,6 +6,7 @@ description: 当在某个 MQTT 主题上收到消息时触发。 本页属于 Ho
 related_triggers:
   - event
   - state
+search: false
 ---
 
 # 收到 MQTT 消息

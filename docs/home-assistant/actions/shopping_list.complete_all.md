@@ -7,6 +7,7 @@ related_actions:
   - shopping_list.incomplete_all
   - shopping_list.complete_item
   - shopping_list.clear_completed_items
+search: false
 ---
 
 # 将购物清单中的所有项目标记为已完成

@@ -6,6 +6,7 @@ description: 在设定的时间内开启或关闭 Hive 热水箱的增压功能�
 related_actions:
   - hive.boost_heating_on
   - hive.boost_heating_off
+search: false
 ---
 
 # 提升热水

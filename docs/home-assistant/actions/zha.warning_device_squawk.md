@@ -5,6 +5,7 @@ domain: zha
 description: 在 Zigbee 警报设备上发出一声短促的声音和闪光脉冲。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - zha.warning_device_warn
+search: false
 ---
 
 # 警报设备鸣叫

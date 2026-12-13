@@ -4,6 +4,7 @@ action: habitica.leave_quest
 domain: habitica
 response: optional
 description: 让您的 Habitica 角色退出正在参与的任务。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 退出任务

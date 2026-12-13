@@ -1,6 +1,7 @@
 ---
 title: 使用 Jupyter Notebooks 探索 IoT 数据
 description: 关于如何使用 Jupyter Notebooks、Pandas 和 Matplotlib 开始探索数据的入门教程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用 Jupyter Notebooks 探索 IoT 数据

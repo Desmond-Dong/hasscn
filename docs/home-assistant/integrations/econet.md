@@ -18,6 +18,7 @@ ha_platforms:
   - switch
   - water_heater
 description: 将 Rheem EcoNet 热水器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **EcoNet** 集成 集成会获取由 [支持 EcoNet 的 Rheem 热水器或恒温器](https://www.rheem.com/econet) 提供的信息。

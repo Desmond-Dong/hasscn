@@ -6,6 +6,7 @@ description: 让 Renson 新风设备在选定档位上运行一段设定的时�
 related_actions:
   - renson.set_breeze
   - renson.set_pollution_settings
+search: false
 ---
 
 # 设置定时器

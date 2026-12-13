@@ -1,6 +1,7 @@
 ---
 title: 匿名开放，人人可用：Home Assistant 调查数据集
 description: 我们调查了 8,616 位 Home Assistant 用户的智能家居情况——查看匿名化的结果、我们的发现，以及你如何亲自探索这些数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 匿名开放，人人可用：Home Assistant 调查数据集

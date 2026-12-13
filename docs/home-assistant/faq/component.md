@@ -1,6 +1,7 @@
 ---
 title: 我的集成没有显示
 description: 如果你设置的集成没有出现在 Home Assistant 中，原因几乎总是在日志里。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 我的集成没有显示

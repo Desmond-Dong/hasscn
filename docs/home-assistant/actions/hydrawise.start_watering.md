@@ -6,6 +6,7 @@ description: 在选定的灌溉区域启动一个浇水周期。 本页属于 Ho
 related_actions:
   - hydrawise.suspend
   - hydrawise.resume
+search: false
 ---
 
 # 开始浇水

@@ -6,6 +6,7 @@ description: 设置 Snapcast 扬声器的延迟。 本页属于 Home Assistant �
 related_actions:
   - snapcast.snapshot
   - snapcast.restore
+search: false
 ---
 
 # 设置延迟

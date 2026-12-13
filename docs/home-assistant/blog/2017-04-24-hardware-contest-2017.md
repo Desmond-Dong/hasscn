@@ -1,6 +1,7 @@
 ---
 title: 2017 年硬件竞赛
 description: 2017 年硬件竞赛的投票期已开始 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 2017 年硬件竞赛

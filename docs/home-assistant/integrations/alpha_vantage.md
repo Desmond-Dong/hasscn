@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中设置 Alpha Vantage 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Alpha Vantage** 集成 使用 [Alpha Vantage](https://www.alphavantage.co) 来监控股票市场。此平台还提供汇率相关的详细信息。

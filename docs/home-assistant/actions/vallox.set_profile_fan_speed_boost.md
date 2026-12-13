@@ -7,6 +7,7 @@ related_actions:
   - vallox.set_profile_fan_speed_home
   - vallox.set_profile_fan_speed_away
   - vallox.set_profile
+search: false
 ---
 
 # 设置 Boost 档位风扇转速

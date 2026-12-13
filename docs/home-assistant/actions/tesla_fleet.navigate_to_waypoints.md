@@ -6,6 +6,7 @@ description: 使用 Google Place ID 向您的 Tesla 车辆发送有序行程。 
 related_actions:
   - tesla_fleet.navigate_to_destination
   - tesla_fleet.navigate_to_coordinates
+search: false
 ---
 
 # 导航至途经点

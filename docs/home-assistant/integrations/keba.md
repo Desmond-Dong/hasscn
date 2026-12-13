@@ -17,6 +17,7 @@ ha_platforms:
   - notify
   - sensor
 description: 将 Keba 充电桩与 Home Assistant 配合使用的设置说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Keba 充电桩**集成集成通过 UDP Smart Home Interface（[手册](https://www.ifix-solar.shop/wp-content/uploads/shop/Dokumente/KEBA/KeContact_P20_P30_UDP_ProgrGuide_en.pdf)）将您的 Keba P30/P20 充电桩/BMW Wallbox 集成到您的 Home Assistant 实例中。Keba P40 充电桩暂不支持，因为它们使用不同的协议。获取充电桩数据的间隔设置为 5 秒，与官方移动应用相同。要使用该集成，请根据[安装手册](https://www.keba.com/file/downloads/e-mobility/KeContact_KCP20_30_ih_en.pdf)调整充电桩内的 DIP 开关以启用 UDP Smart Home Interface。

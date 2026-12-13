@@ -13,6 +13,7 @@ related_functions:
   - float
   - bool
   - typeof
+search: false
 ---
 
 # 转换为字符串：string

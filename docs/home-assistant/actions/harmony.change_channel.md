@@ -5,6 +5,7 @@ domain: harmony
 description: 向 Harmony Hub 发送切换频道命令。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - harmony.sync
+search: false
 ---
 
 # 切换频道

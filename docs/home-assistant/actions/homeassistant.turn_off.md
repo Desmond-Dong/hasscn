@@ -6,6 +6,7 @@ description: 在单个动作中关闭任意域下的一个或多个实体。 本
 related_actions:
   - homeassistant.turn_on
   - homeassistant.toggle
+search: false
 ---
 
 # 通用关闭

@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - diagnostics
 description: 将事件记录到 Splunk。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Splunk](https://www.splunk.com/) 是一个用于搜索、监控和分析机器生成数据的数据平台。**Splunk** 集成 集成使用 [HTTP 事件收集器（HEC）](https://docs.splunk.com/Documentation/Splunk/latest/Data/UsetheHTTPEventCollector)功能，将所有 Home Assistant 状态变化发送到 Splunk 实例。

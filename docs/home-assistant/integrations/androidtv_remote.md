@@ -16,6 +16,7 @@ ha_platforms:
   - media_player
   - remote
 description: 有关如何将 Android TV Remote 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Android TV Remote** 集成 允许你控制 Android TV 并启动应用。为此，Android TV 设备需要安装 [Android TV Remote Service](https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service)，该服务已预装在大多数设备上（Fire TV 设备是明显的例外）。

@@ -7,6 +7,7 @@ related_actions:
   - script.turn_off
   - script.toggle
   - script.reload
+search: false
 ---
 
 # 打开脚本

@@ -7,6 +7,7 @@ related_triggers:
   - sun.golden_hour_ended
   - sun.blue_hour_started
   - sun.sunset
+search: false
 ---
 
 # 黄金时刻开始

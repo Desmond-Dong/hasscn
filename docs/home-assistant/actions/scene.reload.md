@@ -6,6 +6,7 @@ description: 从 YAML 配置中重新加载场景。 本页属于 Home Assistant
 related_actions:
   - scene.turn_on
   - scene.create
+search: false
 ---
 
 # 重新加载场景

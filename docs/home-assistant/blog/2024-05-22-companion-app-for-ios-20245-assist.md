@@ -1,6 +1,7 @@
 ---
 title: iOS 伴侣应用 2024.5：让 Assist 来帮你 🍎
 description: 迄今为止 Assist 在 iOS 和伴侣应用方面的进展。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iOS 伴侣应用 2024.5：让 Assist 来帮你 🍎

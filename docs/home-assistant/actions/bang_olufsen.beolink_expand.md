@@ -7,6 +7,7 @@ related_actions:
   - bang_olufsen.beolink_unexpand
   - bang_olufsen.beolink_join
   - bang_olufsen.beolink_leave
+search: false
 ---
 
 # Beolink 扩展

@@ -7,6 +7,7 @@ related_actions:
   - scene.turn_on
   - scene.delete
   - scene.apply
+search: false
 ---
 
 # 创建场景

@@ -6,6 +6,7 @@ description: 无需先定义场景即可激活一组实体状态。 本页属于
 related_actions:
   - scene.turn_on
   - scene.create
+search: false
 ---
 
 # 应用场景

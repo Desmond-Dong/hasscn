@@ -1,6 +1,7 @@
 ---
 title: State of the Open Home 2026：欢迎亲临荷兰乌得勒支，与我们现场相聚！
 description: 诚邀您于 4 月 8 日莅临荷兰乌得勒支，参加 State of the Open Home 2026。这是庆祝、交流并探索未来动向的绝佳机会——访问我们的网站了解更多！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # State of the Open Home 2026：欢迎亲临荷兰乌得勒支，与我们现场相聚！

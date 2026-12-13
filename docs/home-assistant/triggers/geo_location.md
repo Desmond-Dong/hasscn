@@ -6,6 +6,7 @@ description: 当地理位置事件（如天气警报或地震）进入或离开�
 related_triggers:
   - zone.entered
   - zone.left
+search: false
 ---
 
 # 地理位置

@@ -13,6 +13,7 @@ related_functions:
   - selectattr
   - expand
   - sort
+search: false
 ---
 
 # 转换列表项：map

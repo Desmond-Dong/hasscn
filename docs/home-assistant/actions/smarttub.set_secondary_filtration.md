@@ -3,6 +3,7 @@ title: 更新二次过滤设置
 action: smarttub.set_secondary_filtration
 domain: smarttub
 description: 更新按摩浴缸的二次过滤模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新二次过滤设置

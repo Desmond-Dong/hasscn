@@ -10,6 +10,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 场景（Scene）可以一步将一组实体设置为保存的状态。了解场景集成提供了什么功能、如何在 YAML 中定义场景，以及如何在自动化中使用场景。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **场景**（Scenes）集成 让您可以在 Home Assistant 中使用场景。场景存储您希望一组实体具有的状态，并在激活时一步将它们重新设置。例如，“电影之夜”场景可以调暗电视背光、关闭吸顶灯，并将电视切换到正确的输入源。

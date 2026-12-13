@@ -6,6 +6,7 @@ description: 向您的 Android TV 或 Fire TV 发送通知，支持图片、图�
 since: 2026.7
 related_actions:
   - notify.send_message
+search: false
 ---
 
 # 发送通知消息

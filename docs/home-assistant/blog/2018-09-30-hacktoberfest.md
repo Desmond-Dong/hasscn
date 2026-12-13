@@ -1,6 +1,7 @@
 ---
 title: Participating in Hacktoberfest
 description: Home Assistant 将参与 Hacktoberfest，帮助人们入门开源。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Participating in Hacktoberfest

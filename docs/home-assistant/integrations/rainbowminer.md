@@ -15,6 +15,7 @@ ha_quality_scale: bronze
 ha_category:
   - Monitoring
 description: 从 Home Assistant 监控 RainbowMiner 加密货币挖矿软件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # RainbowMiner

@@ -6,6 +6,7 @@ description: 恢复所有已暂停的浇水活动。 本页属于 Home Assistant
 related_actions:
   - rainmachine.pause_watering
   - rainmachine.stop_all
+search: false
 ---
 
 # 恢复所有浇水

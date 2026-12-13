@@ -3,6 +3,7 @@ title: 速度测试
 action: iperf3.speedtest
 domain: iperf3
 description: 按需运行 iperf3 速度测试。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 速度测试

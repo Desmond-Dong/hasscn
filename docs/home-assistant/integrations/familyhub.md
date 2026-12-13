@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - camera
 description: 在 Home Assistant 中集成 Samsung Family Hub 冰箱摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Samsung Family Hub** 集成 集成允许您在 Home Assistant 中获取 [Samsung Family Hub 冰箱](https://www.samsung.com/us/explore/family-hub-refrigerator/connected-hub/)内部的图像。

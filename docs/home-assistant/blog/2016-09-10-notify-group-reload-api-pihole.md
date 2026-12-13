@@ -1,6 +1,7 @@
 ---
 title: 0.28：重载自动化与分组、API 文档、汽车追踪、Pi-Hole 统计
 description: 无需重启 Home Assistant 即可重载自动化和分组、Automatic 汽车追踪、Pi-Hole 和电池详情，以及针对 climate 和 cover 的错误修复 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.28：重载自动化与分组、API 文档、汽车追踪、Pi-Hole 统计

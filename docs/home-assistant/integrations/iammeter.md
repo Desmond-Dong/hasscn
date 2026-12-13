@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 IAMMETER 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [IAMMETER](https://www.iammeter.com/) 同时提供双向单相电能表（[WEM3080](https://www.iammeter.com/products/single-phase-meter)）和双向三相电能监测仪（[WEM3080T](https://www.iammeter.com/products/three-phase-meter)）。两者都可以集成到 Home Assistant 中。

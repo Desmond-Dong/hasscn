@@ -7,6 +7,7 @@ related_conditions:
   - assist_satellite.is_listening
   - assist_satellite.is_processing
   - assist_satellite.is_responding
+search: false
 ---
 
 # 卫星空闲

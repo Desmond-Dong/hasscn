@@ -1,6 +1,7 @@
 ---
 title: 现已支持 IP 摄像头、Arduino、Kodi 和 Efergy 能源监测器
 description: 新增对 IP 摄像头、Arduino、Kodi 和 Efergy 监测器的支持 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 又一个月过去了，Home Assistant 中新增了一些很棒的新功能。本月的版本由 [balloob](https://github.com/balloob)、[ettisan](https://github.com/ettisan)、[fabaff](https://github.com/fabaff)、[gyran](https://github.com/gyran)、[jamespcole](https://github.com/jamespcole)、[michaelarnauts](https://github.com/michaelarnauts)、[miniconfig](https://github.com/miniconfig) 和 [rmkraus](https://github.com/rmkraus) 共同实现。

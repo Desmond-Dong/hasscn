@@ -20,6 +20,7 @@ ha_platforms:
   - number
   - sensor
 description: 如何将 iZone 气候控制设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # iZone

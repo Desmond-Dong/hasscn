@@ -5,6 +5,7 @@ domain: wemo
 description: 将 WeMo 加湿器的滤芯寿命重置为 100%。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - wemo.set_humidity
+search: false
 ---
 
 # 重置滤芯寿命

@@ -12,6 +12,7 @@ ha_quality_scale: internal
 ha_platforms:
   - media_player
 description: 在 Home Assistant 中创建通用媒体播放器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 通用媒体播放器可以将 Home Assistant 中多个现有实体（entity）组合成单个媒体播放器 实体。它用于创建一个可以控制整个媒体中心的单一媒体播放器 实体。

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 能在没有互联网连接的情况下工作吗？
 description: 可以。Home Assistant 运行在你自己的硬件上，即使没有互联网连接也能继续工作。使用本地协议的设备会继续响应，你的自动化也会继续运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 能在没有互联网连接的情况下工作吗？

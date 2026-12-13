@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - urlencode
   - escape
+search: false
 ---
 
 # 将 URL 转换为 HTML 链接：urlize

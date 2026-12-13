@@ -10,6 +10,7 @@ ha_config_flow: true
 ha_codeowners:
   - @emontnemery
 description: 通过蓝牙将您的 Wi-Fi 信息发送到支持 Improv 的 Wi-Fi 设备（例如运行 ESPHome 的 ESP32 设备），使其加入您的 Wi-Fi 网络。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Improv via BLE

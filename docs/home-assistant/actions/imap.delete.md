@@ -7,6 +7,7 @@ related_actions:
   - imap.move
   - imap.seen
   - imap.fetch
+search: false
 ---
 
 # 删除邮件

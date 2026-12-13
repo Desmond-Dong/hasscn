@@ -6,6 +6,7 @@ response: required
 description: 从 Tuya 宠物喂食器中检索喂食计划。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - tuya.set_feeder_meal_plan
+search: false
 ---
 
 # 获取喂食器喂食计划数据

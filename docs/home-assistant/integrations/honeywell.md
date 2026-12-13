@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何在 Home Assistant 中集成 Honeywell 温控器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Honeywell Total Connect Comfort** 集成 集成将 Home Assistant 与_美国地区的_ [Honeywell Total Connect Comfort (TCC)](https://mytotalconnectcomfort.com/portal/) 气候系统相连接。

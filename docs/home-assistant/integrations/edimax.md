@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - switch
 description: 将 Edimax 开关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 这个 **Edimax** 集成 允许您控制 [Edimax](https://www.edimax.com/edimax/merchandise/merchandise_list/data/edimax/global/home_automation_smart_plug/) 开关的状态。

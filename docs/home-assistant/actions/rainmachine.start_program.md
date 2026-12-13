@@ -6,6 +6,7 @@ description: 启动一个 RainMachine 程序。 本页属于 Home Assistant 中�
 related_actions:
   - rainmachine.stop_program
   - rainmachine.start_zone
+search: false
 ---
 
 # 启动程序

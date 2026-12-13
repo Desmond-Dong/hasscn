@@ -1,6 +1,7 @@
 ---
 title: 0.12：Insteon、LIFX、Twitter 和 Zigbee
 description: Home Assistant 0.12 带来了改进的组织工具，并使使用 Python 编写自动化更加容易。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.12：Insteon、LIFX、Twitter 和 Zigbee

@@ -5,6 +5,7 @@ domain: envisalink
 description: 向 Envisalink 报警面板发送自定义键盘输入。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - envisalink.invoke_custom_function
+search: false
 ---
 
 # 报警键盘输入

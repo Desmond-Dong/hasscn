@@ -6,6 +6,7 @@ description: 当一个或多个媒体播放器的音量发生变化时触发。 
 related_triggers:
   - media_player.volume_crossed_threshold
   - media_player.started_playing
+search: false
 ---
 
 # 媒体播放器音量变化

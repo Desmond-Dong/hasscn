@@ -7,6 +7,7 @@ description: 向 System Bridge 服务器发送电源命令。 本页属于 Home 
 related_actions:
   - system_bridge.send_keypress
   - system_bridge.send_text
+search: false
 ---
 
 # 电源命令

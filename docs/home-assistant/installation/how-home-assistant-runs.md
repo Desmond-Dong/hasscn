@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 的运行方式
 description: Home Assistant 全天候运行在您家中的独立系统上。了解原因、相关要求、可用的系统，以及如何在这些系统上安装 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 的运行方式

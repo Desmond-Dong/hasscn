@@ -1,6 +1,7 @@
 ---
 title: zunzunbee 加入 Works with Home Assistant
 description: 认识 zunzunbee Slate Switch：一款电池供电的 Zigbee 场景控制器，只需轻轻扣在现有的墙壁开关上，即可实现触感十足的本地控制。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # zunzunbee 加入 Works with Home Assistant

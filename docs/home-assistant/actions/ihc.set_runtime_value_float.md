@@ -7,6 +7,7 @@ related_actions:
   - ihc.set_runtime_value_bool
   - ihc.set_runtime_value_int
   - ihc.pulse
+search: false
 ---
 
 # 设置浮点运行值

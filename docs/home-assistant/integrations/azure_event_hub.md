@@ -13,6 +13,7 @@ ha_config_flow: true
 ha_codeowners:
   - @eavanvalkenburg
 description: Azure Event Hub 集成的设置 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Azure Event Hub** 集成 允许您接入 Home Assistant 事件总线，并将事件发送到 [Azure Event Hub](https://azure.microsoft.com/products/event-hubs/) 或 [Azure IoT Hub](https://learn.microsoft.com/azure/iot-hub/iot-hub-devguide-messages-read-builtin)。

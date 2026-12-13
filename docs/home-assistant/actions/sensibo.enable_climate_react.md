@@ -6,6 +6,7 @@ description: 在 Sensibo 空调设备上启用并配置 Climate React。 本页�
 related_actions:
   - sensibo.get_device_capabilities
   - sensibo.full_state
+search: false
 ---
 
 # 启用 Climate React

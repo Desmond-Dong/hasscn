@@ -7,6 +7,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 description: 使用 FreeDNS 保持您的 DNS 记录保持最新。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 通过 **FreeDNS** 集成，您可以让您的 [FreeDNS](https://freedns.afraid.org) 记录保持最新。

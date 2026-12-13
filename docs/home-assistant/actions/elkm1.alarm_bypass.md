@@ -6,6 +6,7 @@ description: 旁路 Elk-M1 区域的所有地理区域。 本页属于 Home Assi
 related_actions:
   - elkm1.alarm_clear_bypass
   - elkm1.sensor_zone_bypass
+search: false
 ---
 
 # 警报旁路

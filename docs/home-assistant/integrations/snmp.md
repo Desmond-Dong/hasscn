@@ -12,6 +12,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 SNMP 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 许多路由器、Wi-Fi 接入点、打印机以及其他联网设备都支持[简单网络管理协议（SNMP）](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol)。这是一种用于监控/管理联网设备的标准化方法。SNMP 使用树状层次结构，其中每个节点都是一个对象。许多对象包含持续更新的指标列表，例如网络接口吞吐量、磁盘活动、网络中的活动设备、碳粉余量等。

@@ -5,6 +5,7 @@ domain: netatmo
 description: 手动从 Netatmo 后端取消注册 Netatmo webhook。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - netatmo.register_webhook
+search: false
 ---
 
 # 取消注册 webhook

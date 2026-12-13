@@ -6,6 +6,7 @@ description: 设置输入选择器的选项。 本页属于 Home Assistant 中�
 related_actions:
   - input_select.select_option
   - input_select.reload
+search: false
 ---
 
 # 设置输入选择器选项

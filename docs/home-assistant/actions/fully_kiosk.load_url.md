@@ -6,6 +6,7 @@ description: 在 Fully Kiosk Browser 上加载 URL。 本页属于 Home Assistan
 related_actions:
   - fully_kiosk.set_config
   - fully_kiosk.start_application
+search: false
 ---
 
 # 加载 URL

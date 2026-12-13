@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将 CityBikes API 的数据集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **CityBikes** 集成 集成会监控所选区域内共享单车站点的自行车可用情况。数据由 [CityBikes](https://citybik.es/#about) 提供，该服务支持世界各地的共享单车系统。

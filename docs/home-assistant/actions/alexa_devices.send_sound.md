@@ -6,6 +6,7 @@ description: 在设备上播放内置的 Alexa 声音之一。 本页属于 Home
 related_actions:
   - alexa_devices.send_text_command
   - alexa_devices.send_info_skill
+search: false
 ---
 
 # 播放声音

@@ -7,6 +7,7 @@ related_actions:
   - todo.get_items
   - todo.remove_completed_items
   - todo.update_item
+search: false
 ---
 
 # 移除待办列表项

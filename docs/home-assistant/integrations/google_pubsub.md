@@ -10,6 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 description: Google Pub/Sub 集成的设置 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Google Pub/Sub** 集成 允许您接入 Home Assistant 事件总线，并将事件发送到 [Google Cloud Pub/Sub](https://cloud.google.com/pubsub/docs/overview)。GCP 当前的[免费层](https://cloud.google.com/free/)应该允许您平均每 2 秒同步约 1 个事件（每月 200 万次调用）。

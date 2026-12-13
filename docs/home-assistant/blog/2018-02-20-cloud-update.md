@@ -1,6 +1,7 @@
 ---
 title: Link 更新
 description: Alexa 技能现已在德国、英国、加拿大、澳大利亚和印度上线。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Link 更新

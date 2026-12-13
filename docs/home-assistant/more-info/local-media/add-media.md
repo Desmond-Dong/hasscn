@@ -6,6 +6,7 @@ related:
   - title: 播放指定媒体动作
   - docs: /integrations/media_source/#identifying-a-media-source-from-the-media-browser
   - title: 从媒体浏览器中识别媒体源
+search: false
 ---
 
 # 将媒体添加到 Home Assistant

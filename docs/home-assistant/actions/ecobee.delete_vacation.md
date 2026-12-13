@@ -6,6 +6,7 @@ description: 删除所选 ecobee 温控器上的假期。 本页属于 Home Assi
 related_actions:
   - ecobee.create_vacation
   - ecobee.resume_program
+search: false
 ---
 
 # 删除假期

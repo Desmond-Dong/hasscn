@@ -16,6 +16,7 @@ related_functions:
   - timestamp_custom
   - timestamp_local
   - timestamp_utc
+search: false
 ---
 
 # 转换为 UNIX 时间戳：as_timestamp

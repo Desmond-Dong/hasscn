@@ -1,6 +1,7 @@
 ---
 title: 由您的反馈塑造的 Home Assistant 命名方式
 description: 我们正在简化 Home Assistant 的命名。您的实体 ID 和自动化将继续正常工作——了解有哪些变化、原因以及需要检查的内容。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 由您的反馈塑造的 Home Assistant 命名方式

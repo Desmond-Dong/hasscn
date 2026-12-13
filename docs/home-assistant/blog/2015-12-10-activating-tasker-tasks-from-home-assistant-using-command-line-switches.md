@@ -1,6 +1,7 @@
 ---
 title: 使用命令行开关从 Home Assistant 激活 Tasker 任务
 description: 如何在你的 Android 手机上配合 Home Assistant 开始使用 Tasker 的分步指南 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用命令行开关从 Home Assistant 激活 Tasker 任务

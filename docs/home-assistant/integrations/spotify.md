@@ -14,6 +14,7 @@ ha_platforms:
   - diagnostics
   - media_player
 description: 将 Spotify 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Spotify** 集成 让您可以从 Home Assistant 控制 Spotify 账户的播放，并浏览 [Spotify](https://www.spotify.com/) 媒体库。

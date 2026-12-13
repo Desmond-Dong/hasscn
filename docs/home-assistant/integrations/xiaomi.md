@@ -14,6 +14,7 @@ ha_platforms:
   - camera
   - device_tracker
 description: 有关如何在 Home Assistant 中将视频流（通过 FFmpeg）集成为摄像头以及路由器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 本节将向您介绍如何将 [Xiaomi 路由器](http://miwifi.com) 或 Xiaomi 摄像头集成到 Home Assistant 中。

@@ -7,6 +7,7 @@ related_actions:
   - matter.set_lock_credential
   - matter.get_lock_credential_status
   - matter.clear_lock_user
+search: false
 ---
 
 # 清除锁具凭据

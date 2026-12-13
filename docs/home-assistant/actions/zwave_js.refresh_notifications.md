@@ -3,6 +3,7 @@ title: 刷新节点上的通知
 action: zwave_js.refresh_notifications
 domain: zwave_js
 description: 刷新支持 Notification Command Class 的 Z-Wave 节点上的通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 刷新节点上的通知

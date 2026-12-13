@@ -7,6 +7,7 @@ related_actions:
   - profiler.memory
   - profiler.start_log_objects
   - profiler.dump_log_objects
+search: false
 ---
 
 # 创建系统性能分析

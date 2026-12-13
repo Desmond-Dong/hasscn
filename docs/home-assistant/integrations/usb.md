@@ -9,6 +9,7 @@ ha_codeowners:
   - @bdraco
   - @puddly
 description: 在主机上发现 USB 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **USB 发现**（USB Discovery）集成 用于检测可被 Home Assistant 集成发现的受支持 USB 设备。匹配受支持集成的设备会显示在 [![Open **Settings** > **Devices & services** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 的 **Discovered**（已发现）部分。

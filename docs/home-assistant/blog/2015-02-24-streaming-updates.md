@@ -1,6 +1,7 @@
 ---
 title: 流式更新
 description: 前端现在会在打开时收到推送的最新更改。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 流式更新

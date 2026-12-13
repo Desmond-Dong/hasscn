@@ -6,6 +6,7 @@ description: 将您的 Kiosker 设备导航到指定的 URL。 本页属于 Home
 since: 2026.5
 related_actions:
   - kiosker.set_blackout
+search: false
 ---
 
 # 导航到 URL

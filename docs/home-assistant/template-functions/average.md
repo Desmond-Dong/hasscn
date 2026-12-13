@@ -15,6 +15,7 @@ related_functions:
   - min
   - max
   - expand
+search: false
 ---
 
 # 平均值（算术平均）：average

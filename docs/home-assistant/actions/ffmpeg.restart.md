@@ -6,6 +6,7 @@ description: 停止并重新启动基于 FFmpeg 的传感器。 本页属于 Hom
 related_actions:
   - ffmpeg.start
   - ffmpeg.stop
+search: false
 ---
 
 # 重新启动

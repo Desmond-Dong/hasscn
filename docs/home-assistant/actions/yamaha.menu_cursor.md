@@ -6,6 +6,7 @@ description: 控制 Yamaha 功放的屏幕菜单光标。 本页属于 Home Assi
 related_actions:
   - yamaha.enable_output
   - yamaha.select_scene
+search: false
 ---
 
 # 菜单光标

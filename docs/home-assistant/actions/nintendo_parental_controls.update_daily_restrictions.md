@@ -3,6 +3,7 @@ title: 更新每日限制
 action: nintendo_parental_controls.update_daily_restrictions
 domain: nintendo_parental_controls
 description: 更新所选 Nintendo Switch 上一周中特定日期的限制。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新每日限制

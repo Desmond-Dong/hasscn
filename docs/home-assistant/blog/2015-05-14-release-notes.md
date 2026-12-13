@@ -1,6 +1,7 @@
 ---
 title: 2015 年 5 月 14 日发布说明
 description: 新增对 MySensors、InstaPush、Notify My Android、OpenWeatherMap 和 Jabber 的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 距离上一个版本发布已经过去了忙碌的近三周。我们利用这段时间完成了内部日期时间格式改用 UTC 的重大改造。在此过程中，我们增加了大量测试覆盖，以确保过渡顺利进行。有关向后不兼容的变更，请参阅[关于 UTC 重构的博客文章](/home-assistant/blog/2015-05-09-utc-time-zone-awareness/#backwards-incompatible-stuff)。

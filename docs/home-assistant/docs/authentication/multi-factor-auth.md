@@ -1,6 +1,7 @@
 ---
 title: 多因素认证
 description: 配置不同多因素认证模块的指南。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 多因素认证（Multi-factor Authentication，MFA）模块要求您在输入密码后再完成第二重验证。

@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何将 Input Datetime 集成接入 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Input Datetime** 集成 集成可让您创建日期和时间 辅助元素：一个存储日期、时间或两者兼有的实体（entity），其值可由您自行设置。由于该值不与物理设备绑定，您可以将其用作自动化、脚本和仪表盘中的可调日期或时间设置。例如，您可以创建一个日期和时间辅助元素来存储唤醒时间、目标日期，或自动化应运行的时刻。

@@ -1,6 +1,7 @@
 ---
 title: Docker 网关未受保护
 description: 当网关防火墙规则无法应用时，如何解决相关问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Docker 网关未受保护

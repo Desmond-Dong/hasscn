@@ -14,6 +14,7 @@ ha_platforms:
   - sensor
 ha_domain: bluetti_modbus
 description: '--- SOURCE --- --- description: 有关如何通过 Modbus TCP 将 BLUETTI 储能电源集成到 Home Assistant 的说明。 ha_release: 2026.11 ha_domain: b 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 # BLUETTI Modbus

@@ -3,6 +3,7 @@ title: 设置日期和时间
 action: bosch_alarm.set_date_time
 domain: bosch_alarm
 description: 在 Bosch 报警主机上设置日期和时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置日期和时间

@@ -49,6 +49,7 @@ ha_platforms:
   - water_heater
   - weather
 description: 关于如何在 Home Assistant 中使用平台演示的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Demo** 集成 允许您使用那些提供实现演示的集成。演示实体是虚拟的，但会向您展示实际平台的外观。这样，您可以运行自己的演示实例，就像在线的 [Home Assistant 演示](https://www.home-assistant.io/demo/) 一样，同时还可以结合您自己真实的/可用的平台。

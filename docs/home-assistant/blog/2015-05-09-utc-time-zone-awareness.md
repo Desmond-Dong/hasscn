@@ -1,6 +1,7 @@
 ---
 title: UTC 与时区感知
 description: Home Assistant 核心现在使用 UTC 作为内部日期时间。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # UTC 与时区感知

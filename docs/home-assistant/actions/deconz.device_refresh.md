@@ -6,6 +6,7 @@ description: 从 deCONZ 刷新可用设备列表。 本页属于 Home Assistant 
 related_actions:
   - deconz.configure
   - deconz.remove_orphaned_entries
+search: false
 ---
 
 # 设备刷新

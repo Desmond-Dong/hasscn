@@ -7,6 +7,7 @@ since: 0.7
 related_actions:
   - light.turn_on
   - light.turn_off
+search: false
 ---
 
 # 切换灯

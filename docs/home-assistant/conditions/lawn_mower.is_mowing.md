@@ -3,6 +3,7 @@ title: 割草机正在割草
 condition: lawn_mower.is_mowing
 domain: lawn_mower
 description: 测试一台或多台割草机是否正在割草。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 割草机正在割草

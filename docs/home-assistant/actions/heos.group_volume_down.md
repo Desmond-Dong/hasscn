@@ -6,6 +6,7 @@ description: 将 HEOS 组的音量调低一档。 本页属于 Home Assistant �
 related_actions:
   - heos.group_volume_up
   - heos.group_volume_set
+search: false
 ---
 
 # 调低组音量

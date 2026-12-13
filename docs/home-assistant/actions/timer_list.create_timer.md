@@ -4,6 +4,7 @@ action: timer_list.create_timer
 domain: timer_list
 description: 创建一个计时器并立即启动。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 response: optional
+search: false
 ---
 
 # 创建计时器

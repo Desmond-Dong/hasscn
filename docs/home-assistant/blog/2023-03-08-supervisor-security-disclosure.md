@@ -1,6 +1,7 @@
 ---
 title: 披露：Supervisor 安全漏洞
 description: 披露一个影响使用 Home Assistant Supervisor 的安装实例的安全漏洞。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 披露：Supervisor 安全漏洞

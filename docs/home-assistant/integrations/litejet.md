@@ -15,6 +15,7 @@ ha_platforms:
   - scene
   - switch
 description: 在 Home Assistant 中设置 LiteJet 主机、Centralite Elegance 或 Centralite Jetstream 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # LiteJet

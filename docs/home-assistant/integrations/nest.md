@@ -18,6 +18,7 @@ ha_platforms:
   - event
   - sensor
 description: 如何将 Nest 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Google Nest** 集成 允许您将一些[受支持的](https://developers.google.com/nest/device-access/supported-devices) Google [Nest](https://store.google.com/us/category/connected_home?) 设备集成到 Home Assistant 中。此集成使用 [Smart Device Management](https://developers.google.com/nest/device-access/api) API 和 Google 的 Cloud Pubsub 来高效地监听设备状态变化或其他事件。请参阅[受支持的设备](https://developers.google.com/nest/device-access/supported-devices)以了解 SDM API 支持的所有设备。

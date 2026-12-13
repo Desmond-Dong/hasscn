@@ -6,6 +6,7 @@ description: 当一个或多个加湿器的模式发生更改时触发。 本页
 related_triggers:
   - humidifier.turned_on
   - humidifier.turned_off
+search: false
 ---
 
 # 加湿器模式已更改

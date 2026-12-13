@@ -22,6 +22,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Sonos 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Sonos** 集成 集成允许您从 Home Assistant 控制 [Sonos](https://www.sonos.com) 无线音箱。它也适用于 IKEA Symfonisk 音箱。

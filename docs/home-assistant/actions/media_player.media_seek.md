@@ -6,6 +6,7 @@ description: 跳转到当前正在播放的媒体中的其他位置。 本页属
 related_actions:
   - media_player.media_play
   - media_player.media_pause
+search: false
 ---
 
 # 跳转媒体进度

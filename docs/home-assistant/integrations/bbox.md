@@ -14,6 +14,7 @@ ha_platforms:
   - device_tracker
   - sensor
 description: 将 Bouygues Bbox 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Bbox** 集成 使用法国互联网服务提供商 Bouygues Telecom 的 [Bbox 调制解调路由器](https://www.bouyguestelecom.fr/offres-internet/bbox-fit)。传感器主要是带宽测量。

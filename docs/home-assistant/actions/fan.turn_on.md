@@ -6,6 +6,7 @@ description: 打开风扇。可以同时设置风速或预设模式。 本页属
 related_actions:
   - fan.turn_off
   - fan.toggle
+search: false
 ---
 
 # 打开风扇

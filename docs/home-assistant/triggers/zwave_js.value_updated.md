@@ -6,6 +6,7 @@ description: 当 Z-Wave 值更新时触发，包括未作为 Home Assistant 实�
 related_triggers:
   - zwave_js.event
   - state
+search: false
 ---
 
 # Z-Wave JS 值更新

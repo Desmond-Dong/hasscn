@@ -6,6 +6,7 @@ description: 在 Modern Forms 风扇的灯光上设置睡眠定时器。 本页�
 related_actions:
   - modern_forms.clear_light_sleep_timer
   - modern_forms.set_fan_sleep_timer
+search: false
 ---
 
 # 设置灯光睡眠定时器

@@ -6,6 +6,7 @@ description: 从 Verisure SmartCam 拍摄一张新图像。 本页属于 Home As
 related_actions:
   - verisure.enable_autolock
   - verisure.disable_autolock
+search: false
 ---
 
 # 拍摄 SmartCam 图像

@@ -6,6 +6,7 @@ description: 设置风扇的预设模式。 本页属于 Home Assistant 中文�
 related_actions:
   - fan.turn_on
   - fan.set_percentage
+search: false
 ---
 
 # 设置风扇预设模式

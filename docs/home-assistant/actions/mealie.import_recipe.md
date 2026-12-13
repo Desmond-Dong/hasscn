@@ -7,6 +7,7 @@ description: 从 URL 将菜谱导入 Mealie。 本页属于 Home Assistant 中�
 related_actions:
   - mealie.get_recipe
   - mealie.get_recipes
+search: false
 ---
 
 # 导入菜谱

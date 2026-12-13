@@ -3,6 +3,7 @@ title: 通过 Google Cast 显示仪表盘视图
 action: cast.show_lovelace_view
 domain: cast
 description: 在 Google Cast 设备上显示仪表盘视图。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 通过 Google Cast 显示仪表盘视图

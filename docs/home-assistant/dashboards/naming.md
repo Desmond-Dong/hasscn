@@ -10,6 +10,7 @@ related:
   - title: 按钮卡片
   - docs: /dashboards/entities/
   - title: 实体卡片
+search: false
 ---
 
 # 实体和卡片命名

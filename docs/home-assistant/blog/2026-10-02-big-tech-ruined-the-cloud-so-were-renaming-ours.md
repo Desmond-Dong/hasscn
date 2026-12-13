@@ -1,6 +1,7 @@
 ---
 title: 科技巨头毁了云端，所以我们给自己的云改了名
 description: 我们已将 Home Assistant Cloud 更名为 Home Assistant Link。下面就来聊聊，为什么旧名字始终不合适，而新名字终于名副其实。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 科技巨头毁了云端，所以我们给自己的云改了名

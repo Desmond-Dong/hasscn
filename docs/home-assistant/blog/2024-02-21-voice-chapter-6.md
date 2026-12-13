@@ -1,6 +1,7 @@
 ---
 title: ESP32-S3 设备端唤醒词来了 - 语音：第六章
 description: 本章带来了设备端唤醒词检测（microWakeWord）、句子触发器自定义、更多用于控制设备的意图，以及更好的错误消息。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # ESP32-S3 设备端唤醒词来了 - 语音：第六章

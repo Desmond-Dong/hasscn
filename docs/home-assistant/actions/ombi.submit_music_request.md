@@ -6,6 +6,7 @@ description: 在 Ombi 中搜索音乐专辑并请求第一个结果。 本页属
 related_actions:
   - ombi.submit_movie_request
   - ombi.submit_tv_request
+search: false
 ---
 
 # 提交音乐请求

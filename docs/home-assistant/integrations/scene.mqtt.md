@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 如何将 MQTT 场景集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 场景**集成 集成让您可以控制支持 MQTT 的场景。

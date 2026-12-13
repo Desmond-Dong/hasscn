@@ -7,6 +7,7 @@ related_building_blocks:
   - if
   - choose
   - stop
+search: false
 ---
 
 # 条件

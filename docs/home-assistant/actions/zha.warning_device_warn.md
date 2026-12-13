@@ -5,6 +5,7 @@ domain: zha
 description: 在 Zigbee 警告设备上启动警笛和频闪警报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - zha.warning_device_squawk
+search: false
 ---
 
 # 警告设备开始警报

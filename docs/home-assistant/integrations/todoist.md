@@ -26,6 +26,7 @@ ha_platforms:
   - calendar
   - todo
 description: 将 Todoist 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此 集成 允许您将 [Todoist 项目](https://todoist.com) 作为 [todo](/home-assistant/integrations/todo/) 或 [calendar](/home-assistant/integrations/calendar/) 实体进行连接。所有任务大约每分钟更新一次。

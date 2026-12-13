@@ -3,6 +3,7 @@ title: 将商品加入购物车
 action: picnic.add_product
 domain: picnic
 description: 通过商品 ID、商品名称或 GTIN 条形码将商品添加到您的 Picnic 购物车。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 将商品加入购物车

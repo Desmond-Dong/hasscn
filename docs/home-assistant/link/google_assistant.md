@@ -2,6 +2,7 @@
 title: 通过 Home Assistant Link 使用 Google Home
 description: 通过 Home Assistant Link 启用 Google Home 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 sidebar: false
+search: false
 ---
 
 # 通过 Home Assistant Link 使用 Google Home

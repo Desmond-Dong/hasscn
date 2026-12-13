@@ -12,6 +12,7 @@ related_functions:
   - pack
   - unpack
   - base64_decode
+search: false
 ---
 
 # 将十六进制字符串解码为字节：from_hex

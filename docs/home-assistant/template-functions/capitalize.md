@@ -12,6 +12,7 @@ related_functions:
   - lower
   - upper
   - title
+search: false
 ---
 
 # 首字母大写：capitalize

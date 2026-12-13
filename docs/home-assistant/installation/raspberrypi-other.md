@@ -5,6 +5,7 @@ installation_type: raspberrypi-other
 related:
   - docs: /installation/raspberrypi/
   - title: 在 Raspberry Pi 上安装 Home Assistant OS
+search: false
 ---
 
 # 在 Raspberry Pi 上安装 Home Assistant Container

@@ -6,6 +6,7 @@ response: required
 description: 读取控制器的实时时钟，并报告其与 Home Assistant 时间的偏差。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - neopool.set_device_time
+search: false
 ---
 
 # 获取设备时间

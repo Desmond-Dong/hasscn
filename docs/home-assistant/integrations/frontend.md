@@ -7,6 +7,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/frontend
 description: 为 Home Assistant 提供官方前端。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Frontend**（前端）集成 为控制 Home Assistant 提供官方前端。它默认处于启用状态，除非你已从 `configuration.yaml` 文件中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 这一行。如果是这种情况，可以通过在配置中添加以下内容来手动启用它：

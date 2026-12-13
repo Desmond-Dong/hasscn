@@ -1,6 +1,7 @@
 ---
 title: 0.11：扩展对 DIY 解决方案的支持
 description: Home Assistant 0.11 已发布，扩展了对使用 Raspberry Pi 和 MySensors 制作你自己的家庭自动化组件的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.11：扩展对 DIY 解决方案的支持

@@ -1,6 +1,7 @@
 ---
 title: 回顾过去
 description: 为 Home Assistant 引入历史记录跟踪。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 回顾过去

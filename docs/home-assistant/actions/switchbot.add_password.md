@@ -3,6 +3,7 @@ title: 添加密码
 action: switchbot.add_password
 domain: switchbot
 description: 为 SwitchBot Keypad Vision 设备添加密码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 添加密码

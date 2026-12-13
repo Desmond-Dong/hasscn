@@ -1,6 +1,7 @@
 ---
 title: 警报、Sonos 和 iTunes 现已支持
 description: Home Assistant 0.7.3 已发布，新增对 Sonos、iTunes 的支持以及改进的 。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 就好像有人打开了一罐全是靠谱开发者的罐头，然后倒在了我们的[聊天频道](https://discord.gg/home-assistant)上，因为那里爆发了精彩的对话和扎实的贡献。0.7.3 版本的重点包括：Sonos、iTunes、警报（Alarm）组件以及自动化升级。

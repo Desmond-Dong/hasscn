@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - geo_location
 description: 将 Instituto Geográfico Nacional Sismología（地震）Feed 源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **IGN Sismología** 集成 可让你集成由西班牙 [Instituto Geográfico Nacional](https://www.ign.es/) 提供的 GeoRSS 源，其中包含伊比利亚半岛和加那利群岛地震等地震事件的信息。它会从源中检索事件，并按与 Home Assistant 位置的距离筛选后显示这些事件的信息。

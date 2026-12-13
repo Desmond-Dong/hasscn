@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成以色列铁路出行时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Israel Railways

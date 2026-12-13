@@ -6,6 +6,7 @@ description: 移除警报的确认状态，使其重新发送通知。 本页属
 related_actions:
   - alert.turn_off
   - alert.toggle
+search: false
 ---
 
 # 打开

@@ -13,6 +13,7 @@ related_functions:
   - iterable
   - sequence
   - typeof
+search: false
 ---
 
 # 测试类字符串：string_like

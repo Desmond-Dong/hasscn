@@ -8,6 +8,7 @@ related_conditions:
   - climate.is_off
   - climate.is_heating
   - climate.is_cooling
+search: false
 ---
 
 # 恒温器 HVAC 模式

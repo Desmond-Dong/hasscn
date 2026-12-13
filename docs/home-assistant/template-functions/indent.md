@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - center
   - wordwrap
+search: false
 ---
 
 # 缩进文本：indent

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Cast
 description: 在 Chromecast 或带屏幕的 Google Assistant 设备上显示 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 <p class='img'>

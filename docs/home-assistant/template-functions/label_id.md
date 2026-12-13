@@ -16,6 +16,7 @@ related_functions:
   - label_areas
   - label_devices
   - label_entities
+search: false
 ---
 
 # 获取标签 ID：label_id

@@ -8,6 +8,7 @@ related:
   - title: 事件
   - docs: /triggers/state/
   - title: 状态变化触发器
+search: false
 ---
 
 # 状态与状态对象

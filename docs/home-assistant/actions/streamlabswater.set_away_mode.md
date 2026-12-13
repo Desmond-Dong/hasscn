@@ -3,6 +3,7 @@ title: 设置离家模式
 action: streamlabswater.set_away_mode
 domain: streamlabswater
 description: 为 StreamLabs Water Monitor 设置在家或离家模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置离家模式

@@ -3,6 +3,7 @@ title: 发送透明命令
 action: openterm_gw.send_transparent_command
 domain: opentherm_gw
 description: 通过透明接口向 OpenTherm Gateway 发送自定义命令。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送透明命令

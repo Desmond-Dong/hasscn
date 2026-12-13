@@ -5,6 +5,7 @@ domain: bsblan
 description: 为 BSB-LAN 设备设置热水加热时间表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - bsblan.sync_time
+search: false
 ---
 
 # 设置热水时间表

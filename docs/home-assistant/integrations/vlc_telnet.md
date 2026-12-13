@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - media_player
 description: 关于如何使用 telnet 接口将 VLC 媒体播放器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # VLC media player via Telnet

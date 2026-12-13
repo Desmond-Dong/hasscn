@@ -3,6 +3,7 @@ title: 设置触发器
 action: wilight.set_trigger
 domain: wilight
 description: 设置 WiLight 灌溉触发器计划。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置触发器

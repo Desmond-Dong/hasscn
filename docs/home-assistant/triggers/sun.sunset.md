@@ -7,6 +7,7 @@ related_triggers:
   - sun.sunrise
   - sun.dusk
   - sun.elevation_crossed_threshold
+search: false
 ---
 
 # 日落

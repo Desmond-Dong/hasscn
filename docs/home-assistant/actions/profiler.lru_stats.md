@@ -7,6 +7,7 @@ related_actions:
   - profiler.memory
   - profiler.start_log_objects
   - profiler.dump_log_objects
+search: false
 ---
 
 # 记录 LRU 统计信息

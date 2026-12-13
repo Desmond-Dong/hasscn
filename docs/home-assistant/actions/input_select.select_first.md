@@ -6,6 +6,7 @@ description: 选择输入选择（input select）的第一个选项。 本页属
 related_actions:
   - input_select.select_last
   - input_select.select_option
+search: false
 ---
 
 # 选择输入选择（input select）的第一个选项

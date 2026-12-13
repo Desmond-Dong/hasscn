@@ -1,6 +1,7 @@
 ---
 title: 2024年"What the Heck?!"月
 description: 你是否曾有过"Home Assistant，这什么鬼？！"的时刻？本月，我们想了解你遇到的那些"什么鬼？！"瞬间…… 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 2024年"What the Heck?!"月

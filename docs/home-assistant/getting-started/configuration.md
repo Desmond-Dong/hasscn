@@ -14,6 +14,7 @@ related:
   - title: 语音控制
   - url: https://companion.home-assistant.io/
   - title: Android 和 iOS 上的 Home Assistant
+search: false
 ---
 
 # 后续步骤

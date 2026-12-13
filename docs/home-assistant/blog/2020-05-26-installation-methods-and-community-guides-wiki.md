@@ -1,6 +1,7 @@
 ---
 title: 安装方法与社区指南 Wiki
 description: 概述我们将如何改进文档。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 安装方法与社区指南 Wiki

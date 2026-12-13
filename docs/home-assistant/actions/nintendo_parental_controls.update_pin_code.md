@@ -3,6 +3,7 @@ title: 更新 PIN 码
 action: nintendo_parental_controls.update_pin_code
 domain: nintendo_parental_controls
 description: 更新 Nintendo Switch 的 PIN 码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新 PIN 码

@@ -6,6 +6,7 @@ description: 当一个或多个吸尘器开始返回充电座时触发。 本页
 related_triggers:
   - vacuum.returned_to_dock
   - vacuum.started_cleaning
+search: false
 ---
 
 # 吸尘器开始返回充电座

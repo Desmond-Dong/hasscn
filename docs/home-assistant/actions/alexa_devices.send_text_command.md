@@ -6,6 +6,7 @@ description: 向 Alexa 设备发送文本命令，就像你亲口说出一样。
 related_actions:
   - alexa_devices.send_sound
   - alexa_devices.send_info_skill
+search: false
 ---
 
 # 发送文本命令

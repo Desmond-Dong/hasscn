@@ -5,6 +5,7 @@ domain: frontend
 description: 从您的 configuration.yaml 文件中重新加载主题配置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - frontend.set_theme
+search: false
 ---
 
 # 重新加载主题

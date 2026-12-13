@@ -1,6 +1,7 @@
 ---
 title: 移除 Mazda Connected Services 集成
 description: 该集成为何在 2023.10.2 版本中从 Home Assistant 移除。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 移除 Mazda Connected Services 集成

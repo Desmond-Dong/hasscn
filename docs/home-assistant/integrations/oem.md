@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - climate
 description: 如何将 OpenEnergyMonitor 恒温器与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 本集成支持由 [OpenEnergyMonitor](https://web.archive.org/web/20220426080315/https://shop.openenergymonitor.com/wifi-mqtt-relay-thermostat/)（存档页面，已停止销售）销售的基于 ESP8266 的“WiFi MQTT Relay / Thermostat”。底层[库](https://oemthermostat.readthedocs.io/)仅支持[原始设备](https://harizanov.com/2014/12/wifi-iot-3-channel-relay-board-with-mqtt-and-http-api-using-esp8266/)的这一种继电器变体。

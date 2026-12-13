@@ -1,6 +1,7 @@
 ---
 title: Z-Wave 重生：Home Assistant Connect ZWA-2
 description: 隆重推出将 Z-Wave 设备连接到 Home Assistant 的终极方式 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Z-Wave 重生：Home Assistant Connect ZWA-2

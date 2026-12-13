@@ -5,6 +5,7 @@ domain: logger
 description: 为一个或多个集成设置日志级别。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - logger.set_default_level
+search: false
 ---
 
 # 设置日志记录器级别

@@ -6,6 +6,7 @@ description: 通过单条命令向 Sensibo 空调设备发送完整状态。 本
 related_actions:
   - sensibo.get_device_capabilities
   - sensibo.assume_state
+search: false
 ---
 
 # 设置完整状态

@@ -26,6 +26,7 @@ ha_category:
   - Meters & monitoring
   - Solar & batteries
 description: 关于如何在 Home Assistant 中监控您的 Solyx Energy Nymo 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Solyx 能源云

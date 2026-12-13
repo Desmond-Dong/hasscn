@@ -19,6 +19,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何使用 owserver 将 1-Wire 传感器和开关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 1-Wire

@@ -1,6 +1,7 @@
 ---
 title: 更改 Home Assistant 品牌
 description: 重塑 Home Assistant 品牌，使命名更加轻松！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 更改 Home Assistant 品牌

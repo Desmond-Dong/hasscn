@@ -10,6 +10,7 @@ limited: true
 since: 0.7
 related_functions:
   - random
+search: false
 ---
 
 # 生成占位文本：lipsum

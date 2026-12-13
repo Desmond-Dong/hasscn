@@ -6,6 +6,7 @@ description: 选择输入选择器（input select）的一个选项。 本页属
 related_actions:
   - input_select.set_options
   - input_select.select_next
+search: false
 ---
 
 # 选择输入选择器的选项

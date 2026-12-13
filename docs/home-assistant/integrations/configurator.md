@@ -7,6 +7,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何将 configurator 集成到你的集成中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Configurator

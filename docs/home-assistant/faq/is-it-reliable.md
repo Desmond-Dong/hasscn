@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 可靠吗？
 description: 可靠。Home Assistant 在你自己的硬件上本地运行，即使互联网或厂商的云服务中断也能继续工作。更新每月发布一次，你可以在每次更新前创建备份。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 可靠吗？

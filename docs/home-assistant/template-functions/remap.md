@@ -12,6 +12,7 @@ since: 2025.5
 related_functions:
   - clamp
   - wrap
+search: false
 ---
 
 # 在范围之间重新映射数值：remap

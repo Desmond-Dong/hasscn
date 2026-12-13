@@ -6,6 +6,7 @@ description: 重新加载 HomeKit 并重新处理 YAML 配置。 本页属于 Ho
 related_actions:
   - homekit.reset_accessory
   - homekit.unpair
+search: false
 ---
 
 # 重新加载

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - cover
 description: 在 Home Assistant 中集成 Garadget 卷帘门的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Garadget** 集成 集成让您可以通过 Home Assistant 控制 [Garadget](https://www.garadget.com/) 车库门。

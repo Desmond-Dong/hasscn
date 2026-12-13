@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中追踪房间内设备存在状态的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT room presence** 集成 集成允许您使用 MQTT 客户端检测设备的室内位置。

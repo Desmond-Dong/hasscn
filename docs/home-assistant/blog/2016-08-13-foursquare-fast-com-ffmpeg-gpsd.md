@@ -1,6 +1,7 @@
 ---
 title: 0.26：Foursquare、Fast.com、FFMPEG 和 GPSD
 description: 基于签到、缓慢的网络速度进行自动化，或者直接使用 FFMPEG 串流摄像头。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 0.26 版本来了，这次又带来了许多新功能和修复。首先我想强调的是，我们网站的月页面浏览量已经达到了 50 万。这对我们来说是一个重要的里程碑！这是一段精彩的旅程。非常感谢 Home Assistant 社区如此令人愉快的伙伴们。

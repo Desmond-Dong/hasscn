@@ -7,6 +7,7 @@ related_actions:
   - velbus.sync_clock
   - velbus.scan
   - velbus.set_memo_text
+search: false
 ---
 
 # 清除缓存

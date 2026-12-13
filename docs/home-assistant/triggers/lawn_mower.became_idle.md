@@ -3,6 +3,7 @@ title: 割草机进入空闲状态
 trigger: lawn_mower.became_idle
 domain: lawn_mower
 description: 当一台或多台割草机进入空闲状态时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 割草机进入空闲状态

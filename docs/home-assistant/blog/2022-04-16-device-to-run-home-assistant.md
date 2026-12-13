@@ -1,6 +1,7 @@
 ---
 title: Buying a device to run Home Assistant (April 2022 edition)
 description: 芯片短缺和全球供应链问题使获取设备变得复杂。以下是我们最新的概览。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Buying a device to run Home Assistant (April 2022 edition)

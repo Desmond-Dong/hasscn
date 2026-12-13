@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: '在 Home Assistant 中集成来自 https://currencylayer.com/ 的汇率的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 **Currencylayer** 集成 会向你显示来自 [Currencylayer](https://currencylayer.com/) 的当前汇率，该服务提供 [170 种货币](https://currencylayer.com/currencies) 的实时汇率。免费账户仅限以 USD 作为基础货币，每月允许 250 次请求，并且每日更新。

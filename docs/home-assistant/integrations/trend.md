@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - binary_sensor
 description: 将 Trend 二进制传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Trend** 集成允许您创建传感器，以显示其他实体的数值 `state` 或 `state_attributes` 的趋势。该传感器需要被跟踪实体至少更新两次才能建立趋势，因此可能需要一些时间才能显示准确的状态。它在自动化中很有用，可以让您根据趋势来执行动作。

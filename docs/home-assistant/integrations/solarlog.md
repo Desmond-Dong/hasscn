@@ -15,6 +15,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 关于如何在 Home Assistant 中集成 Solar-Log 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Solar-Log** 集成 集成使用 [Solar-Log 光伏监控系统](https://www.solar-log.com/) 上的开放 JSON 接口，从您的 Solar-Log 设备获取详细信息，并将其集成到您的 Home Assistant 安装中。通过该集成，您可以监控 Solar-Log 设备所记录的太阳能发电量和用电量。

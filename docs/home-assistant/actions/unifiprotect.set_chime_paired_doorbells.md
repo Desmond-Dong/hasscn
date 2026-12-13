@@ -3,6 +3,7 @@ title: 设置门铃与门铃的配对
 action: unifiprotect.set_chime_paired_doorbells
 domain: unifiprotect
 description: 将一个或多个门铃与 UniFi Protect 智能门铃配对。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置门铃与门铃的配对

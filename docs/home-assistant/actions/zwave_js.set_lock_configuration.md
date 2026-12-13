@@ -6,6 +6,7 @@ description: 设置 Z-Wave 锁的配置。 本页属于 Home Assistant 中文文
 related_actions:
   - zwave_js.set_lock_usercode
   - zwave_js.clear_lock_usercode
+search: false
 ---
 
 # 设置锁配置

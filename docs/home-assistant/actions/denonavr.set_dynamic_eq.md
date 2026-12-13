@@ -6,6 +6,7 @@ description: 在 Denon AVR 接收机上启用或禁用 DynamicEQ 设置。 本�
 related_actions:
   - denonavr.get_command
   - denonavr.update_audyssey
+search: false
 ---
 
 # 设置动态均衡器

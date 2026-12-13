@@ -17,6 +17,7 @@ ha_platforms:
   - notify
   - sensor
 description: Mobile App 集成为移动应用与 Home Assistant 的集成提供了一个通用平台。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Mobile App** 集成 集成让 Home Assistant 移动应用能够与 Home Assistant 集成。

@@ -10,6 +10,7 @@ related_actions:
   - camera.turn_off
   - camera.enable_motion_detection
   - camera.disable_motion_detection
+search: false
 ---
 
 # 拍摄摄像头快照

@@ -4,6 +4,7 @@ action: habitica.get_tasks
 domain: habitica
 response: required
 description: 从您的 Habitica 账户中检索任务，支持可选的筛选条件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取任务

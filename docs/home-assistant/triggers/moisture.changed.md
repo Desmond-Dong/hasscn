@@ -7,6 +7,7 @@ related_triggers:
   - moisture.crossed_threshold
   - moisture.detected
   - moisture.cleared
+search: false
 ---
 
 # 湿度含量变化

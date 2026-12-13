@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: androidtv
 ha_supporting_integration: Android Debug Bridge
 description: 使用 Android Debug Bridge 集成连接并控制您的 Amazon Fire TV 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Amazon Fire TV

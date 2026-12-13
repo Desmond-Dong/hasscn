@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 在 PyCon 2016
 description: 回顾我们的开发者在 PyCon 2016 期间的活动。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 在 PyCon 2016

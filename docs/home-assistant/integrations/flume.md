@@ -18,6 +18,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 关于 Flume 传感器的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Flume** 集成 将显示指定设备 ID 的当前 [Flume](https://flumewater.com/) 状态。

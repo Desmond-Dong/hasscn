@@ -11,6 +11,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_config_flow: true
 description: 在 Home Assistant 中设置 Emulated Roku 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Emulated Roku** 集成 集成将一个模拟的 Roku API 集成到 Home Assistant 中，

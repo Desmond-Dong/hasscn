@@ -13,6 +13,7 @@ related_functions:
   - sequence
   - from_json
   - typeof
+search: false
 ---
 
 # Test if mapping: mapping

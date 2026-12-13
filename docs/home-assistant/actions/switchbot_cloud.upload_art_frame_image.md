@@ -4,6 +4,7 @@ action: switchbot_cloud.upload_art_frame_image
 domain: switchbot_cloud
 description: 从网址上传图像到一个或多个 SwitchBot AI Art Frame 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 since: 2026.7
+search: false
 ---
 
 # 上传 AI Art Frame 图像

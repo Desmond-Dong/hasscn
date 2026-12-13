@@ -12,6 +12,7 @@ related:
   - title: 论坛
   - docs: /help/
   - title: Bug 跟踪器
+search: false
 ---
 
 # 报告问题

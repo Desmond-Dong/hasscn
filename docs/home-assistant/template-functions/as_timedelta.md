@@ -15,6 +15,7 @@ related_functions:
   - now
   - as_datetime
   - as_timestamp
+search: false
 ---
 
 # 解析持续时间字符串：as_timedelta

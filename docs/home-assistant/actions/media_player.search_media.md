@@ -7,6 +7,7 @@ description: 搜索媒体播放器上可用的媒体。 本页属于 Home Assist
 related_actions:
   - media_player.browse_media
   - media_player.play_media
+search: false
 ---
 
 # 搜索媒体

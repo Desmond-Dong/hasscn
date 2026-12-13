@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 关闭小米智能插座或插线板的 Wi-Fi LED。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.switch_set_wifi_led_on
+search: false
 ---
 
 # 开关设置 Wi-Fi LED 关闭

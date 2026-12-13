@@ -7,6 +7,7 @@ related_triggers:
   - moisture.cleared
   - moisture.changed
   - moisture.crossed_threshold
+search: false
 ---
 
 # 检测到水汽

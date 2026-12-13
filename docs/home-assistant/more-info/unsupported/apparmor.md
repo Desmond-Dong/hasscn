@@ -1,6 +1,7 @@
 ---
 title: AppArmor 问题
 description: 关于缺少 AppArmor 为何会导致安装被标记为不受支持的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # AppArmor 问题

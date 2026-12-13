@@ -6,6 +6,7 @@ response: optional
 description: 发送文本，让 System Bridge 服务器进行输入。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - system_bridge.send_keypress
+search: false
 ---
 
 # 发送键盘文本

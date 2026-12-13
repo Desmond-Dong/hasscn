@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成爱尔兰铁路（Irish Rail）出行时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Irish Rail Transport** 集成 集成将使用 RTPI 信息，为您提供距离爱尔兰铁路车站接下来两班列车（90 分钟内）发车的时间。

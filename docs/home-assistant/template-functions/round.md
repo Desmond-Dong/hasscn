@@ -13,6 +13,7 @@ related_functions:
   - int
   - multiply
   - add
+search: false
 ---
 
 # 对数字进行四舍五入：round

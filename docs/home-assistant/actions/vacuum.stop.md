@@ -3,6 +3,7 @@ title: 停止吸尘器
 action: vacuum.stop
 domain: vacuum
 description: 停止吸尘器当前的活动。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 停止吸尘器

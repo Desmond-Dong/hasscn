@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - replace
   - truncate
+search: false
 ---
 
 # Printf 风格的字符串格式化：format

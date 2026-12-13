@@ -7,6 +7,7 @@ description: 在 Music Assistant 资料库及所有提供方上执行全局搜�
 related_actions:
   - music_assistant.get_library
   - music_assistant.play_media
+search: false
 ---
 
 # 搜索 Music Assistant

@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_descending
   - sun.is_up
   - sun.is_morning_twilight
+search: false
 ---
 
 # 太阳正在上升

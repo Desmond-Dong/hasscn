@@ -3,6 +3,7 @@ title: 重置节点上的计量表
 action: zwave_js.reset_meter
 domain: zwave_js
 description: 重置支持计量表命令类（Meter Command Class）的 Z-Wave 节点上的计量表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 重置节点上的计量表

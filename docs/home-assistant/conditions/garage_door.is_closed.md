@@ -5,6 +5,7 @@ domain: garage_door
 description: 测试一扇或多扇车库门是否已关闭。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - garage_door.is_open
+search: false
 ---
 
 # 车库门已关闭

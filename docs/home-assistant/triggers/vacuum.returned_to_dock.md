@@ -6,6 +6,7 @@ description: 当吸尘器返回充电座时触发。 本页属于 Home Assistant
 related_triggers:
   - vacuum.started_returning
   - vacuum.started_cleaning
+search: false
 ---
 
 # 吸尘器返回充电座

@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - binary_sensor
 description: 在 Home Assistant 中使用 Taps Aff 二进制传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Taps Aff** 集成 通过 [Taps Aff](https://www.taps-aff.co.uk/) 为英国境内指定位置提供“Taps Aff”状态。

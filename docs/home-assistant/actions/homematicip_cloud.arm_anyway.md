@@ -6,6 +6,7 @@ description: 即使传感器报告有问题，也会对 Homematic IP 警报系�
 related_actions:
   - alarm_control_panel.alarm_arm_away
   - alarm_control_panel.alarm_arm_home
+search: false
 ---
 
 # 强制布防

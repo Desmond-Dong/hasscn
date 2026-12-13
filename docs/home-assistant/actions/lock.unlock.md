@@ -6,6 +6,7 @@ description: 解锁一个或多个门锁。 本页属于 Home Assistant 中文�
 related_actions:
   - lock.lock
   - lock.open
+search: false
 ---
 
 # 解锁门锁

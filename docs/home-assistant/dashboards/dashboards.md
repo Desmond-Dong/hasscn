@@ -16,6 +16,7 @@ related:
   - title: 对您的资产进行分组
   - docs: /docs/organizing/areas/
   - title: 按区域分组
+search: false
 ---
 
 # 管理仪表盘

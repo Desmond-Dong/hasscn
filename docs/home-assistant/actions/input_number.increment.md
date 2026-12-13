@@ -6,6 +6,7 @@ description: 将数字输入的值增加 1 个步长。 本页属于 Home Assist
 related_actions:
   - input_number.decrement
   - input_number.set_value
+search: false
 ---
 
 # 递增数字输入

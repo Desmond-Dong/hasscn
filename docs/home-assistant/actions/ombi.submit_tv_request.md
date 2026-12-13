@@ -6,6 +6,7 @@ description: 在 Ombi 中搜索电视剧并请求第一个结果。 本页属于
 related_actions:
   - ombi.submit_movie_request
   - ombi.submit_music_request
+search: false
 ---
 
 # 提交电视剧请求

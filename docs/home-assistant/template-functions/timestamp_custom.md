@@ -13,6 +13,7 @@ related_functions:
   - timestamp_utc
   - as_timestamp
   - strptime
+search: false
 ---
 
 # 使用自定义格式格式化时间戳：timestamp_custom

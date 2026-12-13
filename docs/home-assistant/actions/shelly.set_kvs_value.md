@@ -5,6 +5,7 @@ domain: shelly
 description: 将一个值存储到 Shelly 设备的键值存储（Key-Value Storage）中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - shelly.get_kvs_value
+search: false
 ---
 
 # 设置 Shelly KVS 值

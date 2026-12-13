@@ -6,6 +6,7 @@ description: 模拟按下 LG webOS 电视遥控器上的按钮。 本页属于 H
 related_actions:
   - webostv.command
   - webostv.select_sound_output
+search: false
 ---
 
 # 按钮

@@ -10,6 +10,7 @@ related:
   - title: People and user configuration
   - docs: /docs/tools/quick-search/
   - title: Quick search
+search: false
 ---
 
 # 自定义侧边栏

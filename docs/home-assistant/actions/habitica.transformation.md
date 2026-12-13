@@ -4,6 +4,7 @@ action: habitica.transformation
 domain: habitica
 response: optional
 description: 对 Habitica 队伍成员或自己使用变形物品。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 使用变形物品

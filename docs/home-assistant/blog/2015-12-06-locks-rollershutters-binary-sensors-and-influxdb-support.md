@@ -1,6 +1,7 @@
 ---
 title: 0.9：卷帘、门锁、二元传感器与 InfluxDB
 description: Home Assistant 0.9 版本已发布。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.9：卷帘、门锁、二元传感器与 InfluxDB

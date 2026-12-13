@@ -6,6 +6,7 @@ description: 测试模板是否渲染为 true。 本页属于 Home Assistant 中
 related_conditions:
   - state
   - numeric_state
+search: false
 ---
 
 # 模板

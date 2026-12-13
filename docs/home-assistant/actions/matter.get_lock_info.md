@@ -8,6 +8,7 @@ related_actions:
   - matter.get_lock_users
   - matter.set_lock_user
   - matter.set_lock_credential
+search: false
 ---
 
 # 获取锁信息

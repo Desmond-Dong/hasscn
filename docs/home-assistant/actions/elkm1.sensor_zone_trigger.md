@@ -5,6 +5,7 @@ domain: elkm1
 description: 虚拟触发一个 Elk-M1 区域。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - elkm1.sensor_zone_bypass
+search: false
 ---
 
 # 传感器区域触发

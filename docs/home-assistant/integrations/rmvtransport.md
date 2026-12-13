@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 将莱茵-美因地区公共交通的发车时间集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RMV** 集成 集成将为您提供莱茵-美因地区公共交通网络中，最近车站或站点下一班公交、有轨电车、地铁或火车的发车时间。线路号和目的地等更多详细信息会显示在属性中。

@@ -6,6 +6,7 @@ description: 在设定时间内启动一个 RainMachine 分区。 本页属于 H
 related_actions:
   - rainmachine.stop_zone
   - rainmachine.start_program
+search: false
 ---
 
 # 启动分区

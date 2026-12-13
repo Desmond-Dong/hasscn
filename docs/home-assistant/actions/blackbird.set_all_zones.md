@@ -3,6 +3,7 @@ title: 设置所有区域
 action: blackbird.set_all_zones
 domain: blackbird
 description: 一次性将 Blackbird 矩阵切换器上的每个区域都设置为相同的输入源。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置所有区域

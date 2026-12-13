@@ -5,6 +5,7 @@ domain: dynalite
 description: 让 Dynalite 区域报告其当前选定的预设。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - dynalite.request_channel_level
+search: false
 ---
 
 # 请求区域预设

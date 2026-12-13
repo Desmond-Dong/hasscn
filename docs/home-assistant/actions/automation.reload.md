@@ -6,6 +6,7 @@ description: 重新加载自动化配置。 本页属于 Home Assistant 中文�
 related_actions:
   - automation.turn_on
   - automation.trigger
+search: false
 ---
 
 # 重新加载自动化

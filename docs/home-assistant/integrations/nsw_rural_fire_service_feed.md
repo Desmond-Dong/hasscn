@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - geo_location
 description: 将 NSW Rural Fire Service Incidents（新南威尔士州乡村消防局事件）源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **NSW Rural Fire Service Incidents** 集成可让您集成由 [NSW Rural Fire Service](https://www.rfs.nsw.gov.au/fire-information/fires-near-me) 提供的 GeoJSON 源，其中包含有关丛林火灾、草地火灾、危险物品削减（hazard reductions）等的信息。它会从源中检索事件，并根据与 Home Assistant 位置的距离进行筛选，显示这些事件的信息。

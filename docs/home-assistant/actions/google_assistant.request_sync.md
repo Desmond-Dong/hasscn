@@ -3,6 +3,7 @@ title: 请求同步
 action: google_assistant.request_sync
 domain: google_assistant
 description: 让 Google 从 Home Assistant 重新同步您的设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 请求同步

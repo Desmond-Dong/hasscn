@@ -8,6 +8,7 @@ related_actions:
   - sonarr.get_series
   - sonarr.get_episodes
   - sonarr.get_wanted
+search: false
 ---
 
 # 获取即将播出的剧集

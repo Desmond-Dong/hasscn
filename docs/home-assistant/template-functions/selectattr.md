@@ -14,6 +14,7 @@ related_functions:
   - reject
   - map
   - expand
+search: false
 ---
 
 # 按属性筛选条目的测试：selectattr

@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 设置小米插线板的电源模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.switch_set_power_price
+search: false
 ---
 
 # 开关设置电源模式

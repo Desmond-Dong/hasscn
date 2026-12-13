@@ -3,6 +3,7 @@ title: 设置锁定状态
 action: surepetcare.set_lock_state
 domain: surepetcare
 description: 更改 Sure Petcare 宠物门的锁定状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置锁定状态

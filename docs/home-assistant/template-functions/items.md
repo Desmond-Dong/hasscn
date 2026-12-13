@@ -12,6 +12,7 @@ related_functions:
   - dictsort
   - map
   - combine
+search: false
 ---
 
 # 获取字典键/值对：items

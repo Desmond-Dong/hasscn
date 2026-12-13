@@ -13,6 +13,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @frenck
 description: 适用于 Visual Studio Code 的远程 Python 调试器（debugpy） 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **远程 Python 调试器**集成 集成允许您在远程 Home Assistant 实例上使用 Visual Studio Code 的 Python 调试工具。

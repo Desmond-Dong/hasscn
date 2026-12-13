@@ -7,6 +7,7 @@ description: 在 Assist 卫星上提问并获取响应。 本页属于 Home Assi
 related_actions:
   - assist_satellite.announce
   - assist_satellite.start_conversation
+search: false
 ---
 
 # 在 Assist 卫星上提问

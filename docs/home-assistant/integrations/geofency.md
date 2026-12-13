@@ -12,6 +12,7 @@ ha_config_flow: true
 ha_platforms:
   - device_tracker
 description: 关于如何在 Home Assistant 中使用 Geofency 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成用于设置与 [Geofency](https://www.geofency.com/) 的集成。Geofency 是一款付费的 iOS 应用，允许用户配置在进入或离开地理围栏（geofence）或 iBeacon 区域时发送请求。可以将其与 Home Assistant 配置，以更新您的位置。

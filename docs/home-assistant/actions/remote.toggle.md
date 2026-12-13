@@ -7,6 +7,7 @@ related_actions:
   - remote.turn_on
   - remote.turn_off
   - remote.send_command
+search: false
 ---
 
 # 通过遥控器切换

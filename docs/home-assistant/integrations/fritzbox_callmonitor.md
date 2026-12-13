@@ -10,6 +10,7 @@ ha_config_flow: true
 ha_platforms:
   - sensor
 description: 有关如何将 FRITZ!Box 路由器的来电监视器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **FRITZ!Box Call Monitor** 集成 集成监视 [FRITZ!Box](https://en.fritz.com/products/fritzbox/) 路由器（由 FRITZ!，前身为 AVM）在 TCP 端口 1012 上暴露的来电监视功能。它会呈现 `idle`、`ringing`、`dialing` 或 `talking` 等值，并将相关的电话号码包含在状态属性中。

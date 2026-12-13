@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Android 伴侣应用：新功能
 description: Home Assistant Android 伴侣应用 2.3.0 版本的新功能 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Android 伴侣应用：新功能

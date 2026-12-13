@@ -1,6 +1,7 @@
 ---
 title: Music Assistant 2.7 —— 接管电波
 description: 界面全面焕新，新增功能与服务提供方，并带来自研流媒体协议——这是我们迄今为止最大的一次更新！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Music Assistant 2.7 —— 接管电波

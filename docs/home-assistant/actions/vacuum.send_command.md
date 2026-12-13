@@ -3,6 +3,7 @@ title: 向吸尘器发送命令
 action: vacuum.send_command
 domain: vacuum
 description: 发送平台特定的命令。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 向吸尘器发送命令

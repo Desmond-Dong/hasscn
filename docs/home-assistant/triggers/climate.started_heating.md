@@ -7,6 +7,7 @@ related_triggers:
   - climate.started_cooling
   - climate.started_drying
   - climate.hvac_mode_changed
+search: false
 ---
 
 # 恒温器开始制热

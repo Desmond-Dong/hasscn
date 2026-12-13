@@ -8,6 +8,7 @@ related_actions:
   - matter.set_lock_user
   - matter.clear_lock_user
   - matter.get_lock_info
+search: false
 ---
 
 # 获取门锁用户

@@ -6,6 +6,7 @@ description: 如果脚本未在运行则启动它，否则停止它。 本页属
 related_actions:
   - script.turn_on
   - script.turn_off
+search: false
 ---
 
 # 切换脚本

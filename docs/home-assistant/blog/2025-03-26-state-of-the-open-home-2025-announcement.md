@@ -1,6 +1,7 @@
 ---
 title: Announcing State of the Open Home 2025
 description: 4月12日将带来又一场大型直播，满满都是激动人心的更新与公告。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Announcing State of the Open Home 2025

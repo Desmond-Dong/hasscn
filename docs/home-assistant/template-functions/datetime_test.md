@@ -13,6 +13,7 @@ related_functions:
   - as_local
   - now
   - typeof
+search: false
 ---
 
 # 测试是否为 datetime：datetime

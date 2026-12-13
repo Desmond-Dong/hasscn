@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - media_player
 description: 将 KEF 音箱集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **KEF** 集成 集成允许您在 Home Assistant 中控制 KEF LS50 Wireless 和 [KEF LSX](https://international.kef.com/products/lsx) 音箱。

@@ -6,6 +6,7 @@ description: 在 Miele 烤箱上设置并启动一个程序。 本页属于 Home
 related_actions:
   - miele.set_program
   - miele.get_programs
+search: false
 ---
 
 # 在烤箱上设置程序

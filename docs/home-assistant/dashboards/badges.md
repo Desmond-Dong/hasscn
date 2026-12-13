@@ -14,6 +14,7 @@ related:
   - title: 有条件地显示或隐藏徽章
   - docs: /dashboards/heading/#heading-badges
   - title: 标题卡片徽章
+search: false
 ---
 
 # 徽章

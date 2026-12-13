@@ -6,6 +6,7 @@ description: 设置 KEF 音箱的数字信号处理模式。 本页属于 Home A
 related_actions:
   - kef.update_dsp
   - kef.set_desk_db
+search: false
 ---
 
 # 设置模式

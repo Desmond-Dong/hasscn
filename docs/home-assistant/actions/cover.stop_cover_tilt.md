@@ -8,6 +8,7 @@ related_actions:
   - cover.close_cover_tilt
   - cover.toggle_cover_tilt
   - cover.set_cover_tilt_position
+search: false
 ---
 
 # 停止卷帘倾斜

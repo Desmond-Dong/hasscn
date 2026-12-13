@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 如何将 MQTT 事件集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 事件**集成允许您处理来自 MQTT 消息的事件信息。事件是当某事发生时发出的信号，例如，当用户按下门铃等物理按钮，或按下遥控器上的按钮时。事件可以携带一些事件属性发送，使其作为实体的属性可用。MQTT 事件是无状态的。例如，门铃没有“开”或“关”这样的状态，而只是被短暂按下。

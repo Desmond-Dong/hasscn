@@ -27,6 +27,7 @@ ha_platforms:
   - switch
   - water_heater
 description: 关于如何将使用 Overkiz IoT 平台的网关与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Overkiz（由 Somfy 提供）IoT 平台被许多不同的厂商使用，例如 Somfy、Hitachi 和 Atlantic。本集成允许用户通过 Overkiz API 将其设备集成到 Home Assistant 中。

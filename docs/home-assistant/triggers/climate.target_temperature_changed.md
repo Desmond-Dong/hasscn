@@ -6,6 +6,7 @@ description: 当一个或多个恒温器的温度设定点发生更改时触发�
 related_triggers:
   - climate.target_temperature_crossed_threshold
   - climate.target_humidity_changed
+search: false
 ---
 
 # 恒温器目标温度已更改

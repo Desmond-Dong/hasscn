@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: fujitsu_infrared
 ha_supporting_integration: Fujitsu Infrared
 description: 使用 Fujitsu 红外集成连接并控制您的 O General 空调 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # O General Infrared

@@ -7,6 +7,7 @@ related_actions:
   - amcrest.stop_tour
   - amcrest.ptz_control
   - amcrest.goto_preset
+search: false
 ---
 
 # 开始巡航

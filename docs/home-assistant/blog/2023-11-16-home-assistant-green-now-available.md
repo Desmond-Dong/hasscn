@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Green 现已上市
 description: 我们的全球分销商网络已重新上架 Home Assistant Green。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Green 现已上市

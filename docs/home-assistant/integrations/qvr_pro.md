@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - camera
 description: 在 Home Assistant 中集成 QVR Pro 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [QVR Pro](https://www.qnap.com/en/software/qvr-pro) 允许您在 QNAP NAS 上创建独立且可扩展的监控环境。`qvr_pro` 集成允许您在 Home Assistant 中查看您的 QVR Pro 通道。

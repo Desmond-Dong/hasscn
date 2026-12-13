@@ -1,6 +1,7 @@
 ---
 title: 可视化你的 IoT 数据
 description: 导出、处理并可视化你的 Home Assistant 数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 可视化你的 IoT 数据

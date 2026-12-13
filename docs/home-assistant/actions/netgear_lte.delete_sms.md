@@ -7,6 +7,7 @@ related_actions:
   - netgear_lte.connect_lte
   - netgear_lte.disconnect_lte
   - netgear_lte.set_option
+search: false
 ---
 
 # 删除短信

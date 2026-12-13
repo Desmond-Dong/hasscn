@@ -6,6 +6,7 @@ description: 从 YAML 配置中重新加载输入布尔值辅助元素。 本页
 related_actions:
   - input_boolean.turn_on
   - input_boolean.toggle
+search: false
 ---
 
 # 重新加载输入布尔值

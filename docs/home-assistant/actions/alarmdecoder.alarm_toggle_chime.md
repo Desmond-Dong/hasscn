@@ -5,6 +5,7 @@ domain: alarmdecoder
 description: 切换 AlarmDecoder 报警面板上的提示音。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - alarmdecoder.alarm_keypress
+search: false
 ---
 
 # 切换提示音

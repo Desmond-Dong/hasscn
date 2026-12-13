@@ -12,6 +12,7 @@ related_functions:
   - pi
   - tau
   - log
+search: false
 ---
 
 # 欧拉数：e

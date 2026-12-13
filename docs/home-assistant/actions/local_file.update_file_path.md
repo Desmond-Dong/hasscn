@@ -3,6 +3,7 @@ title: 更新文件路径
 action: local_file.update_file_path
 domain: local_file
 description: 更改本地文件摄像头显示的图像文件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新文件路径

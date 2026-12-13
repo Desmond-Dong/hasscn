@@ -7,6 +7,7 @@ related_actions:
   - media_player.shuffle_set
   - media_player.media_next_track
   - media_player.media_previous_track
+search: false
 ---
 
 # 设置媒体播放器重复播放

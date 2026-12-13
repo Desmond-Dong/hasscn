@@ -14,6 +14,7 @@ related:
   - title: 天气集成
   - docs: /integrations/#weather
   - title: 天气集成列表
+search: false
 ---
 
 # 天气预报卡片

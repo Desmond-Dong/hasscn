@@ -6,6 +6,7 @@ description: 以赫兹为单位设置 KEF 音箱的高通模式滑块。 本页�
 related_actions:
   - kef.set_mode
   - kef.set_low_hz
+search: false
 ---
 
 # 设置高频赫兹

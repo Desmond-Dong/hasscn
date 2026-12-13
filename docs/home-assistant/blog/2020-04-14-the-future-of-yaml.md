@@ -1,6 +1,7 @@
 ---
 title: YAML 的未来
 description: 一篇回答"YAML 会消失吗？"这一问题的博客文章。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # YAML 的未来

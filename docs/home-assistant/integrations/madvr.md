@@ -15,6 +15,7 @@ ha_platforms:
   - remote
   - sensor
 description: 将 madVR Envy 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **madVR Envy** 集成 集成允许对 [madVR Envy 设备](https://madvrenvy.com)进行自动化和控制。

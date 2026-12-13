@@ -3,6 +3,7 @@ title: 启动
 action: debugpy.start
 domain: debugpy
 description: 在运行时注入并启动远程 Python 调试器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 启动

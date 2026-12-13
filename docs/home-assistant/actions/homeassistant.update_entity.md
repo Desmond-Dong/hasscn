@@ -5,6 +5,7 @@ domain: homeassistant
 description: 强制一个或多个实体立即刷新其数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - homeassistant.reload_config_entry
+search: false
 ---
 
 # 更新实体

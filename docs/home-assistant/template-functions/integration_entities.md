@@ -14,6 +14,7 @@ related_functions:
   - config_entry_attr
   - area_entities
   - states
+search: false
 ---
 
 # 获取某个集成的实体：integration_entities

@@ -3,6 +3,7 @@ title: 创建任务
 action: todoist.new_task
 domain: todoist
 description: 创建一个新的 Todoist 任务并将其添加到项目中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 创建任务

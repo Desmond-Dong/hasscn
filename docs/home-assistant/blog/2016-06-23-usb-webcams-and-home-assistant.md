@@ -1,6 +1,7 @@
 ---
 title: 在 Home Assistant 中使用 USB 摄像头
 description: 一篇关于如何重新利用旧 USB 摄像头并将其集成到 Home Assistant 中的教程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 <img src='/home-assistant/images/blog/2016-06-cranberry/motion.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />

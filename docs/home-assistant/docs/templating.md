@@ -1,6 +1,7 @@
 ---
 title: 模板
 description: 了解如何使用模板让 Home Assistant 适应你的需求。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 模板

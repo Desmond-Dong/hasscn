@@ -11,6 +11,7 @@ ha_codeowners:
   - @dcramer
   - @frenck
 description: 将错误记录到 Sentry。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Sentry

@@ -9,6 +9,7 @@ related:
   - title: ESPHome 串行代理项目
   - url: https://esphome.io/components/serial_proxy/
   - title: ESPHome 串行代理组件
+search: false
 ---
 
 # 串行

@@ -14,6 +14,7 @@ related:
   - title: 所有日期和时间函数
   - url: https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes
   - title: Python strftime 格式代码
+search: false
 ---
 
 # 处理日期和时间

@@ -25,6 +25,7 @@ ha_platforms:
   - switch
   - time
 description: 设置 Elk-M1 控制器以实现家庭安防和自动化的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Elk-M1 Control** 集成 可让你将 Elk-M1 Gold 和 EZ8 报警面板连接到 Home Assistant。这些先进的家居安防和自动化控制器提供强大的警报控制面板功能，以及广泛的自动化功能，帮助你管理和保护你的家。

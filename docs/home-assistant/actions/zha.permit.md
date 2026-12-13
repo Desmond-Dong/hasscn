@@ -5,6 +5,7 @@ domain: zha
 description: 打开 ZHA Zigbee 网络，以便新设备加入。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - zha.remove
+search: false
 ---
 
 # 允许入网

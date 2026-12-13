@@ -6,6 +6,7 @@ description: 向运行 System Bridge 的计算机发送通知。 本页属于 Ho
 related_actions:
   - system_bridge.dismiss_message
   - notify.send_message
+search: false
 ---
 
 # 发送消息

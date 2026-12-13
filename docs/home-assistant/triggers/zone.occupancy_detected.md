@@ -6,6 +6,7 @@ description: 当一个或多个地理位置区域变为有人时触发。 本页
 related_triggers:
   - zone.occupancy_cleared
   - zone.entered
+search: false
 ---
 
 # 地理位置区域有人被检测到

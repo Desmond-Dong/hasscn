@@ -6,6 +6,7 @@ description: 移除缓存的文本转语音（text-to-speech）文件并清空�
 related_actions:
   - tts.speak
   - tts.say
+search: false
 ---
 
 # 清除 TTS 缓存

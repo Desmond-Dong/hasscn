@@ -3,6 +3,7 @@ title: 随机播放
 action: collection_image.shuffle
 domain: collection_image
 description: 将图像实体更新为已配置媒体中的随机图像。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 随机播放

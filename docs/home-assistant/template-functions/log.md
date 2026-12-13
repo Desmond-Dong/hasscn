@@ -12,6 +12,7 @@ since: 0.117
 related_functions:
   - e
   - sqrt
+search: false
 ---
 
 # 对数：log

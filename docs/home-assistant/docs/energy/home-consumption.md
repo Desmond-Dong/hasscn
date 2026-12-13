@@ -1,6 +1,7 @@
 ---
 title: 家庭用电
 description: 在能源仪表盘中配置一个测量您整个家庭总用电量的电表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 家庭用电

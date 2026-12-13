@@ -8,6 +8,7 @@ related_actions:
   - lifx.set_state
   - lifx.effect_colorloop
   - lifx.effect_stop
+search: false
 ---
 
 # Move 效果

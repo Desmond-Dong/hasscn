@@ -95,6 +95,9 @@ function stringifyFm(attrs) {
         lines.push(`${k}:`);
         for (const item of v) lines.push(`  - ${item}`);
       }
+    } else if (typeof v === 'boolean') {
+      // 布尔值按 YAML 原生输出（如 search: false），不能加引号
+      lines.push(`${k}: ${v}`);
     } else {
       const needQuote = /[:'{}\[\]]/.test(v) || !v;
       const safe = String(v).replace(/'/g, "''");

@@ -10,6 +10,7 @@ related:
   - title: Jinja2 宏文档
   - url: https://jinja.palletsprojects.com/en/stable/templates/#import-context-behavior
   - title: Jinja2 导入上下文行为
+search: false
 ---
 
 # 自定义模板与宏

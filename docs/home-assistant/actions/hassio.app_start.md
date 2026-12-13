@@ -7,6 +7,7 @@ related_actions:
   - hassio.app_stop
   - hassio.app_restart
   - hassio.app_stdin
+search: false
 ---
 
 # 启动应用

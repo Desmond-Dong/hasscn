@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Tags
 description: 用 NFC 标签为您的家庭和生活赋能，NFC 现已成为 Home Assistant 中的一等公民。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 ![Tag 阅读器照片](/home-assistant/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg)

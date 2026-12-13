@@ -4,6 +4,7 @@ action: habitica.create_habit
 domain: habitica
 response: optional
 description: 为您的 Habitica 角色创建一个习惯。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 创建习惯

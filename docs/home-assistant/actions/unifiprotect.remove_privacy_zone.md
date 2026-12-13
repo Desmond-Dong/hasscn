@@ -3,6 +3,7 @@ title: 移除隐私区域
 action: unifiprotect.remove_privacy_zone
 domain: unifiprotect
 description: 从 UniFi Protect 摄像头中移除一个隐私区域。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 移除隐私区域

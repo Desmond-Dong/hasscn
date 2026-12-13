@@ -1,6 +1,7 @@
 ---
 title: Happy 12th Birthday, Home Assistant!
 description: 今年我们将分享一些来自社区的故事，以及一些关于我们成长的数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Happy 12th Birthday, Home Assistant!

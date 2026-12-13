@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_blue_hour
   - sun.is_up
   - sun.elevation
+search: false
 ---
 
 # 黄金时刻

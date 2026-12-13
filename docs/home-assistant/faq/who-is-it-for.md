@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 适合谁使用？
 description: Home Assistant 被全球数百万家庭使用，从正在搭建第一个智能家居的新手，到希望对设备拥有完全本地控制权的资深爱好者。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 适合谁使用？

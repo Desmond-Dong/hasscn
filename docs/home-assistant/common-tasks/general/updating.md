@@ -10,6 +10,7 @@ related:
   - title: 应用更新备份
   - docs: /integrations/update/
   - title: Update 集成
+search: false
 ---
 
 # 更新 Home Assistant、应用和设备

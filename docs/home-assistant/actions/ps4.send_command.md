@@ -3,6 +3,7 @@ title: 发送命令
 action: ps4.send_command
 domain: ps4
 description: 模拟按下 PlayStation 4 上的按钮。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送命令

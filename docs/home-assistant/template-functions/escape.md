@@ -14,6 +14,7 @@ related_functions:
   - forceescape
   - safe
   - striptags
+search: false
 ---
 
 # 转义 HTML 字符：escape

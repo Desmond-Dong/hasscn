@@ -7,6 +7,7 @@ related_triggers:
   - counter.incremented
   - counter.minimum_reached
   - counter.reset
+search: false
 ---
 
 # 计数器达到最大值

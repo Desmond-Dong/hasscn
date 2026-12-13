@@ -14,6 +14,7 @@ related_functions:
   - last
   - dictsort
   - unique
+search: false
 ---
 
 # 排序列表：sort

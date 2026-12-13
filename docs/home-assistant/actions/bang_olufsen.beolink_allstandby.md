@@ -7,6 +7,7 @@ related_actions:
   - bang_olufsen.beolink_leave
   - bang_olufsen.beolink_join
   - bang_olufsen.beolink_expand
+search: false
 ---
 
 # Beolink 全部待机

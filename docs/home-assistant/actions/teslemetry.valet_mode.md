@@ -6,6 +6,7 @@ description: 为车辆开启或关闭代客泊车模式。 本页属于 Home Ass
 related_actions:
   - teslemetry.speed_limit
   - teslemetry.navigation_gps_request
+search: false
 ---
 
 # 设置代客泊车模式

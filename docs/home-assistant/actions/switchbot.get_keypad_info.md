@@ -3,6 +3,7 @@ title: 获取键盘信息
 action: switchbot.get_keypad_info
 domain: switchbot
 description: 从 SwitchBot Keypad Vision 设备检索设置、固件和硬件版本以及凭据数量。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取键盘信息

@@ -6,6 +6,7 @@ description: 当一个或多个媒体播放器被静音时触发。 本页属于
 related_triggers:
   - media_player.unmuted
   - media_player.volume_changed
+search: false
 ---
 
 # 媒体播放器静音

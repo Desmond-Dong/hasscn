@@ -6,6 +6,7 @@ description: 设置 deCONZ 中设备端点的某个属性，或 deCONZ 服务本
 related_actions:
   - deconz.device_refresh
   - deconz.remove_orphaned_entries
+search: false
 ---
 
 # 配置

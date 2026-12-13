@@ -11,6 +11,7 @@ related_actions:
   - lifx.effect_morph
   - lifx.effect_sky
   - lifx.set_state
+search: false
 ---
 
 # 停止效果

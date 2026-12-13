@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 🤝 Ubiquiti Networks
 description: Ubiquiti Networks 聘请了 Home Assistant 的创始人 Paulus Schoutsen，以支持 Home Assistant 的目标：让用户更轻松地配置 Home Assistant，改善与设备制造商的集成，并让创建、维护和演进集成变得更加容易。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 🤝 Ubiquiti Networks

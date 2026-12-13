@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_ascending
   - sun.is_set
   - sun.is_evening_twilight
+search: false
 ---
 
 # 太阳正在下沉

@@ -13,6 +13,7 @@ related_functions:
   - integer_test
   - float_test
   - typeof
+search: false
 ---
 
 # Test if number: number

@@ -15,6 +15,7 @@ related_functions:
   - floor_name
   - floors
   - area_entities
+search: false
 ---
 
 # 获取楼层上的实体：floor_entities

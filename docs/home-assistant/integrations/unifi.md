@@ -22,6 +22,7 @@ ha_platforms:
   - switch
   - update
 description: 如何配置 UniFi Network 集成以与 Ubiquiti 的 UniFi Network 应用程序配合使用的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # UniFi Network

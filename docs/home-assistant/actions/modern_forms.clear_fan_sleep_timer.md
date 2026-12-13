@@ -6,6 +6,7 @@ description: 清除 Modern Forms 风扇上的睡眠定时器。 本页属于 Hom
 related_actions:
   - modern_forms.set_fan_sleep_timer
   - modern_forms.clear_light_sleep_timer
+search: false
 ---
 
 # 清除风扇睡眠定时器

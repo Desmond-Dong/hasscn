@@ -6,6 +6,7 @@ description: 从部分备份中恢复。 本页属于 Home Assistant 中文文�
 related_actions:
   - hassio.restore_full
   - hassio.backup_partial
+search: false
 ---
 
 # 从部分备份恢复

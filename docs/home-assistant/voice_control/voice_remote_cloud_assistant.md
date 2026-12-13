@@ -12,6 +12,7 @@ related:
   - title: 将实体暴露给语音助手
   - url: https://support.nabucasa.com/hc/categories/24451727188125
   - title: Voice Preview Edition - 文档
+search: false
 ---
 
 # 使用 Home Assistant Link 设置语音助手

@@ -6,6 +6,7 @@ description: 测试一个或多个媒体播放器是否处于暂停状态。 本
 related_conditions:
   - media_player.is_playing
   - media_player.is_not_playing
+search: false
 ---
 
 # 媒体播放器已暂停

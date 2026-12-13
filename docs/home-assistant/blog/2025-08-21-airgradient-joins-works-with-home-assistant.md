@@ -1,6 +1,7 @@
 ---
 title: AirGradient 加入 Works with Home Assistant 计划
 description: 他们为该计划带来了室内和室外空气质量监测仪。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # AirGradient 加入 Works with Home Assistant 计划

@@ -7,6 +7,7 @@ related_triggers:
   - state
   - numeric_state
   - time_pattern
+search: false
 ---
 
 # 模板

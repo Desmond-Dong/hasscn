@@ -5,6 +5,7 @@ domain: growatt_server
 description: 为受支持的 MIN 逆变器配置电池时间段。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - growatt_server.read_time_segments
+search: false
 ---
 
 # 更新时间段

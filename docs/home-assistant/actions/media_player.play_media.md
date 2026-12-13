@@ -7,6 +7,7 @@ related_actions:
   - media_player.browse_media
   - media_player.search_media
   - media_player.select_source
+search: false
 ---
 
 # 播放指定媒体

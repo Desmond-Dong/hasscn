@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: Anglian Water 集成允许您在 Home Assistant 中访问您的智能水表数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Anglian Water

@@ -1,6 +1,7 @@
 ---
 title: 安全披露：自定义集成 HACS、Dwains Dashboard、Font Awesome 等存在安全漏洞
 description: 请尽快更新你的 Home Assistant 实例。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 安全披露：自定义集成 HACS、Dwains Dashboard、Font Awesome 等存在安全漏洞

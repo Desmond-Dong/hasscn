@@ -1,6 +1,7 @@
 ---
 title: 为什么我们使用 Web Components 和 Polymer
 description: 在这篇博客文章中，我谈谈使用 Web Components 和 Polymer 的原因。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 为什么我们使用 Web Components 和 Polymer

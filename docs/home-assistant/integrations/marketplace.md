@@ -20,6 +20,7 @@ ha_platforms:
   - switch
   - update
 description: 查找并安装社区创建的集成、仪表盘卡片、主题和模板。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Marketplace

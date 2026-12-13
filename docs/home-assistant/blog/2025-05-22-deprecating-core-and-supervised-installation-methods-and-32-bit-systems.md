@@ -1,6 +1,7 @@
 ---
 title: 弃用 Core 和 Supervised 安装方式及 32 位系统
 description: 此次弃用将有助于集中支持力量并简化开发流程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 弃用 Core 和 Supervised 安装方式及 32 位系统

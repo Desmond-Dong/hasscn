@@ -6,6 +6,7 @@ description: 开始播放 Sonos 队列，可选择从特定位置开始。 本�
 related_actions:
   - sonos.get_queue
   - sonos.remove_from_queue
+search: false
 ---
 
 # 播放队列

@@ -3,6 +3,7 @@ title: Scan
 action: image_processing.scan
 domain: image_processing
 description: 立即处理来自摄像头的图像。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Scan

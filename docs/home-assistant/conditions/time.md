@@ -6,6 +6,7 @@ description: 测试当前时间是在某个时间之后还是之前，或者今�
 related_conditions:
   - schedule.is_on
   - calendar.is_event_active
+search: false
 ---
 
 # 时间

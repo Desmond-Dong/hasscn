@@ -6,6 +6,7 @@ description: 请求 Abode 摄像头拍摄一张新的静态图像。 本页属�
 related_actions:
   - abode.change_setting
   - abode.trigger_automation
+search: false
 ---
 
 # 拍摄图像

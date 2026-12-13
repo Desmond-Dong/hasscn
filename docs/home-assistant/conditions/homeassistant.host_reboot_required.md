@@ -5,6 +5,7 @@ domain: homeassistant
 description: 测试主机是否需要重启才能应用已安装的更新或已更改的设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - homeassistant.restart_required
+search: false
 ---
 
 # 主机需要重启

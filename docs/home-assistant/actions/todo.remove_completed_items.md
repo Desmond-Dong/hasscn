@@ -6,6 +6,7 @@ description: 从待办列表中移除所有已完成的条目。 本页属于 Ho
 related_actions:
   - todo.remove_item
   - todo.get_items
+search: false
 ---
 
 # 移除已完成的待办事项

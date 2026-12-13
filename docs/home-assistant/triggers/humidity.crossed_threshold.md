@@ -5,6 +5,7 @@ domain: humidity
 description: 当一个或多个相对湿度值越过阈值时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - humidity.changed
+search: false
 ---
 
 # 相对湿度越过阈值

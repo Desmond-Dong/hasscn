@@ -6,6 +6,7 @@ description: 取消 Renault 车辆的空调。 本页属于 Home Assistant 中�
 related_actions:
   - renault.ac_start
   - renault.ac_set_schedules
+search: false
 ---
 
 # 取消空调

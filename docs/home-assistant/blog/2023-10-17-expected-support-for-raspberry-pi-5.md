@@ -1,6 +1,7 @@
 ---
 title: 预计支持在 Raspberry Pi 5 上运行 Home Assistant OS
 description: Raspberry Pi 5 上的 Home Assistant OS 稳定支持预计于 2023 年底/2024 年初推出 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 预计支持在 Raspberry Pi 5 上运行 Home Assistant OS

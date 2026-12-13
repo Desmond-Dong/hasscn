@@ -6,6 +6,7 @@ description: 将某个主题上的所有消息写入文件以进行调试。 本
 related_actions:
   - mqtt.publish
   - mqtt.reload
+search: false
 ---
 
 # 导出

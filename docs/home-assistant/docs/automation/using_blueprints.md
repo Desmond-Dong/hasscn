@@ -1,6 +1,7 @@
 ---
 title: 使用自动化蓝图
 description: 蓝图（Blueprint）是 Home Assistant 社区分享的现成自动化。安装一个蓝图，只需填写几个字段即可创建自己的自动化，无需 YAML。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 使用自动化蓝图

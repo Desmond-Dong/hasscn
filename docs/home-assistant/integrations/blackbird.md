@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - media_player
 description: 如何将 Monoprice Blackbird 4k 8x8 HDBaseT 矩阵切换器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Monoprice Blackbird 矩阵切换器** 集成 允许您通过串口或 IP 连接控制 [Monoprice Blackbird 矩阵切换器](https://www.monoprice.com/product?p_id=21819)（8x8），此集成不支持 4x4 矩阵切换器。

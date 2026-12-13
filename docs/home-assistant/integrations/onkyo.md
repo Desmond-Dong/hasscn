@@ -16,6 +16,7 @@ ha_platforms:
   - media_player
   - switch
 description: 将 Onkyo 和部分 Pioneer 功放集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Onkyo** 集成 集成允许您使用 Home Assistant 控制 [Onkyo](https://www.onkyo.com) 和 [Integra](http://www.integrahometheater.com)（2011 年及以后）以及 [Pioneer](https://www.pioneerelectronics.com)（2016 年及以后）的功放。

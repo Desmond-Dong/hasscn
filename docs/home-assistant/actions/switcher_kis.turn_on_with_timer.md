@@ -3,6 +3,7 @@ title: 定时开启
 action: switcher_kis.turn_on_with_timer
 domain: switcher_kis
 description: 在设定的分钟数内开启 Switcher 电源设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 定时开启

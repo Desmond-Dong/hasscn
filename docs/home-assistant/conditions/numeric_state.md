@@ -7,6 +7,7 @@ related_conditions:
   - state
   - temperature.is_value
   - power.is_value
+search: false
 ---
 
 # 数值状态

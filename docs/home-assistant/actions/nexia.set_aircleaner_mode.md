@@ -7,6 +7,7 @@ related_actions:
   - nexia.set_humidify_setpoint
   - nexia.set_dehumidify_setpoint
   - nexia.set_hvac_run_mode
+search: false
 ---
 
 # 设置空气净化器模式

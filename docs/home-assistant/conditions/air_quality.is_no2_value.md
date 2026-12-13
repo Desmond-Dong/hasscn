@@ -7,6 +7,7 @@ related_conditions:
   - air_quality.is_no_value
   - air_quality.is_n2o_value
   - air_quality.is_ozone_value
+search: false
 ---
 
 # 二氧化氮数值

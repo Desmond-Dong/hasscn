@@ -7,6 +7,7 @@ related_actions:
   - upb.link_fade_start
   - upb.link_fade_stop
   - upb.link_deactivate
+search: false
 ---
 
 # 跳转到链接

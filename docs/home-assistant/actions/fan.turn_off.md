@@ -6,6 +6,7 @@ description: 关闭风扇。 本页属于 Home Assistant 中文文档，适合�
 related_actions:
   - fan.turn_on
   - fan.toggle
+search: false
 ---
 
 # 关闭风扇

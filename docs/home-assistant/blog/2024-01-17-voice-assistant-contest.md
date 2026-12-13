@@ -1,6 +1,7 @@
 ---
 title: 语音助手大赛——一起来动手制作，赢取奖品吧！
 description: 我们将于1月17日至3月10日期间举办一场语音助手大赛。你有机会赢得 Home Assistant Green、Home Assistant SkyConnect，以及与我们一同直播、分享你的作品的机会。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 语音助手大赛——一起来动手制作，赢取奖品吧！

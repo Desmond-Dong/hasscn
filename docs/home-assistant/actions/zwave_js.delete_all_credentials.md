@@ -6,6 +6,7 @@ description: 删除 Z-Wave 门锁上属于单个用户的所有凭证。 本页�
 related_actions:
   - zwave_js.delete_credential
   - zwave_js.set_credential
+search: false
 ---
 
 # 删除所有凭证

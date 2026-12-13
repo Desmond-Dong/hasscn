@@ -3,6 +3,7 @@ title: 计时器已暂停
 trigger: timer_list.timer_paused
 domain: timer_list
 description: 在计时器被暂停时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 计时器已暂停

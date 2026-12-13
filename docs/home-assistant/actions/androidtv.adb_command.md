@@ -8,6 +8,7 @@ related_actions:
   - androidtv.learn_sendevent
   - androidtv.download
   - androidtv.upload
+search: false
 ---
 
 # ADB 命令

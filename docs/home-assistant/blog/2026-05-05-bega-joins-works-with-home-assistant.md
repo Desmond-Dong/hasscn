@@ -1,6 +1,7 @@
 ---
 title: BEGA 加入 Works with Home Assistant
 description: BEGA 为 Works with Home Assistant 带来一系列造型精美的室内外照明产品，这也是我们迄今所见单次新增认证设备数量最多的一次！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # BEGA 加入 Works with Home Assistant

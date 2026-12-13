@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - notify
 description: 有关如何将 Signal Messenger 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Signal Messenger** 集成 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-api) 将来自 Home Assistant 的通知发送到您的 Android 或 iOS 设备。

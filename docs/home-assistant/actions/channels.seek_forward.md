@@ -6,6 +6,7 @@ description: 按 Channels 应用中设置的秒数快进。 本页属于 Home As
 related_actions:
   - channels.seek_backward
   - channels.seek_by
+search: false
 ---
 
 # 快进

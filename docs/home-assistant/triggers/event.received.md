@@ -10,6 +10,7 @@ related_triggers:
   - button.pressed
   - button.held
   - button.hold_ended
+search: false
 ---
 
 # 事件接收

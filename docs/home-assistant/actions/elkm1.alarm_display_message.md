@@ -6,6 +6,7 @@ description: 在 Elk-M1 区域的键盘上显示一条文本消息。 本页属�
 related_actions:
   - elkm1.speak_phrase
   - elkm1.speak_word
+search: false
 ---
 
 # 警报显示消息

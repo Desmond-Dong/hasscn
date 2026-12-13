@@ -12,6 +12,7 @@ since: 2023.1
 related_functions:
   - flatten
   - set
+search: false
 ---
 
 # 随机打乱列表：shuffle

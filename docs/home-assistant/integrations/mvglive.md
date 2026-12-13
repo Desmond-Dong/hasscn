@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将慕尼黑公共交通的发车时间集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MVG** 集成 集成可以为您提供慕尼黑公共交通网络中下一班公交、有轨电车、地铁或火车在最近车站或站点的发车时间。线路号和目的地等更多详细信息会显示在属性中。

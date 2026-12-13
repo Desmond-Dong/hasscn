@@ -7,6 +7,7 @@ related_actions:
   - lawn_mower.start_mowing
   - lawn_mower.pause
   - lawn_mower.stop
+search: false
 ---
 
 # 让割草机返回充电座

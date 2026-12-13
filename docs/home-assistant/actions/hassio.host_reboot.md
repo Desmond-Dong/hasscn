@@ -8,6 +8,7 @@ related_actions:
 related:
   - docs: /common-tasks/general/restarting/#rebooting-the-system
   - title: 重启系统
+search: false
 ---
 
 # 重启主机系统

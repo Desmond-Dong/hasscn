@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 ARWN 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Ambient Radio Weather Network** 集成 是 [Ambient Radio Weather Network](https://github.com/sdague/arwn) 项目的客户端。它收集气象站数据，并将其发布到 MQTT 子树中。

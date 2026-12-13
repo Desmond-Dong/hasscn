@@ -3,6 +3,7 @@ type: card
 title: 实体筛选卡片
 sidebar_label: 实体筛选
 description: 实体筛选卡片允许您定义一个实体列表，仅当它们处于特定状态时才进行跟踪。非常适合显示您忘记关闭的灯，或仅当人们在家时显示人员列表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 实体筛选卡片

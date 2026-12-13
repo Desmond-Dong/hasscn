@@ -17,6 +17,7 @@ ha_platforms:
   - climate
   - switch
 description: 通过本地网络在本地控制 Trane 和 American Standard 温控器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Trane Local

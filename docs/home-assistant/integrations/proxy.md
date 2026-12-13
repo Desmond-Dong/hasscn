@@ -11,6 +11,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - camera
 description: 在 Home Assistant 中集成摄像头代理的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Camera Proxy**（摄像头代理）集成 允许您将另一个摄像头的输出通过后处理例程，并生成一个带有后处理输出的新摄像头。

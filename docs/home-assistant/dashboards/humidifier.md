@@ -10,6 +10,7 @@ related:
   - title: 仪表盘卡片
   - docs: /dashboards/naming/
   - title: 实体与卡片命名
+search: false
 ---
 
 # 加湿器卡片

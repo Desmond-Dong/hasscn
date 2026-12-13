@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 与 SSH
 description: 通过安全 shell 隧道访问 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 与 SSH

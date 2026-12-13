@@ -7,6 +7,7 @@ related_actions:
   - shopping_list.add_item
   - shopping_list.complete_item
   - shopping_list.clear_completed_items
+search: false
 ---
 
 # 移除购物清单项目

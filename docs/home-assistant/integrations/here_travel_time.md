@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 有关如何将 HERE travel time 添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **HERE Travel Time** 集成通过 [HERE Routing API](https://www.here.com/docs/bundle/routing-api-developer-guide-v8/page/README.html) 提供行程时间。

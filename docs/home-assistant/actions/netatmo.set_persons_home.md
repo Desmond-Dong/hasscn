@@ -6,6 +6,7 @@ description: 将一组人员标记为在 Netatmo 室内摄像头处在家。 本
 related_actions:
   - netatmo.set_person_away
   - netatmo.set_camera_light
+search: false
 ---
 
 # 设置在家人员

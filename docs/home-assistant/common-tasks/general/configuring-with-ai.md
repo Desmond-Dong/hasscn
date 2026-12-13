@@ -8,6 +8,7 @@ related:
   - title: Model Context Protocol
   - docs: /docs/configuration/troubleshooting/#troubleshooting-with-ai
   - title: 使用 AI 进行故障排除
+search: false
 ---
 
 # 使用 AI 配置 Home Assistant

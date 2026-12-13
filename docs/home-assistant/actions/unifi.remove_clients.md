@@ -5,6 +5,7 @@ domain: unifi
 description: 清理 UniFi Network 应用程序中短暂存在的客户端。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - unifi.reconnect_client
+search: false
 ---
 
 # 从 UniFi Network 中移除客户端

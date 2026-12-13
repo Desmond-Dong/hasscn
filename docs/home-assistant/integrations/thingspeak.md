@@ -7,6 +7,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 description: 在 ThingSpeak 中记录一个实体 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **ThingSpeak** 集成 让 Home Assistant 与 [ThingSpeak API](https://thingspeak.mathworks.com/) 进行通信。

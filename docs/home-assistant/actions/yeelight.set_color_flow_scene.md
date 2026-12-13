@@ -7,6 +7,7 @@ related_actions:
   - yeelight.start_flow
   - yeelight.set_color_scene
   - yeelight.set_auto_delay_off_scene
+search: false
 ---
 
 # 设置色彩流动场景

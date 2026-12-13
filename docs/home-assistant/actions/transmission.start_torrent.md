@@ -6,6 +6,7 @@ description: 在 Transmission 中开始下载种子。 本页属于 Home Assista
 related_actions:
   - transmission.stop_torrent
   - transmission.get_torrents
+search: false
 ---
 
 # 开始下载种子

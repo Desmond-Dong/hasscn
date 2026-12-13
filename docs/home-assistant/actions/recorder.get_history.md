@@ -9,6 +9,7 @@ related_actions:
   - recorder.purge_entities
   - recorder.enable
   - recorder.disable
+search: false
 ---
 
 # 获取 Recorder 历史记录

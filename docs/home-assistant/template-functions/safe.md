@@ -12,6 +12,7 @@ related_functions:
   - escape
   - forceescape
   - striptags
+search: false
 ---
 
 # 标记为安全 HTML：safe

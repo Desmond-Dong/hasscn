@@ -7,6 +7,7 @@ description: 使用 AI 运行一项生成数据的任务，例如文本或结构
 related_actions:
   - ai_task.evaluate
   - ai_task.generate_image
+search: false
 ---
 
 # 生成数据

@@ -6,6 +6,7 @@ description: 在 Yamaha 功放上选择一个场景。 本页属于 Home Assista
 related_actions:
   - yamaha.enable_output
   - yamaha.menu_cursor
+search: false
 ---
 
 # 选择场景

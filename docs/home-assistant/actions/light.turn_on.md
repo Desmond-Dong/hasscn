@@ -7,6 +7,7 @@ since: 0.7
 related_actions:
   - light.turn_off
   - light.toggle
+search: false
 ---
 
 # 打开灯光

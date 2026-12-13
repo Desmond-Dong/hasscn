@@ -6,6 +6,7 @@ description: 以赫兹为单位设置 KEF 音箱的低音炮输出低通频率�
 related_actions:
   - kef.set_mode
   - kef.set_high_hz
+search: false
 ---
 
 # 设置低频赫兹

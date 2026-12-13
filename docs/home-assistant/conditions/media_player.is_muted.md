@@ -6,6 +6,7 @@ description: 测试一个或多个媒体播放器是否已静音。 本页属于
 related_conditions:
   - media_player.is_unmuted
   - media_player.is_volume
+search: false
 ---
 
 # 媒体播放器已静音

@@ -6,6 +6,7 @@ description: 覆盖网关上的最大相对调制级别。 本页属于 Home Ass
 related_actions:
   - opentherm_gw.set_control_setpoint
   - opentherm_gw.set_central_heating_ovrd
+search: false
 ---
 
 # 设置最大调制

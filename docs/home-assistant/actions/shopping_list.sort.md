@@ -6,6 +6,7 @@ description: 按名称对购物清单中的所有条目进行排序。 本页属
 related_actions:
   - shopping_list.add_item
   - shopping_list.complete_all
+search: false
 ---
 
 # 排序购物清单

@@ -6,6 +6,7 @@ description: 将文件从您的 Home Assistant 实例上传到 Android 或 Fire 
 related_actions:
   - androidtv.download
   - androidtv.adb_command
+search: false
 ---
 
 # 上传

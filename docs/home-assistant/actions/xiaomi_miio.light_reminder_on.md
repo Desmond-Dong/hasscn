@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 启用小米飞利浦 Eyecare 智能台灯 2 的用眼疲劳提醒。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.light_reminder_off
+search: false
 ---
 
 # 打开护眼提醒

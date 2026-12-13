@@ -13,6 +13,7 @@ related_functions:
   - float
   - int
   - clamp
+search: false
 ---
 
 # 绝对值：abs

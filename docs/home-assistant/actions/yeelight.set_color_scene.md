@@ -7,6 +7,7 @@ related_actions:
   - yeelight.set_hsv_scene
   - yeelight.set_color_temp_scene
   - yeelight.set_color_flow_scene
+search: false
 ---
 
 # 设置颜色场景

@@ -5,6 +5,7 @@ domain: wemo
 description: 设置 WeMo 加湿器的目标湿度。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - wemo.reset_filter_life
+search: false
 ---
 
 # 设置湿度

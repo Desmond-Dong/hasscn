@@ -4,6 +4,7 @@ action: habitica.accept_quest
 domain: habitica
 response: optional
 description: 接受您的 Habitica 队伍中待处理的任务邀请。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 接受任务邀请

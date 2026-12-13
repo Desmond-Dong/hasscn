@@ -6,6 +6,7 @@ description: 当一个或多个媒体播放器的音量越过某个阈值时触�
 related_triggers:
   - media_player.volume_changed
   - media_player.muted
+search: false
 ---
 
 # 媒体播放器音量越过阈值

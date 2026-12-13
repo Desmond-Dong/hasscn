@@ -4,6 +4,7 @@ description: 关于配置不同身份验证提供程序的指南。 本页属于
 related:
   - docs: /docs/configuration/
   - title: configuration.yaml 文件
+search: false
 ---
 
 身份验证提供程序（authentication provider）是 Home Assistant 在你登录时用于验证身份的方法。它决定了你_如何_证明自己是谁：通过输入用户名和密码、通过从受信任的网络连接，或通过使用外部命令。

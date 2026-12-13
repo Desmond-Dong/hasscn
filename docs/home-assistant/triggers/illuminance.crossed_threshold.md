@@ -7,6 +7,7 @@ related_triggers:
   - illuminance.changed
   - illuminance.detected
   - illuminance.cleared
+search: false
 ---
 
 # 照度越过阈值

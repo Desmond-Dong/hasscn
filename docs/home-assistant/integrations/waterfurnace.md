@@ -15,6 +15,7 @@ ha_platforms:
   - climate
   - sensor
 description: 如何将 WaterFurnace 地热系统集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # WaterFurnace

@@ -5,6 +5,7 @@ domain: unifiprotect
 description: 添加一条可显示在 UniFi Protect 门铃上的自定义消息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - unifiprotect.remove_doorbell_text
+search: false
 ---
 
 # 添加门铃文本

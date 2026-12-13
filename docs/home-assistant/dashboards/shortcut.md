@@ -10,6 +10,7 @@ related:
   - title: 磁贴卡片
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 快捷方式卡片

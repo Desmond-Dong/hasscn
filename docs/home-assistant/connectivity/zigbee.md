@@ -7,6 +7,7 @@ related:
   - title: Zigbee Home Automation 集成
   - docs: /connect/zbt-2/
   - title: Home Assistant Connect ZBT-2
+search: false
 ---
 
 # Zigbee

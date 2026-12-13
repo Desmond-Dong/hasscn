@@ -6,6 +6,7 @@ description: 在 Honeywell 恒温器上设置一个在指定时间结束的临�
 related_actions:
   - climate.set_temperature
   - climate.set_preset_mode
+search: false
 ---
 
 # 设置保持至指定时间

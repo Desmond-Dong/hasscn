@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - wordwrap
   - truncate
+search: false
 ---
 
 # 统计文本中的单词数：wordcount

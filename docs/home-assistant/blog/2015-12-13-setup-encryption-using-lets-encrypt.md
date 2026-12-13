@@ -1,6 +1,7 @@
 ---
 title: '使用 Let''s Encrypt 设置加密'
 description: 关于如何使用 Home Assistant 加密连接的教程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用 Let's Encrypt 设置加密

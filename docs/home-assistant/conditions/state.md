@@ -6,6 +6,7 @@ description: 测试实体或其某个属性是否具有特定状态。 本页属
 related_conditions:
   - light.is_on
   - zone.in_zone
+search: false
 ---
 
 # 状态

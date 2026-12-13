@@ -5,6 +5,7 @@ domain: kodi
 description: 使用可选参数调用 Kodi JSON-RPC API 方法。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - kodi.add_to_playlist
+search: false
 ---
 
 # 调用方法

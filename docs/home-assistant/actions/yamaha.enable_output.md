@@ -6,6 +6,7 @@ description: 启用或禁用 Yamaha 功放上的输出端口。 本页属于 Hom
 related_actions:
   - yamaha.menu_cursor
   - yamaha.select_scene
+search: false
 ---
 
 # 启用输出

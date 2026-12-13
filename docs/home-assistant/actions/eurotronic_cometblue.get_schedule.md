@@ -7,6 +7,7 @@ description: 检索一个或多个设备已配置的供暖时间段。 本页属
 since: 2026.7
 related_actions:
   - eurotronic_cometblue.set_schedule
+search: false
 ---
 
 # 获取时间表

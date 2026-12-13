@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - notify
 description: Matrix 聊天机器人支持 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 本 集成 允许您向 Matrix 房间发送消息，并对 Matrix 房间中的消息作出响应。对命令的响应是通过在某个已配置的命令被触发时触发一个事件来实现的。

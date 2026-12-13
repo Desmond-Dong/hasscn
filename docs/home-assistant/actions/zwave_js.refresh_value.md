@@ -3,6 +3,7 @@ title: 刷新值
 action: zwave_js.refresh_value
 domain: zwave_js
 description: 强制刷新 Z-Wave 实体的值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 刷新值

@@ -6,6 +6,7 @@ description: 在您的 Abode 系统上触发一个自动化。 本页属于 Home
 related_actions:
   - abode.capture_image
   - abode.change_setting
+search: false
 ---
 
 # 触发自动化

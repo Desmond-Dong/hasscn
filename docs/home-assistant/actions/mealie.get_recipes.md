@@ -8,6 +8,7 @@ related_actions:
   - mealie.get_recipe
   - mealie.import_recipe
   - mealie.get_mealplan
+search: false
 ---
 
 # 获取食谱

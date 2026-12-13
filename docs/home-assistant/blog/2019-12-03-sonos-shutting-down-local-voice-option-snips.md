@@ -1,6 +1,7 @@
 ---
 title: Sonos 将关停本地语音选项 Snips
 description: 在收购 Snips 之后，Sonos 决定关停构建本地语音控制的选项。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Sonos 将关停本地语音选项 Snips

@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 在 Home Assistant 中通过 MQTT 与提供文本能力的设备进行交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 文本** 集成允许您集成那些显示可远程设置文本的设备。此外，还可以使用 MQTT 监控文本状态。

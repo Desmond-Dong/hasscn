@@ -7,6 +7,7 @@ related_actions:
   - todo.get_items
   - todo.update_item
   - todo.remove_item
+search: false
 ---
 
 # 添加待办列表项

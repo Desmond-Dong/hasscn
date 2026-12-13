@@ -14,6 +14,7 @@ ha_platforms:
   - sensor
   - switch
 description: 如何在 Home Assistant 中集成 XS1 网关的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 适用于 Home Assistant 的 [EZcontrol XS1](http://www.ezcontrol.de/content/view/36/28/) 集成允许您观察和控制 XS1 网关上配置的设备。有关使用此网关的更多信息，请参阅官方文档 [Bedienungsanleitung v3.0.0.0](http://www.ezcontrol.de/support/downloads/XS1/xs1manual/Bedienungsanleitung_EZcontrol_XS1_3.0.0.0-2.pdf)。

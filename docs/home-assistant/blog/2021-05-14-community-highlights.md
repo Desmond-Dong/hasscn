@@ -1,6 +1,7 @@
 ---
 title: 社区精选：第 21 期
 description: 打电话时静音媒体播放器，开始使用汽车遥测数据，并通过 Minecraft 控制灯光 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区精选：第 21 期

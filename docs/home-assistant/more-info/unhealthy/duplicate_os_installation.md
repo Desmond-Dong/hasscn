@@ -1,6 +1,7 @@
 ---
 title: 重复的 Home Assistant OS 安装
 description: 如何解决同一系统上存在多个 Home Assistant OS 安装所导致的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 重复的 Home Assistant OS 安装

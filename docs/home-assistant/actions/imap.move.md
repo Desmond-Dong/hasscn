@@ -7,6 +7,7 @@ related_actions:
   - imap.seen
   - imap.delete
   - imap.fetch
+search: false
 ---
 
 # 移动邮件

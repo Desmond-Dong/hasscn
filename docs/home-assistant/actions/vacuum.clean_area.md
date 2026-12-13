@@ -3,6 +3,7 @@ title: 用吸尘器清扫区域
 action: vacuum.clean_area
 domain: vacuum
 description: 使用吸尘器分区清扫指定的已映射区域。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 用吸尘器清扫区域

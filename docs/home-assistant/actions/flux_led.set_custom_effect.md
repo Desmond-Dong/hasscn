@@ -6,6 +6,7 @@ description: 在 Magic Home 灯上设置自定义灯光效果。 本页属于 Ho
 related_actions:
   - flux_led.set_zones
   - flux_led.set_music_mode
+search: false
 ---
 
 # 设置自定义效果

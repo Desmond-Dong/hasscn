@@ -12,6 +12,7 @@ related_functions:
   - escape
   - replace
   - trim
+search: false
 ---
 
 # 去除 HTML 标签：striptags

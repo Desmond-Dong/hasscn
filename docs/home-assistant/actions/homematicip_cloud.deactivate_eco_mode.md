@@ -7,6 +7,7 @@ related_actions:
   - homematicip_cloud.activate_eco_mode_with_duration
   - homematicip_cloud.activate_eco_mode_with_period
   - homematicip_cloud.deactivate_vacation
+search: false
 ---
 
 # 停用节能模式

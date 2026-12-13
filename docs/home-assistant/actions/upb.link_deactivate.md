@@ -8,6 +8,7 @@ related_actions:
   - upb.link_fade_start
   - upb.link_fade_stop
   - upb.link_blink
+search: false
 ---
 
 # 停用链接

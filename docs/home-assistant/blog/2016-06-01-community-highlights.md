@@ -1,6 +1,7 @@
 ---
 title: 社区亮点
 description: 展示我们社区中一些出色的项目和视频。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点

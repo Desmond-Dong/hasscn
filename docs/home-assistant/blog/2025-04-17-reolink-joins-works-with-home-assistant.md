@@ -1,6 +1,7 @@
 ---
 title: Reolink 加入 Works with Home Assistant 计划
 description: 提供该计划首批认证的摄像头和门铃。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Reolink 加入 Works with Home Assistant 计划

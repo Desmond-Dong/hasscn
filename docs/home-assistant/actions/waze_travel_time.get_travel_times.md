@@ -4,6 +4,7 @@ action: waze_travel_time.get_travel_times
 domain: waze_travel_time
 response: required
 description: 获取两个地点之间的路线备选方案和行程时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取行程时间

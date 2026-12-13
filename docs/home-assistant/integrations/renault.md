@@ -19,6 +19,7 @@ ha_platforms:
   - select
   - sensor
 description: 有关如何通过 My Renault 服务将您的 Renault、Dacia 或 Alpine 车辆集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Renault

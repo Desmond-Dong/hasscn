@@ -5,6 +5,7 @@ domain: system_log
 description: 向 Home Assistant 系统日志写入自定义条目。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - system_log.clear
+search: false
 ---
 
 # 写入系统日志

@@ -6,6 +6,7 @@ description: 更改 Genius Hub 区域的模式。 本页属于 Home Assistant �
 related_actions:
   - geniushub.set_zone_override
   - geniushub.set_switch_override
+search: false
 ---
 
 # 设置区域模式

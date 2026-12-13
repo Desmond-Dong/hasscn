@@ -7,6 +7,7 @@ description: 更改 LG webOS 电视的当前声音输出。 本页属于 Home As
 related_actions:
   - webostv.button
   - webostv.command
+search: false
 ---
 
 # 选择声音输出

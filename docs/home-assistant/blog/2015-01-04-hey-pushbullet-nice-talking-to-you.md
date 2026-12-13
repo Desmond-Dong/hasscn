@@ -1,6 +1,7 @@
 ---
 title: 你好 PushBullet，很高兴与你对话
 description: 介绍全新的 notify 组件和 PushBullet 平台 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 你好 PushBullet，很高兴与你对话

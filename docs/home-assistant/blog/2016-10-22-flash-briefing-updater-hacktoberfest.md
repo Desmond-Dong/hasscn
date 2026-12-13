@@ -1,6 +1,7 @@
 ---
 title: 0.31：为您播报新闻、一些严肃的事情、惊悚的黑客玩法以及一项破坏性的 Z-Wave 变更
 description: 支持 Alexa Flash Briefing API、持久通知中的 Markdown、全新的 updater 组件、Hacktoberfest 以及破坏性的 Z-Wave 变更。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.31：为您播报新闻、一些严肃的事情、惊悚的黑客玩法以及一项破坏性的 Z-Wave 变更

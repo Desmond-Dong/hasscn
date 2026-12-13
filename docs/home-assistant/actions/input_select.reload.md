@@ -6,6 +6,7 @@ description: 从 YAML 配置中重新加载输入选择辅助元素。 本页属
 related_actions:
   - input_select.select_option
   - input_select.set_options
+search: false
 ---
 
 # 重新加载输入选择

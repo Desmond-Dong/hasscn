@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - climate
 description: 如何将 Escea 壁炉与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Escea** 集成支持对本地 [Escea](https://escea.com/) 壁炉进行监控和控制。这些壁炉在新西兰制造，并在澳大利亚和新西兰各地销售。

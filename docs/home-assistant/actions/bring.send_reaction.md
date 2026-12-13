@@ -5,6 +5,7 @@ domain: bring
 description: 向 Bring! 列表上的最近动态发送表情回应。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - bring.send_message
+search: false
 ---
 
 # 发送表情回应

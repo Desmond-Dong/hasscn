@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 禁用小米飞利浦智睿护眼台灯二代的眼部疲劳提醒。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.light_reminder_on
+search: false
 ---
 
 # 关闭灯光提醒

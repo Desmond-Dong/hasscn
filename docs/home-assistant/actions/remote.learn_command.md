@@ -6,6 +6,7 @@ description: 向受支持的遥控器实体教授一个或多个命令。 本页
 related_actions:
   - remote.send_command
   - remote.delete_command
+search: false
 ---
 
 # 学习遥控器命令

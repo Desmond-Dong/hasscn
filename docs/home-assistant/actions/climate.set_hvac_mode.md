@@ -8,6 +8,7 @@ related_actions:
   - climate.set_preset_mode
   - climate.turn_on
   - climate.turn_off
+search: false
 ---
 
 # 设置恒温器 HVAC 模式

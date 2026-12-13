@@ -1,6 +1,7 @@
 ---
 title: 推出 Works with Home Assistant 计划
 description: 我们的目标是与制造商携手合作，为我们共同的用户群体打造最佳体验。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 推出 Works with Home Assistant 计划

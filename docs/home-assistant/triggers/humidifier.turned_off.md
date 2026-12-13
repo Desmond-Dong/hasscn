@@ -7,6 +7,7 @@ related_triggers:
   - humidifier.turned_on
   - humidifier.started_humidifying
   - humidifier.started_drying
+search: false
 ---
 
 # 加湿器已关闭

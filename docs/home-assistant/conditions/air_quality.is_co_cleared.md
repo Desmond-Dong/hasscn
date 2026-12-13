@@ -6,6 +6,7 @@ description: 测试一个或多个一氧化碳传感器是否已解除警报。 
 related_conditions:
   - air_quality.is_co_detected
   - air_quality.is_co_value
+search: false
 ---
 
 # 一氧化碳已解除

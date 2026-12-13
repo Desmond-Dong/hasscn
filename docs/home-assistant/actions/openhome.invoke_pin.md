@@ -3,6 +3,7 @@ title: 播放固定内容
 action: openhome.invoke_pin
 domain: openhome
 description: 开始播放 Linn 或 OpenHome 设备上固定的内容。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 播放固定内容

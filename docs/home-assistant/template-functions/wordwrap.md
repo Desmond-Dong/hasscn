@@ -12,6 +12,7 @@ related_functions:
   - truncate
   - indent
   - wordcount
+search: false
 ---
 
 # 按行宽换行文本：wordwrap

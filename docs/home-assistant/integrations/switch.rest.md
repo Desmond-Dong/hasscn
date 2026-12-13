@@ -12,6 +12,7 @@ ha_platforms:
   - sensor
   - switch
 description: 如何将 REST 开关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RESTful 开关**（RESTful Switch）集成允许您控制支持 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 的指定端点。该开关可以通过 GET 获取状态，并通过 POST 在指定的 REST 资源上设置状态。

@@ -5,6 +5,7 @@ domain: input_datetime
 description: 设置输入日期时间的日期和/或时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - input_datetime.reload
+search: false
 ---
 
 # 设置输入日期时间（input datetime）的值

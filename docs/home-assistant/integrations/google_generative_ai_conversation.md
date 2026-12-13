@@ -27,6 +27,7 @@ ha_platforms:
   - stt
   - tts
 description: 有关如何将 Google Gemini 集成为对话代理的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Google Gemini

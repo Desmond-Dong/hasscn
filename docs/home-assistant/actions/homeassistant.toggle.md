@@ -6,6 +6,7 @@ description: 在单个动作中切换任意域下的一个或多个实体的开�
 related_actions:
   - homeassistant.turn_on
   - homeassistant.turn_off
+search: false
 ---
 
 # 通用切换

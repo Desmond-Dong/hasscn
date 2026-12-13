@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 如何将 MQTT 按钮集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 按钮**集成集成（integration）允许您在前端按下按钮或调用按钮按下动作时发送 MQTT 消息。这可用于暴露远程设备的某些服务，例如重启。

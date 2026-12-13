@@ -2,6 +2,7 @@
 title: 此触发器没有对应页面
 description: 您请求的触发器没有文档页面。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 sidebar: false
+search: false
 ---
 
 # 此触发器没有对应页面

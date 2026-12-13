@@ -4,6 +4,7 @@ action: file.read_file
 domain: file
 response: required
 description: 读取一个文件并在响应中返回其内容。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 读取文件

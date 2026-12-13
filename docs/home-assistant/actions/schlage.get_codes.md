@@ -7,6 +7,7 @@ description: 返回存储在 Schlage 锁上的所有 PIN 码。 本页属于 Hom
 related_actions:
   - schlage.add_code
   - schlage.delete_code
+search: false
 ---
 
 # 获取 PIN 码

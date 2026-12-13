@@ -18,6 +18,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Lektrico 充电站与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Lektrico Charging Station

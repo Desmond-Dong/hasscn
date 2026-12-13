@@ -6,6 +6,7 @@ description: 设置 LED 状态。 本页属于 Home Assistant 中文文档，适
 related_actions:
   - lcn.relays
   - lcn.pck
+search: false
 ---
 
 # LED

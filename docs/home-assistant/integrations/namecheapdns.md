@@ -14,6 +14,7 @@ ha_config_flow: true
 ha_codeowners:
   - @tr4nt0r
 description: 让您的 Namecheap 动态 DNS 保持最新 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Namecheap DynamicDNS

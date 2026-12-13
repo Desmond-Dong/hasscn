@@ -3,6 +3,7 @@ title: 选择图片
 action: collection_image.select_image
 domain: collection_image
 description: 将图片实体更新为所选图片。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 选择图片

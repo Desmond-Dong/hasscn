@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 与 The Things Network（TTN）
 description: 如何将 The Things Network（TTN）的 MQTT 消息传输到本地 broker。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 与 The Things Network（TTN）

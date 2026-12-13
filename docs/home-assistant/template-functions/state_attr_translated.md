@@ -13,6 +13,7 @@ related_functions:
   - state_attr
   - state_translated
   - states
+search: false
 ---
 
 # 获取翻译后的属性值：state_attr_translated

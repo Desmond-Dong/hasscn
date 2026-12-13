@@ -3,6 +3,7 @@ title: 识别
 action: elgato.identify
 domain: elgato
 description: 让 Elgato Light 短暂闪烁，以便识别它或将其用作视觉通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 识别

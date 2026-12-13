@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 EnOcean 设备连接到 Home Assistant 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [EnOcean](https://en.wikipedia.org/wiki/EnOcean) 标准被众多不同的厂商所支持。市场上有许多不同种类的开关和传感器，它们通常采用能量采集技术获取电力，因此无需电池。

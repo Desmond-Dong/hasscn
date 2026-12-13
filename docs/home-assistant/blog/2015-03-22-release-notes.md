@@ -1,6 +1,7 @@
 ---
 title: 2015 年 3 月 22 日发布说明
 description: 新增对 SabNZBD、Pushover、场景和脚本的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 Home Assistant 的新版本刚刚发布。它包含了由 [jamespcole](https://github.com/jamespcole)、[andythigpen](https://github.com/andythigpen)、[trainman419](https://github.com/trainman419) 和 [我](https://github.com/balloob) 贡献的错误修复。它还添加了一系列出色的新功能：

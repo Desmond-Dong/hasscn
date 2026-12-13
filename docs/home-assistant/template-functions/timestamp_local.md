@@ -13,6 +13,7 @@ related_functions:
   - timestamp_custom
   - as_timestamp
   - as_local
+search: false
 ---
 
 # 将时间戳格式化为本地时间：timestamp_local

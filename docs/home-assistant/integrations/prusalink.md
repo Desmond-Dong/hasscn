@@ -21,6 +21,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 使用 PrusaLink 监控 Prusa 3D 打印机的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # PrusaLink

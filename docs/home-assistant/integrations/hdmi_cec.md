@@ -12,6 +12,7 @@ ha_platforms:
   - media_player
   - switch
 description: 通过 Home Assistant 与 HDMI-CEC 交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # HDMI-CEC

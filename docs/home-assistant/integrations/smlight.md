@@ -20,6 +20,7 @@ ha_platforms:
   - switch
   - update
 description: SMLIGHT SLZB 集成允许用户直接在 Home Assistant 中监控和管理其 SMLIGHT SLZB 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # SMLIGHT SLZB

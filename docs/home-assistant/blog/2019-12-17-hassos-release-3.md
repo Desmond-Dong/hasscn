@@ -1,6 +1,7 @@
 ---
 title: HassOS 3 released! Raspberry Pi 4 support
 description: HassOS 更新：Raspberry Pi 4 现已获得官方支持！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # HassOS 3 released! Raspberry Pi 4 support

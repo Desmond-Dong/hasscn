@@ -10,6 +10,7 @@ related_actions:
 related:
   - docs: /common-tasks/general/restarting/#restarting-home-assistant
   - title: 重启 Home Assistant
+search: false
 ---
 
 # 重启 Home Assistant

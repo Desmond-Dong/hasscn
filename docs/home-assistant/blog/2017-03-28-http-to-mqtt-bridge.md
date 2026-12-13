@@ -1,6 +1,7 @@
 ---
 title: HTTP 到 MQTT 桥接
 description: 如何使用 MQTT 将 IFTTT 与 HA 集成 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # HTTP 到 MQTT 桥接

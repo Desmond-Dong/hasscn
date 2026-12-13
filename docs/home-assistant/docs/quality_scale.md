@@ -4,6 +4,7 @@ description: 关于集成分类的详细信息。 本页属于 Home Assistant �
 related:
   - url: https://contributors.home-assistant.io/core/quality-scale/
   - title: 关于集成质量分级的开发者文档
+search: false
 ---
 
 # 质量分级

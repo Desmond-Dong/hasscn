@@ -6,6 +6,7 @@ description: 设置气候设备的目标湿度。 本页属于 Home Assistant �
 related_actions:
   - climate.set_temperature
   - climate.set_hvac_mode
+search: false
 ---
 
 # 设置恒温器目标湿度

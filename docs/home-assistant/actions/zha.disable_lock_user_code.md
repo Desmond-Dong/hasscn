@@ -7,6 +7,7 @@ related_actions:
   - zha.enable_lock_user_code
   - zha.set_lock_user_code
   - zha.clear_lock_user_code
+search: false
 ---
 
 # 禁用门锁用户

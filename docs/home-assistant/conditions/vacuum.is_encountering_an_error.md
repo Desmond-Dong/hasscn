@@ -3,6 +3,7 @@ title: 吸尘器遇到错误
 condition: vacuum.is_encountering_an_error
 domain: vacuum
 description: 当吸尘器处于错误状态时通过。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 吸尘器遇到错误

@@ -1,6 +1,7 @@
 ---
 title: 在 Orange Pi Zero 上运行 Home Assistant
 description: 在 Orange Pi Zero 上使用 armbian 安装 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 在 Orange Pi Zero 上运行 Home Assistant

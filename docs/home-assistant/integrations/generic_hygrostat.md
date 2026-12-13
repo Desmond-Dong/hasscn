@@ -17,6 +17,7 @@ ha_codeowners:
 ha_platforms:
   - humidifier
 description: 虚拟恒湿设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Generic hygrostat**（通用恒湿器）集成 是一个在 Home Assistant 中实现的虚拟恒湿器。它在底层使用一个传感器和一个连接到加湿器或除湿器的开关。在加湿器模式下，如果测得的湿度低于目标湿度，加湿器将被打开，并在达到所需湿度时关闭。在除湿器模式下，如果测得的湿度高于目标湿度，除湿器将被打开，并在达到所需湿度时关闭。一个 Generic Hygrostat 实体（entity）只能控制一个开关。如果您需要激活两个开关，一个用于加湿器，一个用于除湿器，则需要两个 Generic Hygrostat 实体。

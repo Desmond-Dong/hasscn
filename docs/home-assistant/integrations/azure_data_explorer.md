@@ -12,6 +12,7 @@ ha_config_flow: true
 ha_codeowners:
   - @kaareseras
 description: Azure Data Explorer 集成的设置 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Azure Data Explorer](https://azure.microsoft.com/en-us/services/data-explorer/) 是一个高性能的时序数据库、查询引擎和仪表盘工具。Home Assistant 的 **Azure Data Explorer** 集成 允许您接入 Home Assistant 事件总线，并将事件转发到 Azure Data Explorer 以进行分析和仪表盘展示。之后，数据可以在构建仪表盘、PowerBi 和 Grafana 等工具中查看。

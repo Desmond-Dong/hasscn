@@ -13,6 +13,7 @@ ha_platforms:
   - button
   - diagnostics
 description: Google Home 集成的设置 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Google Home** 集成 集成允许您通过手机、平板电脑或 Google Nest 设备上的 Google Home 控制 Home Assistant 设备。

@@ -8,6 +8,7 @@ related_actions:
   - lifx.effect_sky
   - lifx.effect_flame
   - lifx.effect_stop
+search: false
 ---
 
 # 色彩扫掠效果

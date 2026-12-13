@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何将 Input text 集成接入 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Input text**（输入文本）集成 让您可以创建一个文本 辅助元素：一个存储您可自行设置的文本值的实体（entity）。由于该值不与物理设备绑定，您可以将其作为自动化、脚本和仪表盘的可调节文本设置。例如，您可以创建一个文本辅助元素来存储状态消息、名称或代码。它还可以设置为密码模式，在您输入时隐藏文本。

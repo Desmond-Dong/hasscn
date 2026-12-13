@@ -17,6 +17,7 @@ related_functions:
   - ge
   - lt
   - le
+search: false
 ---
 
 # 测试相等：eq

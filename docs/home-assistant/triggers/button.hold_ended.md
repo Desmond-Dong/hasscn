@@ -7,6 +7,7 @@ related_triggers:
   - button.held
   - button.pressed
   - event.received
+search: false
 ---
 
 # 按钮长按结束

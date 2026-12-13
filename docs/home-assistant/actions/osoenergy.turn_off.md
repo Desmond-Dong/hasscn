@@ -5,6 +5,7 @@ domain: osoenergy
 description: 关闭 OSO Energy 热水器的加热。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - osoenergy.turn_on
+search: false
 ---
 
 # 关闭加热

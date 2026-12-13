@@ -33,6 +33,7 @@ ha_platforms:
   - time
   - weather
 description: 将 KNX 组件与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [KNX](https://www.knx.org) 集成将 Home Assistant 连接到您的 KNX 安装，让您可以控制 KNX 设备、响应报文，并将其他集成的实体状态变化转发到您的 KNX 总线。

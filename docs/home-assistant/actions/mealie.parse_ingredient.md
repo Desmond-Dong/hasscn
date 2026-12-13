@@ -9,6 +9,7 @@ related_actions:
   - mealie.get_recipe
   - mealie.get_shopping_list_items
   - todo.add_item
+search: false
 ---
 
 # 解析食材

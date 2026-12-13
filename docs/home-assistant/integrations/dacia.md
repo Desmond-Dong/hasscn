@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: renault
 ha_supporting_integration: Renault
 description: 使用 Renault 集成连接并控制你的 Dacia 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Dacia

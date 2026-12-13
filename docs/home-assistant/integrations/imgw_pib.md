@@ -14,6 +14,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 在 Home Assistant 中集成 IMGW-PIB（波兰气象与水资源管理研究所 - 国家研究院）水文服务的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # IMGW-PIB

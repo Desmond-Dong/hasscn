@@ -13,6 +13,7 @@ related_functions:
   - as_datetime
   - as_timestamp
   - timedelta
+search: false
 ---
 
 # 在指定时间：today_at

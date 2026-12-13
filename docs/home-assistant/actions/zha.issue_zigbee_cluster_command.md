@@ -6,6 +6,7 @@ description: 向设备上的 Zigbee 集群发送命令。 本页属于 Home Assi
 related_actions:
   - zha.issue_zigbee_group_command
   - zha.set_zigbee_cluster_attribute
+search: false
 ---
 
 # 发送 Zigbee 集群命令

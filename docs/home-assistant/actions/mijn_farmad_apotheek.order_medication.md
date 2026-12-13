@@ -7,6 +7,7 @@ description: 在一家 Farmad 药店订购一件产品。药品在取货时付�
 since: 2026.11
 related_actions:
   - mijn_farmad_apotheek.search_medication
+search: false
 ---
 
 # 订购药品

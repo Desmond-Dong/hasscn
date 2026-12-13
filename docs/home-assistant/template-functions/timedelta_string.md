@@ -15,6 +15,7 @@ related_functions:
   - time_since
   - time_until
   - relative_time
+search: false
 ---
 
 # 人类可读的时长：timedelta_string

@@ -6,6 +6,7 @@ description: 对一个或多个 Snapcast 扬声器当前正在播放的内容进
 related_actions:
   - snapcast.restore
   - snapcast.set_latency
+search: false
 ---
 
 # 快照

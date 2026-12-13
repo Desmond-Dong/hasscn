@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 关于如何使用 FinTS 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 通过 **FinTS** 集成，您可以从银行获取账户信息。这只适用于支持 FinTS（又称 HBCI）标准的银行。FinTS 标准被许多德国银行使用。因此，如果您没有德国银行账户，这很可能对您不起作用。要了解您的银行是否支持 FinTS，请查看银行网站或致电其热线。

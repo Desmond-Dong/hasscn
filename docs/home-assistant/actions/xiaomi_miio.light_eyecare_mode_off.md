@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 关闭小米飞利浦智睿护眼台灯二代（Eyecare Smart Lamp 2）的护眼模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.light_eyecare_mode_on
+search: false
 ---
 
 # 小米家居：关闭护眼模式

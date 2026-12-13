@@ -8,6 +8,7 @@ related_actions:
 related:
   - docs: /common-tasks/general/restarting/#shutting-down-the-system
   - title: 关闭系统
+search: false
 ---
 
 # 停止 Home Assistant

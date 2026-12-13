@@ -8,6 +8,7 @@ related_actions:
   - select.select_last
   - select.select_next
   - select.select_previous
+search: false
 ---
 
 # 选择选项

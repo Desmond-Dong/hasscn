@@ -8,6 +8,7 @@ related:
   - title: 实体和域
   - docs: /integrations/#helper
   - title: 辅助元素列表
+search: false
 ---
 
 # 辅助元素

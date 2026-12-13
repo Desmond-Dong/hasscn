@@ -3,6 +3,7 @@ title: 播放预设
 action: linkplay.play_preset
 domain: linkplay
 description: 播放存储在 LinkPlay 媒体播放器上的预设。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 播放预设

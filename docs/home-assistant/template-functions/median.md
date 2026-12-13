@@ -15,6 +15,7 @@ related_functions:
   - min
   - max
   - expand
+search: false
 ---
 
 # 统计中位数：median

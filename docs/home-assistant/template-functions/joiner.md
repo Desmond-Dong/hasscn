@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - cycler
   - range
+search: false
 ---
 
 # 连接循环迭代：joiner

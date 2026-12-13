@@ -1,6 +1,7 @@
 ---
 title: Nabu Casa 已收购 ESPHome
 description: Nabu Casa 已收购 ESPHome，以确保该项目能够作为免费开源项目继续蓬勃发展。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Nabu Casa 已收购 ESPHome

@@ -6,6 +6,7 @@ description: 检查一个或多个警报是否处于在家模式布防状态。 
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_disarmed
+search: false
 ---
 
 # 警报已在家布防

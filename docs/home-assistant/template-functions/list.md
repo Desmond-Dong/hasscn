@@ -14,6 +14,7 @@ related_functions:
   - tuple
   - flatten
   - zip
+search: false
 ---
 
 # 转换为列表：list

@@ -3,6 +3,7 @@ title: 获取电价
 action: zonneplan.get_electricity_prices
 domain: zonneplan
 description: 返回 Zonneplan 账户的电价，按小时或按一刻钟。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取电价

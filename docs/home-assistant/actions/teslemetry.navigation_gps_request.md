@@ -7,6 +7,7 @@ related_actions:
   - teslemetry.set_scheduled_charging
   - teslemetry.set_scheduled_departure
   - teslemetry.valet_mode
+search: false
 ---
 
 # 导航到坐标

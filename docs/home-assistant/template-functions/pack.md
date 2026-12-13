@@ -13,6 +13,7 @@ related_functions:
   - unpack
   - from_hex
   - base64_encode
+search: false
 ---
 
 # 将值打包为字节：pack

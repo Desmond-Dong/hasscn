@@ -6,6 +6,7 @@ description: 向 Schlage 门锁添加 PIN 码。 本页属于 Home Assistant 中
 related_actions:
   - schlage.delete_code
   - schlage.get_codes
+search: false
 ---
 
 # 添加 PIN 码

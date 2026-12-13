@@ -6,6 +6,7 @@ description: 将警报控制面板设为离家布防模式。如果您的警报�
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_home
+search: false
 ---
 
 # 警报离家布防

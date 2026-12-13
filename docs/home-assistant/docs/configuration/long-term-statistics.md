@@ -10,6 +10,7 @@ related:
   - title: Energy dashboard
   - docs: /dashboards/statistics-graph/
   - title: Statistics graph card
+search: false
 ---
 
 # 长期统计数据

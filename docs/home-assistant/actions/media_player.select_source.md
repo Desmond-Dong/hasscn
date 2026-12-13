@@ -7,6 +7,7 @@ related_actions:
   - media_player.select_sound_mode
   - media_player.turn_on
   - media_player.play_media
+search: false
 ---
 
 # 选择媒体播放器音源

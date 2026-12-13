@@ -6,6 +6,7 @@ description: 在不重启 Home Assistant 的情况下重新加载集成的配置
 related_actions:
   - homeassistant.reload_all
   - homeassistant.update_entity
+search: false
 ---
 
 # 重新加载配置条目

@@ -6,6 +6,7 @@ description: 在 Home Connect 家电上启动或选择一个程序，或为当�
 related_actions:
   - home_connect.start_selected_program
   - home_connect.change_setting
+search: false
 ---
 
 # 设置程序和选项

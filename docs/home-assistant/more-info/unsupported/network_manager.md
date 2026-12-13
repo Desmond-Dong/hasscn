@@ -1,6 +1,7 @@
 ---
 title: 网络管理器
 description: 关于 Network Manager 为何将安装标记为不受支持的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 网络管理器

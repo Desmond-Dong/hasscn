@@ -6,6 +6,7 @@ description: 当状态或某个属性发生更改时触发。 本页属于 Home 
 related_triggers:
   - numeric_state
   - time
+search: false
 ---
 
 # 状态已更改

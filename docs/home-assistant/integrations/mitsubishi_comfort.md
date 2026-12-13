@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - climate
 description: 将三菱电机无管道迷你分体式热泵和空调系统与 Home Assistant 集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Mitsubishi Comfort

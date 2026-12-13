@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - media_player
 description: 使用红外发射器控制 BenQ 投影仪的集成，并可通过红外接收器跟随投影仪自带的遥控器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # BenQ Projector Infrared

@@ -6,6 +6,7 @@ description: 测试一个或多个媒体播放器的音量。 本页属于 Home 
 related_conditions:
   - media_player.is_muted
   - media_player.is_playing
+search: false
 ---
 
 # 媒体播放器音量

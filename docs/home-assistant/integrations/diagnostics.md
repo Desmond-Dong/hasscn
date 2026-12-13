@@ -10,6 +10,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 诊断（diagnostics）集成允许您下载集成和设备的诊断信息，用于调试。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Diagnostics

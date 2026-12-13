@@ -15,6 +15,7 @@ ha_config_flow: true
 ha_platforms:
   - sensor
 description: 如何在 Home Assistant 中使用霉菌生长指示集成 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **霉菌指示器**（Mold Indicator）集成 使用两个温度传感器和一个湿度传感器的数据来预测冷表面附近的湿度。湿度超过约 70% 时可能导致霉菌生长，达到 100% 时会产生冷凝。

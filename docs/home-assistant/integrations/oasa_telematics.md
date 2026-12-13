@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成希腊 OASA Telematics 的公交和无轨电车到站数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **OASA Telematics** 集成 集成将使用来自 [OASA Telematics](https://telematics.oasa.gr/en/) 的实时数据，为您提供雅典希腊公共交通的公交和无轨电车到站时间。

@@ -7,6 +7,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何在 Home Assistant 中启用 logger 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Logger** 集成 集成允许您在 Home Assistant 中定义日志级别和过滤器。

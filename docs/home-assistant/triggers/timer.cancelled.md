@@ -6,6 +6,7 @@ description: 在一个或多个计时器被取消时触发。 本页属于 Home 
 related_triggers:
   - timer.finished
   - timer.started
+search: false
 ---
 
 # 计时器已取消

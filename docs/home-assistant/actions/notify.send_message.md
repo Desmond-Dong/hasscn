@@ -6,6 +6,7 @@ description: 向一个或多个 notify 实体发送通知消息。 本页属于 
 related_actions:
   - notify.persistent_notification
   - notify.notify
+search: false
 ---
 
 # 发送通知消息

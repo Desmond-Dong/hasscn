@@ -1,6 +1,7 @@
 ---
 title: 概念与术语
 description: Home Assistant 背后的核心概念：集成、设备、实体、区域、自动化和人员。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 概念与术语

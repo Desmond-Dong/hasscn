@@ -3,6 +3,7 @@ title: 设备被请求打开
 trigger: samsungtv.turn_on
 domain: samsungtv
 description: 当 Samsung TV 设备被请求打开时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设备被请求打开

@@ -14,6 +14,7 @@ related_functions:
   - first
   - last
   - select
+search: false
 ---
 
 # 获取集合的长度：length

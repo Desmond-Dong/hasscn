@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 如何在 Home Assistant 中设置 Yandex Transport 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Yandex Transport** 集成 集成使用 [Yandex Maps](https://maps.yandex.ru/)，它会为您提供距离公交车/有轨电车等站点下一班发车的时间。

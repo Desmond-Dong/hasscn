@@ -1,6 +1,7 @@
 ---
 title: 适用于 Android 的 Home Assistant 伴侣应用 1.6 和 1.7
 description: 今天我们为 Android 伴侣应用发布了一次重大更新，新增可操作通知、请求位置更新、传感器等更多功能 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 适用于 Android 的 Home Assistant 伴侣应用 1.6 和 1.7

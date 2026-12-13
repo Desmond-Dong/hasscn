@@ -5,6 +5,7 @@ domain: media_player
 description: 将媒体播放器组合在一起以实现同步播放。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - media_player.unjoin
+search: false
 ---
 
 # 组合媒体播放器

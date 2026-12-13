@@ -17,6 +17,7 @@ related:
   - title: 测试自动化
   - docs: /integrations/script/
   - title: 脚本
+search: false
 ---
 
 # 自动化和脚本中的动作

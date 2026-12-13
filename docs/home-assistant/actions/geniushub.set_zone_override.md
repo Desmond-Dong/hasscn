@@ -6,6 +6,7 @@ description: 在设定的时长内覆盖 Genius Hub 区域的设定点。 本页
 related_actions:
   - geniushub.set_zone_mode
   - geniushub.set_switch_override
+search: false
 ---
 
 # 设置区域覆盖

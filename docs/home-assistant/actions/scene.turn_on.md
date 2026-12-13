@@ -7,6 +7,7 @@ related_actions:
   - scene.apply
   - scene.create
   - scene.reload
+search: false
 ---
 
 # 激活场景

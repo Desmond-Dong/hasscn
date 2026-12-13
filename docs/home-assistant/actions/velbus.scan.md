@@ -7,6 +7,7 @@ related_actions:
   - velbus.sync_clock
   - velbus.set_memo_text
   - velbus.clear_cache
+search: false
 ---
 
 # 扫描

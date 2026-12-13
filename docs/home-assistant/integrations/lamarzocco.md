@@ -21,6 +21,7 @@ ha_platforms:
   - switch
   - update
 description: 将您的 La Marzocco 咖啡机与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成通过调用 La Marzocco 云端 API 与 [La Marzocco](https://lamarzocco.com/it/en/) 咖啡机进行交互。

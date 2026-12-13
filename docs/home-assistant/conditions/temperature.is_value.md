@@ -3,6 +3,7 @@ title: 温度值
 condition: temperature.is_value
 domain: temperature
 description: 测试温度值是否高于阈值、低于阈值，或在某个数值范围内。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 温度值

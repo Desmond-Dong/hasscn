@@ -10,6 +10,7 @@ related:
   - title: Using an external data disk
   - URL: https://support.nabucasa.com/hc/articles/25549332241949
   - title: Adding an SSD to Home Assistant Yellow
+search: false
 ---
 
 # 清理存储空间

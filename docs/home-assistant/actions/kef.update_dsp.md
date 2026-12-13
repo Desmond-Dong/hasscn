@@ -5,6 +5,7 @@ domain: kef
 description: 从 KEF 音箱刷新所有数字信号处理设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - kef.set_mode
+search: false
 ---
 
 # 更新 DSP

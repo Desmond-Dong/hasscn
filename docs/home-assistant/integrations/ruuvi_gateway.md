@@ -11,6 +11,7 @@ ha_config_flow: true
 ha_codeowners:
   - @akx
 description: 支持将 Ruuvi Gateway 设备作为 BLE 远程扫描器使用。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Ruuvi Gateway

@@ -6,6 +6,7 @@ description: 测试一个或多个实体的一氧化碳浓度。 本页属于 Ho
 related_conditions:
   - air_quality.is_co_detected
   - air_quality.is_co_cleared
+search: false
 ---
 
 # 一氧化碳数值

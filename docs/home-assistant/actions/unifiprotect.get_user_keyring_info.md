@@ -4,6 +4,7 @@ action: unifiprotect.get_user_keyring_info
 domain: unifiprotect
 response: required
 description: 返回 UniFi Protect 用户及其 NFC 和指纹密钥信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取用户钥匙串信息

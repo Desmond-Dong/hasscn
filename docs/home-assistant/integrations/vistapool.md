@@ -21,6 +21,7 @@ ha_platforms:
   - switch
   - time
 description: 通过 Vistapool 云 API 监控和控制兼容 Vistapool 的泳池控制器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Vistapool

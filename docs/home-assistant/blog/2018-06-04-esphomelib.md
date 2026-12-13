@@ -1,6 +1,7 @@
 ---
 title: esphomelib - 在 Home Assistant 中使用 ESP 的全面解决方案
 description: 使用 esphomelib 套件，让 ESP 的使用变得非常简单。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 [ESP8266](https://www.espressif.com/products/socs/esp8266) 和 [ESP32](https://www.espressif.com/products/socs/esp32) 是价格极其低廉、支持 WiFi 的微控制器，它们已经成为许多 DIY 家庭自动化项目的基础。甚至不少制造商，例如 iTead 及其 Sonoff 设备，也因其极具竞争力的价格而选择了这些控制器。

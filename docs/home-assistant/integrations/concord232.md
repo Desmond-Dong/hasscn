@@ -10,6 +10,7 @@ ha_platforms:
   - alarm_control_panel
   - binary_sensor
 description: 将 Interlogix/GE Concord4 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Concord232** 集成 提供与支持 RS-232 自动化控制面板接口模块（或内置该模块）的 GE、Interlogix（及其他品牌）报警面板的集成。支持的面板包括 Concord 4。

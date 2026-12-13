@@ -14,6 +14,7 @@ related_functions:
   - device_id
   - device_name
   - device_entities
+search: false
 ---
 
 # 测试设备属性：is_device_attr

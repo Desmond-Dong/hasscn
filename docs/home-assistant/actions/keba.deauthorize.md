@@ -6,6 +6,7 @@ description: 取消 Keba 充电桩上正在运行的充电过程的授权。 本
 related_actions:
   - keba.authorize
   - keba.disable
+search: false
 ---
 
 # 取消授权

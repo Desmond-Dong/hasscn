@@ -6,6 +6,7 @@ description: 配置与 GPIO home 和 away 模式配合使用的回差温度。 �
 related_actions:
   - opentherm_gw.set_gpio_mode
   - opentherm_gw.set_outside_temperature
+search: false
 ---
 
 # 设置回差温度

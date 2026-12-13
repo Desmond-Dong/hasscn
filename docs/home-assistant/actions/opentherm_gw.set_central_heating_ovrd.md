@@ -6,6 +6,7 @@ description: 在网关上设置中央供暖覆盖选项。 本页属于 Home Ass
 related_actions:
   - opentherm_gw.set_control_setpoint
   - opentherm_gw.set_max_modulation
+search: false
 ---
 
 # 设置中央供暖覆盖

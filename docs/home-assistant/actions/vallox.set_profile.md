@@ -7,6 +7,7 @@ related_actions:
   - vallox.set_profile_fan_speed_home
   - vallox.set_profile_fan_speed_away
   - vallox.set_profile_fan_speed_boost
+search: false
 ---
 
 # 在指定时长内激活配置文件

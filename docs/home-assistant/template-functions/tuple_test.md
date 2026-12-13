@@ -11,6 +11,7 @@ since: 2023.11
 related_functions:
   - tuple
   - typeof
+search: false
 ---
 
 # Test if tuple: tuple

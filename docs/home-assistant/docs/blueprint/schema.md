@@ -12,6 +12,7 @@ related:
   - title: "教程：创建自动化蓝图"
   - title: "蓝图社区论坛"
   - url: /get-blueprints
+search: false
 ---
 
 ## 蓝图模式

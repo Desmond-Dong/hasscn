@@ -1,6 +1,7 @@
 ---
 title: Assist 故障排除
 description: '本页面帮助您找出 Assist 为什么没有按预期工作，以及如何修复。请从调试信息或句子测试开始。它们会显示 Assist 听到了什么、如何理解您的句子，以及它做了什么。然后查看[常见问题](#common-problems)。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 本页面帮助您找出 Assist 为什么没有按预期工作，以及如何修复。请从调试信息或句子测试开始。它们会显示 Assist 听到了什么、如何理解您的句子，以及它做了什么。然后查看[常见问题](#common-problems)。

@@ -7,6 +7,7 @@ related_actions:
   - rainmachine.unpause_watering
   - rainmachine.stop_all
   - rainmachine.restrict_watering
+search: false
 ---
 
 # 暂停所有浇水

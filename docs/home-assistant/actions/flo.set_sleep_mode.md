@@ -7,6 +7,7 @@ related_actions:
   - flo.set_away_mode
   - flo.set_home_mode
   - flo.run_health_test
+search: false
 ---
 
 # 设置睡眠模式

@@ -16,6 +16,7 @@ ha_platforms:
   - notify
   - switch
 description: 有关如何在 Home Assistant 中集成 LG webOS 电视的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **LG webOS TV** 集成 集成允许您控制 [LG](https://www.lg.com/) webOS 电视。

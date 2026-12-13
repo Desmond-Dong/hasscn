@@ -5,6 +5,7 @@ domain: homeassistant
 description: 更新 Home Assistant 家庭区域的位置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - homeassistant.reload_core_config
+search: false
 ---
 
 # 设置 Home Assistant 位置

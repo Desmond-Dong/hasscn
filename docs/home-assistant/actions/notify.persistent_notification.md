@@ -6,6 +6,7 @@ description: 发送一条在通知面板中可见的通知。 本页属于 Home 
 related_actions:
   - notify.send_message
   - notify.notify
+search: false
 ---
 
 # 发送持久通知

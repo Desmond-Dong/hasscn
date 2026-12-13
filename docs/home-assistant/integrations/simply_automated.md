@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: upb
 ha_supporting_integration: Universal Powerline Bus (UPB)
 description: 使用通用电力线总线（UPB）集成连接并控制您的 Simply Automated 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Simply Automated

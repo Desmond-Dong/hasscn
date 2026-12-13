@@ -1,6 +1,7 @@
 ---
 title: 0.7.5：Blinkstick、SNMP、Telegram
 description: Home Assistant 0.7.5 已发布，新增对 RFXtrx、Blinkstick、SNMP 和 Telegram 的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.7.5：Blinkstick、SNMP、Telegram

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 将 Free Mobile 短信通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Free Mobile** 集成 集成使用法国移动运营商 [Free Mobile](http://mobile.free.fr/) 向您自己的手机发送短信。

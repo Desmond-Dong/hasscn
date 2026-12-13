@@ -1,6 +1,7 @@
 ---
 title: 0.23：Envisalink、Homematic、HDMI-CEC 和 Sony Bravia 电视
 description: Home Assistant 的这个新版本增加了对 Envisalink、Homematic、Sony Bravia 电视和 HDMI-CEC 的支持。此外，Wink 支持得到了改进，CherryPy 成为新的 WSGI 服务器。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.23：Envisalink、Homematic、HDMI-CEC 和 Sony Bravia 电视

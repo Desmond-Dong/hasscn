@@ -14,6 +14,7 @@ related_functions:
   - float
   - int
   - bool
+search: false
 ---
 
 # 获取值的类型：typeof

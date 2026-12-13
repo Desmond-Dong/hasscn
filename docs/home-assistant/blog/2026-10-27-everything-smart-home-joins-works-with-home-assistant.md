@@ -1,6 +1,7 @@
 ---
 title: Everything Smart Home 加入 Works with Home Assistant 计划
 description: 探索我们最新合作伙伴的 Everything Presence 系列：三款毫米波 ESPHome 传感器，让您掌控自己的数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Everything Smart Home 加入 Works with Home Assistant 计划

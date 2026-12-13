@@ -19,6 +19,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何手动注册 Modbus 实体和平台的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Modbus** 集成 集成将 Home Assistant 连接到具有 Modbus 接口的设备。许多针对这些设备的集成都会使用 Modbus 集成进行连接，因此您通常无需自行设置。

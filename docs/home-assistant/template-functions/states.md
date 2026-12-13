@@ -14,6 +14,7 @@ related_functions:
   - state_attr
   - has_value
   - expand
+search: false
 ---
 
 # 获取实体状态：states

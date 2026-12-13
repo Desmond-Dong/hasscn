@@ -6,6 +6,7 @@ response: required
 description: 获取 Radarr 中的所有电影及其详细信息和状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - radarr.get_queue
+search: false
 ---
 
 # 获取电影

@@ -9,6 +9,7 @@ ha_platforms:
   - switch
   - update
 description: Home Assistant Hardware 提供在 Home Assistant Yellow 和 Home Assistant Connect ZBT-1 之间共享的功能。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant Hardware

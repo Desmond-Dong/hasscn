@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - image_processing
 description: 使用 DOODS 检测和识别物体。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **DOODS** 图像处理集成允许您使用 [DOODS](https://github.com/snowzach/doods/) 检测和识别摄像头图像中的物体。实体的状态是检测到的物体数量，识别出的物体及其数量会列在 `summary` 属性中。`matches` 属性为每个检测类别提供识别的置信度 `score` 以及物体的边界 `box`。

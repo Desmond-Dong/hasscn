@@ -1,6 +1,7 @@
 ---
 title: Frient 加入 Works with Home Assistant
 description: 时隔许久，又有更多 Zigbee 设备加入该计划，涵盖从电能表监测到烟雾报警器的各类产品。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Frient 加入 Works with Home Assistant

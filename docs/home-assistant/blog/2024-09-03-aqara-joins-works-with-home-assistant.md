@@ -1,6 +1,7 @@
 ---
 title: Aqara 加入 Works with Home Assistant 认证计划
 description: 我们已认证 4 款 Aqara 设备，它们均为首批使用"Works via Matter with Home Assistant"徽章的产品。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Aqara 加入 Works with Home Assistant 认证计划

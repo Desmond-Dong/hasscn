@@ -8,6 +8,7 @@ related_actions:
   - humidifier.turn_off
   - humidifier.set_mode
   - humidifier.set_humidity
+search: false
 ---
 
 # 切换加湿器

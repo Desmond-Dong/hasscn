@@ -16,6 +16,7 @@ related:
   - title: 所有状态函数
   - docs: /template-functions/#entity
   - title: 所有实体函数
+search: false
 ---
 
 # 使用状态

@@ -3,6 +3,7 @@ title: 设置数字值
 action: number.set_value
 domain: number
 description: 设置数字实体（number entity）的值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置数字值

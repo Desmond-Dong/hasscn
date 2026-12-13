@@ -7,6 +7,7 @@ related_actions:
   - climate.turn_on
   - climate.toggle
   - climate.set_hvac_mode
+search: false
 ---
 
 # 关闭恒温器

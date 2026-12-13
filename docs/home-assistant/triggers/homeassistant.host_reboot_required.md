@@ -5,6 +5,7 @@ domain: homeassistant
 description: 当主机需要重启以应用已安装的更新或更改的设置时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - homeassistant.restart_required
+search: false
 ---
 
 # 需要重启主机

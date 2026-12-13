@@ -13,6 +13,7 @@ related_functions:
   - selectattr
   - map
   - unique
+search: false
 ---
 
 # 按属性对项目分组：groupby

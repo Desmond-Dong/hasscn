@@ -13,6 +13,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @kbickar
 description: 如何在 Home Assistant 中集成 Emulated Kasa 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Emulated Kasa** 集成 集成会模拟一个 TP-Link Kasa 智能插座，并向本地网络中任何可能请求的设备公布已配置设备的用电量。

@@ -5,6 +5,7 @@ domain: reolink
 description: 在 Reolink Chime 上播放铃声。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - reolink.ptz_move
+search: false
 ---
 
 # 播放铃声

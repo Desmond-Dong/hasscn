@@ -16,6 +16,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 有关如何将网页抓取传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Scrape** 传感器 集成 从网站抓取信息。该传感器会加载 HTML 页面，并允许你搜索和提取特定值。由于它不是像 [scrapy](https://scrapy.org/) 那样功能完整的网页抓取器，因此它适用于简单的网页，并且找到正确的部分可能很耗时。

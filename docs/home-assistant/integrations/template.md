@@ -46,6 +46,7 @@ ha_platforms:
   - water_heater
   - weather
 description: 关于如何在 Home Assistant 中创建模板实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Template**（模板）集成 允许创建从其他数据派生其值的实体。这是通过为实体的属性（如名称或状态）指定[模板](/home-assistant/docs/templating/)来实现的。

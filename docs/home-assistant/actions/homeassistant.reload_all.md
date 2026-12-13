@@ -10,6 +10,7 @@ related_actions:
 related:
   - docs: /common-tasks/general/restarting/#reloading-the-yaml-configuration
   - title: 重新加载 YAML 配置
+search: false
 ---
 
 # 重新加载所有 Home Assistant 配置

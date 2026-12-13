@@ -25,6 +25,7 @@ ha_platforms:
   - scene
   - switch
 description: 在 Home Assistant 中使用 Lutron Caseta 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Lutron](https://www.lutron.com/) 是一家美国的照明控制公司。他们拥有多条家居自动化产品线，用于管理灯光开关、调光器、占用传感器和 HVAC 控制。Home Assistant 中的 `lutron_caseta` 集成负责与 Lutron Caseta Smart Bridge 通信，以支持 [Caseta](https://www.casetawireless.com/) 产品线中的调光器、开关、窗帘和传感器。它还可以与 Lutron Radio RA2 Main Repeater 通信，以支持 [RA2 Select](https://www.lutron.com/controls/systems/ra2select) 产品线中的调光器、开关、窗帘和传感器。

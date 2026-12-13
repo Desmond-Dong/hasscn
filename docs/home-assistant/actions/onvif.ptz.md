@@ -3,6 +3,7 @@ title: PTZ
 action: onvif.ptz
 domain: onvif
 description: 对 ONVIF 摄像头进行平移、俯仰或变焦。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # PTZ

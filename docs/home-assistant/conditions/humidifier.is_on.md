@@ -7,6 +7,7 @@ related_conditions:
   - humidifier.is_off
   - humidifier.is_humidifying
   - humidifier.is_drying
+search: false
 ---
 
 # 加湿器已开启

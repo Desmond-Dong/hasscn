@@ -6,6 +6,7 @@ description: 在运行 Fully Kiosk Browser 的设备上启动应用程序。 本
 related_actions:
   - fully_kiosk.load_url
   - fully_kiosk.set_config
+search: false
 ---
 
 # 启动应用程序

@@ -12,6 +12,7 @@ since: 2021.12
 related_functions:
   - is_state
   - states
+search: false
 ---
 
 # 立即 if（三元表达式）：iif

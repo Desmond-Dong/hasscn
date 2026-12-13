@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 将 Amazon Web Services 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **AWS** 集成 集成提供了一个与 [Amazon Web Services](https://aws.amazon.com/) 交互的统一入口。目前它提供了一个通知平台，可以向 [AWS SQS](https://aws.amazon.com/sqs/)、[AWS SNS](https://aws.amazon.com/sns/) 发送消息，或调用 [AWS Lambda](https://aws.amazon.com/lambda/) 函数。

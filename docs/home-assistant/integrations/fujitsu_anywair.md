@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: advantage_air
 ha_supporting_integration: Advantage Air
 description: 使用 Advantage Air 集成连接并控制您的 Fujitsu anywAIR 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Fujitsu anywAIR

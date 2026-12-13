@@ -7,6 +7,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_quality_scale: legacy
 description: 如何使用 IDTECK 感应式读卡器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [IDTECK](https://www.idteck.com/) 生产用于控制访问和识别用户的 ID 系统。此集成适用于[感应式读卡器](https://www.idteck.com/en/products/rfid-reader-__-card-%26-tag-__idteck-credential-format-(idc))（RFID 读卡器）。该设备通过串口转以太网转换器（NPort）连接到 Home Assistant。

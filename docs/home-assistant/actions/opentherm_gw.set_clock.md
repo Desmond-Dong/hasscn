@@ -3,6 +3,7 @@ title: 设置时钟
 action: opentherm_gw.set_clock
 domain: opentherm_gw
 description: 在已连接的恒温器上设置时钟和星期几。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置时钟

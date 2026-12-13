@@ -7,6 +7,7 @@ related_actions:
   - knx.read
   - knx.event_register
   - knx.exposure_register
+search: false
 ---
 
 # 发送到 KNX 总线

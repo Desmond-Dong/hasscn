@@ -11,6 +11,7 @@ ha_integration_type: system
 ha_iot_class: calculated
 ha_quality_scale: internal
 description: 在 Home Assistant 中设置人员追踪的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Person**（人员）集成 集成允许将[设备追踪器](/home-assistant/integrations/device_tracker/)实体连接到一个或多个人员实体。你可以将人员实体与[地理位置区域](/home-assistant/integrations/zone/)结合使用，创建在有人进入或离开某个地点时作出反应的自动化。已连接设备追踪器的状态更新会设置人员的状态。当你使用多个设备追踪器时，人员的状态按以下顺序确定：

@@ -1,6 +1,7 @@
 ---
 title: Sensereo 加入 Works with Home Assistant
 description: Sensereo 加入 Works with Home Assistant，带来本地控制、无云端依赖的烟雾和 CO 报警器，在您最需要的时候依然可靠工作。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Sensereo 加入 Works with Home Assistant

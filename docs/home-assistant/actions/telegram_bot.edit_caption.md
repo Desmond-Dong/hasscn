@@ -3,6 +3,7 @@ title: 编辑说明文字
 action: telegram_bot.edit_caption
 domain: telegram_bot
 description: 编辑 Telegram 机器人先前发送的媒体消息的说明文字。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 编辑说明文字

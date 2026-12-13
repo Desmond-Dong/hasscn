@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 与 Codenotary CAS 的内容信任
 description: 能够验证我们交付的更新与您获取的更新完全一致。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 与 Codenotary CAS 的内容信任

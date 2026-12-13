@@ -6,6 +6,7 @@ description: 为 OSO Energy 热水器设置 40°C 下的最小水量。 本页�
 related_actions:
   - osoenergy.turn_on
   - osoenergy.turn_off
+search: false
 ---
 
 # 设置 V40 最小值

@@ -1,6 +1,7 @@
 ---
 title: Music Assistant 2.0：你的音乐，你的播放器
 description: 将多个音乐库连接到几乎任何智能音箱。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Music Assistant 2.0：你的音乐，你的播放器

@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - notify
 description: 有关如何使用 Apprise 将通知从 Home Assistant 发送到 140 多个通知服务的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Apprise 集成将 Home Assistant 连接到[超过 140 个通知服务](https://appriseit.com/services/)，包括 Amazon SNS、Discord、Telegram、Slack、Microsoft Teams、Twilio 等等。单个 Apprise 配置可以同时将警报路由到多个服务，因此您的自动化保持简洁且不依赖于特定提供商。

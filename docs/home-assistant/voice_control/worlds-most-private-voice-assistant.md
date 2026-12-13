@@ -12,6 +12,7 @@ related:
   - url: https://www.nabucasa.com
   - title: Home Assistant Link
 description: 本教程将指导您把旧的有线电话变成全球最私密的语音助手。拿起电话即可与您的智能家居对话，发出指令并获得响应。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 全球最私密的语音助手

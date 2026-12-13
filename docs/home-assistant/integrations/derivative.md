@@ -15,6 +15,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 将导数传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 导数（derivative，[维基百科](https://en.wikipedia.org/wiki/Derivative)）集成 会创建一个传感器，用于估算另一个传感器（**源传感器**）所提供数值的导数。导数传感器会在**源传感器**发生变化时更新。

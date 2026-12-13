@@ -5,6 +5,7 @@ installation: os
 installation_name: Operating System
 related:
   - docs: /docs/configuration/
+search: false
 ---
 
 # 常见任务 - Home Assistant Operating System

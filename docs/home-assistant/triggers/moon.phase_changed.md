@@ -3,6 +3,7 @@ title: 月相变化
 trigger: moon.phase_changed
 domain: moon
 description: 当月亮进入新月相时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 月相变化

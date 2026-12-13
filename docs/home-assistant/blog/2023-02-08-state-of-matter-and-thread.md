@@ -1,6 +1,7 @@
 ---
 title: 'Matter & Thread: where we’re at'
 description: Matter 与 Thread 现状更新，以及我们接下来的计划 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Matter & Thread: where we’re at

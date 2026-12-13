@@ -12,6 +12,7 @@ related:
   - title: 帮助，我被锁在外面了
   - docs: /docs/configuration/basic/
   - title: 家庭信息
+search: false
 ---
 
 # 人员和用户配置

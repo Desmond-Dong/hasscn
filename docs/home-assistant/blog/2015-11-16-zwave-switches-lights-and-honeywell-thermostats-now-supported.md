@@ -1,6 +1,7 @@
 ---
 title: 0.8：Honeywell 恒温器、Orvibo 开关以及 Z-Wave 开关和灯
 description: Home Assistant 0.8 现在可以与 Honeywell 恒温器、Orvibo 开关进行交互，并改进了对 Z-Wave 的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.8：Honeywell 恒温器、Orvibo 开关以及 Z-Wave 开关和灯

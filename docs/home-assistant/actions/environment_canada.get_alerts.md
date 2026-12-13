@@ -8,6 +8,7 @@ related_actions:
   - environment_canada.get_forecasts
   - environment_canada.get_precipitation_forecast
   - environment_canada.set_radar_type
+search: false
 ---
 
 # 获取预警

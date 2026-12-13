@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - image_processing
 description: 如何在 Home Assistant 中使用 OCR 识别七段数码管显示的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **七段数码管 OCR** 集成 允许你通过 Home Assistant 读取物理七段数码管显示屏。使用 [`ssocr`](https://www.unix-ag.uni-kl.de/~auerswal/ssocr/) 提取由[摄像头](/home-assistant/integrations/camera/)观察到的显示屏上显示的值。

@@ -6,6 +6,7 @@ description: 当一个或多个警报切换到度假模式布防状态时触发�
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.disarmed
+search: false
 ---
 
 # 警报布防度假模式

@@ -1,6 +1,7 @@
 ---
 title: 获取 Home Assistant 的帮助
 description: 通过故障排查指南、社区论坛、Discord 聊天服务器、社交渠道和官方问题跟踪器获取 Home Assistant 的帮助。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取 Home Assistant 的帮助

@@ -5,6 +5,7 @@ category: running_together
 description: 同时启动多个动作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_building_blocks:
   - sequence
+search: false
 ---
 
 # 并行运行

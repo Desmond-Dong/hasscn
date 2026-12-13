@@ -1,6 +1,7 @@
 ---
 title: 在虚拟机上安装 Hass.io
 description: 关于在 x86_64 硬件上以虚拟化方式使用 Hass.io 的操作指南。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 在虚拟机上安装 Hass.io

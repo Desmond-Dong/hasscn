@@ -13,6 +13,7 @@ related_functions:
   - float
   - int
   - round
+search: false
 ---
 
 # 为数值添加：add

@@ -6,6 +6,7 @@ description: 将设备的 All-Link 数据库加载到内存中。 本页属于 H
 related_actions:
   - insteon.print_all_link_database
   - insteon.print_im_all_link_database
+search: false
 ---
 
 # 加载 All-Link 数据库

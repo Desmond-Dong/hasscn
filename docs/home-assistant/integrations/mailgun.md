@@ -10,6 +10,7 @@ ha_config_flow: true
 ha_platforms:
   - notify
 description: 有关如何将 Mailgun 邮件通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 要能够接收来自 Mailgun 的 webhook，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/home-assistant/integrations/homeassistant/#allowlist_external_urls)外部 URL。

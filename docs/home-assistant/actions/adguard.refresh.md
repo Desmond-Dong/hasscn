@@ -9,6 +9,7 @@ related_actions:
   - adguard.enable_url
   - adguard.disable_url
   - adguard.pause_protection
+search: false
 ---
 
 # 刷新

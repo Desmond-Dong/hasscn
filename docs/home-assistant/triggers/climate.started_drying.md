@@ -7,6 +7,7 @@ related_triggers:
   - climate.started_heating
   - climate.started_cooling
   - climate.hvac_mode_changed
+search: false
 ---
 
 # 恒温器开始除湿

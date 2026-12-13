@@ -11,6 +11,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 TMB iBus 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成通过 [iBus 服务](https://www.tmb.cat/en/barcelona/tmb-ibus)为您提供特定站点下一班公交车的剩余时间（以分钟为单位）。

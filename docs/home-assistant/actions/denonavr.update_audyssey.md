@@ -6,6 +6,7 @@ description: 更新 Denon AVR 接收机上的 Audyssey 设置。 本页属于 Ho
 related_actions:
   - denonavr.get_command
   - denonavr.set_dynamic_eq
+search: false
 ---
 
 # 更新 Audyssey

@@ -6,6 +6,7 @@ description: 开启或关闭车辆的速度限制。 本页属于 Home Assistant
 related_actions:
   - teslemetry.valet_mode
   - teslemetry.navigation_gps_request
+search: false
 ---
 
 # 设置速度限制

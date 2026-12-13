@@ -3,6 +3,7 @@ title: 校准
 action: keymitt_ble.calibrate
 domain: keymitt_ble
 description: 设置 MicroBot Push 的推动深度、保持时长和模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 校准

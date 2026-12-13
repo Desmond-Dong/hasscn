@@ -3,6 +3,7 @@ title: 清扫房间
 action: sharkiq.clean_room
 domain: sharkiq
 description: 清扫用户指定的一个或多个特定房间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 清扫房间

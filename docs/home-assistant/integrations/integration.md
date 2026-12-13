@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 将 Integration 传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成提供由源传感器提供的数值的[黎曼和](https://en.wikipedia.org/wiki/Riemann_sum)。黎曼和是用有限和来近似**积分**的方法。

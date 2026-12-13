@@ -15,6 +15,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何使用 envisalink evl3/evl4 板将 DSC/Honeywell 报警面板与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Envisalink** 集成 集成让拥有 DSC 或 Honeywell 报警面板的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供关于家庭的丰富信息。Home Assistant 与报警面板之间的连接通过 Eyez On 生产的一款名为 Envisalink 的设备实现。Envisalink evl3 和 evl4 板为报警面板提供 TCP/IP 接口，模拟报警键盘。该板还暴露了基于原始 TCP/IP 的 API，本集成正是基于此构建的。目前，Envisalink 版本 4 是最新型号。本集成同时支持 evl3 和 evl4。

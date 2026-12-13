@@ -3,6 +3,7 @@ title: 设置宠物位置
 action: surepetcare.set_pet_location
 domain: surepetcare
 description: 手动将宠物的位置设置为室内或室外。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置宠物位置

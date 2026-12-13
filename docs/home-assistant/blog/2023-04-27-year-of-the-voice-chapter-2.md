@@ -1,6 +1,7 @@
 ---
 title: 'Year of the Voice - Chapter 2: Let''s talk'
 description: 与你的智能家居对话，让它也能回应你——尽在我们的全新语音助手功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Year of the Voice - Chapter 2: Let's talk

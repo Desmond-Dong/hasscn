@@ -14,6 +14,7 @@ related:
   - url: https://github.com/dscripka/openWakeWord
   - title: openWakeWord
 description: 唤醒词是一些特殊的词语或短语，用于告诉语音助手即将说出一条命令。设备随后会从被动监听切换为主动监听。例如：Hey Google、Hey Siri 或 Alexa。Home Assistant 支持自己的唤醒词，例如 Okay Nabu。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Assist 的唤醒词

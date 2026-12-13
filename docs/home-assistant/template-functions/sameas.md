@@ -12,6 +12,7 @@ related_functions:
   - eq
   - none
   - defined
+search: false
 ---
 
 # 测试同一对象：sameas

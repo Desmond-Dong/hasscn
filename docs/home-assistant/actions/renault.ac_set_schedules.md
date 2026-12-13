@@ -6,6 +6,7 @@ description: 更新 Renault 车辆的空调时间表。 本页属于 Home Assist
 related_actions:
   - renault.ac_start
   - renault.ac_cancel
+search: false
 ---
 
 # 更新空调时间表

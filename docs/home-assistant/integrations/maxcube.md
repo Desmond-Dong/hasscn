@@ -13,6 +13,7 @@ ha_platforms:
   - binary_sensor
   - climate
 description: 通过 eQ-3 MAX! Cube 将 eQ-3 MAX! 组件与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Home Assistant 的 **eQ-3 MAX!** 集成允许您通过 eQ-3 MAX! Cube 连接 eQ-3 MAX! 组件。这些组件通过 TCP 连接到 eQ-3 MAX! Cube，并自动将所有支持的集成在 Home Assistant 中可用。每个设备的名称由 MAX! 房间名称和设备名称拼接而成。

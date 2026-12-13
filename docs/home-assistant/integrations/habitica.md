@@ -30,6 +30,7 @@ ha_platforms:
   - switch
   - todo
 description: 在 Home Assistant 中启用 Habitica 支持的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Habitica

@@ -25,6 +25,7 @@ ha_platforms:
   - switch
   - vacuum
 description: 有关如何在 Home Assistant 中集成 Ecovacs 扫地机器人和割草机的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Ecovacs** 集成 集成 [Ecovacs](https://www.ecovacs.com) 扫地机器人和割草机。

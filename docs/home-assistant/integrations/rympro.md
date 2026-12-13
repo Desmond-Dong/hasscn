@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 通过 Read Your Meter Pro 集成水表的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Read Your Meter Pro

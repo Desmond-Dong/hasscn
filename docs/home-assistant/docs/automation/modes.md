@@ -1,6 +1,7 @@
 ---
 title: 自动化模式
 description: 自动化模式定义了当自动化仍在运行时再次启动会发生什么。Home Assistant 有 single（单一）、restart（重启）、queued（排队）和 parallel（并行）四种模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 自动化模式

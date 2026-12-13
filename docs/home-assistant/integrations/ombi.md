@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中设置 Ombi 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Ombi** 集成 会监控来自您的 [Ombi](https://ombi.io) 实例的数据。

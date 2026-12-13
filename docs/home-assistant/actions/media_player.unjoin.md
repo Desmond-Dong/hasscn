@@ -5,6 +5,7 @@ domain: media_player
 description: 将媒体播放器从分组中移除。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - media_player.join
+search: false
 ---
 
 # 将媒体播放器移出分组

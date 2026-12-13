@@ -7,6 +7,7 @@ related_actions:
   - profiler.log_current_tasks
   - profiler.log_event_loop_scheduled
   - profiler.log_thread_frames
+search: false
 ---
 
 # 转储已使用的套接字

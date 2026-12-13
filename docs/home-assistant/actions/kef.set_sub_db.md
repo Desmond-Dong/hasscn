@@ -6,6 +6,7 @@ description: 以分贝为单位设置 KEF 音箱的低音炮增益滑块。 本�
 related_actions:
   - kef.set_mode
   - kef.set_treble_db
+search: false
 ---
 
 # 设置低音炮 dB

@@ -14,6 +14,7 @@ related_functions:
   - is_hidden_entity
   - area_name
   - device_name
+search: false
 ---
 
 # 获取实体名称：entity_name

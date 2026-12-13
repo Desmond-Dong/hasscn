@@ -10,6 +10,7 @@ related:
   - title: 仪表盘卡片
   - docs: /dashboards/badges/
   - title: 仪表盘徽章
+search: false
 ---
 
 # 能源卡片

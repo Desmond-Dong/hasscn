@@ -7,6 +7,7 @@ related_actions:
   - icloud.play_sound
   - icloud.display_message
   - icloud.lost_device
+search: false
 ---
 
 # 更新

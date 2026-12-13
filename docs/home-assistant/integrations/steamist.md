@@ -13,6 +13,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于 Steamist 蒸汽淋浴的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Steamist

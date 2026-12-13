@@ -6,6 +6,7 @@ description: 向选定的目标发送通知消息。 本页属于 Home Assistant
 related_actions:
   - notify.send_message
   - notify.persistent_notification
+search: false
 ---
 
 # 发送通知

@@ -10,6 +10,7 @@ related:
   - title: Date card
   - docs: /dashboards/cards/
   - title: Dashboard cards
+search: false
 ---
 
 # 时钟卡片

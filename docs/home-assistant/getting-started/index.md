@@ -4,6 +4,7 @@ description: 一步步指导您设置 Home Assistant：在您的硬件上安装�
 body_id: getting_started
 feedback: false
 show_title: true
+search: false
 ---
 
 # Home Assistant 入门

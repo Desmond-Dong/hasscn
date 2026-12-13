@@ -7,6 +7,7 @@ related_conditions:
   - climate.is_off
   - climate.is_hvac_mode
   - climate.is_heating
+search: false
 ---
 
 # 恒温器已开启

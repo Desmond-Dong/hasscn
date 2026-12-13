@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 如何在 Home Assistant 中集成 Open Hardware Monitor 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Open Hardware Monitor** 集成 集成使用你安装的 [Open Hardware Monitor](https://openhardwaremonitor.org/) 作为传感器数据来源，用于显示系统信息。

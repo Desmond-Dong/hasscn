@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Companion Android 应用 2021 年 4 月版发布
 description: 2021 年 4 月 Android 版本中的搜索/筛选、应用内日志查看器与快捷方式 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Companion Android 应用 2021 年 4 月版发布

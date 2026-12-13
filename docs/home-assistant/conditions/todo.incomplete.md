@@ -5,6 +5,7 @@ domain: todo
 description: 测试一个或多个待办列表中未完成待办事项的数量。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - todo.all_completed
+search: false
 ---
 
 # 未完成的待办事项

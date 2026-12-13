@@ -6,6 +6,7 @@ description: 清除 Apple TV 上当前聚焦的文本输入框中的文本。 �
 related_actions:
   - apple_tv.set_keyboard_text
   - apple_tv.append_keyboard_text
+search: false
 ---
 
 # 清除键盘文本

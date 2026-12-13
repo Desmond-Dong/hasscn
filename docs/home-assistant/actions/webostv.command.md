@@ -7,6 +7,7 @@ description: 向 LG webOS 电视发送通用命令。 本页属于 Home Assistan
 related_actions:
   - webostv.button
   - webostv.select_sound_output
+search: false
 ---
 
 # 命令

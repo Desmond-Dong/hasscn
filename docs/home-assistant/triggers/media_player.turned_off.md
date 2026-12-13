@@ -6,6 +6,7 @@ description: 当一个或多个媒体播放器关闭时触发。 本页属于 Ho
 related_triggers:
   - media_player.turned_on
   - media_player.stopped_playing
+search: false
 ---
 
 # 媒体播放器已关闭

@@ -1,6 +1,7 @@
 ---
 title: 飞向无穷，超越极限 🚀
 description: Home Assistant 的过去、现在与未来。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 飞向无穷，超越极限 🚀

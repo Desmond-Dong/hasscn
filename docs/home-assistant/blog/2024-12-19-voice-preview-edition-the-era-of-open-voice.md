@@ -1,6 +1,7 @@
 ---
 title: 开放语音助手的时代已经到来
 description: Home Assistant Voice Preview Edition 是开始使用我们开放且注重隐私的语音助手的最佳方式。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 开放语音助手的时代已经到来

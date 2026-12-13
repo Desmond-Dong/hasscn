@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 如何将潮汐信息添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **World Tides** 集成 使用来自 [World Tides](https://www.worldtides.info/) 的详细信息，为世界上任何地点提供潮汐预测信息。

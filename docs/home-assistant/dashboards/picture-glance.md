@@ -10,6 +10,7 @@ related:
   - title: 主题
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 图片浏览卡片

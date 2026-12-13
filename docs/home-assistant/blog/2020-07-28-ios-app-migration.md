@@ -1,6 +1,7 @@
 ---
 title: 将 iOS 伴侣应用迁移至 Nabu Casa
 description: 概述我们更改应用作者的原因，以及您需要执行的操作 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 将 iOS 伴侣应用迁移至 Nabu Casa

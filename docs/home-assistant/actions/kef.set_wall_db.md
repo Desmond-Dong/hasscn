@@ -6,6 +6,7 @@ description: 以分贝为单位设置 KEF 音箱的墙面模式滑块。 本页�
 related_actions:
   - kef.set_mode
   - kef.set_desk_db
+search: false
 ---
 
 # 设置墙面 dB

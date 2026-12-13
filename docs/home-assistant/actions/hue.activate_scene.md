@@ -5,6 +5,7 @@ domain: hue
 description: 激活 Hue 场景，并可额外控制动态模式和亮度等选项。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - hue.hue_activate_scene
+search: false
 ---
 
 # 激活 Hue 场景

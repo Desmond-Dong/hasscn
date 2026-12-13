@@ -17,6 +17,7 @@ ha_zeroconf: true
 ha_category:
   - LED strips & controllers
 description: 在 Home Assistant 中控制 Trimlight Edge Pro 灯光的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Trimlight

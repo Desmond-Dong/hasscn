@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - switch
 description: 在 Home Assistant 中设置 Pilight 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Pilight](https://www.pilight.org/) 是一个模块化的开源解决方案，用于与 433 MHz 设备通信，可运行在多种小型计算机上。许多常见的[协议](https://manual.pilight.org/protocols/)已经可用。

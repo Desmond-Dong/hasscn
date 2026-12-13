@@ -5,6 +5,7 @@ domain: zha
 description: 从 ZHA Zigbee 网络中移除一个节点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - zha.permit
+search: false
 ---
 
 # 移除

@@ -6,6 +6,7 @@ description: 向 Google 日历中的日历添加新活动。 本页属于 Home A
 related_actions:
   - calendar.create_event
   - calendar.get_events
+search: false
 ---
 
 # 在 Google 日历中创建活动

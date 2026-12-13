@@ -6,6 +6,7 @@ description: 让小米扫地机器人清扫一个或多个分区或房间。 本
 related_actions:
   - xiaomi_miio.vacuum_clean_zone
   - xiaomi_miio.vacuum_goto
+search: false
 ---
 
 # 扫地机清扫分区

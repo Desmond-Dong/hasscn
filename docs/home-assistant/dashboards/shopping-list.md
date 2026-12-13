@@ -6,6 +6,7 @@ related:
   - title: 待办事项列表集成
   - docs: /integrations/local_todo/
   - title: 本地待办事项集成
+search: false
 ---
 
 # 购物清单卡片

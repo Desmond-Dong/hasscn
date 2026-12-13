@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何在 Home Assistant 中使用开关（input boolean）辅助元素的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **开关（Input boolean）**集成 集成允许您创建一个开关型 辅助元素：一个存储您可以自行设置的开或关 状态 的实体。由于该值不与物理设备绑定，您可以将其用作自动化、脚本和仪表盘的可调节开关。例如，您可以创建一个开关辅助元素来启用或禁用一组自动化，标记访客模式为激活状态，或者跟踪您是否正在度假。

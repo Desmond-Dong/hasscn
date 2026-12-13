@@ -6,6 +6,7 @@ description: 当一个或多个恒温器开启时触发，无论其模式如何�
 related_triggers:
   - climate.turned_off
   - climate.hvac_mode_changed
+search: false
 ---
 
 # 恒温器已开启

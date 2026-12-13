@@ -11,6 +11,7 @@ since: 2023.1
 related_functions:
   - set
   - flatten
+search: false
 ---
 
 # 转换为元组：tuple

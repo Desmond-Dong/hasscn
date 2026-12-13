@@ -6,6 +6,7 @@ description: 从 Z-Wave 门锁中删除所有门禁控制用户及其凭证。 �
 related_actions:
   - zwave_js.delete_user
   - zwave_js.set_user
+search: false
 ---
 
 # 删除所有用户

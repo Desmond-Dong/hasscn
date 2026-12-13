@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - scene
 description: 在 Home Assistant 中使用 LIFX 原生场景的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **LIFX Cloud** 集成 允许您激活 LIFX 手机应用存储在 LIFX 云端的场景。

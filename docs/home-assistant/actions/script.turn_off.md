@@ -6,6 +6,7 @@ description: 停止正在运行的脚本。 本页属于 Home Assistant 中文�
 related_actions:
   - script.turn_on
   - script.toggle
+search: false
 ---
 
 # 关闭脚本

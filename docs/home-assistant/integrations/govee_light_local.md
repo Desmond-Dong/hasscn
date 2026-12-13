@@ -12,6 +12,7 @@ ha_platforms:
   - diagnostics
   - light
 description: 关于如何通过 Govee 本地 API 集成 Govee 灯的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Govee lights local

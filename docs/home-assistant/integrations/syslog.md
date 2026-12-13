@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 关于如何向 Home Assistant 添加 syslog 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Syslog** 集成 集成允许您将 Home Assistant 的通知发送到本地 syslog。

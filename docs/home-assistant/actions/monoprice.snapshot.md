@@ -5,6 +5,7 @@ domain: monoprice
 description: 保存一个或多个 Monoprice 功放区域（zone）的当前状态，以便稍后恢复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - monoprice.restore
+search: false
 ---
 
 # 快照

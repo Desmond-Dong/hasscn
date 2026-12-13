@@ -14,6 +14,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 将 DSMR 智能电表集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 这是一个适用于符合 DSMR（Dutch Smart Meter Requirements，荷兰智能电表要求）标准的比利时、荷兰、卢森堡和瑞典智能电表的传感器平台，这些电表也被称为“Slimme meter”或“P1 poort”。此集成不支持带有“HAN 端口”的瑞典电表。

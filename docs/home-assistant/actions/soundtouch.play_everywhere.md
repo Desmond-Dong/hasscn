@@ -7,6 +7,7 @@ related_actions:
   - soundtouch.create_zone
   - soundtouch.add_zone_slave
   - soundtouch.remove_zone_slave
+search: false
 ---
 
 # 全屋播放

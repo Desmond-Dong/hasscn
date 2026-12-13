@@ -10,6 +10,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 将 Tomato 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Tomato** 集成 集成可用于追踪连接到运行 [Tomato](https://tomato.groov.pl/) 固件的无线路由器的设备。

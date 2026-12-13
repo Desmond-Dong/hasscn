@@ -6,6 +6,7 @@ description: 当一个或多个人员或设备追踪器进入某个地理位置�
 related_triggers:
   - zone.left
   - zone.occupancy_detected
+search: false
 ---
 
 # 进入地理位置区域

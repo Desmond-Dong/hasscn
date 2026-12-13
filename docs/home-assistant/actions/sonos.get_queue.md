@@ -7,6 +7,7 @@ description: 返回 Sonos 扬声器队列的内容。 本页属于 Home Assistan
 related_actions:
   - sonos.play_queue
   - sonos.remove_from_queue
+search: false
 ---
 
 # 获取队列

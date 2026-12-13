@@ -1,6 +1,7 @@
 ---
 title: Music Assistant 的下一个重磅功能
 description: Spotify Connect、Assist 流媒体播放、播客、有声书、Apple Music、完整 EQ 等更多功能！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Music Assistant 的下一个重磅功能

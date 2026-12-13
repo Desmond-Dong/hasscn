@@ -6,6 +6,7 @@ description: 当一个或多个温控器关闭时触发。 本页属于 Home Ass
 related_triggers:
   - climate.turned_on
   - climate.hvac_mode_changed
+search: false
 ---
 
 # 温控器已关闭

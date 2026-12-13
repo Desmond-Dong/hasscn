@@ -6,6 +6,7 @@ description: 运行 Alexa 内置的信息技能，例如日期、天气或笑话
 related_actions:
   - alexa_devices.send_text_command
   - alexa_devices.send_sound
+search: false
 ---
 
 # 发送信息技能命令

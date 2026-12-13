@@ -6,6 +6,7 @@ description: 在 Z-Wave 门锁的码槽中设置用户码。 本页属于 Home A
 related_actions:
   - zwave_js.clear_lock_usercode
   - zwave_js.get_lock_usercode
+search: false
 ---
 
 # 设置门锁用户码

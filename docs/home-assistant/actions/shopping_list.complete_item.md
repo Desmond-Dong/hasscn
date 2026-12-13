@@ -7,6 +7,7 @@ related_actions:
   - shopping_list.incomplete_item
   - shopping_list.complete_all
   - shopping_list.clear_completed_items
+search: false
 ---
 
 # 完成购物清单项目

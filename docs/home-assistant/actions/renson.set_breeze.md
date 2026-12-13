@@ -6,6 +6,7 @@ description: 配置 Renson 新风机的 Breeze 功能。 本页属于 Home Assis
 related_actions:
   - renson.set_timer_level
   - renson.set_pollution_settings
+search: false
 ---
 
 # 设置 Breeze

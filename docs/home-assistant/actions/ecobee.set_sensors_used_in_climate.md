@@ -6,6 +6,7 @@ description: 设置哪些传感器参与 ecobee 温控器上的气候程序。 �
 related_actions:
   - ecobee.set_occupancy_modes
   - ecobee.resume_program
+search: false
 ---
 
 # 设置气候程序中使用的传感器

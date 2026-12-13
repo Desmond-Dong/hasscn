@@ -1,6 +1,7 @@
 ---
 title: Matter 现状直播
 description: 我们将于 1 月 10 日星期三举行 Matter 直播。欢迎在评论区提出所有关于 Matter 和 Home Assistant 的问题！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Matter 现状直播

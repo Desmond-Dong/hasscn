@@ -6,6 +6,7 @@ description: 测试一个或多个人或设备追踪器是否位于某个地理�
 related_conditions:
   - zone.not_in_zone
   - zone.occupancy_is_detected
+search: false
 ---
 
 # 位于地理位置区域中

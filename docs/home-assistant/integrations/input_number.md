@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何将输入数字集成集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **输入数字** 集成 允许你创建一个数字 辅助元素：一个存储你可自行设置的数值的实体。由于该数值不与任何物理设备绑定，你可以将其用作自动化、脚本和仪表盘的可调设置。例如，你可以为目标温度、亮度级别或分钟级延迟创建一个数字辅助元素，然后在 Home Assistant 中的任何位置读取或更改该值。

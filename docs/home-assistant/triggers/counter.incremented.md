@@ -6,6 +6,7 @@ description: 当一个或多个计数器递增时触发。 本页属于 Home Ass
 related_triggers:
   - counter.decremented
   - counter.maximum_reached
+search: false
 ---
 
 # 计数器递增

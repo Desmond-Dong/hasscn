@@ -1,6 +1,7 @@
 ---
 title: HomeSeer 加入 Works with Home Assistant
 description: HomeSeer 作为 Z-Wave 合作伙伴加入 Works with Home Assistant 合作伙伴计划。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # HomeSeer 加入 Works with Home Assistant

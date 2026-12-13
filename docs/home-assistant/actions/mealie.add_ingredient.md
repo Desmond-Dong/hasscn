@@ -8,6 +8,7 @@ related_actions:
   - mealie.get_shopping_list_items
   - mealie.parse_ingredient
   - todo.add_item
+search: false
 ---
 
 # 添加食材

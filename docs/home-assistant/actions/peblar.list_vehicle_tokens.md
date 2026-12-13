@@ -9,6 +9,7 @@ related:
   - title: Peblar
   - action: peblar.add_vehicle_token
   - action: peblar.delete_vehicle_token
+search: false
 ---
 
 # 列出自动充电车辆

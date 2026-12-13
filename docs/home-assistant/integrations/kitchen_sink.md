@@ -26,6 +26,7 @@ ha_platforms:
   - switch
   - weather
 description: 关于如何设置 Everything but the Kitchen Sink 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Kitchen Sink** 集成 集成包含各种杂项功能的演示。

@@ -13,6 +13,7 @@ related_functions:
   - sha1
   - sha256
   - sha512
+search: false
 ---
 
 # MD5 哈希：md5

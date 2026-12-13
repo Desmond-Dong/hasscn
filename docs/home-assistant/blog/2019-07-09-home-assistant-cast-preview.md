@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Cast (preview)
 description: Home Assistant Cast 首次抢先预览，这一全新用户界面将运行在支持 Cast 的设备上。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Cast (preview)

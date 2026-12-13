@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 开启小米飞利浦护眼智能台灯 2 的护眼模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.light_eyecare_mode_off
+search: false
 ---
 
 # 开启护眼模式

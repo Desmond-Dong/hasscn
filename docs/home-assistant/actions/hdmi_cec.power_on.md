@@ -9,6 +9,7 @@ related_actions:
   - hdmi_cec.update
   - hdmi_cec.send_command
   - hdmi_cec.volume
+search: false
 ---
 
 # 开机

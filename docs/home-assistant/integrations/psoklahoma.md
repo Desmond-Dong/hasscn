@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: opower
 ha_supporting_integration: Opower
 description: 使用 Opower 集成获取俄克拉荷马州公共服务公司（Public Service Company of Oklahoma，PSO）的用电数据 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Public Service Company of Oklahoma (PSO)

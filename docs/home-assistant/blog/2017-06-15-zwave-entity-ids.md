@@ -1,6 +1,7 @@
 ---
 title: ZWave 实体 ID
 description: 关于 ZWave 实体 ID 的过去与未来的信息。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # ZWave 实体 ID

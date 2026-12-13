@@ -6,6 +6,7 @@ description: 清理 deCONZ 不再提供的设备和实体注册表条目。 本�
 related_actions:
   - deconz.configure
   - deconz.device_refresh
+search: false
 ---
 
 # 移除孤立条目

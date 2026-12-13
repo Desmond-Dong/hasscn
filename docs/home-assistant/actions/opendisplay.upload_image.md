@@ -3,6 +3,7 @@ title: 上传图片
 action: opendisplay.upload_image
 domain: opendisplay
 description: 将图片上传到 OpenDisplay 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 上传图片

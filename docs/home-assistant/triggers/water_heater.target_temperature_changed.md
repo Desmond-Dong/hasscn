@@ -6,6 +6,7 @@ description: 当一个或多个热水器的温度设定点发生更改时触发�
 related_triggers:
   - water_heater.target_temperature_crossed_threshold
   - water_heater.operation_mode_changed
+search: false
 ---
 
 # 热水器目标温度已更改

@@ -1,6 +1,7 @@
 ---
 title: Android Companion 2022.2：本地推送通知！
 description: 本地推送通知、应用内更新日志以及更多！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Android Companion 2022.2：本地推送通知！

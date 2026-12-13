@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 关于如何在 Home Assistant 中使用 MQTT JSON 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT JSON** 集成 集成允许您通过监测 MQTT 主题（topic）中的新位置来检测设备的存在。要使用此平台，您需要为每台设备指定一个唯一的主题。

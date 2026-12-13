@@ -8,6 +8,7 @@ related_actions:
   - lifx.effect_move
   - lifx.paint_theme
   - lifx.effect_stop
+search: false
 ---
 
 # 彩色循环效果

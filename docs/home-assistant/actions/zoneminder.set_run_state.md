@@ -3,6 +3,7 @@ title: 设置运行状态
 action: zoneminder.set_run_state
 domain: zoneminder
 description: 更改 ZoneMinder 实例的当前运行状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置运行状态

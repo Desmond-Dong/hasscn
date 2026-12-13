@@ -1,6 +1,7 @@
 ---
 title: 社区精选：第16期
 description: Google Home 自定义集成让你可以读取定时器和闹钟，上手 tempometer 仪表卡片，还有许多能为你的 Lovelace 仪表板带来新灵感的内容。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区精选：第16期

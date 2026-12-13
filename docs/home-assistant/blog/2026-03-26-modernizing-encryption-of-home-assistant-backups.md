@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 备份加密现代化
 description: 我们正在让您的 Home Assistant 备份全面跟上时代。随 2026.4 版本推出，SecureTar v3 采用经独立审计、业界领先的加密技术。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 备份加密现代化

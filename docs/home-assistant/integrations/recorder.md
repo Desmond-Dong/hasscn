@@ -11,6 +11,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 配置 Home Assistant 数据记录器（recorder）的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Recorder**（记录器）集成 将 Home Assistant 实体的历史记录存储在数据库中。每当一个实体改变状态时，例如灯被打开、传感器报告新的温度、或门被打开，记录器都会将该变化写入数据库。它还可以存储系统中发生的事件，从而可以回顾过去，查看家中发生了什么。

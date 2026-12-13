@@ -1,6 +1,7 @@
 ---
 title: Open Home Foundation 周边商店上线啦！
 description: Open Home Foundation 周边商店全新推出：轻松支持我们的使命，还能顺便入手一些优质周边！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Open Home Foundation 周边商店上线啦！

@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 有关如何在 Home Assistant 中通过 MQTT 与提供更新（Update）实体的设备进行交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 更新**集成 集成允许你将通过 MQTT 暴露已安装固件/软件及最新版本的设备作为更新（Update）实体集成到 Home Assistant 中。每当在配置的 `topic` 下收到消息时，该实体都会在 Home Assistant 中更新。

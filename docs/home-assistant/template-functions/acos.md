@@ -14,6 +14,7 @@ related_functions:
   - asin
   - atan
   - atan2
+search: false
 ---
 
 # 反余弦：acos

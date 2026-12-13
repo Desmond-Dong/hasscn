@@ -6,6 +6,7 @@ description: 水平堆叠卡片允许您将多张卡片堆叠在一起，使它�
 related:
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 水平堆叠卡片

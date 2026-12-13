@@ -6,6 +6,7 @@ description: 测试一个或多个地理区域是否有人。 本页属于 Home 
 related_conditions:
   - zone.occupancy_is_not_detected
   - zone.in_zone
+search: false
 ---
 
 # 检测到地理区域有人

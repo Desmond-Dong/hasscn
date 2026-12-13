@@ -6,6 +6,7 @@ response: required
 description: 获取当前位于 Radarr 下载队列中的所有电影及其进度和详细信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - radarr.get_movies
+search: false
 ---
 
 # 获取下载队列

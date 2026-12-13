@@ -6,6 +6,7 @@ description: 覆盖生活热水的状态，可以无限期覆盖，也可以在�
 related_actions:
   - evohome.set_zone_override
   - evohome.set_system_mode
+search: false
 ---
 
 # 设置生活热水覆盖

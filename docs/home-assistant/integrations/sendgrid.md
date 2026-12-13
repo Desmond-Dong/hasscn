@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 关于如何通过 SendGrid 向 Home Assistant 添加电子邮件通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **SendGrid** 集成 通过 [SendGrid](https://sendgrid.com/)（一个成熟可靠的基于云的电子邮件平台）发送电子邮件通知。

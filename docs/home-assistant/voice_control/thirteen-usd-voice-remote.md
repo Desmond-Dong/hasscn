@@ -19,6 +19,7 @@ related:
   - docs: /common-tasks/os/#configuring-access-to-files
   - title: 访问你的配置文件
 description: 本教程将指导你把 ATOM Echo 变成一个语音助手。拿起这个小巧的设备，与你的智能家居对话。发出指令并获得回应！ 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 13 美元的 Home Assistant 语音助手

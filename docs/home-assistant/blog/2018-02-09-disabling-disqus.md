@@ -1,6 +1,7 @@
 ---
 title: 停用 Disqus 评论
 description: 由于出现不当广告，我们已停用网站上的 Disqus 评论。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 停用 Disqus 评论

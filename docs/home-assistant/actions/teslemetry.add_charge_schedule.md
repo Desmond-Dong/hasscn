@@ -7,6 +7,7 @@ related_actions:
   - teslemetry.remove_charge_schedule
   - teslemetry.add_precondition_schedule
   - teslemetry.set_scheduled_charging
+search: false
 ---
 
 # 添加充电计划

@@ -13,6 +13,7 @@ related_functions:
   - min
   - max
   - map
+search: false
 ---
 
 # 对列表中的值求和：sum

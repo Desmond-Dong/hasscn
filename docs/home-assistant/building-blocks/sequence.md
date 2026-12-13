@@ -5,6 +5,7 @@ category: running_together
 description: 将依次运行的动作组合在一起。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_building_blocks:
   - parallel
+search: false
 ---
 
 # 按顺序运行

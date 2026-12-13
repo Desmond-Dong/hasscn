@@ -6,6 +6,7 @@ description: 禁用 Verisure Lockguard 智能锁的自动上锁功能。 本页�
 related_actions:
   - verisure.enable_autolock
   - verisure.capture_smartcam
+search: false
 ---
 
 # 禁用自动上锁

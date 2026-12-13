@@ -15,6 +15,7 @@ related_functions:
   - now
   - as_datetime
   - today_at
+search: false
 ---
 
 # 人类可读的剩余时间：time_until

@@ -4,6 +4,7 @@ action: jewish_calendar.count_omer
 domain: jewish_calendar
 response: required
 description: 返回在指定日期数算 Omer 的用语。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 数算 Omer

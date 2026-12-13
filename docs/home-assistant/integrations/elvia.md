@@ -10,6 +10,7 @@ ha_config_flow: true
 ha_codeowners:
   - @ludeeus
 description: Elvia 集成的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Elvia

@@ -6,6 +6,7 @@ description: 为指定的房屋代码发送 X10 全部设备关闭命令。 本�
 related_actions:
   - insteon.x10_all_lights_on
   - insteon.x10_all_lights_off
+search: false
 ---
 
 # X10 全部设备关闭

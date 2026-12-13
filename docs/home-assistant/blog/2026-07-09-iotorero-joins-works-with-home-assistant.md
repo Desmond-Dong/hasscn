@@ -1,6 +1,7 @@
 ---
 title: IoTorero 加入 Works with Home Assistant
 description: 首批预刷写 ESPHome 的智能插座和继电器正式加入 Works with Home Assistant。来认识一下：IoTorero！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # IoTorero 加入 Works with Home Assistant

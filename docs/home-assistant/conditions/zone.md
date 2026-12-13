@@ -7,6 +7,7 @@ related_conditions:
   - zone.in_zone
   - zone.not_in_zone
   - zone.occupancy_is_detected
+search: false
 ---
 
 # 地理位置区域

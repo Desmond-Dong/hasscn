@@ -5,6 +5,7 @@ domain: remote
 description: 测试一个或多个遥控器是否处于关闭状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - remote.is_on
+search: false
 ---
 
 # 遥控器已关闭

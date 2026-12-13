@@ -12,6 +12,7 @@ related_functions:
   - first
   - sort
   - select
+search: false
 ---
 
 # 获取最后一项：last

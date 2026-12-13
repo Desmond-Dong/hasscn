@@ -13,6 +13,7 @@ related_functions:
   - integer_test
   - number_test
   - typeof
+search: false
 ---
 
 # 测试是否为 float：float

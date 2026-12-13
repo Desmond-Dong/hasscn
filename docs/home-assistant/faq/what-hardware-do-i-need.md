@@ -1,6 +1,7 @@
 ---
 title: 运行 Home Assistant 需要什么硬件？
 description: Home Assistant 需要一台小型、始终在线的设备。Home Assistant Green 是推荐的即插即用选项，但你也可以在 Raspberry Pi、迷你电脑或虚拟机上运行它。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 运行 Home Assistant 需要什么硬件？

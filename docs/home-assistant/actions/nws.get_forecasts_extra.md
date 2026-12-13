@@ -4,6 +4,7 @@ action: nws.get_forecasts_extra
 domain: nws
 response: required
 description: 获取天气预报的额外数据。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取额外预报数据

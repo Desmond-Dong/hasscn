@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 有关如何在 Home Assistant 中集成 MQTT 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 传感器**集成使用 MQTT 消息负载作为传感器的值。如果此 `state_topic` 中的消息以 *RETAIN* 标志发布，传感器将立即收到最后一次已知值的更新。否则，初始状态将未定义。

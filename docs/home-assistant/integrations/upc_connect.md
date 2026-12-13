@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 将 UPC ConnectBox 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **UPC Connect Box** 集成 集成通过查看连接到 [Connect Box](https://www.upc.ch/en/internet/learn-about-internet/) 的设备来提供在线检测（presence detection）。该路由器由 [Liberty Global](https://www.libertyglobal.com)（在瑞士也称为 UPC Cablecom）提供，Liberty Global 是瑞士、奥地利、荷兰（以 Ziggo 品牌运营）、匈牙利（以 Vodafone 品牌运营）和波兰（以 PLAY 品牌运营）的互联网服务提供商。

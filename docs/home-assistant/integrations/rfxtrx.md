@@ -21,6 +21,7 @@ ha_platforms:
   - siren
   - switch
 description: 将 RFXtrx 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RFXCOM RFXtrx** 集成 支持 [RFXCOM](http://www.rfxcom.com) 的 RFXtrx 设备，这些设备在 433.92 MHz 频率范围内通信。

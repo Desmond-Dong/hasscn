@@ -19,6 +19,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 RFLink 网关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RFLink** 集成 支持使用 [RFLink 网关固件](https://www.rflink.nl/download.php) 的设备，例如 [Nodo RFLink Gateway](https://www.nodo-shop.nl/21-rflink-)。RFLink Gateway 是一款 Arduino Mega 固件，可使用廉价的硬件（Arduino + 收发器）与众多 RF 无线设备进行双向通信。

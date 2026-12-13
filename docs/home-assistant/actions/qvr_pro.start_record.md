@@ -5,6 +5,7 @@ domain: qvr_pro
 description: 在您的 QVR Pro 服务器上开始录制摄像头通道。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - qvr_pro.stop_record
+search: false
 ---
 
 # 开始录制

@@ -6,6 +6,7 @@ description: 在 Miele 电器上设置并启动程序。 本页属于 Home Assis
 related_actions:
   - miele.set_program_oven
   - miele.get_programs
+search: false
 ---
 
 # 设置程序

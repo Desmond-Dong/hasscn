@@ -6,6 +6,7 @@ description: 打印 Insteon 调制解调器的 All-Link 数据库。 本页属�
 related_actions:
   - insteon.load_all_link_database
   - insteon.print_all_link_database
+search: false
 ---
 
 # 打印 IM All-Link 数据库

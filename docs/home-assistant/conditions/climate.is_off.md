@@ -6,6 +6,7 @@ description: 测试一个或多个温控器是否处于关闭状态。 本页属
 related_conditions:
   - climate.is_on
   - climate.is_hvac_mode
+search: false
 ---
 
 # 温控器已关闭

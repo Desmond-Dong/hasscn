@@ -12,6 +12,7 @@ related_functions:
   - sort
   - items
   - groupby
+search: false
 ---
 
 # 对字典排序：dictsort

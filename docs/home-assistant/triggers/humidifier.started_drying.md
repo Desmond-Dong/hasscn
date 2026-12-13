@@ -6,6 +6,7 @@ description: 当一个或多个加湿器开始除湿时触发。 本页属于 Ho
 related_triggers:
   - humidifier.turned_on
   - humidifier.started_humidifying
+search: false
 ---
 
 # 加湿器开始除湿

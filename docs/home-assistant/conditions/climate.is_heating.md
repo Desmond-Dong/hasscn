@@ -8,6 +8,7 @@ related_conditions:
   - climate.is_cooling
   - climate.is_drying
   - climate.is_hvac_mode
+search: false
 ---
 
 # 温控器正在加热

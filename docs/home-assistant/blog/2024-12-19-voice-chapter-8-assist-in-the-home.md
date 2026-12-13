@@ -1,6 +1,7 @@
 ---
 title: Voice 第 8 章——今日家中的 Assist
 description: 了解如今使用 Assist 能做的所有事情，以及我们的开发现状、存在的局限，以及你可以提供帮助的地方。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Voice 第 8 章——今日家中的 Assist

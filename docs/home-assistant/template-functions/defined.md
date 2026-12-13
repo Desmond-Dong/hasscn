@@ -13,6 +13,7 @@ related_functions:
   - none
   - default
   - is_defined
+search: false
 ---
 
 # 测试是否已定义：defined

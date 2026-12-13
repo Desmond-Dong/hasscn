@@ -4,6 +4,7 @@ action: foreca.get_forecasts_extra
 domain: foreca
 response: required
 description: 检索标准预报中没有位置的 Foreca 预报值，例如降水类型、雪、太阳辐射、日照、日出以及每日预报的范围。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取额外预报值

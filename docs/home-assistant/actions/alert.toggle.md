@@ -6,6 +6,7 @@ description: 确认提醒，如果该提醒已被确认，则取消确认。 本
 related_actions:
   - alert.turn_off
   - alert.turn_on
+search: false
 ---
 
 # 切换

@@ -5,6 +5,7 @@ domain: ai_task
 description: 删除由 AI 任务生成的图像。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - ai_task.generate_image
+search: false
 ---
 
 # 清除图像

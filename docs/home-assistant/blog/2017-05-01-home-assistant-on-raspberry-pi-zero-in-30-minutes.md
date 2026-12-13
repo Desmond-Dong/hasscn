@@ -1,6 +1,7 @@
 ---
 title: 30 分钟在 Pi Zero W 上运行 Home Assistant
 description: 在 Pi Zero W 上安装 Home Assistant（Hassbian） 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 30 分钟在 Pi Zero W 上运行 Home Assistant

@@ -7,6 +7,7 @@ related_actions:
   - netgear_lte.connect_lte
   - netgear_lte.set_option
   - netgear_lte.delete_sms
+search: false
 ---
 
 # 断开 LTE 连接

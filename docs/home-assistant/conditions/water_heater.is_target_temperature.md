@@ -7,6 +7,7 @@ related_conditions:
   - water_heater.is_on
   - water_heater.is_off
   - water_heater.is_operation_mode
+search: false
 ---
 
 # 热水器目标温度

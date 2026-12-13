@@ -18,6 +18,7 @@ ha_platforms:
   - switch
   - update
 description: 将 Swing2Sleep Smarla 连接到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Swing2Sleep Smarla

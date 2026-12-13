@@ -17,6 +17,7 @@ ha_platforms:
   - lock
   - switch
 description: 通过 Home Assistant 连接和控制 Xthings Cloud 智能家居设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Xthings Cloud

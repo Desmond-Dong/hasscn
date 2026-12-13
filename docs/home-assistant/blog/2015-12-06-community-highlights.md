@@ -1,6 +1,7 @@
 ---
 title: 社区亮点
 description: 来自 Home Assistant 社区的有趣链接。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点

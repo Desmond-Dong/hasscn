@@ -13,6 +13,7 @@ related_functions:
   - regex_match
   - regex_search
   - regex_replace
+search: false
 ---
 
 # 查找指定索引处的正则表达式匹配：regex_findall_index

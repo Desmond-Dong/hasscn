@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 0.44：Zigbee、OpenCV 和 DLib
 description: 以原生方式与 Zigbee 网络通信，使用 OpenCV 检测人脸：0.44 来了。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 <a href='/home-assistant/integrations/#version/0.44'><img src='/home-assistant/images/blog/2017-05-0.44/components.png' style='border: 0;box-shadow: none;'></a>

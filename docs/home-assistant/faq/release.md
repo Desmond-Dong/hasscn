@@ -1,6 +1,7 @@
 ---
 title: “Home Assistant 的下一个版本什么时候发布？”
 description: “Home Assistant 的新稳定版于每月第一个星期三发布，发布前一周为测试期。” 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # “Home Assistant 的下一个版本什么时候发布？”

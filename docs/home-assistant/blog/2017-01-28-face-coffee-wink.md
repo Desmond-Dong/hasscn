@@ -1,6 +1,7 @@
 ---
 title: 0.37：人脸检测、咖啡、Wink
 description: 治理、人脸识别、改进的摄像头安全性，以及一台咖啡机 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.37：人脸检测、咖啡、Wink

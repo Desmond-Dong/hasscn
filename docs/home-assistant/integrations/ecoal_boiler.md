@@ -13,6 +13,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 eSterownik.pl eCoal.pl 控制器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **eSterownik eCoal.pl Boiler** 集成 是由 [esterownik.pl eCoal 锅炉控制器](https://esterownik.pl/nasze-produkty/ecoal) 管理的泵和传感器的基础。

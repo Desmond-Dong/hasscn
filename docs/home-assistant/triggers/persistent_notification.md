@@ -6,6 +6,7 @@ description: 当添加、更新或移除持久通知时触发。 本页属于 Ho
 related_triggers:
   - event
   - homeassistant
+search: false
 ---
 
 # 持久通知

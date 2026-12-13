@@ -7,6 +7,7 @@ related_actions:
   - tado.set_climate_timer
   - tado.set_water_heater_timer
   - tado.add_meter_reading
+search: false
 ---
 
 # 设置气候温度偏移

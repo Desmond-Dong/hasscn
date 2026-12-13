@@ -3,6 +3,7 @@ title: 获取空气质量预报
 action: foreca.get_air_quality_forecast
 domain: foreca
 description: 获取 Foreca 空气质量指数预报，可按小时获取最多 85 小时，或按天获取四天。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取空气质量预报

@@ -12,6 +12,7 @@ related_functions:
   - escape
   - safe
   - striptags
+search: false
 ---
 
 # 强制转义 HTML 字符：forceescape

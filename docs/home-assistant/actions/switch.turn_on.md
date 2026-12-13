@@ -6,6 +6,7 @@ description: 打开一个开关。 本页属于 Home Assistant 中文文档，�
 related_actions:
   - switch.turn_off
   - switch.toggle
+search: false
 ---
 
 # 打开开关

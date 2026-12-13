@@ -8,6 +8,7 @@ related:
   - title: 调试模板
   - docs: /docs/configuration/yaml/
   - title: YAML 配置
+search: false
 ---
 
 # YAML 中的模板

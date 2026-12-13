@@ -5,6 +5,7 @@ domain: backup
 description: 为您的 Home Assistant 实例创建一个基本的本地备份。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - backup.create_automatic
+search: false
 ---
 
 # 创建备份

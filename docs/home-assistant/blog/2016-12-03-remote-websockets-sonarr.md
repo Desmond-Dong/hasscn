@@ -1,6 +1,7 @@
 ---
 title: 0.34：新增 Remote 组件、Websockets、Sonarr、GPSLogger
 description: HomeMatic、Tellstick、HTTP 组件的重大改进，以及更多内容。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.34：新增 Remote 组件、Websockets、Sonarr、GPSLogger

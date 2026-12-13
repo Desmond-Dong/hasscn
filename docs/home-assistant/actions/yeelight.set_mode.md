@@ -7,6 +7,7 @@ related_actions:
   - yeelight.set_music_mode
   - yeelight.start_flow
   - yeelight.set_color_flow_scene
+search: false
 ---
 
 # 设置模式

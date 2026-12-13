@@ -8,6 +8,7 @@ related_actions:
   - netatmo.set_temperature_with_time_period
   - netatmo.set_preset_mode_with_end_datetime
   - netatmo.set_schedule
+search: false
 ---
 
 # 清除温度设置

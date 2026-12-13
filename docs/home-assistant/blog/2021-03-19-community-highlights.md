@@ -1,6 +1,7 @@
 ---
 title: 社区亮点：第13期
 description: 从此再也不忘把带轮垃圾桶放到街上，将各种操作绑定到您的 Aqara 魔方，并在 Lovelace 中打造您自己的 LP 唱片播放器 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点：第13期

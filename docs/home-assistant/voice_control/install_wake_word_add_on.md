@@ -1,6 +1,7 @@
 ---
 title: 启用唤醒词
 description: 本教程介绍如何在 Home Assistant 中*启用*唤醒词，并不介绍如何*使用*它。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 启用唤醒词

@@ -6,6 +6,7 @@ description: 按跟踪号在 17Track 中归档包裹。 本页属于 Home Assist
 related_actions:
   - seventeentrack.get_packages
   - seventeentrack.add_package
+search: false
 ---
 
 # 归档包裹

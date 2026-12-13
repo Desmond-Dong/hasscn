@@ -10,6 +10,7 @@ related_actions:
   - recorder.purge_entities
   - recorder.enable
   - recorder.disable
+search: false
 ---
 
 # 获取 Recorder 统计数据

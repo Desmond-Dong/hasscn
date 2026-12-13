@@ -5,6 +5,7 @@ domain: agent_dvr
 description: 为 Agent DVR 摄像头启用警报事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - agent_dvr.disable_alerts
+search: false
 ---
 
 # 启用警报

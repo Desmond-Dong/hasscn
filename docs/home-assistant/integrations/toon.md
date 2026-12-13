@@ -14,6 +14,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何在 Home Assistant 中集成 Eneco Toon/Engie Electrabel Boxx/Viesgo 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Toon** 集成 平台可用于控制您的 Quby Toon 温控器，目前该产品以下列品牌销售：

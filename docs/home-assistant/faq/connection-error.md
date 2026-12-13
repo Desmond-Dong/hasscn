@@ -1,6 +1,7 @@
 ---
 title: 连接错误
 description: 日志中的连接错误几乎总是意味着您这边的设备、服务或网络无法访问，而不是 Home Assistant 的 bug。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 连接错误

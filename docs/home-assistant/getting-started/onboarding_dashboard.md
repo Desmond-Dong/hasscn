@@ -1,6 +1,7 @@
 ---
 title: 仪表盘简介
 description: 了解 Home Assistant 为你构建的概览仪表盘，并为厨房创建你的第一个仪表盘，包含时间、天气预报和你的购物清单。无需编写代码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 仪表盘简介

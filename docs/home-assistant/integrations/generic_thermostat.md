@@ -15,6 +15,7 @@ ha_config_flow: true
 ha_platforms:
   - climate
 description: 将 Home Assistant 变成温控器 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **通用温控器（Generic Thermostat）**集成是一个在 Home Assistant 中实现的温控器。它在底层使用一个传感器和一个连接到加热器或空调的开关。在加热模式下，如果测得的温度低于目标温度，加热器将被打开，并在达到所需温度时关闭。在空调模式下，如果测得的温度高于目标温度，空调将被打开，并在达到所需温度时关闭。一个通用温控器实体（entity）只能控制一个开关。如果您需要激活两个开关，一个用于加热器，一个用于空调，则需要两个通用温控器实体。

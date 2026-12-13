@@ -1,6 +1,7 @@
 ---
 title: 现在支持 MQTT、树莓派、Logitech Squeezebox 和 ASUSWRT 路由器
 description: 新增对 MQTT、树莓派 GPIO、Logitech Squeezebox 和 ASUSWRT 路由器的支持 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 又到了八月发布的时间，这一次有一些非常棒的内容。得益于 [@balloob](https://github.com/balloob)，Home Assistant 的核心经过了大量清理，测试覆盖率也有所提升。如果你是开发者，请务必阅读[弃用通知](https://github.com/home-assistant/home-assistant/pull/251)。[@fabaff](https://github.com/fabaff) 又完成了一轮出色的工作，为各种组件编写了文档。

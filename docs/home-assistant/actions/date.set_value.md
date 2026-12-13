@@ -3,6 +3,7 @@ title: 设置日期
 action: date.set_value
 domain: date
 description: 设置日期实体的值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置日期

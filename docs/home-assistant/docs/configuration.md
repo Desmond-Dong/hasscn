@@ -14,6 +14,7 @@ related:
   - title: 在操作系统上配置文件访问
   - docs: /docs/configuration/troubleshooting/
   - title: 配置故障排除
+search: false
 ---
 
 # configuration.yaml 文件

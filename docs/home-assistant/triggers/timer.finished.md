@@ -6,6 +6,7 @@ description: 在一个或多个计时器结束时触发。 本页属于 Home Ass
 related_triggers:
   - timer.remaining_time_reached
   - timer.cancelled
+search: false
 ---
 
 # 计时器结束

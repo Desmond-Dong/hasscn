@@ -6,6 +6,7 @@ description: 设置自动化或脚本后续步骤可以使用的变量。 本页
 related_building_blocks:
   - if
   - choose
+search: false
 ---
 
 # 定义变量

@@ -6,6 +6,7 @@ related:
   - title: Manual event received trigger
   - docs: /integrations/event/
   - title: Event integration
+search: false
 ---
 
 # 事件

@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 如何将苏黎世市垃圾处理的 OpenERZ API 与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Open ERZ** 集成 集成使用 [OpenERZ](http://openerz.metaodi.ch/) API 访问苏黎世垃圾处理与回收局（Entsorgung und Recycling Zürich，ERZ）的数据。它会报告指定邮政编码和垃圾类型的下一次收取日期。

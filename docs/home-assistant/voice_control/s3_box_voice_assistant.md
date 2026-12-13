@@ -17,6 +17,7 @@ related:
   - url: https://esphome.io/projects/
   - title: ESPHome 项目页面
 description: 本教程将指导您把 ESP32-S3-BOX、ESP32-S3-BOX-3(B) 或 ESP32-S3-BOX-Lite 变成 Home Assistant 语音助手。注意，术语 ESP32-S3-BOX 可能用于指代这 3 种产品变体中的任 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # ESP32-S3-BOX 语音助手

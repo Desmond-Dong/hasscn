@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中使用公共交通开放数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **GTFS** 集成 集成将为您提供从公共交通车站/站点出发的下一班车时间及相关数据。数据来自您选择的公共交通管理机构，并以 [General Transit Feed Specification](https://developers.google.com/transit/gtfs/)（通常称为 GTFS）格式提供。

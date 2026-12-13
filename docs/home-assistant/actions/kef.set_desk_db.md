@@ -6,6 +6,7 @@ description: 以分贝为单位设置 KEF 扬声器的桌面模式滑块。 本�
 related_actions:
   - kef.set_mode
   - kef.set_wall_db
+search: false
 ---
 
 # 设置桌面模式 dB

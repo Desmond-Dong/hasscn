@@ -6,6 +6,7 @@ description: 从阀门控制器中移除已配对的传感器。 本页属于 Ho
 related_actions:
   - guardian.pair_sensor
   - guardian.upgrade_firmware
+search: false
 ---
 
 # 取消配对传感器

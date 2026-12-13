@@ -15,6 +15,7 @@ related:
   - title: Home Assistant Link
   - url: https://nabucasa.com/config/
   - title: Nabu Casa
+search: false
 ---
 
 # 保护您的 Home Assistant 安全

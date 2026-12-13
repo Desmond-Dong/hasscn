@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_codeowners:
   - @fabaff
 description: 如何为 Home Assistant 配置 SpaceAPI 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Space API** 集成允许 Hackerspace 和 Makerspace 通过 [SpaceAPI](https://spaceapi.io/) 向 Web 应用或任何其他应用程序公开信息。它通过在 Home Assistant 上公开一个承载 SpaceAPI 所用 JSON 负载的 API 来实现这一点。

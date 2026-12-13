@@ -8,6 +8,7 @@ ha_iot_class: Local Push
 ha_codeowners:
   - @jpbede
 description: 将 REST 命令集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成可以将常规 REST 命令作为动作（action）公开。动作可以从[脚本]或[自动化]中调用。

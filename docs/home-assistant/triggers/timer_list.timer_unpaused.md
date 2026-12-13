@@ -3,6 +3,7 @@ title: 计时器恢复
 trigger: timer_list.timer_unpaused
 domain: timer_list
 description: 当暂停的计时器恢复时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 计时器恢复

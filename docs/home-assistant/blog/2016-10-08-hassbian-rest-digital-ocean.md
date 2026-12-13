@@ -1,6 +1,7 @@
 ---
 title: 0.30：更多异步、HASSbian、Digital Ocean、统计、REST
 description: 更多异步化、HASSbian 镜像、Digital Ocean 支持、统计、Västtrafik 公共交通，以及 Hacktoberfest。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.30：更多异步、HASSbian、Digital Ocean、统计、REST

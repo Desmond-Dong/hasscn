@@ -3,6 +3,7 @@ title: 获取 3 小时预报
 action: foreca.get_3_hour_forecast
 domain: foreca
 description: 以 3 小时为间隔获取未来 14 天的 Foreca 预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取 3 小时预报

@@ -6,6 +6,7 @@ description: 在 Assist 卫星设备上播报一条消息。 本页属于 Home A
 related_actions:
   - assist_satellite.start_conversation
   - assist_satellite.ask_question
+search: false
 ---
 
 # 在卫星设备上播报

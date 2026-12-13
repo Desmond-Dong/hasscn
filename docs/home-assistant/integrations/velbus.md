@@ -23,6 +23,7 @@ ha_platforms:
   - sensor
   - switch
 description: 访问并控制您的 Velbus 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Velbus** 集成 集成用于控制 [Velbus](https://www.velbus.eu/?lang=en) 模块。它可以通过 Velbus USB 接口、Velbus TCP/IP 网关或 [Velbus Manager](https://github.com/velbus/velbus-manager) 进行连接。

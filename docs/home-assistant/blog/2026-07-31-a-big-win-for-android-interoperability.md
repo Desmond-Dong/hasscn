@@ -1,6 +1,7 @@
 ---
 title: Android 互操作性的重大胜利
 description: Google 曾对关键的 Android 功能设置门槛，欧盟委员会就此征求了我们的意见。如今，Alphabet 必须向所有人开放 11 项 Android 功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Android 互操作性的重大胜利

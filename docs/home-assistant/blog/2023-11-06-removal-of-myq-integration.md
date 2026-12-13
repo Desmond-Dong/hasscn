@@ -1,6 +1,7 @@
 ---
 title: 移除 MyQ 集成
 description: 为什么 MyQ 集成将在 Home Assistant 2023.12 中被移除 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 移除 MyQ 集成

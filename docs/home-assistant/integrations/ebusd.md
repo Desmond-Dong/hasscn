@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: ebusd 集成可实现 eBUS 供暖系统与 Home Assistant 之间的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [ebusd](https://github.com/john30/ebusd/) 守护进程（用于与 eBUS 供暖系统通信）与 Home Assistant 之间的集成。ebusd 集成使用 sensor 集成。

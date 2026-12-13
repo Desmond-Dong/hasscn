@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 0.40：把任何 Android 手机变成 IP 网络摄像头
 description: 启动性能大幅提升，并为 MQTT、Z-Wave 修复了大量 bug。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 0.40：把任何 Android 手机变成 IP 网络摄像头

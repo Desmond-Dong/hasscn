@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - switch
 description: Kankun SP3 Wi-Fi 开关的使用说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Kankun** 集成 集成允许您控制定制版的 Kankun SP3 Wi-Fi 开关。这些开关经过修改，加入了 [json.cgi](https://github.com/homedash/kankun-json/blob/master/cgi-bin/json.cgi) 脚本以提供 HTTP API。

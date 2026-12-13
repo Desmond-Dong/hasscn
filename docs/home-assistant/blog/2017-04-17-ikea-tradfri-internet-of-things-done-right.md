@@ -1,6 +1,7 @@
 ---
 title: IKEA Trådfri：物联网的正确做法
 description: 我们分析了最近发布的 IKEA Trådfri 硬件。它是与 Home Assistant 配合使用的完美硬件。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # IKEA Trådfri：物联网的正确做法

@@ -13,6 +13,7 @@ related_functions:
   - mapping
   - list
   - typeof
+search: false
 ---
 
 # 测试是否可迭代：iterable

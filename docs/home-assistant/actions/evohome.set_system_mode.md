@@ -6,6 +6,7 @@ description: 设置 Evohome 系统模式，可以无限期生效，也可以设�
 related_actions:
   - evohome.set_zone_override
   - evohome.set_dhw_override
+search: false
 ---
 
 # 设置系统模式

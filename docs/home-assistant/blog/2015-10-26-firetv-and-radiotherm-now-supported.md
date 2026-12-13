@@ -1,6 +1,7 @@
 ---
 title: 0.7.6：Amazon FireTV、Radiotherm 恒温器
 description: Home Assistant 0.7.6 已发布，修复了大量缺陷，并新增对 Amazon FireTV 和 Radiotherm 恒温器的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.7.6：Amazon FireTV、Radiotherm 恒温器

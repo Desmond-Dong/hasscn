@@ -6,6 +6,7 @@ description: 重新加载所有可用的脚本。 本页属于 Home Assistant �
 related_actions:
   - script.turn_on
   - script.turn_off
+search: false
 ---
 
 # 重新加载脚本

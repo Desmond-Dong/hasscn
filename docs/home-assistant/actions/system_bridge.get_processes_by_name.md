@@ -6,6 +6,7 @@ response: required
 description: 从 System Bridge 服务器获取名称匹配的运行进程。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - system_bridge.get_process_by_id
+search: false
 ---
 
 # 按名称获取进程

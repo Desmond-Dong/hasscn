@@ -6,6 +6,7 @@ response: required
 description: 获取最多 6 小时的降水预报（临近预报）。数值以天气实体的降水单位返回；降雪量是液态水当量，而非积雪深度。与缓存的预报不同，每次调用都会向 Google Weather API 发起实时请求，并计入您的配额。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - weather.get_forecasts
+search: false
 ---
 
 # 获取分钟级预报

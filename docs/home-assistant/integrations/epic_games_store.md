@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - calendar
 description: 如何将 Epic Games Store 服务集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Epic Games Store

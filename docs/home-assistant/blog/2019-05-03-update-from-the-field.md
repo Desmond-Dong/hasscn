@@ -1,6 +1,7 @@
 ---
 title: 一线动态
 description: 来自 Home Assistant 总部的最新进展。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 一线动态

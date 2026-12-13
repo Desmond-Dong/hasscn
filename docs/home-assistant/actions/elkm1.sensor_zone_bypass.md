@@ -6,6 +6,7 @@ description: 旁路单个 Elk-M1 防区。 本页属于 Home Assistant 中文文
 related_actions:
   - elkm1.alarm_clear_bypass
   - elkm1.sensor_zone_trigger
+search: false
 ---
 
 # 传感器防区旁路

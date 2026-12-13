@@ -5,6 +5,7 @@ domain: built_in
 description: 触发一个自定义事件，其他自动化可以对其作出响应。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - logbook.log
+search: false
 ---
 
 # 触发手动事件

@@ -1,6 +1,7 @@
 ---
 title: Konnected 加入 Works with Home Assistant 计划
 description: Konnected 将智能车库门开启器和报警面板带入该计划。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Konnected 加入 Works with Home Assistant 计划

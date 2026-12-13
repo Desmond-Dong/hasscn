@@ -3,6 +3,7 @@ title: 创建任务
 action: remember_the_milk.my_rtm_username_create_task
 domain: remember_the_milk
 description: 在 Remember The Milk 中创建或更新任务。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 创建任务

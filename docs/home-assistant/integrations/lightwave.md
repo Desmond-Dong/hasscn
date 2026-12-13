@@ -17,6 +17,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Lightwave 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Lightwave** 集成 将 Home Assistant 与您的 Lightwave Connect 系列 WiFi 链接相连，用于控制 Lightwave 的灯具、开关和 TRV（温控阀）。

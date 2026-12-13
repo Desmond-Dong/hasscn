@@ -6,6 +6,7 @@ description: 布防警报控制面板，同时旁路特定地理区域。如果�
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_away
+search: false
 ---
 
 # 使用自定义旁路布防警报

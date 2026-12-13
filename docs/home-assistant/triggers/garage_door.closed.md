@@ -5,6 +5,7 @@ domain: garage_door
 description: 当一个或多个车库门关闭时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - garage_door.opened
+search: false
 ---
 
 # 车库门已关闭

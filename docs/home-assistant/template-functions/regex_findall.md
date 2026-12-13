@@ -13,6 +13,7 @@ related_functions:
   - regex_match
   - regex_search
   - regex_replace
+search: false
 ---
 
 # 查找所有正则表达式匹配：regex_findall

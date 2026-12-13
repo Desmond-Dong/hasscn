@@ -17,6 +17,7 @@ ha_quality_scale: silver
 ha_category:
   - Fans & ventilation
 description: 通过红外发射器控制 SilverCrest 红外设备的集成，并可在自动化中使用红外接收器接收其遥控器的信号。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # SilverCrest 红外

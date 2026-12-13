@@ -6,6 +6,7 @@ description: 触发 motionEye 静态快照。 本页属于 Home Assistant 中文
 related_actions:
   - motioneye.action
   - motioneye.set_text_overlay
+search: false
 ---
 
 # 快照

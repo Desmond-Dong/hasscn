@@ -3,6 +3,7 @@ title: 功率值
 condition: power.is_value
 domain: power
 description: 测试一个或多个实体的功率值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 功率值

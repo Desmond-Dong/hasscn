@@ -4,6 +4,7 @@ action: eurotronic_cometblue.set_holiday
 domain: eurotronic_cometblue
 description: 在温控器上设置度假/离家模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 since: 2026.7
+search: false
 ---
 
 # 设置度假/离家模式

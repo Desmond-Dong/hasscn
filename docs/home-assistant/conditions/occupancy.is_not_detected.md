@@ -5,6 +5,7 @@ domain: occupancy
 description: 测试一个或多个占用传感器是否报告空间未被占用。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - occupancy.is_detected
+search: false
 ---
 
 # 未检测到占用

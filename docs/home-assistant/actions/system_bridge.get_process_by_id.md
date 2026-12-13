@@ -6,6 +6,7 @@ response: required
 description: 按进程 ID 从 System Bridge 服务器获取正在运行的进程。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - system_bridge.get_processes_by_name
+search: false
 ---
 
 # 按 ID 获取进程

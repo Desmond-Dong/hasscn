@@ -19,6 +19,7 @@ ha_platforms:
   - sensor
   - switch
 description: 如何将 ZoneMinder 集成到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **ZoneMinder** 集成 会将 Home Assistant 与您的 [ZoneMinder](https://www.zoneminder.com) 实例连接起来。

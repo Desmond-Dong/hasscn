@@ -7,6 +7,7 @@ related_triggers:
   - sun.solar_noon
   - sun.sunset
   - sun.elevation_changed
+search: false
 ---
 
 # 太阳午夜

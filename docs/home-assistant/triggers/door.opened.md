@@ -5,6 +5,7 @@ domain: door
 description: 当一个或多个门打开时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - door.closed
+search: false
 ---
 
 # 门已打开

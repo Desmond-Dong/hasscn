@@ -6,6 +6,7 @@ description: 设置风扇的旋转方向。 本页属于 Home Assistant 中文�
 related_actions:
   - fan.turn_on
   - fan.toggle
+search: false
 ---
 
 # 设置风扇方向

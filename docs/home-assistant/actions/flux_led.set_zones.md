@@ -6,6 +6,7 @@ description: 为可寻址 v3 控制器设置灯带区域。 本页属于 Home As
 related_actions:
   - flux_led.set_custom_effect
   - flux_led.set_music_mode
+search: false
 ---
 
 # 设置区域

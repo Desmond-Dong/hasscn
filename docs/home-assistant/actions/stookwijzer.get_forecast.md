@@ -4,6 +4,7 @@ action: stookwijzer.get_forecast
 domain: stookwijzer
 response: required
 description: 从 Stookwijzer 获取建议预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取预报

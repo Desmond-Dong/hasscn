@@ -7,6 +7,7 @@ related_actions:
   - velbus.sync_clock
   - velbus.scan
   - velbus.clear_cache
+search: false
 ---
 
 # 设置备忘录文本

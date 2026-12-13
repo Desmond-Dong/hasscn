@@ -1,6 +1,7 @@
 ---
 title: Home Assistant OS 11：低延迟调度器与 VM 快照改进
 description: Home Assistant OS 11 发布，启用低延迟调度器，并带来 KVM/Proxmox 上 VM 快照的改进。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant OS 11：低延迟调度器与 VM 快照改进

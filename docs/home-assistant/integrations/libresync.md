@@ -16,6 +16,7 @@ ha_quality_scale: bronze
 ha_category:
   - Speakers & audio
 description: 如何将基于 Libre Wireless LibreSync 平台构建的音频中心（例如 Platin Stereo Hub）集成到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # LibreSync

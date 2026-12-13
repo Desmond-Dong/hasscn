@@ -7,6 +7,7 @@ related_actions:
   - bond.set_fan_speed_tracked_state
   - bond.set_light_power_tracked_state
   - bond.set_light_brightness_tracked_state
+search: false
 ---
 
 # 设置开关电源跟踪状态

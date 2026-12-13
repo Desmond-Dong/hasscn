@@ -4,6 +4,7 @@ action: telegram_bot.send_chat_action
 domain: telegram_bot
 response: optional
 description: 在 Telegram 聊天中显示诸如“正在输入”之类的状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送聊天状态

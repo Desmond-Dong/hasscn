@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - camera
 description: 在 Home Assistant 中集成来自 Xeoma 服务器的摄像头视频画面的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Xeoma** 集成 允许您查看来自 [Xeoma](https://felenasoft.com/xeoma) 视频监控服务器的视频画面。

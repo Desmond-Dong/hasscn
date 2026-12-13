@@ -8,6 +8,7 @@ related:
   - title: 构建模块
   - docs: /docs/automation/which-tool-to-use/
   - title: 使用哪个工具
+search: false
 ---
 
 # 脚本

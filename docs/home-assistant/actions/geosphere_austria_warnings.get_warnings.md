@@ -4,6 +4,7 @@ action: geosphere_austria_warnings.get_warnings
 domain: geosphere_austria_warnings
 response: required
 description: 获取 GeoSphere Austria Warnings 位置的当前生效和提前发布的天气预警。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取预警

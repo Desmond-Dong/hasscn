@@ -3,6 +3,7 @@ title: 设置房间温度
 action: mill.set_room_temperature
 domain: mill
 description: 为 Mill 房间设置离家、舒适和睡眠温度。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置房间温度

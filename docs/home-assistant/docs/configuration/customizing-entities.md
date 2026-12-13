@@ -9,6 +9,7 @@ related:
   - title: configuration.yaml 文件
   - docs: /docs/configuration/troubleshooting/
   - docs: /docs/organizing/labels/
+search: false
 ---
 
 # 自定义实体

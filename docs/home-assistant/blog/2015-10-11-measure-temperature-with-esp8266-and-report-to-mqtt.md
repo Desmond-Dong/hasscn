@@ -1,6 +1,7 @@
 ---
 title: 使用 ESP8266 将温度上报到 MQTT
 description: 使用 ESP8266 和 HDC1008 的分步教程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用 ESP8266 将温度上报到 MQTT

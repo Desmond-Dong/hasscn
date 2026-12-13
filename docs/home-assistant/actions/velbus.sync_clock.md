@@ -7,6 +7,7 @@ related_actions:
   - velbus.scan
   - velbus.set_memo_text
   - velbus.clear_cache
+search: false
 ---
 
 # 同步时钟

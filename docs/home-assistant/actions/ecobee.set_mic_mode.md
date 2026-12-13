@@ -6,6 +6,7 @@ description: 启用或禁用 ecobee 4 温控器上的 Alexa 麦克风。 本页�
 related_actions:
   - ecobee.set_dst_mode
   - ecobee.set_occupancy_modes
+search: false
 ---
 
 # 设置麦克风模式

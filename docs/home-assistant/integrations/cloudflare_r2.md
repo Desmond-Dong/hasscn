@@ -11,6 +11,7 @@ ha_config_flow: true
 ha_codeowners:
   - @corrreia
 description: 有关如何设置 Cloudflare R2 存储桶以用作备份位置的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Cloudflare R2

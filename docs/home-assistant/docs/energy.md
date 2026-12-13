@@ -2,6 +2,7 @@
 title: 家庭能源管理
 description: 使用 Home Assistant 跟踪并了解您家中的能源使用情况。查看电力的去向，充分利用太阳能电池板，并节省账单开支。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 toc: false
+search: false
 ---
 
 # 家庭能源管理

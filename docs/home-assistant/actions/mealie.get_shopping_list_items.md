@@ -7,6 +7,7 @@ description: 获取 Mealie 购物清单上的项目。 本页属于 Home Assista
 related_actions:
   - mealie.get_recipes
   - mealie.get_mealplan
+search: false
 ---
 
 # 获取购物清单项目

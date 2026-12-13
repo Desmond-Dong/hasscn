@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 来到你的车上！
 description: 今天我们正式推出适用于 Android Auto 的 Home Assistant，让你能够控制家中的设备，并导航到任何有位置信息的地点。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 来到你的车上！

@@ -14,6 +14,7 @@ related_functions:
   - regex_findall
   - regex_findall_index
   - search
+search: false
 ---
 
 # 搜索正则表达式模式：regex_search

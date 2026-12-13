@@ -12,6 +12,7 @@ related_functions:
   - even
   - divisibleby
   - int
+search: false
 ---
 
 # 奇数测试：odd

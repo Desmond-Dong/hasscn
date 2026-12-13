@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - flatten
   - set
+search: false
 ---
 
 # 将列表连接为字符串：join

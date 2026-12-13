@@ -6,6 +6,7 @@ description: 发送 Prowl 推送通知。可选择设置优先级以及一个在
 since: 2026.11
 related_actions:
   - notify.send_message
+search: false
 ---
 
 # 发送消息

@@ -6,6 +6,7 @@ description: 发送电子邮件通知。可选择使用 HTML 格式，并包含�
 since: 2026.8
 related_actions:
   - notify.send_message
+search: false
 ---
 
 # 发送消息

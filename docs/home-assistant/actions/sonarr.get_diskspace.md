@@ -7,6 +7,7 @@ description: 检索 Sonarr 中配置的所有存储位置的磁盘空间信息�
 related_actions:
   - sonarr.get_series
   - sonarr.get_queue
+search: false
 ---
 
 # 获取磁盘空间

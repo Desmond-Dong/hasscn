@@ -67,7 +67,7 @@ function writeIndex(targetFile, title, description, intro, sections) {
     if (s.note) body.push(s.note.trim(), '');
     body.push(...s.items, '');
   }
-  const content = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n${body.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+  const content = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nsearch: false\n---\n\n${body.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
   const out = path.join(TGT, targetFile);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, content, 'utf8');

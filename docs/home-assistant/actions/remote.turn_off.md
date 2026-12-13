@@ -7,6 +7,7 @@ related_actions:
   - remote.turn_on
   - remote.toggle
   - remote.send_command
+search: false
 ---
 
 # 通过遥控器关闭

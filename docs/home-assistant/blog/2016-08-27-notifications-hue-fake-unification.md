@@ -1,6 +1,7 @@
 ---
 title: 0.27 来了，打破鸡蛋、留下大名：通知、Hue 模拟、安全与统一化登陆 Home Assistant
 description: HTML5 推送通知与分组支持、配置验证与检查、cover、climate 和 fan。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.27 来了，打破鸡蛋、留下大名：通知、Hue 模拟、安全与统一化登陆 Home Assistant

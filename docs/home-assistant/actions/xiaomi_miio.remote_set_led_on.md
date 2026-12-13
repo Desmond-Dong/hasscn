@@ -6,6 +6,7 @@ description: 打开小米红外遥控器的蓝色 LED。 本页属于 Home Assis
 related_actions:
   - xiaomi_miio.remote_set_led_off
   - xiaomi_miio.remote_learn_command
+search: false
 ---
 
 # 遥控器打开 LED

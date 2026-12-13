@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - switch
 description: 从 Home Assistant 控制 JVC 投影仪，并在自动化中使用其电源状态、信号信息和画面设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # JVC Projector

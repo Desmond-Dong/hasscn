@@ -9,6 +9,7 @@ related_actions:
   - adguard.disable_url
   - adguard.refresh
   - adguard.pause_protection
+search: false
 ---
 
 # 添加 URL

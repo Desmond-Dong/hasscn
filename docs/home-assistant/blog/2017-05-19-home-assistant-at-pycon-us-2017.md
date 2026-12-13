@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 参加 PyCon US 2017
 description: 我们的许多开发者和用户将参加 PyCon US 2017。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 参加 PyCon US 2017

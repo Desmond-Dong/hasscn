@@ -7,6 +7,7 @@ related_conditions:
   - media_player.is_on
   - media_player.is_playing
   - media_player.is_volume
+search: false
 ---
 
 # 媒体播放器当前信号源

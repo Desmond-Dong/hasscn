@@ -7,6 +7,7 @@ related_actions:
   - lcn.var_abs
   - lcn.var_rel
   - lcn.lock_regulator
+search: false
 ---
 
 # 重置变量

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 将 Pushsafer 通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Pushsafer 服务](https://www.pushsafer.com/) 是 notify 集成的一个平台。它允许您使用 Pushsafer 向用户发送消息。

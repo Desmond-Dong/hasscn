@@ -6,6 +6,7 @@ description: 测试一个或多个灯的亮度。 本页属于 Home Assistant �
 related_conditions:
   - light.is_on
   - light.is_off
+search: false
 ---
 
 # 灯光亮度

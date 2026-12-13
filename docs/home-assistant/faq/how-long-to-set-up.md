@@ -1,6 +1,7 @@
 ---
 title: 设置 Home Assistant 需要多长时间？
 description: 使用 Home Assistant Green，从开箱到连接第一台设备，基础设置大约需要 15 分钟。再添加几个设备和一个仪表盘还需要 30 到 60 分钟。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置 Home Assistant 需要多长时间？

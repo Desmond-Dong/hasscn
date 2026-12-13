@@ -1,6 +1,7 @@
 ---
 title: Apollo 加入 Works with Home Assistant 计划
 description: 新增三款设备，其中包括深受社区喜爱的人体存在与空气质量多合一传感器。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Apollo 加入 Works with Home Assistant 计划

@@ -6,6 +6,7 @@ description: 当一个或多个待办事项从列表中移除时触发。 本页
 related_triggers:
   - todo.item_added
   - todo.item_completed
+search: false
 ---
 
 # 待办事项已移除

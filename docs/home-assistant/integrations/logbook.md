@@ -10,6 +10,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 有关如何为 Home Assistant 启用 Activity 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Activity**（活动）集成 通过按时间倒序显示家中发生的所有变化，为您提供了了解房屋历史的另一种视角。它依赖于 [Recorder](/home-assistant/integrations/recorder/) 集成来存储数据。这意味着如果 Recorder 集成被配置为使用 MySQL 或 PostgreSQL 等数据库，Activity 集成将使用该数据库而不是默认的 SQLite 数据库。

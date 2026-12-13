@@ -14,6 +14,7 @@ related:
   - title: 视图
   - docs: /dashboards/
   - title: 仪表盘简介
+search: false
 ---
 
 # 仪表盘卡片

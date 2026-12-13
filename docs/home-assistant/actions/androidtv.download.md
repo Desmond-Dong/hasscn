@@ -6,6 +6,7 @@ description: 将文件从 Android 或 Fire TV 设备下载到您的 Home Assista
 related_actions:
   - androidtv.upload
   - androidtv.adb_command
+search: false
 ---
 
 # 下载

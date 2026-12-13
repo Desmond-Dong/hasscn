@@ -5,6 +5,7 @@ domain: cover
 description: 在一个或多个百叶窗关闭时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - cover.shutter_opened
+search: false
 ---
 
 # 百叶窗已关闭

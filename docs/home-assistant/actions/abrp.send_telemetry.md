@@ -3,6 +3,7 @@ title: 发送遥测数据
 action: abrp.send_telemetry
 domain: abrp
 description: 向 A Better Routeplanner 发送车辆的遥测数据点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送遥测数据

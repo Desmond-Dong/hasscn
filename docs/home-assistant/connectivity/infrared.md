@@ -7,6 +7,7 @@ related:
   - title: 红外集成
   - url: https://esphome.io/projects/?type=irrf
   - title: ESPHome 红外代理项目
+search: false
 ---
 
 # 红外

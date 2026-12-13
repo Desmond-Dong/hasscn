@@ -7,6 +7,7 @@ related_actions:
   - lcn.var_rel
   - lcn.var_reset
   - lcn.lock_regulator
+search: false
 ---
 
 # 设置绝对变量

@@ -6,6 +6,7 @@ description: 当一个或多个待办事项被标记为完成时触发。 本页
 related_triggers:
   - todo.item_added
   - todo.item_removed
+search: false
 ---
 
 # 待办事项已完成

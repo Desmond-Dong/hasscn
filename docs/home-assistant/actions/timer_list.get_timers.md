@@ -4,6 +4,7 @@ action: timer_list.get_timers
 domain: timer_list
 description: 返回列表中的定时器，可按状态筛选。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 response: required
+search: false
 ---
 
 # 获取定时器

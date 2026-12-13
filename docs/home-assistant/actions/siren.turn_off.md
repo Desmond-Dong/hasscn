@@ -6,6 +6,7 @@ description: 关闭警报器。 本页属于 Home Assistant 中文文档，适�
 related_actions:
   - siren.turn_on
   - siren.toggle
+search: false
 ---
 
 # 关闭警报器

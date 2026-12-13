@@ -2,6 +2,7 @@
 title: Home Assistant Link 故障排除
 description: 帮助排查 Home Assistant Link 问题的指引。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 sidebar: false
+search: false
 ---
 
 # Home Assistant Link 故障排除

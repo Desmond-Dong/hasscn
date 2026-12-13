@@ -3,6 +3,7 @@ title: 获取营业时间
 action: tankerkoenig.get_opening_times
 domain: tankerkoenig
 description: 获取加油站的营业时间及其临时变更。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取营业时间

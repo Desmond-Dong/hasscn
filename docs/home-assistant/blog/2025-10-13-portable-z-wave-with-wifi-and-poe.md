@@ -1,6 +1,7 @@
 ---
 title: 随处连接 ZWA-2：通过 Wi-Fi 或 PoE 使用 Z-Wave
 description: 隆重推出 Portable Z-Wave，这是一款实验性固件，让您可以通过内置 Wi-Fi 使用 Z-Wave，甚至还能添加 PoE。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 随处连接 ZWA-2：通过 Wi-Fi 或 PoE 使用 Z-Wave

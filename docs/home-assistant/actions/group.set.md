@@ -6,6 +6,7 @@ description: 创建或更新旧式分组。 本页属于 Home Assistant 中文�
 related_actions:
   - group.remove
   - group.reload
+search: false
 ---
 
 # 设置分组

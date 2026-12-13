@@ -6,6 +6,7 @@ description: 在 ecobee 温控器上启用或禁用 Smart Home/Away 和 Follow M
 related_actions:
   - ecobee.set_dst_mode
   - ecobee.set_mic_mode
+search: false
 ---
 
 # 设置占用模式

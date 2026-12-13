@@ -6,6 +6,7 @@ description: 仅在满足条件时运行动作，不满足时运行其他动作�
 related_building_blocks:
   - choose
   - condition
+search: false
 ---
 
 # 如果-则

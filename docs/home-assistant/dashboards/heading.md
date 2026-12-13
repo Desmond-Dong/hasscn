@@ -8,6 +8,7 @@ related:
   - title: 卡片操作
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 标题卡片

@@ -14,6 +14,7 @@ related_functions:
   - areas
   - area_id
   - area_name
+search: false
 ---
 
 # 获取区域中的设备：area_devices

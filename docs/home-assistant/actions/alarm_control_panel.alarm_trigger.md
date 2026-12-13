@@ -5,6 +5,7 @@ domain: alarm_control_panel
 description: 手动触发警报控制面板。如果您的警报面板需要密码，可以选择提供密码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - alarm_control_panel.alarm_disarm
+search: false
 ---
 
 # 触发警报

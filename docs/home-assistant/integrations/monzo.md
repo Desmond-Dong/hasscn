@@ -15,6 +15,7 @@ ha_platforms:
   - event
   - sensor
 description: 将 Monzo 银行账户连接到 Home Assistant，以监控账户和罐（pot）余额。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Monzo

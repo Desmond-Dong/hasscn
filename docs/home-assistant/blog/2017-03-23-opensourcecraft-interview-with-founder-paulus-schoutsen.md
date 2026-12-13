@@ -1,6 +1,7 @@
 ---
 title: OpenSourceCraft 采访我们的创始人 Paulus Schoutsen
 description: OpenSourceCraft 的 Gregg Pollack 与我们的创始人 Paulus Schoutsen 坐下来畅谈社区建设。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # OpenSourceCraft 采访我们的创始人 Paulus Schoutsen

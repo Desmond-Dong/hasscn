@@ -6,6 +6,7 @@ description: 从 Portainer 端点中移除未使用的镜像。 本页属于 Hom
 related_actions:
   - portainer.prune_build_cache
   - portainer.recreate_container
+search: false
 ---
 
 # 清理未使用的镜像

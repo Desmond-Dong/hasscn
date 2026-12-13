@@ -7,6 +7,7 @@ description: 从 easyEnergy 请求能源回馈价格。 本页属于 Home Assist
 related_actions:
   - easyenergy.get_gas_prices
   - easyenergy.get_energy_usage_prices
+search: false
 ---
 
 # 获取能源回馈价格

@@ -15,6 +15,7 @@ ha_platforms:
   - binary_sensor
   - switch
 description: 将 Digital Ocean 集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Digital Ocean** 集成 集成允许您从 Home Assistant 访问您的 [Digital Ocean](https://www.digitalocean.com/) droplet 的信息。

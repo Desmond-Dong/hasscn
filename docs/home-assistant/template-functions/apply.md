@@ -13,6 +13,7 @@ since: 2024.11
 related_functions:
   - as_function
   - iif
+search: false
 ---
 
 # 动态调用函数：apply

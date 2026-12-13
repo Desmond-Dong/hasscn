@@ -6,6 +6,7 @@ description: 设置 Amcrest 或 Dahua 摄像头的颜色模式。 本页属于 H
 related_actions:
   - amcrest.enable_audio
   - amcrest.disable_audio
+search: false
 ---
 
 # 设置颜色

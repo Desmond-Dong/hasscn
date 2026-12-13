@@ -1,6 +1,7 @@
 ---
 title: Lovelace UI released!
 description: 经过 8 个月的开发，我们自豪地发布全新的 Lovelace UI。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Lovelace UI released!

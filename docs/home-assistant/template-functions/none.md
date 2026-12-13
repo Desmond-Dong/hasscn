@@ -13,6 +13,7 @@ related_functions:
   - undefined
   - default
   - has_value
+search: false
 ---
 
 # Test if none: none

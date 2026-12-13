@@ -7,6 +7,7 @@ related_actions:
   - lcn.led
   - lcn.lock_keys
   - lcn.pck
+search: false
 ---
 
 # 继电器

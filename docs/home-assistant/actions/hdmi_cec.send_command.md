@@ -9,6 +9,7 @@ related_actions:
   - hdmi_cec.select_device
   - hdmi_cec.update
   - hdmi_cec.volume
+search: false
 ---
 
 # 发送命令

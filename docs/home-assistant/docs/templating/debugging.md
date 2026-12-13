@@ -16,6 +16,7 @@ related:
   - title: YAML 中的模板
   - url: https://community.home-assistant.io/
   - title: Home Assistant 社区论坛
+search: false
 ---
 
 # 调试模板

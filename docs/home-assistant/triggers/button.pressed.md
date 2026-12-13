@@ -7,6 +7,7 @@ related_triggers:
   - button.held
   - button.hold_ended
   - event.received
+search: false
 ---
 
 # 按钮按下

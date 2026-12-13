@@ -1,6 +1,7 @@
 ---
 title: 介绍 Home Assistant CLI（又名 hass-cli）
 description: 以全新的方式与 Home Assistant 交互 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 介绍 Home Assistant CLI（又名 hass-cli）

@@ -13,6 +13,7 @@ related_functions:
   - contains
   - sequence
   - select
+search: false
 ---
 
 # 测试是否在序列中：in

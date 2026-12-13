@@ -6,6 +6,7 @@ description: 测试一个或多个 Z-Wave JS 节点上的配置参数是否具�
 related_conditions:
   - zwave_js.value
   - zwave_js.node_status
+search: false
 ---
 
 # Z-Wave JS 配置参数

@@ -16,6 +16,7 @@ ha_iot_standard:
 works_with:
   - matter
 description: 通过 Matter 集成控制您的 Nuki Matter 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Nuki Matter

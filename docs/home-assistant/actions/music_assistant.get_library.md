@@ -7,6 +7,7 @@ description: 从 Music Assistant 媒体库中检索项目。 本页属于 Home A
 related_actions:
   - music_assistant.search
   - music_assistant.play_media
+search: false
 ---
 
 # 获取媒体库项目

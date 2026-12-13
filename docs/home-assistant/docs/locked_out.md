@@ -8,6 +8,7 @@ related:
   - title: 重置 Yellow
   - url: https://support.nabucasa.com/hc/articles/25161225495837
   - title: 重置 Green
+search: false
 ---
 
 # 我被锁在外面了！

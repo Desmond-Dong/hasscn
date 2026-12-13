@@ -12,6 +12,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 关于如何使用 AlarmDecoder 设备将 DSC/Honeywell 报警主机与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **AlarmDecoder** 集成 集成让拥有 DSC 或 Honeywell 报警主机的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供关于家庭的丰富信息。Home Assistant 与报警主机之间的连接通过 Nu Tech Software Solutions 生产的一款名为 AlarmDecoder 的设备实现。AlarmDecoder 设备提供串口、TCP/IP 套接字或 USB 接口连接到报警主机，并模拟一个报警键盘。

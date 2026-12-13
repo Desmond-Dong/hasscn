@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 关于如何使用 Fortinet FortiOS 在 Home Assistant 中跟踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 FortiOS 在线检测（presence detection）使 Home Assistant 能够跟踪连接到 [Fortinet](https://www.fortinet.com) FortiGate 上具有 MAC 地址的设备。

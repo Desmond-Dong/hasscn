@@ -6,6 +6,7 @@ response: required
 description: 从 Green Planet Energy 获取即将到来的 15 分钟电价时段。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - green_planet_energy.get_cheapest_duration
+search: false
 ---
 
 # 获取电价

@@ -15,6 +15,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 关于如何通过 RS485 将 KACO Powador 太阳能逆变器与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # KACO RS485

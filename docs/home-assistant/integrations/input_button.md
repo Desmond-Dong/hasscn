@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 有关如何在 Home Assistant 中使用 input button 辅助元素的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Input button** 集成 可让你创建一个按钮辅助元素：这是一个你可以按下的实体，但它不会存储开启或关闭状态。由于该按钮并不绑定到某个物理设备，你可以用它从用户界面启动某些操作，例如运行脚本或触发自动化。例如，你可以创建一个按钮辅助元素来敲响门铃、重新启动某个例程，或给自己发送通知。

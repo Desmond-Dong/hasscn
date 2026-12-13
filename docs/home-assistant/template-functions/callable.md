@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - defined
   - typeof
+search: false
 ---
 
 # 测试是否可调用：callable

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 与 IFTTT 集成
 description: 宣布与 IFTTT 的全新集成，并提供一些入门示例。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 今天我们宣布发布 Home Assistant v0.7.2，其中包含由 [@sfam][github-sfam] 全新提供的与 [IFTTT][ifttt] 集成的支持。IFTTT 代表 If This, Then That，是一项几乎可以与所有现有网络服务集成的网络服务。将 Home Assistant 加入其中，意味着 Home Assistant 可以通过 IFTTT 与所有服务连接。

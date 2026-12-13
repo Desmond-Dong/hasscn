@@ -6,6 +6,7 @@ description: 让 UPB 场景以设定的频率闪烁。 本页属于 Home Assista
 related_actions:
   - upb.link_deactivate
   - upb.link_goto
+search: false
 ---
 
 # 闪烁链接

@@ -6,6 +6,7 @@ description: 从 HEOS 媒体播放器的播放队列中移除一个或多个项�
 related_actions:
   - heos.get_queue
   - heos.move_queue_item
+search: false
 ---
 
 # 从队列中移除

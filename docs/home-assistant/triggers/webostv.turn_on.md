@@ -5,6 +5,7 @@ domain: webostv
 description: 当一台或多台 LG webOS 电视被请求打开时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - media_player.turned_on
+search: false
 ---
 
 # 请求打开电视

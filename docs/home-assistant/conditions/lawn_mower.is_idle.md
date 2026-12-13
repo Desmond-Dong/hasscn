@@ -3,6 +3,7 @@ title: 割草机处于空闲状态
 condition: lawn_mower.is_idle
 domain: lawn_mower
 description: 测试一台或多台割草机是否处于空闲状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 割草机处于空闲状态

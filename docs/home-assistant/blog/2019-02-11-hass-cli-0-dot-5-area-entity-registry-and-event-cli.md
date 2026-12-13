@@ -1,6 +1,7 @@
 ---
 title: hass-cli 0.5：区域、设备注册表和事件 CLI
 description: 区域批量编辑！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # hass-cli 0.5：区域、设备注册表和事件 CLI

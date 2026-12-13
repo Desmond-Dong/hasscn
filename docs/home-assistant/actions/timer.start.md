@@ -8,6 +8,7 @@ related_actions:
   - timer.cancel
   - timer.finish
   - timer.change
+search: false
 ---
 
 # 启动计时器

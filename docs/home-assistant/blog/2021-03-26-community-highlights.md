@@ -1,6 +1,7 @@
 ---
 title: 社区亮点：第 14 期
 description: 上手 DIY 智能门锁，了解一张可在 Lovelace 中使用的新卡片，并聆听更多关于 ESPHome 未来发展的背景信息 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点：第 14 期

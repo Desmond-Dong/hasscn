@@ -6,6 +6,7 @@ description: 为某个房屋代码发送 X10 所有灯开启命令。 本页属�
 related_actions:
   - insteon.x10_all_lights_off
   - insteon.x10_all_units_off
+search: false
 ---
 
 # X10 所有灯开启

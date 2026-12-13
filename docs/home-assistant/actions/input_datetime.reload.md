@@ -5,6 +5,7 @@ domain: input_datetime
 description: 从 YAML 配置中重新加载日期时间辅助元素。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - input_datetime.set_datetime
+search: false
 ---
 
 # 重新加载日期时间辅助元素

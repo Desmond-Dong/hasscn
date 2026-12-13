@@ -5,6 +5,7 @@ domain: monzo
 description: 将资金从 Monzo 存钱罐转入账户。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - monzo.deposit_into_pot
+search: false
 ---
 
 # 从存钱罐中取款

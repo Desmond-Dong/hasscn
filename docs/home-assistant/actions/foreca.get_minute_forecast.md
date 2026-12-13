@@ -3,6 +3,7 @@ title: 获取逐分钟预报
 action: foreca.get_minute_forecast
 domain: foreca
 description: 从 Foreca 获取未来一小时每分钟的降水率。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取逐分钟预报

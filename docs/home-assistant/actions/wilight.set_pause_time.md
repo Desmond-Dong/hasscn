@@ -3,6 +3,7 @@ title: 设置暂停时间
 action: wilight.set_pause_time
 domain: wilight
 description: 设置 WiLight 灌溉浇水的暂停时长。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置暂停时间

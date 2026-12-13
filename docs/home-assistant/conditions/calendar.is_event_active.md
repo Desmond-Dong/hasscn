@@ -3,6 +3,7 @@ title: 日历事件进行中
 condition: calendar.is_event_active
 domain: calendar
 description: 测试一个或多个日历是否有正在进行的事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 日历事件进行中

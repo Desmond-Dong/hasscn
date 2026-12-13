@@ -13,6 +13,7 @@ related_functions:
   - shuffle
   - combine
   - expand
+search: false
 ---
 
 # 展平嵌套列表：flatten

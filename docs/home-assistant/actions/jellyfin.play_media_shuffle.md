@@ -3,6 +3,7 @@ title: 随机播放媒体
 action: jellyfin.play_media_shuffle
 domain: jellyfin
 description: 开始随机播放 Jellyfin 目录，替换当前的播放队列。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 随机播放媒体

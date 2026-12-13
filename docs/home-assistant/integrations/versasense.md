@@ -17,6 +17,7 @@ ha_platforms:
   - sensor
   - switch
 description: 集成您的 VersaSense MicroPnP 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **VersaSense** 集成 支持 VersaSense Edge Gateway。该网关可以控制网状网络中的集线器及其外设（传感器和执行器）。

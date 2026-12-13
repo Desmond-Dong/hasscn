@@ -7,6 +7,7 @@ related_actions:
   - homematicip_cloud.activate_eco_mode_with_duration
   - homematicip_cloud.activate_vacation
   - homematicip_cloud.set_home_cooling_mode
+search: false
 ---
 
 # 设置当前使用的气候配置文件

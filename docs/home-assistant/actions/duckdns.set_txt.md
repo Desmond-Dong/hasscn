@@ -3,6 +3,7 @@ title: 设置 TXT
 action: duckdns.set_txt
 domain: duckdns
 description: 设置您的 Duck DNS 子域名的 TXT 记录。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置 TXT

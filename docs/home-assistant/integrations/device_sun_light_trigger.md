@@ -11,6 +11,7 @@ ha_category:
 ha_iot_class: calculated
 ha_quality_scale: internal
 description: 使用 Home Assistant 自动化控制灯光的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Home Assistant 内置了一个名为 `device_sun_light_trigger` 的集成，帮助你自动化控制灯光。该集成将会：

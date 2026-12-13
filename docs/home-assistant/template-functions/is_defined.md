@@ -12,6 +12,7 @@ related_functions:
   - has_value
   - typeof
   - is_number
+search: false
 ---
 
 # 要求值已定义：is_defined

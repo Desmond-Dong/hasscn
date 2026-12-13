@@ -8,6 +8,7 @@ related_actions:
   - notify.send_message
   - ntfy.clear
   - ntfy.delete
+search: false
 ---
 
 # 发布通知

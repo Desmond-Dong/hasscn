@@ -1,6 +1,7 @@
 ---
 title: iOS 伴侣应用 2024.1：CarPlay 来了！
 description: Home Assistant 登陆 CarPlay；轻点一下即可打开车库门！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iOS 伴侣应用 2024.1：CarPlay 来了！

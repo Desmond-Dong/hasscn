@@ -3,6 +3,7 @@ title: 取消计时器
 action: timer_list.cancel_timer
 domain: timer_list
 description: 取消一个计时器，但不将其结束。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 取消计时器

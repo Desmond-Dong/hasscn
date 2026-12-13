@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - switch
 description: 将 Energenie Power-Strip 开关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Energenie Power Sockets

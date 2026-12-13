@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 用户界面表现异常
 description: 如果按钮、卡片或整个页面在更新后开始显示或行为异常，这几乎总是浏览器或应用中的缓存问题。刷新通常可以解决。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 用户界面表现异常

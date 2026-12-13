@@ -3,6 +3,7 @@ title: 设置 OBD 扫描间隔
 action: starline.set_scan_obd_interval
 domain: starline
 description: 设置 Home Assistant 获取 StarLine OBD 更新的频率。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置 OBD 扫描间隔

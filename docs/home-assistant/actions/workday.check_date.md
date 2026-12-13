@@ -4,6 +4,7 @@ action: workday.check_date
 domain: workday
 response: required
 description: 检查给定日期是否为工作日。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 检查日期

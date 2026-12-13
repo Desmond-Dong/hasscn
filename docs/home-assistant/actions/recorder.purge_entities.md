@@ -8,6 +8,7 @@ related_actions:
   - recorder.enable
   - recorder.disable
   - recorder.get_statistics
+search: false
 ---
 
 # 清除 Recorder 实体

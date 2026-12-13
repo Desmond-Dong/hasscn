@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - climate
 description: 将您的 Schluter DITRA-HEAT-E-WiFi 温控器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Schluter** 集成 允许您将 [Schluter-DITRA-HEAT-E-WiFi](https://www.schluter.com/schluter-us/en_US/ditra-heat-wifi) 电地暖温控器集成到 Home Assistant 中。

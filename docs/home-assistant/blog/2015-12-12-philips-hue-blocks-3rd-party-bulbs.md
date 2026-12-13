@@ -1,6 +1,7 @@
 ---
 title: '[更新：决定已撤销！] Philips Hue 屏蔽第三方灯具'
 description: Philips 已发布固件更新，阻止任何第三方灯具的配对。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # [更新：决定已撤销！] Philips Hue 屏蔽第三方灯具

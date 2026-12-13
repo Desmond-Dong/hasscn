@@ -7,6 +7,7 @@ related:
   - title: Modbus 集成
   - docs: /connectivity/serial/
   - title: 关于串行连接
+search: false
 ---
 
 # Modbus

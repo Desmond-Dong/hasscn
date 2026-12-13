@@ -4,6 +4,7 @@ action: telegram_bot.send_media_group
 domain: telegram_bot
 response: optional
 description: 将一组照片、视频、文档或音频文件作为一个相册发送。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送媒体组

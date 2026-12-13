@@ -7,6 +7,7 @@ related_actions:
   - modbus.write_coil
   - modbus.stop
   - modbus.reload
+search: false
 ---
 
 # 写入寄存器

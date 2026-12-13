@@ -4,6 +4,7 @@ action: foreca.get_15_minute_forecast
 domain: foreca
 response: required
 description: 以 15 分钟为步长获取未来三小时的 Foreca 预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取 15 分钟预报

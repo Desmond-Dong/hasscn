@@ -10,6 +10,7 @@ related:
   - url: https://support.nabucasa.com/hc/categories/24451727188125
   - title: Voice Preview Edition
 description: Assist 可在 iPhone、iPad 和 Macbook 上使用。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Apple 设备上的 Assist

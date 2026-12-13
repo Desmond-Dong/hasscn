@@ -1,6 +1,7 @@
 ---
 title: 使用 Docker 搭建 InfluxDB 和 Grafana
 description: 使用本教程在 Docker 容器中搭建 InfluxDB 和 Grafana，并将其与 Home Assistant 配合使用。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用 Docker 搭建 InfluxDB 和 Grafana

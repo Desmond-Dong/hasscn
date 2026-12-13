@@ -1,6 +1,7 @@
 ---
 title: 为你的 ESP8266 和 ESP32 项目赋能：基于浏览器的安装，并通过 Bluetooth LE 配置 Wi-Fi
 description: 为你的 ESP8266 和 ESP32 项目赋能：基于浏览器的安装、通过 Bluetooth LE 配置 Wi-Fi，以及焕然一新的 ESPHome 仪表板！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 ESP8266 和 ESP32 是中国公司乐鑫（Espressif）生产的微控制器。

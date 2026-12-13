@@ -1,6 +1,7 @@
 ---
 title: 依赖项问题
 description: Home Assistant 中几乎所有依赖项问题都来自自定义集成，例如从 Marketplace（以前称为 HACS）安装的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 依赖项问题

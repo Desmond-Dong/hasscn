@@ -1,6 +1,7 @@
 ---
 title: 弃用 Python 3.4 支持
 description: 从 0.55 版本开始，Python 3.4 支持将被弃用。计划于 2018 年初移除支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 弃用 Python 3.4 支持

@@ -14,6 +14,7 @@ ha_platforms:
   - media_player
   - remote
 description: 有关如何通过 ExLink（RS-232）串口将三星电视集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Samsung TV via ExLink

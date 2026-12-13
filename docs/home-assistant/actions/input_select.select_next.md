@@ -6,6 +6,7 @@ description: 选择输入选择的下一个选项。 本页属于 Home Assistant
 related_actions:
   - input_select.select_previous
   - input_select.select_option
+search: false
 ---
 
 # 选择下一个输入选择选项

@@ -7,6 +7,7 @@ description: 获取 HEOS 媒体播放器的播放队列。 本页属于 Home Ass
 related_actions:
   - heos.move_queue_item
   - heos.remove_from_queue
+search: false
 ---
 
 # 获取播放队列

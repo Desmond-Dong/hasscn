@@ -5,6 +5,7 @@ domain: matrix
 description: 向一个或多个 Matrix 房间发送消息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - matrix.react
+search: false
 ---
 
 # 发送消息

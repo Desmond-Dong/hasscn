@@ -1,6 +1,7 @@
 ---
 title: 人人可用的 Home Assistant
 description: 让它更简单。我们正在让 Home Assistant 更易于使用、配置和参与贡献。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 人人可用的 Home Assistant

@@ -6,6 +6,7 @@ description: 停止自动化或脚本，可选地返回响应或作为错误停�
 related_building_blocks:
   - condition
   - if
+search: false
 ---
 
 # 停止

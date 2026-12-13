@@ -5,6 +5,7 @@ domain: hue
 description: 通过 Hue 应用中存储的分组名称和场景名称来激活 Hue 场景。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - hue.activate_scene
+search: false
 ---
 
 # 激活场景

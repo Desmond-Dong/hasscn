@@ -7,6 +7,7 @@ related_actions:
   - bang_olufsen.beolink_expand
   - bang_olufsen.beolink_leave
   - bang_olufsen.beolink_allstandby
+search: false
 ---
 
 # Beolink 加入

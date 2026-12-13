@@ -24,6 +24,7 @@ ha_platforms:
   - switch
   - update
 description: 将 Sensibo 空调控制器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Sensibo** 集成 将 [Sensibo](https://sensibo.com) 设备集成到 Home Assistant 中。

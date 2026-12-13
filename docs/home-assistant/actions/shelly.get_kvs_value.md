@@ -6,6 +6,7 @@ response: required
 description: 从 Shelly 设备的键值存储（Key-Value Storage）中读取一个值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - shelly.set_kvs_value
+search: false
 ---
 
 使用此动作从 Shelly 设备的键值存储（KVS）中读取一个值。KVS 是设备上的一个小型存储空间，Shelly 脚本在其中保存值。一个常见用途是将设备脚本计算出的值（例如某个测量值）提取到 Home Assistant 中。该值可以是文本、数字、布尔值、空值、映射或列表。

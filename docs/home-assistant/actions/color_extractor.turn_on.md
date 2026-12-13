@@ -5,6 +5,7 @@ domain: color_extractor
 description: 将灯光设置为从 URL 或文件路径提供的图像中提取的主色调。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - color_extractor.get_color
+search: false
 ---
 
 # 打开

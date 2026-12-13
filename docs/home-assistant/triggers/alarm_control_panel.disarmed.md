@@ -6,6 +6,7 @@ description: 当一个或多个警报被撤防时触发。 本页属于 Home Ass
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.triggered
+search: false
 ---
 
 # 警报已撤防

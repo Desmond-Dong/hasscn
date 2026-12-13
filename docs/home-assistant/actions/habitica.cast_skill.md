@@ -4,6 +4,7 @@ action: habitica.cast_skill
 domain: habitica
 response: optional
 description: 对任务使用你的 Habitica 角色的技能或法术。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 释放技能

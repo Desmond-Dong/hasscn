@@ -14,6 +14,7 @@ ha_platforms:
   - sensor
   - switch
 description: 在 Home Assistant 中连接兼容 Arduino 的开发板 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Firmata](https://github.com/firmata/protocol) 可用于为 Home Assistant 添加模拟和数字输入输出。这样可以支持按钮、开关、运动探测器、继电器控制、传感器、电位器和调光器。该集成目前可以通过串口或 USB 串口连接到 Firmata 开发板。

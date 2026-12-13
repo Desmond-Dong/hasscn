@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - weather
 description: 在 Home Assistant 中显示瑞典各地位置的 SMHI 天气预报、天气雷达、雷暴概率和火灾风险。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # SMHI

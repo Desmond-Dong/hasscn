@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - remote
 description: 将 Global Caché iTach IP2IR 网关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Global Caché iTach TCP/IP to IR** 集成 允许您通过 Global Caché iTach 设备和 GC-100 设备控制红外（IR）设备。Global Cache 的 IR API 在其整个产品线中都是相似的。请参阅本页末尾的 API 文档链接。

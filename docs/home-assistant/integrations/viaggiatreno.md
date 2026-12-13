@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将意大利铁路数据（来自 ViaggiaTreno API）集成到 Home Assistant 的方法。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Trenitalia ViaggiaTreno** 集成 将通过公开的 [ViaggiaTreno](http://viaggiatreno.it) API 为您提供已配置车次编号和车站的相关信息。

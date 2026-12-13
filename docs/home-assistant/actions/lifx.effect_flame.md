@@ -8,6 +8,7 @@ related_actions:
   - lifx.effect_sky
   - lifx.paint_theme
   - lifx.effect_stop
+search: false
 ---
 
 # 火焰效果

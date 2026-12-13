@@ -3,6 +3,7 @@ title: 禁用
 action: pi_hole.disable
 domain: pi_hole
 description: 在设定的时间内临时禁用 Pi-hole 上的广告拦截。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 禁用

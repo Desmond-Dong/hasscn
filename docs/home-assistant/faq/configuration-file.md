@@ -1,6 +1,7 @@
 ---
 title: 为什么 Home Assistant 使用 YAML 进行高级用户配置？
 description: YAML 对人类友好且易于阅读，这使它非常适合仍在文件中配置的少量高级用户设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 为什么 Home Assistant 使用 YAML 进行高级用户配置？

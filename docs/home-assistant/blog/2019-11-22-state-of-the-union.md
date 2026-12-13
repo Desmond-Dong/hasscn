@@ -1,6 +1,7 @@
 ---
 title: 2019 年度总结：回顾
 description: ING 接待了 150 名 Home Assistant 社区成员，向他们介绍 Home Assistant 是什么以及为什么要开发它。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 2019 年度总结：回顾

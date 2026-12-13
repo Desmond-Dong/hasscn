@@ -3,6 +3,7 @@ title: 文本等于
 condition: text.is_equal_to
 domain: text
 description: 测试一个或多个文本实体是否等于指定值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 文本等于

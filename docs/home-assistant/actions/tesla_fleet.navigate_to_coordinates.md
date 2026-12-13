@@ -5,6 +5,7 @@ domain: tesla_fleet
 description: 将车辆的导航设置为指定的纬度和经度。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - tesla_fleet.navigate_to_destination
+search: false
 ---
 
 # 导航到坐标

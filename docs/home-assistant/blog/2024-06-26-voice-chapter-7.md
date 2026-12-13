@@ -1,6 +1,7 @@
 ---
 title: 语音第 7 章——强力升级的唤醒词与计时器
 description: MicroWakeWord v2 带来了巨大改进，我们还推出了高级计时器。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 语音第 7 章——强力升级的唤醒词与计时器

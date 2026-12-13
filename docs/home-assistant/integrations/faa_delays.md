@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - binary_sensor
 description: 关于如何在 Home Assistant 中使用 FAA Delays 数据的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # FAA Delays

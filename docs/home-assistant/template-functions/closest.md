@@ -13,6 +13,7 @@ related_functions:
   - distance
   - states
   - expand
+search: false
 ---
 
 # 查找最近的实体：closest

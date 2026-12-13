@@ -6,6 +6,7 @@ description: 打开警报器。 本页属于 Home Assistant 中文文档，适�
 related_actions:
   - siren.turn_off
   - siren.toggle
+search: false
 ---
 
 # 打开警报器

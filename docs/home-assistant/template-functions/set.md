@@ -14,6 +14,7 @@ related_functions:
   - intersect
   - union
   - difference
+search: false
 ---
 
 # 转换为集合：set

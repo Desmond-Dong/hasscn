@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 按区域和污染物类型显示伦敦空气质量的当前状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **London Air** 集成 集成会查询由帝国理工学院提供的[伦敦空气质量数据源](https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json)。系统会为您选择的每个伦敦行政区添加一个传感器。每个传感器的状态即为该行政区的整体空气质量。可以选择所有伦敦行政区，但并非所有行政区都有可用数据，而且哪些行政区有数据也可能随时间变化。

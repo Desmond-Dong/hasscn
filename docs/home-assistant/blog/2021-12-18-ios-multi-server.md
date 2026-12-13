@@ -1,6 +1,7 @@
 ---
 title: iOS 2021.12 中的多服务器支持
 description: 配置多个服务器，并轻松切换。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iOS 2021.12 中的多服务器支持

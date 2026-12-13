@@ -10,6 +10,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/frontend
 description: 有关如何将自定义面板添加到 Home Assistant 前端的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **自定义面板** 集成 允许你使用 JavaScript 编写自己的面板，并将它们添加到 Home Assistant。有关[如何构建自己的面板的说明](https://contributors.home-assistant.io/frontend/custom-ui/panel/)，请参阅开发者文档。

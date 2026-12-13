@@ -1,6 +1,7 @@
 ---
 title: 0.16：嵌入式 MQTT 代理、Uber、Yamaha 接收器和 Growl
 description: Home Assistant 0.16 已发布。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.16：嵌入式 MQTT 代理、Uber、Yamaha 接收器和 Growl

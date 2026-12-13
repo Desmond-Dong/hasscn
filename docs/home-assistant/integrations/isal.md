@@ -8,6 +8,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @bdraco
 description: 智能存储加速 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [`zlib`](https://github.com/madler/zlib) 是 [`aiohttp`](https://github.com/aio-libs/aiohttp) 的一个瓶颈，尤其是对于 WebSocket 连接。[智能存储加速（Intelligent Storage Acceleration）](https://github.com/intel/isa-l)用于加速 [`aiohttp`](https://github.com/aio-libs/aiohttp)，因为它可以将压缩[速度提升](https://github.com/pycompression/python-isal/tree/develop/benchmark_scripts)多达 5 倍。

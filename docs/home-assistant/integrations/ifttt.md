@@ -10,6 +10,7 @@ ha_config_flow: true
 ha_platforms:
   - alarm_control_panel
 description: 在 Home Assistant 中设置 IFTTT 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [IFTTT](https://ifttt.com) 是一项网络服务，允许用户创建简单的条件语句链，即所谓的"Applets"。通过 IFTTT 集成，你可以通过 **"Webhooks"** 服务（之前称为 **"Maker"** 频道）触发 applet。这需要 [Pro 计划](https://ifttt.com/plans)或更高版本。

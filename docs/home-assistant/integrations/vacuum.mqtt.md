@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 如何在 Home Assistant 中集成支持 MQTT 的吸尘器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 吸尘器**（MQTT Vacuum）集成 允许您控制支持 MQTT 的吸尘器。

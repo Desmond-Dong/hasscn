@@ -3,6 +3,7 @@ title: 设置自动关闭
 action: switcher_kis.set_auto_off
 domain: switcher_kis
 description: 设置 Switcher 电力设备的自动关闭时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置自动关闭

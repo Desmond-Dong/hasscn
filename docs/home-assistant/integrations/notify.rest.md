@@ -12,6 +12,7 @@ ha_platforms:
   - sensor
   - switch
 description: 有关如何向 Home Assistant 添加 RESTful 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RESTful 通知**集成集成允许您将 [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) 通知从 Home Assistant 发送给另一方。

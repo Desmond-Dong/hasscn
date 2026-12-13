@@ -14,6 +14,7 @@ related_functions:
   - union
   - symmetric_difference
   - set
+search: false
 ---
 
 # 集合交集：intersect

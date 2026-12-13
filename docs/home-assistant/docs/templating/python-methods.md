@@ -12,6 +12,7 @@ related:
   - title: "`join` 过滤器"
   - docs: /docs/templating/dates-and-times/
   - title: 处理日期和时间
+search: false
 ---
 
 # 模板中可用的 Python 方法

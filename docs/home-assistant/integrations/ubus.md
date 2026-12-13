@@ -15,6 +15,7 @@ ha_config_flow: true
 ha_platforms:
   - device_tracker
 description: 将 OpenWrt 设备集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 这是一个使用 [ubus](https://openwrt.org/docs/techref/ubus) 的 [OpenWrt](https://openwrt.org/) 在线状态检测扫描器。它扫描 `hostapd.*` 中的变化，从而检测并报告连接到 OpenWrt 设备接入点的客户端设备的变化。

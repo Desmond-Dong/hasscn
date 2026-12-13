@@ -6,6 +6,7 @@ description: 在单个动作中开启任意域中的一个或多个实体。 本
 related_actions:
   - homeassistant.turn_off
   - homeassistant.toggle
+search: false
 ---
 
 # 通用开启

@@ -6,6 +6,7 @@ description: 通过网络向 Denon AVR 接收机发送通用 HTTP 命令。 本�
 related_actions:
   - denonavr.set_dynamic_eq
   - denonavr.update_audyssey
+search: false
 ---
 
 # 获取命令

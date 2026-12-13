@@ -13,6 +13,7 @@ related_functions:
   - regex_search
   - regex_findall
   - regex_findall_index
+search: false
 ---
 
 # 使用正则表达式模式替换：regex_replace

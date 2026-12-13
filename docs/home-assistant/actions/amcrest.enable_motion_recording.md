@@ -7,6 +7,7 @@ related_actions:
   - amcrest.disable_motion_recording
   - amcrest.enable_recording
   - amcrest.disable_recording
+search: false
 ---
 
 # 启用移动侦测录像

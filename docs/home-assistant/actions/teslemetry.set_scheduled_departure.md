@@ -7,6 +7,7 @@ related_actions:
   - teslemetry.set_scheduled_charging
   - teslemetry.add_precondition_schedule
   - teslemetry.navigation_gps_request
+search: false
 ---
 
 # 设置预约出发

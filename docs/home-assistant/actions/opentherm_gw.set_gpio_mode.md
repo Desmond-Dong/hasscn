@@ -6,6 +6,7 @@ description: 更改网关 GPIO 引脚的功能。 本页属于 Home Assistant �
 related_actions:
   - opentherm_gw.set_led_mode
   - opentherm_gw.set_setback_temperature
+search: false
 ---
 
 # 设置 GPIO 模式

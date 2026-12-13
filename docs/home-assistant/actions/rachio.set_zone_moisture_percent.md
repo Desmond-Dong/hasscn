@@ -6,6 +6,7 @@ description: 设置一个或多个洒水区域的湿度百分比。 本页属于
 related_actions:
   - rachio.start_watering
   - rachio.start_multiple_zone_schedule
+search: false
 ---
 
 # 设置区域湿度百分比

@@ -7,6 +7,7 @@ related_building_blocks:
   - repeat_until
   - repeat_count
   - repeat_for_each
+search: false
 ---
 
 # 当条件重复（Repeat while）

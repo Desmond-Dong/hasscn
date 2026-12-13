@@ -1,6 +1,7 @@
 ---
 title: LEDVANCE 加入 Works with Home Assistant
 description: LEDVANCE 加入 Works with Home Assistant，为我们的社区带来百年照明传承和 116 款经过 Matter 认证的设备 🎉 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # LEDVANCE 加入 Works with Home Assistant

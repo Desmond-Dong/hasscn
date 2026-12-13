@@ -6,6 +6,7 @@ description: 以度假模式布防 Elk-M1 区域。 本页属于 Home Assistant 
 related_actions:
   - elkm1.alarm_arm_home_instant
   - elkm1.alarm_arm_night_instant
+search: false
 ---
 
 # 警报度假设防

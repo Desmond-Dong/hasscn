@@ -20,6 +20,7 @@ related:
   - url: https://github.com/kahrendt/microWakeWord
   - title: microWakeWord
 description: '本教程将向您展示如何将 Espressif [ESP32-S3-BOX-3](https://www.espressif.com/en/news/ESP32-S3-BOX-3) 上的 Home Assistant 状态插图替换为您自己的图片 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 # 自定义 S3-BOX-3

@@ -3,6 +3,7 @@ title: 保存持久状态
 action: homeassistant.save_persistent_states
 domain: homeassistant
 description: 立即保存实体的持久状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 保存持久状态

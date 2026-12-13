@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 更新会导致问题吗？
 description: 对大多数用户来说，更新 Home Assistant 是安全的。你可以在每次更新前创建备份，破坏性变更会提前公告，如果出现问题还可以回滚。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 更新会导致问题吗？

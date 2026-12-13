@@ -7,6 +7,7 @@ since: 2026.2
 related_actions:
   - ntfy.publish
   - ntfy.clear
+search: false
 ---
 
 # 删除通知

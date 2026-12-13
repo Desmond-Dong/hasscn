@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成来自 Fixer.io 的汇率的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Fixer** 集成 将显示来自 [Fixer.io](https://fixer.io/) 的当前汇率，该服务使用[欧洲中央银行（ECB）](https://www.ecb.europa.eu)的数据。

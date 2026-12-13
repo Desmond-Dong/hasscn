@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 如何在 Home Assistant 中集成 HP ILO（Integrated Lights-Out）传感器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **HP Integrated Lights-Out** 集成 允许你对服务器的 HP ILO（Integrated Lights-Out）传感器进行 API 调用，并在 Home Assistant 传感器中使用这些数据。

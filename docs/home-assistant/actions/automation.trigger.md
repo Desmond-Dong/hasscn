@@ -7,6 +7,7 @@ related_actions:
   - automation.turn_on
   - automation.turn_off
   - automation.reload
+search: false
 ---
 
 # 触发自动化

@@ -6,6 +6,7 @@ description: 以夜间模式布防警报控制面板。如果您的警报面板�
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_home
+search: false
 ---
 
 # 夜间布防警报

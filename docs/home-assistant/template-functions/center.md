@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - indent
   - truncate
+search: false
 ---
 
 # 在字段中居中文本：center

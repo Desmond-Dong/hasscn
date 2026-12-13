@@ -10,6 +10,7 @@ related_actions:
   - camera.snapshot
   - camera.record
   - camera.play_stream
+search: false
 ---
 
 # 关闭摄像头

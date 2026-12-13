@@ -6,6 +6,7 @@ description: 测试是否有一个或多个一氧化碳传感器正在检测到�
 related_conditions:
   - air_quality.is_co_cleared
   - air_quality.is_co_value
+search: false
 ---
 
 # 检测到一氧化碳

@@ -1,6 +1,7 @@
 ---
 title: '2023: Home Assistant''s year of Voice'
 description: 我们 2023 年的目标是让用户能够用自己的语言控制 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 2023: Home Assistant's year of Voice

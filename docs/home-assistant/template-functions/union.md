@@ -14,6 +14,7 @@ related_functions:
   - difference
   - symmetric_difference
   - set
+search: false
 ---
 
 # 集合并集：union

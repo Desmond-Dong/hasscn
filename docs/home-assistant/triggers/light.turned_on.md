@@ -6,6 +6,7 @@ description: 在一个或多个灯打开时触发。 本页属于 Home Assistant
 related_triggers:
   - light.turned_off
   - light.brightness_changed
+search: false
 ---
 
 # 灯已打开

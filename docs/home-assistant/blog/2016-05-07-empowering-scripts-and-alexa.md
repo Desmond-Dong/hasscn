@@ -1,6 +1,7 @@
 ---
 title: 0.19：增强脚本与 Alexa
 description: Home Assistant 新版本包含大量升级，改进了我们处理脚本的方式，并让脚本可在包括自动化和 Alexa 在内的众多新组件中使用。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.19：增强脚本与 Alexa

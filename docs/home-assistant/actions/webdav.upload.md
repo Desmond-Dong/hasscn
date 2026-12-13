@@ -4,6 +4,7 @@ action: webdav.upload
 domain: webdav
 response: optional
 description: 将一个或多个文件上传到 WebDAV 服务器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 上传文件

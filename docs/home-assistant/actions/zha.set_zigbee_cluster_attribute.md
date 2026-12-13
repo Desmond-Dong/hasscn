@@ -6,6 +6,7 @@ description: 向设备上的 Zigbee 集群属性写入一个值。 本页属于 
 related_actions:
   - zha.issue_zigbee_cluster_command
   - zha.issue_zigbee_group_command
+search: false
 ---
 
 # 设置 Zigbee 集群属性

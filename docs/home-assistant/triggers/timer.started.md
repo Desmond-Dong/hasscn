@@ -6,6 +6,7 @@ description: 当一个或多个计时器启动时触发。 本页属于 Home Ass
 related_triggers:
   - timer.restarted
   - timer.finished
+search: false
 ---
 
 # 计时器已启动

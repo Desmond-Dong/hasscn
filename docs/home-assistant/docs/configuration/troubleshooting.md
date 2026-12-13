@@ -5,6 +5,7 @@ related:
   - docs: /docs/configuration/
   - docs: /docs/configuration/customizing-entities/
   - title: 更改实体名称和 ID
+search: false
 ---
 
 # 排查配置问题

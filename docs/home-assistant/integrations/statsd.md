@@ -10,6 +10,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_quality_scale: legacy
 description: 在 StatsD 中记录事件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **StatsD** 集成 可以将所有状态变化传输到外部的 [StatsD](https://github.com/etsy/statsd) 实例。

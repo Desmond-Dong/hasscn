@@ -23,6 +23,7 @@ ha_iot_standard:
   - matter
 ha_brand: true
 description: 使用 Zigbee 集成连接并控制您的 Third Reality Zigbee 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Third Reality

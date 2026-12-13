@@ -8,6 +8,7 @@ related:
   - title: 创建本地助手
   - docs: /voice_control/best_practices/
   - title: Assist 的最佳实践
+search: false
 ---
 
 # 向语音助手公开实体

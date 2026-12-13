@@ -6,6 +6,7 @@ description: 测试其条件中是否至少有一个通过。 本页属于 Home 
 related_conditions:
   - and
   - not
+search: false
 ---
 
 # Or（或）

@@ -10,6 +10,7 @@ related:
   - docs: /voice_control/best_practices/
   - title: Assist 的最佳实践
 description: 使用 Assist 的另一个最佳实践是在您的家中创建区域和楼层的架构，因为这能让 Assist 更一致、更易于理解。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 将区域分配到楼层，以及将区域分配给设备

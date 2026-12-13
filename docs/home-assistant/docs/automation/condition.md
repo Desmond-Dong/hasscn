@@ -10,6 +10,7 @@ related:
   - title: 自动化如何响应变化
   - docs: /docs/automation/testing/
   - title: 测试自动化
+search: false
 ---
 
 # 自动化条件

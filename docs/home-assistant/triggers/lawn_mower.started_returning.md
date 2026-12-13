@@ -3,6 +3,7 @@ title: 割草机开始返回充电座
 trigger: lawn_mower.started_returning
 domain: lawn_mower
 description: 当一台或多台割草机开始返回充电座时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 割草机开始返回充电座

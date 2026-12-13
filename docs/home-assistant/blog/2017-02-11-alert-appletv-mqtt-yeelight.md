@@ -1,6 +1,7 @@
 ---
 title: 0.38：Alert、AppleTV、MQTT 发现和 Yeelight
 description: 更快、更可配置的前端，配置检查，以及核心部分完全迁移至异步 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.38：Alert、AppleTV、MQTT 发现和 Yeelight

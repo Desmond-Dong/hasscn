@@ -8,6 +8,7 @@ related_actions:
   - sofar.set_feed_in_limit
   - sofar.set_active_power_limit
   - sofar.set_battery_cutoffs
+search: false
 ---
 
 # 设置被动模式超时

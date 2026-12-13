@@ -16,6 +16,7 @@ related_functions:
   - as_timedelta
   - strptime
   - now
+search: false
 ---
 
 # 转换为日期时间：as_datetime

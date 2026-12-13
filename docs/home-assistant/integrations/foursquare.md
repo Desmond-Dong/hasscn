@@ -11,6 +11,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 description: 将 Foursquare API 接入 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Foursquare** 集成 集成接受来自 Foursquare [Real-Time API](https://developer.foursquare.com/overview/realtime) 的推送，并提供一个让用户在 Swarm 上签到的动作。

@@ -6,6 +6,7 @@ description: 当一个或多个吸尘器暂停清扫时触发。 本页属于 Ho
 related_triggers:
   - vacuum.started_cleaning
   - vacuum.started_returning
+search: false
 ---
 
 # 吸尘器暂停清扫

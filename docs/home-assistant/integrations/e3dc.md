@@ -18,6 +18,7 @@ ha_zeroconf: true
 ha_category:
   - Solar & batteries
 description: 有关如何通过 Modbus TCP 将 E3/DC 家庭电站与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # E3/DC

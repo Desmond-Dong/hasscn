@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 有关如何在 Home Assistant 中设置 Pocket Casts 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Pocket Casts** 集成 可让你在 [Pocket Casts](https://play.pocketcasts.com/) 上监控你最喜爱的播客中有多少集尚未播放。此集成需要 [Pocket Casts + Plus](https://www.pocketcasts.com/plus/) 订阅才能使用！

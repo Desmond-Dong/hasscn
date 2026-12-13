@@ -5,6 +5,7 @@ domain: portainer
 description: 从 Portainer 端点中移除 Docker 构建缓存。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - portainer.prune_images
+search: false
 ---
 
 # 清理构建缓存

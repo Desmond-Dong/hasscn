@@ -9,6 +9,7 @@ related:
   - title: 关于 Matter
   - docs: /integrations/homekit_controller/#adding-a-homekit-device-through-thread
   - title: 通过 Thread 添加 Apple HomeKit 设备
+search: false
 ---
 
 # Thread

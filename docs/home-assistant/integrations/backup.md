@@ -23,6 +23,7 @@ ha_platforms:
   - event
   - sensor
 description: 创建和恢复 Home Assistant 安装的备份。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Backup

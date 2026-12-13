@@ -5,6 +5,7 @@ domain: snooz
 description: 逐渐降低 Snooz 设备的音量，然后将其关闭。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - snooz.transition_on
+search: false
 ---
 
 # 渐弱关闭

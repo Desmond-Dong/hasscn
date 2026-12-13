@@ -1,6 +1,7 @@
 ---
 title: 10 years Home Assistant
 description: - Home Assistant 已经 10 岁了，是 GitHub 上第二活跃的开源项目。 - Nabu Casa 已经 5 岁了。没有投资者，Home Assistant 的开发是可持续的。 - Home Assistant Link（ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 10 years Home Assistant

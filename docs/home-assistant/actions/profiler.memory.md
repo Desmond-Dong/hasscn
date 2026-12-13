@@ -7,6 +7,7 @@ related_actions:
   - profiler.start
   - profiler.start_log_objects
   - profiler.lru_stats
+search: false
 ---
 
 # 创建内存分析

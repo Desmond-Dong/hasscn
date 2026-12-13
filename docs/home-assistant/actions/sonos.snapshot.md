@@ -5,6 +5,7 @@ domain: sonos
 description: 保存一台或多台 Sonos 音箱当前正在播放的内容，以便稍后恢复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - sonos.restore
+search: false
 ---
 
 # 快照

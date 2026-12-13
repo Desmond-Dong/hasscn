@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - tts
 description: 如何在 Home Assistant 中设置 VoiceRSS TTS 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **VoiceRSS** 集成 使用 [VoiceRSS](http://www.voicerss.org/) 文本转语音引擎，以自然的声音朗读文本。

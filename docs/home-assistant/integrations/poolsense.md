@@ -13,6 +13,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 如何将您的 PoolSense 设备集成到 Home Assistant 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # PoolSense

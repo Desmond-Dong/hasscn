@@ -8,6 +8,7 @@ related_actions:
   - lifx.effect_flame
   - lifx.paint_theme
   - lifx.effect_stop
+search: false
 ---
 
 # 天空效果

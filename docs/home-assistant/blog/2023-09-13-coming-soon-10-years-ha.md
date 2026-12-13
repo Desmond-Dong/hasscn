@@ -1,6 +1,7 @@
 ---
 title: 与我们共庆10周年
 description: 9月17日，与我们一起回顾 Home Assistant 走过的十年，并聆听一些非常特别的公告…… 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 与我们共庆10周年

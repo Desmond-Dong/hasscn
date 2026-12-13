@@ -6,6 +6,7 @@ description: 将开关在开和关之间切换。 本页属于 Home Assistant �
 related_actions:
   - switch.turn_on
   - switch.turn_off
+search: false
 ---
 
 # 切换开关

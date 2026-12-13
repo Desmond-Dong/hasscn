@@ -1,6 +1,7 @@
 ---
 title: Third Reality 加入 Works with Home Assistant 计划
 description: Third Reality 成为首个使用 Zigbee 徽章的 Works with Home Assistant 合作伙伴 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Third Reality 加入 Works with Home Assistant 计划

@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - media_player
 description: 如何设置 Volumio 媒体播放器集成 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Volumio

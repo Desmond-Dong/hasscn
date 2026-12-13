@@ -1,6 +1,7 @@
 ---
 title: Supervisor 设置失败
 description: 有关设置阶段失败为何导致安装处于不健康状态的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Supervisor 设置失败

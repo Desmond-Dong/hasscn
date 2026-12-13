@@ -1,6 +1,7 @@
 ---
 title: 开放之家
 description: 我们对智能家居的愿景：隐私、选择与可持续发展。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 开放之家

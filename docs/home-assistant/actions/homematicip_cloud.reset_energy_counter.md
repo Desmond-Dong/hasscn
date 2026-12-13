@@ -6,6 +6,7 @@ description: 重置测量实体的能耗计数器。 本页属于 Home Assistant
 related_actions:
   - homematicip_cloud.set_active_climate_profile
   - homematicip_cloud.set_home_cooling_mode
+search: false
 ---
 
 # 重置能耗计数器

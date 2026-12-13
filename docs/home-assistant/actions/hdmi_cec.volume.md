@@ -9,6 +9,7 @@ related_actions:
   - hdmi_cec.select_device
   - hdmi_cec.update
   - hdmi_cec.send_command
+search: false
 ---
 
 # 音量

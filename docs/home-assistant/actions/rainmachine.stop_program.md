@@ -6,6 +6,7 @@ description: 停止一个 RainMachine 程序。 本页属于 Home Assistant 中�
 related_actions:
   - rainmachine.start_program
   - rainmachine.stop_all
+search: false
 ---
 
 # 停止程序

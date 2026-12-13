@@ -7,6 +7,7 @@ related_actions:
   - knx.send
   - knx.read
   - knx.event_register
+search: false
 ---
 
 # 暴露到 KNX 总线

@@ -5,6 +5,7 @@ domain: gate
 description: 当一扇或多扇大门打开时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - gate.closed
+search: false
 ---
 
 # 大门已打开

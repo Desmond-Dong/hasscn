@@ -7,6 +7,7 @@ related_actions:
   - upb.link_fade_stop
   - upb.link_goto
   - upb.link_deactivate
+search: false
 ---
 
 # 开始链路渐变

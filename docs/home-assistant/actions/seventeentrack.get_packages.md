@@ -7,6 +7,7 @@ description: 查询 17Track API 以获取最新的包裹数据。 本页属于 H
 related_actions:
   - seventeentrack.add_package
   - seventeentrack.archive_package
+search: false
 ---
 
 # 获取包裹

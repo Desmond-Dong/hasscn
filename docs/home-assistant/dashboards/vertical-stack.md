@@ -6,6 +6,7 @@ description: 垂直堆叠卡片允许您将多张卡片组合在一起，使它�
 related:
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 垂直堆叠卡片

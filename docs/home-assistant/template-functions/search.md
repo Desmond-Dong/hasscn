@@ -12,6 +12,7 @@ related_functions:
   - match
   - regex_search
   - regex_match
+search: false
 ---
 
 # 测试字符串是否包含模式：search

@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_set
   - sun.is_morning_twilight
   - sun.elevation
+search: false
 ---
 
 # 太阳已升起

@@ -6,6 +6,7 @@ description: 当一个或多个报警控制器进入夜间布防状态时触发�
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.disarmed
+search: false
 ---
 
 # 报警控制器夜间布防

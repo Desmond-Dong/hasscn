@@ -8,6 +8,7 @@ related:
   - title: 模板语法
   - docs: /template-functions/
   - title: 模板函数参考
+search: false
 ---
 
 # 模板简介

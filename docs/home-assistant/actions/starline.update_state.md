@@ -3,6 +3,7 @@ title: 更新状态
 action: starline.update_state
 domain: starline
 description: 从 StarLine 服务器获取您的 StarLine 设备的最新状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新状态

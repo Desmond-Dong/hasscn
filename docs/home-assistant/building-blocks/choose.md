@@ -6,6 +6,7 @@ description: 运行条件得到满足的第一组动作。 本页属于 Home Ass
 related_building_blocks:
   - if
   - condition
+search: false
 ---
 
 # 选择

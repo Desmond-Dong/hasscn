@@ -3,6 +3,7 @@ title: 暂停提醒
 action: smarttub.snooze_reminder
 domain: smarttub
 description: 临时抑制按摩浴缸上的维护提醒。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 暂停提醒

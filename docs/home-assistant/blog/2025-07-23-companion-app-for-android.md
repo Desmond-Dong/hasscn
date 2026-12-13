@@ -1,6 +1,7 @@
 ---
 title: Android 伴侣应用：好久不见
 description: 该应用现在将拥有一位专职开发者。我们回顾了过去两年的开发历程，并展望应用的未来。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Android 伴侣应用：好久不见

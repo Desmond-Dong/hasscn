@@ -4,6 +4,7 @@ description: 设置 Home Assistant 的常规信息，例如住宅名称、位置
 related:
   - docs: /integrations/homeassistant/
   - docs: /docs/configuration/
+search: false
 ---
 
 # 住宅信息

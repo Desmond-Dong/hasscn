@@ -3,6 +3,7 @@ title: 发送消息草稿
 action: telegram_bot.send_message_draft
 domain: telegram_bot
 description: 在 Telegram 聊天中显示一条临时草稿消息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送消息草稿

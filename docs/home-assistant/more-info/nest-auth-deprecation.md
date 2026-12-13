@@ -1,6 +1,7 @@
 ---
 title: Nest 桌面端身份验证弃用
 description: Nest Home Assistant 集成推荐的主要身份验证方法（称为 Desktop、Installed App 或 OOB 身份验证）已于 2022 年 2 月 28 日对新用户弃用，并将于 2022 年 10 月 3 日对所有用户禁用。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Nest Home Assistant 集成推荐的主要身份验证方法（称为 *Desktop*、*Installed App* 或 *OOB* 身份验证）已于 2022 年 2 月 28 日对新用户弃用，并将于 2022 年 10 月 3 日对所有用户禁用。详情请参阅 [Google 开发者博客](https://developers.googleblog.com/2022/02/making-oauth-flows-safer.html#disallowed-oob)。

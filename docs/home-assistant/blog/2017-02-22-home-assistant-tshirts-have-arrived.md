@@ -1,6 +1,7 @@
 ---
 title: Home Assistant T恤到货啦！
 description: 你们一再要求，我们终于妥协了：Home Assistant T恤来了！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant T恤到货啦！

@@ -6,6 +6,7 @@ related:
   - title: 备份
   - docs: /common-tasks/general/backups/#restoring-a-backup
   - title: 恢复备份
+search: false
 ---
 
 # 备份应急工具包

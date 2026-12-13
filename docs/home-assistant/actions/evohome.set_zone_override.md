@@ -6,6 +6,7 @@ description: 覆盖供暖区域的设定温度，可以无限期持续，也可�
 related_actions:
   - evohome.set_dhw_override
   - evohome.set_system_mode
+search: false
 ---
 
 # 设置区域覆盖

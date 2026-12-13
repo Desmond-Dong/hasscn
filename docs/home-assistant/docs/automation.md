@@ -1,6 +1,7 @@
 ---
 title: 自动化 Home Assistant
 description: 让您的家通过自动化自动做出反应。在自动化编辑器中创建自动化，无需编写代码，并了解自动化的工作原理、如何测试以及如何修复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 自动化 Home Assistant

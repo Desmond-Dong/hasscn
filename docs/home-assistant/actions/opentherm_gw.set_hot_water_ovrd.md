@@ -5,6 +5,7 @@ domain: opentherm_gw
 description: 在网关上设置生活热水启用选项。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - opentherm_gw.set_hot_water_setpoint
+search: false
 ---
 
 # 设置生活热水覆盖

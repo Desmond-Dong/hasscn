@@ -6,6 +6,7 @@ description: 将购物清单中第一个名称匹配的项标记为未完成。 
 related_actions:
   - shopping_list.complete_item
   - shopping_list.incomplete_all
+search: false
 ---
 
 # 将购物清单项标记为未完成

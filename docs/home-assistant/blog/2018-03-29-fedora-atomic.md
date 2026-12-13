@@ -1,6 +1,7 @@
 ---
 title: 在 Home Assistant 中使用 Fedora Atomic
 description: 在 Fedora Atomic 主机上运行 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 黑客空间 [Eastermundigen](http://www.eastermundigen.ch/) 经常是我测试 Home Assistant 相关主题的现实世界游乐场，这些主题有时更属于工业自动化领域，而不是家庭环境。此外，它还让我能接触到一些我没有的设备，比如 3D 打印机、激光切割机、智能插线板等等。过去，那里的本地 Home Assistant 实例运行在一台旧的 [CubieBoard2](http://cubieboard.org/) 上，系统是 [Fedora ARM](https://arm.fedoraproject.org/)。它是 24/7 全天候运行的几台系统之一。为了降低电费，我们决定将物理系统整合为仅两台：一台用于存储，另一台用于所有其他服务。

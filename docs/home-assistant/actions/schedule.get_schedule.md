@@ -6,6 +6,7 @@ response: required
 description: 检索一个或多个日程的已配置时间段。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - schedule.reload
+search: false
 ---
 
 # 获取日程

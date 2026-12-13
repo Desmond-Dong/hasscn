@@ -6,6 +6,7 @@ description: 恢复之前为一个或多个 Snapcast 扬声器拍摄的快照。
 related_actions:
   - snapcast.snapshot
   - snapcast.set_latency
+search: false
 ---
 
 # 恢复

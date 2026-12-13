@@ -7,6 +7,7 @@ related_actions:
   - lcn.var_abs
   - lcn.var_reset
   - lcn.lock_regulator
+search: false
 ---
 
 # 偏移变量

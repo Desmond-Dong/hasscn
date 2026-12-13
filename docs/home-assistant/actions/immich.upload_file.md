@@ -3,6 +3,7 @@ title: 上传文件
 action: immich.upload_file
 domain: immich
 description: 将文件上传到你的 Immich 实例。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 上传文件

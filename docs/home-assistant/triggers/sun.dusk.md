@@ -7,6 +7,7 @@ related_triggers:
   - sun.dawn
   - sun.sunset
   - sun.elevation_crossed_threshold
+search: false
 ---
 
 # 黄昏

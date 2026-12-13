@@ -10,6 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 description: 将 Dialogflow 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Dialogflow** 集成 旨在与 [Dialogflow](https://cloud.google.com/dialogflow/docs/) 的 [webhook](https://cloud.google.com/dialogflow/es/docs/fulfillment-webhook) 集成配合使用。用户每说完一句话，Dialogflow 就会向 webhook 发送一个动作和参数。

@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 在 Home Assistant 中通过 MQTT 与提供选择（Select）功能的设备交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 选择**集成允许您将通过 MQTT 提供配置选项的设备作为选择（Select）集成到 Home Assistant 中。每当在配置的 `topic` 下收到消息时，选择实体将在 Home Assistant 中更新，反之亦然，从而保持设备与 Home Assistant 同步。

@@ -9,6 +9,7 @@ related:
   - title: ESPHome 蓝牙代理项目
   - url: https://esphome.io/components/bluetooth_proxy/
   - title: ESPHome 蓝牙代理组件
+search: false
 ---
 
 # 蓝牙

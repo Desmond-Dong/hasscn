@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 安排小米飞利浦灯具在延迟一段时间后关闭。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.light_set_scene
+search: false
 ---
 
 # 灯具设置延迟关闭

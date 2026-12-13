@@ -10,6 +10,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_quality_scale: legacy
 description: 保持您的 Mythic Beasts DNS 更新 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 通过 **Mythic Beasts DNS** 集成，您可以自动更新您在 [Mythic Beasts](https://www.mythic-beasts.com/) 上的动态 DNS 记录。

@@ -6,6 +6,7 @@ description: 在 Fully Kiosk Browser 上设置一个配置参数。 本页属于
 related_actions:
   - fully_kiosk.load_url
   - fully_kiosk.start_application
+search: false
 ---
 
 # 设置配置

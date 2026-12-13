@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - cover
 description: 将 Innovation in Motion Slide 窗帘集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Slide** 集成 允许您使用[官方 API](https://documenter.getpostman.com/view/6223391/S1Lu2pSf?version=latest) 将您的 [slide.store](https://slide.store/) 设备集成到 Home Assistant 中。

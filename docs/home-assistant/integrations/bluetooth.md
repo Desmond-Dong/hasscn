@@ -19,6 +19,7 @@ ha_codeowners:
 ha_platforms:
   - diagnostics
 description: 发现、连接并监控蓝牙设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Bluetooth** 集成支持低功耗蓝牙（Bluetooth Low Energy）设备。不支持经典蓝牙（Bluetooth Classic）设备。在附近发现的兼容设备会显示在 [![Open **设置** > **设备与服务** in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 中。

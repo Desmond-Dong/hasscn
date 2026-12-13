@@ -8,6 +8,7 @@ related_actions:
 related:
   - docs: /common-tasks/general/restarting/#shutting-down-the-system
   - title: Shutting down the system
+search: false
 ---
 
 # 关闭主机系统电源

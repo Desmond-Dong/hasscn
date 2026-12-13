@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 如何将 MQTT 割草机集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 割草机** 集成 允许通过 MQTT 控制割草机。

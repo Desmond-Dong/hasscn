@@ -6,6 +6,7 @@ description: 为 SimpliSafe 系统设置一个或多个属性。 本页属于 Ho
 related_actions:
   - simplisafe.set_pin
   - simplisafe.remove_pin
+search: false
 ---
 
 # 设置系统属性

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 能与 Apple Home、Google Home 和 Alexa 一起使用吗？
 description: 可以。Home Assistant 可以与 Apple Home、Google Home 和 Amazon Alexa 协同工作，因此您无需在平台之间做出选择。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 能与 Apple Home、Google Home 和 Alexa 一起使用吗？

@@ -6,6 +6,7 @@ description: 测试一个或多个实体的氡浓度水平。 本页属于 Home 
 related_conditions:
   - air_quality.is_co2_value
   - air_quality.is_voc_value
+search: false
 ---
 
 # 氡浓度值

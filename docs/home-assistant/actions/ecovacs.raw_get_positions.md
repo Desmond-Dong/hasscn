@@ -4,6 +4,7 @@ action: ecovacs.raw_get_positions
 domain: ecovacs
 response: required
 description: 检索包含充电座和吸尘器位置的原始响应。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取原始位置

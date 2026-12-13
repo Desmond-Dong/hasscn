@@ -10,6 +10,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @frenck
 description: 在 Home Assistant 内运行 Python 代码，以开发和调试其运行中的内部机制。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **调试控制台**（Debug console）集成 为 Home Assistant 添加了一个 Python 控制台，类似于网页浏览器开发者工具中的控制台。你可以在运行中的 Home Assistant 内执行 Python 代码，并完全访问其运行时的内部机制。

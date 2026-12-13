@@ -4,6 +4,7 @@ action: overkiz.set_cover_position_and_tilt
 domain: overkiz
 description: 将窗帘移动到目标位置并同时调整倾斜角度，让电机在整个移动过程中平稳运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 since: 2026.6
+search: false
 ---
 
 # 设置窗帘位置和倾斜角度

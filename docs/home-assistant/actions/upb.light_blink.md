@@ -6,6 +6,7 @@ description: 让 UPB 灯光以设定的频率闪烁。 本页属于 Home Assista
 related_actions:
   - upb.light_fade_start
   - upb.light_fade_stop
+search: false
 ---
 
 # 灯光闪烁

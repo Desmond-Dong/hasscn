@@ -1,6 +1,7 @@
 ---
 title: 社区亮点
 description: 又一期社区精彩内容汇总，包括 Alexa Lightning 技能和 HomeKit 集成。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点

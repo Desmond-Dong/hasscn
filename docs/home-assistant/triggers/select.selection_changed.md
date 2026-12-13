@@ -3,6 +3,7 @@ title: 下拉选择已更改
 trigger: select.selection_changed
 domain: select
 description: 当一个或多个下拉菜单的所选选项发生更改时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 下拉选择已更改

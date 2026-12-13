@@ -3,6 +3,7 @@ title: 编辑回复标记
 action: telegram_bot.edit_replymarkup
 domain: telegram_bot
 description: 编辑 Telegram 机器人先前发送的消息的内联键盘。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 编辑回复标记

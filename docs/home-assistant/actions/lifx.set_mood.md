@@ -8,6 +8,7 @@ related_actions:
   - lifx.effect_morph
   - lifx.effect_move
   - lifx.effect_stop
+search: false
 ---
 
 # 设置氛围

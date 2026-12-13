@@ -5,6 +5,7 @@ ha_domain: system_health
 ha_integration_type: system
 ha_quality_scale: internal
 description: System Health 集成将报告系统信息，并允许您运行系统诊断。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **System Health**（系统健康）集成 提供了一个 API，用于提供系统及其组件的信息。它还允许您运行诊断工具来排查问题。

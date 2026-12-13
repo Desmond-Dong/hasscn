@@ -12,6 +12,7 @@ related:
   - title: 类别
   - docs: /integrations/group/
   - title: Group 集成
+search: false
 ---
 
 # 资产分组

@@ -6,6 +6,7 @@ description: 测试一个或多个人员或设备跟踪器是否不在某个地�
 related_conditions:
   - zone.in_zone
   - zone.occupancy_is_not_detected
+search: false
 ---
 
 # 不在地理位置区域中

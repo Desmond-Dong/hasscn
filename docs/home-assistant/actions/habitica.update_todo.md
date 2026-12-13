@@ -4,6 +4,7 @@ action: habitica.update_todo
 domain: habitica
 response: optional
 description: 为你的 Habitica 角色更新现有的待办事项。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新待办事项

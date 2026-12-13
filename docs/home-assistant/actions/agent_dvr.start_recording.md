@@ -6,6 +6,7 @@ description: 在 Agent DVR 摄像头上开始连续录制。 本页属于 Home A
 related_actions:
   - agent_dvr.stop_recording
   - agent_dvr.snapshot
+search: false
 ---
 
 # 开始录制

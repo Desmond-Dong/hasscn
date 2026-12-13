@@ -7,6 +7,7 @@ related_actions:
   - lcn.send_keys
   - lcn.relays
   - lcn.pck
+search: false
 ---
 
 # 锁定按键

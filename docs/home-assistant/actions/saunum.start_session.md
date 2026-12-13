@@ -3,6 +3,7 @@ title: 开始会话
 action: saunum.start_session
 domain: saunum
 description: 以自定义时长、目标温度和风扇运行时长启动桑拿会话。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 开始会话

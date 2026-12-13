@@ -20,6 +20,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何在 Home Assistant 中设置地理位置区域的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 地理位置区域（zone）允许您在地图上指定某些区域。它们支持[区域在场检测](/home-assistant/getting-started/presence-detection/)。这些信息可用于自动化中。例如，在您离开家后启动吸尘器，或在您离开办公室时启动家中的供暖。

@@ -6,6 +6,7 @@ description: 设置 MELCloud 空调的垂直导风板位置。 本页属于 Home
 related_actions:
   - melcloud.set_vane_horizontal
   - climate.set_swing_mode
+search: false
 ---
 
 # 设置垂直导风板

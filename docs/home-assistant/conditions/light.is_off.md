@@ -6,6 +6,7 @@ description: 测试一个或多个灯是否处于关闭状态。 本页属于 Ho
 related_conditions:
   - light.is_on
   - light.is_brightness
+search: false
 ---
 
 # 灯已关闭

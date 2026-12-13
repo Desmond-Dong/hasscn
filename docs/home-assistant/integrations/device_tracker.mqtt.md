@@ -48,6 +48,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 有关如何在 Home Assistant 中使用 MQTT 跟踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 设备跟踪器**（device tracker）集成 允许您通过在 `configuration.yaml` 中进行[手动 YAML 配置](#yaml-configuration)来定义新的设备跟踪器，也可以[使用 MQTT 发现协议](#using-the-discovery-protocol)自动发现设备跟踪器。

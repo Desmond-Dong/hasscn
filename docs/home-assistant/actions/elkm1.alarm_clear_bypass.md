@@ -6,6 +6,7 @@ description: 清除 Elk-M1 区域中所有地理的位置区域的旁路。 本�
 related_actions:
   - elkm1.alarm_bypass
   - elkm1.sensor_zone_bypass
+search: false
 ---
 
 # 报警清除旁路

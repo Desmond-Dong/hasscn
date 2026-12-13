@@ -7,6 +7,7 @@ related_actions:
   - profiler.stop_log_object_sources
   - profiler.start_log_objects
   - profiler.dump_log_objects
+search: false
 ---
 
 # 开始记录对象来源

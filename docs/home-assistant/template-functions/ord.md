@@ -9,6 +9,7 @@ return_type: integer
 limited: true
 since: 0.7
 related_functions: '[]'
+search: false
 ---
 
 # Unicode 码点：ord

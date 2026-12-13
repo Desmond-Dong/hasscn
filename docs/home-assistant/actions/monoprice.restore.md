@@ -5,6 +5,7 @@ domain: monoprice
 description: 将一个或多个 Monoprice 功放区域恢复到之前保存的状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - monoprice.snapshot
+search: false
 ---
 
 # 恢复

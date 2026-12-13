@@ -7,6 +7,7 @@ related_triggers:
   - sun.polar_night_started
   - sun.midnight_sun_ended
   - sun.sunrise
+search: false
 ---
 
 # 极夜结束

@@ -5,6 +5,7 @@ domain: huawei_lte
 description: 暂停该集成并从路由器注销登录。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - huawei_lte.resume_integration
+search: false
 ---
 
 # 暂停集成

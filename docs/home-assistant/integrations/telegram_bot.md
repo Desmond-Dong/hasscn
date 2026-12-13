@@ -15,6 +15,7 @@ ha_platforms:
   - event
   - notify
 description: Telegram bot 支持 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 在您的移动设备或桌面设备上使用 Telegram 向您的 Home Assistant 发送和接收消息或命令。

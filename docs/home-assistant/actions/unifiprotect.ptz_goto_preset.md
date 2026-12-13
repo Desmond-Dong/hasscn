@@ -3,6 +3,7 @@ title: PTZ 转到预置位
 action: unifiprotect.ptz_goto_preset
 domain: unifiprotect
 description: 将 UniFi Protect PTZ 摄像头移动到已保存的预置位。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # PTZ 转到预置位

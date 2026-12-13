@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - weather
 description: 在 Home Assistant 中使用小米天气获取中国大陆城市的当前天气和预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Xiaomi Weather

@@ -6,6 +6,7 @@ description: 使用小米红外遥控器学习红外命令。 本页属于 Home 
 related_actions:
   - xiaomi_miio.remote_set_led_on
   - xiaomi_miio.remote_set_led_off
+search: false
 ---
 
 # 遥控学习命令

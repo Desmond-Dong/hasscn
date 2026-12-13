@@ -1,6 +1,7 @@
 ---
 title: 0.36：ISS、USPS、图像处理、Insteon
 description: 追踪包裹、空间站、TrackR 设备、小米和 UPC connect 盒子 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.36：ISS、USPS、图像处理、Insteon

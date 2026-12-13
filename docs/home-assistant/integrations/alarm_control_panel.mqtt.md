@@ -48,6 +48,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 介绍如何将支持 MQTT 的报警面板集成到 Home Assistant 中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 防盗报警控制面板** 集成 集成可以控制支持 MQTT 的报警面板。报警图标在从 `state_topic` 接收到新状态后会改变状态。如果这些消息以 *RETAIN* 标志发布，MQTT 报警面板将在订阅后立即收到状态更新，并以正确的状态启动。否则，初始状态将为 `unknown`。

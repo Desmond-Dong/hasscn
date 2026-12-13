@@ -8,6 +8,7 @@ related_actions:
   - mastodon.get_account
   - mastodon.post
   - mastodon.update_profile
+search: false
 ---
 
 # 取消静音账户

@@ -6,6 +6,7 @@ description: 测试一个或多个实体的照度。 本页属于 Home Assistant
 related_conditions:
   - illuminance.is_detected
   - illuminance.is_not_detected
+search: false
 ---
 
 # 照度

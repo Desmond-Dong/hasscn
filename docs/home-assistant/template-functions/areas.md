@@ -13,6 +13,7 @@ related_functions:
   - area_name
   - area_entities
   - area_devices
+search: false
 ---
 
 # 获取所有区域：areas

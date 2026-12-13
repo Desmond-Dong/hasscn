@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_up
   - sun.is_set
   - sun.elevation
+search: false
 ---
 
 # 太阳

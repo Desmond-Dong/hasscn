@@ -6,6 +6,7 @@ description: 暂停自动化或脚本，直到某个触发器作出反应，可�
 related_building_blocks:
   - wait_template
   - delay
+search: false
 ---
 
 # 等待触发器

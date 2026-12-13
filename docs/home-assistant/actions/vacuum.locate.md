@@ -3,6 +3,7 @@ title: 寻找吸尘器
 action: vacuum.locate
 domain: vacuum
 description: 播放声音或闪烁灯光，帮助您找到吸尘器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 寻找吸尘器

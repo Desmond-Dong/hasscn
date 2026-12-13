@@ -13,6 +13,7 @@ related_functions:
   - as_timedelta
   - timedelta_string
   - typeof
+search: false
 ---
 
 # Test if timedelta: timedelta

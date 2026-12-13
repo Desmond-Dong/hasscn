@@ -6,6 +6,7 @@ response: required
 description: 从受支持的 MIN 逆变器读取所有电池时间段。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - growatt_server.update_time_segment
+search: false
 ---
 
 # 读取时间段

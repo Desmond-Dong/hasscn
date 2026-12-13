@@ -6,6 +6,7 @@ description: 在 Music Assistant 播放器上播放媒体，并提供精细的�
 related_actions:
   - music_assistant.play_announcement
   - music_assistant.transfer_queue
+search: false
 ---
 
 # 播放媒体

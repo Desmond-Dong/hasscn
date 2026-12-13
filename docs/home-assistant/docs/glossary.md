@@ -1,6 +1,7 @@
 ---
 title: 术语表
 description: Home Assistant 中最常用术语的定义：集成、实体、设备、自动化等。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 术语表

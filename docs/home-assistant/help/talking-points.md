@@ -2,6 +2,7 @@
 title: 演讲要点
 description: 用于 Home Assistant 演讲或演示的要点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 sidebar: false
+search: false
 ---
 
 # 演讲要点

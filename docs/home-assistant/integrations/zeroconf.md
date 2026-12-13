@@ -8,6 +8,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @bdraco
 description: 通过 Zeroconf 协议暴露 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **零配置网络（Zero-configuration networking，zeroconf）**集成 集成会扫描网络以查找受支持的设备和服务。发现的集成将显示在配置面板的集成页面中的“已发现”部分。它还会使 Home Assistant 可被网络中的其他服务发现。Zeroconf 有时也被称为 Bonjour、Rendezvous 和 Avahi。

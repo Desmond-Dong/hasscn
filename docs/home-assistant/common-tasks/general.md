@@ -2,6 +2,7 @@
 title: 适用于每个 Home Assistant 的常见任务
 description: 在所有 Home Assistant 安装上都相同的任务：管理用户、创建备份、配置访问令牌以及类似的日常维护工作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 installation_name: Installation independent
+search: false
 ---
 
 # 适用于每个 Home Assistant 的常见任务

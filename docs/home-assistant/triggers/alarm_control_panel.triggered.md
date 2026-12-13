@@ -6,6 +6,7 @@ description: 当一个或多个警报被触发时触发。 本页属于 Home Ass
 related_triggers:
   - alarm_control_panel.disarmed
   - alarm_control_panel.armed
+search: false
 ---
 
 # 警报已触发

@@ -6,6 +6,7 @@ description: 在设定的时间段内为 OSO Energy 热水器开启离家模式�
 related_actions:
   - osoenergy.turn_on
   - osoenergy.turn_off
+search: false
 ---
 
 # 设置离家模式

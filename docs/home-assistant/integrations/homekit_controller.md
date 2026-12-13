@@ -29,6 +29,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何在 Home Assistant 中集成您的 HomeKit 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [HomeKit](https://developer.apple.com/apple-home/) 设备集成允许您将带有“Works with HomeKit”标志的配件连接到 Home Assistant。请勿将此集成与 [HomeKit Bridge](/home-assistant/integrations/homekit/) 集成混淆，后者允许您通过 HomeKit 控制 Home Assistant 设备。

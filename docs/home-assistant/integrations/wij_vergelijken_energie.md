@@ -15,6 +15,7 @@ ha_platforms:
 ha_iot_class: Local Push
 ha_dhcp: true
 description: 通过 EARN-E P1 Meter 集成连接您的 Wij Vergelijken Energie 能源监测器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 我们比较能源

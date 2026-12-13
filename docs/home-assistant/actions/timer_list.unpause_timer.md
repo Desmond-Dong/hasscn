@@ -3,6 +3,7 @@ title: 恢复计时器
 action: timer_list.unpause_timer
 domain: timer_list
 description: 恢复已暂停的计时器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 恢复计时器

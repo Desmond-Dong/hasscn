@@ -3,6 +3,7 @@ title: 编辑消息媒体
 action: telegram_bot.edit_message_media
 domain: telegram_bot
 description: 替换 Telegram 机器人之前发送的消息中的媒体。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 编辑消息媒体

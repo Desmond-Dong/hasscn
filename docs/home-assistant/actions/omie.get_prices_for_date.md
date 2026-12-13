@@ -4,6 +4,7 @@ action: omie.get_prices_for_date
 domain: omie
 response: required
 description: 检索西班牙、葡萄牙或两国在特定日期的 OMIE 电力现货价格。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取指定日期的价格

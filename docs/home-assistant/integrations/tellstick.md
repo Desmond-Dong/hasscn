@@ -15,6 +15,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将您的 TellStick 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **TellStick** 集成 可将 [TellStick][tellstick-gateway] 设备集成到 Home Assistant 中。此集成允许用户添加通过 433 MHz 通信的开关、灯和传感器。有多家厂商（Capidi Elro、Intertechno、Nexa、Proove、Sartano 和 Viking）销售与 TellStick 兼容的产品。更多详情，请查看 TellStick [协议列表](http://developer.telldus.com/wiki/TellStick_conf)。

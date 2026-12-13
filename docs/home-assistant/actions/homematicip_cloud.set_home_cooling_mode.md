@@ -7,6 +7,7 @@ related_actions:
   - homematicip_cloud.set_active_climate_profile
   - homematicip_cloud.activate_eco_mode_with_duration
   - homematicip_cloud.activate_vacation
+search: false
 ---
 
 # 设置家庭制冷模式

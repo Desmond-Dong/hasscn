@@ -7,6 +7,7 @@ related_actions:
   - reolink.ptz_move
   - reolink.play_chime
   - camera.snapshot
+search: false
 ---
 
 # 从过去拍摄摄像头快照

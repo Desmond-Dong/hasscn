@@ -227,6 +227,10 @@ for (const sec of SECTIONS) {
     // 标题/描述也要做中英文之间的空格归一
     fm.description = spaceCjkLatin(String(fm.description || ''));
 
+    // 官方 Rspress：home-assistant 分区整体排除出内置搜索索引
+    // （frontmatter search: false；pageType: home 的页面本就被排除，无需重复设置）
+    if (fm.pageType !== 'home') fm.search = false;
+
     const isEnglish = !bodyIsChinese(body);
     if (isEnglish) stats.english++;
 
@@ -305,6 +309,8 @@ console.log(`报告: ${OUT_REPORT}`);
 // APPLY 后自动做一次死链修复与校验（依赖刚写出的 sync-report.json 的 removedList）
 if (APPLY) {
   const { execFileSync } = require('child_process');
+  // 补齐 home-assistant 分区所有页面（含手写落地页）的官方 search: false
+  execFileSync(process.execPath, [path.join(__dirname, 'apply-search-false.cjs')], { stdio: 'inherit' });
   execFileSync(process.execPath, [path.join(__dirname, 'fix-dead-links.cjs')], { stdio: 'inherit' });
   execFileSync(process.execPath, [path.join(__dirname, 'check-unresolved-links.cjs')], { stdio: 'inherit' });
   execFileSync(process.execPath, [path.join(__dirname, 'fix-external-links.cjs')], { stdio: 'inherit' });

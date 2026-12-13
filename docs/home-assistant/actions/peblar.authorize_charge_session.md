@@ -8,6 +8,7 @@ related:
   - title: Peblar
   - action: peblar.list_rfid_tokens
   - action: peblar.add_rfid_token
+search: false
 ---
 
 # 授权充电会话

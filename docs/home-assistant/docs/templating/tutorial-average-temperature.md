@@ -12,6 +12,7 @@ related:
   - title: "`average` 过滤器"
   - docs: /integrations/template/
   - title: Template 集成
+search: false
 ---
 
 # 教程：在仪表盘上显示家中平均温度

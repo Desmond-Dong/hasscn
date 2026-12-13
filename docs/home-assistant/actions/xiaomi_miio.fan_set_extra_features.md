@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 设置一个存储寄存器，以解锁米家应用中的额外功能。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.fan_reset_filter
+search: false
 ---
 
 # 风扇设置额外功能

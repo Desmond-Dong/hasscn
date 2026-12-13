@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_midnight_sun
   - sun.is_night
   - sun.is_set
+search: false
 ---
 
 # 极夜

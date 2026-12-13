@@ -1,6 +1,7 @@
 ---
 title: 快速搜索
 description: 用于快速访问实体或运行命令的对话框。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 快速搜索

@@ -7,6 +7,7 @@ related_actions:
   - imap.move
   - imap.delete
   - imap.fetch
+search: false
 ---
 
 # 将邮件标记为已读

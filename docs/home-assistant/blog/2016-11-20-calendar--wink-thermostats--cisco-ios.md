@@ -1,6 +1,7 @@
 ---
 title: '0.33: 新增日历组件、Wink 温控器和 Cisco IOS'
 description: 继续我们的异步升级，修复了大量 bug 并添加了一些新功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.33: 新增日历组件、Wink 温控器和 Cisco IOS

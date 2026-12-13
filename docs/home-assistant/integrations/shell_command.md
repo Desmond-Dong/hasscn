@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何将 Shell 命令集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Shell 命令** 集成 可以将常规的 Shell 命令暴露为动作。动作可以从[脚本]中调用，也可以在[自动化]中调用。

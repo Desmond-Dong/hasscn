@@ -7,6 +7,7 @@ related_triggers:
   - sun.solar_midnight
   - sun.sunrise
   - sun.elevation_changed
+search: false
 ---
 
 # 太阳正午

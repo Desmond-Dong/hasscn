@@ -5,6 +5,7 @@ domain: renault
 description: 更新 Renault 车辆的充电计划。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - renault.charge_start
+search: false
 ---
 
 # 更新充电计划

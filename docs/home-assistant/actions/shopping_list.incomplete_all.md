@@ -6,6 +6,7 @@ description: 将购物清单中的所有条目标记为未完成。 本页属于
 related_actions:
   - shopping_list.complete_all
   - shopping_list.incomplete_item
+search: false
 ---
 
 # 将所有购物清单项标记为未完成

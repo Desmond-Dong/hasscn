@@ -36,6 +36,7 @@ ha_platforms:
   - switch
   - vacuum
 description: 有关如何设置 SwitchBot 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **SwitchBot Bluetooth** 集成允许您控制 SwitchBot [设备](https://www.switch-bot.com/)，例如传感器、锁、窗帘、灯具、插头、扫地机器人和集线器。

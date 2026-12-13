@@ -6,6 +6,7 @@ description: 从 Schlage 门锁中删除一个 PIN 码。 本页属于 Home Assi
 related_actions:
   - schlage.add_code
   - schlage.get_codes
+search: false
 ---
 
 # 删除 PIN 码

@@ -6,6 +6,7 @@ description: 测试一个或多个媒体播放器是否已开启。 本页属于
 related_conditions:
   - media_player.is_off
   - media_player.is_playing
+search: false
 ---
 
 # 媒体播放器已开启

@@ -11,6 +11,7 @@ since: 2023.11
 related_functions:
   - set
   - typeof
+search: false
 ---
 
 # 测试是否为集合：set

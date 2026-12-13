@@ -6,6 +6,7 @@ description: 触发一个 motionEye 动作。 本页属于 Home Assistant 中文
 related_actions:
   - motioneye.snapshot
   - motioneye.set_text_overlay
+search: false
 ---
 
 # 动作

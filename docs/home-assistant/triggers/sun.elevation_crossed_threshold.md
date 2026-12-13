@@ -7,6 +7,7 @@ related_triggers:
   - sun.elevation_changed
   - sun.sunrise
   - sun.sunset
+search: false
 ---
 
 # 太阳高度角越过阈值

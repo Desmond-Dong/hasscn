@@ -1,6 +1,7 @@
 ---
 title: 0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify
 description: 这个新的 Home Assistant 版本借助新的 Web 技术栈和渐进式 Web 应用，速度飞快。此外，还新增了若干组件和平台，以支持 EnOcean、LIRC 和 Osram Lightify。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify

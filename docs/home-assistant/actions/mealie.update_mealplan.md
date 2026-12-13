@@ -10,6 +10,7 @@ related_actions:
   - mealie.get_mealplan
   - mealie.delete_mealplan
   - mealie.get_recipes
+search: false
 ---
 
 # 更新膳食计划

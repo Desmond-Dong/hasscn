@@ -6,6 +6,7 @@ description: 在稍后的时间开始充电、限时充电，或两者兼有。 
 related_actions:
   - switch.turn_on
   - switch.turn_off
+search: false
 ---
 
 # 开始充电

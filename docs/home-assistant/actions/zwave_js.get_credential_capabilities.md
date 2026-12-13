@@ -8,6 +8,7 @@ related_actions:
   - zwave_js.get_users
   - zwave_js.set_user
   - zwave_js.set_credential
+search: false
 ---
 
 # 获取凭据能力

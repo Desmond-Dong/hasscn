@@ -6,6 +6,7 @@ description: 从 Z-Wave 锁的某个用户中删除单个凭据。 本页属于 
 related_actions:
   - zwave_js.set_credential
   - zwave_js.delete_all_credentials
+search: false
 ---
 
 # 删除凭据

@@ -6,6 +6,7 @@ description: 停止已授权的 Keba 充电站上的充电过程。 本页属于
 related_actions:
   - keba.enable
   - keba.deauthorize
+search: false
 ---
 
 # 禁用

@@ -5,6 +5,7 @@ domain: cloud
 description: 通过 Home Assistant Link 开启对 Home Assistant 的远程访问。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - cloud.remote_disconnect
+search: false
 ---
 
 # 启用 Home Assistant Link 远程访问

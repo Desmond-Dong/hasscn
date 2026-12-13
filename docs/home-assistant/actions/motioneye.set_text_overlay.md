@@ -6,6 +6,7 @@ description: 设置摄像头的文本叠加。 本页属于 Home Assistant 中�
 related_actions:
   - motioneye.snapshot
   - motioneye.action
+search: false
 ---
 
 # 设置文本叠加

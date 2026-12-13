@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 配置 Tilt Pi 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Tilt Pi

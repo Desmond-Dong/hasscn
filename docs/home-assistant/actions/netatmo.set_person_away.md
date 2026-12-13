@@ -6,6 +6,7 @@ description: 将人员标记为 Netatmo 室内摄像头的外出状态。 本页
 related_actions:
   - netatmo.set_persons_home
   - netatmo.set_camera_light
+search: false
 ---
 
 # 将人员设为外出

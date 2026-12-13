@@ -6,6 +6,7 @@ description: 将一个播放器的队列转移到另一个 Music Assistant 播�
 related_actions:
   - music_assistant.play_media
   - music_assistant.get_queue
+search: false
 ---
 
 # 转移播放队列

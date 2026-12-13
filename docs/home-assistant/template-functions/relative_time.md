@@ -15,6 +15,7 @@ related_functions:
   - time_until
   - now
   - as_datetime
+search: false
 ---
 
 # 相对时间（已弃用）：relative_time

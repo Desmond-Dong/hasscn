@@ -16,6 +16,7 @@ ha_platforms:
   - stt
   - tts
 description: 关于如何在 Home Assistant 中将 LiteLLM 代理集成为对话代理、语音转文本、文本转语音以及 AI 任务评估服务的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # LiteLLM

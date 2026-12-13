@@ -1,6 +1,7 @@
 ---
 title: 使用 NodeMCU 和 Home Assistant 打造洗衣房传感器
 description: Nolan 介绍了他如何在洗衣完成时收到通知。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用 NodeMCU 和 Home Assistant 打造洗衣房传感器

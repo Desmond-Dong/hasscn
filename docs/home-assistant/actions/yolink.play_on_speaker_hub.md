@@ -3,6 +3,7 @@ title: 在 SpeakerHub 上播放
 action: yolink.play_on_speaker_hub
 domain: yolink
 description: 将文本转换为语音，并在 YoLink SpeakerHub 上播放。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 在 SpeakerHub 上播放

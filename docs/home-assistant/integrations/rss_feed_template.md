@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 使用此集成生成显示最新数据的 RSS 订阅源。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RSS feed template** 集成 集成可以将 Home Assistant 中的任何信息导出为静态 RSS 订阅源。这可以用于通过 RSS 阅读器在多种类型的设备上显示这些信息。虽然 Home Assistant 的原生应用并不常见，但几乎任何平台都有原生 RSS 阅读器。

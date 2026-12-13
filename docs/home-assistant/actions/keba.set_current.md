@@ -6,6 +6,7 @@ description: 设置 Keba 充电桩的最大充电电流。 本页属于 Home Ass
 related_actions:
   - keba.set_energy
   - keba.set_failsafe
+search: false
 ---
 
 # 设置电流

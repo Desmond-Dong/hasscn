@@ -1,6 +1,7 @@
 ---
 title: Nabu Casa 出席 Matter 会员会议
 description: Nabu Casa 代表 Home Assistant、我们的社区以及 Open Home 愿景出席了在日内瓦举行的 Matter 会员会议。我们还将在一月带来一场关于 Matter 的专题直播！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Nabu Casa 出席 Matter 会员会议

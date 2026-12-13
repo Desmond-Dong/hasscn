@@ -3,6 +3,7 @@ title: 获取数据点
 action: myuplink.get_datapoints
 domain: myuplink
 description: 从 myUplink 设备获取数据点。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取数据点

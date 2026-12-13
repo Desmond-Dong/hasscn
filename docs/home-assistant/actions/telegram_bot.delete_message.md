@@ -3,6 +3,7 @@ title: 删除消息
 action: telegram_bot.delete_message
 domain: telegram_bot
 description: 删除 Telegram 机器人此前发送的一条消息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 删除消息

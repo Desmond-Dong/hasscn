@@ -6,6 +6,7 @@ description: 强制移除配件的所有配对，以便重新配对。 本页属
 related_actions:
   - homekit.reload
   - homekit.reset_accessory
+search: false
 ---
 
 # 取消配对配件或桥接器

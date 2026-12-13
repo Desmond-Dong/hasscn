@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将 HaveIBeenPwned 传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **HaveIBeenPwned** 集成 集成会创建传感器，用于检查 [haveibeenpwned](https://haveibeenpwned.com) 上被泄露的电子邮件账户。

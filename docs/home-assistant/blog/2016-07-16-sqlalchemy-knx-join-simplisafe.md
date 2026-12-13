@@ -1,6 +1,7 @@
 ---
 title: 0.24：SQLAlchemy、KNX、Join by Joaoapps 和 SimpliSafe。
 description: Home Assistant 的这个新版本包含对 KNX、Join by Joaoapps 和 SimpliSafe 的支持。从现在起，我们的新数据库后端是 SQLAlchemy，它为您存储数据提供了更大的灵活性。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.24：SQLAlchemy、KNX、Join by Joaoapps 和 SimpliSafe。

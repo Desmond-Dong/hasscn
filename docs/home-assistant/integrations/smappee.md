@@ -19,6 +19,7 @@ ha_platforms:
   - sensor
   - switch
 description: 在 Home Assistant 中设置 Smappee 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Smappee** 集成 集成允许用户通过[官方云 API](https://smappee.atlassian.net/wiki/spaces/DEVAPI/overview) 或有限的本地选项，将他们的 Smappee 监视器、Smappee Comfort Plug 和 Smappee Switch 集成到 Home Assistant 中。

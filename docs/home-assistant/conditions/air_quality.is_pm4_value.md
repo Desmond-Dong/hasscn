@@ -7,6 +7,7 @@ related_conditions:
   - air_quality.is_pm1_value
   - air_quality.is_pm25_value
   - air_quality.is_pm10_value
+search: false
 ---
 
 # PM4 值

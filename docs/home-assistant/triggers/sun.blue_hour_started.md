@@ -7,6 +7,7 @@ related_triggers:
   - sun.blue_hour_ended
   - sun.golden_hour_started
   - sun.dusk
+search: false
 ---
 
 # 蓝光时刻开始

@@ -4,6 +4,7 @@ description: 在 Home Assistant 用户界面中创建和编辑自动化。使用
 related:
   - docs: /getting-started/automation/
   - title: "教程：创建你的第一个自动化"
+search: false
 ---
 
 # 自动化编辑器

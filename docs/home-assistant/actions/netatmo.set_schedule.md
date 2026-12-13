@@ -8,6 +8,7 @@ related_actions:
   - netatmo.set_temperature_with_end_datetime
   - netatmo.set_temperature_with_time_period
   - netatmo.clear_temperature_setting
+search: false
 ---
 
 # 设置供暖计划

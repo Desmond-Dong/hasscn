@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - range
   - joiner
+search: false
 ---
 
 # 循环取值：cycler

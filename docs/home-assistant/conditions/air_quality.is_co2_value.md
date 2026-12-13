@@ -5,6 +5,7 @@ domain: air_quality
 description: 测试一个或多个实体的二氧化碳水平。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - air_quality.is_voc_value
+search: false
 ---
 
 # 二氧化碳数值

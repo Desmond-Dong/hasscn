@@ -6,6 +6,7 @@ description: 重新加载 YAML 中 homeassistant 部分下的核心配置。 本
 related_actions:
   - homeassistant.reload_all
   - homeassistant.set_location
+search: false
 ---
 
 # 重新加载核心配置

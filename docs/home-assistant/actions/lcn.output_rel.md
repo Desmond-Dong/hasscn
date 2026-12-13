@@ -7,6 +7,7 @@ related_actions:
   - lcn.output_abs
   - lcn.output_toggle
   - lcn.pck
+search: false
 ---
 
 # 输出相对亮度

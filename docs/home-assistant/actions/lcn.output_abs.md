@@ -7,6 +7,7 @@ related_actions:
   - lcn.output_rel
   - lcn.output_toggle
   - lcn.pck
+search: false
 ---
 
 # 输出绝对亮度

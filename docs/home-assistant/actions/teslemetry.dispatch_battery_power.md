@@ -6,6 +6,7 @@ description: 以设定的功率在设定的时间内对 Powerwall 进行充电�
 related_actions:
   - teslemetry.resume_battery_operation
   - teslemetry.time_of_use
+search: false
 ---
 
 # 调度电池功率

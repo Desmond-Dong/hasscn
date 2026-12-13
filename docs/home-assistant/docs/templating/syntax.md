@@ -14,6 +14,7 @@ related:
   - title: "`float` 过滤器"
   - docs: /template-functions/default/
   - title: "`default` 过滤器"
+search: false
 ---
 
 # 模板语法

@@ -11,6 +11,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 将 NOAA 潮汐信息添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **NOAA Tides** 集成 集成使用来自 [NOAA Tides and Currents](https://tidesandcurrents.noaa.gov/api/) 的详细信息，提供美国任何地点的潮汐预测信息。

@@ -7,6 +7,7 @@ related_actions:
   - xiaomi_aqara.remove_device
   - xiaomi_aqara.play_ringtone
   - xiaomi_aqara.stop_ringtone
+search: false
 ---
 
 # 添加设备

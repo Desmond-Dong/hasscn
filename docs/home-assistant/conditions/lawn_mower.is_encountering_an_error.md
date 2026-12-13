@@ -3,6 +3,7 @@ title: 割草机遇到错误
 condition: lawn_mower.is_encountering_an_error
 domain: lawn_mower
 description: 测试一个或多个割草机是否遇到错误。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 割草机遇到错误

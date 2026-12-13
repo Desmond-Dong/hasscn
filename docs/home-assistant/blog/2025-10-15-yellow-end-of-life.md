@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Yellow 停止生产
 description: 软件支持仍将继续，我们开始为高级用户寻找下一款硬件。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Yellow 停止生产

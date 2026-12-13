@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: midea
 ha_supporting_integration: Midea
 description: 使用 Midea 集成连接并控制您的 Rotenso 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Rotenso

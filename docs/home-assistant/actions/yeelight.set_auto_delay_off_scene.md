@@ -7,6 +7,7 @@ related_actions:
   - yeelight.set_color_temp_scene
   - yeelight.set_color_scene
   - yeelight.set_color_flow_scene
+search: false
 ---
 
 # 设置自动延时关闭场景

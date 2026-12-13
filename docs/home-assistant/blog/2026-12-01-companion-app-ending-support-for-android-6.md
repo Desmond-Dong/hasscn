@@ -1,6 +1,7 @@
 ---
 title: Companion app：结束对 Android 6.0 的支持
 description: 为了持续打造更强大的 Android 版 Companion app，我们将结束对 Android 6.0 的支持。请继续阅读了解全部详情。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Companion app：结束对 Android 6.0 的支持

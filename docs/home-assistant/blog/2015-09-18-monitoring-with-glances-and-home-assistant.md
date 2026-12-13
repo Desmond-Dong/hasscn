@@ -1,6 +1,7 @@
 ---
 title: 使用 Glances 进行远程监控
 description: 本文介绍使用 Home Assistant 监控远程主机的设置。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 <img src='/home-assistant/images/supported_brands/glances.png' style='border:none; box-shadow: none; float: right;' height='80' />

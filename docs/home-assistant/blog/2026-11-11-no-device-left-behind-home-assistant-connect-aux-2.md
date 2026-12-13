@@ -1,6 +1,7 @@
 ---
 title: 不让任何设备掉队：Home Assistant Connect AUX-2
 description: 借助 Connect AUX-2 让你现有的设备变智能：这款智能家居多功能工具支持音频串流、串口控制、Bluetooth、PoE 等众多功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 不让任何设备掉队：Home Assistant Connect AUX-2

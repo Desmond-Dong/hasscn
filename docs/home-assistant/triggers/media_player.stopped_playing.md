@@ -6,6 +6,7 @@ description: 当一个或多个媒体播放器停止播放时触发。 本页属
 related_triggers:
   - media_player.paused_playing
   - media_player.started_playing
+search: false
 ---
 
 # 媒体播放器停止播放

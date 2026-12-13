@@ -6,6 +6,7 @@ description: 从 YAML 配置重新加载分组。 本页属于 Home Assistant �
 related_actions:
   - group.set
   - group.remove
+search: false
 ---
 
 # 重新加载分组

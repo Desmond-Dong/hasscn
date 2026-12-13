@@ -5,6 +5,7 @@ domain: utility_meter
 description: 将公用事业仪表的所有计数器重置为零。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - utility_meter.calibrate
+search: false
 ---
 
 # 重置

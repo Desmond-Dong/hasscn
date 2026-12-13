@@ -6,6 +6,7 @@ description: 在指定时间段内禁止启动所有浇水活动。 本页属于
 related_actions:
   - rainmachine.unrestrict_watering
   - rainmachine.pause_watering
+search: false
 ---
 
 # 限制所有浇水

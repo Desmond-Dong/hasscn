@@ -5,6 +5,7 @@ domain: foscam
 description: 将 Foscam 摄像头移动到已保存的预置位。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - foscam.ptz
+search: false
 ---
 
 # PTZ 预置位

@@ -1,6 +1,7 @@
 ---
 title: 社区亮点：第 12 期
 description: 制作你自己的智能宠物喂食器，用电子纸显示屏展示家中的各项数据，还有一款美味的 Home Assistant 蛋糕。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点：第 12 期

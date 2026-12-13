@@ -12,6 +12,7 @@ related_functions:
   - to_json
   - escape
   - safe
+search: false
 ---
 
 # 将字典转换为 HTML 属性：xmlattr

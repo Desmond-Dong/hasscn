@@ -1,6 +1,7 @@
 ---
 title: 发展现状报告
 description: Paulus 讲述 Home Assistant 的起源，以及我们未来的发展方向。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 发展现状报告

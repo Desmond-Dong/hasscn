@@ -6,6 +6,7 @@ description: 将计划推送到温控器。 本页属于 Home Assistant 中文�
 since: 2026.7
 related_actions:
   - eurotronic_cometblue.get_schedule
+search: false
 ---
 
 # 设置计划

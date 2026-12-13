@@ -16,6 +16,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 将数据过滤器传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Filter**（过滤器）集成 集成提供了能够处理其他实体状态的传感器。

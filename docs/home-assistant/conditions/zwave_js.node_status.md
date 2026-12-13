@@ -6,6 +6,7 @@ description: 测试一个或多个 Z-Wave JS 节点是否具有给定状态。 �
 related_conditions:
   - zwave_js.config_parameter
   - zwave_js.value
+search: false
 ---
 
 # Z-Wave JS 节点状态

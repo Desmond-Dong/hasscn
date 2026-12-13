@@ -9,6 +9,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 有关如何在 Home Assistant 中设置 ComEd Hourly Pricing 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 ComEd Hourly Pricing 计划是 ComEd 电力用户可选的一项计划，它根据当前需求而非传统的固定费率，向客户收取可变的电力供应费率。实时价格发布在[此处](https://hourlypricing.comed.com/live-prices/)，也可通过 [API](https://hourlypricing.comed.com/hp-api/) 获取，我们可以将其作为 Home Assistant 中的传感器进行集成。

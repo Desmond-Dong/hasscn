@@ -8,6 +8,7 @@ related:
   - title: 楼层
   - docs: /docs/organizing/labels/
   - title: 标签
+search: false
 ---
 
 # 分类

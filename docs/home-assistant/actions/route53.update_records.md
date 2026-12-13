@@ -3,6 +3,7 @@ title: 更新记录
 action: route53.update_records
 domain: route53
 description: 使用您当前的公网 IP 地址更新您的 AWS Route53 DNS 记录。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新记录

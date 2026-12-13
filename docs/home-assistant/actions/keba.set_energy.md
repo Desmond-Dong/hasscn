@@ -5,6 +5,7 @@ domain: keba
 description: 设置 Keba 充电站当前充电会话的目标电量。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - keba.set_current
+search: false
 ---
 
 # 设置电量

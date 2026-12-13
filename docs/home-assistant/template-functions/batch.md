@@ -12,6 +12,7 @@ related_functions:
   - slice
   - groupby
   - flatten
+search: false
 ---
 
 # 将列表拆分为批次：batch

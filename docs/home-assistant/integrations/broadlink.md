@@ -30,6 +30,7 @@ ha_platforms:
   - switch
   - time
 description: 在 Home Assistant 中设置 Broadlink 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Broadlink** 集成 集成允许您控制和监测 Broadlink 万能遥控器、智能插座、插线板、开关和传感器。

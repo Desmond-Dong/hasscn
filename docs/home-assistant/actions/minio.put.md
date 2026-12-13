@@ -6,6 +6,7 @@ description: 将本地文件系统中的文件上传到 MinIO 存储桶。 本�
 related_actions:
   - minio.get
   - minio.remove
+search: false
 ---
 
 # 上传

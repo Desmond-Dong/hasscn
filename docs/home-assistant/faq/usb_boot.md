@@ -1,6 +1,7 @@
 ---
 title: 我可以在 Raspberry Pi 4 上从 USB 驱动器运行 Home Assistant 吗？
 description: 可以，但有一些注意事项。推荐的做法是保留 SD 卡，并使用数据磁盘功能将数据转移到 USB 驱动器上。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 我可以在 Raspberry Pi 4 上从 USB 驱动器运行 Home Assistant 吗？

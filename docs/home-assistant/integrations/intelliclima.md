@@ -19,6 +19,7 @@ ha_platforms:
   - select
   - sensor
 description: 用于 Fantini Cosmi IntelliClima Ecocomfort 2.0 和 Ecocomfort 3 通风设备的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # IntelliClima

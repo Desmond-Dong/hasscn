@@ -13,6 +13,7 @@ related_functions:
   - as_timestamp
   - as_local
   - today_at
+search: false
 ---
 
 # 当前 UTC 日期和时间：utcnow

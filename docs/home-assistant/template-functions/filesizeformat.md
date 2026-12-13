@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - float
   - round
+search: false
 ---
 
 # 将字节大小格式化为人类可读格式：filesizeformat

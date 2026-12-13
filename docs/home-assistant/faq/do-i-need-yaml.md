@@ -1,6 +1,7 @@
 ---
 title: 使用 Home Assistant 需要学习 YAML 吗？
 description: 不需要。Home Assistant 可以完全通过用户界面进行设置和使用。YAML 是一项可选的高级用户功能。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 使用 Home Assistant 需要学习 YAML 吗？

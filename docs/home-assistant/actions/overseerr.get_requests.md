@@ -4,6 +4,7 @@ action: overseerr.get_requests
 domain: overseerr
 response: required
 description: 从 Seerr 检索媒体请求列表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取请求

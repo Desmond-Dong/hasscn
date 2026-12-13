@@ -5,6 +5,7 @@ domain: homematicip_cloud
 description: 拉开 Homematic IP 门禁开关的门闩，可选择提供其访问授权的 PIN 码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - button.press
+search: false
 ---
 
 # 拉开门闩

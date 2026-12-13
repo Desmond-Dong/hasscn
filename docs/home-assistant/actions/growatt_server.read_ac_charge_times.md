@@ -6,6 +6,7 @@ response: required
 description: 从受支持的 SPH 逆变器读取交流充电时段。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - growatt_server.write_ac_charge_times
+search: false
 ---
 
 # 读取交流充电时段

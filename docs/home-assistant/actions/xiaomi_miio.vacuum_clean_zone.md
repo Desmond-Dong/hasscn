@@ -6,6 +6,7 @@ description: 启动小米扫地机器人清扫一个或多个矩形区域。 本
 related_actions:
   - xiaomi_miio.vacuum_clean_segment
   - xiaomi_miio.vacuum_goto
+search: false
 ---
 
 # 吸尘器区域清扫

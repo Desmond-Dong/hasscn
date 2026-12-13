@@ -9,6 +9,7 @@ related_actions:
   - mastodon.get_account
   - mastodon.mute_account
   - mastodon.unmute_account
+search: false
 ---
 
 # 更新个人资料

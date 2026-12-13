@@ -9,6 +9,7 @@ ha_codeowners:
   - @synesthesiam
   - @arturpragacz
 description: 如何与 Home Assistant 进行对话的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Conversation** 集成 允许你与 Home Assistant 进行对话。你可以通过在前端按下麦克风（仅支持部分浏览器（不支持 iOS））来对话，也可以通过调用 `conversation.process` 动作并传入转录文本来对话。

@@ -10,6 +10,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 未提供需要翻译的源文本。请提供英文原文，我将按照规则输出简体中文译文。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Energy

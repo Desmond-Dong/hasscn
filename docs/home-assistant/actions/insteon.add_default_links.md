@@ -6,6 +6,7 @@ description: 在设备与 Insteon 调制解调器之间添加默认链接。 本
 related_actions:
   - insteon.add_all_link
   - insteon.delete_all_link
+search: false
 ---
 
 # 添加默认链接

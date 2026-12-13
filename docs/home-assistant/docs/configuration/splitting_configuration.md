@@ -6,6 +6,7 @@ related:
   - title: configuration.yaml file
   - docs: /docs/configuration/packages
   - title: Using packages to organize configuration files
+search: false
 ---
 
 如果您使用 YAML 配置 Home Assistant，您的 `configuration.yaml` 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。

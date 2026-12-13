@@ -4,6 +4,7 @@ action: google_photos.upload
 domain: google_photos
 response: optional
 description: 将一个或多个照片或视频从 Home Assistant 上传到 Google Photos。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 将媒体上传到 Google Photos

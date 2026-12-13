@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - notify
 description: 将 Cisco Webex 通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Cisco Webex Teams** 集成 集成允许你将来自 Home Assistant 的丰富通知发送到 [Cisco Webex](https://www.webex.com/suite/messaging.html)（前身为 Cisco Spark 或 Cisco Webex Teams）。

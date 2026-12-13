@@ -6,6 +6,7 @@ description: 检查 Home Assistant YAML 配置文件是否存在错误。 本页
 related_actions:
   - homeassistant.restart
   - homeassistant.reload_all
+search: false
 ---
 
 # 检查 Home Assistant 配置

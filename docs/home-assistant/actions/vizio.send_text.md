@@ -3,6 +3,7 @@ title: 发送文本
 action: vizio.send_text
 domain: vizio
 description: 在 VIZIO SmartCast 设备上当前获得焦点的屏幕字段中输入文本。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送文本

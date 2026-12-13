@@ -3,6 +3,7 @@ title: 退出聊天
 action: telegram_bot.leave_chat
 domain: telegram_bot
 description: 将 Telegram 机器人从聊天中移除。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 退出聊天

@@ -3,6 +3,7 @@ title: 设置休假自动回复
 action: google_mail.set_vacation
 domain: google_mail
 description: 为 Google Mail 账户设置休假自动回复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置休假自动回复

@@ -7,6 +7,7 @@ related_actions:
   - remote.learn_command
   - remote.delete_command
   - remote.turn_on
+search: false
 ---
 
 # 发送遥控器命令

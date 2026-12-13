@@ -14,6 +14,7 @@ related_functions:
   - string_like
   - integer_test
   - float_test
+search: false
 ---
 
 # 测试是否为字符串：string

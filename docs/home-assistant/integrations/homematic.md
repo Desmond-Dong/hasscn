@@ -21,6 +21,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Homematic 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Homematic](https://www.eq-3.com/products/homematic.html) 集成 集成提供与您的 CCU/Homegear 的双向通信。它使用 XML-RPC 连接来设置设备上的值，并订阅以接收设备和 CCU 发出的事件。

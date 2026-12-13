@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 在 Home Assistant 中使用 MQTT 图像消息作为摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 摄像头**集成允许您将通过 MQTT 发送的图像文件内容作为摄像头集成到 Home Assistant 中。每当在配置的 `topic` 下收到消息时，Home Assistant 中显示的图像也会随之更新。在 `topic` 上收到的消息应包含图像文件的完整内容，例如 JPEG 图像，且不包含任何额外的编码或元数据。

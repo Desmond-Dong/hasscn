@@ -1,6 +1,7 @@
 ---
 title: FireAvert 加入 Works with Home Assistant
 description: 认识 FireAvert：首个加入 Works with Home Assistant 的消防安全炉灶和电器切断装置。本地控制、无需云端，为守护安全而生。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # FireAvert 加入 Works with Home Assistant

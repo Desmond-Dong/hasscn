@@ -46,6 +46,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 在 Home Assistant 中设置 MQTT 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 MQTT（即 MQ Telemetry Transport）是一种基于 TCP/IP 的机器对机器或“物联网”连接协议。它允许极其轻量级的发布/订阅消息传输。

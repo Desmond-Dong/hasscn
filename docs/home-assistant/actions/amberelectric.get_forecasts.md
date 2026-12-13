@@ -4,6 +4,7 @@ action: amberelectric.get_forecasts
 domain: amberelectric
 response: required
 description: 从 Amber Electric 获取某个站点和通道的价格预测。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取价格预测

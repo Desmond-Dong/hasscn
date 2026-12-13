@@ -6,6 +6,7 @@ description: 测试一个或多个光照传感器是否未检测到光照。 本
 related_conditions:
   - illuminance.is_detected
   - illuminance.is_value
+search: false
 ---
 
 # 未检测到光照

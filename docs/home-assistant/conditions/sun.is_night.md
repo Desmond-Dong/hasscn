@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_set
   - sun.is_evening_twilight
   - sun.is_morning_twilight
+search: false
 ---
 
 # 夜晚

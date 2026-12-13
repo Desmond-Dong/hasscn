@@ -14,6 +14,7 @@ related:
   - title: Home Assistant Link
   - url: https://support.nabucasa.com/hc/categories/24451727188125
   - title: Voice Preview Edition
+search: false
 ---
 
 # Assist 最佳实践

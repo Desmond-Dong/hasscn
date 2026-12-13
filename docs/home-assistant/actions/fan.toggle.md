@@ -6,6 +6,7 @@ description: 切换风扇的开启或关闭状态。 本页属于 Home Assistant
 related_actions:
   - fan.turn_on
   - fan.turn_off
+search: false
 ---
 
 # 切换风扇

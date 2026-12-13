@@ -1,6 +1,7 @@
 ---
 title: 2015年3月11日发布说明
 description: 2015年3月11日的发布说明 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 距离 Theodor 为 Home Assistant 引入 YAML 支持才过去一个多星期，但已经发生了如此多的变化，是时候总结一下近期的更新了。在介绍亮点之前，我要感谢 [andythigpen](https://github.com/andythigpen)、[jamespcole](https://github.com/jamespcole) 和 [theolind](https://github.com/theolind) 的大量错误修复、功能增强和新的贡献。谢谢！

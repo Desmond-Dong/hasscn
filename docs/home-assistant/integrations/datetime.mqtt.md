@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 有关如何在 Home Assistant 中通过 MQTT 与提供日期/时间控制功能的设备进行交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 日期/时间**集成允许您集成那些提供用于设置日期和时间的控制功能的设备。

@@ -1,6 +1,7 @@
 ---
 title: 0.22：Pandora、BT Home Hub 5 和本地文件摄像头。
 description: Home Assistant 的这个新版本主要是为了稳定上一个包含大量核心改进的版本。现在一切都很稳定，未来一片光明。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.22：Pandora、BT Home Hub 5 和本地文件摄像头。

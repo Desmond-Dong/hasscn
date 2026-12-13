@@ -6,6 +6,7 @@ description: 测试一个或多个实体的一氧化二氮水平。 本页属于
 related_conditions:
   - air_quality.is_no_value
   - air_quality.is_no2_value
+search: false
 ---
 
 # 一氧化二氮数值

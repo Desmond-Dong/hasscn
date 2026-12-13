@@ -8,6 +8,7 @@ related:
   - title: 自定义实体
   - docs: https://pictogrammers.com/library/mdi/
   - title: Material Design Icons
+search: false
 ---
 
 # 图标

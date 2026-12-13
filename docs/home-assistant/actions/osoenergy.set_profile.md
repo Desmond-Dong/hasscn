@@ -5,6 +5,7 @@ domain: osoenergy
 description: 设置 OSO Energy 热水器的温度配置文件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - osoenergy.get_profile
+search: false
 ---
 
 # 设置热水器配置文件

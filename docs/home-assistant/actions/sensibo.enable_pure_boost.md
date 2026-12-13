@@ -5,6 +5,7 @@ domain: sensibo
 description: 在 Sensibo Pure 空气净化器上启用并配置 Pure Boost。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - sensibo.enable_climate_react
+search: false
 ---
 
 # 启用 Pure Boost

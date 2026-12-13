@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 标志焕新！
 description: 我们为 Home Assistant 推出了焕然一新、更加精致的标志，同时保留了熟悉的感觉。我们将在未来几周内逐步推出。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 标志焕新！

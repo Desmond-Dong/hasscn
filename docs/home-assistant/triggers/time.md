@@ -6,6 +6,7 @@ description: 在特定时间，或根据日期/时间辅助元素或时间戳样
 related_triggers:
   - time_pattern
   - state
+search: false
 ---
 
 # 时间

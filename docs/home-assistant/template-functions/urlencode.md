@@ -11,6 +11,7 @@ since: 0.117
 related_functions:
   - slugify
   - ordinal
+search: false
 ---
 
 # 对值进行 URL 编码：urlencode

@@ -15,6 +15,7 @@ related_functions:
   - utcnow
   - today_at
   - as_datetime
+search: false
 ---
 
 # 创建时间长度：timedelta

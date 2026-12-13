@@ -1,6 +1,7 @@
 ---
 title: iOS 版 Companion App 2024.9：为 iOS 18 做好准备
 description: 新增控制中心小组件和 Apple Watch 配置。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iOS 版 Companion App 2024.9：为 iOS 18 做好准备

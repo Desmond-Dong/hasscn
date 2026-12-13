@@ -14,6 +14,7 @@ related_functions:
   - floor_areas
   - floor_entities
   - areas
+search: false
 ---
 
 # 获取所有楼层：floors

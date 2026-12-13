@@ -5,6 +5,7 @@ domain: system_bridge
 description: 关闭发送到 System Bridge 计算机的通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - system_bridge.send_message
+search: false
 ---
 
 # 关闭消息

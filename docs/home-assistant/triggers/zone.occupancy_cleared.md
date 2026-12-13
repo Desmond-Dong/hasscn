@@ -6,6 +6,7 @@ description: 当一个或多个地理位置区域（zone）从有人占用变为
 related_triggers:
   - zone.occupancy_detected
   - zone.left
+search: false
 ---
 
 # 地理位置区域无人占用

@@ -5,6 +5,7 @@ domain: nuki
 description: 启用或禁用 Nuki Opener 的持续模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - nuki.lock_n_go
+search: false
 ---
 
 # 设置持续模式

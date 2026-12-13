@@ -10,6 +10,7 @@ related:
   - title: 统计
   - docs: /integrations/actions/
   - title: 卡片动作
+search: false
 ---
 
 # 卡片页眉和页脚

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 入门引导
 description: 首次设置 Home Assistant。创建您的账户、从备份恢复，或从上次中断的地方继续。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 入门引导

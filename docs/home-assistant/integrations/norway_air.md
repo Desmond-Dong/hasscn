@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - air_quality
 description: 显示挪威空气质量的当前状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Norway Air** 集成 会[查询](https://luftkvalitet.miljostatus.no/)由挪威气象研究所提供的挪威空气质量[数据源](https://api.met.no/weatherapi/airqualityforecast/0.1/documentation)。

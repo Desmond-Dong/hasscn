@@ -6,6 +6,7 @@ description: 在设定的时长内打开 Genius Hub 开关。 本页属于 Home 
 related_actions:
   - geniushub.set_zone_mode
   - geniushub.set_zone_override
+search: false
 ---
 
 # 设置开关覆盖

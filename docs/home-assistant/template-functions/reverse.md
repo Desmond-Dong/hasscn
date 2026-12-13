@@ -12,6 +12,7 @@ related_functions:
   - sort
   - first
   - last
+search: false
 ---
 
 # 反转列表或字符串：reverse

@@ -9,6 +9,7 @@ related_actions:
   - homematic.virtualkey
   - homematic.put_paramset
   - homematic.set_install_mode
+search: false
 ---
 
 # 重新连接

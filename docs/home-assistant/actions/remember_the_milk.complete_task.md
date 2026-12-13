@@ -5,6 +5,7 @@ domain: remember_the_milk
 description: 完成一个从 Home Assistant 创建的 Remember The Milk 任务。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - remember_the_milk.my_rtm_username_create_task
+search: false
 ---
 
 # 完成任务

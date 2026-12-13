@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - media_player
 description: 将 iTunes 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Apple iTunes** 集成 允许您从 Home Assistant 控制 [iTunes](https://apple.com/itunes/)。它使用一个您在 Mac 上运行的第三方服务器，名为 [itunes-api](https://github.com/maddox/itunes-api)。可以远程播放、暂停或跳过 Mac 上运行的 iTunes 中的歌曲。

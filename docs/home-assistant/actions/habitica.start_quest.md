@@ -4,6 +4,7 @@ action: habitica.start_quest
 domain: habitica
 response: optional
 description: 强制开始你的 Habitica 队伍的任务，跳过尚未接受的待处理邀请。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 强制开始待处理的任务

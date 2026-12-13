@@ -6,6 +6,7 @@ description: 启用或禁用自动化。 本页属于 Home Assistant 中文文�
 related_actions:
   - automation.turn_on
   - automation.turn_off
+search: false
 ---
 
 # 切换自动化

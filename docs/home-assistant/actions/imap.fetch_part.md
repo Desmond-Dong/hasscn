@@ -8,6 +8,7 @@ related_actions:
   - imap.fetch
   - imap.seen
   - imap.move
+search: false
 ---
 
 # 获取消息部分

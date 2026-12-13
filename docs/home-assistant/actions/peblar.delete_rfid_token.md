@@ -8,6 +8,7 @@ related:
   - title: Peblar
   - action: peblar.list_rfid_tokens
   - action: peblar.add_rfid_token
+search: false
 ---
 
 # 删除 RFID 令牌

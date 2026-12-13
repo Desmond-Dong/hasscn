@@ -12,6 +12,7 @@ since: 2024.3
 related_functions:
   - has_value
   - iif
+search: false
 ---
 
 # 检查值是否包含另一个值：contains

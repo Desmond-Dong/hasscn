@@ -16,6 +16,7 @@ related_functions:
   - now
   - as_datetime
   - as_timestamp
+search: false
 ---
 
 # 人类可读的时间间隔：time_since

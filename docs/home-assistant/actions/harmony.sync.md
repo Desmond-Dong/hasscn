@@ -5,6 +5,7 @@ domain: harmony
 description: 将 Harmony Hub 配置与 Harmony 云端同步。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - harmony.change_channel
+search: false
 ---
 
 # 同步

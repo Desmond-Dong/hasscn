@@ -5,6 +5,7 @@ domain: zwave_js
 description: 使用多播同时更改多个 Z-Wave 设备上的值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - zwave_js.set_value
+search: false
 ---
 
 # 通过多播在多个设备上设置值

@@ -2,6 +2,7 @@
 title: 在自动化中使用 Piper TTS
 toc: false
 description: This procedure shows you how to create a text-to-speech action. For this, we use our local text-to-speech engine, Piper, 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 在自动化中使用 Piper TTS

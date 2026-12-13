@@ -7,6 +7,7 @@ related_actions:
   - ihc.set_runtime_value_int
   - ihc.set_runtime_value_float
   - ihc.pulse
+search: false
 ---
 
 # 设置运行时布尔值

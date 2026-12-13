@@ -13,6 +13,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 在 Home Assistant 中设置 TCP 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **TCP** 集成 集成允许集成一些尚无特定 Home Assistant 集成的服务。如果该服务通过 TCP 套接字以简单的请求/回复机制进行通信，那么这个集成很可能可以与它集成。

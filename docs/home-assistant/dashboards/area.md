@@ -12,6 +12,7 @@ related:
   - title: Overview dashboard
   - docs: /docs/organizing/areas/
   - title: 关于区域
+search: false
 ---
 
 # 区域卡片

@@ -12,6 +12,7 @@ related:
   - url: https://support.nabucasa.com/hc/categories/24451727188125
   - title: Voice Preview Edition
 description: 'Assist 可以在 Android 手机和平板电脑上通过 [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/)  本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 # Android 上的 Assist

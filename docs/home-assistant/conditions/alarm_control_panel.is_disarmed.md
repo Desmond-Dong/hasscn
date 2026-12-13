@@ -6,6 +6,7 @@ description: 测试一个或多个警报是否已撤防。 本页属于 Home Ass
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_triggered
+search: false
 ---
 
 # Alarm is disarmed

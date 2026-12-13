@@ -16,6 +16,7 @@ ha_platforms:
   - diagnostics
   - light
 description: 如何在 Home Assistant 中设置 Yeelight Wi-Fi 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Yeelight** 集成 允许您通过 Home Assistant 控制您的 Yeelight Wi-Fi 灯泡。

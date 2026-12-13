@@ -5,6 +5,7 @@ domain: door
 description: 测试一个或多个门是否已关闭。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - door.is_open
+search: false
 ---
 
 # 门已关闭

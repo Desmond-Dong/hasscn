@@ -7,6 +7,7 @@ related_actions:
   - lawn_mower.pause
   - lawn_mower.dock
   - lawn_mower.start_mowing
+search: false
 ---
 
 # 停止割草机

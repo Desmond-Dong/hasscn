@@ -6,6 +6,7 @@ description: 移除媒体播放器播放列表中的所有项目。 本页属于
 related_actions:
   - media_player.media_stop
   - media_player.play_media
+search: false
 ---
 
 # 清空媒体播放器播放列表

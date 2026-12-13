@@ -18,6 +18,7 @@ ha_platforms:
   - sensor
   - switch
 description: 关于如何在 Home Assistant 中集成命令行工具的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Command line** 集成 集成提供通过执行特定命令来获取数据或控制设备的功能。

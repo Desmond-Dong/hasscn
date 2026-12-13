@@ -7,6 +7,7 @@ since: 2026.5
 related_actions:
   - html5.send_message
   - notify.send_message
+search: false
 ---
 
 # 关闭消息

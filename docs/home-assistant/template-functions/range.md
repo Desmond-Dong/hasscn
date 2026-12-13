@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - zip
   - random
+search: false
 ---
 
 # 生成数字序列：range

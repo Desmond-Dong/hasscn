@@ -3,6 +3,7 @@ title: 重置网关
 action: opentherm_gw.reset_gateway
 domain: opentherm_gw
 description: 重置 OpenTherm Gateway。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 重置网关

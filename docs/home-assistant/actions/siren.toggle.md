@@ -6,6 +6,7 @@ description: 切换警报器的开或关状态。 本页属于 Home Assistant �
 related_actions:
   - siren.turn_on
   - siren.turn_off
+search: false
 ---
 
 # 切换警报器

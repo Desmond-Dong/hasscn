@@ -10,6 +10,7 @@ related:
   - title: 重置您的密码
   - docs: /common-tasks/os/#home-assistant-via-the-command-line
   - title: 通过命令行使用 Home Assistant
+search: false
 ---
 
 # 常规故障排除

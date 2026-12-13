@@ -1,6 +1,7 @@
 ---
 title: Thomas Krenn 2017 年度奖项
 description: Thomas Krenn 2017 年度奖项 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Thomas Krenn 2017 年度奖项

@@ -1,6 +1,7 @@
 ---
 title: "连接方式"
 description: "Home Assistant 如何连接到您的设备，例如通过串口线或 Bluetooth，以及每种连接方式所需的条件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"
+search: false
 ---
 
 # 连接方式

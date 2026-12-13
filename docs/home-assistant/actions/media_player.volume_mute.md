@@ -7,6 +7,7 @@ related_actions:
   - media_player.volume_set
   - media_player.volume_up
   - media_player.volume_down
+search: false
 ---
 
 # 静音/取消静音媒体播放器

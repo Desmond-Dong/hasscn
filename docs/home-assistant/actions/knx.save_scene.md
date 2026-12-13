@@ -6,6 +6,7 @@ description: 告诉 KNX 执行器将其当前状态存储到 KNX 场景中。 �
 related_actions:
   - scene.turn_on
   - knx.send
+search: false
 ---
 
 # 保存场景

@@ -6,6 +6,7 @@ description: 授权 Keba 充电桩上的充电过程。 本页属于 Home Assist
 related_actions:
   - keba.deauthorize
   - keba.enable
+search: false
 ---
 
 # 授权

@@ -8,6 +8,7 @@ related:
   - title: 仪表盘卡片
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
   - title: 卡片可见性选项卡上的条件设置
+search: false
 ---
 
 # 条件卡片

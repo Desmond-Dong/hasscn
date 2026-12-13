@@ -10,6 +10,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 支持 my.home-assistant.io 重定向服务。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **My Home Assistant** 集成 集成为 [My Home Assistant](https://my.home-assistant.io) 重定向服务提供支持。该服务允许来自 Home Assistant 外部的链接（例如本文档中的链接）打开您自己的 Home Assistant 实例中的特定页面，而无需知道其主机名或 IP 地址。

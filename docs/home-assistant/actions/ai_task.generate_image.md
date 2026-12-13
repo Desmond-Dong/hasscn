@@ -7,6 +7,7 @@ description: 使用 AI 根据一组指令生成图像。 本页属于 Home Assis
 related_actions:
   - ai_task.generate_data
   - ai_task.clear_images
+search: false
 ---
 
 # 生成图像

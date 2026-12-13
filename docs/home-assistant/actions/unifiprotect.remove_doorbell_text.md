@@ -5,6 +5,7 @@ domain: unifiprotect
 description: 从 UniFi Protect 门铃中移除自定义消息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - unifiprotect.add_doorbell_text
+search: false
 ---
 
 # 移除门铃文本

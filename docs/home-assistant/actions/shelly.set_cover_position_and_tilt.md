@@ -4,6 +4,7 @@ action: shelly.set_cover_position_and_tilt
 domain: shelly
 description: 通过单条命令将 Shelly 卷帘移动到目标位置和倾斜角度。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 since: 2026.11
+search: false
 ---
 
 # 设置卷帘位置和倾斜角度

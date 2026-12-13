@@ -6,6 +6,7 @@ description: 当数值越过阈值时触发。 本页属于 Home Assistant 中�
 related_triggers:
   - state
   - time
+search: false
 ---
 
 # 数值状态越过阈值

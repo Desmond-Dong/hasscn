@@ -10,6 +10,7 @@ limited: true
 since: 0.7
 related_functions:
   - shuffle
+search: false
 ---
 
 # 选择随机值：random

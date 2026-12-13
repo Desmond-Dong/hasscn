@@ -10,6 +10,7 @@ related_conditions:
   - climate.is_drying
   - climate.is_hvac_mode
   - climate.is_target_humidity
+search: false
 ---
 
 # 恒温器目标温度

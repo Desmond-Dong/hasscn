@@ -11,6 +11,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 在新功能成为 Home Assistant 标准功能之前抢先体验。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant Labs

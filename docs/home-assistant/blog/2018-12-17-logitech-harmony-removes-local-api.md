@@ -1,6 +1,7 @@
 ---
 title: 【更新：已解决，API 已恢复，并承诺继续保留】Logitech Harmony 移除本地 API
 description: Logitech 在最新软件更新中禁用了 Harmony Hub 的本地 API。出于隐私和速度的考虑，智能家居设备在本地通信、数据不离开网络至关重要。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 【更新：已解决，API 已恢复，并承诺继续保留】Logitech Harmony 移除本地 API

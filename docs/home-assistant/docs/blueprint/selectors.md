@@ -1,6 +1,7 @@
 ---
 title: 选择器
 description: 关于可用选择器的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 选择器可用于指定蓝图（blueprint）输入接受哪些值。选择器还定义了该输入在用户界面中的显示方式。

@@ -6,6 +6,7 @@ description: 当一个或多个热水器关闭时触发。 本页属于 Home Ass
 related_triggers:
   - water_heater.turned_on
   - water_heater.operation_mode_changed
+search: false
 ---
 
 # 热水器已关闭

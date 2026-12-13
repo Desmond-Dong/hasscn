@@ -11,6 +11,7 @@ since: 0.117
 related_functions:
   - slugify
   - urlencode
+search: false
 ---
 
 # 将数字转换为序数词：ordinal

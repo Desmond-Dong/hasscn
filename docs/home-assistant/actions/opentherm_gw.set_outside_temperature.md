@@ -5,6 +5,7 @@ domain: opentherm_gw
 description: 向恒温器提供室外温度。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - opentherm_gw.set_setback_temperature
+search: false
 ---
 
 # 设置室外温度

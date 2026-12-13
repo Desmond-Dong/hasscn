@@ -7,6 +7,7 @@ related_actions:
   - amcrest.goto_preset
   - amcrest.start_tour
   - amcrest.stop_tour
+search: false
 ---
 
 # PTZ 控制

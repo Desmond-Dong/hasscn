@@ -6,6 +6,7 @@ description: 使用文本转语音在媒体播放器上播报消息。 本页属
 related_actions:
   - tts.say
   - tts.clear_cache
+search: false
 ---
 
 # 语音播报

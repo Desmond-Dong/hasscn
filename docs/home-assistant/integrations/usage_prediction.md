@@ -8,6 +8,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何为 Home Assistant 配置 usage prediction 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Usage Prediction**（使用预测）集成 是一个内部集成，用于预测用户最有可能与哪些实体（entity）进行交互。它被用于前端，以便向用户展示最相关的实体。

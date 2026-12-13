@@ -12,6 +12,7 @@ related:
   - title: Template 集成
   - docs: /integrations/mqtt/
   - title: MQTT 集成
+search: false
 ---
 
 # 在哪里使用模板

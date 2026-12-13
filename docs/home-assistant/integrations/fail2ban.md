@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将 fail2ban 传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Fail2Ban** 集成 集成允许将在 [fail2ban](https://www.fail2ban.org/wiki/index.php/Main_Page) 中被封禁的 IP 显示在 Home Assistant 前端中。

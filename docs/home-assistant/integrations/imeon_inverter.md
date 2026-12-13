@@ -17,6 +17,7 @@ ha_platforms:
   - select
   - sensor
 description: 关于在 Home Assistant 中使用 Imeon Inverter 集成连接 Imeon 逆变器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Imeon Inverter

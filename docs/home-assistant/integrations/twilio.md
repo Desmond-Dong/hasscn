@@ -8,6 +8,7 @@ ha_category:
 ha_iot_class: Cloud Push
 ha_config_flow: true
 description: 有关如何向 Home Assistant 添加 Twilio 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Twilio** 集成 集成（integration）支持通过 [Twilio](https://twilio.com) 发送短信通知以及发起电话呼叫。

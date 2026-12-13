@@ -5,6 +5,7 @@ domain: ai_task
 description: 使用 AI 评估关于所提供文本、结构化数据或附件的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - ai_task.generate_data
+search: false
 ---
 
 # 评估

@@ -6,6 +6,7 @@ description: 为 ScreenLogic 网关上所有支持颜色的灯光设置颜色模
 related_actions:
   - screenlogic.start_super_chlorination
   - screenlogic.stop_super_chlorination
+search: false
 ---
 
 # 设置颜色模式

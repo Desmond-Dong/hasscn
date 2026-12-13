@@ -1,6 +1,7 @@
 ---
 title: '0.32: Hacktoberfest、InfluxDB 传感器、错误报告和天气'
 description: Hacktoberfest 结束，新增 InfluxDB 传感器、CUPS 传感器和 ThingSpeak。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.32: Hacktoberfest、InfluxDB 传感器、错误报告和天气

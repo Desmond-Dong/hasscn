@@ -5,6 +5,7 @@ domain: squeezebox
 description: 调用自定义的 Squeezebox JSON-RPC API 查询，并将结果存储在播放器上。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - squeezebox.call_method
+search: false
 ---
 
 # 调用查询

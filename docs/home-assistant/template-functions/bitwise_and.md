@@ -12,6 +12,7 @@ since: 2023.1
 related_functions:
   - bitwise_or
   - bitwise_xor
+search: false
 ---
 
 # 按位与：bitwise_and

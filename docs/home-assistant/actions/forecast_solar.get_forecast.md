@@ -4,6 +4,7 @@ action: forecast_solar.get_forecast
 domain: forecast_solar
 response: required
 description: 返回来自 Forecast.Solar 的太阳能发电预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取预报

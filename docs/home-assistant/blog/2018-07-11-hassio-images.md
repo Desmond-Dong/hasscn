@@ -1,6 +1,7 @@
 ---
 title: 基于 HassOS 的全新 Hass.io 镜像
 description: 我们发布了 HassOS，一个专为运行 Hass.io 而打造的全新操作系统 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 基于 HassOS 的全新 Hass.io 镜像

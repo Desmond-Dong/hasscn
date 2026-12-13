@@ -7,6 +7,7 @@ description: 从 Z-Wave 门锁获取用户码。 本页属于 Home Assistant 中
 related_actions:
   - zwave_js.set_lock_usercode
   - zwave_js.clear_lock_usercode
+search: false
 ---
 
 # 获取门锁用户码

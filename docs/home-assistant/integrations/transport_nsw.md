@@ -9,6 +9,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 Transport NSW（澳大利亚）时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Transport NSW** 集成 集成可以显示从 Transport NSW 车站出发的下一班公交、火车、轻轨或渡轮的等待时间。

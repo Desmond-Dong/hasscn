@@ -6,6 +6,7 @@ description: 当一个或多个人员或设备跟踪器离开某个地理位置�
 related_triggers:
   - zone.entered
   - zone.occupancy_cleared
+search: false
 ---
 
 # 离开地理位置区域

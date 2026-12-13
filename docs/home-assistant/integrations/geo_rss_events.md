@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中设置 GeoRSS 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **GeoRSS** 集成 会从 GeoRSS 信息源中获取事件，并显示这些事件的信息，按与 Home Assistant 所在位置的距离进行过滤，并按类别分组。

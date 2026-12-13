@@ -14,6 +14,7 @@ related_functions:
   - difference
   - union
   - set
+search: false
 ---
 
 # 求对称差集：symmetric_difference

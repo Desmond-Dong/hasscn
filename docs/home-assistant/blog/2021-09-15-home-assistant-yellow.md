@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Yellow
 description: 加入我们的众筹活动，以最简单的方式运行 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Yellow

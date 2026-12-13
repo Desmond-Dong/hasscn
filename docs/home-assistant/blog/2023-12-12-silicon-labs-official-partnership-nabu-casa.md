@@ -1,6 +1,7 @@
 ---
 title: Silicon Labs 与 Nabu Casa 合作支持开源
 description: Silicon Labs 是 Z-Wave 背后的公司，也是 Z-Wave、Zigbee、Thread 等所用芯片的设计商，现已与 Nabu Casa 达成正式合作伙伴关系。我们的工作对 Z-Wave 生态系统的发展至关重要，我们很高兴看到 Silicon Labs 通过此次合作对此予以认可。作为合作伙伴，我们现在可以与 Silicon Labs 协作报告错误，并让我们的问题得到优先修复。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Silicon Labs 与 Nabu Casa 合作支持开源

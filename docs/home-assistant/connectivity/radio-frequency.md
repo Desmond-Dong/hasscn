@@ -7,6 +7,7 @@ related:
   - title: 射频集成
   - url: https://esphome.io/projects/?type=irrf
   - title: ESPHome 射频代理项目
+search: false
 ---
 
 # 射频

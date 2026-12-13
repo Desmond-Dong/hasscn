@@ -15,6 +15,7 @@ ha_quality_scale: silver
 ha_category:
   - Speakers & audio
 description: 通过红外发射器控制 NAD 接收机、功放、CD 播放机和卡座的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # NAD 红外

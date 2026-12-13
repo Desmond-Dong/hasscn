@@ -7,6 +7,7 @@ related_actions:
   - xiaomi_miio.vacuum_remote_control_start
   - xiaomi_miio.vacuum_remote_control_move_step
   - xiaomi_miio.vacuum_remote_control_stop
+search: false
 ---
 
 # 吸尘器遥控移动

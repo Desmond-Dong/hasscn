@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 在 Home Assistant 中集成蓝牙低功耗（Bluetooth low-energy）追踪的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此 集成 会在启动时以及以固定间隔发现新设备，并根据 interval_seconds 的值周期性地追踪蓝牙低功耗设备。无需将设备相互配对。

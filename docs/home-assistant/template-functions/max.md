@@ -15,6 +15,7 @@ related_functions:
   - median
   - clamp
   - expand
+search: false
 ---
 
 # 最大值：max

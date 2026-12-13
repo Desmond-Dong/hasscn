@@ -5,6 +5,7 @@ domain: calendar
 description: 在一个或多个日历事件结束时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - calendar.event_started
+search: false
 ---
 
 # 日历事件结束

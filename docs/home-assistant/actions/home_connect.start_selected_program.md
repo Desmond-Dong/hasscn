@@ -6,6 +6,7 @@ description: 启动 Home Connect 家电上已选择的程序。 本页属于 Hom
 related_actions:
   - home_connect.set_program_and_options
   - home_connect.change_setting
+search: false
 ---
 
 # 启动已选程序

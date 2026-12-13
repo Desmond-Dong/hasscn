@@ -9,6 +9,7 @@ related_actions:
   - mealie.get_mealplan
   - mealie.update_mealplan
   - mealie.delete_mealplan
+search: false
 ---
 
 # 设置随机膳食计划

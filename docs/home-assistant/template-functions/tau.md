@@ -14,6 +14,7 @@ related_functions:
   - sin
   - cos
   - tan
+search: false
 ---
 
 # Tau: tau

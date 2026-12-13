@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 关于如何将从 Jeelink 接收到的 LaCrosse 传感器数据集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **LaCrosse** 集成 集成使用由 [Jeelink](https://www.digitalsmarties.net/products/jeelink) USB 加密狗或此 [Arduino sketch](https://svn.fhem.de/trac/browser/trunk/fhem/contrib/arduino/36_LaCrosse-LaCrosseITPlusReader.zip) 提供的数据。

@@ -12,6 +12,7 @@ related:
   - title: 自动化和脚本中的动作
   - docs: /docs/organizing/
   - title: 对你的资产进行分组
+search: false
 ---
 
 # 自动化目标：实体、设备、区域、楼层和标签

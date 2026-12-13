@@ -7,6 +7,7 @@ related_triggers:
   - moisture.changed
   - moisture.detected
   - moisture.cleared
+search: false
 ---
 
 # 湿度含量越过阈值

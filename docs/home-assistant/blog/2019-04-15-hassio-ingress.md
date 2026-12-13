@@ -1,6 +1,7 @@
 ---
 title: Hass.io Ingress 功能介绍
 description: Ingress 让 Hass.io 加载项能够将其用户界面与 Home Assistant 无缝集成。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Hass.io Ingress 功能介绍

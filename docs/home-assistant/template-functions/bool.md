@@ -14,6 +14,7 @@ related_functions:
   - is_number
   - int
   - float
+search: false
 ---
 
 # 转换为布尔值：bool

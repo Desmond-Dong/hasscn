@@ -7,6 +7,7 @@ description: 从 easyEnergy 请求天然气价格。 本页属于 Home Assistant
 related_actions:
   - easyenergy.get_energy_usage_prices
   - easyenergy.get_energy_return_prices
+search: false
 ---
 
 # 获取天然气价格

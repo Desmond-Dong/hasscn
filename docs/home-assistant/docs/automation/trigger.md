@@ -8,6 +8,7 @@ related:
   - title: 自动化目标
   - docs: /docs/automation/durations/
   - title: 自动化和脚本中的时长
+search: false
 ---
 
 触发器是自动化的一部分，它在发生特定事件时启动自动化，例如太阳落山、门被打开或按钮被按下。您可以在自动化编辑器的**当（When）**部分添加触发器。

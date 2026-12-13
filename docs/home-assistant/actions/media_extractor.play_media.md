@@ -3,6 +3,7 @@ title: 播放媒体
 action: media_extractor.play_media
 domain: media_extractor
 description: 提取媒体 URL 并在媒体播放器上播放。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 播放媒体

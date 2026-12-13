@@ -9,6 +9,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 关于如何将 input select 集成接入 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Input select**（输入选择）集成 集成可让你创建一个下拉列表 辅助元素：一个存储从你定义的选项列表中所选值的实体（entity）。由于该值不与物理设备绑定，你可以将它作为自动化、脚本和仪表盘的可选设置使用。例如，你可以创建一个下拉列表辅助元素来选择今天谁做饭、选择恒温器模式，或选择一个家居场景。

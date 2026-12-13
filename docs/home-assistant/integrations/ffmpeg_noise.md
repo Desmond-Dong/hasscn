@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - binary_sensor
 description: 有关如何集成基于 FFmpeg 的噪声二进制传感器的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **FFmpeg Noise** 集成 集成允许您在 Home Assistant 中将任何视频或音频源与 [FFmpeg](https://www.ffmpeg.org/) 一起用于各种传感器。

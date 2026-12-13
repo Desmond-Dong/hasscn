@@ -5,6 +5,7 @@ domain: bsblan
 description: 将 Home Assistant 的时间同步到 BSB-LAN 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - bsblan.set_hot_water_schedule
+search: false
 ---
 
 # 同步时间

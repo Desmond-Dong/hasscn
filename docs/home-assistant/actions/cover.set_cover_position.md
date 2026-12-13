@@ -8,6 +8,7 @@ related_actions:
   - cover.close_cover
   - cover.stop_cover
   - cover.toggle
+search: false
 ---
 
 # 设置卷帘位置

@@ -6,6 +6,7 @@ description: 当一个或多个警报切换为离家布防模式时触发。 本
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.disarmed
+search: false
 ---
 
 # 警报离家布防

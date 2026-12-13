@@ -13,6 +13,7 @@ related_functions:
   - states
   - is_state
   - area_entities
+search: false
 ---
 
 # 将组展开为实体：expand

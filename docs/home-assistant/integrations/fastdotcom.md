@@ -14,6 +14,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 如何在 Home Assistant 中集成 Fast.com。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Fast.com

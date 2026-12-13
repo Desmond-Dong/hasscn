@@ -7,6 +7,7 @@ related_actions:
   - icloud.play_sound
   - icloud.display_message
   - icloud.update
+search: false
 ---
 
 # 丢失设备

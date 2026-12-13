@@ -3,6 +3,7 @@ title: 下拉菜单选项被选中
 condition: select.is_option_selected
 domain: select
 description: 测试一个或多个下拉菜单是否选中了特定选项。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 下拉菜单选项被选中

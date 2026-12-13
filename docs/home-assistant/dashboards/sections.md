@@ -16,6 +16,7 @@ related:
   - title: 向视图添加卡片
   - docs: /dashboards/views/#adding-a-view-to-a-dashboard
   - title: 添加新视图
+search: false
 ---
 
 分区视图（sections view）让您可以在网格上以分区的方式组织卡片。

@@ -6,6 +6,7 @@ description: 禁用一个自动化。 本页属于 Home Assistant 中文文档�
 related_actions:
   - automation.turn_on
   - automation.toggle
+search: false
 ---
 
 # 关闭自动化

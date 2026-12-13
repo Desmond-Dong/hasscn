@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - notify
 description: 关于如何将 Pushover 通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Pushover action](https://pushover.net/) 是 notify 集成的一个平台。这允许集成使用 Pushover 向用户发送消息。

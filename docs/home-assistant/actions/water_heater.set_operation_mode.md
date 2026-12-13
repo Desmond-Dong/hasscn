@@ -8,6 +8,7 @@ related_actions:
   - water_heater.set_away_mode
   - water_heater.turn_on
   - water_heater.turn_off
+search: false
 ---
 
 # 设置热水器运行模式

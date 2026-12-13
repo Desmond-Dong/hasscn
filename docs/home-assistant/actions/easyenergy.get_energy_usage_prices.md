@@ -7,6 +7,7 @@ description: 从 easyEnergy 请求用电价格。 本页属于 Home Assistant �
 related_actions:
   - easyenergy.get_gas_prices
   - easyenergy.get_energy_return_prices
+search: false
 ---
 
 # 获取用电价格

@@ -7,6 +7,7 @@ related_actions:
   - hassio.app_start
   - hassio.app_stop
   - hassio.app_restart
+search: false
 ---
 
 # 向应用的标准输入写入数据

@@ -15,6 +15,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 关于如何将历史统计集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **History stats**（历史统计）集成 利用 [`history`](/home-assistant/integrations/history/) 集成的数据，为其他集成或平台提供快速统计信息。

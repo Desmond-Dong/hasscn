@@ -6,6 +6,7 @@ description: 将交流充电设置和时段写入受支持的 SPH 逆变器。 �
 related_actions:
   - growatt_server.read_ac_charge_times
   - growatt_server.write_ac_discharge_times
+search: false
 ---
 
 # 写入交流充电时段

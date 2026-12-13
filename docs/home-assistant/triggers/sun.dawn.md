@@ -7,6 +7,7 @@ related_triggers:
   - sun.dusk
   - sun.sunrise
   - sun.elevation_crossed_threshold
+search: false
 ---
 
 # 黎明

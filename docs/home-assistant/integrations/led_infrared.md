@@ -16,6 +16,7 @@ ha_platforms:
   - event
   - light
 description: 通过红外发射器控制 LED 红外灯，并通过红外接收器接收遥控器命令的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # LED Infrared

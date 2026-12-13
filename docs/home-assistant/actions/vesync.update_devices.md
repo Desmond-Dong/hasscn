@@ -3,6 +3,7 @@ title: 更新设备
 action: vesync.update_devices
 domain: vesync
 description: 轮询 VeSync 服务器以查找并添加任何新设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新设备

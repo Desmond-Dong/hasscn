@@ -8,6 +8,7 @@ related_actions:
   - humidifier.turn_on
   - humidifier.turn_off
   - humidifier.toggle
+search: false
 ---
 
 # 设置加湿器模式

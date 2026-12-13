@@ -14,6 +14,7 @@ related:
   - title: 验证配置
   - url: https://contributors.home-assistant.io/writing/reference/yaml/
   - title: 面向 Home Assistant 开发者的 YAML 风格指南
+search: false
 ---
 
 # YAML 语法

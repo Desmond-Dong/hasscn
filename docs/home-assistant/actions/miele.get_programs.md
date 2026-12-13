@@ -7,6 +7,7 @@ description: 返回 Miele 设备可用的程序。 本页属于 Home Assistant �
 related_actions:
   - miele.set_program
   - miele.set_program_oven
+search: false
 ---
 
 # 获取程序

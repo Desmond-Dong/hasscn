@@ -6,6 +6,7 @@ description: 当一个或多个热水器的温度设定值越过阈值时触发�
 related_triggers:
   - water_heater.target_temperature_changed
   - water_heater.operation_mode_changed
+search: false
 ---
 
 # 热水器目标温度越过阈值

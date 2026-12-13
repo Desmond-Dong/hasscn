@@ -7,6 +7,7 @@ description: 创建完整备份。 本页属于 Home Assistant 中文文档，�
 related_actions:
   - hassio.backup_partial
   - hassio.restore_full
+search: false
 ---
 
 # 创建完整备份

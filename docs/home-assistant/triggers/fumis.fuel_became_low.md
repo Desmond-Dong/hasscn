@@ -5,6 +5,7 @@ domain: fumis
 description: 当一台或多台 Fumis 木质颗粒炉报告燃料即将耗尽时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - numeric_state
+search: false
 ---
 
 # 燃料不足

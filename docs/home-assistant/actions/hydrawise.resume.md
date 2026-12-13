@@ -6,6 +6,7 @@ description: 恢复某个灌溉区域的自动浇水计划。 本页属于 Home 
 related_actions:
   - hydrawise.suspend
   - hydrawise.start_watering
+search: false
 ---
 
 # 恢复自动浇水

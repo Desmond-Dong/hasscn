@@ -6,6 +6,7 @@ description: 将报警控制面板布防为度假模式。如果你的报警面�
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_away
+search: false
 ---
 
 # 布防报警器度假模式

@@ -12,6 +12,7 @@ since: 2025.4
 related_functions:
   - clamp
   - remap
+search: false
 ---
 
 # 循环折返数值：wrap

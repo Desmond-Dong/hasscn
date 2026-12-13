@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 关于如何在挪威设置公共交通出发监控的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Entur** 集成 集成提供挪威境内任何公交车站、汽车轮渡码头、火车站、机场和人员轮渡码头即将出发的实时信息。

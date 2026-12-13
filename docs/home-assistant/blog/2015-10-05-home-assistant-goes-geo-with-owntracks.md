@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 通过 OwnTracks 实现地理定位
 description: Home Assistant 0.7.4 已发布，支持 OwnTracks 和地理围栏。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 通过 OwnTracks 实现地理定位

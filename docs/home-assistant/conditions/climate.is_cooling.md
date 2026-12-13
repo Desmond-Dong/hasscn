@@ -8,6 +8,7 @@ related_conditions:
   - climate.is_heating
   - climate.is_drying
   - climate.is_hvac_mode
+search: false
 ---
 
 # 恒温器正在制冷

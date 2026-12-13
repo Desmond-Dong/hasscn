@@ -12,6 +12,7 @@ related_functions:
   - regex_replace
   - trim
   - striptags
+search: false
 ---
 
 # 替换字符串中的内容：replace

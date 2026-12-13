@@ -5,6 +5,7 @@ domain: bring
 description: 向共享 Bring! 列表的成员发送推送通知。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - bring.send_reaction
+search: false
 ---
 
 # 发送通知

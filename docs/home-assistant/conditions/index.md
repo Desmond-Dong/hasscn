@@ -1,6 +1,7 @@
 ---
 title: "可用条件列表"
 description: "Home Assistant 中所有可用条件的参考，按集成分组。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"
+search: false
 ---
 
 # 可用条件列表

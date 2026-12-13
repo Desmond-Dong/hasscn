@@ -7,6 +7,7 @@ related_actions:
   - environment_canada.get_alerts
   - environment_canada.get_forecasts
   - environment_canada.get_precipitation_forecast
+search: false
 ---
 
 # 设置雷达类型

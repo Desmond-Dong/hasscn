@@ -5,6 +5,7 @@ domain: huawei_lte
 description: 恢复一个已暂停的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - huawei_lte.suspend_integration
+search: false
 ---
 
 # 恢复集成

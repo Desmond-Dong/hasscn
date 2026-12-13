@@ -1,6 +1,7 @@
 ---
 title: 我们的 Google Assistant 技能已上线！
 description: Home Assistant Link 的 Google Assistant 集成现已向所有人开放。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 我们的 Google Assistant 技能已上线！

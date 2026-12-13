@@ -14,6 +14,7 @@ related_functions:
   - device_name
   - device_attr
   - is_device_attr
+search: false
 ---
 
 # 获取设备 ID：device_id

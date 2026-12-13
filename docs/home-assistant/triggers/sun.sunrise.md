@@ -7,6 +7,7 @@ related_triggers:
   - sun.sunset
   - sun.dawn
   - sun.elevation_crossed_threshold
+search: false
 ---
 
 # 日出

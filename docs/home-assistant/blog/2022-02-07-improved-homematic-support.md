@@ -1,6 +1,7 @@
 ---
 title: 新增支持 HomeMatic/homematicIP 的加载项——需要采取行动
 description: 为了今后更好地支持 HomeMatic，我们将弃用当前的 HomeMatic CCU 加载项，改用功能更丰富的 RaspberryMatic CCU 加载项。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 新增支持 HomeMatic/homematicIP 的加载项——需要采取行动

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - switch
 description: 关于如何使用 Pulseaudio 回环模块构建灵活的全屋音频系统的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此开关的目标是基于 [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/) 实现一个非常灵活的全屋音频系统。

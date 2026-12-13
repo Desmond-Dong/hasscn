@@ -6,6 +6,7 @@ description: 将交流放电设置和时段写入支持的 SPH 逆变器。 本�
 related_actions:
   - growatt_server.read_ac_discharge_times
   - growatt_server.write_ac_charge_times
+search: false
 ---
 
 # 写入交流放电时段

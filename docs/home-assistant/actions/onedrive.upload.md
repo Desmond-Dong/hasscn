@@ -6,6 +6,7 @@ response: optional
 description: 将一个或多个文件上传到 OneDrive。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - onedrive.delete
+search: false
 ---
 
 # 上传文件

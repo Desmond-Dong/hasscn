@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - media_player
 description: 将 Denon 网络接收机集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Denon 网络接收机** 集成 允许您从 Home Assistant 控制 Denon 网络接收机。您的设备也可能受 [Denon AVR] 平台支持。

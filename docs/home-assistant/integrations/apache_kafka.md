@@ -9,6 +9,7 @@ ha_quality_scale: legacy
 ha_codeowners:
   - @bachya
 description: 将数据和事件发送到 Apache Kafka。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Apache Kafka** 集成 会将所有状态变化发送到

@@ -17,6 +17,7 @@ related:
   - title: 关于蓝图
   - docs: /docs/automation/using_blueprints/
   - title: 使用自动化蓝图
+search: false
 ---
 
 # 创建自动化蓝图

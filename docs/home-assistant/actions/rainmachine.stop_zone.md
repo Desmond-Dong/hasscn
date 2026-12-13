@@ -6,6 +6,7 @@ description: 停止一个 RainMachine 区域。 本页属于 Home Assistant 中�
 related_actions:
   - rainmachine.start_zone
   - rainmachine.stop_all
+search: false
 ---
 
 # 停止区域

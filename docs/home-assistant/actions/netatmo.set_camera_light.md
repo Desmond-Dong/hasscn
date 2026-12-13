@@ -6,6 +6,7 @@ description: 设置 Netatmo 室外摄像头的灯光模式。 本页属于 Home 
 related_actions:
   - netatmo.set_persons_home
   - netatmo.set_person_away
+search: false
 ---
 
 # 设置摄像头灯光模式

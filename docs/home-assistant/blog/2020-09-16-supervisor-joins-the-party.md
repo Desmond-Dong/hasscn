@@ -1,6 +1,7 @@
 ---
 title: Supervisor 加入派对
 description: 为庆祝 Home Assistant 7 周年，我们准备了一些 Supervisor 更新展示给大家。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Supervisor 加入派对

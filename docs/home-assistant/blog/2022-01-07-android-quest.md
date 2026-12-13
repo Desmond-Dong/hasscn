@@ -1,6 +1,7 @@
 ---
 title: Oculus Quest 遇见智能家居！
 description: 根据你使用 Quest 的方式，实现家居自动化！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Oculus Quest 遇见智能家居！

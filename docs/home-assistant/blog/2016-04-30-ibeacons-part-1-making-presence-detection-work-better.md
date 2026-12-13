@@ -1,6 +1,7 @@
 ---
 title: iBeacons：让存在检测更好地工作（第 I 部分）
 description: 一份分步指南，介绍如何通过集成 iBeacons 大幅改进你的存在检测。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iBeacons：让存在检测更好地工作（第 I 部分）

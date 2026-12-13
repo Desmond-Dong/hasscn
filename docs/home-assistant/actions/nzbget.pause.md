@@ -6,6 +6,7 @@ description: 暂停 NZBGet 下载队列。 本页属于 Home Assistant 中文文
 related_actions:
   - nzbget.resume
   - nzbget.set_speed
+search: false
 ---
 
 # 暂停

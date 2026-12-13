@@ -7,6 +7,7 @@ related_actions:
   - media_player.volume_up
   - media_player.volume_down
   - media_player.volume_mute
+search: false
 ---
 
 # 设置媒体播放器音量

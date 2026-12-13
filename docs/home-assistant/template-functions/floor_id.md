@@ -15,6 +15,7 @@ related_functions:
   - floor_entities
   - floors
   - area_id
+search: false
 ---
 
 # 获取楼层 ID：floor_id

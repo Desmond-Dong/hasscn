@@ -15,6 +15,7 @@ related_functions:
   - int
   - has_value
   - typeof
+search: false
 ---
 
 # 测试值是否为数字：is_number

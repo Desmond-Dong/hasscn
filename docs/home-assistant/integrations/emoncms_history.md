@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_codeowners:
   - @alexandrecuer
 description: 将 Emoncms 历史记录集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Emoncms History** 集成 集成可以将 Home Assistant 收集的详细信息传输（写入）到 [Emoncms.org](https://emoncms.org/) 或您本地运行的 Emoncms 实例。它会将数据发送到 Emoncms 上的特定输入节点，并以实体 ID 作为键。之后，您可以使用收集的数据在 Emoncms 中创建订阅源（feed）和仪表盘。

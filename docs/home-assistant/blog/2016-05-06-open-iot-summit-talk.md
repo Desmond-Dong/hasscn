@@ -1,6 +1,7 @@
 ---
 title: 演讲：使用 Home Assistant 实现家庭自动化（OpenIoT Summit）
 description: Paulus 于四月初在 OpenIoT Summit 上发表的演讲视频，内容是关于如何使用 Home Assistant 实现家庭自动化。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 演讲：使用 Home Assistant 实现家庭自动化（OpenIoT Summit）

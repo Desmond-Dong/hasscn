@@ -4,6 +4,7 @@ description: 有关如何解决 Home Assistant 中“无可用 URL”消息的�
 related:
   - url: https://support.nabucasa.com/hc/categories/24734619902749
   - title: Home Assistant Link 用户文档
+search: false
 ---
 
 # 无可用 URL

@@ -14,6 +14,7 @@ related_functions:
   - acos
   - atan
   - atan2
+search: false
 ---
 
 # 反正弦（逆正弦）：asin

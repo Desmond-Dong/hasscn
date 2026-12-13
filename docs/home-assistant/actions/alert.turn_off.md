@@ -6,6 +6,7 @@ description: 确认一个警报，使其停止发送通知。 本页属于 Home 
 related_actions:
   - alert.turn_on
   - alert.toggle
+search: false
 ---
 
 # 关闭

@@ -13,6 +13,7 @@ related_functions:
   - odd
   - int
   - float
+search: false
 ---
 
 # 测试是否能被整除：divisibleby

@@ -1,6 +1,7 @@
 ---
 title: 语音之年——第三章：随时恭候
 description: 在您的所有 Android 设备上尽享 Assist 的全部强大功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 语音之年——第三章：随时恭候

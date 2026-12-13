@@ -6,6 +6,7 @@ description: 发送按键，以执行绑定的命令。 本页属于 Home Assist
 related_actions:
   - lcn.lock_keys
   - lcn.pck
+search: false
 ---
 
 # 发送按键

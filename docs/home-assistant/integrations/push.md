@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - camera
 description: 在 Home Assistant 中使用 Push 摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Push** 集成 集成允许您将通过 HTTP POST 发送到 Home Assistant 的图像集成为摄像头。因此，外部应用程序/守护进程/脚本能够通过 Home Assistant“流式传输”图像。

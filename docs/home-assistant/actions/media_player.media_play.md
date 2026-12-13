@@ -8,6 +8,7 @@ related_actions:
   - media_player.media_stop
   - media_player.media_play_pause
   - media_player.play_media
+search: false
 ---
 
 # 播放媒体

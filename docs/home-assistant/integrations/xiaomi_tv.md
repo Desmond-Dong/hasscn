@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - media_player
 description: 将小米电视集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Xiaomi TV** 集成 集成允许您控制 [小米电视](https://www.mi.com/global/mitv3s/65flat/)。

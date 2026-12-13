@@ -6,6 +6,7 @@ description: 测试月亮当前是否处于特定月相。 本页属于 Home Ass
 related_conditions:
   - moon.is_waxing
   - moon.is_waning
+search: false
 ---
 
 # 月相

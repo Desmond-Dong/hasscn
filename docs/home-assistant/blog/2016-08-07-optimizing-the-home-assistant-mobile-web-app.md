@@ -1,6 +1,7 @@
 ---
 title: 优化 Home Assistant 移动端 Web 应用
 description: 为改进我们的移动端 Web 应用所做的一系列优化的完整清单。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 _这篇博客文章将详细介绍最近对 Home Assistant 前端所做的性能优化。如果你对这个应用还不熟悉，可以看看[在线演示][demo]和[源代码][hap]。_

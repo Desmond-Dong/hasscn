@@ -7,6 +7,7 @@ related_actions:
   - bang_olufsen.beolink_join
   - bang_olufsen.beolink_allstandby
   - bang_olufsen.beolink_unexpand
+search: false
 ---
 
 # Beolink 离开

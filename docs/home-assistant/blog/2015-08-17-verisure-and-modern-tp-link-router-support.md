@@ -1,6 +1,7 @@
 ---
 title: 现已支持 Verisure 设备和现代 TP-Link 路由器
 description: 新增对 Verisure 开关、传感器和湿度计以及现代 TP-Link 路由器的支持 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 这是一个修复了自上次发布以来出现的一些问题的次要缺陷修复版本。请尽快在 Home Assistant 目录中运行 `git pull` 进行升级。

@@ -12,6 +12,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 有关如何为 Home Assistant 启用历史记录支持的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **历史记录（History）**集成显示实体的状态随时间的变化，让您可以浏览家中发生的事情。它依赖 [Recorder](/home-assistant/integrations/recorder/) 集成来存储数据，并使用相同的数据库。如果某个实体被排除在 Recorder 之外，则该实体没有可用的历史记录。

@@ -6,6 +6,7 @@ description: 当一个或多个计时器的剩余时间到达指定值时触发�
 related_triggers:
   - timer.finished
   - timer.started
+search: false
 ---
 
 # 计时器剩余时间到达

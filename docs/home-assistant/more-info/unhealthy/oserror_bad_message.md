@@ -1,6 +1,7 @@
 ---
 title: 操作系统错误：Bad message
 description: 有关当操作系统错误将安装标记为不健康（unhealthy）时该如何处理的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 操作系统错误：Bad message

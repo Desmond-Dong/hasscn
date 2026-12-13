@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - geo_location
 description: 将美国地质调查局地震灾害计划（U.S. Geological Survey Earthquake Hazards Program）数据源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **美国地质调查局地震灾害计划（U.S. Geological Survey Earthquake Hazards，USGS）**集成可让您集成由[美国地质调查局](https://earthquake.usgs.gov/)提供的 GeoJSON 数据源，其中包含地震等地震事件的信息。它会从数据源中获取事件，并根据与 Home Assistant 所在位置的距离进行筛选，显示这些事件的信息。

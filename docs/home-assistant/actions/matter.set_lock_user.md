@@ -7,6 +7,7 @@ related_actions:
   - matter.clear_lock_user
   - matter.get_lock_users
   - matter.set_lock_credential
+search: false
 ---
 
 # 设置门锁用户

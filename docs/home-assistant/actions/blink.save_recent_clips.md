@@ -7,6 +7,7 @@ related_actions:
   - blink.save_video
   - blink.record
   - blink.trigger_camera
+search: false
 ---
 
 # 保存最近的片段

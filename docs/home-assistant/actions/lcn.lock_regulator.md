@@ -7,6 +7,7 @@ related_actions:
   - lcn.var_abs
   - lcn.var_rel
   - lcn.var_reset
+search: false
 ---
 
 # 锁定调节器

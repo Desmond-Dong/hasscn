@@ -8,6 +8,7 @@ related:
   - title: 自动化条件
   - docs: /building-blocks/delay/
   - title: 延迟
+search: false
 ---
 
 # 自动化和脚本中的时长

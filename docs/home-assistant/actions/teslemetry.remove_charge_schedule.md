@@ -6,6 +6,7 @@ description: 从车辆中移除充电计划。 本页属于 Home Assistant 中�
 related_actions:
   - teslemetry.add_charge_schedule
   - teslemetry.remove_precondition_schedule
+search: false
 ---
 
 # 移除充电计划

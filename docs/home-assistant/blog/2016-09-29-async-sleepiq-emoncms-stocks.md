@@ -1,6 +1,7 @@
 ---
 title: '0.29: 🎈 异步、SleepIQ、OpenALPR、EmonCMS、股票和植物'
 description: 迁移至异步架构，支持 SleepIQ、OpenALPR 和 EmonCMS，以及其他好东西。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.29: 🎈 异步、SleepIQ、OpenALPR、EmonCMS、股票和植物

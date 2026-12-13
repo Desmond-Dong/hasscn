@@ -42,6 +42,7 @@ ha_codeowners:
   - @chemelli74
   - @bdraco
 description: 使用 Z-Wave 集成连接并控制您的 Shelly Z-Wave 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Shelly Z-Wave

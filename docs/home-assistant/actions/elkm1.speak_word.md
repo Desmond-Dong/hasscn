@@ -6,6 +6,7 @@ description: 在 Elk-M1 面板上播报预定义的单词。 本页属于 Home A
 related_actions:
   - elkm1.speak_phrase
   - elkm1.alarm_display_message
+search: false
 ---
 
 # 播报单词

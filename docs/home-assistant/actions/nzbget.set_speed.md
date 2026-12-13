@@ -6,6 +6,7 @@ description: 设置 NZBGet 下载队列的速度限制。 本页属于 Home Assi
 related_actions:
   - nzbget.pause
   - nzbget.resume
+search: false
 ---
 
 # 设置速度

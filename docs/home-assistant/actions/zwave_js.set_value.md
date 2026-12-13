@@ -6,6 +6,7 @@ description: 更改 Z-Wave 设备上 Z-Wave 识别的任意值。 本页属于 H
 related_actions:
   - zwave_js.multicast_set_value
   - zwave_js.invoke_cc_api
+search: false
 ---
 
 # 设置值

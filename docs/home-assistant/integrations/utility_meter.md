@@ -16,6 +16,7 @@ ha_platforms:
   - select
   - sensor
 description: 将公用事业表（Utility Meter）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **公用事业表（Utility Meter）**集成提供跟踪各类公用事业（如电、燃气、水、供暖）消耗的功能。

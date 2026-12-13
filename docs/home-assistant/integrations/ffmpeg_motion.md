@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - binary_sensor
 description: 关于如何集成基于 FFmpeg 的动态二进制传感器的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **FFmpeg Motion** 集成 允许您在 Home Assistant 中使用任何带有 [FFmpeg](https://www.ffmpeg.org/) 的视频源作为动态传感器。

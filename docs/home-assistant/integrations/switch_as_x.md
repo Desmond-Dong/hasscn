@@ -18,6 +18,7 @@ ha_platforms:
   - siren
   - valve
 description: 关于如何将任意 Home Assistant 开关转换为其他设备类型的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Change device type of a switch

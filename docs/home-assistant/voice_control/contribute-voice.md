@@ -8,6 +8,7 @@ related:
   - url: https://www.nabucasa.com/config/
   - title: Home Assistant Link
 description: Home Assistant Voice 依赖不同的技术、模型和数据源来处理各种语言的唤醒词和命令。我们和其他社区的项目都依靠志愿者贡献他们的时间、声音或语言知识来不断改进。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 为语音计划做贡献

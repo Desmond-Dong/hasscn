@@ -24,6 +24,7 @@ ha_platforms:
   - update
   - vacuum
 description: 介绍如何将 Whisker 系列支持 Wi-Fi 的自动清洁猫砂盆和宠物喂食器接入 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Whisker

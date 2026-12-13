@@ -1,6 +1,7 @@
 ---
 title: 【更新：仅限新用户】Nest 将关闭其 API
 description: Nest 宣布将于 8 月关闭其 API，不再允许您访问自己的数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 【更新：仅限新用户】Nest 将关闭其 API

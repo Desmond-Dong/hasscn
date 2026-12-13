@@ -7,6 +7,7 @@ related_triggers:
   - event.received
   - homeassistant
   - state
+search: false
 ---
 
 # 收到手动事件

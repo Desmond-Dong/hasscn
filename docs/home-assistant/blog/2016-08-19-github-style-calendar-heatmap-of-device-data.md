@@ -1,6 +1,7 @@
 ---
 title: Github 风格的设备数据日历热力图
 description: 从你的设备数据生成 Github 风格的日历热力图。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Github 风格的设备数据日历热力图

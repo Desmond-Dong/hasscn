@@ -13,6 +13,7 @@ related_functions:
   - sort
   - select
   - groupby
+search: false
 ---
 
 # 移除重复值：unique

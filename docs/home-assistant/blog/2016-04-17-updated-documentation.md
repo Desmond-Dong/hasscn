@@ -1,6 +1,7 @@
 ---
 title: 文档更新
 description: 我们重新组织了文档，让大家更容易上手 Home Assistant 并进行开发。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 文档更新

@@ -7,6 +7,7 @@ related_actions:
   - knx.send
   - knx.read
   - knx.exposure_register
+search: false
 ---
 
 # 注册 knx_event

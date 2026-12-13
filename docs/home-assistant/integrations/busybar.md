@@ -17,6 +17,7 @@ ha_category:
   - Sensors
 ha_quality_scale: bronze
 description: 在 Home Assistant 中监控 BUSY Bar 的电池和 Wi-Fi 连接状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # BUSY Bar

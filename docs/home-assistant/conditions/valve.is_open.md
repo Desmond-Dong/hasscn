@@ -5,6 +5,7 @@ domain: valve
 description: 测试一个或多个阀门是否处于打开状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - valve.is_closed
+search: false
 ---
 
 # 阀门已打开

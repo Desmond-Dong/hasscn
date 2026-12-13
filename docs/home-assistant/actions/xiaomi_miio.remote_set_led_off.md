@@ -6,6 +6,7 @@ description: 关闭小米红外遥控器的蓝色 LED。 本页属于 Home Assis
 related_actions:
   - xiaomi_miio.remote_set_led_on
   - xiaomi_miio.remote_learn_command
+search: false
 ---
 
 # 遥控器关闭 LED

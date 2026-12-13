@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 是免费的吗？
 description: 是的。Home Assistant 免费且开源。使用它无需订阅，也没有任何功能被付费墙锁定。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 是免费的吗？

@@ -4,6 +4,7 @@ action: media_extractor.extract_media_url
 domain: media_extractor
 response: required
 description: 提取媒体 URL 并在动作响应中返回它。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取媒体 URL

@@ -14,6 +14,7 @@ related:
   - title: 编辑您的家庭位置
   - docs: /getting-started/presence-detection/
   - title: 在家检测入门教程
+search: false
 ---
 
 # 地图卡片

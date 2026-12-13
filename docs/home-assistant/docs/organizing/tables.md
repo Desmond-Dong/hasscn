@@ -14,6 +14,7 @@ related:
   - title: 对资产进行分组
   - docs: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
   - title: 禁用或启用实体
+search: false
 ---
 
 # 使用表格

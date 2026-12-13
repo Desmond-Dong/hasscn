@@ -12,6 +12,7 @@ related:
   - title: "`typeof` 函数"
   - docs: /docs/templating/debugging/
   - title: 调试模板
+search: false
 ---
 
 # 类型与类型转换

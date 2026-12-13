@@ -6,6 +6,7 @@ description: 停止 Transmission 中的种子。 本页属于 Home Assistant 中
 related_actions:
   - transmission.start_torrent
   - transmission.get_torrents
+search: false
 ---
 
 # 停止种子

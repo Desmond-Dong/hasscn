@@ -8,6 +8,7 @@ related:
   - docs: /voice_control/custom_sentences/
   - title: Assist - 自定义句子
 description: Assist 会使用您的实体、区域和楼层的名称，以及您配置的任何别名。 如果您设置了 Google Home 或 Amazon Alexa，它们会使用实体的第一个别名作为其名称。 Google Home 还会将其他别名作为备选名称。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 别名 - 实体、区域和楼层

@@ -8,6 +8,7 @@ related:
   - title: 面板视图
   - docs: /dashboards/sidebar/
   - title: 侧边栏视图
+search: false
 ---
 
 # 瀑布流视图

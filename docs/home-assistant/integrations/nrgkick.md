@@ -21,6 +21,7 @@ ha_platforms:
   - sensor
   - switch
 description: 通过本地 REST JSON API 集成 NRGkick Gen2 便携式电动车充电器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # NRGkick

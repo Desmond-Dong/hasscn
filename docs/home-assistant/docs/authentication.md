@@ -10,6 +10,7 @@ related:
   - title: 认证提供者
   - docs: /docs/locked_out/
   - title: 我被锁在外面了！
+search: false
 ---
 
 # Authentication

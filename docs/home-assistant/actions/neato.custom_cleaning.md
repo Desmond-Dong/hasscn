@@ -3,6 +3,7 @@ title: 自定义清扫
 action: neato.custom_cleaning
 domain: neato
 description: 在 Neato Botvac 上启动一次自定义清扫。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 自定义清扫

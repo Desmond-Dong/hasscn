@@ -5,6 +5,7 @@ domain: ifttt
 description: 向 IFTTT 发送一个事件，以启动你的 IFTTT applet。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - ifttt.push_alarm_state
+search: false
 ---
 
 # 触发器

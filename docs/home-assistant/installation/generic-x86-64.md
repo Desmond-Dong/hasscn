@@ -2,6 +2,7 @@
 title: 通用 x86-64
 description: 在 Intel NUC 等通用 x86-64 系统上安装 Home Assistant 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 installation_type: generic-x86-64
+search: false
 ---
 
 # 通用 x86-64

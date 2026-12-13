@@ -8,6 +8,7 @@ since: 2026.12
 related_actions:
   - shelly.get_kvs_value
   - shelly.set_kvs_value
+search: false
 ---
 
 # 发送命令

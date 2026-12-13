@@ -1,6 +1,7 @@
 ---
 title: InfluxDB 与 Grafana
 description: 一份分步指南，介绍如何开始将 Home Assistant 中的数据记录到 InfluxDB，并使用 Grafana 进行可视化。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # InfluxDB 与 Grafana

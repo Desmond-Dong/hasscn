@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: opower
 ha_supporting_integration: Opower
 description: 通过 Opower 集成获取 Delmarva Power 的能源使用情况 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Delmarva Power

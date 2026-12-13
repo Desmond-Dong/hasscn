@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 关于如何在 Home Assistant 中集成 MQTT 设备触发器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # MQTT 设备触发器

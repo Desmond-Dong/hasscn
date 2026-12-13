@@ -7,6 +7,7 @@ related_actions:
   - tado.set_climate_timer
   - tado.set_water_heater_timer
   - tado.set_climate_temperature_offset
+search: false
 ---
 
 # 添加抄表读数

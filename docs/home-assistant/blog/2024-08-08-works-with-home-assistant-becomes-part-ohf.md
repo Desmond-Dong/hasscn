@@ -1,6 +1,7 @@
 ---
 title: Works with Home Assistant 计划成为 Open Home Foundation 的一部分
 description: 该计划的多项变更旨在为智能家居打造更完善的硬件生态系统。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Works with Home Assistant 计划成为 Open Home Foundation 的一部分

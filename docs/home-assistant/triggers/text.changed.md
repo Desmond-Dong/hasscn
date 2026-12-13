@@ -3,6 +3,7 @@ title: 文本已更改
 trigger: text.changed
 domain: text
 description: 当一个或多个文本实体的值发生变化时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 文本已更改

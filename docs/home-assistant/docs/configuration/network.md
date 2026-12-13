@@ -8,6 +8,7 @@ related:
   - title: HTTP integration
   - docs: /docs/configuration/remote/
   - title: Remote access to Home Assistant
+search: false
 ---
 
 # 网络

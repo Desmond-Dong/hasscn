@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - climate
 description: 关于如何使用 System Access Module 集成 Bryant Evolution HVAC 系统的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Bryant Evolution

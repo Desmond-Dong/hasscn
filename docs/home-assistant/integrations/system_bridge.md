@@ -23,6 +23,7 @@ ha_platforms:
   - switch
   - update
 description: 如何将 System Bridge 集成集成到 Home Assistant 中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # System Bridge

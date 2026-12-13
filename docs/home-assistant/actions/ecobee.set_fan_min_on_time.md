@@ -6,6 +6,7 @@ description: 设置风扇每小时运行的最短时间。 本页属于 Home Ass
 related_actions:
   - ecobee.set_dst_mode
   - ecobee.set_occupancy_modes
+search: false
 ---
 
 # 设置风扇最短运行时间

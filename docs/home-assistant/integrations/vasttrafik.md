@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成瑞典出行时刻表数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Västtrafik** 集成 集成为您提供来自瑞典[Västtrafik](https://vasttrafik.se/)公共交通服务的哥德堡（Göteborg）大区出行详情。

@@ -1,6 +1,7 @@
 ---
 title: 演示：Genie，由斯坦福开发的隐私保护虚拟助手
 description: 来自 State of the Open Home 的演示。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 演示：Genie，由斯坦福开发的隐私保护虚拟助手

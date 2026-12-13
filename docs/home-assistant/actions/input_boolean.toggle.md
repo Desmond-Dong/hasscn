@@ -6,6 +6,7 @@ description: 在开和关之间切换输入布尔值。 本页属于 Home Assist
 related_actions:
   - input_boolean.turn_on
   - input_boolean.turn_off
+search: false
 ---
 
 # 切换输入布尔值

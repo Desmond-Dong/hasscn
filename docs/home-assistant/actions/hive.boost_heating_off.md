@@ -6,6 +6,7 @@ description: 关闭 Hive 供暖区域或散热器阀上的增强模式。 本页
 related_actions:
   - hive.boost_heating_on
   - hive.boost_hot_water
+search: false
 ---
 
 # 关闭供暖增强

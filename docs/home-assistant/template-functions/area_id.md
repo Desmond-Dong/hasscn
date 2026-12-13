@@ -14,6 +14,7 @@ related_functions:
   - area_entities
   - area_devices
   - areas
+search: false
 ---
 
 # 获取区域 ID：area_id

@@ -8,6 +8,7 @@ related:
   - title: 媒体目录配置
   - docs: /integrations/media_source/
   - title: 媒体源
+search: false
 ---
 
 # 设置本地媒体源

@@ -4,6 +4,7 @@ action: habitica.abort_quest
 domain: habitica
 response: optional
 description: 终止你的 Habitica 队伍正在进行的任务，并重置所有进度。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 中止进行中的任务

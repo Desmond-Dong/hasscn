@@ -1,6 +1,7 @@
 ---
 title: 'Year of the Voice - Chapter 1: Assist'
 description: Assist 是 Home Assistant 的新功能，可处理您的所有对话。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Year of the Voice - Chapter 1: Assist

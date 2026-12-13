@@ -6,6 +6,7 @@ description: 测试一个或多个水汽传感器是否未检测到水汽。 本
 related_conditions:
   - moisture.is_detected
   - moisture.is_value
+search: false
 ---
 
 # 未检测到水汽

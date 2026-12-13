@@ -12,6 +12,7 @@ ha_platforms:
   - sensor
   - switch
 description: 如何将 REST 二元传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **RESTful 二元传感器**集成 集成会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。

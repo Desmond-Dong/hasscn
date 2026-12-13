@@ -10,6 +10,7 @@ ha_category:
 ha_iot_class: Local Push
 ha_quality_scale: legacy
 description: 将 Home Assistant 历史记录存储到 Graphite 中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Graphite** 集成 会记录所有事件和状态变化，并将数据传送到 [graphite](http://graphiteapp.org/) 实例。

@@ -7,6 +7,7 @@ related_actions:
   - media_player.media_play
   - media_player.media_play_pause
   - media_player.media_stop
+search: false
 ---
 
 # 暂停媒体

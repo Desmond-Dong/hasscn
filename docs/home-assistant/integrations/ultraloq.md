@@ -8,6 +8,7 @@ works_with:
   - zwave
 ha_integration_type: virtual
 description: 通过 Z-Wave 集成连接并控制您的 Ultraloq Z-Wave 系列设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Ultraloq

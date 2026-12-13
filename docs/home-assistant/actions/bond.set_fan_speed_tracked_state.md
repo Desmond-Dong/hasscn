@@ -7,6 +7,7 @@ related_actions:
   - bond.set_switch_power_tracked_state
   - bond.set_light_power_tracked_state
   - bond.set_light_brightness_tracked_state
+search: false
 ---
 
 # 设置风扇跟踪状态的速度

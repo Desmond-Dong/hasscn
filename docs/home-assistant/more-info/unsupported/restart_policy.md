@@ -1,6 +1,7 @@
 ---
 title: 重启策略
 description: 有关为什么更改容器的 docker 重启策略会导致系统被标记为不受支持的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 重启策略

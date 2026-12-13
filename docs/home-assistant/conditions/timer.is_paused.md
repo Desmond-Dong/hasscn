@@ -6,6 +6,7 @@ description: 测试一个或多个计时器是否处于暂停状态。 本页属
 related_conditions:
   - timer.is_active
   - timer.is_idle
+search: false
 ---
 
 # 计时器已暂停

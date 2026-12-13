@@ -9,6 +9,7 @@ related_actions:
   - adguard.remove_url
   - adguard.refresh
   - adguard.pause_protection
+search: false
 ---
 
 # 启用 URL

@@ -1,6 +1,7 @@
 ---
 title: 精益求精：Home Assistant Connect ZBT-2
 description: 我们发布最新硬件，帮助将 Zigbee、Thread 或 Matter 设备连接到 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 精益求精：Home Assistant Connect ZBT-2

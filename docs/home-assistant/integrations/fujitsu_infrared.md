@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - climate
 description: 通过红外发射器控制 Fujitsu General 空调，并使用红外接收器接收来自 Fujitsu General 遥控器的命令的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Fujitsu Infrared

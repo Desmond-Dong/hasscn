@@ -5,6 +5,7 @@ domain: keba
 description: 配置 Keba 充电桩的失效保护模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - keba.set_current
+search: false
 ---
 
 # 设置失效保护

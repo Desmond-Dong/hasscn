@@ -14,6 +14,7 @@ ha_codeowners:
   - @home-assistant/core
   - @frenck
 description: 有关如何在 Home Assistant 中设置自动警报的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **警报** 集成 旨在当出现问题时通知您。

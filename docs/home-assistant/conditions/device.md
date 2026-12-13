@@ -6,6 +6,7 @@ description: 检查设备所提供的某个条件，例如某个灯是否亮着�
 related_conditions:
   - state
   - numeric_state
+search: false
 ---
 
 # 设备

@@ -5,6 +5,7 @@ domain: remote
 description: 在一个或多个遥控器关闭后触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - remote.turned_on
+search: false
 ---
 
 # 遥控器已关闭

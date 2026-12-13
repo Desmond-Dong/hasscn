@@ -6,6 +6,7 @@ description: 停止分析基于 FFmpeg 的传感器的数据流。 本页属于 
 related_actions:
   - ffmpeg.start
   - ffmpeg.restart
+search: false
 ---
 
 # 停止

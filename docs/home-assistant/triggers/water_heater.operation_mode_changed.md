@@ -6,6 +6,7 @@ description: 当一个或多个热水器的运行模式改变为特定模式时�
 related_triggers:
   - water_heater.turned_on
   - water_heater.turned_off
+search: false
 ---
 
 # 热水器运行模式改变

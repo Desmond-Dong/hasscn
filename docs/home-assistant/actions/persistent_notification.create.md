@@ -6,6 +6,7 @@ description: 在 Home Assistant 前端创建一条持久通知。 本页属于 H
 related_actions:
   - persistent_notification.dismiss
   - persistent_notification.dismiss_all
+search: false
 ---
 
 # 创建持久通知

@@ -7,6 +7,7 @@ related_actions:
   - counter.increment
   - counter.decrement
   - counter.set_value
+search: false
 ---
 
 # 重置计数器

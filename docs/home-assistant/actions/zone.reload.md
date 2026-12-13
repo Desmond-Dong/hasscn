@@ -3,6 +3,7 @@ title: 重新加载地理位置区域
 action: zone.reload
 domain: zone
 description: 从 YAML 配置中重新加载地理位置区域。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 重新加载地理位置区域

@@ -3,6 +3,7 @@ title: 设置客户端名称
 action: tplink_omada.set_client_name
 domain: tplink_omada
 description: 在 Omada 控制器上设置网络客户端的名称。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置客户端名称

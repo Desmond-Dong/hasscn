@@ -1,6 +1,7 @@
 ---
 title: Heatit 加入 Works with Home Assistant
 description: 探索其 Z-Wave 供暖与安全解决方案，让您的家保持温暖，并实现本地控制。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Heatit 加入 Works with Home Assistant

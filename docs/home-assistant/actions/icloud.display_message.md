@@ -7,6 +7,7 @@ related_actions:
   - icloud.play_sound
   - icloud.lost_device
   - icloud.update
+search: false
 ---
 
 # 显示消息

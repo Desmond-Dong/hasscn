@@ -1,6 +1,7 @@
 ---
 title: 隆重推出 Home Assistant 创作者网络！
 description: 我们希望投入社区建设，支持大家付出的努力。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 隆重推出 Home Assistant 创作者网络！

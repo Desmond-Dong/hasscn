@@ -5,6 +5,7 @@ domain: teslemetry
 description: 提前结束电池电力调度，并让 Powerwall 恢复正常运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - teslemetry.dispatch_battery_power
+search: false
 ---
 
 # 恢复电池运行

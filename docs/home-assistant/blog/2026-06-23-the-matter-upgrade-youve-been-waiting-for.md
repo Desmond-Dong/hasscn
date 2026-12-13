@@ -1,6 +1,7 @@
 ---
 title: 你期待已久的 Matter 升级
 description: Home Assistant 的 Matter 支持变得比以往更快、更稳定、更强大 🎉。了解有哪些变化，以及为什么这对你的智能家居意义重大。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 你期待已久的 Matter 升级

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - switch
 description: 有关如何在 Home Assistant 中集成 ANEL PwrCtrl 开关的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Anel NET-PwrCtrl** 集成 集成允许您控制运行 6.x 及更早固件的 [ANEL PwrCtrl](https://en.anel.eu/index.htm?src=/produkte/produkte.htm) 设备。不支持运行 7.x 固件的 [ANEL PwrCtrl](https://en.anel.eu/index.htm?src=/produkte/produkte.htm) 设备。

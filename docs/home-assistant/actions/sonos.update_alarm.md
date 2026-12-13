@@ -3,6 +3,7 @@ title: 更新闹钟
 action: sonos.update_alarm
 domain: sonos
 description: 更新现有 Sonos 闹钟的时间、音量及其他设置。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 更新闹钟

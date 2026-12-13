@@ -7,6 +7,7 @@ related_actions:
   - modbus.write_register
   - modbus.stop
   - modbus.reload
+search: false
 ---
 
 # 写入线圈

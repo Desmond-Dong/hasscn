@@ -16,6 +16,7 @@ ha_platforms:
   - climate
   - water_heater
 description: 将 Honeywell Evohome/TCC 系统与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Evohome** 集成 将 Home Assistant 与所有_非美国_的 [Honeywell Total Connect Comfort (TCC)](https://international.mytotalconnectcomfort.com/Account/Login) 采暖/生活热水（CH/DHW）系统连接起来，例如：

@@ -6,6 +6,7 @@ description: 清除 Z-Wave 锁上某个代码槽位中的用户代码。 本页�
 related_actions:
   - zwave_js.set_lock_usercode
   - zwave_js.get_lock_usercode
+search: false
 ---
 
 # 清除锁用户代码

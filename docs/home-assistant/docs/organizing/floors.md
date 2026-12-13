@@ -11,6 +11,7 @@ related:
   - title: 在模板中使用楼层
   - docs: /voice_control/aliases/
   - title: 为语音助手使用楼层别名
+search: false
 ---
 
 # 楼层

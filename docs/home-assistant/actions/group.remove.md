@@ -6,6 +6,7 @@ description: 移除一个旧式分组。 本页属于 Home Assistant 中文文�
 related_actions:
   - group.set
   - group.reload
+search: false
 ---
 
 # 移除分组

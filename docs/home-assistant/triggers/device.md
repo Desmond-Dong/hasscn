@@ -7,6 +7,7 @@ related_triggers:
   - state
   - numeric_state
   - event
+search: false
 ---
 
 # 设备

@@ -6,6 +6,7 @@ description: 在网关上设置中央供暖控制设定点覆盖。 本页属于
 related_actions:
   - opentherm_gw.set_central_heating_ovrd
   - opentherm_gw.set_max_modulation
+search: false
 ---
 
 # 设置控制设定点

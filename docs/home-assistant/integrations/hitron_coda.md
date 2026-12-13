@@ -9,6 +9,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 将 Hitron CODA 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Rogers Hitron CODA** 集成 通过检查连接到 [Rogers Hitron CODA](https://www.rogers.com/customer/support/article/wi-fi-password-hitron-coda4582-cgn3amr-cgnm3552-cgn3acr-cgn3)

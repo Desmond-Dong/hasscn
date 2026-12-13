@@ -6,6 +6,7 @@ description: 停止 UPB 灯光上正在运行的渐变或过渡。 本页属于 
 related_actions:
   - upb.light_fade_start
   - upb.light_blink
+search: false
 ---
 
 # 停止灯光渐变

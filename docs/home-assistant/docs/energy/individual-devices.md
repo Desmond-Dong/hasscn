@@ -1,6 +1,7 @@
 ---
 title: 集成单个设备的能耗
 description: 了解如何在 Home Assistant 家庭能源管理中添加单个设备能耗的信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 集成单个设备的能耗

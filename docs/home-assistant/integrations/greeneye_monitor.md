@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成 GreenEye Monitor 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 适用于 Home Assistant 的 [GreenEye Monitor (GEM)](https://www.brultech.com/greeneye/) 集成 允许您为 GEM 的各个数据通道创建传感器。每个电流互感器（CT）通道、脉冲计数器和温度传感器都会在 Home Assistant 中显示为一个传感器，并可用于自动化（automation）中。

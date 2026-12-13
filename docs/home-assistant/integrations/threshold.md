@@ -11,6 +11,7 @@ ha_config_flow: true
 ha_platforms:
   - binary_sensor
 description: 将阈值二进制传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Threshold** 集成会观察另一个传感器的状态。如果数值低于或高于给定的阈值，阈值传感器的状态就会改变。如果同时给出了上限和下限，它还支持一个范围。

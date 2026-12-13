@@ -5,6 +5,7 @@ domain: neopool
 description: 将当前的 Home Assistant 时间写入控制器的实时时钟。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - neopool.get_device_time
+search: false
 ---
 
 # 设置设备时间

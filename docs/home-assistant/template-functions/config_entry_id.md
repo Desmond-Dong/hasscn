@@ -13,6 +13,7 @@ related_functions:
   - config_entry_attr
   - integration_entities
   - entity_name
+search: false
 ---
 
 # 获取配置条目 ID：config_entry_id

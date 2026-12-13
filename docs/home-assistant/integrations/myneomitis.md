@@ -14,6 +14,7 @@ ha_platforms:
   - climate
   - select
 description: 通过云 API 将 MyNeomitis 设备（散热器、毛巾架、继电器、地暖）连接到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # MyNeomitis

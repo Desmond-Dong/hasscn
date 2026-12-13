@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_golden_hour
   - sun.is_evening_twilight
   - sun.is_morning_twilight
+search: false
 ---
 
 # 处于蓝调时刻

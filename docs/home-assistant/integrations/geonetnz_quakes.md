@@ -14,6 +14,7 @@ ha_platforms:
   - geo_location
   - sensor
 description: 如何将 GeoNet New Zealand Quakes 数据源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **GeoNet NZ Quakes** 集成 集成让您可以使用新西兰 [GeoNet](https://www.geonet.org.nz/) 提供的 GeoJSON 数据源，其中包含过去 7 天内新西兰区域发生的地震信息。它会从数据源中获取事件，并根据与 Home Assistant 位置的距离进行筛选，显示这些事件的信息。

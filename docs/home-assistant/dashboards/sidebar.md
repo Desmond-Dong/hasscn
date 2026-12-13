@@ -12,6 +12,7 @@ related:
   - title: Sections view (default)
   - docs: /dashboards/views/
   - title: About views
+search: false
 ---
 
 # 侧边栏视图

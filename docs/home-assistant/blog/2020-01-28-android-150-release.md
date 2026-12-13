@@ -1,6 +1,7 @@
 ---
 title: 适用于 Android 的 Home Assistant 伴侣应用 1.5.0
 description: 今天我们为 Android 伴侣应用发布了一次重大更新，新增小组件、全屏显示以及 Android TV 支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 适用于 Android 的 Home Assistant 伴侣应用 1.5.0

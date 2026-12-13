@@ -9,6 +9,7 @@ ha_config_flow: true
 ha_codeowners:
   - @RaHehl
 description: 使用 UniFi Discovery 协议发现网络中的 UniFi 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **UniFi Discovery** 集成 集成使用 UniFi Discovery 协议扫描本地网络中的 UniFi 设备。发现的设备会被自动转发到相应的集成（integration），例如 [UniFi Access](/home-assistant/integrations/unifi_access/)、[UniFi Network](/home-assistant/integrations/unifi/) 和 [UniFi Protect](/home-assistant/integrations/unifiprotect/)，以便进行设置。被发现的集成会显示在配置面板中集成页面的“已发现”部分。

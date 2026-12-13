@@ -7,6 +7,7 @@ related_triggers:
   - sun.elevation_crossed_threshold
   - sun.solar_noon
   - sun.solar_midnight
+search: false
 ---
 
 # 太阳高度角变化

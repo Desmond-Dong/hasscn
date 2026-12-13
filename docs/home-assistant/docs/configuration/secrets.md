@@ -8,6 +8,7 @@ related:
   - title: 拆分配置
   - docs: /docs/configuration/securing/
   - title: 保护您的实例
+search: false
 ---
 
 `configuration.yaml` 文件是一个纯文本文件，因此任何有权访问该文件的人都可以读取它。该文件包含密码和 API 令牌，如果您想分享您的配置，这些内容需要被遮蔽。

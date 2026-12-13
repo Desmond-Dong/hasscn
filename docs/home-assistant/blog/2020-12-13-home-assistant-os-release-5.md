@@ -1,6 +1,7 @@
 ---
 title: Home Assistant OS Release 5
 description: 改进名称解析、支持外部数据磁盘、更高可靠性，并新增支持 3 个新设备！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant OS Release 5

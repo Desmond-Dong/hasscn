@@ -6,6 +6,7 @@ description: 在 Kiosker 设备上显示或隐藏黑屏覆盖层，可选带消�
 since: 2026.5
 related_actions:
   - kiosker.navigate_url
+search: false
 ---
 
 # 设置黑屏

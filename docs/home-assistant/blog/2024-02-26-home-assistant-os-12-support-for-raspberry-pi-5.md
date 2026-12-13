@@ -1,6 +1,7 @@
 ---
 title: Home Assistant OS 12 发布：支持 Raspberry Pi 5 及更多，并更新 Supervisor
 description: HAOS 12 新增对 Raspberry Pi 5 和 ODROID-M1S 开发板的支持，Linux 内核更新至 6.6。此外，备份速度更快，加载项现在可以标记何时不应自动更新。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant OS 12 发布：支持 Raspberry Pi 5 及更多，并更新 Supervisor

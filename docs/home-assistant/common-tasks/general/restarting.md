@@ -6,6 +6,7 @@ related:
   - title: 以安全模式重启 Home Assistant
   - docs: /common-tasks/os/#configuration-check
   - title: 配置检查
+search: false
 ---
 
 # 重新加载、重启、重新启动和关闭

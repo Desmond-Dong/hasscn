@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 有关如何在 Home Assistant 中集成 Worx Landroid WG796E.1 或 WG797E 作为传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Worx Landroid** 集成 集成可让您获取 Worx Landroid WG796E.1 或 WG797E 的当前状态、电池电量和错误状态。

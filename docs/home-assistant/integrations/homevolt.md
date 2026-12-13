@@ -18,6 +18,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Homevolt 电池本地连接，以便在 Home Assistant 中公开传感器和控制项。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Homevolt

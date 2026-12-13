@@ -13,6 +13,7 @@ related_functions:
   - today_at
   - as_timestamp
   - time_since
+search: false
 ---
 
 # 当前本地日期和时间：now

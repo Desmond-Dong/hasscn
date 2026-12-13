@@ -6,6 +6,7 @@ description: 在 ecobee 温控器上启用或禁用自动夏令时。 本页属�
 related_actions:
   - ecobee.set_mic_mode
   - ecobee.set_occupancy_modes
+search: false
 ---
 
 # 设置夏令时模式

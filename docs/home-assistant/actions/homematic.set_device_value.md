@@ -9,6 +9,7 @@ related_actions:
   - homematic.set_variable_value
   - homematic.reconnect
   - homematic.set_install_mode
+search: false
 ---
 
 # 设置设备值

@@ -21,6 +21,7 @@ ha_platforms:
   - switch
   - valve
 description: 通过 ADS 接口将 Home Assistant 连接到 TwinCAT 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **ADS**（自动化设备规范）集成 描述了一种与设备无关、与现场总线无关的接口，用于在运行 [TwinCAT](https://www.beckhoff.com/en-en/products/automation/twincat/) 的 [Beckhoff](https://www.beckhoff.com/) 自动化设备与其他实现该接口的设备之间进行通信。

@@ -1,6 +1,7 @@
 ---
 title: 教程：创建你的第一个自动化
 description: 使用可视化编辑器构建你的第一个 Home Assistant 自动化，无需编写代码。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 教程：创建你的第一个自动化

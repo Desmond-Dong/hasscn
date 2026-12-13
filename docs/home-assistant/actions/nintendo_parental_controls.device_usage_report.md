@@ -4,6 +4,7 @@ action: nintendo_parental_controls.device_usage_report
 domain: nintendo_parental_controls
 response: required
 description: 获取设备今日的应用使用详情。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取设备使用报告

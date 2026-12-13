@@ -6,6 +6,7 @@ description: 当一个或多个灯的亮度发生变化时触发。 本页属于
 related_triggers:
   - light.brightness_crossed_threshold
   - light.turned_on
+search: false
 ---
 
 # 灯光亮度变化

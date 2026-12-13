@@ -7,6 +7,7 @@ related_actions:
   - profiler.start_log_objects
   - profiler.stop_log_objects
   - profiler.start_log_object_sources
+search: false
 ---
 
 # 转储日志对象

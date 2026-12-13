@@ -13,6 +13,7 @@ ha_platforms:
   - climate
   - sensor
 description: 控制使用 FGLair 应用的富士通热泵或空调 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # FGLair

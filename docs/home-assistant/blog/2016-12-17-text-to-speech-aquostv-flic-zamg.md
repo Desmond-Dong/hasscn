@@ -1,6 +1,7 @@
 ---
 title: 0.35：文本转语音、VLC、Flic、netdata
 description: Home Assistant 学会了说话，VLC 和 AquosTV 媒体播放器、Netdata、ZMAG、Flic 以及 Broadlink 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.35：文本转语音、VLC、Flic、netdata

@@ -12,6 +12,7 @@ related:
   - title: "`float` 过滤器"
   - docs: /integrations/notify/
   - title: 通知（Notify）动作
+search: false
 ---
 
 # 教程：设备需要更换电池时收到通知

@@ -15,6 +15,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: 如何将 ENGIE Belgium 的能源价格和容量费率峰值集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # ENGIE 比利时

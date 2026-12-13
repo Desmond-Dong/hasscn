@@ -7,6 +7,7 @@ related_actions:
   - sofar.set_passive_mode_power
   - sofar.set_feed_in_limit
   - sofar.set_active_power_limit
+search: false
 ---
 
 # 设置电池截止值

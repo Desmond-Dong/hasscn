@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - to_json
   - typeof
+search: false
 ---
 
 # 美化输出值：pprint

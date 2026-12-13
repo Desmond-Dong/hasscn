@@ -5,6 +5,7 @@ domain: snooz
 description: 在设定的时长内逐渐改变 Snooz 设备的音量。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - snooz.transition_off
+search: false
 ---
 
 # 渐开

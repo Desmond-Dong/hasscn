@@ -4,6 +4,7 @@ action: swiss_public_transport.fetch_connections
 domain: swiss_public_transport
 response: required
 description: 从瑞士公共交通获取即将到来的连接列表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取连接

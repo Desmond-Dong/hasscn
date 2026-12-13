@@ -7,6 +7,7 @@ related_actions:
   - modbus.stop
   - modbus.write_register
   - modbus.write_coil
+search: false
 ---
 
 # 重新加载

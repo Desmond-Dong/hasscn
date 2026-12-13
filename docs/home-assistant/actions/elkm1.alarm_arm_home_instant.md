@@ -6,6 +6,7 @@ description: 以即时在家模式布防 Elk-M1 防区。 本页属于 Home Assi
 related_actions:
   - elkm1.alarm_arm_night_instant
   - elkm1.alarm_arm_vacation
+search: false
 ---
 
 # 即时布防在家模式警报

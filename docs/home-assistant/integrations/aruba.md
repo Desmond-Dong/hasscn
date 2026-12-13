@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 将 Aruba 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 本 集成 通过查看连接到 [Aruba Instant](https://www.arubanetworks.com/products/networking/aruba-instant/) 设备的设备来检测是否有人在家。

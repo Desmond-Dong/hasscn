@@ -21,6 +21,7 @@ ha_platforms:
   - switch
   - update
 description: 将 Squeezebox 播放器和 Lyrion Music Server（LMS）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Squeezebox** 集成 允许您控制来自 [Lyrion Music Server](https://lyrion.org/)（LMS）生态系统的音乐播放器。Lyrion Music Server 之前名为 [Logitech Media Server](https://en.wikipedia.org/wiki/Squeezebox_%28network_music_player%29)。

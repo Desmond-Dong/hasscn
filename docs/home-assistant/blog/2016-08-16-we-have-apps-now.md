@@ -1,6 +1,7 @@
 ---
 title: 我们现在有 Apps 了
 description: 一个新的子系统，允许使用 Python 编写自动化 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 我们现在有 Apps 了

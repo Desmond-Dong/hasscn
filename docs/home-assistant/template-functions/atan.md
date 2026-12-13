@@ -14,6 +14,7 @@ related_functions:
   - asin
   - acos
   - atan2
+search: false
 ---
 
 # 反正切（逆正切）：atan

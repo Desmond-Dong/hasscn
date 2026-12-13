@@ -7,6 +7,7 @@ related_actions:
   - lcn.output_abs
   - lcn.relays
   - lcn.send_keys
+search: false
 ---
 
 # PCK

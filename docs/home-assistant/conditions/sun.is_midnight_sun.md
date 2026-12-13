@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_polar_night
   - sun.is_up
   - sun.is_night
+search: false
 ---
 
 # 现在是极昼

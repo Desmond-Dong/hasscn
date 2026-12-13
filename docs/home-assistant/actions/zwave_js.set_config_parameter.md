@@ -5,6 +5,7 @@ domain: zwave_js
 description: 更改 Z-Wave 设备上的配置参数。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - zwave_js.bulk_set_partial_config_parameters
+search: false
 ---
 
 # 设置设备配置参数

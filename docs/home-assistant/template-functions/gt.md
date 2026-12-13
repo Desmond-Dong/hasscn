@@ -17,6 +17,7 @@ related_functions:
   - le
   - eq
   - ne
+search: false
 ---
 
 # 大于测试：gt

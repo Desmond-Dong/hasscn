@@ -7,6 +7,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 此集成为具有占用（occupancy）设备类别的二进制传感器提供自动化触发器和条件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Occupancy

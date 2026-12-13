@@ -8,6 +8,7 @@ related_actions:
   - recorder.purge
   - recorder.purge_entities
   - recorder.get_statistics
+search: false
 ---
 
 # 启用 Recorder

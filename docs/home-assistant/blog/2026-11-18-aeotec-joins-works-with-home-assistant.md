@@ -1,6 +1,7 @@
 ---
 title: Aeotec 加入 Works with Home Assistant
 description: 漏水、烟雾、霉菌风险和敞开的门：Aeotec 的 9 款新认证设备加入该计划，实现本地看护，Z-Wave Long Range 覆盖距离可达 1 km 😮 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Aeotec 加入 Works with Home Assistant

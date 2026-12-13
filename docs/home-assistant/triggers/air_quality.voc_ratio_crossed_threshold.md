@@ -5,6 +5,7 @@ domain: air_quality
 description: 当一个或多个挥发性有机化合物比率越过阈值时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - air_quality.voc_ratio_changed
+search: false
 ---
 
 # 挥发性有机化合物比率越过阈值

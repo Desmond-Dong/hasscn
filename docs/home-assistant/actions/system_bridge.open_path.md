@@ -6,6 +6,7 @@ response: optional
 description: 使用默认应用程序打开 System Bridge 服务器上的文件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - system_bridge.open_url
+search: false
 ---
 
 # 打开路径

@@ -2,6 +2,7 @@
 title: 加入社区
 description: Home Assistant 最棒的部分之一就是使用它的人。一个由爱好者、建造者和帮助者组成的全球社区——大家都在分享自己的所学所得。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 toc: false
+search: false
 ---
 
 # 加入社区

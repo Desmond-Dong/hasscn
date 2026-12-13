@@ -6,6 +6,7 @@ description: 控制风扇的摆动。 本页属于 Home Assistant 中文文档�
 related_actions:
   - fan.turn_on
   - fan.turn_off
+search: false
 ---
 
 # 风扇摆动

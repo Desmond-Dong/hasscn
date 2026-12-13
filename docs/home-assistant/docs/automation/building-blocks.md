@@ -15,6 +15,7 @@ related:
   - title: YAML 中的自动化
   - docs: /docs/automation/trigger-data/
   - title: 模板中的触发器数据
+search: false
 ---
 
 # 自动化和脚本中的构建模块

@@ -5,6 +5,7 @@ domain: vicare
 description: 设置生活热水循环泵的计划。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - vicare.get_circulation_schedule
+search: false
 ---
 
 # 设置生活热水循环计划

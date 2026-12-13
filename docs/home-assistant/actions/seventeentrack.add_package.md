@@ -6,6 +6,7 @@ description: 通过跟踪号将包裹添加到 17Track。 本页属于 Home Assi
 related_actions:
   - seventeentrack.get_packages
   - seventeentrack.archive_package
+search: false
 ---
 
 # 添加包裹

@@ -1,6 +1,7 @@
 ---
 title: 实体（entity）集成平台选项
 description: 通过 configuration.yaml 为任何集成配置共享的实体选项，例如轮询间隔。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 :::important

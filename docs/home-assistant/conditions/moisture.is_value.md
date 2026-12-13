@@ -6,6 +6,7 @@ description: 测试湿度值是高于阈值、低于阈值，还是在某个数�
 related_conditions:
   - moisture.is_detected
   - moisture.is_not_detected
+search: false
 ---
 
 # 湿度水平

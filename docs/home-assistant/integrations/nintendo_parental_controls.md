@@ -17,6 +17,7 @@ ha_platforms:
   - switch
   - time
 description: Nintendo Switch Parental Controls 集成允许您通过 Nintendo Switch Parental Controls 服务监控和控制孩子的屏幕使用时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Nintendo Switch parental controls

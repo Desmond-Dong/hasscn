@@ -12,6 +12,7 @@ related_functions:
   - capitalize
   - lower
   - upper
+search: false
 ---
 
 # 转换为标题格式：title

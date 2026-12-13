@@ -8,6 +8,7 @@ related_actions:
   - sofar.set_passive_mode_timeout
   - sofar.set_passive_mode_power
   - sofar.set_battery_cutoffs
+search: false
 ---
 
 # 设置有功功率限制

@@ -1,6 +1,7 @@
 ---
 title: 应用与集成
 description: 集成将 Home Assistant 连接到您的设备和服务。自定义集成是由社区创建的集成。应用是与 Home Assistant 一起运行的独立应用程序，例如文件编辑器。了解它们之间的区别。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 应用与集成

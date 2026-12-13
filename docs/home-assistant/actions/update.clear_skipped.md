@@ -6,6 +6,7 @@ description: 从更新中移除跳过版本的标记。 本页属于 Home Assist
 related_actions:
   - update.install
   - update.skip
+search: false
 ---
 
 # 清除跳过的更新

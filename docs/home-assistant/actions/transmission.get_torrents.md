@@ -8,6 +8,7 @@ related_actions:
   - transmission.add_torrent
   - transmission.start_torrent
   - transmission.stop_torrent
+search: false
 ---
 
 # 获取种子

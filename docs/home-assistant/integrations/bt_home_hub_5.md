@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 将 BT Home Hub 5 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成通过查看连接到基于 [BT Home Hub 5](https://en.wikipedia.org/wiki/BT_Home_Hub) 路由器的设备来提供设备在场检测（presence detection）。

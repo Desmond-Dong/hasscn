@@ -6,6 +6,7 @@ description: 获取设备上某位玩家当天的应用程序使用详情。 本
 related_actions:
   - nintendo_parental_controls.device_usage_report
   - nintendo_parental_controls.player_usage_report
+search: false
 ---
 
 # 获取玩家使用报告

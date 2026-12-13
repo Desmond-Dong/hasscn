@@ -1,6 +1,7 @@
 ---
 title: 使用 Home Assistant，我的智能家居数据是私密的吗？
 description: 是的。Home Assistant 运行在你自己的硬件上，将数据存储在本地，并尽可能通过本地网络与你的设备通信。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 使用 Home Assistant，我的智能家居数据是私密的吗？

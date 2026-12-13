@@ -6,6 +6,7 @@ description: 向前或向后跳转指定的秒数。 本页属于 Home Assistant
 related_actions:
   - channels.seek_forward
   - channels.seek_backward
+search: false
 ---
 
 # 按秒跳转

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将 KWB Easyfire 传感器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **KWB Easyfire** 集成 集成将带有 Comfort3 控制器（https://www.kwb.net/produkte/）的 KWB Easyfire 木质颗粒中央供暖设备的传感器集成到 Home Assistant 中。

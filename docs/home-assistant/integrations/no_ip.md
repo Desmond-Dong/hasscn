@@ -10,6 +10,7 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_quality_scale: legacy
 description: 让你的计算机在 NO-IP.com 动态 DNS 中保持注册。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 通过 **No-IP.com** 集成，你可以将当前的 IP 地址与你的 [NO-IP.com](https://www.noip.com) 主机名或域名保持同步。

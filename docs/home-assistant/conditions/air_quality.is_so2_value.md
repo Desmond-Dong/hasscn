@@ -6,6 +6,7 @@ description: 测试一个或多个实体的二氧化硫水平。 本页属于 Ho
 related_conditions:
   - air_quality.is_no2_value
   - air_quality.is_ozone_value
+search: false
 ---
 
 # 二氧化硫数值

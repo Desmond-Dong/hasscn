@@ -8,6 +8,7 @@ related_actions:
   - zwave_js.set_credential
   - zwave_js.delete_user
   - zwave_js.get_users
+search: false
 ---
 
 # 设置用户

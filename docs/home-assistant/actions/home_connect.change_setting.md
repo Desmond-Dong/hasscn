@@ -6,6 +6,7 @@ description: 更改 Home Connect 电器上的某项设置。 本页属于 Home A
 related_actions:
   - home_connect.set_program_and_options
   - home_connect.start_selected_program
+search: false
 ---
 
 # 更改设置

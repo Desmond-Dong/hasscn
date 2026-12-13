@@ -1,6 +1,7 @@
 ---
 title: 0.10：Amazon Echo、iCloud、Dweet.io、Twitch 以及模板支持！
 description: Home Assistant 0.10 已发布，新增了大量组件以及全新的模板支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.10：Amazon Echo、iCloud、Dweet.io、Twitch 以及模板支持！

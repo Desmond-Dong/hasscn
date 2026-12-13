@@ -6,6 +6,7 @@ description: 从 YAML 配置中重新加载数字输入辅助元素。 本页属
 related_actions:
   - input_number.set_value
   - input_number.increment
+search: false
 ---
 
 # 重新加载数字输入

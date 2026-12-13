@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - switch
 description: 将 ELV PCA 301 开关集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **ELV PCA** 集成 允许您控制 [ELV PCA 301 智能开关](https://www.elv.de/funkschaltsteckdose-fuer-energiekostenmonitor-pca-301.html) 的状态。您需要一个 868 MHz 接口，例如刷入了 [pca-hex 固件](https://github.com/mhop/fhem-mirror/blob/master/fhem/FHEM/firmware/JeeLink_PCA301.hex) 的 [JeeLink](https://www.digitalsmarties.net/products/jeelink)。

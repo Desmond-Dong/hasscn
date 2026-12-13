@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - air_quality
 description: 关于如何在 Home Assistant 中集成 NILU 空气污染数据的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **NILU** 集成 集成显示来自挪威境内 NILU（挪威空气研究所/Norsk Institutt for luftforskning）传感器站的当前空气质量测量数据。它将来自 [luftkvalitet.info](https://www.luftkvalitet.info) 和 [nilu.no](https://nilu.no/) 开放 API 的数据提供给 Home Assistant 使用。

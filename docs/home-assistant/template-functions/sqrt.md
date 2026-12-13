@@ -13,6 +13,7 @@ related_functions:
   - log
   - e
   - pi
+search: false
 ---
 
 # 平方根：sqrt

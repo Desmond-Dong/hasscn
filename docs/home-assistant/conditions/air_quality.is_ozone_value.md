@@ -6,6 +6,7 @@ description: 测试一个或多个实体的臭氧水平。 本页属于 Home Ass
 related_conditions:
   - air_quality.is_no2_value
   - air_quality.is_voc_value
+search: false
 ---
 
 # 臭氧值

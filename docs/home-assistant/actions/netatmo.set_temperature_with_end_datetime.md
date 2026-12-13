@@ -8,6 +8,7 @@ related_actions:
   - netatmo.set_preset_mode_with_end_datetime
   - netatmo.set_schedule
   - netatmo.clear_temperature_setting
+search: false
 ---
 
 # 设置带结束日期和时间的温度

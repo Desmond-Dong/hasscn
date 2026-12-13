@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 关于 OhmConnect 传感器的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **OhmConnect** 集成 集成将显示给定 OhmConnect ID 的当前 [OhmConnect](https://www.ohmconnect.com/) 状态。

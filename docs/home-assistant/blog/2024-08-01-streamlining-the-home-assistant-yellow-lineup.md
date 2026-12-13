@@ -1,6 +1,7 @@
 ---
 title: 精简 Home Assistant Yellow 产品线
 description: Home Assistant Yellow 仍将是我们的旗舰产品，该产品线将迎来小幅调整。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 精简 Home Assistant Yellow 产品线

@@ -6,6 +6,7 @@ description: 将小米扫地机器人发送到其地图上的指定坐标。 本
 related_actions:
   - xiaomi_miio.vacuum_clean_zone
   - xiaomi_miio.vacuum_clean_segment
+search: false
 ---
 
 # 扫地机器人前往指定位置

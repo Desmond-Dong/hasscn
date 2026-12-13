@@ -3,6 +3,7 @@ title: 触发警报 webhook
 action: unifiprotect.trigger_alarm_webhook
 domain: unifiprotect
 description: 触发一个 UniFi Protect 警报管理器（Alarm Manager）的 webhook 触发器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 触发警报 webhook

@@ -3,6 +3,7 @@ title: 热水器增压
 action: matter.water_heater_boost
 domain: matter
 description: 在 Matter 热水器上启用增压模式，持续指定时长。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 热水器增压

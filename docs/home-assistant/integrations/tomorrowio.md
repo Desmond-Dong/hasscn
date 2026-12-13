@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - weather
 description: 将 Tomorrow.io 天气和空气质量 API 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Tomorrow.io

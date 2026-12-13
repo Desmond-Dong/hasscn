@@ -6,6 +6,7 @@ description: 在 Ombi 中搜索电影并请求第一个结果。 本页属于 Ho
 related_actions:
   - ombi.submit_music_request
   - ombi.submit_tv_request
+search: false
 ---
 
 # 提交电影请求

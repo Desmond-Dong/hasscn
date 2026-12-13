@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - alarm_control_panel
 description: 关于如何通过 MQTT 支持将手动报警集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT** 集成 集成扩展了[手动报警](/home-assistant/integrations/manual)功能，增加了通过远程设备使用 MQTT 控制报警的支持。它可用于创建外部键盘，只需更改 Home Assistant 中手动报警的状态即可。

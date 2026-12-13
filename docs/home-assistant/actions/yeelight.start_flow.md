@@ -7,6 +7,7 @@ related_actions:
   - yeelight.set_color_flow_scene
   - yeelight.set_mode
   - yeelight.set_music_mode
+search: false
 ---
 
 # 开始流

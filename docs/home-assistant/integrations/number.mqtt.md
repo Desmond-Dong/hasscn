@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 在 Home Assistant 中通过 MQTT 与暴露数字（Number）的设备进行交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 数字（Number）** 集成 集成允许您将通过 MQTT 暴露配置选项的设备作为数字（Number）集成到 Home Assistant 中。每当在配置的 `topic` 下收到消息时，Home Assistant 中的数字实体都会更新，反之亦然，从而保持设备与 Home Assistant 同步。

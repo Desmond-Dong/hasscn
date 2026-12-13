@@ -1,6 +1,7 @@
 ---
 title: 你们使用什么工具来构建文档？
 description: Home Assistant 网站是一个用 Markdown 编写的 Jekyll 站点，托管在 GitHub 上，并由 Netlify 部署。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 你们使用什么工具来构建文档？

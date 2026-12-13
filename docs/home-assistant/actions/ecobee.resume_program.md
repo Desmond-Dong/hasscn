@@ -6,6 +6,7 @@ description: 恢复 ecobee 温控器上已编程的时间表。 本页属于 Hom
 related_actions:
   - ecobee.create_vacation
   - ecobee.delete_vacation
+search: false
 ---
 
 # 恢复程序

@@ -7,6 +7,7 @@ related_triggers:
   - event
   - time
   - homeassistant.updated
+search: false
 ---
 
 # Home Assistant

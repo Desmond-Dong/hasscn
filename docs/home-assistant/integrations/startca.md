@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成 Start.ca 数据使用情况的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 将您的 [Start.ca](https://www.start.ca/) 账户信息集成到 Home Assistant 中。

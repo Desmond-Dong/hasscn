@@ -7,6 +7,7 @@ related_actions:
   - automation.turn_off
   - automation.toggle
   - automation.trigger
+search: false
 ---
 
 # 开启自动化

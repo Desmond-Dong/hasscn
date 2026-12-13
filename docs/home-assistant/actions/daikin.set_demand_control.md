@@ -4,6 +4,7 @@ action: daikin.set_demand_control
 domain: daikin
 since: 2026.11
 description: 将设备的最大功率限制为其标称功率的百分比。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置需求控制

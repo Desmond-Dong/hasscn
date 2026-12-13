@@ -6,6 +6,7 @@ response: required
 description: 从 EnergyZero 请求能源价格。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - energyzero.get_gas_prices
+search: false
 ---
 
 # 获取能源价格

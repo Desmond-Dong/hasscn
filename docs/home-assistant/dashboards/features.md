@@ -8,6 +8,7 @@ related:
   - title: 温控器卡片
   - docs: /dashboards/tile/
   - title: 磁贴卡片
+search: false
 ---
 
 # 卡片功能

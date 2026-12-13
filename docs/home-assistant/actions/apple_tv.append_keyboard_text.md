@@ -6,6 +6,7 @@ description: 将文本追加到 Apple TV 上当前获得焦点的文本输入框
 related_actions:
   - apple_tv.set_keyboard_text
   - apple_tv.clear_keyboard_text
+search: false
 ---
 
 # 追加键盘文本

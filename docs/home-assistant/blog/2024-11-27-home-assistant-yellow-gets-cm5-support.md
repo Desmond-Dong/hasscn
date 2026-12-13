@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Yellow 在 HAOS 14 中获得 CM5 支持
 description: 我们已在 Home Assistant Yellow 上测试了 CM5，运行正常！但 CM4 依然很棒！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Yellow 在 HAOS 14 中获得 CM5 支持

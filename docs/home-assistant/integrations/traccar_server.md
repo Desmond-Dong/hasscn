@@ -12,6 +12,7 @@ ha_platforms:
   - diagnostics
   - sensor
 description: Traccar Server 集成的文档。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Traccar Server

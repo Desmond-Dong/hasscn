@@ -5,6 +5,7 @@ domain: siren
 description: 当一个或多个警报器关闭时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - siren.turned_on
+search: false
 ---
 
 # 警报器已关闭

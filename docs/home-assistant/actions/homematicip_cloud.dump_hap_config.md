@@ -6,6 +6,7 @@ description: 转储 Homematic IP 接入点的配置。 本页属于 Home Assista
 related_actions:
   - homematicip_cloud.set_active_climate_profile
   - homematicip_cloud.set_home_cooling_mode
+search: false
 ---
 
 # 转储 HAP 配置

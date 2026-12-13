@@ -1,6 +1,7 @@
 ---
 title: 使用 Home Assistant 需要会编程吗？
 description: 不需要。Home Assistant 的设计目标就是无需编写任何代码即可使用。设置、设备、仪表盘和自动化都可以在用户界面中完成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 使用 Home Assistant 需要会编程吗？

@@ -7,6 +7,7 @@ related_triggers:
   - moisture.detected
   - moisture.changed
   - moisture.crossed_threshold
+search: false
 ---
 
 # 水浸解除

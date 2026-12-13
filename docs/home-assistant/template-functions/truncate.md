@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - wordwrap
   - trim
+search: false
 ---
 
 # 将文本截断到指定长度：truncate

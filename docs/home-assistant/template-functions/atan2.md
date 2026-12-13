@@ -14,6 +14,7 @@ related_functions:
   - sin
   - cos
   - tan
+search: false
 ---
 
 # 四象限反正切：atan2

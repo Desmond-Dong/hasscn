@@ -13,6 +13,7 @@ related_functions:
   - float
   - int
   - round
+search: false
 ---
 
 # 数值相乘：multiply

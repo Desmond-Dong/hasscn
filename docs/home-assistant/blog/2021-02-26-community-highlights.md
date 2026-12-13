@@ -1,6 +1,7 @@
 ---
 title: 社区精选：第十期
 description: 试试全新的 ApexCharts 卡片，打造你自己的开关面板，并为你自己的 Lovelace 仪表盘汲取灵感。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区精选：第十期

@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_evening_twilight
   - sun.is_up
   - sun.is_night
+search: false
 ---
 
 # 处于晨曦时段

@@ -6,6 +6,7 @@ description: 配置 Renson 新风设备的污染设置。 本页属于 Home Assi
 related_actions:
   - renson.set_timer_level
   - renson.set_breeze
+search: false
 ---
 
 # 设置污染设置

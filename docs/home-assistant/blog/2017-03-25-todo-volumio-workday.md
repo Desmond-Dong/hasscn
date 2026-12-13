@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 0.41：Tado、Volumio、Workday、改进的 Plex
 description: 改进的 Plex 媒体播放器、带过滤功能的组件概览、Tado 和 Volumio 平台 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 0.41：Tado、Volumio、Workday、改进的 Plex

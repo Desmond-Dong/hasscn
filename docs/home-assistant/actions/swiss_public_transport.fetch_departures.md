@@ -4,6 +4,7 @@ action: swiss_public_transport.fetch_departures
 domain: swiss_public_transport
 response: required
 description: 从瑞士公共交通站点信息板获取即将发车的列表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取发车信息

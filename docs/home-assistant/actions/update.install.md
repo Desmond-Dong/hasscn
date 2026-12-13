@@ -6,6 +6,7 @@ description: 为设备或服务安装更新。 本页属于 Home Assistant 中�
 related_actions:
   - update.skip
   - update.clear_skipped
+search: false
 ---
 
 # 安装更新

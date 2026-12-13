@@ -1,6 +1,7 @@
 ---
 title: 用 MQTT 和 Home Assistant 让 SmartThings 更智能
 description: Jer 和 St. John 介绍了他们如何将 SmartThings 与 Home Assistant 连接起来。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 用 MQTT 和 Home Assistant 让 SmartThings 更智能

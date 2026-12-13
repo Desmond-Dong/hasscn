@@ -19,6 +19,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 关于如何在 Home Assistant 中使用 Cisco Meraki 网络进行在场检测的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Meraki** 集成 通过 [Meraki Dashboard API](https://developer.cisco.com/meraki/api-v1/) 将 Home Assistant 连接到 [Cisco Meraki](https://meraki.cisco.com/) 网络。它会跟踪您网络中的客户端（例如 Wi-Fi 上的手机和笔记本电脑，或 Meraki 交换机上的计算机）是否已连接。

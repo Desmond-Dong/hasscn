@@ -8,6 +8,7 @@ related_actions:
   - roborock.set_vacuum_goto_position
   - roborock.set_vacuum_zoned_cleaning
   - roborock.get_maps
+search: false
 ---
 
 # 获取当前位置

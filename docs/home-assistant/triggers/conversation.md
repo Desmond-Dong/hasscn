@@ -6,6 +6,7 @@ description: 当 Assist 匹配到您说出或输入的句子时触发。 本页�
 related_triggers:
   - event
   - webhook
+search: false
 ---
 
 # 句子

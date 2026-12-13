@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 将 Linksys Smart Wi-Fi 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Linksys Smart Wi-Fi** 集成 通过查看连接到基于 Linksys Smart Wi-Fi 的路由器上的设备来提供在线检测（presence detection）。

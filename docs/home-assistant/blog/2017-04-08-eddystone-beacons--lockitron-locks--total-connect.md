@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 0.42：Eddystone 信标、Lockitron 锁和 Total Connect 报警系统
 description: 大量错误修复、性能提升，以及一些很酷的新集成。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 0.42：Eddystone 信标、Lockitron 锁和 Total Connect 报警系统

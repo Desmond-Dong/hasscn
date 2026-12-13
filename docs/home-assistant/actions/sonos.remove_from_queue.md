@@ -6,6 +6,7 @@ description: 从 Sonos 扬声器的队列中移除一个项目。 本页属于 H
 related_actions:
   - sonos.get_queue
   - sonos.play_queue
+search: false
 ---
 
 # 从队列中移除

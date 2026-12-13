@@ -7,6 +7,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 通过 Home Assistant 的空气质量（Air quality）集成监测空气污染物，并接收来自燃气、烟雾和一氧化碳传感器的警报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Air quality

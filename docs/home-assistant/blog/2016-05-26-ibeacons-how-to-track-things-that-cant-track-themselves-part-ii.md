@@ -1,6 +1,7 @@
 ---
 title: iBeacons：如何追踪那些无法自我追踪的物品（第二部分）
 description: 一份关于如何使用 iBeacons 追踪非智能设备的分步指南。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iBeacons：如何追踪那些无法自我追踪的物品（第二部分）

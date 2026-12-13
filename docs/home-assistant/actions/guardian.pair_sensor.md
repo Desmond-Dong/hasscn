@@ -6,6 +6,7 @@ description: 将新的已配对传感器添加到阀门控制器。 本页属于
 related_actions:
   - guardian.unpair_sensor
   - guardian.upgrade_firmware
+search: false
 ---
 
 # 配对传感器

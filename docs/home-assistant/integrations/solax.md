@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 Solax 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **SolaX Power** 集成 将 Home Assistant 连接到 Solax 太阳能逆变器。Solax 逆变器可以连接到家庭 Wi-Fi 网络并暴露 REST API。此集成会获取诸如光伏发电量、电池电量和功率，以及回馈到电网的电量等信息。

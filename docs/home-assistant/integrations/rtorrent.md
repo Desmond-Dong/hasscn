@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 在 Home Assistant 中集成 rTorrent 传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **rTorrent** 集成 集成允许您在 Home Assistant 中通过 [rTorrent](https://rakshasa.github.io/rtorrent/) 监控下载，并基于这些信息设置自动化。

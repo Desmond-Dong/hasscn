@@ -16,6 +16,7 @@ related:
   - title: 向视图添加卡片
   - docs: /common-tasks/os/#configuring-access-to-files
   - title: 配置文件访问权限
+search: false
 ---
 
 视图是仪表盘中的一个标签页。例如，下面的截图显示了用户创建的仪表盘 **Main controls** 的其中一个视图。

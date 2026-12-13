@@ -16,6 +16,7 @@ related_functions:
   - acos
   - atan
   - atan2
+search: false
 ---
 
 # 正弦：sin

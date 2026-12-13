@@ -5,6 +5,7 @@ domain: unifi
 description: 尝试让无线客户端重新连接到 UniFi 网络。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - unifi.remove_clients
+search: false
 ---
 
 # 重新连接无线客户端

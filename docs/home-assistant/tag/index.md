@@ -2,6 +2,7 @@
 title: 基于 URL 的标签
 description: 基于 URL 的标签的落地页 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 sidebar: false
+search: false
 ---
 
 # 基于 URL 的标签

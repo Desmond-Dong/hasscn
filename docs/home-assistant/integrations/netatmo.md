@@ -25,6 +25,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Netatmo 集成接入 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Netatmo](https://www.netatmo.com/) 是 Legrand 集团旗下的智能家居品牌，生产家用互联设备，包括气象站、室内外摄像头、可视门铃、智能恒温器和暖气阀、空气质量监测仪，以及 Legrand 和 BTicino 的电气产品，如开关、调光器和电源插头。

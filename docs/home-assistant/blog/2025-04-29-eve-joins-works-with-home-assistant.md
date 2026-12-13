@@ -1,6 +1,7 @@
 ---
 title: Eve 加入 Works with Home Assistant 认证计划
 description: 他们已有多款 Matter-over-Thread 设备通过认证，其中包括一款很棒的室外天气传感器和智能供暖设备。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Eve 加入 Works with Home Assistant 认证计划

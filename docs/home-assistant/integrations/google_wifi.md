@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 监控 Google Wifi 或 OnHub 路由器的网络状态和固件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Google Wifi** 集成 集成可让您监控 [Google Wifi 或 OnHub 路由器](https://support.google.com/googlenest/)的状态。它会为路由器的连接状态、IP 地址、固件版本和重启信息创建传感器。

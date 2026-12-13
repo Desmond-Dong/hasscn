@@ -7,6 +7,7 @@ related_actions:
   - teslemetry.set_scheduled_departure
   - teslemetry.add_charge_schedule
   - teslemetry.navigation_gps_request
+search: false
 ---
 
 # 设置预约充电

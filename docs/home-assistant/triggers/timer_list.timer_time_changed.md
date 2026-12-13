@@ -3,6 +3,7 @@ title: 计时器时间已更改
 trigger: timer_list.timer_time_changed
 domain: timer_list
 description: 当计时器的时间被增加或减少时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 计时器时间已更改

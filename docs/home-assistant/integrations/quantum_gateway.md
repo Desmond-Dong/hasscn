@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 将 Quantum Gateway 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Quantum Gateway** 集成 集成通过查看连接到 Verizon Fios 网关的设备来提供设备存在检测。

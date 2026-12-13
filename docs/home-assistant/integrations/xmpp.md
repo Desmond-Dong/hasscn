@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - notify
 description: 有关如何向 Home Assistant 添加 XMPP 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **XMPP** 集成 集成允许您将通知从 Home Assistant 发送到 [XMPP](https://xmpp.org/) 账户。

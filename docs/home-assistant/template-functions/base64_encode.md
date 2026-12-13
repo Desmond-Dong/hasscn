@@ -10,6 +10,7 @@ limited: false
 since: 0.117
 related_functions:
   - base64_decode
+search: false
 ---
 
 # 编码为 base64：base64_encode

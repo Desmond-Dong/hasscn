@@ -14,6 +14,7 @@ related_functions:
   - is_number
   - round
   - bool
+search: false
 ---
 
 # 转换为整数：int

@@ -6,6 +6,7 @@ description: 在一个或多个灯关闭时触发。 本页属于 Home Assistant
 related_triggers:
   - light.turned_on
   - light.brightness_changed
+search: false
 ---
 
 # 灯已关闭

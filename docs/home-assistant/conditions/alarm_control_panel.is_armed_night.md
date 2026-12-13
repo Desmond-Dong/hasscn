@@ -6,6 +6,7 @@ description: 测试一个或多个警报是否处于夜间模式布防状态。 
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_disarmed
+search: false
 ---
 
 # 警报已夜间布防

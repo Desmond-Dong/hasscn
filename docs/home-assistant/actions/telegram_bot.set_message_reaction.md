@@ -3,6 +3,7 @@ title: 设置消息回应
 action: telegram_bot.set_message_reaction
 domain: telegram_bot
 description: 为 Telegram 机器人设置对某条消息的表情回应。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置消息回应

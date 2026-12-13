@@ -6,6 +6,7 @@ description: 测试一个或多个水分传感器是否正在检测到水分。 
 related_conditions:
   - moisture.is_not_detected
   - moisture.is_value
+search: false
 ---
 
 # 检测到水分

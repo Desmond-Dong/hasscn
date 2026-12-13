@@ -7,6 +7,7 @@ related_actions:
   - teslemetry.remove_precondition_schedule
   - teslemetry.add_charge_schedule
   - teslemetry.set_scheduled_departure
+search: false
 ---
 
 # 添加预热计划

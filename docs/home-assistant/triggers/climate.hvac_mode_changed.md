@@ -6,6 +6,7 @@ description: 当一个或多个恒温器的模式发生改变时触发。 本页
 related_triggers:
   - climate.turned_on
   - climate.turned_off
+search: false
 ---
 
 # 恒温器模式改变

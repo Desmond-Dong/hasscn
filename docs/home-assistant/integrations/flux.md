@@ -12,6 +12,7 @@ ha_quality_scale: internal
 ha_platforms:
   - switch
 description: 关于如何使用 Home Assistant 根据一天中的时间自动调节灯光色温的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Flux** 集成 会像电脑上的 flux 一样，根据昼夜节律改变您灯光的色温。白天灯光会很明亮，到了夜晚则逐渐变为红色/橙色。`flux` 开关在启动后会恢复其上一次的状态。

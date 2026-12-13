@@ -13,6 +13,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 支持来自 stall.biz 的 WIFFI 设备，例如 Weatherman、Rainyman 等。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Wiffi

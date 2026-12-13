@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 发展路线图
 description: 了解我们制定路线图的初衷、路线图的具体内容，以及你如何与我们一起共同构建！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 发展路线图

@@ -9,6 +9,7 @@ related_actions:
   - mastodon.update_profile
   - mastodon.mute_account
   - mastodon.unmute_account
+search: false
 ---
 
 # 发布

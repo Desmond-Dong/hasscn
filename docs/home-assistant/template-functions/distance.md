@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - closest
   - states
+search: false
 ---
 
 # 计算距离：distance

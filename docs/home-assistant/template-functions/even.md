@@ -12,6 +12,7 @@ related_functions:
   - odd
   - divisibleby
   - int
+search: false
 ---
 
 # 测试是否为偶数：even

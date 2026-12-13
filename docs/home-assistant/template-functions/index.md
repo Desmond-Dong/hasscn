@@ -1,6 +1,7 @@
 ---
 title: "模板函数"
 description: "Home Assistant 中所有可用模板函数、过滤器和测试的参考。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"
+search: false
 ---
 
 # 模板函数

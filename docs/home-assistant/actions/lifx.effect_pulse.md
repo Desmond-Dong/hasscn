@@ -7,6 +7,7 @@ related_actions:
   - lifx.effect_colorloop
   - lifx.effect_stop
   - lifx.set_state
+search: false
 ---
 
 # 脉冲效果

@@ -1,6 +1,7 @@
 ---
 title: Almond 与 Ada：注重隐私的语音助手
 description: 向 Almond 说声 Hi！它是一款注重隐私的虚拟助手，而 Ada 则是由 Home Assistant 驱动的语音助手。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Almond 与 Ada：注重隐私的语音助手

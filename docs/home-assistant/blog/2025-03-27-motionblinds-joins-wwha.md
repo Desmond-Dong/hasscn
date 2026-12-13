@@ -1,6 +1,7 @@
 ---
 title: Motionblinds 加入 Works with Home Assistant 计划
 description: 我们正在填补 Works with 计划中的一个盲区，并为社区带来一些令人兴奋的新选择。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Motionblinds 加入 Works with Home Assistant 计划

@@ -6,6 +6,7 @@ description: 将当前可用的更新标记为已跳过。 本页属于 Home Ass
 related_actions:
   - update.install
   - update.clear_skipped
+search: false
 ---
 
 # 跳过更新

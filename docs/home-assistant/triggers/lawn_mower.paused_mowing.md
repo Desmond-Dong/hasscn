@@ -3,6 +3,7 @@ title: 割草机暂停割草
 trigger: lawn_mower.paused_mowing
 domain: lawn_mower
 description: 当一台或多台割草机暂停割草时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 割草机暂停割草

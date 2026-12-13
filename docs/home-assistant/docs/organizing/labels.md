@@ -10,6 +10,7 @@ related:
   - title: 类别
   - docs: /template-functions/#label
   - title: 在模板中使用标签
+search: false
 ---
 
 # 标签

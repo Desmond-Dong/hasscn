@@ -15,6 +15,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 IHC 集成与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 适用于 Home Assistant 的 **IHC Controller** 集成允许您将 LK IHC 控制器连接到 Home Assistant。该控制器在不同国家以其他名称销售——在瑞典和挪威称为 "ELKO Living system"。

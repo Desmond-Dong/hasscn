@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 关于如何在 Home Assistant 中集成纽约市地铁和公交实时到站信息的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # MTA New York City Transit

@@ -6,6 +6,7 @@ description: 关闭一个开关。 本页属于 Home Assistant 中文文档，�
 related_actions:
   - switch.turn_on
   - switch.toggle
+search: false
 ---
 
 # 关闭开关

@@ -5,6 +5,7 @@ domain: qvr_pro
 description: 停止在您的 QVR Pro 服务器上录制摄像头通道。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - qvr_pro.start_record
+search: false
 ---
 
 # 停止录像

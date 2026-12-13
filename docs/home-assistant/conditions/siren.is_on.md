@@ -5,6 +5,7 @@ domain: siren
 description: 测试一个或多个警报器是否已开启。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - siren.is_off
+search: false
 ---
 
 # 警报器已开启

@@ -14,6 +14,7 @@ related:
   - docs: /voice_control/voice_remote_expose_devices/
   - title: Exposing entities to voice assistants
 description: 您可以通过使用 AI 对话代理（conversation agent）为您的语音助手赋予个性。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 使用 AI 创建个性

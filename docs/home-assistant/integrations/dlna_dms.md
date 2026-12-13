@@ -13,6 +13,7 @@ ha_codeowners:
 ha_platforms:
   - diagnostics
 description: 有关如何使用 Home Assistant 访问存储在 DLNA DMS 设备上的媒体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # DLNA Digital Media Server

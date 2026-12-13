@@ -7,6 +7,7 @@ related_actions:
   - lcn.output_abs
   - lcn.output_rel
   - lcn.pck
+search: false
 ---
 
 # 切换输出端口

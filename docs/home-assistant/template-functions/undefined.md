@@ -12,6 +12,7 @@ related_functions:
   - defined
   - none
   - default
+search: false
 ---
 
 # 测试是否未定义：undefined

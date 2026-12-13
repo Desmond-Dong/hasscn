@@ -14,6 +14,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 关于如何将随机数集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Random（辅助元素）**集成 集成可创建随机值或随机状态。当您想测试自动化规则或运行交互式演示时，这非常有用。每次轮询时它都会生成一个新状态。

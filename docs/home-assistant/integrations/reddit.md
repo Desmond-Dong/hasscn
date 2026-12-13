@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 如何将 Reddit 传感器集成到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Reddit** 集成 集成来自 [Reddit](https://reddit.com/) 的数据，用于监控您喜爱的 subreddit。

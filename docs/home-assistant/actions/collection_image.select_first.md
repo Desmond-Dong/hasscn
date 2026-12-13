@@ -3,6 +3,7 @@ title: 选择第一张
 action: collection_image.select_first
 domain: collection_image
 description: 将图像实体更新为所配置媒体中的第一张图像。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 选择第一张

@@ -1,6 +1,7 @@
 ---
 title: 为什么 Home Assistant 没有面向集成的外部 API
 description: 我们的 API 设计如何促进开放的 IoT 生态系统。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 为什么 Home Assistant 没有面向集成的外部 API

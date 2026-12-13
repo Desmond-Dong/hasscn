@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 将 Neurio 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 将您的 [Neurio](https://neur.io/) 电表信息集成到 Home Assistant 中。要获取 API 密钥和密钥（secret），请登录您的 [Neurio 账户](https://my.neur.io/#settings/applications/register) 并注册一个应用程序。请注意，主页 URL 和回调 URL 是可选的。

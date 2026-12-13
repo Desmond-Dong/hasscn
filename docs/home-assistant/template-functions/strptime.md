@@ -13,6 +13,7 @@ related_functions:
   - as_timestamp
   - now
   - timestamp_custom
+search: false
 ---
 
 # 解析时间字符串：strptime

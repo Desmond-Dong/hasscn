@@ -1,6 +1,7 @@
 ---
 title: Nabu Casa 加入 Z-Wave 联盟
 description: 得益于 Home Assistant Link 订阅者带来的收入，我们已加入 Z-Wave 联盟，并将启动 Z-Wave JS 的认证流程。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Nabu Casa 加入 Z-Wave 联盟

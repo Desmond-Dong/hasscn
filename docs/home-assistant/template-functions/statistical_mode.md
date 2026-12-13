@@ -15,6 +15,7 @@ related_functions:
   - min
   - max
   - expand
+search: false
 ---
 
 # 统计众数：statistical_mode

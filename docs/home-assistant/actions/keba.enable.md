@@ -6,6 +6,7 @@ description: 在已授权的 Keba 充电桩上启动充电过程。 本页属于
 related_actions:
   - keba.disable
   - keba.authorize
+search: false
 ---
 
 # 启用

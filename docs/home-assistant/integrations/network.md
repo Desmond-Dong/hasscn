@@ -8,6 +8,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: Home Assistant 的网络配置 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **网络配置**（Network configuration）集成 为 [Zeroconf](/home-assistant/integrations/zeroconf/) 等集成提供网络配置。可以通过 **[![Open Settings > System > Network in your Home Assistant instance.](https://my.home-assistant.io/badges/network.svg)](https://my.home-assistant.io/redirect/network/)** 进行管理。要在 Home Assistant Operating System 上更改主机名、IP 地址或 Wi-Fi 网络，请参阅 [Network](/home-assistant/docs/configuration/network/)。

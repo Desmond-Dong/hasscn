@@ -8,6 +8,7 @@ related:
   - docs: /integrations/llm/
   - title: LLM
 description: '使用 AI 的对话代理可以运行您的脚本。当您将脚本公开给 Assist 时，该脚本会成为[**设备控制**集合](/home-assistant/integrations/llm/#sets-of-ai-tools)中的一个 AI tool 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 # 向使用 AI 的对话代理公开脚本

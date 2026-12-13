@@ -3,6 +3,7 @@ title: 设置门锁规则
 action: unifi_access.set_lock_rule
 domain: unifi_access
 description: 为 UniFi Access 门禁应用临时门锁规则。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置门锁规则

@@ -9,6 +9,7 @@ related_actions:
   - timer.cancel
   - timer.finish
   - timer.change
+search: false
 ---
 
 # 重新加载计时器

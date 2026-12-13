@@ -7,6 +7,7 @@ related_actions:
   - amcrest.ptz_control
   - amcrest.start_tour
   - amcrest.stop_tour
+search: false
 ---
 
 # 转到预置位

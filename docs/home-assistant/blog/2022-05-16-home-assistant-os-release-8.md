@@ -1,6 +1,7 @@
 ---
 title: Home Assistant OS Release 8
 description: 基于 UEFI 的系统现已使用 GRUB2，新增 Home Assistant Yellow 支持，并支持基于 UEFI 的 AArch64 系统！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant OS Release 8

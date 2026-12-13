@@ -6,6 +6,7 @@ description: 当一个或多个热水器开启时触发，无论其运行模式�
 related_triggers:
   - water_heater.turned_off
   - water_heater.operation_mode_changed
+search: false
 ---
 
 # 热水器已开启

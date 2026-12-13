@@ -7,6 +7,7 @@ related_actions:
   - media_player.turn_off
   - media_player.toggle
   - media_player.media_play
+search: false
 ---
 
 # 打开媒体播放器

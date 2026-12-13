@@ -11,6 +11,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 关于如何使用 Traccar GPS 追踪器在 Home Assistant 中追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Traccar Client

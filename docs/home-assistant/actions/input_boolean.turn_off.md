@@ -6,6 +6,7 @@ description: 关闭一个输入布尔值。 本页属于 Home Assistant 中文�
 related_actions:
   - input_boolean.turn_on
   - input_boolean.toggle
+search: false
 ---
 
 # 关闭输入布尔值

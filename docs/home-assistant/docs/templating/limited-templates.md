@@ -10,6 +10,7 @@ related:
   - title: 模板错误故障排除
   - docs: /template-functions/
   - title: 模板函数
+search: false
 ---
 
 # 受限模板

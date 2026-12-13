@@ -10,6 +10,7 @@ ha_config_flow: true
 ha_platforms:
   - device_tracker
 description: 关于如何在 Home Assistant 中使用 OwnTracks 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [OwnTracks](https://owntracks.org/) 是一款适用于 iOS 和 Android 的免费开源应用，可让您追踪自己的位置并将其直接发送到 Home Assistant。OwnTracks 可以通过 **[![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)** 进行设置。

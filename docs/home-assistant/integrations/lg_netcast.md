@@ -14,6 +14,7 @@ ha_platforms:
   - media_player
   - remote
 description: 如何在 Home Assistant 中集成 LG 电视（Netcast 3.0 和 4.0）的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # LG Netcast

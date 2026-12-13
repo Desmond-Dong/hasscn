@@ -5,6 +5,7 @@ domain: vibration
 description: 当一个或多个振动传感器停止检测到振动时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - vibration.detected
+search: false
 ---
 
 # 振动清除

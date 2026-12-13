@@ -9,6 +9,7 @@ related:
   - title: Z-Wave 适配器
   - docs: /connect/zwa-2/
   - title: Home Assistant Connect ZWA-2
+search: false
 ---
 
 # Z-Wave

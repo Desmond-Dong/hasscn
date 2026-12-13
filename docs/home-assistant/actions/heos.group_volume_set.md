@@ -6,6 +6,7 @@ description: 设置 HEOS 组的音量，同时保持成员音量比例。 本页
 related_actions:
   - heos.group_volume_up
   - heos.group_volume_down
+search: false
 ---
 
 # 设置组音量

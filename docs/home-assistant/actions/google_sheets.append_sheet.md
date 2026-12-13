@@ -5,6 +5,7 @@ domain: google_sheets
 description: 向 Google Sheets 文档添加数据行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - google_sheets.get_sheet
+search: false
 ---
 
 # 向 Google 表格追加数据

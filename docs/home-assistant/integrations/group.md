@@ -25,6 +25,7 @@ ha_platforms:
   - switch
   - valve
 description: 有关如何在 Home Assistant 中设置组的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **组** 集成 允许您将多个实体合并为一个实体。作为组成员的实体可以作为整体进行控制和监控。

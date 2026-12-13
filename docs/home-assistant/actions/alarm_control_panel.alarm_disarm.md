@@ -6,6 +6,7 @@ description: 撤防报警控制面板。如果你的报警面板需要代码，�
 related_actions:
   - alarm_control_panel.alarm_arm_away
   - alarm_control_panel.alarm_arm_home
+search: false
 ---
 
 # 撤防报警

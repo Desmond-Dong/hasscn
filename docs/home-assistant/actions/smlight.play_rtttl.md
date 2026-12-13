@@ -4,6 +4,7 @@ action: smlight.play_rtttl
 domain: smlight
 description: 在 SMLIGHT Ultima 设备的内置蜂鸣器上播放铃声文本传输语言（RTTTL）音调。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 since: 2026.6
+search: false
 ---
 
 # 播放 RTTTL 音调

@@ -6,6 +6,7 @@ description: 当一个或多个恒温器的湿度设定值越过阈值时触发�
 related_triggers:
   - climate.target_humidity_changed
   - climate.target_temperature_crossed_threshold
+search: false
 ---
 
 # 恒温器目标湿度越过阈值

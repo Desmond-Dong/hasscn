@@ -3,6 +3,7 @@ title: 添加奖励时间
 action: nintendo_parental_controls.add_bonus_time
 domain: nintendo_parental_controls
 description: 为 Nintendo Switch 添加奖励屏幕时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 添加奖励时间

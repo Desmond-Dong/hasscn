@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - diagnostics
 description: 关于如何在 Home Assistant 中集成实时直播流的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Stream** 集成 提供了一种通过 Home Assistant 代理实时直播流的方式。大多数用户无需进行任何配置，也无需直接与该集成（integration）交互，因为它是[摄像头集成](/home-assistant/integrations/camera)所使用的内部集成。

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - lock
 description: 将 CANDY HOUSE 的 Sesame 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Sesame 智能门锁**集成允许您控制由 CANDY HOUSE, Inc. 制造的 [Sesame](https://candyhouse.co/) 智能门锁。

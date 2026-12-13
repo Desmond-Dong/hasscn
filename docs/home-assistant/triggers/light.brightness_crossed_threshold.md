@@ -6,6 +6,7 @@ description: 当一个或多个灯的亮度越过某个阈值时触发。 本页
 related_triggers:
   - light.brightness_changed
   - light.turned_on
+search: false
 ---
 
 # 灯光亮度越过阈值

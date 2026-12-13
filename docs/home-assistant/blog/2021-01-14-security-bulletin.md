@@ -1,6 +1,7 @@
 ---
 title: 安全公告
 description: 请尽快更新您的 Home Assistant 实例。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 安全公告

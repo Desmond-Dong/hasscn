@@ -13,6 +13,7 @@ related_functions:
   - selectattr
   - rejectattr
   - map
+search: false
 ---
 
 # 按测试筛选条目：select

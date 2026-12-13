@@ -6,6 +6,7 @@ description: 开始分析基于 FFmpeg 的传感器的流。 本页属于 Home A
 related_actions:
   - ffmpeg.stop
   - ffmpeg.restart
+search: false
 ---
 
 # 启动

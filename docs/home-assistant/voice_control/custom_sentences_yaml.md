@@ -12,6 +12,7 @@ related:
   - url: https://contributors.home-assistant.io/core/internals/built-in-intents/
   - title: 查看现有意图
 description: '可以在 `configuration.yaml` 文件的 [`conversation`](/home-assistant/integrations/conversation/) 配置中添加意图（intent）和句子： 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。'
+search: false
 ---
 
 可以在 `configuration.yaml` 文件的 [`conversation`](/home-assistant/integrations/conversation/) 配置中添加意图（intent）和句子：

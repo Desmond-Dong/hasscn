@@ -12,6 +12,7 @@ related_functions:
   - lower
   - capitalize
   - title
+search: false
 ---
 
 # 转换为大写：upper

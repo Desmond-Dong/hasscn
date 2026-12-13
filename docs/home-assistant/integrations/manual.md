@@ -14,6 +14,7 @@ ha_quality_scale: internal
 ha_platforms:
   - alarm_control_panel
 description: 将手动报警集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **手动报警控制面板**（Manual Alarm control panel）集成 让您能够在 Home Assistant 中创建报警系统。

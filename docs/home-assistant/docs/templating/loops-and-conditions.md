@@ -12,6 +12,7 @@ related:
   - title: 常见模板模式
   - docs: /docs/templating/syntax/
   - title: 模板语法
+search: false
 ---
 
 # 循环与条件

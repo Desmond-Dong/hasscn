@@ -14,6 +14,7 @@ related_functions:
   - select
   - map
   - expand
+search: false
 ---
 
 # 按属性测试移除条目：rejectattr

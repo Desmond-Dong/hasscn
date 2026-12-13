@@ -6,6 +6,7 @@ description: 将 Hive 供暖区域或散热器阀门增强到目标温度并持�
 related_actions:
   - hive.boost_heating_off
   - hive.boost_hot_water
+search: false
 ---
 
 # 开启供暖增强

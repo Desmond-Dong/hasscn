@@ -1,6 +1,7 @@
 ---
 title: 将家用电池接入 Home Assistant
 description: 了解如何将家用电池的信息添加到 Home Assistant 的家庭能源管理中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 将家用电池接入 Home Assistant

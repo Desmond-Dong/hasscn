@@ -10,6 +10,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 将 Thomson 路由器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Thomson 生产的网络设备（品牌名为 SpeedTouch）一直持续到 2010 年，之后更名为 Technicolor。

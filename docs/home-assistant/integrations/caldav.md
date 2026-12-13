@@ -23,6 +23,7 @@ ha_platforms:
   - diagnostics
   - todo
 description: 将 WebDAV 日历集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **CalDAV** 集成 允许您将 WebDAV 日历连接到 Home Assistant，作为以下实体（entity）类型之一：

@@ -6,6 +6,7 @@ description: 从 YAML 配置中重新加载模板实体。 本页属于 Home Ass
 related_actions:
   - homeassistant.reload_all
   - homeassistant.reload_custom_templates
+search: false
 ---
 
 # 重新加载模板实体

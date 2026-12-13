@@ -5,6 +5,7 @@ domain: tplink
 description: 在 TP-Link 灯带上设置随机灯光效果。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - tplink.sequence_effect
+search: false
 ---
 
 # 随机效果

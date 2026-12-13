@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 播客第 1 期
 description: Home Assistant 播客第 1 期 – 介绍与 0.45 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 播客第 1 期

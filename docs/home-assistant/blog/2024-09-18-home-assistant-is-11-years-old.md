@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 11 岁了！
 description: 今年，我们庆祝社区以及成就了 Home Assistant 的每一个人。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 11 岁了！

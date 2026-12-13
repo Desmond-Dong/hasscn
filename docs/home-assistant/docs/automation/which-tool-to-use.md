@@ -10,6 +10,7 @@ related:
   - title: Scenes
   - docs: /docs/blueprint/
   - title: About blueprints
+search: false
 ---
 
 # 该使用哪个工具：自动化、脚本、场景、蓝图还是辅助元素

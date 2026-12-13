@@ -6,6 +6,7 @@ description: 让小米扫地机器人执行一次遥控移动。 本页属于 Ho
 related_actions:
   - xiaomi_miio.vacuum_remote_control_move
   - xiaomi_miio.vacuum_remote_control_start
+search: false
 ---
 
 # 吸尘器遥控单步移动

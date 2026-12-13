@@ -1,6 +1,7 @@
 ---
 title: 0.13：Speedtest.net、Bloomsky、Splunk 和车库门
 description: Home Assistant 0.13 将测试覆盖率提升至高达 90%，并新增了大量新组件。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 0.13：Speedtest.net、Bloomsky、Splunk 和车库门

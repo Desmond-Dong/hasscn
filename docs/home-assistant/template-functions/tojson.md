@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - to_json
   - from_json
+search: false
 ---
 
 # 序列化为 JSON：tojson

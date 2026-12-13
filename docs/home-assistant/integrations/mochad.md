@@ -13,6 +13,7 @@ ha_platforms:
   - light
   - switch
 description: 将 Mochad 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Mochad** 集成 是用于集成所有由 [mochad](https://sourceforge.net/projects/mochad/) 控制的 X10 平台的主要集成。除了此集成之外，您还需要单独设置您的 X10 设备。

@@ -6,6 +6,7 @@ description: 关闭一盏灯。可选择通过过渡效果使其渐暗，或在�
 related_actions:
   - light.turn_on
   - light.toggle
+search: false
 ---
 
 # 关闭灯

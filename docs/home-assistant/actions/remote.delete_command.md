@@ -6,6 +6,7 @@ description: 从受支持的遥控器实体中删除一个或多个已学习的�
 related_actions:
   - remote.learn_command
   - remote.send_command
+search: false
 ---
 
 # 删除遥控器命令

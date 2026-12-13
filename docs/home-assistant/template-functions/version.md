@@ -11,6 +11,7 @@ limited: true
 since: 2023.4
 related_functions:
   - states
+search: false
 ---
 
 # 解析版本字符串：version

@@ -5,6 +5,7 @@ domain: backup
 description: 使用你已配置的自动备份设置创建备份。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - backup.create
+search: false
 ---
 
 # 创建自动备份

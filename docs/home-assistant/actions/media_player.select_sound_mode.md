@@ -6,6 +6,7 @@ description: 选择媒体播放器的声音模式。 本页属于 Home Assistant
 related_actions:
   - media_player.select_source
   - media_player.volume_set
+search: false
 ---
 
 # 选择媒体播放器声音模式

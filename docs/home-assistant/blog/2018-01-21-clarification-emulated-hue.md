@@ -1,6 +1,7 @@
 ---
 title: 关于 Emulated Hue 的澄清说明
 description: Emulated Hue 组件不会被移除，我们也绝不会从 Home Assistant 中移除任何功能来迫使你订阅 Community Support Package。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 关于 Emulated Hue 的澄清说明

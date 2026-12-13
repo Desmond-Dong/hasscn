@@ -7,6 +7,7 @@ related_conditions:
   - sun.is_up
   - sun.is_evening_twilight
   - sun.is_night
+search: false
 ---
 
 # 太阳已落山

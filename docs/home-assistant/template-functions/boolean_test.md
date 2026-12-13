@@ -13,6 +13,7 @@ related_functions:
   - true_test
   - false_test
   - typeof
+search: false
 ---
 
 # 测试是否为布尔值：boolean

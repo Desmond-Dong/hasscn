@@ -6,6 +6,7 @@ description: 在所选的 ecobee 温控器上创建度假模式。 本页属于 
 related_actions:
   - ecobee.delete_vacation
   - ecobee.resume_program
+search: false
 ---
 
 # 创建度假模式

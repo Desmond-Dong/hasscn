@@ -6,6 +6,7 @@ response: required
 description: 在选定的时间范围内，查找给定时长下最便宜的时间窗口。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - green_planet_energy.get_prices
+search: false
 ---
 
 # 获取最便宜的时间窗口

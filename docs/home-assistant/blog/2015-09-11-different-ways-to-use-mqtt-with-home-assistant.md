@@ -1,6 +1,7 @@
 ---
 title: 在 Home Assistant 中使用 MQTT
 description: 本文介绍了在 Home Assistant 中使用 MQTT 的三种不同方式。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 {::options coderay_line_numbers="table" /}

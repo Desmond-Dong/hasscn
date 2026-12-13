@@ -7,6 +7,7 @@ related_actions:
   - media_player.media_next_track
   - media_player.media_play
   - media_player.shuffle_set
+search: false
 ---
 
 # 上一曲

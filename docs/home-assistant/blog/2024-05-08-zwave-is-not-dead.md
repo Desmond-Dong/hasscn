@@ -1,6 +1,7 @@
 ---
 title: Z-Wave 并未消亡
 description: Z-Wave 依然蓬勃发展，这在一定程度上要归功于一个正在构建新开源资源的强大社区。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Z-Wave 并未消亡

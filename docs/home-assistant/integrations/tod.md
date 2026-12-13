@@ -11,6 +11,7 @@ ha_config_flow: true
 ha_platforms:
   - binary_sensor
 description: 关于如何在 Home Assistant 中集成 Times of the Day 二进制传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Times of the Day**（每日时段）集成 提供一个二进制传感器，它通过检查当前时间是否处于定义的时间范围内来获取其值。

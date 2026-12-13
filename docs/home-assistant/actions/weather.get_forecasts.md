@@ -4,6 +4,7 @@ action: weather.get_forecasts
 domain: weather
 response: required
 description: 从一个或多个天气实体中检索预报。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取天气预报

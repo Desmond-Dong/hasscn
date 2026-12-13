@@ -1,6 +1,7 @@
 ---
 title: 设置存在检测
 description: 在 Home Assistant 中设置存在检测，以便在人们到家或离开时触发自动化。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置存在检测

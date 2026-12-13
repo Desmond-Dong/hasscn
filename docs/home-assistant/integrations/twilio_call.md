@@ -9,6 +9,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 有关如何向 Home Assistant 添加 Twilio Call 通知的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Twilio Call** 集成 集成支持通过由 [Twilio](https://twilio.com) 提供的语音发送通知。传递的消息将由文本转语音（Text-to-speech）服务朗读。

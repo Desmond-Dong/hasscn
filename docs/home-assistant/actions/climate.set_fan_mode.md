@@ -7,6 +7,7 @@ related_actions:
   - climate.set_swing_mode
   - climate.set_swing_horizontal_mode
   - climate.set_hvac_mode
+search: false
 ---
 
 # 设置恒温器风扇模式

@@ -7,6 +7,7 @@ ha_quality_scale: internal
 ha_codeowners:
   - @home-assistant/core
 description: 如何为 Home Assistant 配置 WebRTC 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **WebRTC** 集成 是一个内部集成，为 Home Assistant 中的摄像头串流提供 WebRTC 功能。它会在需要时自动设置，无需任何手动配置。

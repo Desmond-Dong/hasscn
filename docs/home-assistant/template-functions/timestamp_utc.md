@@ -13,6 +13,7 @@ related_functions:
   - timestamp_custom
   - as_timestamp
   - utcnow
+search: false
 ---
 
 # 将时间戳格式化为 UTC 时间：timestamp_utc

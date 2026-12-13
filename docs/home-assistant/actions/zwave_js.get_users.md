@@ -7,6 +7,7 @@ description: 列出 Z-Wave 门锁上的所有访问控制用户及其凭证引�
 related_actions:
   - zwave_js.set_user
   - zwave_js.get_credential_capabilities
+search: false
 ---
 
 # 获取用户

@@ -6,6 +6,7 @@ description: 升级设备固件。 本页属于 Home Assistant 中文文档，�
 related_actions:
   - guardian.pair_sensor
   - guardian.unpair_sensor
+search: false
 ---
 
 # 升级固件

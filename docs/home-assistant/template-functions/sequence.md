@@ -13,6 +13,7 @@ related_functions:
   - mapping
   - list
   - typeof
+search: false
 ---
 
 # sequence 测试

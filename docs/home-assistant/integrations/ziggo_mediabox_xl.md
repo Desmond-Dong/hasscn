@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - media_player
 description: 将 Ziggo Mediabox XL 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Ziggo Mediabox XL** 集成 允许您从 Home Assistant 控制 [Ziggo](https://www.ziggo.nl/) Mediabox XL。

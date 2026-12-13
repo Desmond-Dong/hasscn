@@ -6,6 +6,7 @@ description: 在 ScreenLogic 网关上启动超级氯化。 本页属于 Home As
 related_actions:
   - screenlogic.stop_super_chlorination
   - screenlogic.set_color_mode
+search: false
 ---
 
 # 开始超级氯化

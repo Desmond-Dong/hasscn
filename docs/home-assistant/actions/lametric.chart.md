@@ -5,6 +5,7 @@ domain: lametric
 description: 在 LaMetric 设备上显示由一组数值数据点组成的图表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - lametric.message
+search: false
 ---
 
 # 显示图表

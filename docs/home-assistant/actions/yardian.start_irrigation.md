@@ -3,6 +3,7 @@ title: 启动区域
 action: yardian.start_irrigation
 domain: yardian
 description: 在设定的分钟数内启动某个区域的灌溉。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 启动区域

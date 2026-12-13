@@ -6,6 +6,7 @@ description: 恢复 NZBGet 下载队列。 本页属于 Home Assistant 中文文
 related_actions:
   - nzbget.pause
   - nzbget.set_speed
+search: false
 ---
 
 # 恢复

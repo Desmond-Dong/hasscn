@@ -1,6 +1,7 @@
 ---
 title: '使用 Let''s Encrypt 和 DuckDNS 轻松实现加密'
 description: 在不到 5 分钟内为 Home Assistant 启用加密。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 当 Let's Encrypt 发布时，我们欣喜若狂：终于有了一种简单且免费的方式，让我们的用户可以安全地远程访问自己的家。Let's Encrypt 大大降低了获取和续订 SSL 证书的门槛。然而，这个过程对我们的用户来说仍然可能是一个不小的障碍。它需要在路由器上开放端口，并且要记得定期续订证书。

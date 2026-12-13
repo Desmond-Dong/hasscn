@@ -1,6 +1,7 @@
 ---
 title: 视频：如何配置 Home Assistant
 description: BRUH Automation 制作了一段非常出色的视频，帮助你开始配置 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 视频：如何配置 Home Assistant

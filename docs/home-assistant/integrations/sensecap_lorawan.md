@@ -15,6 +15,7 @@ ha_integration_type: hub
 ha_category:
   - Sensors
 description: 通过 LoRaWAN 监控 SenseCAP 传感器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # SenseCAP

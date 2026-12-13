@@ -5,6 +5,7 @@ domain: husqvarna_automower
 description: 让割草机在指定的工作区域内按给定持续时间割草，覆盖所有计划。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - husqvarna_automower.override_schedule
+search: false
 ---
 
 # 覆盖计划工作区域

@@ -7,6 +7,7 @@ related_conditions:
   - battery.is_low
   - battery.is_level
   - battery.is_charging
+search: false
 ---
 
 # 电池电量不低

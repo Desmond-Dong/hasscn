@@ -9,6 +9,7 @@ related_actions:
   - homematic.put_paramset
   - homematic.reconnect
   - homematic.set_install_mode
+search: false
 ---
 
 # 虚拟按键

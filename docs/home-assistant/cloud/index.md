@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Cloud
 description: 'Home Assistant Cloud 是由我们的合作伙伴 Nabu Casa, Inc. 提供的订阅服务。请访问 他们的网站(https://www.nabucasa.com) 了解更多关于功能、定价以及如何配置 Home Assistant(https://www.nabucasa.com/config。'
+search: false
 ---
 # Home Assistant Cloud
 

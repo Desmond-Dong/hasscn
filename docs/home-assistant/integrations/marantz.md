@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: denonavr
 ha_supporting_integration: Denon AVR Network Receivers
 description: 使用 Denon AVR 网络接收器集成连接并控制您的 Marantz 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Marantz

@@ -14,6 +14,7 @@ related_functions:
   - is_state
   - entity_name
   - area_entities
+search: false
 ---
 
 # 测试实体是否隐藏：is_hidden_entity

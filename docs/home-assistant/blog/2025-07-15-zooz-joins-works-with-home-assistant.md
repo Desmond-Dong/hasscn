@@ -1,6 +1,7 @@
 ---
 title: Zooz 加入 Works with Home Assistant
 description: Z-Wave 设备种类丰富，部分设备在特定地区支持 Long-Range，为你的智能家居带来大量全新选择。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Zooz 加入 Works with Home Assistant

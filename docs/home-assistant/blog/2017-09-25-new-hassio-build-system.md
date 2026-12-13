@@ -1,6 +1,7 @@
 ---
 title: 改进的 Hass.io 构建系统
 description: 我们为 Hass.io 和附加组件引入了全新且改进的 Hass.io 构建系统。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 改进的 Hass.io 构建系统

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 安全审计
 description: Home Assistant 委托 Cure53 进行安全审计，作为我们定期安全评估的一部分。您是安全的。未发现任何身份验证绕过漏洞。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 安全审计

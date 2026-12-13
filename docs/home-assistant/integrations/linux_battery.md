@@ -14,6 +14,7 @@ ha_codeowners:
 ha_platforms:
   - sensor
 description: 将 Linux 电池信息集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Linux Battery** 集成 集成使用本地 Linux 系统中存储在 `/sys/class/power_supply/` 的信息来显示电池当前状态的详细信息。

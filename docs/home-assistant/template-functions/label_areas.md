@@ -15,6 +15,7 @@ related_functions:
   - labels
   - label_id
   - label_name
+search: false
 ---
 
 # 获取带有标签的区域：label_areas

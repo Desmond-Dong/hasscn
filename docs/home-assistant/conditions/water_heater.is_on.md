@@ -6,6 +6,7 @@ description: 测试一个或多个热水器是否已开启。 本页属于 Home 
 related_conditions:
   - water_heater.is_off
   - water_heater.is_operation_mode
+search: false
 ---
 
 # 热水器已开启

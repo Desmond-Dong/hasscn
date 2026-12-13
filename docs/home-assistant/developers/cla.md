@@ -1,6 +1,7 @@
 ---
 title: 贡献者许可协议
 description: Home Assistant 项目的行为准则。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 贡献者许可协议

@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 重置小米空气净化器的滤芯寿命和使用时长。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.fan_set_extra_features
+search: false
 ---
 
 # 风扇重置滤芯

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Link 正式发布
 description: 使用 Alexa 控制连接到 Home Assistant 的任何设备。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 今天我们宣布 Home Assistant 传奇的下一步：Home Assistant Link（前身为 Home Assistant Cloud）。Home Assistant Link 的目标是弥合您本地 Home Assistant 实例与云端服务之间的鸿沟，同时提供最大程度的安全性和隐私保护。

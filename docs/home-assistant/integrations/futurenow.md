@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - light
 description: 关于如何在 Home Assistant 中将 P5 FutureNow 继电器/调光器设备设置为灯的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **P5 FutureNow** 集成 允许您将 [P5](https://www.p5.hu/) FutureNow 继电器/调光器设备用作灯。目前支持的设备：

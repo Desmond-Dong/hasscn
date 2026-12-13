@@ -6,6 +6,7 @@ description: 测试其所有条件是否都通过。 本页属于 Home Assistant
 related_conditions:
   - or
   - not
+search: false
 ---
 
 # 与

@@ -6,6 +6,7 @@ description: 向一组设备上的 Zigbee 簇发送命令。 本页属于 Home A
 related_actions:
   - zha.issue_zigbee_cluster_command
   - zha.set_zigbee_cluster_attribute
+search: false
 ---
 
 # 发送 Zigbee 组命令

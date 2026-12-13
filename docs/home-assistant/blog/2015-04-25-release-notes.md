@@ -1,6 +1,7 @@
 ---
 title: 2015年4月25日发布说明
 description: 引入对折线图、日志簿、ISY994 集线器、Transmission 和 modbus 的支持。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 距离上次更新已经过去一个月，期间又发生了许多变化。以下是新增内容的简要概览。

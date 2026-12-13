@@ -17,6 +17,7 @@ ha_platforms:
   - calendar
   - diagnostics
 description: 根据您的工作日和所在国家的公共假期，检查今天或您选择的某一天是否为工作日。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Workday

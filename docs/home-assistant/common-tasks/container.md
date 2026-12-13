@@ -2,6 +2,7 @@
 title: 常见任务 - Home Assistant Container
 description: Home Assistant Container 安装特有的任务，包括更新容器镜像和管理底层 Docker 环境。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 installation: container
+search: false
 ---
 
 # 常见任务 - Home Assistant Container

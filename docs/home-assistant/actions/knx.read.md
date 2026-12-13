@@ -8,6 +8,7 @@ related_actions:
   - knx.send
   - knx.event_register
   - knx.exposure_register
+search: false
 ---
 
 # 从 KNX 总线读取

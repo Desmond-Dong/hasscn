@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Connect ZBT-1 问题与更换
 description: 经过大量测试，我们发现了故障，但我们正在建立更换计划。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Connect ZBT-1 问题与更换

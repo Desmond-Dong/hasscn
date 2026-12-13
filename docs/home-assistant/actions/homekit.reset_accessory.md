@@ -6,6 +6,7 @@ description: 重置某个 HomeKit 配件。 本页属于 Home Assistant 中文�
 related_actions:
   - homekit.reload
   - homekit.unpair
+search: false
 ---
 
 # 重置配件

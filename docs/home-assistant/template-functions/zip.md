@@ -10,6 +10,7 @@ limited: true
 since: 2024.7
 related_functions:
   - combine
+search: false
 ---
 
 # 组合可迭代对象：zip

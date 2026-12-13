@@ -1,6 +1,7 @@
 ---
 title: 用 Plausible 将我们的网站分析开源
 description: 了解我们如何以及为何在网站上实施分析：通过开源软件实现，不收集个人数据，也不进行追踪。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 用 Plausible 将我们的网站分析开源

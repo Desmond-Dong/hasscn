@@ -6,6 +6,7 @@ description: 测试月亮是否处于渐盈阶段。 本页属于 Home Assistant
 related_conditions:
   - moon.is_waning
   - moon.is_phase
+search: false
 ---
 
 # 月亮渐盈

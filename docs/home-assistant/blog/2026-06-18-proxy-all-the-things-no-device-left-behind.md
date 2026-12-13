@@ -1,6 +1,7 @@
 ---
 title: 万物皆可代理：不让任何设备掉队
 description: 了解 Open Home Foundation 的项目如何帮助您让心爱的旧设备焕发新生，打造更可持续的智能家居。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 万物皆可代理：不让任何设备掉队

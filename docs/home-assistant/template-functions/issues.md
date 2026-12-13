@@ -11,6 +11,7 @@ requires_hass: true
 since: 2024.6
 related_functions:
   - issue
+search: false
 ---
 
 # 获取所有修复问题：issues

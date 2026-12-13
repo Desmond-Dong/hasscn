@@ -7,6 +7,7 @@ description: 检索 Music Assistant 播放器当前活动队列的详细信息�
 related_actions:
   - music_assistant.transfer_queue
   - music_assistant.get_library
+search: false
 ---
 
 # 获取队列详情

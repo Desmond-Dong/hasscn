@@ -7,6 +7,7 @@ related_actions:
   - climate.set_hvac_mode
   - climate.set_humidity
   - climate.set_preset_mode
+search: false
 ---
 
 # 设置恒温器目标温度

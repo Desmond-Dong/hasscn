@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Code of Conduct 2.0
 description: Home Assistant 行为准则已更新，从现在到未来持续守护我们的社区。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant Code of Conduct 2.0

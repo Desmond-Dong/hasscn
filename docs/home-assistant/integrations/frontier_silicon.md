@@ -14,6 +14,7 @@ ha_platforms:
   - media_player
   - switch
 description: 如何将 Frontier Silicon 网络收音机集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 此集成为基于 [Frontier Silicon 芯片组]的网络收音机提供支持。基于这些芯片提供产品的制造商包括 Hama、Medion、Silvercrest、Auna、TechniSat、Revo 和 Pinell。这些设备通常使用 OKTIV 或 UNDOK 应用进行控制。

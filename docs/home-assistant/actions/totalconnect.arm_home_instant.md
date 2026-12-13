@@ -5,6 +5,7 @@ domain: totalconnect
 description: 以在家模式布防报警面板，且无进入延迟。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - totalconnect.arm_away_instant
+search: false
 ---
 
 # 在家即时布防

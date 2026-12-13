@@ -2,6 +2,7 @@
 title: 趣闻
 description: Home Assistant 趣闻 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 sidebar: false
+search: false
 ---
 
 # 趣闻

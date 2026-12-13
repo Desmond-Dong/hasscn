@@ -7,6 +7,7 @@ related_actions:
   - scene.create
   - scene.turn_on
   - scene.reload
+search: false
 ---
 
 # 删除场景

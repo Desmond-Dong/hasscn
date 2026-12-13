@@ -7,6 +7,7 @@ related_actions:
   - upb.link_fade_start
   - upb.link_goto
   - upb.link_deactivate
+search: false
 ---
 
 # 停止链接淡入淡出

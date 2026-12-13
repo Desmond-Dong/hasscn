@@ -6,6 +6,7 @@ description: 从车辆中移除一个预热计划。 本页属于 Home Assistant
 related_actions:
   - teslemetry.add_precondition_schedule
   - teslemetry.remove_charge_schedule
+search: false
 ---
 
 # 移除预热计划

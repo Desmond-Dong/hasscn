@@ -1,6 +1,7 @@
 ---
 title: Speech-to-Phrase 让语音回家 - Voice 第 9 章
 description: 这款新工具为低端硬件带来快速的本地语音处理，并附带一些实用的新语音和 AI 功能 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Speech-to-Phrase 让语音回家 - Voice 第 9 章

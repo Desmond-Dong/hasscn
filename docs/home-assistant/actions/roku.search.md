@@ -3,6 +3,7 @@ title: 搜索
 action: roku.search
 domain: roku
 description: 在 Roku 设备上打开搜索屏幕并输入搜索关键词。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 搜索

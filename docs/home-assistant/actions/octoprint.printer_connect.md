@@ -3,6 +3,7 @@ title: 连接到打印机
 action: octoprint.printer_connect
 domain: octoprint
 description: 指示 OctoPrint 服务器连接到打印机。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 连接到打印机

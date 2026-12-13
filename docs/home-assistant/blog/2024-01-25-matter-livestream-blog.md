@@ -1,6 +1,7 @@
 ---
 title: Matter 现状
 description: 一起回顾我们于 2024 年 1 月 10 日（星期三）播出的 Matter 现状直播的全部精彩亮点。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Matter 现状

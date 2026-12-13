@@ -19,6 +19,7 @@ ha_platforms:
   - sensor
   - switch
 description: 有关如何在 Home Assistant 中集成 ScreenLogic 网关的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Pentair ScreenLogic

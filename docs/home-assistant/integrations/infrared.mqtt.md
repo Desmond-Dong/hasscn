@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 有关如何在 Home Assistant 中通过 MQTT 与暴露红外功能的设备进行交互的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 红外** 集成 允许你通过 MQTT 接入红外发射器或接收器设备。

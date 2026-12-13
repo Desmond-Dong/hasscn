@@ -6,6 +6,7 @@ description: 将自动化或脚本暂停一段设定的时间。 本页属于 Ho
 related_building_blocks:
   - wait_template
   - wait_for_trigger
+search: false
 ---
 
 # 等待时间过去（延迟）

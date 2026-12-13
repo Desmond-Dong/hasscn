@@ -6,6 +6,7 @@ ha_integration_type: virtual
 ha_supporting_domain: hypontech
 ha_supporting_integration: Hypontech Cloud
 description: 使用 Hypontech Cloud 集成连接并控制您的 Nexen 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Nexen

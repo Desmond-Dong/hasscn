@@ -1,6 +1,7 @@
 ---
 title: 嘿，Insteon 用户们！
 description: 汇集最新信息，帮助 Insteon 用户迁移到 Home Assistant。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 嘿，Insteon 用户们！

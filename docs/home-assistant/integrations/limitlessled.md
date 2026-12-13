@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - light
 description: 在 Home Assistant 中设置 LimitlessLED 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **LimitlessLED** 集成 集成可以在 Home Assistant 中控制您的 LimitlessLED 灯。这些灯也被称为 EasyBulb、AppLight、AppLamp、MiLight、LEDme、dekolight 或 iLight。

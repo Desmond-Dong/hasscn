@@ -3,6 +3,7 @@ title: 发送魔术封包
 action: wake_on_lan.send_magic_packet
 domain: wake_on_lan
 description: 发送魔术封包，以唤醒支持 Wake-on-LAN 功能的设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送魔术封包

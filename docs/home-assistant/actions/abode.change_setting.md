@@ -6,6 +6,7 @@ description: 更改 Abode 系统上的一个设置。 本页属于 Home Assistan
 related_actions:
   - abode.capture_image
   - abode.trigger_automation
+search: false
 ---
 
 # 更改设置

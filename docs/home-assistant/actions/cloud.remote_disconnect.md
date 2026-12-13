@@ -5,6 +5,7 @@ domain: cloud
 description: 关闭通过 Home Assistant Link 对您的 Home Assistant 的远程访问。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - cloud.remote_connect
+search: false
 ---
 
 # 禁用 Home Assistant Link 远程访问

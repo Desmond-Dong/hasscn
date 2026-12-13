@@ -1,6 +1,7 @@
 ---
 title: '[更好的解决方案！] TP-Link 提供恢复本地 API 的方法'
 description: TP-Link 上周决定发布一项固件升级，移除了对本地 API 的访问。他们正在部分撤回这一决定。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # [更好的解决方案！] TP-Link 提供恢复本地 API 的方法

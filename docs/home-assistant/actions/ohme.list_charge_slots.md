@@ -6,6 +6,7 @@ response: required
 description: 返回充电时段列表。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - ohme.set_price_cap
+search: false
 ---
 
 # 列出充电时段

@@ -6,6 +6,7 @@ description: 设置输入数字的值。 本页属于 Home Assistant 中文文�
 related_actions:
   - input_number.increment
   - input_number.decrement
+search: false
 ---
 
 # 设置输入数字的值

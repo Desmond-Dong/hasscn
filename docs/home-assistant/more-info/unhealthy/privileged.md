@@ -1,6 +1,7 @@
 ---
 title: 特权模式
 description: 有关未以特权模式运行导致安装被标记为不健康的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 特权模式

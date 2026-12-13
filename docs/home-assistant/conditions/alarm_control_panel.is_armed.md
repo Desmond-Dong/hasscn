@@ -6,6 +6,7 @@ description: 测试一个或多个警报是否已布防。 本页属于 Home Ass
 related_conditions:
   - alarm_control_panel.is_disarmed
   - alarm_control_panel.is_triggered
+search: false
 ---
 
 # 警报已布防

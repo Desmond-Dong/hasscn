@@ -7,6 +7,7 @@ related_triggers:
   - illuminance.cleared
   - illuminance.changed
   - illuminance.crossed_threshold
+search: false
 ---
 
 # 检测到光照

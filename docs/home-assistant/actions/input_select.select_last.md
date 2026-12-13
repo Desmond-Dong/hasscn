@@ -6,6 +6,7 @@ description: 选择输入选择（input select）的最后一个选项。 本页
 related_actions:
   - input_select.select_first
   - input_select.select_option
+search: false
 ---
 
 # 选择输入选择（input select）的最后一个选项

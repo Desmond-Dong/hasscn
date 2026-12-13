@@ -4,6 +4,7 @@ action: overseerr.request_media
 domain: overseerr
 response: required
 description: 在 Seerr 中创建媒体请求。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 请求媒体

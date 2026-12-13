@@ -1,6 +1,7 @@
 ---
 title: OpenDisplay 的新家
 description: 我们很高兴 OpenDisplay 的创造者 Jonas 和 Gabriel 将其开放电子纸标准捐赠给了 Open Home Foundation。了解背后的原因以及接下来的计划。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # OpenDisplay 的新家

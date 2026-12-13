@@ -1,6 +1,7 @@
 ---
 title: iOS 伴侣应用 2023.12：出发！
 description: Bruno Pantaleão 已加入 Nabu Casa，担任 iOS 工程师，将致力于提升 iOS 用户使用伴侣应用的体验。2023.12 为我们带来了 Apple Thread 凭据共享、全新的 WatchOS 图标、**全选**场景切换开关，以及**新功能**链接。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # iOS 伴侣应用 2023.12：出发！

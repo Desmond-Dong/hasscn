@@ -6,6 +6,7 @@ description: 当 Home Assistant 收到发送到 webhook 地址的网络请求时
 related_triggers:
   - event
   - template
+search: false
 ---
 
 # Webhook

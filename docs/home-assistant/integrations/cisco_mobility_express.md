@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - device_tracker
 description: 将 Cisco Mobility Express 无线控制器集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 这是一个用于 [Cisco](https://www.cisco.com) Mobility Express 无线控制器的在线检测（presence detection）扫描器。

@@ -7,6 +7,7 @@ related_actions:
   - rachio.start_watering
   - rachio.set_zone_moisture_percent
   - rachio.stop_watering
+search: false
 ---
 
 # 启动多个区域

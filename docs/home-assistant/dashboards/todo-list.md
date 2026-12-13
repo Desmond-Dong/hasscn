@@ -16,6 +16,7 @@ related:
   - title: List of to-do list integrations
   - docs: /integrations/local_todo/
   - title: Local to-do integration
+search: false
 ---
 
 # 待办事项卡片

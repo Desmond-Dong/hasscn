@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 在 Home Assistant 中使用默认 schema 设置 MQTT 灯的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 灯**（MQTT Light）集成 允许您通过支持的消息 schema（`default`、`json` 或 `template`）之一来控制支持 MQTT 的灯。

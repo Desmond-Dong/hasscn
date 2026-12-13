@@ -3,6 +3,7 @@ title: 设置 ViCare 模式
 action: vicare.set_vicare_mode
 domain: vicare
 description: 按照 Viessmann 的定义设置气候设备的模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置 ViCare 模式

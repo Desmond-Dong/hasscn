@@ -7,6 +7,7 @@ related_conditions:
   - assist_satellite.is_idle
   - assist_satellite.is_processing
   - assist_satellite.is_responding
+search: false
 ---
 
 # 卫星正在监听

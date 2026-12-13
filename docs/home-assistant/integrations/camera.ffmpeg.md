@@ -7,6 +7,7 @@ ha_integration_type: system
 ha_platforms:
   - camera
 description: 如何在 Home Assistant 中通过 FFmpeg 将视频源集成为摄像头的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **FFmpeg 摄像头**集成允许您通过 [FFmpeg](https://www.ffmpeg.org/) 将任何视频源作为 Home Assistant 中的摄像头使用。该视频源必须支持多个同时读取，因为对于每个并发的 Home Assistant 用户，每 10 秒都会建立一条到源的连接。通常这应该不成问题。

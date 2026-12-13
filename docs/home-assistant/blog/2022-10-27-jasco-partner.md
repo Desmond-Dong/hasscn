@@ -1,6 +1,7 @@
 ---
 title: Jasco 加入 Works with Home Assistant
 description: Jasco 以 Z-Wave 合作伙伴身份加入 Works with Home Assistant 合作伙伴计划。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Jasco 加入 Works with Home Assistant

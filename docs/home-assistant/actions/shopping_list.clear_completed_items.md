@@ -6,6 +6,7 @@ description: 从购物清单中移除已完成的条目。 本页属于 Home Ass
 related_actions:
   - shopping_list.complete_item
   - shopping_list.complete_all
+search: false
 ---
 
 # 清除购物清单中已完成的条目

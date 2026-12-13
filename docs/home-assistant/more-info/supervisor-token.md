@@ -8,6 +8,7 @@ related:
   - title: 命令行集成
   - docs: /integrations/shell_command/
   - title: Shell 命令集成
+search: false
 ---
 
 Home Assistant 不再使用 `SUPERVISOR_TOKEN`（或更早的 `HASSIO_TOKEN`）环境变量来调用 Supervisor API。对通过网络使用此令牌调用 Supervisor API 的支持将于 Home Assistant 2027.6.0 结束。此后，任何仍在这样做的内容都将停止工作。

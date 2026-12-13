@@ -16,6 +16,7 @@ related:
   - title: "`from_json` 过滤器"
   - docs: /docs/templating/debugging/
   - title: 模板调试
+search: false
 ---
 
 # 常见模板模式

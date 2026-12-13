@@ -20,6 +20,7 @@ ha_platforms:
   - time
 ha_iot_class: Local Polling
 description: 使用 NeoPool 集成连接并控制您的 Hayward 泳池控制器 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Hayward

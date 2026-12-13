@@ -3,6 +3,7 @@ title: 减少时间
 action: timer_list.subtract_time
 domain: timer_list
 description: 从处于活动或暂停状态的计时器中减去时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 减少时间

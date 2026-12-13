@@ -6,6 +6,7 @@ description: 开始将 UPB 灯光向上或向下渐变至目标亮度。 本页�
 related_actions:
   - upb.light_fade_stop
   - upb.light_blink
+search: false
 ---
 
 # 开始灯光渐变

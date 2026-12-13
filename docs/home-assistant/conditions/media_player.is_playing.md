@@ -6,6 +6,7 @@ description: 测试一个或多个媒体播放器是否正在播放。 本页属
 related_conditions:
   - media_player.is_not_playing
   - media_player.is_paused
+search: false
 ---
 
 # 媒体播放器正在播放

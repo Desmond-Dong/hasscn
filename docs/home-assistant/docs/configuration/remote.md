@@ -6,6 +6,7 @@ related:
   - title: 保护你的实例
   - url: https://www.nabucasa.com/config/remote/
   - title: Home Assistant Link - 远程访问
+search: false
 ---
 
 # 远程访问 Home Assistant

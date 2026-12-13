@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - image_processing
 description: 如何将 QR Code 识别集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **QR Code** 集成 集成支持从摄像头识别二维码。

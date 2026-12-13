@@ -23,6 +23,7 @@ related:
 ha_category:
   - Trackers
 description: 有关如何在本地通过 Home Assistant 追踪 Tile 蓝牙追踪器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Tile BLE

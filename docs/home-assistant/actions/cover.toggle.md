@@ -8,6 +8,7 @@ related_actions:
   - cover.close_cover
   - cover.stop_cover
   - cover.set_cover_position
+search: false
 ---
 
 # 切换卷帘

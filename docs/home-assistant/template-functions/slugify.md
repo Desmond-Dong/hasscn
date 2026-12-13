@@ -12,6 +12,7 @@ since: 0.117
 related_functions:
   - urlencode
   - ordinal
+search: false
 ---
 
 # 转换为 slug 格式：slugify

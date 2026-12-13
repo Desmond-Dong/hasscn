@@ -6,6 +6,7 @@ description: 设置或更新 SimpliSafe PIN。 本页属于 Home Assistant 中�
 related_actions:
   - simplisafe.remove_pin
   - simplisafe.set_system_properties
+search: false
 ---
 
 # 设置 PIN

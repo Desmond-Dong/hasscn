@@ -4,6 +4,7 @@ action: google_assistant_sdk.send_text_command
 domain: google_assistant_sdk
 response: optional
 description: 将命令作为文本查询发送给 Google Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 发送文本命令

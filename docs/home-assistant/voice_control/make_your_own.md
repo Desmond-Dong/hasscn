@@ -4,6 +4,7 @@ related:
   - docs: /voice_control/best_practices/
   - title: 最佳实践
 description: 如果你想开发自己的 Assist 设备，以下是我们能想到的一些实用建议： 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 制作你自己的 Assist 设备

@@ -14,6 +14,7 @@ related_functions:
   - utcnow
   - as_datetime
   - as_timestamp
+search: false
 ---
 
 # 转换为本地时区：as_local

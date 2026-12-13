@@ -7,6 +7,7 @@ related_actions:
   - rachio.pause_watering
   - rachio.stop_watering
   - rachio.start_watering
+search: false
 ---
 
 # 恢复浇水

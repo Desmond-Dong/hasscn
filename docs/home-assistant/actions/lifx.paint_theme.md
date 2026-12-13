@@ -8,6 +8,7 @@ related_actions:
   - lifx.effect_move
   - lifx.set_state
   - lifx.effect_stop
+search: false
 ---
 
 # 绘制主题

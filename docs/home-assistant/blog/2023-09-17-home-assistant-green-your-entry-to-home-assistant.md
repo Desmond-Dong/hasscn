@@ -1,6 +1,7 @@
 ---
 title: 隆重推出 Home Assistant Green：您的 Home Assistant 入门之选
 description: Home Assistant Green 是新用户借助 Home Assistant 开启智能家居的理想方式。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 隆重推出 Home Assistant Green：您的 Home Assistant 入门之选

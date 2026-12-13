@@ -1,6 +1,7 @@
 ---
 title: 了解我们的社区：2024 年 Home Assistant 调查
 description: 今天我们启动了一年一度的社区调查，调查所得的见解将帮助我们让 Home Assistant 更好地反映所有用户的需求。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 了解我们的社区：2024 年 Home Assistant 调查

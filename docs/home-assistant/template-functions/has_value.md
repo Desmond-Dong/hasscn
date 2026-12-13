@@ -14,6 +14,7 @@ related_functions:
   - states
   - is_state
   - state_attr
+search: false
 ---
 
 # 检查实体是否有值：has_value

@@ -6,6 +6,7 @@ description: 按 Channels 应用中设置的秒数向后跳转。 本页属于 H
 related_actions:
   - channels.seek_forward
   - channels.seek_by
+search: false
 ---
 
 # 向后跳转

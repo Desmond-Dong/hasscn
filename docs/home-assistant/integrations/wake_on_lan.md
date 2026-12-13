@@ -14,6 +14,7 @@ ha_platforms:
   - button
   - switch
 description: 在 Home Assistant 中设置 Wake on LAN 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Wake on LAN** 集成 集成可以向支持 [Wake on LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) 的设备发送_魔术数据包_（magic packet），从而将其唤醒。

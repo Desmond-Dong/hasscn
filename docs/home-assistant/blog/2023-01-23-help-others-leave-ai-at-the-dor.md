@@ -1,6 +1,7 @@
 ---
 title: 想帮助他人？请把 AI 留在门外
 description: 像 ChatGPT 这样的 AI 生成的答案往往是错误的。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 想帮助他人？请把 AI 留在门外

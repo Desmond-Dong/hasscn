@@ -1,6 +1,7 @@
 ---
 title: 胸怀大志
 description: 今天，我们五岁了。是时候设定一些目标了。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 胸怀大志

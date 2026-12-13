@@ -1,6 +1,7 @@
 ---
 title: 社区亮点：第27期
 description: 通过蓝图了解设备何时与网络断开连接，用一张卡片锁定你的卡片，并开始在 Home Assistant 中使用统计功能。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点：第27期

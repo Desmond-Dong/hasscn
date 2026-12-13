@@ -12,6 +12,7 @@ related:
   - title: 卡片功能
   - docs: /dashboards/cards/
   - title: 仪表盘卡片
+search: false
 ---
 
 # 磁贴卡片

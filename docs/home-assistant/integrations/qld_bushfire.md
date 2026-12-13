@@ -15,6 +15,7 @@ ha_codeowners:
 ha_platforms:
   - geo_location
 description: 将昆士兰丛林火灾警报（Queensland Bushfire Alert）信息源集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Queensland Bushfire Alert** 集成 集成可让您集成包含昆士兰[丛林火灾警报](https://www.qfes.qld.gov.au/Current-Incidents)的 GeoRSS 信息源。它会从该信息源获取警报，并根据与 Home Assistant 位置的距离进行筛选，显示这些警报的信息。

@@ -6,6 +6,7 @@ description: 在 Verisure Lockguard 智能锁上启用自动上锁。 本页属�
 related_actions:
   - verisure.disable_autolock
   - verisure.capture_smartcam
+search: false
 ---
 
 # 启用自动上锁

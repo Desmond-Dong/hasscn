@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 关于如何在 Home Assistant 中集成 Joaoapps Join 服务的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Joaoapps Join** 集成 集成提供了 [Join](https://joaoapps.com/join) 的动作。在 Home Assistant 中，Joaoapps Join 的功能分为两个部分：Join 集成和 Joaoapps Join 通知平台。通知平台用于向 Joaoapps Join 设备发送消息，而集成则用于访问 Joaoapps Join 提供的其他特殊功能。如有疑问，可以参考其基于的 [API 文档](https://joaoapps.com/join/api/)。

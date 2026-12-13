@@ -6,6 +6,7 @@ description: 从 Assist 卫星设备开始一段对话。 本页属于 Home Assi
 related_actions:
   - assist_satellite.announce
   - assist_satellite.ask_question
+search: false
 ---
 
 # 在卫星设备上开始对话

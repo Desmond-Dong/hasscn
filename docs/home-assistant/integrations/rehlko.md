@@ -15,6 +15,7 @@ ha_platforms:
   - binary_sensor
   - sensor
 description: 支持 Rehlko 设备（前身为 Oncue 和 Kohler Energy） 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Rehlko

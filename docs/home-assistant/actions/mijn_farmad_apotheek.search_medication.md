@@ -7,6 +7,7 @@ description: 通过产品名称或 CNK 搜索 Farmad 药房的目录，并返回
 since: 2026.11
 related_actions:
   - mijn_farmad_apotheek.order_medication
+search: false
 ---
 
 # 搜索药品

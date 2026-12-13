@@ -6,6 +6,7 @@ description: 测试一个或多个实体的挥发性有机化合物比率。 本
 related_conditions:
   - air_quality.is_voc_value
   - air_quality.is_co2_value
+search: false
 ---
 
 # 挥发性有机化合物比率值

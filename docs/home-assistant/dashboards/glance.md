@@ -12,6 +12,7 @@ related:
   - title: 仪表盘卡片
   - docs: /dashboards/naming/
   - title: 实体和卡片命名
+search: false
 ---
 
 # 概览卡片

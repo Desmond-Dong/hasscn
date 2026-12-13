@@ -6,6 +6,7 @@ description: 提高风扇的转速。 本页属于 Home Assistant 中文文档�
 related_actions:
   - fan.decrease_speed
   - fan.set_percentage
+search: false
 ---
 
 # 提高风扇转速

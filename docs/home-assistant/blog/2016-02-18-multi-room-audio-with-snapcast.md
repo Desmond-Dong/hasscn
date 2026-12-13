@@ -1,6 +1,7 @@
 ---
 title: 使用 Snapcast、Mopidy 和 Home Assistant 实现多房间音频
 description: 你想在家里的每个房间听音乐，并且从一个音源进行控制吗？那么多房间音频就是为你准备的。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 使用 Snapcast、Mopidy 和 Home Assistant 实现多房间音频

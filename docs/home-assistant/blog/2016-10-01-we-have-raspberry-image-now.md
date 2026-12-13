@@ -1,6 +1,7 @@
 ---
 title: 我们现在有 Raspberry Pi 镜像了
 description: Home Assistant 的 Raspberry Pi 镜像发布 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 我们现在有 Raspberry Pi 镜像了

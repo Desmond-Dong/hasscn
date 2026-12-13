@@ -1,6 +1,7 @@
 ---
 title: 社区精选，第一期！
 description: 别具一格的 UI、智能厕纸架和 DIY 智能邮箱 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区精选，第一期！

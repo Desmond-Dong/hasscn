@@ -1,6 +1,7 @@
 ---
 title: 合作伙伴更新：HELTUN 已从 Works with Home Assistant 计划中移除
 description: 为了保持透明，我们在此宣布正式将 HELTUN 从 Works with Home Assistant 计划中移除。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 合作伙伴更新：HELTUN 已从 Works with Home Assistant 计划中移除

@@ -3,6 +3,7 @@ title: 应答回调查询
 action: telegram_bot.answer_callback_query
 domain: telegram_bot
 description: 应答在 Telegram 内联键盘上按下按钮的操作。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 应答回调查询

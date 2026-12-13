@@ -13,6 +13,7 @@ ha_platforms:
   - binary_sensor
   - switch
 description: 将远程 Raspberry Pi 的 GPIO 功能集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Raspberry Pi Remote GPIO** 集成 是 Home Assistant 中所有相关 GPIO 平台的基础。有关各平台的配置，请查看它们对应的章节。

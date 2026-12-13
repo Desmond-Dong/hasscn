@@ -13,6 +13,7 @@ related:
   - docs: /dashboards/timer-list/
   - title: 计时器列表卡片
 description: 在一个计时器列表实体中管理多个倒计时计时器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 计时器列表

@@ -5,6 +5,7 @@ domain: aftership
 description: 向 AfterShip 添加一个新的跟踪号。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - aftership.remove_tracking
+search: false
 ---
 
 # 添加跟踪

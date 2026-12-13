@@ -15,6 +15,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Android 设备作为 IP 网络摄像头连接到 Home Assistant 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Android IP Webcam

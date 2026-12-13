@@ -3,6 +3,7 @@ title: 请求摄像头图像
 action: prosegur.request_image
 domain: prosegur
 description: 向 Prosegur 云服务请求摄像头的新图像。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 请求摄像头图像

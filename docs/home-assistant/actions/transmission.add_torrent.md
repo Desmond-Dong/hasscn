@@ -7,6 +7,7 @@ related_actions:
   - transmission.remove_torrent
   - transmission.start_torrent
   - transmission.get_torrents
+search: false
 ---
 
 # 添加种子

@@ -1,6 +1,7 @@
 ---
 title: 2015 年 11 月调查
 description: 关于 Home Assistant 各个部分使用情况的调查结果。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 2015 年 11 月调查

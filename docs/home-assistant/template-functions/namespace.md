@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - range
   - iif
+search: false
 ---
 
 # 创建可变命名空间：namespace

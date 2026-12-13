@@ -5,6 +5,7 @@ domain: input_text
 description: 设置输入文本的值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - input_text.reload
+search: false
 ---
 
 # 设置输入文本的值

@@ -5,6 +5,7 @@ domain: temperature
 description: 当一个或多个温度读数发生变化时触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - temperature.crossed_threshold
+search: false
 ---
 
 # 温度变化

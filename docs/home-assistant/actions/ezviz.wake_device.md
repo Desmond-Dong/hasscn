@@ -3,6 +3,7 @@ title: 唤醒摄像头
 action: ezviz.wake_device
 domain: ezviz
 description: 将处于睡眠模式的 EZVIZ 摄像头唤醒。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 唤醒摄像头

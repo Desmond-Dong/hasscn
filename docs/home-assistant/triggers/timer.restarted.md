@@ -6,6 +6,7 @@ description: 当一个或多个计时器被重新启动时触发。 本页属于
 related_triggers:
   - timer.started
   - timer.paused
+search: false
 ---
 
 # 计时器已重新启动

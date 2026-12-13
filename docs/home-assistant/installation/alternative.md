@@ -2,6 +2,7 @@
 title: 其他系统
 description: 在 Proxmox 或 VMware ESXi 等虚拟机管理程序上运行 Home Assistant，或在 Synology 或 QNAP NAS 的容器中运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 installation_type: alternative
+search: false
 ---
 
 # 其他系统

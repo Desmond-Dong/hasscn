@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 中的 Matter 工作坊公告
 description: 6月15日，我们将展示 Matter 的运作方式，并指导你完成设置。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 中的 Matter 工作坊公告

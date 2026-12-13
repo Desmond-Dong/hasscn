@@ -15,6 +15,7 @@ ha_platforms:
   - diagnostics
   - switch
 description: 通过红外发射器控制 Gree 空调，并使用红外接收器接收来自 Gree 遥控器的命令的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Gree Infrared

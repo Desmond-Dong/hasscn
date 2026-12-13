@@ -10,6 +10,7 @@ ha_category:
   - Calculate a value
 ha_quality_scale: internal
 description: 关于如何在 Home Assistant 中设置植物监测的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 这款**植物监测器**（Plant Monitor）集成 可将植物的湿度、电导率、光照强度、温度和电池电量合并到一个 UI 元素中。它还支持为每项测量设置最小值和最大值，如果测量值不在这些限制范围内，其状态将变为“problem”（问题）。

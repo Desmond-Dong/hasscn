@@ -5,6 +5,7 @@ domain: battery
 description: 在一个或多个电池传感器报告电池电量低后触发。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_triggers:
   - battery.no_longer_low
+search: false
 ---
 
 # 电池电量变低

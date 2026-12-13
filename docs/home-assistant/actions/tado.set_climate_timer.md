@@ -7,6 +7,7 @@ related_actions:
   - tado.set_water_heater_timer
   - tado.set_climate_temperature_offset
   - tado.add_meter_reading
+search: false
 ---
 
 # 设置气候定时器

@@ -1,6 +1,7 @@
 ---
 title: Raspberry Pi 一体化安装程序
 description: 有了新的一体化安装程序，在 Raspberry Pi 上安装 Home Assistant 从未如此简单。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Raspberry Pi 一体化安装程序

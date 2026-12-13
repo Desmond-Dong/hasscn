@@ -1,6 +1,7 @@
 ---
 title: 我的家人可以使用 Home Assistant 吗？
 description: 可以。Home Assistant 支持多用户，每个用户拥有自己的账户和仪表盘。适用于 Android 和 iOS 的 Home Assistant 应用让家中的每个人都能轻松控制家庭。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 我的家人可以使用 Home Assistant 吗？

@@ -6,6 +6,7 @@ description: 在带有内置麦克风的 Magic Home 灯上配置音乐模式。 
 related_actions:
   - flux_led.set_custom_effect
   - flux_led.set_zones
+search: false
 ---
 
 # 设置音乐模式

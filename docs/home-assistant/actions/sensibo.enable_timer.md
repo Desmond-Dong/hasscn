@@ -5,6 +5,7 @@ domain: sensibo
 description: 启动 Sensibo 定时器，在设定的分钟数后打开或关闭 HVAC 设备。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - sensibo.assume_state
+search: false
 ---
 
 # 启用定时器

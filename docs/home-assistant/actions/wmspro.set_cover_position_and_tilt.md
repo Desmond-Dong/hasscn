@@ -4,6 +4,7 @@ action: wmspro.set_cover_position_and_tilt
 domain: wmspro
 description: 同时移动窗帘和倾斜角度至目标位置，避免单个动作被取消。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 since: 2026.8
+search: false
 ---
 
 # 设置窗帘位置和倾斜角度

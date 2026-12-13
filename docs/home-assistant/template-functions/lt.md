@@ -17,6 +17,7 @@ related_functions:
   - ge
   - eq
   - ne
+search: false
 ---
 
 # 小于测试：lt

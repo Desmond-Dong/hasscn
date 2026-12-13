@@ -5,6 +5,7 @@ domain: elkm1
 description: 将 Elk-M1 计数器设置为特定值。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - elkm1.sensor_counter_refresh
+search: false
 ---
 
 # 传感器计数器设置

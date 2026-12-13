@@ -8,6 +8,7 @@ related:
   - title: Logger 集成
   - docs: /common-tasks/os/logs/
   - title: Home Assistant OS 上的日志
+search: false
 ---
 
 # 查看和下载日志

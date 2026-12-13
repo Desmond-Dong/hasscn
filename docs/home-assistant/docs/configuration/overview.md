@@ -6,6 +6,7 @@ related:
   - title: 家庭信息
   - docs: /docs/configuration/
   - title: configuration.yaml 文件
+search: false
 ---
 
 # 配置 Home Assistant

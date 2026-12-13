@@ -6,6 +6,7 @@ description: 为 BSB-LAN 供暖回路设置供暖时间表。 本页属于 Home 
 related_actions:
   - bsblan.set_hot_water_schedule
   - bsblan.sync_time
+search: false
 ---
 
 # 设置供暖时间表

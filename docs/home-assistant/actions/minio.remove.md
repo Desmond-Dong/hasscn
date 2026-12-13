@@ -6,6 +6,7 @@ description: 从 MinIO 存储桶中删除文件。 本页属于 Home Assistant �
 related_actions:
   - minio.get
   - minio.put
+search: false
 ---
 
 # 移除

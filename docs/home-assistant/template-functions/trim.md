@@ -11,6 +11,7 @@ since: 0.7
 related_functions:
   - replace
   - striptags
+search: false
 ---
 
 # 去除空白字符：trim

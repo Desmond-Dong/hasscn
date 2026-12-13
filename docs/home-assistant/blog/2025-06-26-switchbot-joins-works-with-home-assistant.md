@@ -1,6 +1,7 @@
 ---
 title: SwitchBot 加入 Works with Home Assistant 计划
 description: 首批空气净化器和清洁机器人加入该计划，提供 Matter 和蓝牙连接选项。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # SwitchBot 加入 Works with Home Assistant 计划

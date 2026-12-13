@@ -7,6 +7,7 @@ related_actions:
   - ihc.set_runtime_value_bool
   - ihc.set_runtime_value_int
   - ihc.set_runtime_value_float
+search: false
 ---
 
 # 脉冲

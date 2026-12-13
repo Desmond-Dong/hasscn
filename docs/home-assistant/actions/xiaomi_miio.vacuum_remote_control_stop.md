@@ -6,6 +6,7 @@ description: 让小米扫地机器人退出遥控模式。 本页属于 Home Ass
 related_actions:
   - xiaomi_miio.vacuum_remote_control_start
   - xiaomi_miio.vacuum_remote_control_move
+search: false
 ---
 
 # 吸尘器遥控停止

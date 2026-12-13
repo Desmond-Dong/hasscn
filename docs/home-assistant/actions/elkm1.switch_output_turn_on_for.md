@@ -3,6 +3,7 @@ title: 开关输出定时开启
 action: elkm1.switch_output_turn_on_for
 domain: elkm1
 description: 将 Elk-M1 输出开启一段设定的时长。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 开关输出定时开启

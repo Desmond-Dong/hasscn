@@ -1,6 +1,7 @@
 ---
 title: 教程：添加你的第一个集成
 description: 将你的第一个集成添加到 Home Assistant。从一千多个品牌中选择，大多数设置均可通过用户界面完成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 教程：添加你的第一个集成

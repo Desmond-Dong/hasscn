@@ -5,6 +5,7 @@ domain: xiaomi_miio
 description: 开启小米飞利浦智睿护眼台灯二代（Xiaomi Philips Eyecare Smart Lamp 2）的夜灯模式。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - xiaomi_miio.light_night_light_mode_off
+search: false
 ---
 
 # 开启夜灯模式

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - notify
 description: 关于如何将 LlamaLab Automate 通知添加到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **LlamaLab Automate** 集成 使用 Google 云消息服务将消息从 Home Assistant 推送到运行 LlamaLab [Automate](https://llamalab.com/automate/) 应用的 Android 设备。这可以作为 Tasker + AutoRemote 的替代方案。

@@ -12,6 +12,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - sensor
 description: 显示英国火车和公交出发信息的当前状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **UK Transport** 集成 集成将显示从配置的火车站或公交站到指定方向的下一班车出发前的剩余时间（以分钟为单位）。该传感器使用 [transportAPI](https://www.transportapi.com/) 查询实时出发数据，并需要开发者应用 ID 和密钥，可在[此处](https://developer.transportapi.com/)获取。[免费套餐](https://www.transportapi.com/blog/2022/08/introducing-the-home-use-plan-for-transportapi/)每天允许 30 次请求，对于每 48 分钟刷新一次的单个传感器来说已经足够。

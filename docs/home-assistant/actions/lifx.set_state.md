@@ -7,6 +7,7 @@ related_actions:
   - lifx.paint_theme
   - lifx.set_hev_cycle_state
   - lifx.effect_stop
+search: false
 ---
 
 # 设置状态

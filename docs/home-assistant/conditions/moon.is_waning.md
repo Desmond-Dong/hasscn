@@ -6,6 +6,7 @@ description: 测试月亮是否正在亏缺。 本页属于 Home Assistant 中�
 related_conditions:
   - moon.is_waxing
   - moon.is_phase
+search: false
 ---
 
 # 月亮正在亏缺

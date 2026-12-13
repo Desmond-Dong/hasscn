@@ -12,6 +12,7 @@ related:
   - docs: /voice_control/best_practices/
   - title: Assist 最佳实践
 description: 如果您在 kiosk 模式下使用 Home Assistant，例如将平板电脑挂在墙上，则无法访问右上角的 Assist 图标。在这种情况下，请使用仪表盘按钮来启动 Assist。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 从仪表盘启动 Assist

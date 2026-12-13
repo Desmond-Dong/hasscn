@@ -11,6 +11,7 @@ ha_iot_class: Cloud Push
 ha_platforms:
   - diagnostics
 description: 有关如何构建智能家居技能以将 Amazon Alexa 与 Home Assistant 连接的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化控制，且无需用户说出技能名称，例如：

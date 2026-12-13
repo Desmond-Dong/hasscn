@@ -7,6 +7,7 @@ related_actions:
   - soundtouch.create_zone
   - soundtouch.add_zone_slave
   - soundtouch.play_everywhere
+search: false
 ---
 
 # 移除区域跟随者

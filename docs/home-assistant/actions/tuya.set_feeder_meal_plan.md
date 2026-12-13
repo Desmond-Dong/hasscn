@@ -5,6 +5,7 @@ domain: tuya
 description: 设置涂鸦（Tuya）宠物喂食器上的喂食计划。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - tuya.get_feeder_meal_plan
+search: false
 ---
 
 # 设置喂食器喂食计划数据

@@ -13,6 +13,7 @@ related_functions:
   - boolean_test
   - bool
   - sameas
+search: false
 ---
 
 # 测试是否为真：true

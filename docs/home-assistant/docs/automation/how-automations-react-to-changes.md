@@ -8,6 +8,7 @@ related:
   - title: 事件
   - docs: /docs/configuration/state_object/
   - title: 状态与状态对象
+search: false
 ---
 
 # 自动化如何响应变化

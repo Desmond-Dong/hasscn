@@ -4,6 +4,7 @@ action: tibber.get_prices
 domain: tibber
 response: required
 description: 获取指定日期范围内的 Tibber 每小时电价。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 获取电价

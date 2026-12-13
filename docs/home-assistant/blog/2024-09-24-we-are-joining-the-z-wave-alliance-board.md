@@ -1,6 +1,7 @@
 ---
 title: 我们即将加入 Z-Wave Alliance 理事会
 description: 我们将在该理事会中代表 Home Assistant 用户和 Open Home Foundation 的价值观，共同定义 Z-Wave 的未来。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 我们即将加入 Z-Wave Alliance 理事会

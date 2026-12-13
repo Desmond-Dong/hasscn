@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 0.43：IKEA Trådfri、Spotify，我们的 iOS 应用正式上线
 description: 又一个内容满满的版本。三大重磅新功能，外加大量小改进。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 0.43：IKEA Trådfri、Spotify，我们的 iOS 应用正式上线

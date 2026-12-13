@@ -3,6 +3,7 @@ title: 设置对话响应
 action: set_conversation_response
 domain: built_in
 description: 设置当某句话启动自动化时，Assist 说什么或显示什么。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置对话响应

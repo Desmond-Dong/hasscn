@@ -1,6 +1,7 @@
 ---
 title: Home Assistant OS 上的日志
 description: 如何查看 Supervisor、主机和您的应用的日志，查看更早启动的日志，以及在 Home Assistant OS 上将 Home Assistant 日志写入文件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant OS 上的日志

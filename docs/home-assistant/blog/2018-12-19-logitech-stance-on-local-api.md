@@ -1,6 +1,7 @@
 ---
 title: Logitech 对本地 API 的立场
 description: 态度转变，Logitech 现在承诺为其 Harmony Hub 维护本地 XMPP API。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Logitech 对本地 API 的立场

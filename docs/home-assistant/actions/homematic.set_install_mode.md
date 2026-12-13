@@ -9,6 +9,7 @@ related_actions:
   - homematic.set_variable_value
   - homematic.put_paramset
   - homematic.reconnect
+search: false
 ---
 
 # 设置安装模式

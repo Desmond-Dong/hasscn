@@ -18,6 +18,7 @@ related:
   - title: 图片实体卡片
   - docs: /dashboards/picture-glance/
   - title: 图片概览卡片
+search: false
 ---
 
 # 仪表盘动作

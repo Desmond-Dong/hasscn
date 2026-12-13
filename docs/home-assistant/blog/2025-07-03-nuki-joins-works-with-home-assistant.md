@@ -1,6 +1,7 @@
 ---
 title: Nuki 加入 Works with Home Assistant
 description: 三种新型锁具即将加入，均经过我们团队认证，为您带来与 Home Assistant 搭配使用的最佳体验 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Nuki 加入 Works with Home Assistant

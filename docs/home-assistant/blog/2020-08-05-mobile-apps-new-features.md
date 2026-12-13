@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 伴侣应用：新功能与即将推出的功能
 description: 伴侣应用的新功能及正在开发中的内容 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Home Assistant 伴侣应用：新功能与即将推出的功能

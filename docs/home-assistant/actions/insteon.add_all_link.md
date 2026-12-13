@@ -6,6 +6,7 @@ description: 将 Insteon 调制解调器置于 All-Linking 模式以链接设备
 related_actions:
   - insteon.delete_all_link
   - insteon.add_default_links
+search: false
 ---
 
 # 添加 All-Link

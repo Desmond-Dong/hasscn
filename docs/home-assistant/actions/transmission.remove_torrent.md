@@ -6,6 +6,7 @@ description: 从 Transmission 中移除一个种子。 本页属于 Home Assista
 related_actions:
   - transmission.add_torrent
   - transmission.get_torrents
+search: false
 ---
 
 # 移除种子

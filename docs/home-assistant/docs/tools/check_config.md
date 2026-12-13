@@ -4,6 +4,7 @@ description: 用于检查当前配置的脚本 本页属于 Home Assistant 中�
 related:
   - docs: /docs/configuration/#validating-the-configuration
   - title: 验证配置
+search: false
 ---
 
 # check_config

@@ -1,6 +1,7 @@
 ---
 title: NetDaemon 新版本发布：使用 C# 自动化 Home Assistant
 description: NetDaemon 刚刚发布了其面向 Home Assistant 的 .Net 平台新版本 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # NetDaemon 新版本发布：使用 C# 自动化 Home Assistant

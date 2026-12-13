@@ -1,6 +1,7 @@
 ---
 title: 通过 Home Assistant Cloud 使用 Alexa
 description: 'Home Assistant Cloud 是由我们的合作伙伴 Nabu Casa, Inc. 提供的订阅服务。请访问 Nabu Casa 网站(https://www.nabucasa.com/config/amazonalexa/) 获取通过 Home Assistant Cloud 使用 Amazon。'
+search: false
 ---
 # 通过 Home Assistant Cloud 使用 Alexa
 

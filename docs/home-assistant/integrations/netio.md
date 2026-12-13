@@ -16,6 +16,7 @@ ha_platforms:
   - sensor
   - switch
 description: 将 Netio 智能电源插座集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **Netio** 集成 集成允许你控制和监控 [NETIO](https://www.netio-products.com/en/) 智能电源插座、插排和电源分配单元（PDU）。设备输出在 Home Assistant 中以 switch 实体的形式呈现。带计量功能的输出还会提供 传感器 实体。

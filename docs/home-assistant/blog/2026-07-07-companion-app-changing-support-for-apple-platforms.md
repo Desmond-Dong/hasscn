@@ -1,6 +1,7 @@
 ---
 title: Companion 应用：更改对 Apple 平台的支持
 description: 为了给所有人打造更强大的 Companion 应用，我们将停止支持 iOS 15、watchOS 8 和 macOS 11。请继续阅读了解全部详情。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # Companion 应用：更改对 Apple 平台的支持

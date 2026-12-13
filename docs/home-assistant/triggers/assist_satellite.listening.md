@@ -7,6 +7,7 @@ related_triggers:
   - assist_satellite.processing
   - assist_satellite.responding
   - assist_satellite.idle
+search: false
 ---
 
 # 卫星开始聆听

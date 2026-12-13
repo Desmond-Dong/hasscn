@@ -3,6 +3,7 @@ title: 设置定时时间
 action: advantage_air.set_time_to
 domain: advantage_air
 description: 设置用于开启或关闭 Advantage Air 系统的倒计时定时器。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置定时时间

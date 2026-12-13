@@ -7,6 +7,7 @@ related_triggers:
   - assist_satellite.listening
   - assist_satellite.processing
   - assist_satellite.responding
+search: false
 ---
 
 # 卫星变为空闲

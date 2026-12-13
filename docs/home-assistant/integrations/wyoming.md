@@ -22,6 +22,7 @@ ha_platforms:
   - tts
   - wake_word
 description: 将远程语音服务连接到 Home Assistant。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Wyoming Protocol

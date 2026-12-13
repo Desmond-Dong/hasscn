@@ -5,6 +5,7 @@ domain: motion
 description: 测试一个或多个移动传感器是否未检测到移动。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - motion.is_detected
+search: false
 ---
 
 # 未检测到移动

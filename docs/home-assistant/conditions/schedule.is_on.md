@@ -5,6 +5,7 @@ domain: schedule
 description: 测试一个或多个日程块当前是否处于活动状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_conditions:
   - schedule.is_off
+search: false
 ---
 
 # 日程处于开启状态

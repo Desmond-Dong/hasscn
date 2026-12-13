@@ -7,6 +7,7 @@ description: 获取当前在 Sonarr 下载队列中的剧集及其进度和详�
 related_actions:
   - sonarr.get_series
   - sonarr.get_wanted
+search: false
 ---
 
 # 获取队列

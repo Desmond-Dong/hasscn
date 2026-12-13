@@ -8,6 +8,7 @@ related_actions:
   - valve.open_valve
   - valve.set_valve_position
   - valve.toggle
+search: false
 ---
 
 # 停止阀门

@@ -6,6 +6,7 @@ ha_integration_type: system
 ha_iot_class: Local Push
 ha_quality_scale: internal
 description: 使用 SSDP 协议发现网络上的集成。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **简单服务发现协议（SSDP）**（UPnP 的一部分）集成 将扫描网络以查找受支持的设备和服务。发现的集成将显示在配置面板中集成页面的“已发现”部分。

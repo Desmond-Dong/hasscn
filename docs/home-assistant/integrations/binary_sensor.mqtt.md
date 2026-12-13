@@ -45,6 +45,7 @@ ha_platforms:
   - valve
   - water_heater
 description: 有关如何在 Home Assistant 中集成 MQTT 二进制传感器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **MQTT 二进制传感器** 集成 使用收到的 MQTT 消息将二进制传感器的状态设置为 `on`、`off` 或 `unknown`。

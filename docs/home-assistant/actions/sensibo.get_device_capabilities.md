@@ -7,6 +7,7 @@ description: 返回 Sensibo 气候设备在所选 HVAC 模式下支持的设置�
 related_actions:
   - sensibo.full_state
   - sensibo.enable_climate_react
+search: false
 ---
 
 # 获取设备模式能力

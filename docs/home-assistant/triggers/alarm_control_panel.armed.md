@@ -8,6 +8,7 @@ related_triggers:
   - alarm_control_panel.armed_home
   - alarm_control_panel.armed_night
   - alarm_control_panel.armed_vacation
+search: false
 ---
 
 # 警报已布防

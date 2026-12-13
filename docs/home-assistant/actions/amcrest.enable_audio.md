@@ -5,6 +5,7 @@ domain: amcrest
 description: 在 Amcrest 或 Dahua 摄像头上启用音频流。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - amcrest.disable_audio
+search: false
 ---
 
 # 启用音频

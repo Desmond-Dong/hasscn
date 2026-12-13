@@ -17,6 +17,7 @@ ha_platforms:
   - lock
   - sensor
 description: 有关如何将 Tedee 锁集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Tedee

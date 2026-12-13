@@ -1,6 +1,7 @@
 ---
 title: Home Assistant Operating System 和 Home Assistant Container 有什么区别？
 description: Home Assistant Operating System 是推荐的一体化安装方式。Home Assistant Container 适合已经在自己的 Linux 系统上运行 Docker 并希望自行管理的人。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant Operating System 和 Home Assistant Container 有什么区别？

@@ -12,6 +12,7 @@ since: 2024.11
 related_functions:
   - apply
   - iif
+search: false
 ---
 
 # 将宏转换为函数：as_function

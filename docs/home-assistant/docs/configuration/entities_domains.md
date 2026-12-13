@@ -4,6 +4,7 @@ description: 实体是 Home Assistant 的基本构建单元：每个设备、传
 related:
   - docs: /docs/configuration/state_object/
   - title: 状态对象、实体状态和属性
+search: false
 ---
 
 # 实体和域

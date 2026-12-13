@@ -7,6 +7,7 @@ related_actions:
   - soundtouch.play_everywhere
   - soundtouch.add_zone_slave
   - soundtouch.remove_zone_slave
+search: false
 ---
 
 # 创建区域

@@ -6,6 +6,7 @@ description: 打印设备的 All-Link 数据库。 本页属于 Home Assistant �
 related_actions:
   - insteon.load_all_link_database
   - insteon.print_im_all_link_database
+search: false
 ---
 
 # 打印 All-Link 数据库

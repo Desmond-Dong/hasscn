@@ -1,6 +1,7 @@
 ---
 title: HomeWizard 加入 Works with Home Assistant 计划
 description: HomeWizard 推出的 Wi-Fi 设备可帮助您深入了解电力、水和燃气的消耗情况。这些设备以本地方式集成到 Home Assistant 中。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # HomeWizard 加入 Works with Home Assistant 计划

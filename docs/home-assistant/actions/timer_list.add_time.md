@@ -3,6 +3,7 @@ title: 添加时间
 action: timer_list.add_time
 domain: timer_list
 description: 为活动或已暂停的计时器添加时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 添加时间

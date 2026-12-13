@@ -7,6 +7,7 @@ related_triggers:
   - battery.started_charging
   - battery.level_changed
   - battery.level_crossed_threshold
+search: false
 ---
 
 # 电池停止充电

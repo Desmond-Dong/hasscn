@@ -6,6 +6,7 @@ description: 暂停自动化或脚本，直到模板为真，可设置超时时�
 related_building_blocks:
   - wait_for_trigger
   - delay
+search: false
 ---
 
 # 等待模板

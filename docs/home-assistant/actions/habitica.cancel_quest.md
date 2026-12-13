@@ -4,6 +4,7 @@ action: habitica.cancel_quest
 domain: habitica
 response: optional
 description: 取消尚未开始的 Habitica 任务并重置邀请。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 取消待处理的任务

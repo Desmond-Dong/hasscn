@@ -6,6 +6,7 @@ description: 测试其所有条件是否均不通过。 本页属于 Home Assist
 related_conditions:
   - and
   - or
+search: false
 ---
 
 # Not

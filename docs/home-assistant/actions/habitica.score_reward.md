@@ -4,6 +4,7 @@ action: habitica.score_reward
 domain: habitica
 response: optional
 description: 使用金币购买自定义的 Habitica 奖励。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 购买奖励

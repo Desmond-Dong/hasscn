@@ -12,6 +12,7 @@ related:
   - url: https://www.nabucasa.com
   - title: Home Assistant Link
 description: 在本教程中，我们将创建一个自动化，让 Assist 每天向您发送一份摘要。Assist 会告诉您今天的天气和日历日程。它还会将摘要发送到您的即时通讯软件。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 通过 Assist 获取每日摘要

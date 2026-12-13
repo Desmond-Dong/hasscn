@@ -6,6 +6,7 @@ description: 将灌溉区域的自动浇水计划暂停到指定的日期和时�
 related_actions:
   - hydrawise.resume
   - hydrawise.start_watering
+search: false
 ---
 
 # 暂停自动浇水

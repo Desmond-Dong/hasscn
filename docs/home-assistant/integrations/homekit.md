@@ -12,6 +12,7 @@ ha_codeowners:
 ha_platforms:
   - diagnostics
 description: 在 Home Assistant 中设置 HomeKit Bridge 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **HomeKit Bridge** 集成 集成可以让您的 Home Assistant 实体（entity）在 Apple HomeKit 中可用，

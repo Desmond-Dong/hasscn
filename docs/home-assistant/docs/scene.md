@@ -6,6 +6,7 @@ related:
   - title: 场景集成
   - docs: /docs/automation/which-tool-to-use/
   - title: 该使用哪种工具
+search: false
 ---
 
 # 场景

@@ -1,6 +1,7 @@
 ---
 title: Home Assistant 中的 AI
 description: 了解如何在 Home Assistant 中使用 AI，用您自己的话控制您的家、为您的自动化添加 AI，以及设置和修复您的系统。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # Home Assistant 中的 AI

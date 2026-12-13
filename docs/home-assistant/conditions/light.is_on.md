@@ -6,6 +6,7 @@ description: 测试一个或多个灯当前是否已打开。 本页属于 Home 
 related_conditions:
   - light.is_off
   - light.is_brightness
+search: false
 ---
 
 # 灯已打开

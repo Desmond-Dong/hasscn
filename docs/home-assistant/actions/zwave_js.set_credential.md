@@ -7,6 +7,7 @@ description: 为 Z-Wave 门锁上的现有用户添加或更新 PIN 码或密码
 related_actions:
   - zwave_js.set_user
   - zwave_js.delete_credential
+search: false
 ---
 
 # 设置凭据

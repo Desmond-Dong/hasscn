@@ -3,6 +3,7 @@ title: 设置睡眠模式
 action: litterrobot.set_sleep_mode
 domain: litterrobot
 description: 设置 Litter-Robot 的睡眠模式和开始时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 设置睡眠模式

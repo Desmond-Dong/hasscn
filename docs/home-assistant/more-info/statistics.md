@@ -1,6 +1,7 @@
 ---
 title: 未列出预期的数据源
 description: 关于预期的数据源未列出时的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 # 未列出预期的数据源

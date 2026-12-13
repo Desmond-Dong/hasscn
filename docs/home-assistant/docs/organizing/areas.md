@@ -13,6 +13,7 @@ related:
   - title: Using areas in templates
   - docs: /dashboards/dashboards/#overview-dashboard
   - title: Overview dashboard
+search: false
 ---
 
 # 区域

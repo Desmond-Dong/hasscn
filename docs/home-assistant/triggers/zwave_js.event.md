@@ -6,6 +6,7 @@ description: 在 Z-Wave JS 控制器、驱动或节点事件上触发，包括 H
 related_triggers:
   - zwave_js.value_updated
   - event
+search: false
 ---
 
 # 收到 Z-Wave JS 事件

@@ -6,6 +6,7 @@ description: 测试一个或多个节点上的 Z-Wave 值是否等于给定值�
 related_conditions:
   - zwave_js.config_parameter
   - zwave_js.node_status
+search: false
 ---
 
 # Z-Wave JS value

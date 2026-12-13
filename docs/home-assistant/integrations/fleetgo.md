@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - device_tracker
 description: 关于如何将 FleetGO 用作设备追踪器的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 **FleetGO** 集成 允许您将配备 [FleetGO](https://fleetgo.com) 硬件的车辆集成到 Home Assistant 中。它可以让您查看车辆的某些详细信息，还可以在地图上显示您的车辆。

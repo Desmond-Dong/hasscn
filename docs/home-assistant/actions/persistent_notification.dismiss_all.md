@@ -6,6 +6,7 @@ description: 从 Home Assistant 前端移除所有持久通知。 本页属于 H
 related_actions:
   - persistent_notification.create
   - persistent_notification.dismiss
+search: false
 ---
 
 # 关闭所有持久通知

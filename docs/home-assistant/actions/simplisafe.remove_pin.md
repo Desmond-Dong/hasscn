@@ -6,6 +6,7 @@ description: 通过标签或值移除 SimpliSafe PIN。 本页属于 Home Assist
 related_actions:
   - simplisafe.set_pin
   - simplisafe.set_system_properties
+search: false
 ---
 
 # 移除 PIN

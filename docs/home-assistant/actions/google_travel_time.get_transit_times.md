@@ -6,6 +6,7 @@ response: required
 description: 使用公共交通检索两个地点之间的路线备选方案和出行时间。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - google_travel_time.get_travel_times
+search: false
 ---
 
 # 获取公交出行时间

@@ -6,6 +6,7 @@ description: 在 LIFX Clean 灯泡上启动或停止 HEV（Clean）循环。 本
 related_actions:
   - lifx.set_state
   - lifx.effect_pulse
+search: false
 ---
 
 # 设置 HEV 循环状态

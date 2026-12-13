@@ -1,6 +1,7 @@
 ---
 title: 社区亮点：第九期
 description: DSMR Reader 加载项，并用 Laundry 卡片展示洗衣机状态 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区亮点：第九期

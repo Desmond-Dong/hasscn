@@ -6,6 +6,7 @@ description: 从 MinIO 存储桶下载文件到本地文件系统。 本页属�
 related_actions:
   - minio.put
   - minio.remove
+search: false
 ---
 
 # 获取

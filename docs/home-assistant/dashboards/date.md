@@ -6,6 +6,7 @@ description: 日期卡片以多种格式和尺寸显示当前日期。 本页属
 related:
   - docs: /docs/configuration/basic/
   - title: 设置您的时区
+search: false
 ---
 
 # 日期卡片

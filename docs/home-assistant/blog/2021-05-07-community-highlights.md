@@ -1,6 +1,7 @@
 ---
 title: 社区精选：第 20 期
 description: 为您自己的 Lovelace 仪表板带来新灵感，上手浏览器扩展，并体验最新 ESPHome 版本中的脉冲计组件 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # 社区精选：第 20 期

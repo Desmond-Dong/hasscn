@@ -1,6 +1,7 @@
 ---
 title: '[10月2日更新：数据共享将变为可选] Philips Hue 将强制用户把数据上传至 Hue 云端'
 description: 要控制您的灯光，您很快就需要创建一个账户，并将数据共享给 Hue 云端。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。
+search: false
 ---
 
 # [10月2日更新：数据共享将变为可选] Philips Hue 将强制用户把数据上传至 Hue 云端

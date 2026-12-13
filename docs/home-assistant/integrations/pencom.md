@@ -13,6 +13,7 @@ ha_quality_scale: legacy
 ha_platforms:
   - switch
 description: 如何使用 Pencom Designs 8 通道继电器板。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
+search: false
 ---
 
 [Pencom Design](https://www.pencomdesign.com/) 是一家为商业和工业应用生产计算机控制的继电器、I/O 和定制电路板的制造商。此与 [Pencom 继电器控制板](https://www.pencomdesign.com/relay-boards) 的接口设计为通过以太网转串口适配器（NPort）工作。每个开关（继电器）都可以被打开/关闭，并且可以读取继电器的状态。

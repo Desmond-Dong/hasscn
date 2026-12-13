@@ -6,6 +6,7 @@ response: required
 description: 返回通过 URL 或文件路径提供的图像中的主色调 RGB 颜色。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。
 related_actions:
   - color_extractor.turn_on
+search: false
 ---
 
 # 获取主色调

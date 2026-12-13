@@ -6,6 +6,7 @@ description: 使用旧版文本转语音平台在媒体播放器上播放一条�
 related_actions:
   - tts.speak
   - tts.clear_cache
+search: false
 ---
 
 # 播放 TTS 消息
