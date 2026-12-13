@@ -114,7 +114,7 @@ monthly_peaks:
 
 Docker 用户必须通过在运行命令中添加 `--device /dev/ttyUSB21:/dev/ttyUSB21` 来允许 Docker 访问 USB 转串口转换器：
 
-```text
+```hass
 $ docker run --device /dev/ttyUSB0:/dev/ttyUSB0 -d --name="home-assistant" -v /home/USERNAME/hass:/config -v /etc/localtime:/etc/localtime:ro --net=host {{ site.installation.container }}
 ```
 

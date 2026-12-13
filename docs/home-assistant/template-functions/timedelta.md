@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 timedelta(
     days: float = 0,
     seconds: float = 0,

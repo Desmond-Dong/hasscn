@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 tuple(
     value: Any,
 ) -> bool

@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 wrap(
     value: Any,
     min_value: Any,

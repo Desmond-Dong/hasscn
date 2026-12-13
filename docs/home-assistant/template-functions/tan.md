@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```python
+```signature
 tan(
     value: Any,
     default: Any,

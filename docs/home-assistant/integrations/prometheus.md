@@ -265,7 +265,7 @@ Renaming the entity or its device doesn't change the entity ID.
 
 Prometheus 导出器还会为系统中配置的每个区域、实体和楼层导出几个信息指标：`area_info`、`entity_info` 和 `floor_info`（如果配置了命名空间，则带有命名空间前缀）。如果您想在查询中使用该层级的指标，可以跨指标进行连接（join），从而将这些标签获取到各个传感器上。例如，要显示每个区域平均的温度传感器，您可以这样做：
 
-```text
+```promql
 avg by (area) (
   sensor_temperature_celsius
     * on(entity) group_left(area)

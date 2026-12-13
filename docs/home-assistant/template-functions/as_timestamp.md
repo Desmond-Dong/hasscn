@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```python
+```signature
 as_timestamp(
     value: datetime | str,
     default: Any,

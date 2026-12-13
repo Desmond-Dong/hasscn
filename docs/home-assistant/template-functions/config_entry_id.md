@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```python
+```signature
 config_entry_id(
     entity_id: str,
 ) -> str | None

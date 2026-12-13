@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```python
+```signature
 dict(
     **kwargs: Any,
 ) -> dict

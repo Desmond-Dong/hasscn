@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```python
+```signature
 first(
     value: list,
 ) -> Any

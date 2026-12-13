@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```python
+```signature
 sha1(
     value: str,
 ) -> str

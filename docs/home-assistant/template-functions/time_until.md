@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```python
+```signature
 time_until(
     value: datetime,
     precision: int = 1,

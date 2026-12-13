@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 divisibleby(
     value: int,
     num: int,

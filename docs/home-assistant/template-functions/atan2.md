@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 atan2(
     y: Any,
     x: Any,

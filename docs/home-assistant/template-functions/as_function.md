@@ -98,7 +98,7 @@ round(
 
 </details>
 
-```python
+```signature
 as_function(
     macro: Macro,
 ) -> Callable

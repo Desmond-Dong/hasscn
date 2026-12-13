@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 entity_name(
     entity_id: str,
     *,

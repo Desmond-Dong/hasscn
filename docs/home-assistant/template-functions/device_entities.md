@@ -114,7 +114,7 @@ round(
 
 </details>
 
-```python
+```signature
 device_entities(
     device_id: str,
 ) -> list[str]

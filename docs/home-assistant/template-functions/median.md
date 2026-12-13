@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```python
+```signature
 median(
     *args: list | float,
     default: Any,

@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 trim(
     value: str,
     chars: str | None = None,

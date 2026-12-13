@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```python
+```signature
 set(
     value: list,
 ) -> set

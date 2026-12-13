@@ -13,7 +13,7 @@ description: 关于如何在 Home Assistant 中启用 logger 集成的说明。 
 
 每条日志记录的格式如下：
 
-```text
+```txt
 [timestamp] [level] [thread] [namespace] [message]
 ```
 

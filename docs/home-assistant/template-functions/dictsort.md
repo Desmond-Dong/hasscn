@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```python
+```signature
 dictsort(
     value: dict,
     case_sensitive: bool = False,

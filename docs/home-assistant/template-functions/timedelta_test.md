@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 timedelta(
     value: Any,
 ) -> bool

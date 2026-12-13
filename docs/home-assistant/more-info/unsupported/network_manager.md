@@ -25,7 +25,7 @@ Supervisor 利用主机上的 Network Manager 向附加组件提供网络信息�
 
 `/etc/NetworkManager/NetworkManager.conf`：
 
-```text
+```txt
 [main]
 dns=default
 plugins=keyfile
@@ -41,7 +41,7 @@ backend=journal
 
 `/etc/NetworkManager/system-connections/default`：
 
-```text
+```txt
 [connection]
 id=Supervisor default
 uuid=b653440a-544a-4e4f-aef5-6c443171c4f8
@@ -59,7 +59,7 @@ method=auto
 
 `/etc/network/interfaces`：
 
-```text
+```txt
 source /etc/network/interfaces.d/*
 
 auto lo

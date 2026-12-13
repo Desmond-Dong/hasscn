@@ -100,7 +100,7 @@ Home Assistant Container 运行后，应可通过 `http://<host>:8123` 访问 Ho
 
 当容器停止或重启时，Docker 会发送 `SIGTERM`，然后在超时后强制停止容器，默认超时为 10 秒。Home Assistant 可能需要更长时间来关闭其数据库。如果它在完成之前被停止，下次启动时会记录如下警告：
 
-```text
+```txt
 Ended unfinished session
 The system could not validate that the sqlite3 database at //config/home-assistant_v2.db was shutdown cleanly
 ```

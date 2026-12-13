@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 value | timestamp_custom(
     date_format: str = "%Y-%m-%d %H:%M:%S",
     local: bool = True,

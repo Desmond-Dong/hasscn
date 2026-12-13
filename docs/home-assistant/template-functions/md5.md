@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```python
+```signature
 md5(
     value: str,
 ) -> str

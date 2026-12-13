@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 groupby(
     value: list,
     attribute: str,

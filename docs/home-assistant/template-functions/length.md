@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```python
+```signature
 length(
     value: Sized,
 ) -> int

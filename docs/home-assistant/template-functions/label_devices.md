@@ -109,7 +109,7 @@ round(
 
 </details>
 
-```python
+```signature
 label_devices(
     label_id_or_name: str,
 ) -> list[str]

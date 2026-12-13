@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 multiply(
     value: Any,
     amount: float,

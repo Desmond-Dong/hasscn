@@ -7,7 +7,7 @@ description: 所有 Home Assistant 项目所采用的许可证 本页属于 Home
 
 Home Assistant 源代码依据以下许可证发布。
 
-```text
+```txt
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

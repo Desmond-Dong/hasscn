@@ -306,7 +306,7 @@ template:
 我们可以定义一个自定义事件数据模板来帮助过滤事件。例如，如果我们想要允许多个发件人，这会非常方便。
 我们定义以下模板，当 `sender` 的一部分为 `@example.com` 时返回 true：
 
-```jinja
+```jinja2
 {{ "@example.com" in sender }}
 ```
 

@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```python
+```signature
 is_defined(
     value: Any,
 ) -> Any

@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```python
+```signature
 ordinal(
     value: int | str,
 ) -> str

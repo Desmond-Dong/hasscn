@@ -13,7 +13,7 @@ description: Home Assistant 现在可以自动检测并设置你网络中的某�
 
 要启用发现组件，请在你的 `home-assistant.conf` 中添加以下内容：
 
-```ini
+```conf
 [discovery]
 ```
 

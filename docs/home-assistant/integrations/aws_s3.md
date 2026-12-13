@@ -152,7 +152,7 @@ description: 关于如何设置 AWS S3 存储桶作为备份位置的说明。 �
 
 备份存储在存储桶的根目录下：
 
-```text
+```txt
 s3://my-bucket/
 ├── backup-2025-02-01.tar
 ├── backup-2025-02-01.metadata.json
@@ -164,7 +164,7 @@ s3://my-bucket/
 
 备份存储在路径前缀中：
 
-```text
+```txt
 s3://my-bucket/home-assistant/
 ├── backup-2025-02-01.tar
 ├── backup-2025-02-01.metadata.json
@@ -176,7 +176,7 @@ s3://my-bucket/home-assistant/
 
 备份存储在嵌套前缀中：
 
-```text
+```txt
 s3://my-bucket/backups/home-assistant/
 ├── backup-2025-02-01.tar
 ├── backup-2025-02-01.metadata.json

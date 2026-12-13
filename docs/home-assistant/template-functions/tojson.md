@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```python
+```signature
 value | tojson(
     indent: int | None = None,
 ) -> str

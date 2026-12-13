@@ -40,7 +40,7 @@ description: 在 Pi Zero W 上安装 Home Assistant（Hassbian） 本页属于 H
 配置文件的内容应该类似于这样：
 （你可能需要根据自己的配置进行调整，提示请见[这里](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)）
 
-```text
+```txt
 network={
     ssid="YOUR_WIFI_NETWORK_NAME_HERE"
     psk="YOUR_WIFI_PASSWORD_HERE"

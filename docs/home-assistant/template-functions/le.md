@@ -90,7 +90,7 @@ round(
 
 </details>
 
-```python
+```signature
 le(
     value: Any,
     other: Any,

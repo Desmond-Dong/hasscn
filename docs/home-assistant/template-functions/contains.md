@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 contains(
     value: str | list | dict,
     item: Any,

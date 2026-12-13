@@ -37,7 +37,7 @@ ha resolution healthcheck
 
 您需要在 Network Manager 的配置中设置连接 uri。您可以通过将以下内容添加到 `/etc/NetworkManager/NetworkManager.conf` 来实现：
 
-```text
+```txt
 [connectivity]
 uri=http://checkonline.home-assistant.io/online.txt
 interval=600

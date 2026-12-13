@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 acos(
     value: Any,
     default: Any,

@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 as_local(
     value: datetime,
 ) -> datetime

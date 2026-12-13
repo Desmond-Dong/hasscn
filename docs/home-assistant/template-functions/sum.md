@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 sum(
     value: list,
     attribute: str | None = None,

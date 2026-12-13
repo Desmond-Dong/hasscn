@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 issue(
     domain: str,
     issue_id: str,

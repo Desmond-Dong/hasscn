@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 datetime(
     value: Any,
 ) -> bool

@@ -81,7 +81,7 @@ round(
 
 </details>
 
-```python
+```signature
 ord(
     character: str,
 ) -> int

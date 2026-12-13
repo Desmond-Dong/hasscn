@@ -981,6 +981,6 @@ actions:
 
 类似地，`502 Bad Gateway` 也意味着你的 UniFi Protect 应用程序可能没有在运行。
 
-```text
+```log
 uiprotect.NvrError: Fetching Camera List failed: 404 - Reason: Not Found
 ```

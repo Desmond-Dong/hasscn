@@ -97,7 +97,7 @@ round(
 
 </details>
 
-```python
+```signature
 timedelta_string(
     value: timedelta,
     precision: int = 1,

@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 select(
     value: list,
     *args: str,

@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 truncate(
     value: str,
     length: int = 255,

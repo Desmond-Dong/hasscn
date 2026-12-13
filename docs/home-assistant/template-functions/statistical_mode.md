@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```python
+```signature
 statistical_mode(
     *args: list | float,
     default: Any,

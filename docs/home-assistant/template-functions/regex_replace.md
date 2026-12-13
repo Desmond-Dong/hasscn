@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 regex_replace(
     value: str,
     find: str = "",

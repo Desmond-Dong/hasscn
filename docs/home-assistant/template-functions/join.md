@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 join(
     value: list,
     separator: str = "",

@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```python
+```signature
 value | from_json(
     default: Any = <raises error>,
 ) -> Any

@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 iterable(
     value: Any,
 ) -> bool

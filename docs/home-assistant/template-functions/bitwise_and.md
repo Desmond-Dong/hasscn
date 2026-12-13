@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 bitwise_and(
     first_value: Any,
     second_value: Any,

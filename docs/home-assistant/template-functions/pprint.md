@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 pprint(
     value: Any,
 ) -> str

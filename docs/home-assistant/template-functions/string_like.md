@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 string_like(
     value: Any,
 ) -> bool

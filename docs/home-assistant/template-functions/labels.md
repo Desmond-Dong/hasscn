@@ -111,7 +111,7 @@ round(
 
 </details>
 
-```python
+```signature
 labels() -> list[str]
 labels(
     lookup_value: str,

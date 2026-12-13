@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```python
+```signature
 sin(
     value: Any,
     default: Any,

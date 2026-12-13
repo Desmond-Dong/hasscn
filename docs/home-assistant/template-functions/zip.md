@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 zip(
     *iterables: Iterable,
 ) -> list[tuple]

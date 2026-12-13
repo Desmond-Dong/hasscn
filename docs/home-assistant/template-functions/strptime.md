@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 strptime(
     string: str,
     fmt: str,

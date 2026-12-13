@@ -96,7 +96,7 @@ round(
 
 </details>
 
-```python
+```signature
 is_state_attr(
     entity_id: str,
     attribute: str,

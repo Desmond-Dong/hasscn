@@ -90,7 +90,7 @@ round(
 
 </details>
 
-```python
+```signature
 safe(
     value: str,
 ) -> str

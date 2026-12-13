@@ -114,7 +114,7 @@ round(
 
 </details>
 
-```python
+```signature
 area_entities(
     area_name_or_id: str,
 ) -> list[str]

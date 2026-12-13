@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 float(
     value: Any,
 ) -> bool

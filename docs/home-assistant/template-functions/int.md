@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 int(
     value: Any,
     default: Any,

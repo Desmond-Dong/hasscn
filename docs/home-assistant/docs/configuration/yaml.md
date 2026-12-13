@@ -118,7 +118,7 @@ light: !include lights.yaml
 
 如果您看到以下消息：
 
-```text
+```txt
 found character '\t' that cannot start any token
 ```
 
@@ -136,7 +136,7 @@ YAML 将 `Y`、`true`、`Yes`、`ON` 都视为 `true`，将 `n`、`FALSE`、`No`
 
 不加引号可能会产生如下错误：
 
-```text
+```txt
 not a valid value for dictionary value @ data
 ```
 

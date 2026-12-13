@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 remap(
     value: Any,
     in_min: Any,

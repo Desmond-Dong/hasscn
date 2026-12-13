@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 value | default(
     default_value: Any = "",
     boolean: bool = false,

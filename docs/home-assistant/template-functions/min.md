@@ -95,7 +95,7 @@ round(
 
 </details>
 
-```python
+```signature
 min(
     *args: list | float,
     case_sensitive: bool = False,

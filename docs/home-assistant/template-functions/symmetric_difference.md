@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 symmetric_difference(
     value: list,
     other: list,

@@ -87,7 +87,7 @@ round(
 
 </details>
 
-```python
+```signature
 namespace(
     **kwargs: Any,
 ) -> Namespace

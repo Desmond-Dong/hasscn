@@ -3,7 +3,6 @@ const fs = require('fs');
 const path = require('path');
 const { SECTIONS, SRC, parseFm } = require('./sections.cjs');
 const { renderLiquid } = require('./liquid.cjs');
-const { normalizeFenceLang } = require('./text-normalize.cjs');
 const { loadJson, INTEG_DIR, loadActions, loadSiteData, buildIntegrationFm, buildPageFm, buildPageCtx } = require('./context.cjs');
 
 const TGT = path.join(__dirname, '..', '..', 'docs', 'home-assistant');
@@ -40,7 +39,6 @@ function renderClean(sec, rel) {
   let out = renderLiquid(body, { ...buildPageCtx(fm), site: siteCtx }, []);
   out = out.replace(/\{\{current_version\}\}/g, CURRENT_VERSION);
   for (const [re, to] of BODY_PATCHES) out = out.replace(re, to);
-  out = normalizeFenceLang(out);
   if (((out.match(/^\s*```/gm) || []).length) % 2 === 1) out = `${out.replace(/\s+$/, '')}\n\`\`\``;
   return out.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]+$/gm, '');
 }

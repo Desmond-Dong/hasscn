@@ -112,7 +112,7 @@ round(
 
 </details>
 
-```python
+```signature
 floor_areas(
     floor_id_or_name: str,
 ) -> list[str]

@@ -2680,7 +2680,7 @@ logger:
 
 每个 `*_state_address` 在启动时会按顺序读取，除非配置了其他方式。如果您在日志中看到以下错误，说明某个组地址未能在 Home Assistant 发出的 GroupValueRead 请求的时限内被读取。
 
-```text
+```log
 > Could not sync group address '1/2/3' (Entity name - Feature)
 > Error: KNX bus did not respond in time (2.0 secs) to GroupValueRead request for: '1/2/3'
 ```
@@ -2703,7 +2703,7 @@ logger:
 
 如果您在日志中发现以下错误，说明您的配置中似乎存在重复的实体。
 
-```text
+```log
 Platform knx does not generate unique IDs. ID 1/2/3 already exists - ignoring platform.name
 ```
 

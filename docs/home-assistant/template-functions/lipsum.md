@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 lipsum(
     n: int = 5,
     html: bool = true,

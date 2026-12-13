@@ -83,7 +83,7 @@ round(
 
 </details>
 
-```python
+```signature
 lower(
     value: str,
 ) -> str

@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 clamp(
     value: Any,
     min_value: Any,

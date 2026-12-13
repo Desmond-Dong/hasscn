@@ -41,7 +41,7 @@ push_secret:
 在 [My Apps Page](https://foursquare.com/developers/apps) 上注册您的应用（APP）后，您会获得一个 `CLIENT_ID`，并且需要指定一个 `REDIRECT_URL`，它可以是您喜欢的任何 URL，但由于系统会通过 HTTP GET 请求将访问令牌发送到该 URL，因此它应该是一个会忽略 `access_token` HTTP GET 变量的 URL。一个不错的选择是使用您的 Home Assistant 的 URL。
 在浏览器中访问以下 URL：
 
-```text
+```txt
 https://foursquare.com/oauth2/authenticate?client_id=CLIENT_ID&response_type=token&redirect_uri=YOUR_REGISTERED_REDIRECT_URI
 ```
 

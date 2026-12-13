@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 indent(
     value: str,
     width: int | str = 4,

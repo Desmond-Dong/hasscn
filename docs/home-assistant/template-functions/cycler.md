@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```python
+```signature
 cycler(
     *items: Any,
 ) -> Cycler

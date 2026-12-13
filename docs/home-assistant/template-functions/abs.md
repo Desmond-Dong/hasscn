@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```python
+```signature
 value | abs() -> number
 ```
 

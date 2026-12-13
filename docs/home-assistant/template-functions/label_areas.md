@@ -111,7 +111,7 @@ round(
 
 </details>
 
-```python
+```signature
 label_areas(
     label_id_or_name: str,
 ) -> list[str]

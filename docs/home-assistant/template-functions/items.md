@@ -84,7 +84,7 @@ round(
 
 </details>
 
-```python
+```signature
 items(
     value: dict,
 ) -> list[tuple]

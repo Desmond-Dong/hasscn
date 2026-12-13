@@ -22,7 +22,7 @@ Home Assistant 有一段时间缺少的一个功能就是与用户沟通的方�
 
 要启用全新的 notify 组件，请将以下内容添加到你的 `home-assistant.conf` 中：
 
-```ini
+```conf
 [notify]
 platform=pushbullet
 api_key=ABCDEFGHJKLMNOPQRSTUVXYZ

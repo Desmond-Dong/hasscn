@@ -94,7 +94,7 @@ round(
 
 </details>
 
-```python
+```signature
 difference(
     value: list,
     other: list,

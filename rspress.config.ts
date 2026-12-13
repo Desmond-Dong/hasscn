@@ -52,6 +52,19 @@ export default defineConfig({
 
   markdown: {
     remarkPlugins: [mdiIconPlugin],
+    shiki: {
+      // 上游文档使用的自定义/别名围栏语言（见 Shiki languages）
+      langAlias: {
+        signature: 'python',
+        hass: 'text',
+        promql: 'text',
+        conf: 'ini',
+        jinja2: 'jinja',
+        YAML: 'yaml',
+        JSON: 'json',
+        KQL: 'kusto',
+      },
+    },
     link: {
       checkDeadLinks: false,
       checkAnchors: false,

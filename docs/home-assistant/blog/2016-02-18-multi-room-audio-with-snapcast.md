@@ -34,7 +34,7 @@ Mopidy 可以使用多个配置文件运行，每个配置文件都会扩展前�
 
 核心配置由所有实例共享：
 
-```ini
+```conf
 [mpd]
 hostname = ::
 
@@ -53,7 +53,7 @@ password = <redacted>
 
 在拥有本地媒体文件的计算机上添加本地配置：
 
-```ini
+```conf
 [local]
 media_dir = <your/music/here>
 ```
@@ -62,7 +62,7 @@ media_dir = <your/music/here>
 
 最后，与 Snapcast 连接的 Mopidy 实例需要特殊配置。请使用不同的端口运行，以避免在你的计算机上运行第二个 Mopidy 实例时发生冲突。音频输出会发送到一个命名管道——Snapcast 将从那里读取。请注意，你可能需要根据你的系统和音频源调整音频输出属性。
 
-```ini
+```conf
 [mpd]
 hostname = ::
 port = 6601

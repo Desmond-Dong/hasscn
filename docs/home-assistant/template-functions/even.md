@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```python
+```signature
 even(
     value: int,
 ) -> bool

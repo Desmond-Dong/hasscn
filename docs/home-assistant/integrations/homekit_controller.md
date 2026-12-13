@@ -298,7 +298,7 @@ Home Assistant 不使用 `netdisco` 来发现 HomeKit 设备，因此如果它�
 
 您可能会看到如下所示的日志条目：
 
-```text
+```log
 HomeKit device update skipped as previous poll still in flight
 ```
 

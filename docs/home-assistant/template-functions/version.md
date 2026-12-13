@@ -91,7 +91,7 @@ round(
 
 </details>
 
-```python
+```signature
 version(
     value: str,
 ) -> AwesomeVersion

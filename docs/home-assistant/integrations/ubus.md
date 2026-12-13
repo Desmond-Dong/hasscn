@@ -175,7 +175,7 @@ file
 
 4. 如果您看到如下所示的 Python 堆栈跟踪，请检查您的配置中的用户名/密码是否正确。
 
-    ```text
+    ```txt
     17-04-28 10:43:30 INFO (MainThread) [homeassistant.loader] Loaded device_tracker from homeassistant.components.device_tracker
     17-04-28 10:43:30 INFO (MainThread) [homeassistant.loader] Loaded device_tracker.ubus from homeassistant.components.device_tracker.ubus
     17-04-28 10:43:30 INFO (MainThread) [homeassistant.setup] Setting up device_tracker
@@ -192,7 +192,7 @@ file
 
 5. 如果您看到类似以下的行以与配置中的检查间隔相对应的时间间隔（默认为 12 秒）重复出现，则说明 Home Assistant 正在正确轮询路由器，您需要查看路由器返回的内容。
 
-    ```text
+    ```txt
     17-04-28 10:50:34 INFO (Thread-7) [homeassistant.components.device_tracker.ubus] Checking ARP
     ```
 
@@ -215,7 +215,7 @@ _这些步骤要求您的 Home Assistant 设备上已安装 `tcpdump`，并且�
 6. 在打开的窗口中，找到第一行显示 `POST /ubus` 的内容。右键单击此行，选择 Follow，然后选择 HTTP Stream，以仅查看此连接的 HTTP 流。
 7. 第一个 `POST` 将显示 Home Assistant 登录 ubus 并接收返回的会话标识符。它看起来类似于这样：
 
-    ```text
+    ```txt
     POST /ubus HTTP/1.1
     Host: 10.68.0.1
     Accept: */*
@@ -237,7 +237,7 @@ _这些步骤要求您的 Home Assistant 设备上已安装 `tcpdump`，并且�
 8. 在上面的响应中，显示 `"result":[0,` 的部分表明 ubus 成功接受了登录。如果这不是 `0`，请在线搜索您收到的数字对应的 ubus 状态，并解决它所揭示的任何问题。
 9. 否则，回到 Wireshark 主窗口，点击过滤器栏右侧显示 `tcp.stream eq 0` 处的 `x`。向下滚动，直到找到下一个 `POST /ubus` 行，然后再次查看 HTTP 流。此请求是 Home Assistant 实际请求信息，看起来类似于以下内容：
 
-    ```text
+    ```txt
     POST /ubus HTTP/1.1
     Host: 10.68.0.1
     Accept: */*

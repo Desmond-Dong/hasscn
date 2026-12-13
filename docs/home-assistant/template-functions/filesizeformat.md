@@ -82,7 +82,7 @@ round(
 
 </details>
 
-```python
+```signature
 filesizeformat(
     value: int | float,
     binary: bool = False,

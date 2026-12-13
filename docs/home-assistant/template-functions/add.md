@@ -85,7 +85,7 @@ round(
 
 </details>
 
-```python
+```signature
 add(
     value: Any,
     amount: float,

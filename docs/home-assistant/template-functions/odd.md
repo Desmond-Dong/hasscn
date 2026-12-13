@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```python
+```signature
 odd(
     value: int,
 ) -> bool

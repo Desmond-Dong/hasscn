@@ -91,7 +91,7 @@ round(
 
 </details>
 
-```python
+```signature
 lt(
     value: Any,
     other: Any,

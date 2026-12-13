@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 log(
     value: Any,
     base: Any = e,

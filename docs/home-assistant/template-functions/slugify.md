@@ -92,7 +92,7 @@ round(
 
 </details>
 
-```python
+```signature
 slugify(
     value: str,
     separator: str = "_",

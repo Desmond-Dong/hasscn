@@ -5,7 +5,7 @@ description: Home Assistant 项目的行为准则。 本页属于 Home Assistant
 
 # 贡献者许可协议
 
-```text
+```txt
 By making a contribution to this project, I certify that:
 
 (a) The contribution was created in whole or in part by me and I

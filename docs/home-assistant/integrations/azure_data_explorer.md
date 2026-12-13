@@ -61,7 +61,7 @@ description: Azure Data Explorer 集成的设置 本页属于 Home Assistant 中
 2. 前往 **Query**。
 3. 逐条编写并执行以下语句，将 <> 之间的占位内容替换为之前复制的值（包括括号）。
 
-```kql
+```KQL
 // Give the Service Principal write access to the database
 .add database ['<databasename>'] ingestors ('aadapp=<ApplicationID>;<DirectoryID>');
 
@@ -77,7 +77,7 @@ description: Azure Data Explorer 集成的设置 本页属于 Home Assistant 中
 
 以下是一个使用免费集群的示例，供参考：
 
-```kql
+```KQL
 .add database ['HomeAssistant'] ingestors ('aadapp=b5253d02-c8f4-1234-a0f0-818491ba2a1f;72f123bf-86f1-41af-91ab-2d7cd011db93');
 
 .add database ['HomeAssistant'] viewers ('aadapp=b5253d02-c8f4-1234-a0f0-818491ba2a1f;72f123bf-86f1-41af-91ab-2d7cd011db93');

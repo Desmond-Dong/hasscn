@@ -93,7 +93,7 @@ round(
 
 </details>
 
-```python
+```signature
 pack(
     value: Any,
     format_string: str,

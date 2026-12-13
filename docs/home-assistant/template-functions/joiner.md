@@ -86,7 +86,7 @@ round(
 
 </details>
 
-```python
+```signature
 joiner(
     separator: str = ", ",
 ) -> Joiner
