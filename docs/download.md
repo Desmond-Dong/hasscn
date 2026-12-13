@@ -43,7 +43,7 @@ og:
 
 | 版本   | 类型   | 版本号 | 下载链接                                                                                                                |
 | ------ | ------ | ------ | ----------------------------------------------------------------------------------------------------------------------- |
-| 稳定版 | 安装包 | 1.5.0 | [国内加速](https://gh-proxy.org/https://github.com/ha-china/ha-windows/releases/download/1.5.0/HomeAssistantWindows.exe) |
+| 稳定版 | 安装包 | 1.5.0 | [国内加速](https://gh-proxy.org/https://github.com/ha-china/ha-windows/releases/download/v1.5.0/HomeAssistantWindows.exe) |
 
 :::tip 提示
 国内用户无法访问GitHub的用户建议选择"国内加速"链接以获得更快的下载速度，国际用户可直接使用原始。
