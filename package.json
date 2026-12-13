@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "rspress build && node scripts/cleanup-search-index.cjs",
+    "build": "rspress build",
     "check": "biome check --write",
     "dev": "rspress dev",
     "format": "prettier --write .",

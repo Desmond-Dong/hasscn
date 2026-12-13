@@ -5,6 +5,8 @@ import { analyticsPlugin } from './scripts/analytics-plugin';
 import { globalNav } from './scripts/nav-config';
 import mdiIconPlugin from './scripts/remark-mdi-icon';
 import fenceLangPlugin from './scripts/remark-fence-lang';
+import remarkPageMeta from './scripts/remark-page-meta';
+import { slimClientDataPlugin } from './scripts/rspress-plugin-slim-client-data';
 import { companionSidebar, homeAssistantSidebar } from './scripts/sidebar-config';
 
 const llmsExcludedRoutes = new Set([
@@ -56,7 +58,7 @@ export default defineConfig({
     // （signature/hass/conf/…）改写成 Shiki 内置语言，无法识别的语言回退纯文本。
     // 注意：Rspress 2.2（Shiki 4）的惰性加载阶段不应用 shiki.langAlias，
     // 仅在 codeToHast 阶段生效，因此别名方案会报 “Language `xxx` not found”。
-    remarkPlugins: [fenceLangPlugin, mdiIconPlugin],
+    remarkPlugins: [fenceLangPlugin, mdiIconPlugin, remarkPageMeta],
     link: {
       checkDeadLinks: false,
       checkAnchors: false,
@@ -65,7 +67,7 @@ export default defineConfig({
 
   search: false,
 
-  plugins: [analyticsPlugin()],
+  plugins: [slimClientDataPlugin(), analyticsPlugin()],
 
   sitemap: {
     siteUrl: 'https://www.hasscn.top',
@@ -81,12 +83,6 @@ export default defineConfig({
   webMcp: false,
 
   builderConfig: {
-    resolve: {
-      alias: {
-        // 置空内置搜索索引数据：search/webMcp 均已关闭，避免 ~2.8MB 页面元数据进入客户端主包
-        'virtual-page-data': path.join(__dirname, 'scripts/empty-page-data.mjs'),
-      },
-    },
     html: {
       tags: [
         {
