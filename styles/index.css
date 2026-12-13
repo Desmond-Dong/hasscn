@@ -581,3 +581,263 @@ html.dark .rp-doc img[src*="/companion-assets/macOS.svg"] {
     padding: 0 12px;
   }
 }
+
+/* ==========================================================================
+   文档页视觉统一（与首页同一套圆角卡片 / 渐变 / 蓝色品牌语言）
+   仅使用 Rspress 公开的 BEM 类名，不改变 DOM 结构。
+   ========================================================================== */
+
+:root {
+  --doc-card-radius: 24px;
+  --doc-card-radius-sm: 16px;
+  --doc-card-border: var(--rp-c-divider);
+  --doc-card-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  --doc-card-shadow-sm: 0 10px 28px rgba(15, 23, 42, 0.05);
+  --doc-accent-soft: color-mix(in srgb, var(--rp-c-brand) 12%, transparent);
+  --doc-accent-softer: color-mix(in srgb, var(--rp-c-brand) 4%, transparent);
+  --doc-accent-border: color-mix(in srgb, var(--rp-c-brand) 24%, var(--rp-c-divider));
+}
+
+html.dark,
+[data-theme='dark'] {
+  --doc-card-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --doc-card-shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* 文档内容区顶部的柔和品牌色光晕，呼应首页背景 */
+.rp-doc-layout__doc {
+  background: radial-gradient(
+    90% 420px at 50% -120px,
+    color-mix(in srgb, var(--rp-c-brand) 9%, transparent),
+    transparent 72%
+  );
+  background-repeat: no-repeat;
+}
+
+/* 页面标题（首个 h1）：沿用首页 Hero / 特性卡片的渐变与圆角 */
+.rp-doc h1:first-of-type {
+  position: relative;
+  margin: 0 0 2.75rem !important;
+  padding: 2rem 2.25rem 1.9rem !important;
+  border: 1px solid var(--doc-card-border);
+  border-radius: var(--doc-card-radius);
+  background:
+    radial-gradient(
+      120% 150% at 0% 0%,
+      color-mix(in srgb, var(--rp-c-brand) 18%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(135deg, var(--rp-c-bg), var(--rp-c-bg-soft));
+  box-shadow: var(--doc-card-shadow);
+  font-size: clamp(1.85rem, 1.25rem + 1.5vw, 2.6rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--rp-c-text-1);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 首页风格的 eyebrow（纯装饰，不进入正文结构） */
+.rp-doc h1:first-of-type::before {
+  content: 'DOCUMENTATION';
+  display: block;
+  margin-bottom: 0.85rem;
+  padding-left: 18px;
+  background: linear-gradient(90deg, var(--rp-c-brand) 0 8px, transparent 8px) left center / 8px 8px no-repeat;
+  color: var(--rp-c-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+}
+
+/* 右上角的品牌光晕，呼应首页卡片 */
+.rp-doc h1:first-of-type::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rp-c-brand) 22%, transparent),
+    transparent 68%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* 标题内的 frontmatter tag */
+.rp-doc h1:first-of-type .rp-badge {
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+/* 标题区紧跟的 LLMs 操作按钮：与首页按钮统一的胶囊样式 */
+.rp-doc h1:first-of-type:has(+ .rp-llms-container) {
+  margin-bottom: 1.1rem !important;
+}
+
+.rp-doc h1:first-of-type + .rp-llms-container {
+  margin: 0 0 2.25rem;
+  gap: 10px;
+}
+
+.rp-llms-button {
+  height: 36px;
+  border: 1px solid var(--doc-card-border);
+  border-radius: 999px;
+  background: var(--rp-c-bg-soft);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-llms-button:hover {
+  color: var(--rp-c-brand);
+  border-color: var(--doc-accent-border);
+  background: var(--doc-accent-softer);
+  box-shadow: var(--doc-card-shadow-sm);
+}
+
+/* 二级标题：首页卡片同款渐变强调线 */
+.rp-doc h2 {
+  position: relative;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rp-c-divider-light);
+}
+
+.rp-doc h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 72px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--rp-c-brand), var(--rp-c-brand-light));
+}
+
+/* 标题区已经有分隔，不再叠加默认的第一条分割线 */
+.rp-doc h2:first-of-type::before {
+  display: none;
+}
+
+.rp-doc h3 {
+  color: var(--rp-c-text-1);
+}
+
+/* 表格：卡片化 */
+.rp-doc table {
+  border: 1px solid var(--doc-card-border) !important;
+  border-radius: var(--doc-card-radius-sm) !important;
+  box-shadow: var(--doc-card-shadow-sm);
+}
+
+.rp-doc thead {
+  background: linear-gradient(90deg, var(--doc-accent-soft), var(--doc-accent-softer));
+}
+
+.rp-doc tbody tr:hover {
+  background: var(--doc-accent-softer);
+}
+
+/* 提示块：与卡片一致的圆角与阴影 */
+.rp-callout {
+  border-radius: var(--doc-card-radius-sm);
+  border: 1px solid var(--doc-card-border);
+  box-shadow: var(--doc-card-shadow-sm);
+}
+
+/* 引用块：品牌色左侧强调条 */
+.rp-doc blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--rp-c-brand);
+  border-radius: 0 var(--doc-card-radius-sm) var(--doc-card-radius-sm) 0;
+  background: var(--doc-accent-softer);
+}
+
+.rp-doc blockquote p {
+  margin: 0 !important;
+}
+
+/* 折叠块：卡片化 */
+.rp-doc details {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1.25rem;
+  border: 1px solid var(--doc-card-border);
+  border-radius: var(--doc-card-radius-sm);
+  background: var(--rp-c-bg-soft);
+}
+
+.rp-doc details[open] {
+  background: var(--rp-c-bg);
+  box-shadow: var(--doc-card-shadow-sm);
+}
+
+.rp-doc details summary {
+  padding: 0.75rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rp-doc details:hover {
+  background: var(--rp-c-bg-soft);
+}
+
+/* 代码块：卡片化 */
+.rp-codeblock {
+  border-radius: var(--doc-card-radius-sm);
+  border: 1px solid var(--doc-card-border);
+  box-shadow: var(--doc-card-shadow-sm);
+}
+
+.rp-codeblock__title {
+  background: linear-gradient(90deg, var(--doc-accent-soft), var(--doc-accent-softer));
+  font-weight: 600;
+}
+
+/* 左侧目录当前项：首页按钮式渐变 */
+.rp-sidebar-item--active,
+.rp-sidebar-item--active:hover {
+  color: var(--rp-c-brand) !important;
+  background: linear-gradient(90deg, var(--doc-accent-soft), var(--doc-accent-softer)) !important;
+  font-weight: 500 !important;
+}
+
+/* 上一页 / 下一页：卡片化 */
+.rp-prev-next-page {
+  gap: 16px;
+}
+
+.rp-prev-next-page__item {
+  padding: 16px 20px;
+  border: 1px solid var(--doc-card-border);
+  border-radius: var(--doc-card-radius-sm);
+  background: var(--rp-c-bg-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-prev-next-page__item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: var(--doc-accent-border);
+  background: var(--rp-c-bg);
+  box-shadow: var(--doc-card-shadow-sm);
+}
+
+@media (max-width: 768px) {
+  .rp-doc h1:first-of-type {
+    margin-bottom: 2rem !important;
+    padding: 1.5rem 1.35rem !important;
+    border-radius: 20px;
+    font-size: 1.7rem !important;
+  }
+
+  .rp-doc h1:first-of-type::before {
+    margin-bottom: 0.65rem;
+  }
+}
