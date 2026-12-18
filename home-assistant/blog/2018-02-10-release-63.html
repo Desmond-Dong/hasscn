@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0.63：实体注册表、SQL 传感器、Mercedes 汽车 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-9ce6c573f6e4.e89442eaca.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="0.63：实体注册表、SQL 传感器、Mercedes 汽车 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="使用新的实体注册表为您的设备保留实体 ID，将查询结果显示为传感器，还集成了又一款汽车。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/blog/2018-02-10-release-63.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/blog/2018-02-10-release-63.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="使用新的实体注册表为您的设备保留实体 ID，将查询结果显示为传感器，还集成了又一款汽车。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/blog/2018-02-10-release-63.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2018-02-0.63/components.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/blog/2018-02-10-release-63.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客首页</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-12-03-a-new-home-for-opendisplay" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">OpenDisplay 的新家</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-12-02-release-202612" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">2026.12：遮阳帘之下 🪟</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-12-01-companion-app-ending-support-for-android-6" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Companion app：结束对 Android 6.0 的支持</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-19-community-day-2026-you-knocked-it-out-of-the-park" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">2026 社区日：你们的表现太出色了！</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-18-aeotec-joins-works-with-home-assistant" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Aeotec 加入 Works with Home Assistant</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-11-no-device-left-behind-home-assistant-connect-aux-2" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">不让任何设备掉队：Home Assistant Connect AUX-2</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-04-release-202611" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">2026.11: A lot in store!</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-03-naming-things-in-home-assistant" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">由您的反馈塑造的 Home Assistant 命名方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-10-29-what-the-heck-2026-everyone-at-home-gets-a-say" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">"What the Heck?!" 2026：家中人人都有发言权</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-10-27-everything-smart-home-joins-works-with-home-assistant" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Everything Smart Home 加入 Works with Home Assistant 计划</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="063实体注册表sql-传感器mercedes-汽车"><a href="#063实体注册表sql-传感器mercedes-汽车" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>0.63：实体注册表、SQL 传感器、Mercedes 汽车</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><a href="/home-assistant/integrations/#version/0.63" class="rp-link"><img src="/home-assistant/images/blog/2018-02-0.63/components.png" style="border:0;box-shadow:none"/></a></p>
+<h2 class="rp-toc-include" id="移除-python-34-支持的日期已确定"><a href="#移除-python-34-支持的日期已确定" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除 Python 3.4 支持的日期已确定</h2>
+<p>正如<a href="/home-assistant/blog/2017-10-06-deprecating-python-3.4-support/" class="rp-link">十月份宣布的</a>，我们将在 2018 年放弃对 Python 3.4 的支持。我们现在已经决定，在两个版本之后的 0.65 中，支持的最低 Python 版本将提升至 3.5.3。这不会影响大多数用户。如果您使用的是 Hass.io、最新的 Debian 稳定版（Stretch）或其衍生版本（Raspbian、Ubuntu），那么您已经没有问题。</p>
+<h2 class="rp-toc-include" id="实体注册表entity-registry"><a href="#实体注册表entity-registry" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体注册表（Entity Registry）</h2>
+<p>本版本引入了实体注册表。实体注册表允许集成保留实体 ID。这意味着我们会自动为设备分配一个实体 ID。该 ID 是被保留的，因此其他设备永远不会获得该实体 ID。这也意味着，作为用户，您将能够自定义这些设备的实体 ID。</p>
+<p>要利用实体注册表，集成需要为其每个实体定义一个唯一 ID。唯一 ID 是我们能够唯一标识设备且不可配置的东西。因此序列号和 MAC 地址是可以的，而 IP 地址或名称则不行。</p>
+<p>在本版本中定义了唯一 ID 的集成示例有 Z-Wave、Hue、Nest、LIFX、Sonos、Apple TV。</p>
+<p>要更新将分配给您的设备的实体 ID，请更新 <code>&lt;config&gt;/entity_registry.yaml</code> 并重启 Home Assistant（即时重新加载计划在未来的版本中实现）。</p>
+<p>实体注册表将在第一次看到设备时为其分配一个实体 ID。这应该与之前一直使用的实体 ID 相同。如果不是这样，请更新注册实体以将其改回旧的实体 ID。</p>
+<p>我们正在围绕实体注册表规划很多很酷的功能。敬请期待！</p>
+<h2 class="rp-toc-include" id="新平台"><a href="#新平台" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>新平台</h2>
+<ul>
+<li>添加来自 Pollen.com 的过敏/疾病传感器平台 ([@bachya] - [#11573]) ([sensor.pollen docs]) (new-platform)</li>
+<li>添加 Goalfeed 平台 ([@craigjmidwinter] - [#11098]) ([goalfeed docs]) (new-platform)</li>
+<li>添加 Melissa（HVAC/空调）组件 ([@kennedyshead] - [#11503]) ([melissa docs]) ([sensor.melissa docs]) (new-platform)</li>
+<li>Mediaroom ([@dgomes] - [#11864]) ([media_player.mediaroom docs]) (new-platform)</li>
+<li>添加小米万能红外遥控器（Chuangmi IR）([@cnrd] - [#11891]) ([remote.xiaomi_miio docs]) (new-platform)</li>
+<li>SQL 传感器 ([@dgomes] - [#12142]) ([sensor.sql docs]) (new-platform)</li>
+<li>添加 Mercedes me 组件 ([@ReneNulschDE] - [#11743]) (new-platform)</li>
+</ul>
+<h2 class="rp-toc-include" id="0631-版本---2-月-12-日"><a href="#0631-版本---2-月-12-日" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>0.63.1 版本 - 2 月 12 日</h2>
+<ul>
+<li>修复 Alexa Step Volume ([@lucasweb78] - [#12314]) ([alexa docs])</li>
+<li>从 netatmo 中移除唯一 ID ([@balloob] - [#12317]) ([binary_sensor.netatmo docs]) ([camera.netatmo docs]) ([sensor.netatmo docs])</li>
+<li>允许通过实体注册表覆盖名称 ([@balloob] - [#12292])</li>
+<li>实体注册表遵循实体命名空间 ([@balloob] - [#12313])</li>
+<li>修复 Alexa Brightness Controller 的 Report State ([@lucasweb78] - [#12318]) ([alexa docs])</li>
+<li>处理 Alexa.LockController 时始终返回 lockState == LOCKED ([@lucasweb78] - [#12328]) ([alexa docs])</li>
+<li>修复平台依赖 ([@balloob] - [#12330])</li>
+</ul>
+<h2 class="rp-toc-include" id="0632-版本---2-月-14-日"><a href="#0632-版本---2-月-14-日" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>0.63.2 版本 - 2 月 14 日</h2>
+<ul>
+<li>修复 MercedesMe - 添加对不支持功能的检查 ([@ReneNulschDE] - [#12342]) (mercedesme docs) (binary_sensor.mercedesme docs) (device_tracker.mercedesme docs) (sensor.mercedesme docs)</li>
+<li>修复 WUnderground 名称 ([@OttoWinter] - [#12346]) ([sensor.wunderground docs])</li>
+<li>更新 beacontools ([@citruz] - [#12368]) ([sensor.eddystone_temperature docs])</li>
+<li>引入 zone_id 以标识播放器+区域 ([@sdague] - [#12382]) ([media_player.yamaha docs])</li>
+<li>将 limitlessled 降级到 1.0.8 ([@amelchio] - [#12403]) ([light.limitlessled docs])</li>
+</ul>
+<h2 class="rp-toc-include" id="0633-版本---2-月-17-日"><a href="#0633-版本---2-月-17-日" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>0.63.3 版本 - 2 月 17 日</h2>
+<ul>
+<li>python-miio 版本提升。（关闭：#12389，关闭：#12298）([@syssi] - [#12392]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])</li>
+<li>修复 isy994 组件中的 3 个小问题 ([@OverloadUT] - [#12421]) ([isy994 docs])</li>
+<li>减轻 met.no 服务器的负载，yr.no 传感器 ([@danielhiversen] - [#12435])</li>
+<li>修复 contentRating 错误 ([@ryanm101] - [#12445]) ([media_player.plex docs])</li>
+<li>修复灯光模板以将亮度作为整数返回 ([@andrey-git] - [#12447]) ([light.template docs])</li>
+<li>优化记录器清除 ([@amelchio] - [#12448])</li>
+<li>[SQL 传感器] 始终关闭会话 ([@dgomes] - [#12452]) ([sensor.sql docs])</li>
+</ul>
+<h2 class="rp-toc-include" id="如果您需要帮助"><a href="#如果您需要帮助" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如果您需要帮助……</h2>
+<p>……请随时使用我们非常活跃的<a href="https://community.home-assistant.io/" target="_blank" rel="noopener noreferrer" class="rp-link">论坛</a>，或加入我们的<a href="https://discord.gg/home-assistant" target="_blank" rel="noopener noreferrer" class="rp-link">聊天</a>。发布说明已启用评论，但更建议您使用前述沟通渠道。谢谢。</p>
+<h2 class="rp-toc-include" id="报告问题"><a href="#报告问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报告问题</h2>
+<p>遇到了本版本引入的问题？请在我们的<a href="https://github.com/home-assistant/home-assistant/issues" target="_blank" rel="noopener noreferrer" class="rp-link">问题跟踪器</a>中报告。请确保填写问题模板中的所有字段。</p>
+<!-- -->
+<h2 class="rp-toc-include" id="不向后兼容的变更"><a href="#不向后兼容的变更" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>不向后兼容的变更</h2>
+<ul>
+<li>
+<p>更新了传感器名称 ([@philklei] - [#12084]) ([sensor.tahoma docs]) (breaking change)</p>
+</li>
+<li>
+<p>最初 Canary 摄像头是按位置添加的，并且仅显示因运动而捕获的图像。现在它按设备添加（每个位置可以有多个设备）并支持实时流。([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)</p>
+</li>
+<li>
+<p>避免 influxdb 填满连接池：influxdb 的 <code>retry_queue_limit</code> 配置变量不再有任何效果，可以移除。([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)</p>
+</li>
+<li>
+<p>在 ([@OttoWinter] - [#12041]) 中修复了默认实体名称中的一些拼写错误。这导致以下 <code>entity_id</code> 变更：</p>
+<ul>
+<li><a href="/home-assistant/integrations/seven_segments" class="rp-link">七段数码管显示</a>：<code>image_processing.seven_segement_ocr_[...]</code> → <code>image_processing.seven_segment_ocr_[...]</code></li>
+<li><a href="/home-assistant/integrations/rainbird#switch" class="rp-link">Rain Bird 开关</a>：<code>switch.sprinker_[...]</code> → <code>switch.sprinkler_[...]</code></li>
+<li><a href="/home-assistant/integrations/openevse" class="rp-link">OpenEVSE 传感器</a>：<code>sensor.ambient_termperature</code> → <code>sensor.ambient_temperature</code></li>
+<li><a href="/home-assistant/integrations/fido" class="rp-link">Fido</a>：<code>sensor.[...]_internaltional_remaining</code> → <code>sensor.[...]_international remaining</code></li>
+</ul>
+</li>
+<li>
+<p>从 0.64 版本开始，Home Assistant 将默认清除超过 10 天的已记录状态历史。如果您想将记录的数据保留更长时间，必须配置保留天数：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">recorder</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  purge_keep_days</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 30</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>如果您想保留之前从不删除历史的默认行为，请使用以下配置：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">recorder</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  purge_interval</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>([@amelchio] - [#11976])</p>
+</li>
+<li>
+<p>修复系统监视器中重复的 entity_ids ([@fanaticDavid] - [#12124]) ([sensor.systemmonitor docs]) (breaking change)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:left">资源</th><th style="text-align:left">旧实体 ID</th><th style="text-align:left">新实体 ID</th></tr></thead><tbody><tr><td style="text-align:left">disk_use</td><td style="text-align:left">sensor.disk_used</td><td style="text-align:left">sensor.disk_use</td></tr><tr><td style="text-align:left">disk_use_percent</td><td style="text-align:left">sensor.disk_used</td><td style="text-align:left">sensor.disk_use_percent</td></tr><tr><td style="text-align:left">load_15m</td><td style="text-align:left">sensor.average_load_15m</td><td style="text-align:left">sensor.load_15m</td></tr><tr><td style="text-align:left">load_1m</td><td style="text-align:left">sensor.average_load_1m</td><td style="text-align:left">sensor.load_1m</td></tr><tr><td style="text-align:left">load_5m</td><td style="text-align:left">sensor.average_load_5m</td><td style="text-align:left">sensor.load_5m</td></tr><tr><td style="text-align:left">memory_free</td><td style="text-align:left">sensor.ram_available</td><td style="text-align:left">sensor.memory_free</td></tr><tr><td style="text-align:left">memory_use</td><td style="text-align:left">sensor.ram_used</td><td style="text-align:left">sensor.memory_use</td></tr><tr><td style="text-align:left">memory_use_percent</td><td style="text-align:left">sensor.ram_used</td><td style="text-align:left">sensor.memory_use_percent</td></tr><tr><td style="text-align:left">network_in</td><td style="text-align:left">sensor.received</td><td style="text-align:left">sensor.network_in</td></tr><tr><td style="text-align:left">network_out</td><td style="text-align:left">sensor.sent</td><td style="text-align:left">sensor.network_out</td></tr><tr><td style="text-align:left">packets_in</td><td style="text-align:left">sensor.packets_received</td><td style="text-align:left">sensor.packets_in</td></tr><tr><td style="text-align:left">packets_out</td><td style="text-align:left">sensor.packets_sent</td><td style="text-align:left">sensor.packets_out</td></tr><tr><td style="text-align:left">processor_use</td><td style="text-align:left">sensor.cpu_used</td><td style="text-align:left">sensor.processor_use</td></tr><tr><td style="text-align:left">swap_use</td><td style="text-align:left">sensor.swap_used</td><td style="text-align:left">sensor.swap_use</td></tr><tr><td style="text-align:left">swap_use_percent</td><td style="text-align:left">sensor.swap_used</td><td style="text-align:left">sensor.swap_use_percent</td></tr></tbody></table></div>
+</li>
+<li>
+<p>仅限开发者：以下 EntityComponent 方法已被移除：<code>extract_from_service</code>、<code>async_update_group</code>、<code>async_reset</code>、<code>prepare_reload</code> ([@balloob] - [#12237]) (breaking change)</p>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="所有变更"><a href="#所有变更" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>所有变更</h2>
+<ul>
+<li>将 media_stop 映射到 idle 状态 ([@akloeckner] - [#11819])</li>
+<li>添加来自 Pollen.com 的过敏/疾病传感器平台 ([@bachya] - [#11573]) ([sensor.pollen docs]) (new-platform)</li>
+<li>check_config.py：允许 colorlog==3.1。([@dotlambda] - [#11927])</li>
+<li>Weblink - 允许在配置中使用相对 URL ([@ReneNulschDE] - [#11808])</li>
+<li>Panel_Iframe - 允许在配置中使用相对 URL ([@ReneNulschDE] - [#11832]) ([panel_iframe docs])</li>
+<li>Python 3.6 无效转义序列弃用修复 ([@scop] - [#11941])</li>
+<li>tests：使用 assertEqual 代替已弃用的 assertEquals ([@scop] - [#11943])</li>
+<li>huawei_router：修复文档链接 ([@scop] - [#11961]) ([device_tracker.huawei_router docs])</li>
+<li>拼写修复 ([@scop] - [#11940])</li>
+<li>将 sqlalchemy 升级到 1.2.2 ([@fabaff] - [#11956])</li>
+<li>将 youtube_dl 升级到 2018.01.21 ([@fabaff] - [#11955]) ([media_extractor docs])</li>
+<li>将 sphinx-autodoc-typehints 升级到 1.2.4 ([@fabaff] - [#11954])</li>
+<li>将 coinmarketcap 升级到 4.2.1 ([@fabaff] - [#11953]) ([sensor.coinmarketcap docs])</li>
+<li>将 dev 提升到 0.63.0.dev0 ([@fabaff] - [#11952])</li>
+<li>更新 xiaomi_aqara.py ([@MGWGIT] - [#11969]) ([sensor.xiaomi_aqara docs])</li>
+<li>panasonic_viera：从发现信息中设置设备名称 ([@scop] - [#11990]) ([media_player.panasonic_viera docs])</li>
+<li>将 panasonic_viera 更新到 0.3 ([@scop] - [#11989]) ([media_player.panasonic_viera docs])</li>
+<li>修复 11982 - uvc 不将 null 作为用户名处理 ([@bratanon] - [#11984]) ([camera.uvc docs])</li>
+<li>添加 Goalfeed 平台 ([@craigjmidwinter] - [#11098]) ([goalfeed docs]) (new-platform)</li>
+<li>为 coinmarketcap 组件添加每小时百分比变化支持 ([@kevindgoff] - [#11996]) ([sensor.coinmarketcap docs])</li>
+<li>将 coinbase 升级到 2.0.7 ([@fabaff] - [#11992]) ([coinbase docs]) ([sensor.coinbase docs])</li>
+<li>将 pyota 升级到 2.0.4 ([@fabaff] - [#11991]) ([iota docs])</li>
+<li>修复 Canary 温度传感器并重新映射空气质量值 ([@snjoetw] - [#11355]) ([canary docs]) ([sensor.canary docs])</li>
+<li>重构 Alexa Smart Home API ([@bitglue] - [#12016]) ([alexa docs])</li>
+<li>报告状态 ([@bitglue] - [#11973]) ([alexa docs])</li>
+<li>alexa：添加 media_player InputController 支持 ([@philk] - [#11946]) ([alexa docs])</li>
+<li>emulated_hue：允许在 emulated_hue 配置中进行自定义 ([@jackwilsdon] - [#11981]) ([emulated_hue docs])</li>
+<li>Flake8 35 ([@scop] - [#11972]) ([feedreader docs]) ([spc docs]) ([media_player.bluesound docs]) ([media_player.clementine docs]) ([sensor.fritzbox_callmonitor docs]) ([sensor.qnap docs]) ([sensor.synologydsm docs])</li>
+<li>类型注解修复 ([@scop] - [#12015])</li>
+<li>修复带有 API 密码的安装中 DoorBird 推送通知的问题 ([@Klikini] - [#12020]) ([doorbird docs])</li>
+<li>提升上游库版本。([@Cinntax] - [#12021]) ([climate.venstar docs])</li>
+<li>sensor.deutsche_bahn：添加 only_direct 选项 ([@akloeckner] - [#11999]) ([sensor.deutsche_bahn docs])</li>
+<li>修复 MQTT 窗帘可用性订阅 ([@OttoWinter] - [#12036]) ([cover.mqtt docs])</li>
+<li>拼写修复 ([@OttoWinter] - [#12041]) (breaking change)</li>
+<li>samsungtv 在电视空闲时在线状态跳动 ([@kennedyshead] - [#11998]) ([media_player.samsungtv docs])</li>
+<li>将 astral 升级到 1.5 ([@fabaff] - [#12042])</li>
+<li>重构 alexa smart_home 测试 ([@bitglue] - [#12044])</li>
+<li>处理不属于此实体的有效载荷。([@freol35241] - [#11836]) ([binary_sensor.mqtt docs])</li>
+<li>重构 Google Assistant query_device ([@philk] - [#12022]) ([google_assistant docs])</li>
+<li>实体注册表 ([@balloob] - [#11979]) ([group docs]) ([climate.nest docs])</li>
+<li>在基础锁实体类中返回所有非 None 属性 ([@snjoetw] - [#12049]) ([lock docs])</li>
+<li>提取依赖要求 ([@balloob] - [#12051])</li>
+<li>为记录器清除默认启用做准备 ([@amelchio] - [#11976]) (breaking change)</li>
+<li>将 pymochad 依赖提升到 0.2.0 以修复 #11928 ([@aosadchyy] - [#12014]) ([mochad docs])</li>
+<li>在事件总线上发布错误 ([@postlund] - [#11964]) ([system_log docs])</li>
+<li>LIFX 灯的唯一 ID ([@amelchio] - [#12064]) ([light.lifx docs])</li>
+<li>Deconz 使用实体注册表 ([@Kane610] - [#12067]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([sensor.deconz docs])</li>
+<li>Flake8 bugbear 修复 ([@scop] - [#12072]) ([plant docs]) ([rfxtrx docs]) ([zwave docs]) ([climate.heatmiser docs]) ([media_player.plex docs]) ([notify.kodi docs])</li>
+<li>修复演示平台支持 ([@ciotlosm] - [#12070])</li>
+<li>修复事件通道名称 ([@craigjmidwinter] - [#12077]) ([goalfeed docs])</li>
+<li>修复 firefox 中的时间戳问题 ([@escoand] - [#12073]) ([weather.openweathermap docs])</li>
+<li>使用上下文管理器处理更多文件关闭 ([@scop] - [#11942]) ([light.greenwave docs]) ([notify.gntp docs]) ([sensor.onewire docs])</li>
+<li>Influx 导入改进 ([@RePeet13] - [#11988])</li>
+<li>将 flux 默认停止时间设置为黄昏 ([@infernix] - [#12062]) ([switch.flux docs])</li>
+<li>为预报添加天气状况 ([@escoand] - [#12074]) ([weather.openweathermap docs])</li>
+<li>Squeezebox 修复发现导致的重复服务器 ([@mezz64] - [#12063]) ([media_player.squeezebox docs])</li>
+<li>将 keyring 升级到 11.0.0 ([@fabaff] - [#12082])</li>
+<li>修正中间件异步处理的使用。([@pelson] - [#12078]) ([http docs])</li>
+<li>更新了传感器名称 ([@philklei] - [#12084]) ([sensor.tahoma docs]) (breaking change)</li>
+<li>修复移动浏览器检测 ([@c727] - [#12075]) ([frontend docs])</li>
+<li>将 tahoma api 更新到 0.0.11 版本 ([@philklei] - [#12099]) ([tahoma docs])</li>
+<li>添加 media_stop ([@jodur] - [#12100]) ([media_player.vlc docs])</li>
+<li>Goalfeed 频道 ([@craigjmidwinter] - [#12086]) ([goalfeed docs])</li>
+<li>将 jinja2 更新到 2.10 ([@arsaboo] - [#12118])</li>
+<li>将 Sonarr 和 Radarr 的&quot;主机不可用&quot;错误降级为警告 ([@timmo001] - [#12119]) ([sensor.radarr docs]) ([sensor.sonarr docs])</li>
+<li>修复启动时的 away_mode 错误 ([@ciotlosm] - [#12121]) ([climate.generic_thermostat docs])</li>
+<li>在 Broadlink 中 except vol.MultipleInvalid #11795 ([@danielhiversen] - [#12107]) ([sensor.broadlink docs])</li>
+<li>添加 SUPPORT_TARGET_TEMPERATURE_HIGH 和 SUPPORT_TARGET_TEMPERATURE_LOW 支持 ([@hawk259] - [#12110]) ([climate.ecobee docs])</li>
+<li>Dark sky 降水量累积 ([@nordlead2005] - [#12127]) ([sensor.darksky docs])</li>
+<li>修复 &#x27;rgb&#x27; 值有效范围的错误检查 ([@PaulAnnekov] - [#12132]) ([light.xiaomi_aqara docs])</li>
+<li>OpenALPR Cloud API - 在 POST 请求体中传输图像 ([@ReneNulschDE] - [#12112]) ([image_processing.openalpr_cloud docs])</li>
+<li>为 iTunes 添加&quot;关闭&quot;功能支持 ([@lexam79] - [#12109]) ([media_player.itunes docs])</li>
+<li>移除 asyncio.test_utils 以修复 Docker/Python 3.7 中的测试 ([@ubnt-marc-khouri] - [#12102])</li>
+<li>添加 Mercedes me 组件 ([@ReneNulschDE] - [#11743])</li>
+<li>拼写修复 ([@scop] - [#12138]) ([plant docs]) ([switch.pulseaudio_loopback docs])</li>
+<li>更新 volumio 组件 ([@titilambert] - [#12045]) ([media_player.volumio docs])</li>
+<li>向 WebOS 媒体播放器添加当前电视频道信息 ([@led-spb] - [#11339]) ([media_player.webostv docs])</li>
+<li>修复 #8475 设备跟踪器 ubus 跟踪未认证和未关联的设备 ([@aarnaud] - [#12140]) ([device_tracker.ubus docs])</li>
+<li>修复 #11875 Ubus 自升级到 0.57 后损坏 ([@aarnaud] - [#12141]) ([device_tracker.ubus docs])</li>
+<li>将 flake8-docstrings 更新到 1.0.3 ([@scop] - [#12136])</li>
+<li>Tado 修复 ([@NigelRook] - [#11294]) ([tado docs]) ([climate.tado docs])</li>
+<li>添加 Melissa（HVAC/空调）组件 ([@kennedyshead] - [#11503]) ([melissa docs]) ([sensor.melissa docs]) (new-platform)</li>
+<li>Mediaroom ([@dgomes] - [#11864]) ([media_player.mediaroom docs]) (new-platform)</li>
+<li>将 mutagen 升级到 1.40.0 ([@fabaff] - [#12152]) ([tts docs])</li>
+<li>将 TwitterAPI 升级到 2.4.8 ([@fabaff] - [#12148]) ([notify.twitter docs])</li>
+<li>修复从 HA 启动恢复状态时 generic_thermostat 的 bug ([@crhan] - [#12134]) ([climate.generic_thermostat docs])</li>
+<li>为 deconz 灯添加 xy_color 属性支持 ([@ErnstEeldert] - [#12106]) ([light.deconz docs])</li>
+<li>将 python-openzwave 更新到 4.1.3 ([@perosb] - [#12057]) ([zwave docs])</li>
+<li>Panasonic viera 新服务 ([@dgomes] - [#11963]) ([media_player docs]) ([media_player.panasonic_viera docs])</li>
+<li>[Mediaroom media_player] 跟进 PR #11864 ([@dgomes] - [#12155]) ([media_player.mediaroom docs])</li>
+<li>samsungtv 测试 ([@kennedyshead] - [#11933])</li>
+<li>将 influxdb 升级到 5.0.0 ([@fabaff] - [#12156]) ([influxdb docs])</li>
+<li>添加 delay_arrival ([@akloeckner] - [#12169]) ([sensor.deutsche_bahn docs])</li>
+<li>将 TP-Link 插座 LED 状态设置移至 update() ([@DanNixon] - [#12170]) ([switch.tplink docs])</li>
+<li>将 schiene 升级到 0.21 ([@fabaff] - [#12176]) ([sensor.deutsche_bahn docs])</li>
+<li>python-miio 版本提升。修复所有 xiaomi_miio 组件。（关闭：#12017，关闭：#11948，关闭：#11200）([@syssi] - [#12188]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])</li>
+<li>服务（small_pr）（修复）：在数据模板错误时添加缺失的返回 ([@tschmidty69] - [#12184])</li>
+<li>修复 ecobee 的 is_aux_heat_on 属性 ([@titilambert] - [#12186]) ([climate.ecobee docs])</li>
+<li>将 pytouchline 升级到 0.7 ([@tbergo] - [#12179]) ([climate.touchline docs])</li>
+<li>Canary 实时流 ([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)</li>
+<li>用 Discord 替换 Gitter ([@fabaff] - [#12199])</li>
+<li>将 Sphinx 升级到 1.6.7 ([@fabaff] - [#12200])</li>
+<li>更改新 Mercedes Me 组件中的属性 ([@ReneNulschDE] - [#12147]) (mercedesme docs) (binary_sensor.mercedesme docs) (device_tracker.mercedesme docs) (sensor.mercedesme docs)</li>
+<li>二进制传感器模板：添加 icon_template 和 entity_picture_template 支持 ([@hawk259] - [#12158]) ([binary_sensor.template docs])</li>
+<li>提升 pyeconet 版本以修复 JSONDecodeError ([@w1ll1am23] - [#12204]) ([climate.econet docs])</li>
+<li>添加对 Alexa.StepSpeaker 的支持 ([@lucasweb78] - [#12183]) ([alexa docs])</li>
+<li>将 wakeonlan 升级到 1.0.0 ([@Tadly] - [#12190]) ([wake_on_lan docs]) ([media_player.panasonic_viera docs]) ([media_player.samsungtv docs]) ([media_player.webostv docs]) ([switch.wake_on_lan docs])</li>
+<li>zha：更新到 bellows 0.5.0+zigpy ([@rcloran] - [#12187]) ([zha docs]) ([binary_sensor.zha docs]) ([light.zha docs]) ([sensor.zha docs])</li>
+<li>使 waterfurnace 恢复更加健壮 ([@sdague] - [#12202]) ([waterfurnace docs])</li>
+<li>更漂亮的图标 ([@lance36] - [#12212]) ([vacuum.xiaomi_miio docs])</li>
+<li>正确处理零阈值 ([@DanNixon] - [#12175]) ([binary_sensor.threshold docs])</li>
+<li>zha：添加对 XBee 无线电的支持 ([@rcloran] - [#12205]) ([zha docs]) ([binary_sensor.zha docs])</li>
+<li>修复 Volumio 组件中清除播放列表的问题 ([@titilambert] - [#12173]) ([media_player.volumio docs])</li>
+<li>添加小米万能红外遥控器（Chuangmi IR）([@cnrd] - [#11891]) ([remote.xiaomi_miio docs]) (new-platform)</li>
+<li>修复 Xeoma 摄像头平台以允许不同的管理员/查看者凭据 ([@jeradM] - [#12161]) ([camera.xeoma docs])</li>
+<li>小米 MiIO 灯：改进亮度映射 ([@syssi] - [#12203]) ([light.xiaomi_miio docs])</li>
+<li>根据 @MartinHjelmare 的审查进行修复，谢谢。([@kennedyshead] - [#12171]) ([climate.melissa docs]) ([sensor.melissa docs])</li>
+<li>修复 Windows 上的日志记录器 bug：路径包含 &#x27;&#x27;。([@fanthos] - [#12197]) ([system_log docs])</li>
+<li>在 websocket 代码中捕获 concurrent.futures.CancelledError。([@pelson] - [#12150]) ([websocket_api docs])</li>
+<li>更新 pushsafer.py ([@appzer] - [#11466]) ([notify.pushsafer docs])</li>
+<li>为 philips 电视添加网络唤醒功能 ([@frog32] - [#12065]) ([media_player.philips_js docs])</li>
+<li>在 setup.py 中指定最低 Python 版本。([@pelson] - [#12144])</li>
+<li>在模板平台中返回 entity_id ([@amelchio] - [#12234]) ([binary_sensor.template docs]) ([cover.template docs]) ([light.template docs]) ([sensor.template docs]) ([switch.template docs])</li>
+<li>允许将 purge_interval 设为零以禁用记录器清除 ([@amelchio] - [#12220])</li>
+<li>将 min js 更新为 latest 版本 ([@andrey-git] - [#12091]) ([frontend docs])</li>
+<li>librouteros 版本提升 ([@zabuldon] - [#12227]) ([device_tracker.mikrotik docs])</li>
+<li>SQL 传感器 ([@dgomes] - [#12142]) ([sensor.sql docs]) (new-platform)</li>
+<li>tesla 修复。新传感器。([@zabuldon] - [#12225]) ([tesla docs]) ([sensor.tesla docs])</li>
+<li>实体层清理 ([@balloob] - [#12237]) (breaking change)</li>
+<li>[小补丁] SQL 传感器 ([@dgomes] - [#12242]) ([sensor.sql docs])</li>
+<li>将 tahoma 窗帘更新间隔设为默认值 ([@thijsdejong] - [#12232]) ([cover.tahoma docs])</li>
+<li>避免 influxdb 填满连接池 ([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)</li>
+<li>为 MQTT 二进制传感器提供强制更新支持 ([@mkfink] - [#12092]) ([binary_sensor.mqtt docs])</li>
+<li>为 input_text 添加密码模式（隐藏文本框内容）([@covrig] - [#11849]) ([input_text docs]) ([sensor.xiaomi_aqara docs])</li>
+<li>修复窗帘服务描述 ([@cdce8p] - [#12243])</li>
+<li>为新的 purge_keep_days 默认值添加显式首次配置 ([@amelchio] - [#12246])</li>
+<li>为 sensor.alpha_vantage 添加更多调试日志 ([@ChristianKuehnel] - [#12249]) ([sensor.alpha_vantage docs])</li>
+<li>为 Broadlink 开关添加服务模式 ([@maddox] - [#12253]) ([switch.broadlink docs])</li>
+<li>更新 aiohttp 2.3.10 / yarl 1.1.0 ([@pvizeli] - [#12244])</li>
+<li>修复使用 Windows 换行符的源代码 ([@OttoWinter] - [#12248])</li>
+<li>miflora - 修复异常处理 bug ([@ChristianKuehnel] - [#12149]) ([sensor.miflora docs])</li>
+<li>将 pyhomematic 更新到 0.1.39 ([@danielperna84] - [#12265]) ([homematic docs])</li>
+<li>更新 owntracks.py ([@luca-angemi] - [#12260]) ([device_tracker.owntracks docs])</li>
+<li>修复 iTunes 媒体播放器不更新封面的 bug ([@lexam79] - [#12089]) ([media_player.itunes docs])</li>
+<li>修复系统监视器中重复的 entity_ids ([@fanaticDavid] - [#12124]) ([sensor.systemmonitor docs]) (breaking change)</li>
+<li>统计传感器的一个 bug 修复和一个改进。([@glance-] - [#12259]) ([sensor.statistics docs])</li>
+<li>允许在订阅中使用通配符 ([@escoand] - [#12247]) ([device_tracker.mqtt docs])</li>
+<li>重试云端密钥集 ([@balloob] - [#12270]) ([cloud docs])</li>
+<li>将 limitlessled 依赖更新到 v1.0.9 ([@vaceslav] - [#12275]) ([light.limitlessled docs])
+[#11098]: <a href="https://github.com/home-assistant/home-assistant/pull/11098" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11098</a>
+[#11294]: <a href="https://github.com/home-assistant/home-assistant/pull/11294" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11294</a>
+[#11339]: <a href="https://github.com/home-assistant/home-assistant/pull/11339" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11339</a>
+[#11355]: <a href="https://github.com/home-assistant/home-assistant/pull/11355" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11355</a>
+[#11466]: <a href="https://github.com/home-assistant/home-assistant/pull/11466" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11466</a>
+[#11503]: <a href="https://github.com/home-assistant/home-assistant/pull/11503" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11503</a>
+[#11573]: <a href="https://github.com/home-assistant/home-assistant/pull/11573" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11573</a>
+[#11743]: <a href="https://github.com/home-assistant/home-assistant/pull/11743" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11743</a>
+[#11808]: <a href="https://github.com/home-assistant/home-assistant/pull/11808" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11808</a>
+[#11819]: <a href="https://github.com/home-assistant/home-assistant/pull/11819" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11819</a>
+[#11832]: <a href="https://github.com/home-assistant/home-assistant/pull/11832" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11832</a>
+[#11836]: <a href="https://github.com/home-assistant/home-assistant/pull/11836" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11836</a>
+[#11849]: <a href="https://github.com/home-assistant/home-assistant/pull/11849" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11849</a>
+[#11864]: <a href="https://github.com/home-assistant/home-assistant/pull/11864" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11864</a>
+[#11891]: <a href="https://github.com/home-assistant/home-assistant/pull/11891" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11891</a>
+[#11927]: <a href="https://github.com/home-assistant/home-assistant/pull/11927" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11927</a>
+[#11933]: <a href="https://github.com/home-assistant/home-assistant/pull/11933" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11933</a>
+[#11940]: <a href="https://github.com/home-assistant/home-assistant/pull/11940" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11940</a>
+[#11941]: <a href="https://github.com/home-assistant/home-assistant/pull/11941" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11941</a>
+[#11942]: <a href="https://github.com/home-assistant/home-assistant/pull/11942" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11942</a>
+[#11943]: <a href="https://github.com/home-assistant/home-assistant/pull/11943" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11943</a>
+[#11946]: <a href="https://github.com/home-assistant/home-assistant/pull/11946" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11946</a>
+[#11949]: <a href="https://github.com/home-assistant/home-assistant/pull/11949" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11949</a>
+[#11952]: <a href="https://github.com/home-assistant/home-assistant/pull/11952" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11952</a>
+[#11953]: <a href="https://github.com/home-assistant/home-assistant/pull/11953" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11953</a>
+[#11954]: <a href="https://github.com/home-assistant/home-assistant/pull/11954" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11954</a>
+[#11955]: <a href="https://github.com/home-assistant/home-assistant/pull/11955" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11955</a>
+[#11956]: <a href="https://github.com/home-assistant/home-assistant/pull/11956" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11956</a>
+[#11961]: <a href="https://github.com/home-assistant/home-assistant/pull/11961" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11961</a>
+[#11963]: <a href="https://github.com/home-assistant/home-assistant/pull/11963" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11963</a>
+[#11964]: <a href="https://github.com/home-assistant/home-assistant/pull/11964" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11964</a>
+[#11969]: <a href="https://github.com/home-assistant/home-assistant/pull/11969" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11969</a>
+[#11972]: <a href="https://github.com/home-assistant/home-assistant/pull/11972" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11972</a>
+[#11973]: <a href="https://github.com/home-assistant/home-assistant/pull/11973" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11973</a>
+[#11976]: <a href="https://github.com/home-assistant/home-assistant/pull/11976" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11976</a>
+[#11979]: <a href="https://github.com/home-assistant/home-assistant/pull/11979" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11979</a>
+[#11981]: <a href="https://github.com/home-assistant/home-assistant/pull/11981" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11981</a>
+[#11984]: <a href="https://github.com/home-assistant/home-assistant/pull/11984" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11984</a>
+[#11988]: <a href="https://github.com/home-assistant/home-assistant/pull/11988" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11988</a>
+[#11989]: <a href="https://github.com/home-assistant/home-assistant/pull/11989" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11989</a>
+[#11990]: <a href="https://github.com/home-assistant/home-assistant/pull/11990" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11990</a>
+[#11991]: <a href="https://github.com/home-assistant/home-assistant/pull/11991" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11991</a>
+[#11992]: <a href="https://github.com/home-assistant/home-assistant/pull/11992" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11992</a>
+[#11996]: <a href="https://github.com/home-assistant/home-assistant/pull/11996" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11996</a>
+[#11998]: <a href="https://github.com/home-assistant/home-assistant/pull/11998" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11998</a>
+[#11999]: <a href="https://github.com/home-assistant/home-assistant/pull/11999" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/11999</a>
+[#12014]: <a href="https://github.com/home-assistant/home-assistant/pull/12014" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12014</a>
+[#12015]: <a href="https://github.com/home-assistant/home-assistant/pull/12015" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12015</a>
+[#12016]: <a href="https://github.com/home-assistant/home-assistant/pull/12016" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12016</a>
+[#12020]: <a href="https://github.com/home-assistant/home-assistant/pull/12020" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12020</a>
+[#12021]: <a href="https://github.com/home-assistant/home-assistant/pull/12021" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12021</a>
+[#12022]: <a href="https://github.com/home-assistant/home-assistant/pull/12022" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12022</a>
+[#12036]: <a href="https://github.com/home-assistant/home-assistant/pull/12036" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12036</a>
+[#12041]: <a href="https://github.com/home-assistant/home-assistant/pull/12041" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12041</a>
+[#12042]: <a href="https://github.com/home-assistant/home-assistant/pull/12042" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12042</a>
+[#12044]: <a href="https://github.com/home-assistant/home-assistant/pull/12044" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12044</a>
+[#12045]: <a href="https://github.com/home-assistant/home-assistant/pull/12045" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12045</a>
+[#12049]: <a href="https://github.com/home-assistant/home-assistant/pull/12049" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12049</a>
+[#12051]: <a href="https://github.com/home-assistant/home-assistant/pull/12051" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12051</a>
+[#12057]: <a href="https://github.com/home-assistant/home-assistant/pull/12057" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12057</a>
+[#12062]: <a href="https://github.com/home-assistant/home-assistant/pull/12062" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12062</a>
+[#12063]: <a href="https://github.com/home-assistant/home-assistant/pull/12063" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12063</a>
+[#12064]: <a href="https://github.com/home-assistant/home-assistant/pull/12064" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12064</a>
+[#12065]: <a href="https://github.com/home-assistant/home-assistant/pull/12065" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12065</a>
+[#12067]: <a href="https://github.com/home-assistant/home-assistant/pull/12067" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12067</a>
+[#12070]: <a href="https://github.com/home-assistant/home-assistant/pull/12070" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12070</a>
+[#12072]: <a href="https://github.com/home-assistant/home-assistant/pull/12072" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12072</a>
+[#12073]: <a href="https://github.com/home-assistant/home-assistant/pull/12073" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12073</a>
+[#12074]: <a href="https://github.com/home-assistant/home-assistant/pull/12074" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12074</a>
+[#12075]: <a href="https://github.com/home-assistant/home-assistant/pull/12075" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12075</a>
+[#12077]: <a href="https://github.com/home-assistant/home-assistant/pull/12077" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12077</a>
+[#12078]: <a href="https://github.com/home-assistant/home-assistant/pull/12078" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12078</a>
+[#12082]: <a href="https://github.com/home-assistant/home-assistant/pull/12082" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12082</a>
+[#12084]: <a href="https://github.com/home-assistant/home-assistant/pull/12084" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12084</a>
+[#12086]: <a href="https://github.com/home-assistant/home-assistant/pull/12086" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12086</a>
+[#12089]: <a href="https://github.com/home-assistant/home-assistant/pull/12089" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12089</a>
+[#12091]: <a href="https://github.com/home-assistant/home-assistant/pull/12091" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12091</a>
+[#12092]: <a href="https://github.com/home-assistant/home-assistant/pull/12092" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12092</a>
+[#12099]: <a href="https://github.com/home-assistant/home-assistant/pull/12099" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12099</a>
+[#12100]: <a href="https://github.com/home-assistant/home-assistant/pull/12100" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12100</a>
+[#12102]: <a href="https://github.com/home-assistant/home-assistant/pull/12102" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12102</a>
+[#12106]: <a href="https://github.com/home-assistant/home-assistant/pull/12106" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12106</a>
+[#12107]: <a href="https://github.com/home-assistant/home-assistant/pull/12107" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12107</a>
+[#12109]: <a href="https://github.com/home-assistant/home-assistant/pull/12109" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12109</a>
+[#12110]: <a href="https://github.com/home-assistant/home-assistant/pull/12110" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12110</a>
+[#12112]: <a href="https://github.com/home-assistant/home-assistant/pull/12112" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12112</a>
+[#12118]: <a href="https://github.com/home-assistant/home-assistant/pull/12118" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12118</a>
+[#12119]: <a href="https://github.com/home-assistant/home-assistant/pull/12119" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12119</a>
+[#12121]: <a href="https://github.com/home-assistant/home-assistant/pull/12121" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12121</a>
+[#12124]: <a href="https://github.com/home-assistant/home-assistant/pull/12124" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12124</a>
+[#12127]: <a href="https://github.com/home-assistant/home-assistant/pull/12127" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12127</a>
+[#12132]: <a href="https://github.com/home-assistant/home-assistant/pull/12132" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12132</a>
+[#12134]: <a href="https://github.com/home-assistant/home-assistant/pull/12134" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12134</a>
+[#12136]: <a href="https://github.com/home-assistant/home-assistant/pull/12136" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12136</a>
+[#12138]: <a href="https://github.com/home-assistant/home-assistant/pull/12138" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12138</a>
+[#12140]: <a href="https://github.com/home-assistant/home-assistant/pull/12140" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12140</a>
+[#12141]: <a href="https://github.com/home-assistant/home-assistant/pull/12141" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12141</a>
+[#12142]: <a href="https://github.com/home-assistant/home-assistant/pull/12142" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12142</a>
+[#12144]: <a href="https://github.com/home-assistant/home-assistant/pull/12144" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12144</a>
+[#12147]: <a href="https://github.com/home-assistant/home-assistant/pull/12147" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12147</a>
+[#12148]: <a href="https://github.com/home-assistant/home-assistant/pull/12148" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12148</a>
+[#12149]: <a href="https://github.com/home-assistant/home-assistant/pull/12149" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12149</a>
+[#12150]: <a href="https://github.com/home-assistant/home-assistant/pull/12150" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12150</a>
+[#12152]: <a href="https://github.com/home-assistant/home-assistant/pull/12152" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12152</a>
+[#12155]: <a href="https://github.com/home-assistant/home-assistant/pull/12155" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12155</a>
+[#12156]: <a href="https://github.com/home-assistant/home-assistant/pull/12156" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12156</a>
+[#12158]: <a href="https://github.com/home-assistant/home-assistant/pull/12158" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12158</a>
+[#12161]: <a href="https://github.com/home-assistant/home-assistant/pull/12161" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12161</a>
+[#12169]: <a href="https://github.com/home-assistant/home-assistant/pull/12169" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12169</a>
+[#12170]: <a href="https://github.com/home-assistant/home-assistant/pull/12170" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12170</a>
+[#12171]: <a href="https://github.com/home-assistant/home-assistant/pull/12171" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12171</a>
+[#12173]: <a href="https://github.com/home-assistant/home-assistant/pull/12173" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12173</a>
+[#12175]: <a href="https://github.com/home-assistant/home-assistant/pull/12175" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12175</a>
+[#12176]: <a href="https://github.com/home-assistant/home-assistant/pull/12176" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12176</a>
+[#12179]: <a href="https://github.com/home-assistant/home-assistant/pull/12179" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12179</a>
+[#12182]: <a href="https://github.com/home-assistant/home-assistant/pull/12182" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12182</a>
+[#12183]: <a href="https://github.com/home-assistant/home-assistant/pull/12183" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12183</a>
+[#12184]: <a href="https://github.com/home-assistant/home-assistant/pull/12184" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12184</a>
+[#12186]: <a href="https://github.com/home-assistant/home-assistant/pull/12186" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12186</a>
+[#12187]: <a href="https://github.com/home-assistant/home-assistant/pull/12187" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12187</a>
+[#12188]: <a href="https://github.com/home-assistant/home-assistant/pull/12188" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12188</a>
+[#12190]: <a href="https://github.com/home-assistant/home-assistant/pull/12190" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12190</a>
+[#12197]: <a href="https://github.com/home-assistant/home-assistant/pull/12197" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12197</a>
+[#12199]: <a href="https://github.com/home-assistant/home-assistant/pull/12199" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12199</a>
+[#12200]: <a href="https://github.com/home-assistant/home-assistant/pull/12200" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12200</a>
+[#12202]: <a href="https://github.com/home-assistant/home-assistant/pull/12202" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12202</a>
+[#12203]: <a href="https://github.com/home-assistant/home-assistant/pull/12203" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12203</a>
+[#12204]: <a href="https://github.com/home-assistant/home-assistant/pull/12204" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12204</a>
+[#12205]: <a href="https://github.com/home-assistant/home-assistant/pull/12205" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12205</a>
+[#12212]: <a href="https://github.com/home-assistant/home-assistant/pull/12212" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12212</a>
+[#12220]: <a href="https://github.com/home-assistant/home-assistant/pull/12220" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12220</a>
+[#12225]: <a href="https://github.com/home-assistant/home-assistant/pull/12225" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12225</a>
+[#12227]: <a href="https://github.com/home-assistant/home-assistant/pull/12227" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12227</a>
+[#12232]: <a href="https://github.com/home-assistant/home-assistant/pull/12232" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12232</a>
+[#12234]: <a href="https://github.com/home-assistant/home-assistant/pull/12234" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12234</a>
+[#12237]: <a href="https://github.com/home-assistant/home-assistant/pull/12237" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12237</a>
+[#12242]: <a href="https://github.com/home-assistant/home-assistant/pull/12242" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12242</a>
+[#12243]: <a href="https://github.com/home-assistant/home-assistant/pull/12243" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12243</a>
+[#12244]: <a href="https://github.com/home-assistant/home-assistant/pull/12244" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12244</a>
+[#12246]: <a href="https://github.com/home-assistant/home-assistant/pull/12246" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12246</a>
+[#12247]: <a href="https://github.com/home-assistant/home-assistant/pull/12247" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12247</a>
+[#12248]: <a href="https://github.com/home-assistant/home-assistant/pull/12248" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12248</a>
+[#12249]: <a href="https://github.com/home-assistant/home-assistant/pull/12249" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12249</a>
+[#12253]: <a href="https://github.com/home-assistant/home-assistant/pull/12253" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12253</a>
+[#12259]: <a href="https://github.com/home-assistant/home-assistant/pull/12259" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12259</a>
+[#12260]: <a href="https://github.com/home-assistant/home-assistant/pull/12260" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12260</a>
+[#12265]: <a href="https://github.com/home-assistant/home-assistant/pull/12265" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12265</a>
+[#12270]: <a href="https://github.com/home-assistant/home-assistant/pull/12270" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12270</a>
+[#12275]: <a href="https://github.com/home-assistant/home-assistant/pull/12275" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12275</a>
+[@ChristianKuehnel]: <a href="https://github.com/ChristianKuehnel" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ChristianKuehnel</a>
+[@Cinntax]: <a href="https://github.com/Cinntax" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/Cinntax</a>
+[@DanNixon]: <a href="https://github.com/DanNixon" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/DanNixon</a>
+[@ErnstEeldert]: <a href="https://github.com/ErnstEeldert" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ErnstEeldert</a>
+[@Kane610]: <a href="https://github.com/Kane610" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/Kane610</a>
+[@Klikini]: <a href="https://github.com/Klikini" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/Klikini</a>
+[@MGWGIT]: <a href="https://github.com/MGWGIT" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/MGWGIT</a>
+[@NigelRook]: <a href="https://github.com/NigelRook" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/NigelRook</a>
+[@OttoWinter]: <a href="https://github.com/OttoWinter" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/OttoWinter</a>
+[@PaulAnnekov]: <a href="https://github.com/PaulAnnekov" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/PaulAnnekov</a>
+[@RePeet13]: <a href="https://github.com/RePeet13" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/RePeet13</a>
+[@ReneNulschDE]: <a href="https://github.com/ReneNulschDE" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ReneNulschDE</a>
+[@Tadly]: <a href="https://github.com/Tadly" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/Tadly</a>
+[@aarnaud]: <a href="https://github.com/aarnaud" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/aarnaud</a>
+[@akloeckner]: <a href="https://github.com/akloeckner" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/akloeckner</a>
+[@amelchio]: <a href="https://github.com/amelchio" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/amelchio</a>
+[@andrey-git]: <a href="https://github.com/andrey-git" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/andrey-git</a>
+[@aosadchyy]: <a href="https://github.com/aosadchyy" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/aosadchyy</a>
+[@appzer]: <a href="https://github.com/appzer" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/appzer</a>
+[@arsaboo]: <a href="https://github.com/arsaboo" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/arsaboo</a>
+[@bachya]: <a href="https://github.com/bachya" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/bachya</a>
+[@thijsdejong]: <a href="https://github.com/thijsdejong" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/thijsdejong</a>
+[@balloob]: <a href="https://github.com/balloob" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/balloob</a>
+[@bitglue]: <a href="https://github.com/bitglue" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/bitglue</a>
+[@bratanon]: <a href="https://github.com/bratanon" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/bratanon</a>
+[@c727]: <a href="https://github.com/c727" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/c727</a>
+[@cdce8p]: <a href="https://github.com/cdce8p" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/cdce8p</a>
+[@ciotlosm]: <a href="https://github.com/ciotlosm" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ciotlosm</a>
+[@cnrd]: <a href="https://github.com/cnrd" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/cnrd</a>
+[@covrig]: <a href="https://github.com/covrig" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/covrig</a>
+[@crhan]: <a href="https://github.com/crhan" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/crhan</a>
+[@danielhiversen]: <a href="https://github.com/danielhiversen" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/danielhiversen</a>
+[@danielperna84]: <a href="https://github.com/danielperna84" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/danielperna84</a>
+[@dgomes]: <a href="https://github.com/dgomes" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/dgomes</a>
+[@dotlambda]: <a href="https://github.com/dotlambda" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/dotlambda</a>
+[@escoand]: <a href="https://github.com/escoand" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/escoand</a>
+[@fabaff]: <a href="https://github.com/fabaff" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/fabaff</a>
+[@fanaticDavid]: <a href="https://github.com/fanaticDavid" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/fanaticDavid</a>
+[@fanthos]: <a href="https://github.com/fanthos" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/fanthos</a>
+[@freol35241]: <a href="https://github.com/freol35241" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/freol35241</a>
+[@frog32]: <a href="https://github.com/frog32" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/frog32</a>
+[@glance-]: <a href="https://github.com/glance-" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/glance-</a>
+[@hawk259]: <a href="https://github.com/hawk259" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/hawk259</a>
+[@infernix]: <a href="https://github.com/infernix" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/infernix</a>
+[@jackwilsdon]: <a href="https://github.com/jackwilsdon" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/jackwilsdon</a>
+[@jeradM]: <a href="https://github.com/jeradM" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/jeradM</a>
+[@jodur]: <a href="https://github.com/jodur" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/jodur</a>
+[@kennedyshead]: <a href="https://github.com/kennedyshead" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/kennedyshead</a>
+[@kevindgoff]: <a href="https://github.com/kevindgoff" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/kevindgoff</a>
+[@lance36]: <a href="https://github.com/lance36" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/lance36</a>
+[@led-spb]: <a href="https://github.com/led-spb" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/led-spb</a>
+[@lexam79]: <a href="https://github.com/lexam79" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/lexam79</a>
+[@luca-angemi]: <a href="https://github.com/luca-angemi" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/luca-angemi</a>
+[@lucasweb78]: <a href="https://github.com/lucasweb78" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/lucasweb78</a>
+[@maddox]: <a href="https://github.com/maddox" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/maddox</a>
+[@mezz64]: <a href="https://github.com/mezz64" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/mezz64</a>
+[@mkfink]: <a href="https://github.com/mkfink" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/mkfink</a>
+[@nordlead2005]: <a href="https://github.com/nordlead2005" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/nordlead2005</a>
+[@pelson]: <a href="https://github.com/pelson" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/pelson</a>
+[@perosb]: <a href="https://github.com/perosb" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/perosb</a>
+[@philk]: <a href="https://github.com/philk" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/philk</a>
+[@philklei]: <a href="https://github.com/philklei" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/philklei</a>
+[@postlund]: <a href="https://github.com/postlund" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/postlund</a>
+[@pvizeli]: <a href="https://github.com/pvizeli" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/pvizeli</a>
+[@rcloran]: <a href="https://github.com/rcloran" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/rcloran</a>
+[@scop]: <a href="https://github.com/scop" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/scop</a>
+[@sdague]: <a href="https://github.com/sdague" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/sdague</a>
+[@snjoetw]: <a href="https://github.com/snjoetw" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/snjoetw</a>
+[@syssi]: <a href="https://github.com/syssi" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/syssi</a>
+[@tbergo]: <a href="https://github.com/tbergo" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/tbergo</a>
+[@timmo001]: <a href="https://github.com/timmo001" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/timmo001</a>
+[@titilambert]: <a href="https://github.com/titilambert" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/titilambert</a>
+[@tschmidty69]: <a href="https://github.com/tschmidty69" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/tschmidty69</a>
+[@ubnt-marc-khouri]: <a href="https://github.com/ubnt-marc-khouri" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ubnt-marc-khouri</a>
+[@vaceslav]: <a href="https://github.com/vaceslav" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/vaceslav</a>
+[@w1ll1am23]: <a href="https://github.com/w1ll1am23" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/w1ll1am23</a>
+[@craigjmidwinter]: <a href="https://github.com/craigjmidwinter" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/craigjmidwinter</a>
+[@zabuldon]: <a href="https://github.com/zabuldon" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/zabuldon</a>
+[alexa docs]: /integrations/alexa/
+[binary_sensor.deconz docs]: /integrations/deconz#binary-sensor
+[binary_sensor.mqtt docs]: /integrations/binary_sensor.mqtt/
+[binary_sensor.template docs]: /integrations/binary_sensor.template/
+[binary_sensor.threshold docs]: /integrations/threshold
+[binary_sensor.zha docs]: /integrations/zha
+[camera.canary docs]: /integrations/canary#camera
+[camera.uvc docs]: /integrations/uvc
+[camera.xeoma docs]: /integrations/xeoma
+[canary docs]: /integrations/canary/
+[climate.demo docs]: /integrations/demo/
+[climate.ecobee docs]: /integrations/ecobee
+[climate.econet docs]: /integrations/econet
+[climate.generic_thermostat docs]: /integrations/generic_thermostat
+[climate.heatmiser docs]: /integrations/heatmiser
+[climate.melissa docs]: /integrations/melissa
+[climate.nest docs]: /integrations/nest#climate
+[climate.tado docs]: /integrations/tado
+[climate.touchline docs]: /integrations/touchline
+[climate.venstar docs]: /integrations/venstar
+[cloud docs]: /integrations/cloud/
+[coinbase docs]: /integrations/coinbase/
+[cover.mqtt docs]: /integrations/cover.mqtt/
+[cover.tahoma docs]: /integrations/tahoma
+[cover.template docs]: /integrations/cover.template/
+[deconz docs]: /integrations/deconz/
+[device_tracker.huawei_router docs]: /integrations/huawei_router
+[device_tracker.mikrotik docs]: /integrations/mikrotik
+[device_tracker.mqtt docs]: /integrations/device_tracker.mqtt/
+[device_tracker.owntracks docs]: /integrations/owntracks
+[device_tracker.ubus docs]: /integrations/ubus
+[doorbird docs]: /integrations/doorbird/
+[emulated_hue docs]: /integrations/emulated_hue/
+[fan.xiaomi_miio docs]: /integrations/fan.xiaomi_miio/
+[feedreader docs]: /integrations/feedreader/
+[frontend docs]: /integrations/frontend/
+[goalfeed docs]: /integrations/goalfeed/
+[google_assistant docs]: /integrations/google_assistant/
+[group docs]: /integrations/group/
+[homematic docs]: /integrations/homematic/
+[http docs]: /integrations/http/
+[image_processing.openalpr_cloud docs]: /integrations/openalpr_cloud
+[influxdb docs]: /integrations/influxdb/
+[input_text docs]: /integrations/input_text/
+[ios docs]: /integrations/ios/
+[iota docs]: /integrations/iota/
+[light.deconz docs]: /integrations/deconz#light
+[light.greenwave docs]: /integrations/greenwave
+[light.lifx docs]: /integrations/lifx
+[light.limitlessled docs]: /integrations/limitlessled
+[light.template docs]: /integrations/light.template/
+[light.xiaomi_aqara docs]: /integrations/light.xiaomi_aqara/
+[light.xiaomi_miio docs]: /integrations/light.xiaomi_miio/
+[light.zha docs]: /integrations/zha
+[lock docs]: /integrations/lock/
+[media_extractor docs]: /integrations/media_extractor/
+[media_player docs]: /integrations/media_player/
+[media_player.bluesound docs]: /integrations/bluesound
+[media_player.clementine docs]: /integrations/clementine
+[media_player.itunes docs]: /integrations/itunes
+[media_player.mediaroom docs]: /integrations/mediaroom
+[media_player.panasonic_viera docs]: /integrations/panasonic_viera
+[media_player.philips_js docs]: /integrations/philips_js
+[media_player.plex docs]: /integrations/plex#media-player
+[media_player.samsungtv docs]: /integrations/samsungtv
+[media_player.squeezebox docs]: /integrations/squeezebox
+[media_player.vlc docs]: /integrations/vlc
+[media_player.volumio docs]: /integrations/volumio
+[media_player.webostv docs]: /integrations/webostv#media-player
+[melissa docs]: /integrations/melissa/
+[mochad docs]: /integrations/mochad/
+[notify.gntp docs]: /integrations/gntp
+[notify.kodi docs]: /integrations/kodi
+[notify.pushsafer docs]: /integrations/pushsafer
+[notify.twitter docs]: /integrations/twitter
+[panel_iframe docs]: /integrations/panel_iframe/
+[plant docs]: /integrations/plant/
+[remote.xiaomi_miio docs]: /integrations/remote.xiaomi_miio/
+[rfxtrx docs]: /integrations/rfxtrx/
+[sensor.alpha_vantage docs]: /integrations/alpha_vantage
+[sensor.broadlink docs]: /integrations/broadlink#sensor
+[sensor.canary docs]: /integrations/canary#sensor
+[sensor.coinbase docs]: /integrations/coinbase
+[sensor.coinmarketcap docs]: /integrations/coinmarketcap
+[sensor.darksky docs]: /integrations/darksky
+[sensor.deconz docs]: /integrations/deconz#sensor
+[sensor.deutsche_bahn docs]: /integrations/deutsche_bahn
+[sensor.fritzbox_callmonitor docs]: /integrations/fritzbox#sensor_callmonitor/
+[sensor.melissa docs]: /integrations/melissa/
+[sensor.miflora docs]: /integrations/miflora
+[sensor.onewire docs]: /integrations/onewire
+[sensor.pollen docs]: /integrations/iqvia
+[sensor.qnap docs]: /integrations/qnap
+[sensor.radarr docs]: /integrations/radarr
+[sensor.sonarr docs]: /integrations/sonarr
+[sensor.sql docs]: /integrations/sql
+[sensor.statistics docs]: /integrations/statistics
+[sensor.synologydsm docs]: /integrations/synologydsm
+[sensor.systemmonitor docs]: /integrations/systemmonitor
+[sensor.tahoma docs]: /integrations/tahoma
+[sensor.template docs]: /integrations/template
+[sensor.tesla docs]: /integrations/tesla
+[sensor.xiaomi_aqara docs]: /integrations/sensor.xiaomi_aqara/
+[sensor.zha docs]: /integrations/zha
+[spc docs]: /integrations/spc/
+[switch.broadlink docs]: /integrations/broadlink#switch
+[switch.flux docs]: /integrations/flux
+[switch.pulseaudio_loopback docs]: /integrations/pulseaudio_loopback
+[switch.template docs]: /integrations/switch.template/
+[switch.tplink docs]: /integrations/tplink
+[switch.wake_on_lan docs]: /integrations/wake_on_lan#switch
+[switch.xiaomi_miio docs]: /integrations/switch.xiaomi_miio/
+[system_log docs]: /integrations/system_log/
+[tado docs]: /integrations/tado/
+[tahoma docs]: /integrations/tahoma/
+[tesla docs]: /integrations/tesla/
+[tts docs]: /integrations/tts/
+[vacuum.xiaomi_miio docs]: /integrations/vacuum.xiaomi_miio/
+[wake_on_lan docs]: /integrations/wake_on_lan/
+[waterfurnace docs]: /integrations/waterfurnace/
+[weather.openweathermap docs]: /integrations/openweathermap#weather
+[websocket_api docs]: /integrations/websocket_api/
+[zha docs]: /integrations/zha/
+[zha.const docs]: /integrations/zha.const/
+[zwave docs]: /integrations/zwave/
+[#12292]: <a href="https://github.com/home-assistant/home-assistant/pull/12292" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12292</a>
+[#12313]: <a href="https://github.com/home-assistant/home-assistant/pull/12313" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12313</a>
+[#12314]: <a href="https://github.com/home-assistant/home-assistant/pull/12314" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12314</a>
+[#12317]: <a href="https://github.com/home-assistant/home-assistant/pull/12317" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12317</a>
+[#12318]: <a href="https://github.com/home-assistant/home-assistant/pull/12318" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12318</a>
+[#12328]: <a href="https://github.com/home-assistant/home-assistant/pull/12328" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12328</a>
+[#12330]: <a href="https://github.com/home-assistant/home-assistant/pull/12330" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12330</a>
+[@balloob]: <a href="https://github.com/balloob" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/balloob</a>
+[@lucasweb78]: <a href="https://github.com/lucasweb78" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/lucasweb78</a>
+[alexa docs]: /integrations/alexa/
+[binary_sensor.netatmo docs]: /integrations/netatmo#binary-sensor
+[camera.netatmo docs]: /integrations/netatmo#camera
+[sensor.netatmo docs]: /integrations/netatmo#sensor
+[#12342]: <a href="https://github.com/home-assistant/home-assistant/pull/12342" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12342</a>
+[#12346]: <a href="https://github.com/home-assistant/home-assistant/pull/12346" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12346</a>
+[#12368]: <a href="https://github.com/home-assistant/home-assistant/pull/12368" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12368</a>
+[#12382]: <a href="https://github.com/home-assistant/home-assistant/pull/12382" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12382</a>
+[#12403]: <a href="https://github.com/home-assistant/home-assistant/pull/12403" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12403</a>
+[@OttoWinter]: <a href="https://github.com/OttoWinter" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/OttoWinter</a>
+[@ReneNulschDE]: <a href="https://github.com/ReneNulschDE" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ReneNulschDE</a>
+[@amelchio]: <a href="https://github.com/amelchio" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/amelchio</a>
+[@citruz]: <a href="https://github.com/citruz" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/citruz</a>
+[@sdague]: <a href="https://github.com/sdague" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/sdague</a>
+[light.limitlessled docs]: /integrations/limitlessled
+[media_player.yamaha docs]: /integrations/yamaha
+[sensor.eddystone_temperature docs]: /integrations/eddystone_temperature
+[sensor.wunderground docs]: /integrations/wunderground
+[#12392]: <a href="https://github.com/home-assistant/home-assistant/pull/12392" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12392</a>
+[#12421]: <a href="https://github.com/home-assistant/home-assistant/pull/12421" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12421</a>
+[#12435]: <a href="https://github.com/home-assistant/home-assistant/pull/12435" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12435</a>
+[#12445]: <a href="https://github.com/home-assistant/home-assistant/pull/12445" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12445</a>
+[#12447]: <a href="https://github.com/home-assistant/home-assistant/pull/12447" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12447</a>
+[#12448]: <a href="https://github.com/home-assistant/home-assistant/pull/12448" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12448</a>
+[#12452]: <a href="https://github.com/home-assistant/home-assistant/pull/12452" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/home-assistant/home-assistant/pull/12452</a>
+[@OverloadUT]: <a href="https://github.com/OverloadUT" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/OverloadUT</a>
+[@amelchio]: <a href="https://github.com/amelchio" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/amelchio</a>
+[@andrey-git]: <a href="https://github.com/andrey-git" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/andrey-git</a>
+[@danielhiversen]: <a href="https://github.com/danielhiversen" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/danielhiversen</a>
+[@dgomes]: <a href="https://github.com/dgomes" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/dgomes</a>
+[@ryanm101]: <a href="https://github.com/ryanm101" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/ryanm101</a>
+[@syssi]: <a href="https://github.com/syssi" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/syssi</a>
+[fan.xiaomi_miio docs]: /integrations/fan.xiaomi_miio/
+[isy994 docs]: /integrations/isy994/
+[light.template docs]: /integrations/light.template/
+[light.xiaomi_miio docs]: /integrations/light.xiaomi_miio/
+[media_player.plex docs]: /integrations/plex#media-player
+[remote.xiaomi_miio docs]: /integrations/remote.xiaomi_miio/
+[sensor.sql docs]: /integrations/sql
+[switch.xiaomi_miio docs]: /integrations/switch.xiaomi_miio/
+[vacuum.xiaomi_miio docs]: /integrations/vacuum.xiaomi_miio/</li>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/blog/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>博客首页</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#移除-python-34-支持的日期已确定" class="rp-toc-item rp-link" title="移除 Python 3.4 支持的日期已确定" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除 Python 3.4 支持的日期已确定</span></a><a href="#实体注册表entity-registry" class="rp-toc-item rp-link" title="实体注册表（Entity Registry）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">实体注册表（Entity Registry）</span></a><a href="#新平台" class="rp-toc-item rp-link" title="新平台" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">新平台</span></a><a href="#0631-版本---2-月-12-日" class="rp-toc-item rp-link" title="0.63.1 版本 - 2 月 12 日" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">0.63.1 版本 - 2 月 12 日</span></a><a href="#0632-版本---2-月-14-日" class="rp-toc-item rp-link" title="0.63.2 版本 - 2 月 14 日" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">0.63.2 版本 - 2 月 14 日</span></a><a href="#0633-版本---2-月-17-日" class="rp-toc-item rp-link" title="0.63.3 版本 - 2 月 17 日" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">0.63.3 版本 - 2 月 17 日</span></a><a href="#如果您需要帮助" class="rp-toc-item rp-link" title="如果您需要帮助……" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">如果您需要帮助……</span></a><a href="#报告问题" class="rp-toc-item rp-link" title="报告问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">报告问题</span></a><a href="#不向后兼容的变更" class="rp-toc-item rp-link" title="不向后兼容的变更" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">不向后兼容的变更</span></a><a href="#所有变更" class="rp-toc-item rp-link" title="所有变更" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">所有变更</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

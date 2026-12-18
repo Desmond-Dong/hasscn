@@ -1,0 +1,152 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# ecobee
+
+**ecobee** 集成 集成允许您控制并查看来自 [ecobee](https://ecobee.com) 温控器的传感器数据。
+
+<p class='img'>
+  <img src='/home-assistant/images/screenshots/ecobee-sensor-badges.png' />
+  <br />
+  <img src='/home-assistant/images/screenshots/ecobee-thermostat-card.png' />
+</p>
+
+## 前提条件
+
+- 您在 [ecobee.com](https://ecobee.com) 的用户名和密码，或现有的开发者 API 密钥。
+
+在设置集成之前，先将设备注册到您的 ecobee 账户，有助于您确认 Home Assistant 能够检测到它们，但您也可以在之后注册。
+
+:::note
+自 2026.3 版本起，使用此集成不再需要获取[开发者 API 密钥](https://www.ecobee.com/developers/)。现有的 API 密钥将继续有效。如果您在 ecobee 门户中撤销了现有密钥，集成将失败，您需要在 Home Assistant 中移除该服务并重新设置。
+:::
+
+## 配置
+
+要将 ecobee hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ecobee)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ecobee) 按钮。
+
+- 搜索 **ecobee** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`API key`**：将此字段留空即可使用用户名和密码登录。如果您已有开发者 API 密钥，也可以改为输入密钥，并将用户名和密码字段留空。
+- **`Username`**：您用于登录 [ecobee.com](https://ecobee.com) 的电子邮件地址。
+- **`Password`**：您的 ecobee 账户密码。
+
+## 多因素认证（MFA）
+
+当您使用 ecobee 用户名和密码登录时，如果您的账户启用了多因素认证，Home Assistant 会要求输入 MFA 验证码。该集成支持以下方式：
+
+- 身份验证器应用：输入您的身份验证器应用中当前的六位基于时间的一次性密码（TOTP）。
+- 短信：输入 ecobee 发送到您账户中注册用于 MFA 的电话号码的验证码。
+
+在 **MFA code** 中输入验证码并选择 **Submit**。如果 ecobee 不接受该验证码，请使用身份验证器应用或短信中的最新验证码重试。
+
+登录后，Home Assistant 会存储一个刷新令牌。常规的令牌刷新不需要您再次输入 MFA 验证码。
+
+如果 ecobee 要求您重新登录，Home Assistant 会要求您重新进行身份验证。请输入您当前的 ecobee 密码，并在提示时输入新的 MFA 验证码。例如，在更改 ecobee 密码后，您可能需要重新进行身份验证。
+
+不支持推送通知和电子邮件验证码。
+
+## 通知
+
+`ecobee` 通知平台允许您向 ecobee 温控器发送通知。对于找到的每个温控器，都会添加一个 `notify` 实体。
+
+动作示例：
+
+```yaml
+action: notify.send_message
+data:
+  message: "Hello, this is your thermostat."
+  entity_id: notify.ecobee
+```
+
+要使用通知功能，请参阅[自动化入门页面](/home-assistant/getting-started/automation/index.md)。
+
+## 温控器
+
+### 概念
+
+ecobee 温控器支持以下关键概念。
+
+_目标温度_ 是设备试图达到的温度。目标温度要么由当前激活的气候模式决定，要么可能被保持（hold）所覆盖。当温控器不处于自动模式时，只有一个目标温度。当温控器处于自动 HVAC 模式时，则有一对目标温度：较低的目标温度决定了期望的最低温度，而较高的目标温度决定了期望的最高温度（温控器将在制热和制冷之间切换，以将温度保持在这些范围内）。
+
+_气候模式_ 是温控器试图达到的一组预定义或用户定义的预设。ecobee 温控器提供三种预定义气候模式：Home（在家）、Away（离家）和 Sleep（睡眠）。Ecobee 将这些称为_舒适设置\_。用户可以定义其他气候模式。
+
+_预设_ 是对当前激活气候模式中定义的目标温度的覆盖。预设模式下的目标温度可以显式设置（温度预设），可以从参考气候模式（如 home、away 或 sleep）派生，也可以从温控器定义的度假计划派生。所有保持都是临时的。温度保持和气候模式保持会在温控器切换到其程序中定义的下一个气候模式时过期。度假保持从定义的度假期开始时启动，并在度假期结束时过期。
+
+在_离家预设_下，目标温度会被为离家气候模式定义的目标温度永久覆盖。离家预设是模拟度假模式的一种简单方式。
+
+设备的 _HVAC 模式_ 是 ecobee 温控器提供的当前激活的运行模式：制热、制冷、自动和关闭。
+
+_目标湿度_ 是当连接加湿器并处于手动控制或“开启”模式时，温控器的湿度设定点。
+
+在配置了辅助制热的温控器上，会出现一个 aux_heat_only 开关。当此开关打开时，ecobee 温控器的 HVAC 模式将更改为“Aux”。不过，Home Assistant 会显示温控器处于“制热”模式。关闭 aux_heat_only 开关会将温控器恢复到上一个激活的 HVAC 模式（制热、自动等）。
+
+### 属性
+
+ecobee 气候实体具有一些额外的属性来表示温控器的状态。
+
+| 名称 | 描述 |
+| - | - |
+| `fan` | 风扇当前是开启还是关闭：`on` / `off`。 |
+| `climate_mode` | 当前激活的气候模式，或者在没有覆盖激活时将会激活的气候模式。 |
+| `equipment_running` | 当前正在运行的设备的逗号分隔列表。 |
+| `fan_min_on_time` | 风扇每小时运行的最短时间（以分钟为单位）。这由最短风扇运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
+
+## 新风机
+
+### 概念
+
+ecobee 温控器支持添加附件。如果您有空气交换机（新风机、HRV 或 ERV），可以通过“在家最短时间”和“离家最短时间”数字来控制它。
+
+### 开关
+
+`ventilator 20 min` 开关的行为类似于物理 ecobee 设备上的开关。打开时，新风机将运行 20 分钟。关闭时，它会停止新风机。
+
+_注意：此开关不会与 `ventilator min time` 交互_
+
+### 数字
+
+| 名称 | 描述 |
+| - | - |
+| `ventilator_min_on_time_home` | 您在家时，新风机每小时运行的最短时间（以分钟为单位）。这由最短新风运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
+| `ventilator_min_on_time_away` | 您离家时，新风机每小时运行的最短时间（以分钟为单位）。这由最短新风运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
+
+## 辅助制热
+
+### 概念
+
+当 HVAC 系统配备热泵时，通常会包含某种形式的辅助制热。这也可能被称为“紧急制热”。您可以控制温控器是否仅请求辅助制热，并调整热泵压缩机不再使用的室外温度，例如，以应对混合系统中的公用事业费用或太阳能发电。混合系统指的是辅助制热不使用电力（如天然气或丙烷）的系统。这更适用于空气源热泵，而非地源热泵。
+
+### 开关
+
+提供 `Auxiliary heat only` 开关用于禁用压缩机（热泵）的使用，仅使用辅助加热器。请谨慎使用此设置，因为使用效率较低的热源可能会产生额外的公用事业费用。
+
+### 数字
+
+`Compressor minimum temperature` 数字表示压缩机（热泵）不会运行的室外温度。它以您在 Home Assistant 中选择的温度单位表示；不过，ecobee 仅允许以 5 华氏度的增量进行配置。这也会显示在温控器用户界面中。当室外温度低于此值时，将仅使用辅助制热。请谨慎使用此设置，因为使用效率较低的热源可能会产生额外的公用事业费用。
+
+在调整此值之前，请查阅您的热泵用户手册；不要将其调整到低于热泵额定最低运行温度。**不遵守额定最低运行温度可能会损坏系统**
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/index.md)。
+
+除了这些动作之外，ecobee 温控器还支持标准的[气候（Climate）](/home-assistant/integrations/climate/index.md)动作。

@@ -1,0 +1,91 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# HVV Departures
+
+**HVV Departures** 集成 集成将显示汉堡的公交、火车和轮渡的出发信息。
+
+## 配置
+
+要将 HVV Departures service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hvv_departures)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hvv_departures) 按钮。
+
+- 搜索 **HVV Departures** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+需要 API 凭据？请参阅[如何获取 API 凭据](#how-to-get-the-api-credentials)。
+
+## 选项
+
+菜单：_配置_ > _集成_ > _选择你的新集成_ > _点击左上角的齿轮_
+
+- **select lines**：过滤车站的出发信息，仅显示所选线路的出发信息。
+- **offset**：如果你希望列出未来几分钟的出发信息，请设置此项，例如，如果你距离车站有十分钟路程。
+- **use realtime data**：启用此项以包含延误和取消信息。
+
+## 出发传感器
+
+该集成会为所选车站的出发信息创建一个传感器。
+
+### 状态
+
+状态是一个时间戳，表示下一班车的出发时间，不包括延误。
+
+### 属性
+
+| 属性 | 描述 |
+| - | - |
+| `line` | 下一班车的线路编号 |
+| `origin` | 交通工具的始发站 |
+| `direction` | 交通工具的终点站 |
+| `type` | 交通工具的类型，例如 `Bus` 或 `S` |
+| `id` | 线路的唯一标识符。在大多数情况下，`line` 足以识别线路 |
+| `delay` | 关于交通工具延误的实时数据（以秒为单位）。将其加到出发时间上即可得到实际出发时间 |
+| `next` | 即将出发的班次列表。每个元素都具有上述属性，以及包含时间戳的 `departure` |
+
+## 电梯传感器
+
+如果所选车站有电梯，则可以使用二进制传感器。
+
+### 状态
+
+- OK（`off`）：电梯正常运行。
+- Problem（`on`）：电梯故障。有关更多信息，请参阅 cause 属性。
+
+### 属性
+
+| 属性 | 描述 |
+| - | - |
+| `cabin_width` | 电梯轿厢的宽度 |
+| `cabin_length` | 电梯轿厢的长度 |
+| `door_width` | 电梯门的宽度 |
+| `elevator_type` | 电梯的类型 |
+| `button_type` | 电梯按钮的类型，可以是以下之一：<br/><ul><li>`BRAILLE`</li><li>`ACUSTIC`</li><li>`COMBI`</li><li>`UNKNOWN`</li> |
+| `cause` | 如果传感器状态为 `on`（"Problem"），则 `cause` 属性可能包含有关原因的更多信息 |
+| `lines` | 使用此电梯可以到达的线路列表 |
+
+## 如何获取 API 凭据
+
+你必须通过 HVV 网站申请凭据。你可以在[这里](https://www.hvv.de/de/fahrplaene/abruf-fahrplaninfos/datenabruf)查看他们的官方指南（该页面仅提供德语版本）。
+
+在你的邮件中，告诉他们你将 API 凭据用于 Home Assistant。随后他们会在后续回复中发送你的 API 凭据。
+
+## 数据
+
+数据由 [HVV](https://www.hvv.de/) 提供。

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自定义实体 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-0f593c009139.c2a0a6f146.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="自定义实体 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="重命名或隐藏实体，选择新实体 ID 的生成方式，以及更改实体图标或其他属性。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/docs/configuration/customizing-entities.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/docs/configuration/customizing-entities.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="重命名或隐藏实体，选择新实体 ID 的生成方式，以及更改实体图标或其他属性。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/docs/configuration/customizing-entities.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/entities.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/devices.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/automations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/voice_assistants.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/docs/configuration/customizing-entities.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">配置</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/docs/configuration/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">配置概述</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/basic" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">基础配置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/yaml" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">YAML 语法</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/splitting_configuration" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">配置拆分</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/packages" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">包</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/secrets" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">密钥管理</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/securing" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安全设置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/remote" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">远程访问</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/events" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">事件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/state_object" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">状态对象</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/entities_domains" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">实体与域</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/platform_options" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">平台选项</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/troubleshooting" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">故障排除</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="自定义实体"><a href="#自定义实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自定义实体</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>添加新设备后，您可能会发现其自动分配的实体 ID 过于技术化，或者想要更改实体的名称。
+您可以个性化这些元素或修改其他属性，例如图标。</p>
+<h2 class="rp-toc-include" id="关于实体命名及相关元素的建议"><a href="#关于实体命名及相关元素的建议" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于实体命名及相关元素的建议</h2>
+<p>To organize your Home Assistant setup, use short names for floors, areas, devices, and entities.
+Assign devices to areas and areas to floors instead of repeating their location in every name.
+Home Assistant can use this information when it creates new entity IDs.
+To avoid repeated names, don&#x27;t include the area name in a device name, and don&#x27;t include the area or device name in an entity name.</p>
+<p><em>实体名称</em> 用于标识特定的功能或数据点，例如 <code>Temperature</code> 或 <code>Power</code>。
+默认情况下，当实体属于某个设备时，Home Assistant 会将设备名称与实体名称一起显示，例如 <code>Thermostat Temperature</code>。</p>
+<p>如果设备是一个<a href="#parent-and-child-devices" class="rp-link">子设备</a>，例如插线板上的一个插座，Home Assistant 还会添加父设备的名称，除非该子设备有自己的区域。</p>
+<p>重命名实体时，只需输入实体名称。
+Home Assistant 会在需要的地方添加设备名称。</p>
+<p><em>实体 ID</em> 用于在自动化、脚本和其他配置中标识实体，例如 <code>sensor.living_room_thermostat_temperature</code>。
+更改实体名称不会更改其实体 ID。
+重命名楼层、区域或设备，或将设备移动到另一个区域，也不会更改实体 ID。
+自动化、脚本和历史记录通过实体 ID 引用实体，因此重命名后它们仍能正常工作。
+如果您使用的<a href="/home-assistant/docs/templating/" class="rp-link">模板</a>通过名称查找区域、楼层或设备，例如 <code>area_entities(&quot;Living room&quot;)</code>，请在重命名后更新模板中的名称。</p>
+<p>在您的 Home Assistant 设置中请遵循以下建议：</p>
+<ul>
+<li>Name each item for what it is, rather than where it is or what it belongs to. For example, name an area <code>Living room</code> instead of <code>Ground floor living room</code>, and a device <code>Multi sensor</code> instead of <code>Office multi sensor</code>.</li>
+<li>Give each area and floor a unique name. Unlike devices and entities, two areas cannot have the same name. For example, if you have a bathroom on each floor, name them <code>Bathroom</code> and <code>Guest bathroom</code>.</li>
+<li>Use the device name to identify the physical device and the entity name to identify what the device reports or controls. For example, a device named <code>Thermostat</code> can have an entity named <code>Temperature</code>.
+For a smart plug, you can keep a name for the hardware, such as <code>Smart plug</code>, or name it after the appliance it controls, such as <code>Coffee machine</code>. Choose the name that helps you find the device.</li>
+<li>If an entity represents the main function of its device, such as the switch of a smart plug, rename the device instead of the entity. Then <a href="#changing-the-attributes-of-an-entity" class="rp-link">turn on <strong>Main entity of the device</strong></a> for that entity. For example, rename a smart plug to <code>Coffee machine</code>, and its switch is shown as <code>Coffee machine</code> instead of <code>Smart plug Switch</code>.</li>
+<li>Leave <strong>Main entity of the device</strong> turned off for devices with several functions of equal importance, such as a multi sensor or a weather station. Give each of their entities a short name for its function instead, such as <code>Temperature</code> and <code>Humidity</code>.</li>
+<li>An entity can measure or control something in a different area than its device.
+This is common for devices that are installed in one place but serve other rooms, such as a multi-channel relay in your fuse box that switches the lights in several rooms.
+In that case, <a href="/home-assistant/docs/organizing/areas/#to-assign-an-entity-to-a-different-area-than-its-device" class="rp-link">assign the entity its own area</a>, and Home Assistant shows the entity name without the device name.
+For example, a ventilation unit in the attic can have a sensor for the outdoor air at its intake.
+Assign that sensor to your outdoor area, and it&#x27;s shown as <code>Air temperature</code> instead of <code>Ventilation unit Air temperature</code>.</li>
+<li>If a device gets its name from another system, such as Zigbee2MQTT, and that name already includes the area or the function, rename the device in Home Assistant. You can also change the name in the other system.</li>
+<li>Give otherwise identical devices a distinguishing name that is meaningful to you. For example, use <code>Left window sensor</code> and <code>Right window sensor</code> if their position is how you tell them apart.</li>
+<li><a href="/home-assistant/docs/organizing/areas/#assigning-an-area-to-a-device-from-the-devices-dashboard" class="rp-link">Assign an area to each device</a> and <a href="/home-assistant/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels" class="rp-link">assign a floor to each area</a>. Home Assistant uses this information in pickers, dialogs, and tables, so you do not need to include the location in the names of areas, devices, and entities.</li>
+<li><a href="/home-assistant/dashboards/naming/" class="rp-link">Change the displayed name on a dashboard card</a> when you only want a different label in that dashboard. You can choose which parts of the name to show, or enter your own text. You do not need to change the entity name.</li>
+</ul>
+<p>如果您已经在使用适合自己的命名策略，则无需重命名现有项目。
+将这些建议用于新项目，或在现有名称使项目难以识别时使用。</p>
+<h2 class="rp-toc-include" id="更改实体的属性"><a href="#更改实体的属性" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更改实体的属性</h2>
+<p>要更改实体属性，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a> 并从列表中选择该实体。</p>
+</li>
+<li>
+<p>在右上角，选择 <strong>Settings</strong> [mdi:cog-outline]。</p>
+</li>
+<li>
+<p>输入或编辑属性：</p>
+<ul>
+<li>
+<p>输入或编辑实体 ID，例如将其缩短为 <code>binary_sensor.lumi_sensor_aq2_opening</code>。</p>
+<ul>
+<li>您可以使用小写字母、数字和下划线。</li>
+<li>ID 不能以下划线开头或结尾。</li>
+<li>要撤销更改并将 ID 恢复为默认值，请选择 [mdi:restore] 图标。</li>
+<li>要为设备重新生成所有实体 ID，请前往 <a href="https://my.home-assistant.io/redirect/devices/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/devices.svg" alt="Open Settings &gt; Devices &amp; services &gt; Devices in your Home Assistant instance."/></a>，选择该设备，然后选择 <strong>Menu</strong> [mdi:dots-vertical] &gt; <strong>Recreate entity IDs</strong>。
+重新生成实体 ID 会使用当前的实体 ID 格式生成新的实体 ID。
+它不会更改实体名称。</li>
+<li>用于生成实体 ID 的术语取决于几个因素。优先级如下：
+<ol>
+<li>如果您更改了实体的名称，将使用实体名称。</li>
+<li>集成建议的实体 ID（只有少数集成会这样做）。</li>
+<li>用户语言中的默认名称（如果使用拉丁字母）。
+如果使用的不是拉丁字母，实体 ID 将基于英文默认名称。这是因为实体 ID 必须使用小写字母、数字和下划线。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p>输入或编辑实体名称。</p>
+<ul>
+<li>要恢复为集成提供的名称，请在名称字段中选择 <strong>Restore default name</strong> [mdi:restore]，然后选择 <strong>Update</strong>。如果集成没有为该实体提供名称，这将改为打开 <strong>Main entity of the device</strong>。</li>
+<li>如果实体代表其设备的主要功能，您可以改为打开 <strong>Main entity of the device</strong>。此时实体将以设备名称来称呼。例如，如果名为 <code>Coffee machine</code> 的智能插座有一个名为 <code>Power</code> 的实体，该实体将显示为 <code>Coffee machine</code> 而不是 <code>Coffee machine Power</code>。该实体还会使用其设备的区域。要重命名设备，请选择 <strong>change the device name</strong>，或按照<a href="#renaming-a-device" class="rp-link">重命名设备</a>中的步骤操作。</li>
+</ul>
+</li>
+<li>
+<p>如有需要，您可以从 <strong>Show as</strong> 菜单中选择不同的<a href="/home-assistant/integrations/homeassistant/#device-class" class="rp-link">设备类别（device class）</a>。</p>
+</li>
+<li>
+<p>如果愿意，可以添加<a href="/home-assistant/docs/organizing/labels/" class="rp-link">标签（label）</a>。</p>
+</li>
+</ul>
+</li>
+<li>
+<p>要应用更改，请选择 <strong>Update</strong>。</p>
+</li>
+<li>
+<p>如果您更改了实体 ID，并且在自动化或脚本中使用了该实体，请同时更新那里的实体 ID。</p>
+<ul>
+<li>仅更改实体名称不会影响您的自动化或脚本，因为它们引用的是实体 ID。</li>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a>，打开相应的标签页，找到您的自动化或脚本。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="重命名设备"><a href="#重命名设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重命名设备</h2>
+<p>设备名称和实体名称是相互独立的，重命名设备不会更改其实体的名称。在实体需要更多上下文的地方，例如仪表盘卡片或实体选择器中，Home Assistant 会将设备名称与实体名称一起显示。例如，如果您将设备 <code>Smart plug</code> 重命名为 <code>Coffee machine</code>，其 <code>Power</code> 实体将显示为 <code>Coffee machine Power</code>。</p>
+<p>要重命名设备，请按照以下步骤操作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/devices/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/devices.svg" alt="Open Settings &gt; Devices &amp; services &gt; Devices in your Home Assistant instance."/></a> 并选择该设备。</li>
+<li>在右上角，选择 <strong>Edit settings</strong> ([mdi:pencil])。</li>
+<li>在 <strong>Name</strong> 字段中，输入新名称。
+<ul>
+<li>要恢复为集成提供的名称，请清空该字段。</li>
+</ul>
+</li>
+<li>要应用更改，请选择 <strong>Update</strong>。</li>
+</ol>
+<p>重命名设备不会更改其实体的实体 ID，因此您的自动化和脚本仍能正常工作。</p>
+<h2 class="rp-toc-include" id="隐藏的实体"><a href="#隐藏的实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>隐藏的实体</h2>
+<p>当您不需要看到某个实体但仍希望它正常工作时，可以将其隐藏。例如，如果您将多盏灯合并为一个<a href="/home-assistant/integrations/group/" class="rp-link">灯组（light group）</a>，可以隐藏单个灯，只显示灯组。</p>
+<p>隐藏的实体仍会正常工作：</p>
+<ul>
+<li>其状态仍会更新，其历史记录仍会被记录。</li>
+<li>直接使用该实体的自动化、脚本和仪表盘卡片仍能正常工作。</li>
+<li>您仍然可以通过动作控制它。</li>
+</ul>
+<p>Home Assistant 会在以下位置跳过隐藏的实体：</p>
+<ul>
+<li>Home Assistant 自动填充的仪表盘。您仍然可以自己将隐藏的实体添加到仪表盘中。</li>
+<li>以区域、设备或标签为目标的触发器、条件和动作。要以隐藏的实体为目标，请直接选择该实体。</li>
+<li>语音助手，例如 Assist：新添加的隐藏实体默认不会被暴露。隐藏一个已经暴露的实体不会改变这一点。要查看哪些实体被暴露，请前往 <a href="https://my.home-assistant.io/redirect/voice_assistants/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/voice_assistants.svg" alt="Open Settings &gt; Voice assistants in your Home Assistant instance."/></a> 并选择 <strong>Expose</strong> 标签页。</li>
+</ul>
+<p>一些集成会为您隐藏实体。例如，如果您在创建<a href="/home-assistant/integrations/group/#group-options" class="rp-link">分组辅助元素（group helper）</a>时打开了 <strong>Hide members</strong>，该分组的成员将被隐藏。这些实体的设置会显示是谁隐藏了它们，例如 <strong>Hidden by Integration.</strong></p>
+<h2 class="rp-toc-include" id="隐藏与禁用实体的对比"><a href="#隐藏与禁用实体的对比" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>隐藏与禁用实体的对比</h2>
+<p>隐藏和禁用都能让实体不碍事，但它们的工作方式不同。隐藏的实体仍会正常工作，Home Assistant 只是在某些位置跳过它。禁用的实体则完全不会被添加到 Home Assistant 中：它没有状态，不会记录历史，您也无法控制它。</p>
+<p>对于仍然需要但不想看到的实体，请将其隐藏。对于完全不需要的实体，请将其禁用。</p>
+<p>添加设备时，许多集成会禁用其中一些较少使用的实体，例如信号强度。要使用这些实体之一，请启用它。具体步骤请参阅<a href="#disabling-or-enabling-an-entity" class="rp-link">禁用或启用实体</a>。</p>
+<h2 class="rp-toc-include" id="隐藏实体"><a href="#隐藏实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>隐藏实体</h2>
+<p>要隐藏实体，请按照以下步骤操作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a> 并从列表中选择该实体。</li>
+<li>在右上角，选择 <strong>Settings</strong> [mdi:cog-outline]。</li>
+<li>关闭 <strong>Visible</strong>。</li>
+<li>选择 <strong>Update</strong>。</li>
+</ol>
+<p>要重新显示该实体，请打开 <strong>Visible</strong>。</p>
+<p>要一次隐藏多个实体，请按照以下步骤操作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a>。</li>
+<li>在表格上方，选择 <strong>Enter selection mode</strong> [mdi:format-list-checks]，然后选择这些实体。</li>
+<li>选择 <strong>Action</strong> [mdi:dots-vertical] &gt; <strong>Hide selected</strong>。</li>
+<li>要确认，请选择 <strong>Hide</strong>。</li>
+</ol>
+<p>要重新显示它们，请选择 <strong>Action</strong> [mdi:dots-vertical] &gt; <strong>Unhide selected</strong>。</p>
+<h2 class="rp-toc-include" id="禁用或启用实体"><a href="#禁用或启用实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>禁用或启用实体</h2>
+<p>要禁用实体，请按照以下步骤操作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a> 并从列表中选择该实体。</li>
+<li>在右上角，选择 <strong>Settings</strong> [mdi:cog-outline]。</li>
+<li>关闭 <strong>Enabled</strong>。</li>
+<li>选择 <strong>Update</strong>。</li>
+</ol>
+<p>要启用实体，请按照以下步骤操作：</p>
+<ol>
+<li>找到被禁用的实体：
+<ul>
+<li>在其设备页面上，选择显示禁用实体数量的链接，例如 <strong>+2 disabled entities</strong>。然后选择该实体。</li>
+<li>或者，前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a>。在 <strong>Filters</strong> 中的 <strong>Status</strong> 下，选择 <strong>Disabled</strong>。然后选择该实体。</li>
+</ul>
+</li>
+<li>在右上角，选择 <strong>Settings</strong> [mdi:cog-outline]。</li>
+<li>打开 <strong>Enabled</strong>。</li>
+<li>选择 <strong>Update</strong>。
+<ul>
+<li>结果：系统会提示您该实体将在短暂延迟后添加，或者您需要先重启 Home Assistant。</li>
+</ul>
+</li>
+</ol>
+<p>要一次禁用或启用多个实体，请按照以下步骤操作：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a>。
+<ul>
+<li>要启用实体，请在 <strong>Filters</strong> 中的 <strong>Status</strong> 下选择 <strong>Disabled</strong>。</li>
+</ul>
+</li>
+<li>在表格上方，选择 <strong>Enter selection mode</strong> [mdi:format-list-checks]，然后选择这些实体。</li>
+<li>选择 <strong>Action</strong> [mdi:dots-vertical] &gt; <strong>Disable selected</strong> 或 <strong>Enable selected</strong>。</li>
+<li>要确认，请选择 <strong>Disable</strong> 或 <strong>Enable</strong>。
+<ul>
+<li>结果：当您启用实体时，系统会提示您它们将在短暂延迟后添加，或者您需要先重启 Home Assistant。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="更改新实体的实体-id-格式"><a href="#更改新实体的实体-id-格式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更改新实体的实体 ID 格式</h2>
+<p>Home Assistant generates entity IDs for new entities from the parts you include in the entity ID format, such as the floor, area, parent device, device, and entity name.
+For example, a temperature sensor on a thermostat in the living room might have the entity ID <code>sensor.living_room_thermostat_temperature</code>.
+By default, the format uses the area, parent device, device, and entity name, in that order.
+For more information about parent devices, refer to <a href="#parent-and-child-devices" class="rp-link">Parent and child devices</a>.
+Parts without a value are left out.
+The entity ID format only applies to entity IDs.
+It doesn&#x27;t change the names shown in the UI.
+For example, the area is part of the default entity ID format, but it&#x27;s not part of the default name that Home Assistant shows on dashboards.
+To show the area on a dashboard card, <a href="/home-assistant/dashboards/naming/" class="rp-link">change the displayed name</a>.
+To get the most out of the default entity ID format, check the <a href="#recommendations-on-entity-naming-and-related-elements" class="rp-link">recommendations on entity naming and related elements</a>.</p>
+<p>不过，您可以通过定义使用哪些部分及其顺序来更改实体 ID 的默认格式。您设置的新格式仅在 Home Assistant 生成新实体 ID 时使用，因此现有实体将保留其当前的实体 ID。您之后仍可以在实体设置中重命名实体 ID。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+一些集成会为新实体建议自己的实体 ID。在这种情况下，不会使用此格式。</p></div></div>
+<p>要更改格式：</p>
+<ol>
+<li>前往 <strong>Settings</strong> &gt; <strong>System</strong> &gt; <strong>Entity ID format</strong>。</li>
+<li>添加、删除或重新排序 <strong>Floor</strong>、<strong>Area</strong>、<strong>Parent device</strong>、<strong>Device</strong> 和 <strong>Entity</strong> 部分，以构建您想要的格式。<strong>Examples</strong> 会显示有父设备和没有父设备的设备的结果。</li>
+<li>选择 <strong>Save</strong>。</li>
+</ol>
+<p>如果您想恢复为默认格式，请选择 <strong>Reset to default</strong>。</p>
+<p>当您为设备重新生成实体 ID 时，Home Assistant 将使用新格式来生成它们。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+If your device names already include the area, such as <code>Kitchen light switch</code> for a device in your kitchen, the area appears twice in new entity IDs, such as <code>switch.kitchen_kitchen_light_switch</code>.
+To avoid this, remove <strong>Area</strong> from the format before you add devices or recreate entity IDs.
+You can also remove the area from the device names first, and then recreate their entity IDs.</p></div></div>
+<h2 class="rp-toc-include" id="customizing-an-entity-in-yaml"><a href="#customizing-an-entity-in-yaml" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Customizing an entity in YAML</h2>
+<p>如果您的实体不受支持，或者无法通过用户界面自定义所需的内容，则需要编辑 <code>configuration.yaml</code> 文件中的设置。有关实体配置变量和<a href="/home-assistant/integrations/homeassistant/#device-class" class="rp-link">设备类别（device class）</a>信息的详细说明，请参阅 <a href="/home-assistant/integrations/homeassistant/" class="rp-link">Home Assistant Core 集成文档</a>。</p>
+<h2 class="rp-toc-include" id="父设备和子设备"><a href="#父设备和子设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>父设备和子设备</h2>
+<p>有些设备由更小的部分组成，每个部分都像是一个独立的设备。例如，插线板可以将其每个插座显示为单独的设备。在 Home Assistant 中，插线板是_父设备_，每个插座是_子设备_，拥有自己的实体，例如该插座的用电量。</p>
+<p>设备是否有子设备由提供该设备的集成决定。您无法自行添加或更改这一点。
+由多个部分组成的设备，例如插线板或双联墙壁开关，最好显示为子设备。
+如果您设备的集成尚不支持子设备，您可以请求其维护者添加该功能。</p>
+<p>您可以在多个位置查看哪些设备属于一起，例如在父设备页面上会列出其子设备，而在子设备页面上会显示其所属的设备。</p>
+<p>By default, new entity IDs include the name of the parent device. For more information, refer to <a href="#changing-the-entity-id-format-for-new-entities" class="rp-link">Changing the entity ID format for new entities</a>.</p>
+<h2 class="rp-toc-include" id="troubleshooting"><a href="#troubleshooting" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Troubleshooting</h2>
+<details>
+<summary>设备名称在实体名称中出现两次</summary>
+<h3 class="rp-toc-include" id="symptom"><a href="#symptom" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom</h3>
+<p>An entity is shown with the device name, or part of it, twice, such as <code>Tasmota Lavalamp Lavalamp</code>.</p>
+<h4 class="rp-toc-include" id="description"><a href="#description" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>Home Assistant shows the device name in front of the entity name.
+If the entity name also contains the device name, that part appears twice.</p>
+<h4 class="rp-toc-include" id="resolution"><a href="#resolution" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>Open the settings of the entity, as described in <a href="#changing-the-attributes-of-an-entity" class="rp-link">Changing the attributes of an entity</a>.</li>
+<li>Remove the device name from the entity name, so that it only describes the function, such as <code>Light</code>.
+<ul>
+<li>If the entity represents the main function of its device, turn on <strong>Main entity of the device</strong> instead. The entity is then shown with only the device name.</li>
+</ul>
+</li>
+<li>Select <strong>Update</strong>.</li>
+</ol>
+</details>
+<details>
+<summary>设备名称显示在我输入的实体名称前面</summary>
+<h3 class="rp-toc-include" id="symptom-1"><a href="#symptom-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom</h3>
+<p>You entered a name for an entity, but Home Assistant shows the device name in front of it.</p>
+<h4 class="rp-toc-include" id="description-1"><a href="#description-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>By default, Home Assistant shows the device name together with the entity name, so that you can tell the entities of different devices apart.
+For more information, refer to the <a href="#recommendations-on-entity-naming-and-related-elements" class="rp-link">recommendations on entity naming and related elements</a>.</p>
+<h4 class="rp-toc-include" id="resolution-1"><a href="#resolution-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<p>Choose the fix that fits your device:</p>
+<ul>
+<li>If the entity represents the main function of a device, such as the switch of a smart plug, <a href="#renaming-a-device" class="rp-link">rename the device</a> and turn on <strong>Main entity of the device</strong> for the entity.</li>
+<li>If the device is named after its hardware, such as <code>athom_sw04_01</code>, <a href="#renaming-a-device" class="rp-link">rename the device</a> to a name that helps you identify it.</li>
+<li>If the entity measures or controls something in a different area than its device, such as a channel of a multi-channel relay in your fuse box, <a href="/home-assistant/docs/organizing/areas/#to-assign-an-entity-to-a-different-area-than-its-device" class="rp-link">assign the entity its own area</a>. The device name is then left out.</li>
+<li>If you only want a shorter name on one dashboard card, <a href="/home-assistant/dashboards/naming/" class="rp-link">set the name on the card</a>. The entity name stays the same everywhere else.</li>
+</ul>
+</details>
+<details>
+<summary>在 YAML 中通过 `customize` 设置的 `friendly_name` 未显示</summary>
+<h3 class="rp-toc-include" id="symptom-2"><a href="#symptom-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom</h3>
+<p>You set a <code>friendly_name</code> for an entity with <code>customize</code> in your <code>configuration.yaml</code> file, but dashboards show a different name.</p>
+<h4 class="rp-toc-include" id="description-2"><a href="#description-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>If an entity has a unique ID, Home Assistant shows the name from the entity settings instead of the <code>friendly_name</code> from <code>customize</code>.
+The UI only shows the <code>friendly_name</code> for entities without a unique ID, which you can&#x27;t rename in the UI.
+Templates that read the <code>friendly_name</code> attribute still get the value from <code>customize</code>.</p>
+<h4 class="rp-toc-include" id="resolution-2"><a href="#resolution-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<p>Rename the entity in the UI, as described in <a href="#changing-the-attributes-of-an-entity" class="rp-link">Changing the attributes of an entity</a>.
+Enter only the entity name, without the device name.</p>
+</details><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/docs/configuration/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>配置概述</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#关于实体命名及相关元素的建议" class="rp-toc-item rp-link" title="关于实体命名及相关元素的建议" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">关于实体命名及相关元素的建议</span></a><a href="#更改实体的属性" class="rp-toc-item rp-link" title="更改实体的属性" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">更改实体的属性</span></a><a href="#重命名设备" class="rp-toc-item rp-link" title="重命名设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重命名设备</span></a><a href="#隐藏的实体" class="rp-toc-item rp-link" title="隐藏的实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">隐藏的实体</span></a><a href="#隐藏与禁用实体的对比" class="rp-toc-item rp-link" title="隐藏与禁用实体的对比" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">隐藏与禁用实体的对比</span></a><a href="#隐藏实体" class="rp-toc-item rp-link" title="隐藏实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">隐藏实体</span></a><a href="#禁用或启用实体" class="rp-toc-item rp-link" title="禁用或启用实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">禁用或启用实体</span></a><a href="#更改新实体的实体-id-格式" class="rp-toc-item rp-link" title="更改新实体的实体 ID 格式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">更改新实体的实体 ID 格式</span></a><a href="#customizing-an-entity-in-yaml" class="rp-toc-item rp-link" title="Customizing an entity in YAML" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Customizing an entity in YAML</span></a><a href="#父设备和子设备" class="rp-toc-item rp-link" title="父设备和子设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">父设备和子设备</span></a><a href="#troubleshooting" class="rp-toc-item rp-link" title="Troubleshooting" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting</span></a><a href="#symptom" class="rp-toc-item rp-link" title="Symptom" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom</span></a><a href="#description" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-1" class="rp-toc-item rp-link" title="Symptom" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom</span></a><a href="#description-1" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-1" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-2" class="rp-toc-item rp-link" title="Symptom" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom</span></a><a href="#description-2" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-2" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

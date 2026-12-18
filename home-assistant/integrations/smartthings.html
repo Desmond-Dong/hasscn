@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartThings - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-df65c9fa8715.a012ab5c8b.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="SmartThings - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="在 Home Assistant 中设置 SmartThings 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/smartthings.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/smartthings.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="在 Home Assistant 中设置 SmartThings 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/smartthings.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/smartthings.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="smartthings"><a href="#smartthings" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SmartThings</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><a href="https://www.samsung.com/smartthings/" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings</a> 是一个用于连接 Samsung 或第三方设备的家庭自动化平台。</p>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+访问 SmartThings API 需要付费的 SmartThings API 套餐。如果没有有效的套餐，或者 API 使用配额已用尽，该集成将无法设置或与 SmartThings 通信。详情请参阅 <a href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings 社区关于 Home Assistant 变更的公告</a>。</p></div></div>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<ul>
+<li>您需要一个 Samsung 账户及账户凭据。</li>
+<li>要连接设备，您需要在手机上安装 SmartThings 应用。</li>
+<li>您的 Samsung 账户上需有有效的 SmartThings API 套餐。您可以在 <a href="https://developer.smartthings.com/console/service-integrations/manage-plans" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings Developer Center</a> 中管理您的套餐。</li>
+<li>一个 SmartThings 个人访问令牌（Personal Access Token，PAT）。Home Assistant 仅在设置过程中使用此令牌，用于在您的账户上创建其自己的 SmartThings 应用。要创建令牌：
+<ol>
+<li>前往 <a href="https://account.smartthings.com/tokens" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings 令牌页面</a> 并使用您的 Samsung 账户登录。</li>
+<li>选择 <strong>Generate new token</strong> 并为其命名，例如 <code>Home Assistant</code>。</li>
+<li>在 <strong>Authorized Scopes</strong> 下，选择所有 <strong>Applications</strong> 范围。</li>
+<li>选择 <strong>Generate token</strong> 并复制该令牌。SmartThings 只会显示一次。
+<ul>
+<li>个人访问令牌会在 24 小时后过期。请立即使用该令牌，如果设置时出现令牌无效的错误，请创建一个新令牌。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 SmartThings hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=smartthings" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=smartthings" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>SmartThings</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Personal Access Token</code></strong>：具有 <strong>Applications</strong> 范围的 SmartThings 个人访问令牌，按照<a href="#prerequisites" class="rp-link">前提条件</a>中的说明创建。Home Assistant 使用它在您的账户上创建一个名为 <strong>Home Assistant</strong> 的 SmartThings 应用，然后要求您登录 SmartThings 并选择要连接的位置。</li>
+</ul>
+<p>如果您之前为 SmartThings 设置过应用凭据，Home Assistant 将使用它，而不会要求提供个人访问令牌。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-link-登录迁移"><a href="#从-home-assistant-link-登录迁移" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant Link 登录迁移</h3>
+<p>早期版本通过 Home Assistant Link 登录来设置 SmartThings。此选项不再适用于新的设置。现有条目在需要重新进行身份验证之前仍可继续使用。届时，Home Assistant 会要求提供个人访问令牌，并将该条目迁移到其自己的 SmartThings 应用。</p>
+<h3 class="rp-toc-include" id="重新进行身份验证"><a href="#重新进行身份验证" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重新进行身份验证</h3>
+<p>如果 SmartThings 拒绝连接，Home Assistant 会要求您重新对该集成进行身份验证。</p>
+<p>如果该集成已使用 Home Assistant 在您的 SmartThings 账户上创建的应用，您可以选择：</p>
+<ul>
+<li><strong>使用现有应用重新连接</strong>：重新登录 SmartThings。无需新的个人访问令牌。</li>
+<li><strong>创建新应用</strong>：输入新的个人访问令牌，Home Assistant 会创建一个替代应用。如果该应用已从您的 SmartThings 账户中删除，或者重新连接不起作用，请使用此选项。</li>
+</ul>
+<p>否则，Home Assistant 会立即要求提供新的个人访问令牌。例如，使用 Home Assistant Link 登录设置的条目，或者在您的 Home Assistant 实例的 URL 发生更改后，就会出现这种情况。</p>
+<p>登录时，请选择与您最初设置时相同的位置。</p>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p>SmartThings 将设备表示为一组<a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference" target="_blank" rel="noopener noreferrer" class="rp-link">能力（capabilities）</a>。SmartThings 集成将这些能力映射为 Home Assistant 中的实体。单个设备可能由一个或多个实体表示。</p>
+<ul>
+<li><a href="#binary-sensor" class="rp-link">二进制传感器</a></li>
+<li><a href="#button" class="rp-link">按钮</a></li>
+<li><a href="#climate" class="rp-link">温控</a></li>
+<li><a href="#cover" class="rp-link">窗帘</a></li>
+<li><a href="#event" class="rp-link">事件</a></li>
+<li><a href="#fan" class="rp-link">风扇</a></li>
+<li><a href="#light" class="rp-link">灯光</a></li>
+<li><a href="#lock" class="rp-link">锁</a></li>
+<li><a href="#media-player" class="rp-link">媒体播放器</a></li>
+<li><a href="#number" class="rp-link">数字</a></li>
+<li><a href="#scene" class="rp-link">场景</a></li>
+<li><a href="#select" class="rp-link">选择</a></li>
+<li><a href="#sensor" class="rp-link">传感器</a></li>
+<li><a href="#switch" class="rp-link">开关</a></li>
+<li><a href="#update" class="rp-link">更新</a></li>
+<li><a href="#vacuum" class="rp-link">吸尘器</a></li>
+<li><a href="#valve" class="rp-link">阀门</a></li>
+<li><a href="#water-heater" class="rp-link">热水器</a></li>
+</ul>
+<h3 class="rp-toc-include" id="二进制传感器"><a href="#二进制传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制传感器</h3>
+<p>在 Home Assistant 中，将为以下每个 SmartThings 能力创建一个二进制传感器实体：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th></tr></thead><tbody><tr><td><code>accelerationSensor</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#contactSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>contactSensor</code></a></td></tr><tr><td><code>custom.dryerWrinklePrevent</code></td></tr><tr><td><code>custom.ovenCavityStatus</code></td></tr><tr><td><code>custom.waterFilter</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#filterStatus" target="_blank" rel="noopener noreferrer" class="rp-link"><code>filterStatus</code></a></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#gasDetector" target="_blank" rel="noopener noreferrer" class="rp-link"><code>gasDetector</code></a></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#motionSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>motionSensor</code></a></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#presenceSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>presenceSensor</code></a></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#remoteControlStatus" target="_blank" rel="noopener noreferrer" class="rp-link"><code>remoteControlStatus</code></a></td></tr><tr><td><code>samsungce.doorState</code></td></tr><tr><td><code>samsungce.kidsLock</code></td></tr><tr><td><code>samsungce.steamClosetKeepFreshMode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#soundSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>soundSensor</code></a></td></tr><tr><td><code>switch</code>（仅适用于洗衣机、烘干机、洗碗机、灶具、微波炉和衣物护理设备等电器类别）</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#tamperAlert" target="_blank" rel="noopener noreferrer" class="rp-link"><code>tamperAlert</code></a></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#waterSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>waterSensor</code></a></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="按钮"><a href="#按钮" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h3>
+<p>SmartThings 按钮平台提供以下按钮：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>按钮</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#ovenOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ovenOperatingState</code></a></td><td>停止</td></tr><tr><td><code>custom.waterFilter</code></td><td>重置水过滤器</td></tr><tr><td><code>samsungce.hoodFilter</code></td><td>重置油烟机过滤器</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="温控"><a href="#温控" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>温控</h3>
+<p>SmartThings 温控平台允许您控制具有空调、恒温器或热泵相关能力的设备。</p>
+<h4 class="rp-toc-include" id="空调"><a href="#空调" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>空调</h4>
+<p>要使 SmartThings 空调由温控实体表示，它必须具备以下所有必需能力。如果不具备所有能力，这些功能将在 Home Assistant 中以单独的传感器表示，而不是温控实体。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的温控功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#airConditionerMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airConditionerMode</code></a>（必需）</td><td><code>hvac mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#airConditionerFanMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airConditionerFanMode</code></a>（必需）</td><td><code>fan mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a>（必需）</td><td><code>turn on</code>、<code>turn off</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#temperatureMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>temperatureMeasurement</code></a>（必需）</td><td><code>temperature</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatCoolingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatCoolingSetpoint</code></a>（必需）</td><td><code>target temp</code></td></tr><tr><td><code>custom.airConditionerOptionalMode</code></td><td><code>preset mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#demandResponseLoadControl" target="_blank" rel="noopener noreferrer" class="rp-link"><code>demandResponseLoadControl</code></a></td><td><code>drlc_status_duration</code>（状态属性）、<code>drlc_status_level</code>（状态属性）、<code>drlc_status_override</code>（状态属性）、<code>drlc_status_start</code>（状态属性）</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#fanOscillationMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>fanOscillationMode</code></a></td><td><code>swing mode</code></td></tr></tbody></table></div>
+<h4 class="rp-toc-include" id="恒温器"><a href="#恒温器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>恒温器</h4>
+<p>要使 SmartThings 恒温器由温控实体表示，它必须具备所有必需能力。如果不具备所有能力，这些功能将在 Home Assistant 中以单独的传感器表示，而不是温控实体。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的温控功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatMode</code></a>（必需）</td><td><code>hvac mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatHeatingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatHeatingSetpoint</code></a>（必需）</td><td><code>target temp</code>、<code>target temp low</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#temperatureMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>temperatureMeasurement</code></a>（必需）</td><td><code>temperature</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatCoolingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatCoolingSetpoint</code></a></td><td><code>target temp</code>、<code>target temp high</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatOperatingState</code></a></td><td><code>hvac action</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatFanMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatFanMode</code></a></td><td><code>fan mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#relativeHumidityMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>relativeHumidityMeasurement</code></a></td><td><code>humidity</code>（状态属性）</td></tr></tbody></table></div>
+<h4 class="rp-toc-include" id="热泵区域"><a href="#热泵区域" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>热泵区域</h4>
+<p>要使 SmartThings 热泵区域由温控实体表示，它必须在 <code>INDOOR</code>、<code>INDOOR1</code> 或 <code>INDOOR2</code> 组件上具备所有必需能力。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的温控功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#airConditionerMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airConditionerMode</code></a>（必需）</td><td><code>hvac mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a>（必需）</td><td><code>turn on</code>、<code>turn off</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#temperatureMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>temperatureMeasurement</code></a>（必需）</td><td><code>temperature</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatCoolingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatCoolingSetpoint</code></a>（必需）</td><td><code>target temp</code></td></tr><tr><td><code>custom.thermostatSetpointControl</code>（必需）</td><td><code>min temp</code>、<code>max temp</code></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="窗帘"><a href="#窗帘" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>窗帘</h3>
+<p>SmartThings 遮盖（Cover）平台允许您控制具有开/关相关功能的设备。设备要被表示为遮盖实体（cover entity），必须具有 <code>doorControl</code> 或 <code>windowShade</code> 能力。否则，这些功能将作为单独的传感器呈现在 Home Assistant 中。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的遮盖功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#doorControl" target="_blank" rel="noopener noreferrer" class="rp-link"><code>doorControl</code></a></td><td><code>open</code> 和 <code>close</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#windowShade" target="_blank" rel="noopener noreferrer" class="rp-link"><code>windowShade</code></a></td><td><code>open</code> 和 <code>close</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switchLevel" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switchLevel</code></a></td><td><code>position</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference/#windowShadeLevel" target="_blank" rel="noopener noreferrer" class="rp-link"><code>windowShadeLevel</code></a></td><td><code>position</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#battery" target="_blank" rel="noopener noreferrer" class="rp-link"><code>battery</code></a></td><td><code>battery_level</code>（状态属性）</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="事件event"><a href="#事件event" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件（Event）</h3>
+<p>SmartThings 事件平台会为每个按钮创建实体。它会显示任何按钮按下操作，并允许您基于这些事件进行自动化。</p>
+<h3 class="rp-toc-include" id="风扇fan"><a href="#风扇fan" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风扇（Fan）</h3>
+<p>SmartThings 风扇允许您控制具有风扇相关功能的设备。SmartThings 设备要被表示为风扇实体（fan entity），除了 <a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a> 能力之外，还必须具有以下一项或多项能力。具有 <code>fanSpeed</code> 或 <code>airConditionerFanMode</code> 且同时具有 <code>thermostatCoolingSetpoint</code> 的设备将被表示为气候（climate）实体。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的风扇功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#fanSpeed" target="_blank" rel="noopener noreferrer" class="rp-link"><code>fanSpeed</code></a></td><td><code>speed</code>（百分比）</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#airConditionerFanMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airConditionerFanMode</code></a></td><td><code>preset mode</code></td></tr><tr><td><code>samsungce.hoodFanSpeed</code>（为支持智能风扇速度的抽油烟机创建单独的抽油烟机风扇实体）</td><td><code>speed</code>（百分比）、<code>preset mode</code></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="灯light"><a href="#灯light" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯（Light）</h3>
+<p>SmartThings 灯允许您控制具有灯光相关功能的设备。SmartThings 设备要被表示为灯实体（light entity），除了 <a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a> 能力之外，还必须具有以下一项或多项能力。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的灯光功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switchLevel" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switchLevel</code></a></td><td><code>brightness</code> 和 <code>transition</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#colorControl" target="_blank" rel="noopener noreferrer" class="rp-link"><code>colorControl</code></a></td><td><code>color</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#colorTemperature" target="_blank" rel="noopener noreferrer" class="rp-link"><code>colorTemperature</code></a></td><td><code>color_temp</code></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="锁lock"><a href="#锁lock" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>锁（Lock）</h3>
+<p>SmartThings 锁平台允许您控制具有 <a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#lock" target="_blank" rel="noopener noreferrer" class="rp-link"><code>lock</code></a> 能力的设备，显示当前锁定状态并支持上锁和解锁命令。</p>
+<h3 class="rp-toc-include" id="媒体播放器media-player"><a href="#媒体播放器media-player" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体播放器（Media player）</h3>
+<p>SmartThings 媒体播放器允许您控制具有媒体播放器相关功能的设备。SmartThings 设备要被表示为媒体播放器实体（media player entity），必须具有所有必需的能力。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的媒体播放器功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#audioMute" target="_blank" rel="noopener noreferrer" class="rp-link"><code>audioMute</code></a>（必需）</td><td><code>volume_mute</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#audioVolume" target="_blank" rel="noopener noreferrer" class="rp-link"><code>audioVolume</code></a>（必需）</td><td><code>volume_up</code>、<code>volume_down</code>、<code>volume_set</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#audioTrackData" target="_blank" rel="noopener noreferrer" class="rp-link"><code>audioTrackData</code></a></td><td><code>media_title</code> 和 <code>media_artist</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#mediaPlayback" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaPlayback</code></a></td><td><code>media_play</code>、<code>media_pause</code>、<code>media_stop</code>、<code>media_next_track</code>、<code>media_previous_track</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#mediaInputSource" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaInputSource</code></a></td><td><code>select_source</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#mediaPlaybackRepeat" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaPlaybackRepeat</code></a></td><td><code>repeat_set</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#mediaPlaybackShuffle" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaPlaybackShuffle</code></a></td><td><code>shuffle_set</code></td></tr><tr><td><code>custom.soundmode</code></td><td><code>select_sound_mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a></td><td><code>turn_on</code>、<code>turn_off</code></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="数字number"><a href="#数字number" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数字（Number）</h3>
+<p>SmartThings 数字平台允许您控制以下能力的数值：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>数字实体</th></tr></thead><tbody><tr><td><code>custom.washerRinseCycles</code></td><td>洗衣机漂洗次数</td></tr><tr><td><code>samsungce.hoodFanSpeed</code>（在抽油烟机组件上）</td><td>抽油烟机风扇速度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatCoolingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatCoolingSetpoint</code></a>（在 cooler、freezer 或 onedoor 组件上）</td><td>冰箱温度</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="场景scene"><a href="#场景scene" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>场景（Scene）</h3>
+<p>SmartThings 场景平台允许您激活在 SmartThings 中定义的场景。每个 SmartThings 场景都会创建一个场景实体。</p>
+<h3 class="rp-toc-include" id="选择select"><a href="#选择select" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择（Select）</h3>
+<p>SmartThings 选择平台允许您配置设备选项。某些能力需要先在设备上启用远程控制才能更改。</p>
+<p>以下 SmartThings 能力支持选择实体：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th></tr></thead><tbody><tr><td><code>custom.picturemode</code></td></tr><tr><td><code>custom.washerSoilLevel</code></td></tr><tr><td><code>custom.washerSpinLevel</code></td></tr><tr><td><code>custom.washerWaterTemperature</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#dishwasherOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dishwasherOperatingState</code></a></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#dryerOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dryerOperatingState</code></a></td></tr><tr><td><code>samsungce.autoDispenseDetergent</code></td></tr><tr><td><code>samsungce.dishwasherWashingOptions</code></td></tr><tr><td><code>samsungce.dustFilterAlarm</code></td></tr><tr><td><code>samsungce.flexibleAutoDispenseDetergent</code></td></tr><tr><td><code>samsungce.lamp</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#washerOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>washerOperatingState</code></a></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="传感器sensor"><a href="#传感器sensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器（Sensor）</h3>
+<p>SmartThings 传感器平台允许您查看具有传感器相关功能的设备。设备支持的每个属性（见下文）都会创建一个传感器实体。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的实体</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#activityLightingMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>activityLightingMode</code></a></td><td>活动照明模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#airConditionerMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airConditionerMode</code></a></td><td>空调模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#airQualitySensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airQualitySensor</code></a></td><td>空气质量</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#alarm" target="_blank" rel="noopener noreferrer" class="rp-link"><code>alarm</code></a></td><td>警报</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#atmosphericPressureMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>atmosphericPressureMeasurement</code></a></td><td>大气压</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#audioVolume" target="_blank" rel="noopener noreferrer" class="rp-link"><code>audioVolume</code></a></td><td>音量</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#battery" target="_blank" rel="noopener noreferrer" class="rp-link"><code>battery</code></a></td><td>电池</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#bodyMassIndexMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>bodyMassIndexMeasurement</code></a></td><td>身体质量指数</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#bodyWeightMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>bodyWeightMeasurement</code></a></td><td>体重</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#carbonDioxideMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>carbonDioxideMeasurement</code></a></td><td>二氧化碳</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#carbonMonoxideDetector" target="_blank" rel="noopener noreferrer" class="rp-link"><code>carbonMonoxideDetector</code></a></td><td>一氧化碳探测器</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#carbonMonoxideMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>carbonMonoxideMeasurement</code></a></td><td>一氧化碳</td></tr><tr><td><code>custom.cooktopOperatingState</code></td><td>灶台运行状态</td></tr><tr><td><code>custom.waterFilter</code></td><td>滤水器使用情况</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#dishwasherOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dishwasherOperatingState</code></a></td><td>机器状态<br/>任务状态<br/>完成时间</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#dryerMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dryerMode</code></a></td><td>烘干机模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#dryerOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dryerOperatingState</code></a></td><td>机器状态<br/>任务状态<br/>完成时间</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#dustHealthConcern" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dustHealthConcern</code></a></td><td>PM10 健康关注</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#dustSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>dustSensor</code></a></td><td>PM10<br/>PM2.5</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#energyMeter" target="_blank" rel="noopener noreferrer" class="rp-link"><code>energyMeter</code></a></td><td>能耗</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#equivalentCarbonDioxideMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>equivalentCarbonDioxideMeasurement</code></a></td><td>等效二氧化碳</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#fineDustHealthConcern" target="_blank" rel="noopener noreferrer" class="rp-link"><code>fineDustHealthConcern</code></a></td><td>PM2.5 健康关注</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#fineDustSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>fineDustSensor</code></a></td><td>PM2.5</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#formaldehydeMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>formaldehydeMeasurement</code></a></td><td>甲醛</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#gasMeter" target="_blank" rel="noopener noreferrer" class="rp-link"><code>gasMeter</code></a></td><td>燃气表<br/>燃气表热值<br/>燃气表时间<br/>燃气</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#illuminanceMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>illuminanceMeasurement</code></a></td><td>照度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#infraredLevel" target="_blank" rel="noopener noreferrer" class="rp-link"><code>infraredLevel</code></a></td><td>红外强度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#mediaInputSource" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaInputSource</code></a></td><td>媒体输入源</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#mediaPlaybackRepeat" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaPlaybackRepeat</code></a></td><td>媒体播放重复</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#mediaPlaybackShuffle" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaPlaybackShuffle</code></a></td><td>媒体播放随机</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#mediaPlayback" target="_blank" rel="noopener noreferrer" class="rp-link"><code>mediaPlayback</code></a></td><td>媒体播放状态</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#odorSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>odorSensor</code></a></td><td>气味传感器</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#ovenMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ovenMode</code></a></td><td>烤箱模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#ovenOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ovenOperatingState</code></a></td><td>机器状态<br/>任务状态<br/>完成时间</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#ovenSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ovenSetpoint</code></a></td><td>设定值</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#powerConsumptionReport" target="_blank" rel="noopener noreferrer" class="rp-link"><code>powerConsumptionReport</code></a></td><td>能耗差值<br/>功率能耗<br/>节省能耗<br/>功率<br/>能耗</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#powerMeter" target="_blank" rel="noopener noreferrer" class="rp-link"><code>powerMeter</code></a></td><td>功率</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#powerSource" target="_blank" rel="noopener noreferrer" class="rp-link"><code>powerSource</code></a></td><td>电源来源</td></tr><tr><td><code>relativeBrightness</code></td><td>亮度强度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#refrigerationSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>refrigerationSetpoint</code></a></td><td>设定值</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#relativeHumidityMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>relativeHumidityMeasurement</code></a></td><td>湿度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#robotCleanerCleaningMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>robotCleanerCleaningMode</code></a></td><td>清扫模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#robotCleanerMovement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>robotCleanerMovement</code></a></td><td>移动</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#robotCleanerTurboMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>robotCleanerTurboMode</code></a></td><td>强力模式</td></tr><tr><td><code>samsungce.cooktopHeatingPower</code></td><td>手动档位<br/>加热模式</td></tr><tr><td><code>samsungce.dryerOperatingState</code></td><td>进度</td></tr><tr><td><code>samsungce.ehsDiverterValve</code></td><td>三通阀位置</td></tr><tr><td><code>samsungce.hoodFilter</code></td><td>抽油烟机滤网使用情况</td></tr><tr><td><code>samsungce.washerOperatingState</code></td><td>进度</td></tr><tr><td><code>samsungce.waterConsumptionReport</code></td><td>用水量</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#signalStrength" target="_blank" rel="noopener noreferrer" class="rp-link"><code>signalStrength</code></a></td><td>链路质量<br/>信号强度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#smokeDetector" target="_blank" rel="noopener noreferrer" class="rp-link"><code>smokeDetector</code></a></td><td>烟雾探测器</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#temperatureMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>temperatureMeasurement</code></a></td><td>温度</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatCoolingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatCoolingSetpoint</code></a></td><td>制冷设定点</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatFanMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatFanMode</code></a></td><td>风扇模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatHeatingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatHeatingSetpoint</code></a></td><td>制热设定点</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatMode</code></a></td><td>模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatOperatingState</code></a></td><td>运行状态</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/deprecated#thermostatSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatSetpoint</code></a></td><td>设定点</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#threeAxis" target="_blank" rel="noopener noreferrer" class="rp-link"><code>threeAxis</code></a></td><td>X 坐标<br/>Y 坐标<br/>Z 坐标</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#tvChannel" target="_blank" rel="noopener noreferrer" class="rp-link"><code>tvChannel</code></a></td><td>电视频道<br/>电视频道名称</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#tvocMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>tvocMeasurement</code></a></td><td>挥发性有机化合物</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#ultravioletIndex" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ultravioletIndex</code></a></td><td>紫外线指数</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#veryFineDustHealthConcern" target="_blank" rel="noopener noreferrer" class="rp-link"><code>veryFineDustHealthConcern</code></a></td><td>PM1.0 健康关注</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#veryFineDustSensor" target="_blank" rel="noopener noreferrer" class="rp-link"><code>veryFineDustSensor</code></a></td><td>PM1.0</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#voltageMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>voltageMeasurement</code></a></td><td>电压</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#washerMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>washerMode</code></a></td><td>洗衣机模式</td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#washerOperatingState" target="_blank" rel="noopener noreferrer" class="rp-link"><code>washerOperatingState</code></a></td><td>机器状态<br/>任务状态<br/>完成时间</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="开关"><a href="#开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关</h3>
+<p>SmartThings 开关平台让您可以控制具有 <a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a> 能力（capability）、且尚未由更具体平台表示的设备。它还会为以下能力创建开关：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th></tr></thead><tbody><tr><td><code>custom.dryerWrinklePrevent</code></td></tr><tr><td><code>samsungce.airConditionerBeep</code></td></tr><tr><td><code>samsungce.airConditionerLighting</code></td></tr><tr><td><code>samsungce.dishwasherWashingOptions</code></td></tr><tr><td><code>samsungce.powerCool</code></td></tr><tr><td><code>samsungce.powerFreeze</code></td></tr><tr><td><code>samsungce.sabbathMode</code></td></tr><tr><td><code>samsungce.steamClosetAutoCycleLink</code></td></tr><tr><td><code>samsungce.steamClosetKeepFreshMode</code></td></tr><tr><td><code>samsungce.steamClosetSanitizeMode</code></td></tr><tr><td><code>samsungce.washerBubbleSoak</code></td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="时间"><a href="#时间" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>时间</h3>
+<p>SmartThings 时间平台让您可以控制受支持设备上勿扰模式的开始和结束时间。</p>
+<h3 class="rp-toc-include" id="更新"><a href="#更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更新</h3>
+<p>SmartThings 更新平台让您可以更新具有 <a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#firmwareUpdate" target="_blank" rel="noopener noreferrer" class="rp-link"><code>firmwareUpdate</code></a> 能力的设备固件。</p>
+<h3 class="rp-toc-include" id="吸尘器"><a href="#吸尘器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>吸尘器</h3>
+<p>SmartThings 吸尘器平台让您可以控制具有 <code>samsungce.robotCleanerOperatingState</code> 能力的设备，显示吸尘器状态并控制设备。</p>
+<h3 class="rp-toc-include" id="阀门"><a href="#阀门" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>阀门</h3>
+<p>SmartThings 阀门平台让您可以控制具有 <a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#valve" target="_blank" rel="noopener noreferrer" class="rp-link"><code>valve</code></a> 能力的设备，显示阀门状态并进行开启和关闭操作。</p>
+<h3 class="rp-toc-include" id="热水器"><a href="#热水器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>热水器</h3>
+<p>SmartThings 热水器平台让您可以控制提供热水的热泵。设备必须具备以下所有能力，才能由热水器实体表示：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>SmartThings 能力</th><th>Home Assistant 中相关的热水器功能</th></tr></thead><tbody><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#switch" target="_blank" rel="noopener noreferrer" class="rp-link"><code>switch</code></a>（必需）</td><td><code>turn on</code>、<code>turn off</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/proposed#airConditionerMode" target="_blank" rel="noopener noreferrer" class="rp-link"><code>airConditionerMode</code></a>（必需）</td><td><code>operation mode</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#temperatureMeasurement" target="_blank" rel="noopener noreferrer" class="rp-link"><code>temperatureMeasurement</code></a>（必需）</td><td><code>temperature</code></td></tr><tr><td><code>custom.thermostatSetpointControl</code>（必需）</td><td><code>min temp</code>、<code>max temp</code></td></tr><tr><td><a href="https://developer.smartthings.com/docs/devices/capabilities/capabilities-reference#thermostatCoolingSetpoint" target="_blank" rel="noopener noreferrer" class="rp-link"><code>thermostatCoolingSetpoint</code></a>（必需）</td><td><code>target temp</code></td></tr><tr><td><code>samsungce.ehsThermostat</code>（必需）</td><td></td></tr><tr><td><code>custom.outingMode</code>（必需）</td><td><code>away mode</code></td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<details>
+<summary>需要 SmartThings API 套餐</summary>
+<h3 class="rp-toc-include" id="症状smartthings-api-plan-required"><a href="#症状smartthings-api-plan-required" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;SmartThings API Plan required&quot;</h3>
+<p>设置因该错误而停止。如果集成已经设置，它会列在<strong>需要注意</strong>之下，并且命令会失败，提示&quot;SmartThings subscription required. Reconnect your SmartThings account to restore access.&quot;</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>当您的 Samsung 账户没有有效的 API 计划时，SmartThings 会拒绝请求。对于个人用户，这是 Developer Plan。</p>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>在 <a href="https://developer.smartthings.com/console/service-integrations/manage-plans" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings Developer Center</a> 中订阅一个计划。</li>
+<li>如果错误在设置过程中出现，请检查您的 Personal Access Token 是否已选择 <strong>Applications</strong> 范围。</li>
+<li>如果集成列在<strong>需要注意</strong>之下，请选择<strong>重新配置</strong>并重新进行身份验证。</li>
+</ol>
+</details>
+<details>
+<summary>SmartThings API 配额已超出</summary>
+<h3 class="rp-toc-include" id="症状smartthings-api-quota-exceeded"><a href="#症状smartthings-api-quota-exceeded" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;SmartThings API quota exceeded&quot;</h3>
+<p>设置因该错误而停止，命令执行时出现该错误，或者集成无法完成加载，Home Assistant 持续重试设置。</p>
+<h4 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>您的 SmartThings API 计划对 API 调用次数有限制。根据 SmartThings 的说法，Developer Plan 允许每个账户每月 100,000 次调用。当达到限制时，SmartThings 会拒绝请求，直到有更多配额可用。</p>
+<h4 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>在 <a href="https://developer.smartthings.com/console/dashboard" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings Developer Center</a> 的 Service Integrations 仪表盘上检查您的使用情况。</li>
+<li>如果已达到限制，请等待配额再次可用，或在 <a href="https://developer.smartthings.com/console/service-integrations/manage-plans" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings Developer Center</a> 中更改您的计划。</li>
+<li>Home Assistant 会自行重试设置。如果配额再次可用后集成仍然无法加载，请重新加载它。</li>
+</ol>
+</details>
+<details>
+<summary>重新生成 API Access App 凭据后设置失败</summary>
+<h3 class="rp-toc-include" id="症状api-access-app-凭据重新生成后设置失败"><a href="#症状api-access-app-凭据重新生成后设置失败" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：API Access App 凭据重新生成后设置失败</h3>
+<p>在 SmartThings 中重新生成 Home Assistant API Access App 的客户端 ID 和密钥后，登录 SmartThings 时设置或重新验证集成会失败。</p>
+<h4 class="rp-toc-include" id="描述-2"><a href="#描述-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>配置流程会尝试使用您 SmartThings 账户上已有的 Home Assistant API Access App（如果存在）。如果该 API Access App 的客户端 ID 和密钥在 SmartThings 中被重新生成，则存储在 Home Assistant 中的应用程序凭据将不再有效。</p>
+<h4 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在右上角，选择三个点 [mdi:dots-vertical] 菜单，然后选择<strong>应用程序凭据</strong>。</li>
+<li>删除 SmartThings 凭据。Home Assistant 创建的凭据以 <strong>Created</strong> 命名，后跟创建日期和时间。</li>
+<li>重新设置集成。</li>
+</ol>
+</details>
+<h3 class="rp-toc-include" id="启用调试日志"><a href="#启用调试日志" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>启用调试日志</h3>
+<p>如果启用了调试日志，集成会在日志中显示所有接收到的事件。日志会捕获该设备 5 秒内的事件，并返回一个包含设备状态和事件的 JSON 文件。
+调试日志有助于诊断状态更新，例如通过选择按钮然后物理打开设备。</p>
+<ul>
+<li>要启用调试日志，请按照<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics" class="rp-link">启用调试日志的步骤</a>操作。</li>
+</ul>
+<h3 class="rp-toc-include" id="查看设备诊断"><a href="#查看设备诊断" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看设备诊断</h3>
+<p>SmartThings 集成提供两个级别的诊断。要下载诊断信息，请按照<a href="/home-assistant/docs/configuration/troubleshooting/#download-diagnostics" class="rp-link">下载诊断信息的步骤</a>操作。</p>
+<ul>
+<li><strong>设备诊断</strong>：包含单个设备的所有能力及其当前状态。这在排查特定设备问题时很有用——它准确显示设备向 SmartThings API 暴露了哪些能力、属性和属性值。</li>
+<li><strong>配置条目诊断</strong>：包含您 SmartThings 位置中所有能力和设备的信息，但不包含当前状态值。这有助于全面了解所有已连接设备的可用能力。</li>
+</ul>
+<h3 class="rp-toc-include" id="缺少设备功能"><a href="#缺少设备功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>缺少设备功能</h3>
+<p>SmartThings 集成并不支持所有 SmartThings 能力。仅支持本文档中列出的能力。如果您的设备某项功能在 Home Assistant 中不可用，可能有以下几种原因：</p>
+<ol>
+<li>要查看当前已实现哪些能力，请查看<a href="#supported-functionality" class="rp-link">支持的功能</a>部分。
+<ul>
+<li>您要找的能力可能尚未被此集成支持。</li>
+</ul>
+</li>
+<li>要查看 API 中是否为您的设备提供了所需的能力，请查看 <a href="https://my.smartthings.com/advanced/devices" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings Developer Portal</a>。
+<ul>
+<li>某些设备功能仅在 SmartThings 应用中可用，不会通过 API 暴露。</li>
+</ul>
+</li>
+<li>如果该能力在 SmartThings API 中可用但尚未被此集成支持，您可以通过创建 <a href="https://github.com/orgs/home-assistant/discussions?discussions_q=is%3Aopen+label%3A%22integration%3A+smartthings%22" target="_blank" rel="noopener noreferrer" class="rp-link">GitHub Discussion</a> 来请求支持。
+<ul>
+<li>请勿为功能请求创建 GitHub Issue，因为 Issue 用于错误报告。</li>
+<li>创建功能请求时，请附上缺少功能的设备的<a href="#viewing-device-diagnostics" class="rp-link">设备诊断</a>。这有助于确定您的设备暴露了哪些能力，并加快实现速度。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="smartthings-社区"><a href="#smartthings-社区" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SmartThings 社区</h2>
+<p>SmartThings 集成由于支持的设备和能力范围广泛而较为复杂。如果您需要社区支持或想与其他 SmartThings 用户讨论设备集成话题，可以加入 <a href="https://discord.gg/EJYdwMCz7K" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings Integration Discord 社区</a>。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</p>
+</li>
+<li>
+<p>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。</p>
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>要确认，请选择<strong>删除</strong>。</p>
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>
+<p>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</p>
+</li>
+<li>
+<p>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。</p>
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+<li>
+<p>打开 SmartThings 应用，从 SmartThings 中删除 Home Assistant 应用程序。</p>
+</li>
+<li>
+<p>或者，如果您尚未删除，请在 <a href="https://account.smartthings.com/tokens" target="_blank" rel="noopener noreferrer" class="rp-link">SmartThings 令牌页面</a>上删除 Personal Access Token。</p>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#从-home-assistant-link-登录迁移" class="rp-toc-item rp-link" title="从 Home Assistant Link 登录迁移" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant Link 登录迁移</span></a><a href="#重新进行身份验证" class="rp-toc-item rp-link" title="重新进行身份验证" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">重新进行身份验证</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#二进制传感器" class="rp-toc-item rp-link" title="二进制传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">二进制传感器</span></a><a href="#按钮" class="rp-toc-item rp-link" title="按钮" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#温控" class="rp-toc-item rp-link" title="温控" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">温控</span></a><a href="#空调" class="rp-toc-item rp-link" title="空调" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">空调</span></a><a href="#恒温器" class="rp-toc-item rp-link" title="恒温器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">恒温器</span></a><a href="#热泵区域" class="rp-toc-item rp-link" title="热泵区域" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">热泵区域</span></a><a href="#窗帘" class="rp-toc-item rp-link" title="窗帘" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">窗帘</span></a><a href="#事件event" class="rp-toc-item rp-link" title="事件（Event）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">事件（Event）</span></a><a href="#风扇fan" class="rp-toc-item rp-link" title="风扇（Fan）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">风扇（Fan）</span></a><a href="#灯light" class="rp-toc-item rp-link" title="灯（Light）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯（Light）</span></a><a href="#锁lock" class="rp-toc-item rp-link" title="锁（Lock）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">锁（Lock）</span></a><a href="#媒体播放器media-player" class="rp-toc-item rp-link" title="媒体播放器（Media player）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">媒体播放器（Media player）</span></a><a href="#数字number" class="rp-toc-item rp-link" title="数字（Number）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数字（Number）</span></a><a href="#场景scene" class="rp-toc-item rp-link" title="场景（Scene）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">场景（Scene）</span></a><a href="#选择select" class="rp-toc-item rp-link" title="选择（Select）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">选择（Select）</span></a><a href="#传感器sensor" class="rp-toc-item rp-link" title="传感器（Sensor）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器（Sensor）</span></a><a href="#开关" class="rp-toc-item rp-link" title="开关" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">开关</span></a><a href="#时间" class="rp-toc-item rp-link" title="时间" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">时间</span></a><a href="#更新" class="rp-toc-item rp-link" title="更新" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">更新</span></a><a href="#吸尘器" class="rp-toc-item rp-link" title="吸尘器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">吸尘器</span></a><a href="#阀门" class="rp-toc-item rp-link" title="阀门" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">阀门</span></a><a href="#热水器" class="rp-toc-item rp-link" title="热水器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">热水器</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#症状smartthings-api-plan-required" class="rp-toc-item rp-link" title="症状：&quot;SmartThings API Plan required&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状："SmartThings API Plan required"</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状smartthings-api-quota-exceeded" class="rp-toc-item rp-link" title="症状：&quot;SmartThings API quota exceeded&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状："SmartThings API quota exceeded"</span></a><a href="#描述-1" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-1" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状api-access-app-凭据重新生成后设置失败" class="rp-toc-item rp-link" title="症状：API Access App 凭据重新生成后设置失败" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：API Access App 凭据重新生成后设置失败</span></a><a href="#描述-2" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-2" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#启用调试日志" class="rp-toc-item rp-link" title="启用调试日志" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">启用调试日志</span></a><a href="#查看设备诊断" class="rp-toc-item rp-link" title="查看设备诊断" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">查看设备诊断</span></a><a href="#缺少设备功能" class="rp-toc-item rp-link" title="缺少设备功能" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">缺少设备功能</span></a><a href="#smartthings-社区" class="rp-toc-item rp-link" title="SmartThings 社区" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">SmartThings 社区</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

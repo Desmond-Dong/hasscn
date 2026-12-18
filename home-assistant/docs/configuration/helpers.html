@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辅助元素 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-33f1985bc4c6.24882a44ff.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="辅助元素 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="辅助元素（helper）是您自己创建的实体，例如开关、计时器，或组合其他传感器的传感器。了解有哪些辅助元素、如何创建它们，以及重启后它们的值会发生什么。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/docs/configuration/helpers.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/docs/configuration/helpers.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="辅助元素（helper）是您自己创建的实体，例如开关、计时器，或组合其他传感器的传感器。了解有哪些辅助元素、如何创建它们，以及重启后它们的值会发生什么。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/docs/configuration/helpers.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/helpers.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/docs/configuration/helpers.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">配置</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/docs/configuration/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">配置概述</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/basic" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">基础配置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/yaml" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">YAML 语法</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/splitting_configuration" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">配置拆分</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/packages" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">包</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/secrets" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">密钥管理</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/securing" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安全设置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/remote" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">远程访问</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/events" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">事件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/state_object" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">状态对象</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/entities_domains" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">实体与域</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/platform_options" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">平台选项</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/troubleshooting" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">故障排除</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="辅助元素"><a href="#辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>辅助元素</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>辅助元素是您自己创建的实体，背后没有设备。例如，一个用于暂停自动化的开关、一个倒计时的计时器，或一个显示多个房间平均温度的传感器。辅助元素与其他实体一样显示，因此您可以在自动化、脚本和仪表盘中使用它们。</p>
+<p>您可以在 <a href="https://my.home-assistant.io/redirect/helpers/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/helpers.svg" alt="Open 设置 &gt; 设备与服务 &gt; 辅助元素 in your Home Assistant instance."/></a> 中创建和管理辅助元素。</p>
+<h2 class="rp-toc-include" id="关于辅助元素的种类"><a href="#关于辅助元素的种类" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于辅助元素的种类</h2>
+<p>辅助元素有三种：</p>
+<ul>
+<li><a href="#helpers-that-store-a-value" class="rp-link">存储值的辅助元素</a>，例如开关或计时器</li>
+<li><a href="#helpers-that-calculate-a-value" class="rp-link">从其他实体计算值的辅助元素</a>，例如多个传感器的平均值</li>
+<li><a href="#other-helpers" class="rp-link">其他辅助元素</a>，它们组合或控制其他实体，例如一组灯</li>
+</ul>
+<h3 class="rp-toc-include" id="存储值的辅助元素"><a href="#存储值的辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>存储值的辅助元素</h3>
+<p>这些辅助元素会保留您或自动化设置的内容：一个值，例如开关的状态，或设置值，例如日程的时间段。</p>
+<ul>
+<li><a href="/home-assistant/integrations/input_boolean/" class="rp-link"><strong>开关</strong></a>
+<ul>
+<li>一个开/关切换。例如，用它来暂停自动化，或表示有客人留宿。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/input_number/" class="rp-link"><strong>数字</strong></a>
+<ul>
+<li>通过滑块或输入框设置的数字。例如，用它设置目标温度。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/input_select/" class="rp-link"><strong>下拉选择</strong></a>
+<ul>
+<li>从您定义的列表中选择一个选项。例如，用它设置您家的模式。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/input_text/" class="rp-link"><strong>文本</strong></a>
+<ul>
+<li>一小段文本。例如，用它设置要在仪表盘上显示的消息。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/input_datetime/" class="rp-link"><strong>日期和/或时间</strong></a>
+<ul>
+<li>日期、时间，或两者。例如，用它设置闹钟响起的时间。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/input_button/" class="rp-link"><strong>按钮</strong></a>
+<ul>
+<li>按下即可启动自动化的按钮。它会记住上次被按下的时间。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/counter/" class="rp-link"><strong>计数器</strong></a>
+<ul>
+<li>一个可以递增、递减或从初始值重新开始的整数。例如，用它统计今天门被打开的次数。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/timer/" class="rp-link"><strong>计时器</strong></a>
+<ul>
+<li>对您设定的时间进行倒计时。您可以启动、暂停、取消、完成或更改它。</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/schedule/" class="rp-link"><strong>日程</strong></a>
+<ul>
+<li>在您为每周每天设置的时间段内开启。例如，用它设置供暖应开启的时间。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="计算值的辅助元素"><a href="#计算值的辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>计算值的辅助元素</h3>
+<p>这些辅助元素从其他实体计算它们的值，并在这些实体变化时更新。例如：</p>
+<ul>
+<li><a href="/home-assistant/integrations/min_max/" class="rp-link"><strong>组合多个传感器的状态</strong></a>：多个传感器的最小值、最大值、平均值或总和。</li>
+<li><a href="/home-assistant/integrations/derivative/" class="rp-link"><strong>微分传感器</strong></a>：值变化的速度，例如温度上升的速度。</li>
+<li><a href="/home-assistant/integrations/integration/" class="rp-link"><strong>积分传感器</strong></a>：随时间的总量。例如，根据功率计算所使用的电能。</li>
+<li><a href="/home-assistant/integrations/utility_meter/" class="rp-link"><strong>公用事业表</strong></a>：每天、每周、每月或其他周期的能源、燃气或水用量。</li>
+<li><a href="/home-assistant/integrations/history_stats/" class="rp-link"><strong>历史统计</strong></a>：实体处于某个状态的时长或频率，例如今天供暖开启了多久。</li>
+<li><a href="/home-assistant/integrations/threshold/" class="rp-link"><strong>阈值传感器</strong></a>：值是否高于或低于您设置的限制。</li>
+<li><a href="/home-assistant/integrations/template/" class="rp-link"><strong>模板</strong></a>：状态来自<a href="/home-assistant/docs/templating/" class="rp-link">模板</a>（一小段代码）的实体。</li>
+</ul>
+<p>有关此类所有辅助元素，请参阅<a href="/home-assistant/integrations/#helper" class="rp-link">辅助元素列表</a>。</p>
+<h3 class="rp-toc-include" id="其他辅助元素"><a href="#其他辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>其他辅助元素</h3>
+<p>一些辅助元素不仅仅是存储或计算值。例如：</p>
+<ul>
+<li><a href="/home-assistant/integrations/generic_thermostat/" class="rp-link"><strong>通用恒温器</strong></a>：根据温度传感器开启和关闭加热器或冷却器。</li>
+<li><a href="/home-assistant/integrations/group/" class="rp-link"><strong>分组</strong></a>：将多个实体组合为一个，例如一个房间的所有灯。</li>
+<li><a href="/home-assistant/integrations/switch_as_x/" class="rp-link"><strong>更改开关的设备类型</strong></a>：将开关显示为另一种类型的设备，例如灯。</li>
+</ul>
+<h2 class="rp-toc-include" id="什么时候需要辅助元素"><a href="#什么时候需要辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>什么时候需要辅助元素？</h2>
+<p>大多数自动化不需要辅助元素。当 Home Assistant 需要记住某些内容、当您想自己设置某个供自动化使用的值，或者当您想要一个从其他实体计算值的传感器时，才需要它。例如：</p>
+<ul>
+<li>您想在不编辑自动化的情况下暂停它，例如在度假时。
+<ul>
+<li>创建一个<strong>开关</strong>。自动化只在开关开启时运行。要暂停自动化，在仪表盘上关闭开关即可。</li>
+</ul>
+</li>
+<li>您想在仪表盘上选择一个值，并让自动化使用它。
+<ul>
+<li>创建一个<strong>数字</strong>来设置值，例如供暖应达到的温度。</li>
+<li>或者创建一个<strong>下拉选择</strong>来做选择，例如您家的模式：<strong>在家</strong>、<strong>离家</strong>或<strong>夜间</strong>。</li>
+</ul>
+</li>
+<li>您想让某件事在一段时间后发生，即使期间 Home Assistant 重启了。
+<ul>
+<li>创建一个<strong>计时器</strong>，并开启 <strong>Home Assistant 启动时恢复状态和时间</strong>。一个自动化启动计时器，另一个自动化在它完成时做出反应。</li>
+<li>如果计时器在 Home Assistant 未运行时完成，对它做出反应的自动化不会运行。详情请参阅<a href="/home-assistant/integrations/timer/#known-limitations" class="rp-link">计时器的已知限制</a>。</li>
+</ul>
+</li>
+<li>您想统计某件事，例如今天门铃响了多少次。
+<ul>
+<li>创建一个<strong>计数器</strong>。自动化每次都会使其递增。</li>
+</ul>
+</li>
+<li>您想要一个组合其他传感器的传感器，例如所有房间的平均温度。
+<ul>
+<li>创建一个<strong>组合多个传感器的状态</strong>辅助元素。</li>
+</ul>
+</li>
+</ul>
+<p>如果这些都不符合您的情况，您可能还不需要辅助元素。</p>
+<h2 class="rp-toc-include" id="创建辅助元素"><a href="#创建辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>创建辅助元素</h2>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/helpers/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/helpers.svg" alt="Open 设置 &gt; 设备与服务 &gt; 辅助元素 in your Home Assistant instance."/></a>。</li>
+<li>选择<strong>创建辅助元素</strong>。</li>
+<li>选择辅助元素的类型，例如<strong>开关</strong>。
+<ul>
+<li>每种类型都有关于其功能的简短描述。</li>
+<li>要缩小列表范围，请选择一个类别：<strong>输入</strong>、<strong>时间</strong>、<strong>计算</strong>或<strong>其他</strong>。来自自定义集成的辅助元素列在<strong>其他</strong>下。</li>
+<li>您也可以在<strong>搜索辅助元素</strong>中输入。要选择第一个匹配项，请按<strong>回车</strong>。</li>
+</ul>
+</li>
+<li>输入名称，并填写其他选项。
+<ul>
+<li>对于简单的辅助元素，例如开关或计数器，您还可以在此表单中选择一个<strong>区域</strong>。</li>
+</ul>
+</li>
+<li>根据辅助元素的类型，选择<strong>创建</strong>或<strong>提交</strong>。
+<ul>
+<li>对于简单的辅助元素，Home Assistant 现在会显示新的辅助元素。对于其他辅助元素，请继续下一步。</li>
+</ul>
+</li>
+<li>对于其他辅助元素，最后一步会确认辅助元素已创建。
+<ul>
+<li>如果辅助元素未链接到设备，您可以为它选择一个<strong>区域</strong>。</li>
+<li>如果辅助元素链接到设备，它将使用该设备的区域。</li>
+</ul>
+</li>
+<li>选择<strong>完成</strong>。
+<ul>
+<li>结果：如果辅助元素链接到设备，将打开设备页面。如果辅助元素有一个实体，将打开其对话框，以便您立即查看。</li>
+</ul>
+</li>
+</ol>
+<p>有些地方允许您在需要的地方直接创建辅助元素。例如，如果某个字段要求输入开关、数字或下拉选择，实体列表会提供创建该类型新辅助元素的选项。以这种方式创建辅助元素时，它会在该字段中被选中，Home Assistant 不会打开其页面或对话框。</p>
+<h2 class="rp-toc-include" id="在-ui-中更改辅助元素"><a href="#在-ui-中更改辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 UI 中更改辅助元素</h2>
+<p>您可以更改在 UI 中创建的任何辅助元素。例如，您可以向<strong>下拉选择</strong>添加选项，或向<strong>组合多个传感器的状态</strong>辅助元素添加传感器。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/helpers/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/helpers.svg" alt="Open 设置 &gt; 设备与服务 &gt; 辅助元素 in your Home Assistant instance."/></a>，并选择该辅助元素。</li>
+<li>选择齿轮图标 [mdi:cog-outline] 打开设置。</li>
+<li>更改您需要的设置。您看到的设置取决于辅助元素的类型：
+<ul>
+<li>每个辅助元素都有所有实体共有的设置，例如名称、图标、区域和<strong>语音助手</strong>。一些辅助元素（例如<strong>按钮</strong>）只有这些设置。</li>
+<li>一些辅助元素还会显示它们自己的设置，如下例所示：
+<ul>
+<li><strong>数字</strong>会显示其<strong>最小值</strong>和<strong>最大值</strong>。</li>
+<li><strong>更改开关的设备类型</strong>辅助元素会显示<strong>将开关显示为</strong>。</li>
+<li><strong>开关</strong>、<strong>计数器</strong>或<strong>文本</strong>辅助元素会在您选择<strong>更多选项</strong>时显示其设置。</li>
+</ul>
+</li>
+<li>计算值的辅助元素，以及其他辅助元素（例如<strong>分组</strong>），在单独的条目中有自己的设置，以辅助元素类型命名，例如<strong>模板选项</strong>或<strong>微分传感器选项</strong>。您可以在<strong>语音助手</strong>上方找到它。选择它，更改设置，然后选择<strong>提交</strong>。</li>
+</ul>
+</li>
+<li>如果您在设置对话框本身中更改了设置，请选择<strong>更新</strong>。</li>
+</ol>
+<h2 class="rp-toc-include" id="在-yaml-中更改辅助元素"><a href="#在-yaml-中更改辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 YAML 中更改辅助元素</h2>
+<p>只有当您在 YAML 中设置辅助元素时，才能在 YAML 中更改它。您在 UI 中创建的辅助元素不会存储在您的 YAML 配置中。</p>
+<p>对于在 YAML 中设置的辅助元素，您无法在 UI 中更改其自身设置，例如<strong>数字</strong>的范围。如果辅助元素有唯一 ID，您仍然可以在 UI 中更改所有实体共有的设置，例如区域。存储值的辅助元素（例如<strong>开关</strong>或<strong>数字</strong>）总是有唯一 ID。对于其他辅助元素，请参阅<a href="/home-assistant/faq/unique_id/" class="rp-link">为什么这个实体没有唯一 ID？</a>。</p>
+<h3 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h3>
+<ul>
+<li>辅助元素是在 YAML 中设置的。
+<ul>
+<li>要检查，请前往 <a href="https://my.home-assistant.io/redirect/helpers/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/helpers.svg" alt="Open 设置 &gt; 设备与服务 &gt; 辅助元素 in your Home Assistant instance."/></a>。在 YAML 中设置的辅助元素会在<strong>可编辑</strong>列中显示 [mdi:pencil-off]。其设置会显示以下消息之一：
+<ul>
+<li><strong>此实体的设置无法从 UI 编辑。只有从 UI 设置的实体才能从 UI 配置。</strong></li>
+<li>一条消息，说明该实体没有唯一 ID，其设置无法从 UI 管理。</li>
+</ul>
+</li>
+<li>您也可以在您的 YAML 配置中查找该辅助元素，例如 configuration.yaml。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="在-yaml-中更改辅助元素-1"><a href="#在-yaml-中更改辅助元素-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 YAML 中更改辅助元素</h3>
+<ol>
+<li>打开您设置辅助元素的 YAML 文件，例如 configuration.yaml。
+<ul>
+<li>有关打开和编辑文件的方法，请参阅<a href="/home-assistant/docs/configuration/#editing-configurationyaml" class="rp-link">编辑 <code>configuration.yaml</code></a>。</li>
+</ul>
+</li>
+<li>找到辅助元素的条目，并更改其设置。
+<ul>
+<li>有关每种辅助元素类型的设置，请参阅其页面，例如<a href="/home-assistant/integrations/input_boolean/" class="rp-link">开关</a>。</li>
+</ul>
+</li>
+<li>保存文件。</li>
+<li><a href="/home-assistant/common-tasks/general/restarting/#reloading-the-yaml-configuration" class="rp-link">重新加载 YAML 配置</a>。
+<ul>
+<li>结果：辅助元素使用其新设置。</li>
+<li>某些类型的辅助元素（例如<strong>计数器</strong>）不支持重新加载。如果辅助元素仍使用其旧设置，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="创建类似的辅助元素"><a href="#创建类似的辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>创建类似的辅助元素</h2>
+<p>您可以复制以下在 UI 中设置的辅助元素：</p>
+<ul>
+<li>开关</li>
+<li>按钮</li>
+<li>文本</li>
+<li>数字</li>
+<li>日期和/或时间</li>
+<li>下拉选择</li>
+<li>计数器</li>
+<li>计时器</li>
+<li>日程辅助元素</li>
+</ul>
+<p>要复制辅助元素：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/helpers/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/helpers.svg" alt="Open 设置 &gt; 设备与服务 &gt; 辅助元素 in your Home Assistant instance."/></a>。</li>
+<li>在辅助元素旁边，选择三点 [mdi:dots-vertical] 菜单，然后选择<strong>复制</strong>。
+<ul>
+<li>将打开一个具有相同设置的新辅助元素。其名称是原始名称后跟 <strong>(Copy)</strong>。</li>
+</ul>
+</li>
+<li>更改名称和任何需要的设置。</li>
+<li>选择<strong>创建</strong>。</li>
+</ol>
+<p>对于其他辅助元素，以及在 YAML 中设置的辅助元素，请改为<a href="#creating-a-helper" class="rp-link">创建一个具有相同设置的新辅助元素</a>。例如，要显示每个楼层的平均温度，请为每个楼层创建一个<strong>组合多个传感器的状态</strong>辅助元素。在每个辅助元素中，选择该楼层的温度传感器。</p>
+<h2 class="rp-toc-include" id="重启后辅助元素的值会怎样"><a href="#重启后辅助元素的值会怎样" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重启后辅助元素的值会怎样？</h2>
+<p>Home Assistant 会不时重启，例如在更新后或断电后。如果您的自动化依赖于辅助元素，那么辅助元素在重启后是否仍保留其值就很重要。例如，如果&quot;客人留宿&quot;开关自行关闭，自动化可能会调低客房的供暖。如果计时器重新启动后处于空闲状态，它正在倒计时的提醒将永远不会到来。</p>
+<p>大多数辅助元素在重启后会保留其值，因此通常您不需要做任何事情。请检查以下情况：</p>
+<ul>
+<li>应该继续运行的计时器
+<ul>
+<li>默认情况下，计时器在 Home Assistant 重启时会停止，之后处于空闲状态。如果自动化依赖于计时器，请在计时器的设置中开启 <strong>Home Assistant 启动时恢复状态和时间</strong>。如果计时器在 Home Assistant 未运行时完成，对它做出反应的自动化在重启后不会运行。</li>
+</ul>
+</li>
+<li>应该始终以开启或关闭状态启动的开关
+<ul>
+<li>默认情况下，开关会保留其状态。要更改这一点，请打开开关的<a href="#changing-a-helper-in-the-ui" class="rp-link">设置</a>，并选择<strong>更多选项</strong>。在<strong>每次 Home Assistant 启动时</strong>下，选择以下选项之一：
+<ul>
+<li>要始终以开启状态启动，请选择<strong>开启</strong>。</li>
+<li>要始终以关闭状态启动，请选择<strong>关闭</strong>。</li>
+<li>要保留重启前的状态，请选择<strong>恢复之前的状态</strong>。这是默认设置。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>应该从初始值重新开始的计数器
+<ul>
+<li>默认情况下，计数器会保留其值。要在每次重启后从初始值开始，请在计数器的<a href="#changing-a-helper-in-the-ui" class="rp-link">设置</a>中，在<strong>更多选项</strong>下，关闭 <strong>Home Assistant 启动时恢复最后已知的值</strong>。</li>
+</ul>
+</li>
+<li>更改了设置的数字或下拉选择
+<ul>
+<li>如果您更改了数字的范围，其值会移动到最接近的新限制。例如，如果值为 <code>30</code>，而您将最大值更改为 <code>25</code>，则该值变为 <code>25</code>。如果您改为在 YAML 中更改范围，而最后一个值超出新范围，则数字在重启后从其最小值开始。</li>
+<li>如果您删除了下拉选择当前设置的选项，下拉选择将显示为<strong>未知</strong>，直到您选择另一个选项。重启后，它从其第一个选项开始。</li>
+</ul>
+</li>
+</ul>
+<p>在 YAML 中，数字、下拉选择、文本或日期时间辅助元素可以有一个 <code>initial</code> 值。这样它在每次重启后都会以该值启动，而不是其最后一个值。</p>
+<p>计算值的辅助元素会从它们的实体重新计算。日程会根据其时间段计算出是否处于开启状态。</p>
+<h2 class="rp-toc-include" id="您可以在哪里使用辅助元素"><a href="#您可以在哪里使用辅助元素" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>您可以在哪里使用辅助元素？</h2>
+<p>您可以在以下地方使用辅助元素：</p>
+<ul>
+<li>在自动化和脚本中
+<ul>
+<li>当辅助元素变化时，自动化可以启动。例如，<a href="/home-assistant/triggers/timer.finished/" class="rp-link">计时器完成</a>触发器在计时器完成时启动自动化。</li>
+<li>自动化可以在条件中检查辅助元素。例如，自动化只在开关开启时继续。</li>
+<li>自动化或脚本可以在动作中更改辅助元素。例如，自动化可以开启开关或<a href="/home-assistant/actions/timer.start/" class="rp-link">启动计时器</a>。</li>
+<li>有关更多示例，请参阅<a href="/home-assistant/docs/automation/which-tool-to-use/#combining-the-tools" class="rp-link">该使用哪种工具</a>。</li>
+</ul>
+</li>
+<li>在仪表盘上
+<ul>
+<li>您可以自己查看和更改辅助元素。例如，使用开关暂停自动化，或使用数字设置目标温度。像任何其他实体一样，将辅助元素添加到卡片中。</li>
+</ul>
+</li>
+<li>与 Assist 一起使用
+<ul>
+<li>您可以用语音更改辅助元素。例如，您可以开启或关闭开关。首先，<a href="/home-assistant/voice_control/voice_remote_expose_devices/" class="rp-link">将辅助元素暴露给 Assist</a>。</li>
+</ul>
+</li>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/docs/configuration/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>配置概述</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#关于辅助元素的种类" class="rp-toc-item rp-link" title="关于辅助元素的种类" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">关于辅助元素的种类</span></a><a href="#存储值的辅助元素" class="rp-toc-item rp-link" title="存储值的辅助元素" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">存储值的辅助元素</span></a><a href="#计算值的辅助元素" class="rp-toc-item rp-link" title="计算值的辅助元素" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">计算值的辅助元素</span></a><a href="#其他辅助元素" class="rp-toc-item rp-link" title="其他辅助元素" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">其他辅助元素</span></a><a href="#什么时候需要辅助元素" class="rp-toc-item rp-link" title="什么时候需要辅助元素？" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">什么时候需要辅助元素？</span></a><a href="#创建辅助元素" class="rp-toc-item rp-link" title="创建辅助元素" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">创建辅助元素</span></a><a href="#在-ui-中更改辅助元素" class="rp-toc-item rp-link" title="在 UI 中更改辅助元素" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">在 UI 中更改辅助元素</span></a><a href="#在-yaml-中更改辅助元素" class="rp-toc-item rp-link" title="在 YAML 中更改辅助元素" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">在 YAML 中更改辅助元素</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#在-yaml-中更改辅助元素-1" class="rp-toc-item rp-link" title="在 YAML 中更改辅助元素" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在 YAML 中更改辅助元素</span></a><a href="#创建类似的辅助元素" class="rp-toc-item rp-link" title="创建类似的辅助元素" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">创建类似的辅助元素</span></a><a href="#重启后辅助元素的值会怎样" class="rp-toc-item rp-link" title="重启后辅助元素的值会怎样？" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重启后辅助元素的值会怎样？</span></a><a href="#您可以在哪里使用辅助元素" class="rp-toc-item rp-link" title="您可以在哪里使用辅助元素？" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">您可以在哪里使用辅助元素？</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

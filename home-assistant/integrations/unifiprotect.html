@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniFi Protect - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-c65ee77c27d0.905df3e943.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="UniFi Protect - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="配置 Ubiquiti UniFi Protect 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/unifiprotect.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/unifiprotect.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="配置 Ubiquiti UniFi Protect 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/unifiprotect.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/unifiprotect/user.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_states.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/supervisor_addon.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/unifiprotect.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="unifi-protect"><a href="#unifi-protect" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>UniFi Protect</strong> 集成 集成支持从运行在 UniFi OS 主机上的 <a href="https://ui.com/camera-security" target="_blank" rel="noopener noreferrer" class="rp-link">UniFi Protect 应用程序</a>（由 <a href="https://www.ui.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Ubiquiti Networks, inc.</a> 提供）获取摄像头画面和传感器数据。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<h3 class="rp-toc-include" id="硬件支持"><a href="#硬件支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>硬件支持</h3>
+<p>本集成支持所有能够运行 UniFi Protect 的 UniFi OS 主机。</p>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+仅支持运行在 UniFi OS 主机上的 UniFi Protect。</p><p>Ubiquiti 不提供 UniFi Protect 的自托管版本。在容器中或第三方硬件上运行 UniFi Protect 应用程序的非官方移植不在本集成的范围内，也不受支持。</p><p>这些设置可能会报告 Home Assistant 无法使用的信息。例如，UniFi Protect 会报告其绑定的地址，因此在容器中运行的实例会在其摄像头流 URL 中给出容器内部地址，Home Assistant 无法访问该地址。</p><p>我们不建议以这种方式运行 UniFi Protect。除非 Ubiquiti 开始提供 UniFi Protect 的自托管版本，否则请不要为这些设置提交 issue。</p></div></div>
+<h3 class="rp-toc-include" id="软件支持"><a href="#软件支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>软件支持</h3>
+<p>Home Assistant 要求 UniFi Protect 为 <code>7.2.105</code> 或更高版本。如果您运行的是较早版本，请在设置集成之前先更新 UniFi Protect。</p>
+<h3 class="rp-toc-include" id="公共-api-功能"><a href="#公共-api-功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>公共 API 功能</h3>
+<p>某些实体依赖于在特定版本中添加到 UniFi Protect 公共 API 的功能。如果您的 UniFi Protect 版本早于引入某项功能的版本，则对应的实体将不可用。您可以在 <a href="https://developer.ui.com/protect/" target="_blank" rel="noopener noreferrer" class="rp-link">UniFi Protect 开发者门户</a>上查询各功能是在哪个版本中引入的。</p>
+<h3 class="rp-toc-include" id="不支持-ea-版本"><a href="#不支持-ea-版本" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>不支持 EA 版本</h3>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+<strong>Home Assistant 不支持 Early Access（抢先体验）和 Release Candidate（候选发布）版本。</strong></p><p>使用 UniFi Protect 或 UniFi OS 的 Early Access 或 Release Candidate 版本很可能会导致您的 UniFi Protect 集成意外损坏。如果您选择加入 Early Access 或 Release Candidate 发布渠道，而 Home Assistant 中出现了任何问题，您需要等到该版本进入官方 Stable（稳定版）发布渠道后才能正常使用。</p><p>提交 Early Access（EA）的 issue 是可以的——实际上我们鼓励这样做，作为可能出现问题的早期预警。但是，请务必理解：
+这并不意味着从 EA 渠道报告的所有问题都会立即修复。请在提交新 issue 之前，仔细检查是否已有关于您问题的开放或已关闭的 issue 或 pull request。
+另外，请确保您的报告可复现并提供所有必要的上下文：务必包含 Protect 版本，如果您的问题涉及特定摄像头，请同时注明型号。在可能的情况下，还请提供错误日志中的相关摘录。</p></div></div>
+<h3 class="rp-toc-include" id="连接模式"><a href="#连接模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>连接模式</h3>
+<p>本集成始终使用 API 密钥，该密钥连接到公共 UniFi Protect Integration API。您可以添加一个本地用户，这将启用私有 API，以提供公共 API 尚未提供的功能。</p>
+<p>在设置集成时，您可以选择以下两个选项之一：</p>
+<ul>
+<li><strong>仅 API 密钥</strong>：仅使用公共 Integration API。下表和<a href="#device-support" class="rp-link">设备类型表</a>显示了此模式下可用的功能。动作（<a href="/home-assistant/actions/unifiprotect.trigger_alarm_webhook/" class="rp-link">触发警报 webhook</a> 除外）、媒体源和代理视图需要本地用户。</li>
+<li><strong>API 密钥和本地用户</strong>：启用私有 API，并让您可以访问本页描述的所有实体。这是目前推荐大多数人使用的选项。</li>
+</ul>
+<p>您可以随时在两种模式之间切换。请参阅<a href="#reconfiguration" class="rp-link">重新配置</a>。</p>
+<p>下表显示了每种模式下可用的实体域：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>域</th><th style="text-align:center">仅 API 密钥</th><th style="text-align:center">有本地用户</th></tr></thead><tbody><tr><td>警报控制面板</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>二进制传感器</td><td style="text-align:center">✅（仅公共 API 数值）</td><td style="text-align:center">✅</td></tr><tr><td>按钮</td><td style="text-align:center">—</td><td style="text-align:center">✅</td></tr><tr><td>摄像头</td><td style="text-align:center">✅（仅视频流和快照）</td><td style="text-align:center">✅</td></tr><tr><td>事件</td><td style="text-align:center">✅（仅公共 API 检测）</td><td style="text-align:center">✅</td></tr><tr><td>灯</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>媒体播放器</td><td style="text-align:center">✅（仅播放，无音量）</td><td style="text-align:center">✅</td></tr><tr><td>数字</td><td style="text-align:center">✅（仅公共 API 设置）</td><td style="text-align:center">✅</td></tr><tr><td>选择</td><td style="text-align:center">✅（仅公共 API 设置）</td><td style="text-align:center">✅</td></tr><tr><td>传感器</td><td style="text-align:center">✅（仅公共 API 数值）</td><td style="text-align:center">✅</td></tr><tr><td>警笛</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>开关</td><td style="text-align:center">✅（仅公共 API 设置）</td><td style="text-align:center">✅</td></tr><tr><td>文本</td><td style="text-align:center">—</td><td style="text-align:center">✅</td></tr></tbody></table></div>
+<p>仅使用 API 密钥时，开关仅限于公共 API 可以更改的设置：摄像头状态灯、高 FPS 模式、遮罩和智能检测开关、泛光灯状态灯、智能传感器检测开关以及继电器输出。</p>
+<p>数字也受到同样的限制：摄像头麦克风音量、泛光灯运动灵敏度和自动关闭时长、智能传感器运动灵敏度，以及每个配对门铃的智能门铃响铃音量。</p>
+<p>选择也受到同样的限制：摄像头 HDR 模式、泛光灯灯光模式以及警报配置文件。</p>
+<p>传感器也受到同样的限制：智能传感器的电池、信号强度、信号质量、光照、湿度和温度读数及其触发时间戳、泛光灯的最后运动，以及钥匙扣传感器。</p>
+<p>仅使用 API 密钥时，二进制传感器仅限于公共 API 报告的状态：摄像头运动、声音检测以及包裹以外的智能检测（包裹是事件实体）；泛光灯的“是否黑暗”和运动；智能传感器的门磁、运动、漏水、防拆和低电量；钥匙扣低电量；以及继电器输入。设置的只读镜像不会被创建，因为开关或灯实体已经公开了该设置。</p>
+<p>事件也受到同样的限制：摄像头运动、智能检测、声音检测和包裹事件，烟雾探测器的警报和维护事件，钥匙扣按钮，以及警报中心事件。门铃响铃、NFC、指纹和车辆事件需要本地用户。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+公共 Integration API 正在积极扩展，因此随着时间推移，仅使用 API 密钥即可使用的功能会越来越多。</p></div></div>
+<p><a href="/" class="rp-link" id="api-key-only"></a></p>
+<h3 class="rp-toc-include" id="创建-api-密钥"><a href="#创建-api-密钥" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>创建 API 密钥</h3>
+<p>每次设置都需要一个 API 密钥。</p>
+<ol>
+<li>使用管理员账户登录 UniFi OS 设备上的_本地门户_。</li>
+<li>打开 <strong>UniFi Protect</strong> 并前往 <strong>Integrations</strong>，或直接访问 <code>https://[IP address]/protect/integrations/</code>（例如 <code>https://192.168.1.1/protect/integrations/</code>）。</li>
+<li>为 API 密钥输入一个新名称，例如“Home Assistant”。</li>
+<li>选择 <strong>Create API Key</strong> 并复制生成的密钥。</li>
+<li>在添加集成时，选择 <strong>仅 API 密钥</strong> 并输入密钥。要启用私有 API，请同时<a href="#add-a-local-user" class="rp-link">创建本地用户</a>并改为选择 <strong>API 密钥和本地用户</strong>。</li>
+</ol>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+目前，创建 API 密钥需要您以管理员身份登录。</p></div></div>
+<p><a href="/" class="rp-link" id="full-access"></a>
+<a href="/" class="rp-link" id="local-user"></a></p>
+<h3 class="rp-toc-include" id="添加本地用户"><a href="#添加本地用户" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>添加本地用户</h3>
+<p>本地用户可启用私有 API。您需要在 UniFi OS 主机中创建一个本地用户用于登录。Ubiquiti SSO 云用户将<strong>无法</strong>使用。
+建议您使用管理员或具有完全读/写权限的用户，以充分发挥集成的功能，
+但这并非必需。所创建的实体会根据您使用的用户权限自动调整。</p>
+<ol>
+<li>登录 UniFi OS 设备上的_本地门户_，然后点击_用户_。
+<strong>注意</strong>：此操作<strong>必须</strong>通过 IP 地址（例如 <code>192.168.1.1</code>）直接访问 UniFi OS 来完成，而不能通过 <code>unifi.ui.com</code> 或 UniFi Protect 应用程序。</li>
+<li>从左侧菜单前往 <strong>Admins &amp; Users</strong>，选择 <strong>Admins</strong> 选项卡，或访问 <code>https://[IP address]/admins/</code>（例如 <code>https://192.168.1.1/admins/</code>）。</li>
+<li>点击右上角的 <strong>+</strong> 并选择 <strong>Add Admin</strong>。</li>
+<li>选择 <strong>Restrict to local access only</strong>，并输入新的_用户名_和_密码_。</li>
+<li>为 <em>Protect</em> 角色选择 <strong>Full Management</strong>。</li>
+<li>点击右下角的 <strong>Add</strong>。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/unifiprotect/user.png" alt="UniFi OS 用户创建"/></p>
+<p>在添加集成时，选择 <strong>API 密钥和本地用户</strong>，并输入用户名、密码和 <a href="#create-an-api-key" class="rp-link">API 密钥</a>。</p>
+<h3 class="rp-toc-include" id="摄像头视频流"><a href="#摄像头视频流" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头视频流</h3>
+<p>实时摄像头画面使用 UniFi Protect 公共 API 提供的 <abbr title="real-time streaming protocol secure">RTSPS</abbr> 视频流。Home Assistant 会读取每个摄像头上的活动视频流，并使用质量最高的一个作为默认实时画面。</p>
+<p>如果摄像头尚无可用的视频流，Home Assistant 会创建一个修复项，让您可以一步启用视频流。在视频流可用之前，实时画面会退回到反复刷新摄像头快照的方式，这可能会给您的 UniFi Protect 主机带来额外负载。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 UniFi Protect hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=unifiprotect" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=unifiprotect" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>UniFi Protect</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h2 class="rp-toc-include" id="重新配置"><a href="#重新配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重新配置</h2>
+<p>您可以随时在 <strong>仅 API 密钥</strong> 和 <strong>API 密钥和本地用户</strong> 之间切换，而无需删除并重新添加集成：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在 <strong>UniFi Protect</strong>集成上，选择三个点 [mdi:dots-vertical] 菜单并选择 <strong>重新配置</strong>。</li>
+<li>选择您想切换到的连接模式，并按照屏幕上的步骤操作。</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+如果您切换到 <strong>仅 API 密钥</strong>，需要本地用户的实体将变为不可用。本地用户的凭据会被保留，如果您切换回 <strong>API 密钥和本地用户</strong>，这些实体会重新变为可用。请参阅<a href="#connection-modes" class="rp-link">连接模式</a>以查看每种模式下支持哪些实体域。</p></div></div>
+<h2 class="rp-toc-include" id="设备支持"><a href="#设备支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备支持</h2>
+<p>本集成支持下文所述的设备类型。其他 UniFi Protect 设备（如 AI Port 和独立扬声器）不受支持。每种受支持的设备都会为各个不同的实体平台添加多种实体。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>权限</strong>：以下关于您的 Home Assistant 实例可用功能的章节假设您的本地用户对每台设备具有完全的
+写权限。如果本地用户对某些设备的访问权限受限，您将获得较少的实体，
+并且在很多情况下，会得到只读传感器而不是可编辑的开关/选择/数字实体。
+有些控制是例外：它们使用 API 密钥，因此无论本地用户的权限如何都可用。</p><ul>
+<li>泛光灯：灯光、状态灯、运动灵敏度、自动关闭时长和灯光模式</li>
+<li>摄像头：状态灯、高 FPS、遮罩、智能检测、HDR 模式和麦克风音量控制，以及门铃文本选择和文本实体</li>
+<li>智能传感器：检测开关和运动灵敏度</li>
+<li>智能门铃：每个配对门铃的响铃音量
+:::</li>
+</ul><p>下表显示了每种设备类型在各连接模式下提供的功能。详情请参阅<a href="#connection-modes" class="rp-link">连接模式</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>设备类型</th><th style="text-align:center">仅 API 密钥</th><th style="text-align:center">有本地用户</th></tr></thead><tbody><tr><td>摄像头</td><td style="text-align:center">✅（视频流、快照、开关、数字、选择、二进制传感器、事件、媒体播放器）</td><td style="text-align:center">✅</td></tr><tr><td>泛光灯</td><td style="text-align:center">✅（灯、开关、数字、选择、传感器、二进制传感器）</td><td style="text-align:center">✅</td></tr><tr><td>智能传感器</td><td style="text-align:center">✅（开关、数字、传感器、二进制传感器、事件）</td><td style="text-align:center">✅</td></tr><tr><td>查看器</td><td style="text-align:center">—</td><td style="text-align:center">✅</td></tr><tr><td>智能门铃</td><td style="text-align:center">✅（每个摄像头的响铃音量）</td><td style="text-align:center">✅</td></tr><tr><td>继电器</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>警笛</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>钥匙扣</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>警报中心</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>NVR</td><td style="text-align:center">✅（仅警报管理器）</td><td style="text-align:center">✅</td></tr></tbody></table></div><h3 class="rp-toc-include" id="unifi-protect-摄像头"><a href="#unifi-protect-摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 摄像头</h3><p>:::note
+<strong>智能检测</strong>：智能检测取决于摄像头。Home Assistant 会为您的摄像头在 UniFi Protect 中报告为受支持的检测类型创建检测实体。</p></div></div>
+<p>每台 UniFi Protect 摄像头都会在 Home Assistant 中创建一个设备，包含以下内容：</p>
+<ul>
+<li><strong>摄像头</strong> - 每个活动的 RTSPS 画质对应一个摄像头实体（最多四个：高、中、低和包裹）。默认仅启用最高画质的视频流。
+<ul>
+<li>如果您的摄像头是 G4 Doorbell Pro，则会为包裹摄像头添加一个额外的摄像头实体。包裹摄像头的帧率非常低，因此其实时画面可能会不流畅，但其工作方式与其他视频流相同。</li>
+</ul>
+</li>
+<li><strong>媒体播放器</strong> - 如果您的摄像头带有扬声器，您将获得一个媒体播放器实体，允许您向摄像头的扬声器播放音频。任何 FFmpeg 可播放的音频文件 URI 都可以播放到您的扬声器，包括通过 <a href="/home-assistant/integrations/tts/#action-say" class="rp-link">TTS Say 动作</a>。使用 <strong>仅 API 密钥</strong> 时，您可以播放音频，但无法更改扬声器音量。</li>
+<li><strong>隐私模式</strong> - 如果您的摄像头支持隐私遮罩，将有一个配置开关用于切换“隐私模式”，该模式会禁用录制、麦克风，并在整个摄像头上覆盖黑色隐私区域。</li>
+<li><strong>传感器</strong> - 传感器包括“是否黑暗”、“检测到运动”以及检测到的物体传感器（如果摄像头支持智能检测）。无线摄像头还会获得一个 Wi-Fi 信号强度传感器。
+<ul>
+<li>摄像头支持的每种智能检测对应一个检测到的物体传感器，另有一个组合传感器用于检测_任意_物体是否被检测到。包裹检测是例外：它作为事件实体公开（参见<strong>事件</strong>），而不是二进制传感器。</li>
+</ul>
+</li>
+<li><strong>事件</strong> - 摄像头会公开瞬时运动和受支持的智能检测的事件实体。智能检测事件实体包含原始的 Protect <code>event_source</code>，用于区分区域、越线和徘徊检测。包裹检测作为事件实体（<code>event.*_package</code>）提供，而不是二进制传感器，因为 UniFi Protect 将其报告为单个已结束的检测，持续型二进制传感器无法表示。</li>
+<li><strong>设备配置</strong> - 摄像头会根据其可用功能获得各种配置控件。目前提供的配置控件包括：
+<ul>
+<li>用于宽动态范围、麦克风音量、系统提示音音量、门铃响铃音量、变焦级别、门铃时长和红外自定义照度触发的配置数字</li>
+<li>用于遮罩信息、智能检测类型、状态灯、高 FPS 模式、系统提示音、彩色夜视和运动检测的配置开关</li>
+<li>用于录制模式、红外模式、门铃类型和 HDR 模式（自动、始终开启、始终关闭）的配置选择</li>
+<li>用于门铃 LCD 屏幕的配置文本和选择，可设置自定义消息或使用预定义消息</li>
+</ul>
+</li>
+<li><strong>按钮</strong> - 每个摄像头设备都会添加一个<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>的按钮。该按钮可让您重启摄像头设备。</li>
+</ul>
+<h4 class="rp-toc-include" id="ptz-摄像头"><a href="#ptz-摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>PTZ 摄像头</h4>
+<p>如果您的摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>（平移、倾斜和变焦），则可以使用以下额外的实体和功能：</p>
+<ul>
+<li><strong>PTZ 巡逻</strong> - 一个选择实体，可让您启动或停止在 UniFi Protect 中配置的巡逻。状态反映当前活动的巡逻。选择 <strong>Stopped</strong> 可停止当前巡逻。</li>
+<li><strong>PTZ 预设位</strong> - 使用 <a href="#action-ptz-go-to-preset" class="rp-link">PTZ 转到预设位动作</a>（<code>unifiprotect.ptz_goto_preset</code>）将您的 PTZ 摄像头移动到已保存的预设位置，包括初始位置。必须先在 UniFi Protect 应用程序中配置预设位。</li>
+<li><strong>人员追踪</strong> - 一个用于开启或关闭自动人员追踪的开关。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-泛光灯"><a href="#unifi-protect-泛光灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 泛光灯</h3>
+<p>每个 UniFi Protect 泛光灯都会在 Home Assistant 中创建一个设备，包含以下内容：</p>
+<ul>
+<li><strong>灯</strong> - 每个泛光灯设备都会添加一个灯实体。该灯实体可让您控制灯的开关，以及调节泛光灯的亮度。</li>
+<li><strong>传感器</strong> - 为泛光灯设备提供的数据提供传感器。传感器包括“Is Dark”（是否黑暗）和“Motion Detected”（检测到移动）。</li>
+<li><strong>设备配置</strong> - 泛光灯将获得以下配置控件：PIR 移动灵敏度、检测到移动后的自动关闭时长、状态灯开关，以及用于设置灯何时点亮的灯光模式选择器。</li>
+<li><strong>按钮</strong> - 每个泛光灯设备都会添加一个默认禁用的按钮。该按钮可让您重启泛光灯设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-智能传感器"><a href="#unifi-protect-智能传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 智能传感器</h3>
+<p>UniFi Protect 智能传感器与普通传感器有些不同。它是一种多传感器，可以充当门磁传感器（门/窗）、移动探测器、光照度探测器、湿度传感器、温度传感器、警报声传感器和/或漏水探测器。每个传感器功能都可以动态启用或禁用。已禁用的传感器将被标记为“不可用”。</p>
+<p>UniFi Protect 会报告每个传感器的能力，并且仅为设备实际支持的功能创建实体。这样可以正确支持较新的传感器型号：例如，门磁传感器（USL Entry）会获得门磁和防拆实体，环境传感器（USL Environmental）会获得温度、湿度、光照度和漏水实体，玻璃破碎传感器（USL GlassBreak）会获得移动和防拆实体。</p>
+<p>UP Air Quality 会作为一个设备列出，但 UniFi Protect 不会报告它的任何传感器能力，因此它只有电池和常规设备实体。</p>
+<p>USL GlassBreak 可以通过声学方式检测移动和玻璃破碎，但目前仅支持其移动检测功能。公开 API 中包含玻璃破碎的设置，但没有可读取的能力或状态，因此无法据此构建实体。要对玻璃破碎做出响应，请在 UniFi Protect 报警管理器中进行配置。采用传感器会将报警管理器切换到 <em>Global</em> 模式。有关每种模式下会获得哪些报警实体，请参阅 <a href="#nvr" class="rp-link">NVR</a>。</p>
+<ul>
+<li><strong>传感器</strong> - 智能传感器设备的每个主要功能都会提供一个传感器。有些传感器取决于您在 UniFi Protect 应用中设置的安装类型：
+<ul>
+<li><strong>门磁</strong> - 如果安装类型设置为“Door”（门）、“Window”（窗）或“Garage”（车库），则会提供门磁传感器。</li>
+<li><strong>移动检测</strong> - 如果安装类型未设置为“Leak”（漏水）且移动检测已启用，则会提供移动检测传感器。</li>
+<li><strong>光照度</strong> - 如果安装类型未设置为“Leak”（漏水）且光照传感器已启用，则会提供光照度传感器。</li>
+<li><strong>湿度</strong> - 如果安装类型未设置为“Leak”（漏水）且湿度传感器已启用，则会提供湿度传感器。</li>
+<li><strong>温度</strong> - 如果安装类型未设置为“Leak”（漏水）且温度传感器已启用，则会提供温度传感器。</li>
+<li><strong>警报声</strong> - 如果安装类型未设置为“Leak”（漏水）且警报声传感器已启用，则会提供警报传感器。警报声传感器可以具有“none”、“smoke”和“co”等值。随着 UniFi Protect 增加对更多警报类型的检测支持，可能会自动添加更多值。</li>
+<li><strong>漏水</strong> - 如果安装类型设置为“Leak”（漏水），或者传感器支持漏水检测且漏水检测已启用，则会提供水浸传感器。</li>
+<li><strong>防拆</strong> - 用于检测篡改的二进制传感器。</li>
+</ul>
+</li>
+<li><strong>事件</strong> - 烟雾探测器（如 USL Smoke）会获得一个<strong>警报</strong>和一个<strong>维护</strong>事件实体。请参阅 <a href="#smoke-detector-alarm-event" class="rp-link">烟雾探测器警报事件</a> 和 <a href="#smoke-detector-maintenance-event" class="rp-link">烟雾探测器维护事件</a>。</li>
+<li><strong>设备配置</strong> - 智能传感器将获得状态灯的配置控件，以及用于启用/禁用所有主要传感器的控件。</li>
+<li><strong>按钮</strong> - 一个用于清除防拆状态的按钮，以及一个默认禁用的用于重启设备的按钮。</li>
+</ul>
+<h4 class="rp-toc-include" id="防拆传感器"><a href="#防拆传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>防拆传感器</h4>
+<p>防拆传感器一旦被触发，将保持活动状态，直到手动清除。可以使用一个按钮实体来清除防拆状态。</p>
+<h3 class="rp-toc-include" id="unifi-protect-查看器"><a href="#unifi-protect-查看器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 查看器</h3>
+<p>每个 UniFi Protect 查看器都会在 Home Assistant 中创建一个设备，包含以下内容：</p>
+<ul>
+<li><strong>Liveview 选择器</strong> - 每个查看器设备都会添加一个选择控件，允许您选择查看器上显示的实时视图。</li>
+<li><strong>按钮</strong> - 每个查看器设备都会添加一个默认禁用的按钮。该按钮可让您重启查看器设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-智能门铃扬声器"><a href="#unifi-protect-智能门铃扬声器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 智能门铃扬声器</h3>
+<p>每个 UniFi Protect 智能门铃扬声器都会在 Home Assistant 中创建一个设备，包含以下内容：</p>
+<ul>
+<li><strong>按钮</strong> - 每个智能门铃扬声器设备都有一个用于手动触发铃声的按钮。此外，还会添加一个默认禁用的按钮，用于重启智能门铃扬声器设备。</li>
+<li><strong>设备配置</strong> - 智能门铃扬声器将获得一个用于调节铃声响度的音量滑块，以及一个显示上次铃声响起时间的传感器。</li>
+<li><strong>门铃音量</strong> - 每个与门铃扬声器配对的门铃都有一个门铃音量滑块。它在<strong>仅 API 密钥</strong>连接模式下也可使用。门铃扬声器自身的音量滑块和按钮需要本地用户。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-继电器"><a href="#unifi-protect-继电器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 继电器</h3>
+<p>每个 UniFi Protect 继电器都会作为单独的设备添加到 Home Assistant 中，并链接到 <abbr title="Network Video Recorder">NVR</abbr>。请参阅<a href="#public-api-features" class="rp-link">公开 API 功能</a>。</p>
+<ul>
+<li><strong>开关</strong>：每个继电器输出通道都会添加一个开关实体，用于打开或关闭输出。</li>
+<li><strong>二进制传感器</strong>：每个继电器输入通道都会添加一个通用二进制传感器实体。其名称使用在 UniFi Protect 中配置的输入名称，其状态反映 UniFi Protect 报告的逻辑输入状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-警笛"><a href="#unifi-protect-警笛" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 警笛</h3>
+<p>每个 UniFi Protect 警笛都会作为单独的设备添加到 Home Assistant 中，并链接到 <abbr title="Network Video Recorder">NVR</abbr>。</p>
+<ul>
+<li><strong>警笛</strong>：用于触发和停止警笛的警笛实体。您还可以在触发前设置音量级别和持续时间。默认持续时间为 5 秒。不支持无限期运行警笛。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-钥匙扣"><a href="#unifi-protect-钥匙扣" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 钥匙扣</h3>
+<p>每个 UniFi Protect 钥匙扣（USL-FOB）都会作为单独的设备添加到 Home Assistant 中，并链接到 NVR。请参阅<a href="#public-api-features" class="rp-link">公开 API 功能</a>。</p>
+<ul>
+<li><strong>按钮</strong>：一个事件实体，当按下钥匙扣上的按钮时触发。按下的按钮会作为事件类型报告。请参阅<a href="#key-fob-button-event" class="rp-link">钥匙扣按钮事件</a>。</li>
+<li><strong>电池</strong>：显示剩余电池百分比的诊断传感器。</li>
+<li><strong>电池电量低</strong>：当钥匙扣报告电池电量低时打开的诊断二进制传感器。</li>
+<li><strong>信号强度</strong>：显示钥匙扣信号强度（dBm）的诊断传感器。默认禁用。</li>
+<li><strong>信号质量</strong>：显示钥匙扣信号质量（百分比）的诊断传感器。默认禁用。</li>
+<li><strong>状态</strong>：报告钥匙扣在线状态（<em>Online</em>、<em>Recently seen</em>、<em>No recent heartbeat</em> 或 <em>Device lost</em>）的诊断传感器。</li>
+</ul>
+<h3 class="rp-toc-include" id="unifi-protect-报警集线器"><a href="#unifi-protect-报警集线器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>UniFi Protect 报警集线器</h3>
+<p>每个 UniFi Protect 报警集线器都会作为单独的设备添加到 Home Assistant 中，并链接到 NVR。请参阅<a href="#public-api-features" class="rp-link">公开 API 功能</a>。</p>
+<p>UniFi Protect 将报警集线器上发生的事情报告为事件。因此，报警集线器拥有的是报告某事发生的事件实体，而不是具有状态的实体。</p>
+<ul>
+<li><strong>输入</strong>：每个已启用的输入都有一个事件实体。其名称使用在 UniFi Protect 中配置的输入名称，或 <em>Input</em> 加上其端子编号。紧急输入没有自己的实体，其事件会到达报警集线器实体上。请参阅<a href="#alarm-hub-input-event" class="rp-link">报警集线器输入事件</a>。</li>
+<li><strong>报警集线器</strong>：以报警集线器命名的事件实体，用于集线器本身的事件，例如盖子被打开、备用电池电量低或继电器被切换。请参阅<a href="#alarm-hub-event" class="rp-link">报警集线器事件</a>。</li>
+</ul>
+<p>在 UniFi Protect 中启用、禁用或重命名的输入会在重新加载集成时被获取。在此之前，新启用的输入的事件会到达报警集线器实体上。</p>
+<h3 class="rp-toc-include" id="nvr"><a href="#nvr" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>NVR</h3>
+<p>您的主 UniFi Protect <abbr title="Network Video Recorder">NVR</abbr> 设备还会获得多个实体，可用于跟踪和控制您的 UniFi Protect 系统：</p>
+<ul>
+<li><strong>报警管理器</strong>：一个报警控制面板实体，用于布防和撤防 NVR 报警管理器。它使用当前选定的报警配置文件进行布防，并始终报告通用的 <em>armed away</em>（离家布防）状态。当前活动配置文件的名称由<strong>报警配置文件</strong>实体显示。</li>
+<li><strong>报警配置文件</strong>：一个选择实体，可让您在 UniFi Protect 中配置的报警配置文件之间切换。其状态反映当前活动的报警配置文件。只有在报警撤防状态下才能更改配置文件。要在布防状态下切换配置文件，请先撤防，选择新配置文件，然后重新布防。</li>
+<li><strong>布防配置文件</strong>：全局报警管理器的每个布防配置文件都有一个报警控制面板实体，以配置文件命名。您可以单独布防和撤防每个配置文件。该实体在退出延迟期间显示 <em>arming</em>（布防中），在进入延迟期间显示 <em>pending</em>（待定），在报警被触发时显示 <em>triggered</em>（已触发）。在 UniFi OS 中添加的布防配置文件会自动添加到 Home Assistant 中。当 Home Assistant 没有来自 UniFi Protect 的最新布防配置文件列表时，这些实体将不可用。已删除的配置文件会在列表更新后移除。</li>
+<li><strong>磁盘健康</strong>：安装在您的 <abbr title="Network Video Recorder">NVR</abbr> 中的每个磁盘都会有一个磁盘健康传感器。这些是简单的正常/故障传感器，且不保证其顺序与 UniFi OS 中的顺序一致。磁盘型号作为状态属性提供，以帮助将传感器映射到磁盘。</li>
+<li><strong>存储传感器</strong>：用于存储利用率、录制容量以及磁盘上视频分布情况的传感器。</li>
+</ul>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+您获得的报警实体取决于 UniFi Protect 报警管理器的模式：</p><ul>
+<li>在 <em>Local</em> 模式下，您会获得<strong>报警管理器</strong>和<strong>报警配置文件</strong>实体。</li>
+<li>在 <em>Global</em> 模式下，每个布防配置文件都会有一个报警控制面板实体。这需要 UniFi Protect 7.4 或更高版本。在较早版本上，<em>Global</em> 模式下无法从 Home Assistant 控制报警。</li>
+</ul><p>当您采用传感器、继电器、钥匙扣或报警集线器时，UniFi Protect 会自动将报警管理器切换到 <em>Global</em> 模式。
+模式更改时，Home Assistant 会替换报警实体。
+请更新使用它们的自动化和仪表盘。</p></div></div>
+<h2 class="rp-toc-include" id="媒体源"><a href="#媒体源" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体源</h2>
+<p>为您的 UniFi Protect 摄像头提供了媒体源，以便您可以获取视频片段和事件缩略图。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+媒体源需要本地用户。使用<strong>仅 API 密钥</strong>设置的条目不提供媒体源。请参阅<a href="#connection-modes" class="rp-link">连接模式</a>。</p></div></div>
+<h3 class="rp-toc-include" id="媒体浏览器"><a href="#媒体浏览器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体浏览器</h3>
+<p>媒体源分为 5 个文件夹/层级：</p>
+<ol>
+<li>NVR 控制台选择器 - 仅在您拥有多个 Protect NVR 控制台时出现。允许您选择要查看其事件的 NVR 控制台。</li>
+<li>摄像头选择器 - 让您选择所有摄像头或特定摄像头来查看其事件。</li>
+<li>事件选择器 - 让您选择所有事件或特定事件类型来查看。</li>
+<li>时间选择器 - 按给定时间范围筛选事件：
+<ul>
+<li>最近 24 小时</li>
+<li>最近 7 天</li>
+<li>最近 30 天</li>
+<li>按自开始录制以来的月份 - 选择一个月份后，您可以查看整月或特定日期</li>
+</ul>
+</li>
+<li>事件选择器 - 让您选择要播放的特定事件</li>
+</ol>
+<p>由于媒体浏览器没有任何分页或筛选功能，所有事件都必须加载到内存中。因此，一次加载的事件数量默认截断为 10,000 个。如果事件数量被截断，将显示为“10000 (TRUNCATED)”。您可以使用配置条目选项来提高或降低可加载事件数量的限制。</p>
+<h3 class="rp-toc-include" id="媒体标识符"><a href="#媒体标识符" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体标识符</h3>
+<p>以下是解析媒体所接受的标识符。由于事件不一定映射到任何 Home Assistant 实体，所有 ID 均指 UniFi Protect 的 ID，而非 Home Assistant 的 ID。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>标识符格式</th><th>描述</th></tr></thead><tbody><tr><td><code>{nvr_id}:event:{event_id}</code></td><td>特定事件的 MP4 视频片段。</td></tr><tr><td><code>{nvr_id}:eventthumb:{event_id}</code></td><td>特定事件的 JPEG 缩略图。</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="视图"><a href="#视图" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>视图</h2>
+<p>该集成提供了四个代理视图，用于代理来自 Home Assistant 实例的媒体内容，使您可以在 Home Assistant 的上下文中访问缩略图和视频片段，而无需暴露您的 UniFi Protect NVR 控制台。与媒体标识符一样，所有 ID 都是 UniFi Protect 的 ID，因为根据您对集成的配置方式，它们可能不会映射到特定的 Home Assistant 实体。</p>
+<p>这些 URL 需要身份验证。它们可用于发送到 <a href="https://companion.home-assistant.io/docs/notifications/notification-attachments" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Companion 应用</a>的通知中，该应用会使用自己的登录信息加载它们；也可用于对 Home Assistant URL 进行签名的集成，例如使用 <code>media_player.play_media</code> 播放它们的<a href="/home-assistant/integrations/media_player/" class="rp-link">媒体播放器</a>。未经身份验证下载文件的服务无法加载它们。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+这些代理视图需要本地用户。使用<strong>仅 API 密钥</strong>设置的条目无法使用。请参阅<a href="#connection-modes" class="rp-link">连接模式</a>。</p></div></div>
+<p>四个代理 API 端点的 URL：</p>
+<p><code>/api/unifiprotect/thumbnail/{nvr_id}/{event_id}</code></p>
+<ul>
+<li>代理来自 UniFi Protect 的 JPEG 事件缩略图。</li>
+</ul>
+<p><code>/api/unifiprotect/video/{nvr_id}/{event_id}</code></p>
+<ul>
+<li>代理来自 UniFi Protect 的特定事件的 MP4 视频片段。要获取视频，事件必须已结束。如果事件仍在进行中，请使用下面定义的摄像头端点。</li>
+</ul>
+<p><code>/api/unifiprotect/snapshot/{nvr_id}/{camera_id}/{timestamp}</code></p>
+<ul>
+<li>代理来自 UniFi Protect 的特定摄像头在指定时间戳的 JPEG 图像。timestamp 必须采用 <a href="https://www.iso.org/iso-8601-date-and-time-format.html" target="_blank" rel="noopener noreferrer" class="rp-link">ISO 8601 格式</a>。</li>
+</ul>
+<p><code>/api/unifiprotect/video/{nvr_id}/{camera_id}/{start}/{end}</code></p>
+<ul>
+<li>代理来自 UniFi Protect 的特定摄像头的 MP4 视频片段。start 和 end 必须采用 <a href="https://www.iso.org/iso-8601-date-and-time-format.html" target="_blank" rel="noopener noreferrer" class="rp-link">ISO 8601 格式</a>。</li>
+</ul>
+<p><code>nvr_id</code> 可以是您的 NVR 的 UniFi Protect ID，也可以是您的 UniFi Protect 集成的配置条目 ID。<code>camera_id</code> 可以是您的摄像头的 UniFi Protect ID，也可以是由 UniFi Protect 集成提供的、可反向映射到 UniFi Protect 摄像头的任意实体的实体 ID（例如，检测到物体传感器的实体 ID）。</p>
+<p>查找 <code>nvr_id</code>、<code>camera_id</code>、<code>start</code> 和 <code>end</code> 时间最简单的方法是在媒体浏览器中查看 UniFi Protect 的某个视频。如果您在新浏览器标签页中打开该视频，您将在 URL 中看到所有这些值。<code>start</code> 时间接近传感器开始检测移动时事件的 last_changed 时间戳。<code>end</code> 时间接近传感器停止检测移动时事件的 last_changed 时间戳。同样，要查看图像的 <code>event_id</code>，请前往 <a href="https://my.home-assistant.io/redirect/tools_states/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_states.svg" alt="Open Settings &gt; Tools &gt; States in your Home Assistant instance."/></a> 并找到传感器开始检测移动时的事件。</p>
+<h3 class="rp-toc-include" id="带缩略图的通知自动化示例"><a href="#带缩略图的通知自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>带缩略图的通知自动化示例</h3>
+<p>此示例在检测到移动时发送带有摄像头缩略图的通知。短暂的延迟可确保在发送通知之前缩略图已经可用。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Motion detection with image&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Sends a notification with camera snapshot when motion is detected.&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> binary_sensor.g4_instant_motion</span><span style="color:var(--shiki-token-comment)"> # Replace with your camera entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    from</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> off</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">delay</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      seconds</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Motion detected&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        image</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          {% raw %}/api/unifiprotect/thumbnail/{{ config_entry_id(trigger.entity_id) }}/{{ trigger.to_state.attributes.event_id }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="带视频的通知自动化示例"><a href="#带视频的通知自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>带视频的通知自动化示例</h3>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Security: Camera Motion Notification&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Sends a notification with video upon motion detection.&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">entity_id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">binary_sensor.g5_bullet_motion</span><span style="color:var(--shiki-token-comment)"> # Replace with your camera entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    from</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;off&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Motion detected at Camera XXX&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        image</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          {% raw %}/api/unifiprotect/thumbnail/{{ config_entry_id(trigger.entity_id) }}/{{ trigger.from_state.attributes.event_id }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        video</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          {% raw %}/api/unifiprotect/video/{{ config_entry_id(trigger.entity_id) }}/{{ trigger.from_state.attributes.event_id }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> single</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">max_exceeded</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> silent</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>在发送通知之前，等待移动传感器从 <code>on</code> 变为 <code>off</code> 是至关重要的。等待可以确保事件已经结束且视频可以访问；否则，您可能会收到错误而不是视频链接。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+iOS 伴侣应用（Companion App）不支持通过本地 URL 附加视频。图片可以使用相对路径，但对于视频附件，您需要使用外部可访问的 URL 或其他传送方式。</p></div></div>
+<h2 class="rp-toc-include" id="事件实体支持"><a href="#事件实体支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件实体支持</h2>
+<p>UniFi Protect 集成支持由已连接设备触发的各种事件类型。以下是每种受支持事件类型的描述：</p>
+<h3 class="rp-toc-include" id="门铃响铃事件"><a href="#门铃响铃事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>门铃响铃事件</h3>
+<ul>
+<li><strong>事件名称</strong>：门铃</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>ring</code></li>
+<li><strong>event_id</strong>：用于标识门铃事件的唯一 ID。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当有人按门铃时会触发此事件。要在响铃时启动自动化，请使用 <a href="/home-assistant/triggers/event.received/" class="rp-link">Event received</a> 触发器并指定 <code>ring</code> 事件类型。它只对实际响铃做出反应，而不是实体在重启后重新变为可用。<code>event_id</code> 属性可用于获取相关媒体，例如事件的缩略图。例如，您可以使用 <code>event.g4_doorbell_pro_poe_doorbell</code> 在响铃发生时获取缩略图。</li>
+</ul>
+<h4 class="rp-toc-include" id="g4-门铃响铃触发自动化示例"><a href="#g4-门铃响铃触发自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>G4 门铃响铃触发自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> G4 Doorbell Ring Triggered Automation</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Automation that triggers when the G4 Doorbell Pro rings</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.g4_doorbell_pro_poe_doorbell</span><span style="color:var(--shiki-token-comment)"> # Replace with your doorbell entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">ring</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Someone is at the door!</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Doorbell Notification</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>Event received 触发器只对实际的 <code>ring</code> 事件做出反应。在启动或断电重启的状态恢复期间，实体可能会暂时经过 <code>unavailable</code> 状态（例如在 UniFi Protect 重启期间），此时它不会触发。</p>
+<h3 class="rp-toc-include" id="nfc-卡扫描事件"><a href="#nfc-卡扫描事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>NFC 卡扫描事件</h3>
+<ul>
+<li><strong>事件名称</strong>：NFC</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>scanned</code></li>
+<li><strong>event_id</strong>：用于标识 NFC 卡扫描事件的唯一 ID。</li>
+<li><strong>nfc_id</strong>：被扫描 NFC 卡的 ID。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当在兼容设备（例如智能门铃）上扫描 NFC 卡时会触发此事件。它包含诸如被扫描卡的 <code>nfc_id</code> 之类的信息。</li>
+</ul>
+<h4 class="rp-toc-include" id="g4-门铃-nfc-扫描自动化示例"><a href="#g4-门铃-nfc-扫描自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>G4 门铃 NFC 扫描自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> G4 Doorbell NFC Scanned Automation</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  Automation that triggers when a specific NFC card is scanned on the G4</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  Doorbell Pro</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state_changed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.g4_doorbell_pro_poe_nfc</span><span style="color:var(--shiki-token-comment)">  # Replace with your doorbell entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> template</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    value_template</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      {% raw %}{{</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         not trigger.event.data.old_state.attributes.get(&#x27;restored&#x27;, false) and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         not trigger.event.data.old_state.state == &#x27;unavailable&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.event_type == &#x27;scanned&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.nfc_id in [&#x27;ABCDEF1234&#x27;, &#x27;OTHER_ALLOWED_ID&#x27;]</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">       }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {% raw %}The NFC card with ID {{ trigger.event.data.new_state.attributes.nfc_id }} has been scanned at the doorbell.{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> NFC Scan Notification</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>您可以通过 <a href="#action-get-user-keyring-info" class="rp-link">Action unifiprotect.get_user_keyring_info</a> 获取 <code>nfc_id</code>。</p>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+在处理 NFC 扫描时，请务必验证扫描到的 ID。未知的 NFC 卡也会触发扫描事件。此外，此事件是使用第三方卡开发的，因为开发者在当时无法获得官方的 UniFi 卡。对于第三方卡，扫描依赖于卡的序列号。虽然这种方法并不罕见，但必须注意，卡的序列号通常不被视为安全标识符，并且可以相对容易地被复制。当设备在 Home Assistant 中变为不可用然后又重新变为可用时，可能会发生重复的事件处理。这种状态变化不是集成的问题，但应当加以考虑，尤其是在设备用于解锁门等动作时。</p></div></div>
+<h3 class="rp-toc-include" id="指纹识别事件"><a href="#指纹识别事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>指纹识别事件</h3>
+<ul>
+<li><strong>事件名称</strong>：指纹</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>identified</code> 或 <code>not_identified</code></li>
+<li><strong>event_id</strong>：用于标识指纹事件的唯一 ID。</li>
+<li><strong>ulp_id</strong>：用于标识人员的 ID。如果没有找到匹配的指纹，<code>ulp_id</code> 将为空，且 <code>event_type</code> 将为 <code>not_identified</code>。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当兼容设备扫描指纹时会触发此事件。如果指纹被识别，它会提供一个 <code>ulp_id</code>，代表内部用户 ID。如果指纹未被识别，<code>event_type</code> 将被设置为 <code>not_identified</code>，并且不会提供 <code>ulp_id</code>。</li>
+</ul>
+<p>您可以通过 <a href="#action-get-user-keyring-info" class="rp-link">Action unifiprotect.get_user_keyring_info</a> 获取 <code>ulp_id</code>。</p>
+<h4 class="rp-toc-include" id="g4-门铃指纹识别自动化示例"><a href="#g4-门铃指纹识别自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>G4 门铃指纹识别自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> G4 Doorbell Fingerprint Identified Automation</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Automation that triggers when a fingerprint is successfully identified on the G4 Doorbell Pro</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state_changed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.g4_doorbell_pro_poe_fingerprint</span><span style="color:var(--shiki-token-comment)"> # Replace with your doorbell entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> template</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    value_template</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      {% raw %}{{</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         not trigger.event.data.old_state.attributes.get(&#x27;restored&#x27;, false) and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         not trigger.event.data.old_state.state == &#x27;unavailable&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.event_type == &#x27;identified&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         (trigger.event.data.new_state.attributes.ulp_id|default(&#x27;&#x27;)) != &#x27;&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.ulp_id in [&#x27;ALLOWED_ID1&#x27;, &#x27;ALLOWED_ID2&#x27;]</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">       }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.my_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      {% </span><span style="color:var(--shiki-token-string)">raw %</span><span style="color:var(--shiki-foreground)">}</span><span style="color:var(--shiki-token-keyword)">message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Fingerprint identified with ID: {{ trigger.event.data.new_state.attributes.ulp_id }}&quot;</span><span style="color:var(--shiki-foreground)">{% </span><span style="color:var(--shiki-token-string)">endraw %</span><span style="color:var(--shiki-foreground)">}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Fingerprint Scan Notification&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+与 NFC 类似，指纹被识别和未被识别时都会触发事件。然而，与 NFC 不同的是，在实现时，如果指纹未知，事件中不会包含指纹 ID。当设备在 Home Assistant 中变为不可用然后又重新变为可用时，可能会发生重复的事件处理。这种状态变化不是集成的问题，但应当加以考虑，尤其是在设备用于解锁门等动作时。</p></div></div>
+<h3 class="rp-toc-include" id="车辆检测事件"><a href="#车辆检测事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>车辆检测事件</h3>
+<ul>
+<li><strong>事件名称</strong>：车辆</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>detected</code></li>
+<li><strong>event_id</strong>：用于标识车辆检测事件的唯一 ID。</li>
+<li><strong>thumbnail_count</strong>：为此事件接收到的缩略图数量。</li>
+<li><strong>confidence</strong>：检测置信度分数（0-100，可选）。</li>
+<li><strong>clock_best_wall</strong>：最佳检测帧的时间戳，采用 ISO 8601 格式（可选）。</li>
+<li><strong>license_plate</strong>：检测到的车牌（可选，需要车牌识别功能）。</li>
+<li><strong>attributes</strong>：来自 UniFi Protect 的额外检测元数据（可选），包括：
+<ul>
+<li><strong>trackerId</strong>：被检测车辆的内部跟踪 ID。</li>
+<li><strong>vehicleType</strong>：检测到的车辆类型（例如轿车、卡车或公交车）及其置信度分数。</li>
+<li><strong>color</strong>：检测到的车辆颜色及其置信度分数。</li>
+<li><strong>zone</strong>：检测到车辆的区域（zone）ID 列表。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当具备智能检测功能的摄像头检测到车辆时会触发此事件。与其他立即触发的事件类型不同，车辆检测使用 3 秒的延迟，以便让最佳的缩略图和车牌识别（LPR）数据到达。该延迟确保 Home Assistant 在触发事件之前接收到具有最高置信度 LPR 数据的缩略图。</li>
+</ul>
+<h4 class="rp-toc-include" id="车辆检测的工作原理"><a href="#车辆检测的工作原理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>车辆检测的工作原理</h4>
+<p>车辆检测事件使用延迟触发机制来优化数据质量：</p>
+<ol>
+<li>当检测到车辆时，摄像头开始通过 WebSocket 发送缩略图数据。</li>
+<li>启动一个 3 秒的计时器，等待更多缩略图。</li>
+<li>如果同一事件有新的缩略图到达，计时器将重置为 3 秒。</li>
+<li>计时器到期后，事件将根据以下标准以最佳可用缩略图触发：
+<ul>
+<li>车牌检测（最高优先级）</li>
+<li>置信度分数（越高越好）</li>
+<li>时间戳（最新）</li>
+</ul>
+</li>
+<li>如果在计时器待处理期间开始了新的车辆事件，旧事件将立即触发，然后为新事件启动新的计时器。</li>
+<li>在极少数情况下，如果 UniFi Protect 在事件已经触发之后发送了更新的数据，将会触发一个包含新信息的额外事件。</li>
+</ol>
+<h4 class="rp-toc-include" id="要求"><a href="#要求" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>要求</h4>
+<ul>
+<li>具备智能检测支持的摄像头（<code>feature_flags.has_smart_detect = true</code>）</li>
+<li>必须在摄像头上启用车辆检测</li>
+<li>车牌识别为可选功能</li>
+</ul>
+<h4 class="rp-toc-include" id="车辆检测自动化示例"><a href="#车辆检测自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>车辆检测自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Vehicle Detected at Driveway</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Automation that triggers when any vehicle is detected</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state_changed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.driveway_camera_vehicle</span><span style="color:var(--shiki-token-comment)"> # Replace with your camera entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> template</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    value_template</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      {% raw %}{{</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.old_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         not trigger.event.data.old_state.attributes.get(&#x27;restored&#x27;, false) and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.old_state.state != &#x27;unavailable&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.event_type == &#x27;detected&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">       }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {% raw %}Vehicle detected{% if trigger.event.data.new_state.attributes.confidence is defined %} with {{ trigger.event.data.new_state.attributes.confidence }}% confidence{% endif %}.</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {% if trigger.event.data.new_state.attributes.license_plate is defined %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        License plate: {{ trigger.event.data.new_state.attributes.license_plate }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {% endif %}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Vehicle Detection</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="特定车牌自动化示例"><a href="#特定车牌自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>特定车牌自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Garage Door Open for Known Vehicle</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Opens garage door when a specific license plate is detected</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state_changed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.driveway_camera_vehicle</span><span style="color:var(--shiki-token-comment)"> # Replace with your camera entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> template</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    value_template</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      {% raw %}{{</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.old_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         not trigger.event.data.old_state.attributes.get(&#x27;restored&#x27;, false) and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.old_state.state != &#x27;unavailable&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.event_type == &#x27;detected&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">         trigger.event.data.new_state.attributes.license_plate in [&#x27;ABC123&#x27;, &#x27;XYZ789&#x27;]</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">       }}{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.open_cover</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.garage_door</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {% raw %}Garage door opened for vehicle {{ trigger.event.data.new_state.attributes.license_plate }}.{% endraw %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Garage Door Notification</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+即使未检测到车牌，车辆检测事件也会触发。只有当车牌识别成功识别出车牌时，才会出现 <code>license_plate</code> 属性。3 秒的延迟确保如果 LPR 数据可用，它将被包含在事件中。</p></div></div>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+车牌识别可能由多种来源触发，包括显示车牌的图像或印刷材料。在基于车牌检测创建自动化时，请务必谨慎，尤其是对于打开车库门或解锁大门等安全敏感操作。请考虑实施额外的验证方法或基于时间的限制，以防止意外触发。使用风险自负。</p></div></div>
+<h3 class="rp-toc-include" id="移动检测事件"><a href="#移动检测事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移动检测事件</h3>
+<ul>
+<li><strong>事件名称</strong>：移动检测</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>motion</code></li>
+<li><strong>event_id</strong>：用于标识移动事件的唯一 ID。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：每当摄像头开始检测到移动时都会触发此事件。它是对摄像头<strong>移动</strong>传感器的补充，为您提供一个可用于触发自动化的即时事件，并提供一个可用于获取相关媒体的 <code>event_id</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="智能检测事件"><a href="#智能检测事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>智能检测事件</h3>
+<ul>
+<li><strong>事件名称</strong>：智能检测</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：检测到的对象类型，例如 <code>person</code>、<code>vehicle</code>、<code>animal</code>、<code>package</code>、<code>license_plate</code>、<code>face</code>、<code>car</code> 或 <code>pet</code>。随着 UniFi Protect 增加对新类型的支持，新类型会自动呈现。</li>
+<li><strong>event_source</strong>：原始的 Protect 事件类型：<code>smartDetectZone</code>、<code>smartDetectLine</code> 或 <code>smartDetectLoiterZone</code>。</li>
+<li><strong>event_id</strong>：用于标识检测事件的唯一 ID。</li>
+<li><strong>smart_detect_types</strong>：事件期间检测到的全部对象类型集合。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：智能检测摄像头检测到的每种对象类型和事件来源都会触发此事件，包括没有自己传感器的类型。每个对象和来源的组合在事件的生命周期（开始、更新和结束）内只触发一次，因此即使 UniFi Protect 只在事件进行到一半时才报告某个类型，它也能可靠地呈现。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+这是一项行为变更。当 Protect 发出重叠的来源时，未过滤 <code>event_source</code> 的现有自动化可能会针对同一个 <code>event_id</code> 和对象类型运行多次。只应对越线检测做出反应的自动化必须过滤 <code>smartDetectLine</code>。</p><p>Package 事件实体暴露相同的 <code>event_source</code> 属性，同样可能针对每个不同的来源各触发一次。</p><p>越线事件数据不会标识越过的是哪条已配置的线以及越线方向。因此，Home Assistant 可以区分越线检测与区域（zone）检测和徘徊检测，但无法提供线的名称、线 ID 或方向。</p><p>智能检测事件报告的是检测到了_哪种_类型，而不是其背后更丰富的识别元数据。UniFi Protect 公共 API 目前不在此事件上公开诸如识别出的车牌文本、车辆颜色和类型或检测置信度等详细信息。对于识别出的车牌和车辆属性，请使用专门的 <a href="#vehicle-detection-event" class="rp-link">车辆检测事件</a>，它仍然从私有 API 获取这些数据。</p></div></div>
+<h4 class="rp-toc-include" id="智能检测自动化示例"><a href="#智能检测自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>智能检测自动化示例</h4>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Person detected notification&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  description: &quot;Automation that triggers when a person is detected&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: event</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      event_type: state_changed</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      event_data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: event.driveway_camera_smart_detection # Replace with your camera entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  conditions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - condition: template</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      value_template: &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {{</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          trigger.event.data.old_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          not trigger.event.data.old_state.attributes.get(&#x27;restored&#x27;, false) and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          trigger.event.data.old_state.state != &#x27;unavailable&#x27; and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          trigger.event.data.new_state is not none and</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          trigger.event.data.new_state.attributes.event_type == &#x27;person&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: notify.mobile_app_your_device # Replace with your notification target</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        message: &quot;A person was detected.&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        title: &quot;Smart detection&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h3 class="rp-toc-include" id="声音检测事件"><a href="#声音检测事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>声音检测事件</h3>
+<ul>
+<li><strong>事件名称</strong>：声音检测</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：检测到的声音类型，例如 <code>smoke</code>、<code>co</code>、<code>siren</code>、<code>baby_cry</code>、<code>speaking</code>、<code>bark</code>、<code>car_alarm</code>、<code>car_horn</code> 或 <code>glass_break</code>。随着 UniFi Protect 增加对新类型的支持，新类型会自动呈现。</li>
+<li><strong>event_id</strong>：用于标识检测事件的唯一 ID。</li>
+<li><strong>smart_detect_types</strong>：事件期间检测到的全部声音类型集合。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：具备音频检测功能的摄像头检测到的每种声音都会触发此事件。与智能检测一样，每种类型在事件的生命周期内只触发一次，因此即使 UniFi Protect 只在事件进行到一半时才报告音频警报，它也能可靠地呈现。</li>
+</ul>
+<h3 class="rp-toc-include" id="钥匙扣按钮事件"><a href="#钥匙扣按钮事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>钥匙扣按钮事件</h3>
+<ul>
+<li><strong>事件名称</strong>：按钮</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：被按下的按钮，为 <code>arm</code>、<code>disarm</code>、<code>night</code>、<code>panic</code>、<code>function</code>、<code>left</code>、<code>right</code>、<code>input1</code>、<code>input2</code> 或 <code>alarm_hub_button</code> 之一。</li>
+<li><strong>event_id</strong>：用于标识按钮按下事件的唯一 ID。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当按下 UniFi Protect 钥匙扣（USL-FOB）上的按钮时会触发此事件。每个钥匙扣都有一个<strong>按钮</strong>实体，被按下的按钮会作为事件类型报告。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+钥匙扣不会报告它实际拥有哪些按钮，因此每个钥匙扣都会暴露上面完整的按钮类型列表。只有您的钥匙扣实际拥有的按钮才能触发。</p></div></div>
+<h4 class="rp-toc-include" id="钥匙扣紧急按钮自动化示例"><a href="#钥匙扣紧急按钮自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>钥匙扣紧急按钮自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Key Fob Panic Button Automation</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Automation that triggers when the panic button on a key fob is pressed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">event.front_door_fob_button</span><span style="color:var(--shiki-token-comment)"> # Replace with your key fob entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    not_from</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">unavailable</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.front_door_fob_button</span><span style="color:var(--shiki-token-comment)"> # Replace with your key fob entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    attribute</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event_type</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    state</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;panic&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span><span style="color:var(--shiki-token-comment)"> # Replace with your notification target</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Panic button pressed on the key fob!</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Key Fob Alert</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> single</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>not_from</code> 选项可防止自动化在启动或断电重启的状态恢复期间运行，此时实体会暂时脱离 <code>unavailable</code> 状态。</p>
+<h3 class="rp-toc-include" id="报警主机输入事件"><a href="#报警主机输入事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报警主机输入事件</h3>
+<ul>
+<li><strong>事件名称</strong>：在 UniFi Protect 中配置的输入名称，或 <em>Input</em> 加上其端子的编号。</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>motion</code>、<code>entry_opened</code>、<code>entry_closed</code>、<code>smoke</code>、<code>glass_break</code>、<code>button_press</code> 或 <code>tamper</code> 之一。</li>
+<li><strong>event_id</strong>：用于标识事件的唯一 ID。</li>
+<li><strong>status</strong>：UniFi Protect 随事件报告的状态，例如 <code>alarm</code>、表示入口输入关闭的 <code>normal</code>，或表示线路被篡改的 <code>short</code> 和 <code>cut</code>。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当 UniFi Protect 报警主机（Alarm Hub）的某个输入报告某些内容时会触发此事件。事件类型遵循在 UniFi Protect 中设置的输入类型。没有设置类型的输入会报告 <code>motion</code>。</li>
+</ul>
+<p>每个事件都是一次性通知，而不是状态。入口输入会同时报告打开和关闭。对于其他输入类型，事件在输入触发时触发。当它恢复正常时不会有事件。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+输入的类型可以在 UniFi Protect 中更改，因此每个输入都会暴露上面完整的事件类型列表。在 UniFi Protect 中启用、禁用或重命名输入后，请重新加载集成。</p></div></div>
+<p>要在自动化中对报警主机事件做出反应，请使用 <a href="/home-assistant/triggers/event.received/" class="rp-link"><strong>Event received</strong></a> 触发器并选择您想要的事件类型。</p>
+<h4 class="rp-toc-include" id="报警主机入口自动化示例"><a href="#报警主机入口自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报警主机入口自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Alarm Hub front door opened&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Send a notification when the front door contact opens&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">      # Replace with your Alarm Hub input entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.alarm_hub_front_door</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> entry_opened</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">  # Replace with your notification target</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_your_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;The front door was opened.&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="报警主机移动灯光自动化示例"><a href="#报警主机移动灯光自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报警主机移动灯光自动化示例</h4>
+<p>移动输入会报告移动，但不会报告移动何时结束。使用 <code>mode: restart</code>，每个移动事件都会重新开始延迟计时，因此灯光会在最后一个移动事件 2 分钟后关闭。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Alarm Hub hallway light&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Turn on the hallway light when the motion detector triggers&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">      # Replace with your Alarm Hub input entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.alarm_hub_hallway</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> motion</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.hallway</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">delay</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      minutes</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.turn_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.hallway</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> restart</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="报警主机门状态示例"><a href="#报警主机门状态示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报警主机门状态示例</h4>
+<p>要查看门是打开还是关闭，您可以从入口事件创建一个二进制传感器。将此添加到您的 <code>configuration.yaml</code> 文件中。该二进制传感器在 Home Assistant 重启后会保持其状态，并随下一个入口事件更新。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">template</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">          # Replace with your Alarm Hub input entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.alarm_hub_front_door</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          event_type</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-string-expression)">entry_opened</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-string-expression)">entry_closed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    binary_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Front door&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        device_class</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> door</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        state</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          {{ trigger.to_state.attributes.event_type == &#x27;entry_opened&#x27; }}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="报警主机事件"><a href="#报警主机事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报警主机事件</h3>
+<ul>
+<li><strong>事件名称</strong>：报警主机的名称。</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：以下之一：<code>device_tamper</code>（外壳被打开）、<code>battery_low</code>、<code>battery_connected</code>（备用电池被接入或断开）或 <code>relay_switched</code>。没有自己实体的输入（例如紧急输入）的事件使用上面列出的输入事件类型。</li>
+<li><strong>event_id</strong>：标识该事件的唯一 ID。</li>
+<li><strong>status</strong>：UniFi Protect 随事件报告的状态（如果有）。</li>
+<li><strong>input</strong>：事件所属输入的端子编号（如果有）。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当报警主机自身报告某些内容，或没有自己实体的输入触发时，会触发此事件。</li>
+</ul>
+<p>外壳重新合上时不会有事件。UniFi Protect 会保留防拆警报，直到在 UniFi Protect 中清除为止。</p>
+<h3 class="rp-toc-include" id="烟雾报警器报警事件"><a href="#烟雾报警器报警事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>烟雾报警器报警事件</h3>
+<ul>
+<li><strong>事件名称</strong>：Alarm</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：<code>smoke</code> 或 <code>co</code>（一氧化碳）。</li>
+<li><strong>event_id</strong>：标识该报警的唯一 ID。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当 UniFi Protect 烟雾报警器报告烟雾或一氧化碳报警时，会触发此事件。它在报警开始时触发。报警停止时不会有单独的事件。</li>
+</ul>
+<p>UP Sense 也会获得这些实体，因为 UniFi Protect 为它报告了烟雾支持。</p>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+无论 Home Assistant 是否在运行，探测器都会发出自己的警报声。请将此事件用于额外的动作，例如开灯或发送通知。Home Assistant 仅在连接到 UniFi Protect 时才会接收报警。在断连期间开始的报警可能会延迟报告、在报警结束时报告，或者完全不报告。如果 Home Assistant 在报警响起期间重启，该事件可能会在报警结束时再次触发。</p></div></div>
+<h4 class="rp-toc-include" id="烟雾报警自动化示例"><a href="#烟雾报警自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>烟雾报警自动化示例</h4>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Smoke Alarm Lights</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Turn on all lights when a smoke detector reports an alarm</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">    # Replace with your smoke detector entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.kitchen_smoke_detector_alarm</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    not_from</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">unavailable</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    not_to</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">unavailable</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">unknown</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> all</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      brightness_pct</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 100</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="烟雾报警器维护事件"><a href="#烟雾报警器维护事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>烟雾报警器维护事件</h3>
+<ul>
+<li><strong>事件名称</strong>：Maintenance</li>
+<li><strong>事件属性</strong>：
+<ul>
+<li><strong>event_type</strong>：以下之一：<code>self_test</code>（运行了自检）、<code>battery_low</code>、<code>needs_cleaning</code>、<code>smoke_fault</code>、<code>co_fault</code> 或 <code>end_of_life</code>。</li>
+<li><strong>event_id</strong>：标识该事件的唯一 ID。</li>
+</ul>
+</li>
+<li><strong>描述</strong>：当 UniFi Protect 烟雾报警器报告自检、电池电量低、需要清洁、烟雾或一氧化碳传感器故障，或已达到使用寿命时，会触发此事件。</li>
+</ul>
+<p>每个都是一次性通知，而不是状态。请在 UniFi Protect 应用中查看探测器的当前状态。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="视频流延迟"><a href="#视频流延迟" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>视频流延迟</h3>
+<p>流集成的默认设置会带来 5-15 秒以上的延迟。你可以通过在<a href="/home-assistant/integrations/stream/#ll-hls" class="rp-link">流集成中启用 LL-HLS</a> 将此延迟降低到 1-3 秒。你还需要在 Home Assistant 前面放置一个 HTTP/2 反向代理，以便实现连接池。如果不添加反向代理，在同时查看过多摄像头流时，你可能会开始看到 &quot;Waiting for WebSocket...&quot; 消息。一种方法是使用官方的 NGINX Proxy 加载项：</p>
+<p><a href="https://my.home-assistant.io/redirect/supervisor_addon/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Open Add-on in your Home Assistant instance."/></a></p>
+<h3 class="rp-toc-include" id="无法向扬声器播放音频"><a href="#无法向扬声器播放音频" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法向扬声器播放音频</h3>
+<p>向扬声器播放音频需要 Home Assistant 能够通过 <code>udp/7004</code> 直接访问你的摄像头。你可以<a href="/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging" class="rp-link">启用调试日志</a>，它将输出将要运行的完整 FFmpeg 命令以及 FFmpeg 的输出，帮助你排查音频无法播放到设备的原因。</p>
+<h3 class="rp-toc-include" id="liveview-选项对查看器缺失或过时"><a href="#liveview-选项对查看器缺失或过时" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Liveview 选项对查看器缺失或过时</h3>
+<p>主控制选择器目前无法拥有动态选项，因为这些选项会被导出到语音助手。在 UniFi Protect 中添加/移除/更改 Liveview 后，你必须重启 Home Assistant 才能为你的查看器获取新选项。</p>
+<h3 class="rp-toc-include" id="nvrerrors-显示-404---reason-not-found-或-502---reason-bad-gateway"><a href="#nvrerrors-显示-404---reason-not-found-或-502---reason-bad-gateway" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>NvrErrors 显示 &quot;404 - Reason: Not Found&quot; 或 &quot;502 - Reason: Bad Gateway&quot;</h3>
+<p>如果你在身份验证或获取数据时遇到 <code>NvrError... 404 - Reason: Not Found</code> 错误，很可能你的 UniFi Protect 应用程序已崩溃。UniFi Protect 以受管方式运行在 UniFi OS 上（类似于 Home Assistant OS + Home Assistant Core）。对于本不应产生 404 的 URL 得到 404，意味着 UniFi Protect 可能没有在运行。你可能需要检查磁盘健康状况，或对 UniFi Protect 进行调试，以查看它崩溃的原因。</p>
+<p>类似地，<code>502 Bad Gateway</code> 也意味着你的 UniFi Protect 应用程序可能没有在运行。</p>
+<div class="rp-codeblock language-log"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="log"><code><span class="line"><span style="color:var(--shiki-token-constant)">uiprotect.NvrError</span><span style="color:var(--shiki-foreground)">: Fetching Camera List failed: </span><span style="color:var(--shiki-token-constant)">404</span><span style="color:var(--shiki-foreground)"> - Reason: Not Found</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#硬件支持" class="rp-toc-item rp-link" title="硬件支持" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">硬件支持</span></a><a href="#软件支持" class="rp-toc-item rp-link" title="软件支持" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">软件支持</span></a><a href="#公共-api-功能" class="rp-toc-item rp-link" title="公共 API 功能" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">公共 API 功能</span></a><a href="#不支持-ea-版本" class="rp-toc-item rp-link" title="不支持 EA 版本" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">不支持 EA 版本</span></a><a href="#连接模式" class="rp-toc-item rp-link" title="连接模式" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">连接模式</span></a><a href="#创建-api-密钥" class="rp-toc-item rp-link" title="创建 API 密钥" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">创建 API 密钥</span></a><a href="#添加本地用户" class="rp-toc-item rp-link" title="添加本地用户" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">添加本地用户</span></a><a href="#摄像头视频流" class="rp-toc-item rp-link" title="摄像头视频流" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">摄像头视频流</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#重新配置" class="rp-toc-item rp-link" title="重新配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重新配置</span></a><a href="#设备支持" class="rp-toc-item rp-link" title="设备支持" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设备支持</span></a><a href="#unifi-protect-摄像头" class="rp-toc-item rp-link" title="UniFi Protect 摄像头" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 摄像头</span></a><a href="#ptz-摄像头" class="rp-toc-item rp-link" title="PTZ 摄像头" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">PTZ 摄像头</span></a><a href="#unifi-protect-泛光灯" class="rp-toc-item rp-link" title="UniFi Protect 泛光灯" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 泛光灯</span></a><a href="#unifi-protect-智能传感器" class="rp-toc-item rp-link" title="UniFi Protect 智能传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 智能传感器</span></a><a href="#防拆传感器" class="rp-toc-item rp-link" title="防拆传感器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">防拆传感器</span></a><a href="#unifi-protect-查看器" class="rp-toc-item rp-link" title="UniFi Protect 查看器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 查看器</span></a><a href="#unifi-protect-智能门铃扬声器" class="rp-toc-item rp-link" title="UniFi Protect 智能门铃扬声器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 智能门铃扬声器</span></a><a href="#unifi-protect-继电器" class="rp-toc-item rp-link" title="UniFi Protect 继电器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 继电器</span></a><a href="#unifi-protect-警笛" class="rp-toc-item rp-link" title="UniFi Protect 警笛" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 警笛</span></a><a href="#unifi-protect-钥匙扣" class="rp-toc-item rp-link" title="UniFi Protect 钥匙扣" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 钥匙扣</span></a><a href="#unifi-protect-报警集线器" class="rp-toc-item rp-link" title="UniFi Protect 报警集线器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">UniFi Protect 报警集线器</span></a><a href="#nvr" class="rp-toc-item rp-link" title="NVR" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">NVR</span></a><a href="#媒体源" class="rp-toc-item rp-link" title="媒体源" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">媒体源</span></a><a href="#媒体浏览器" class="rp-toc-item rp-link" title="媒体浏览器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">媒体浏览器</span></a><a href="#媒体标识符" class="rp-toc-item rp-link" title="媒体标识符" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">媒体标识符</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#视图" class="rp-toc-item rp-link" title="视图" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">视图</span></a><a href="#带缩略图的通知自动化示例" class="rp-toc-item rp-link" title="带缩略图的通知自动化示例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">带缩略图的通知自动化示例</span></a><a href="#带视频的通知自动化示例" class="rp-toc-item rp-link" title="带视频的通知自动化示例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">带视频的通知自动化示例</span></a><a href="#事件实体支持" class="rp-toc-item rp-link" title="事件实体支持" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">事件实体支持</span></a><a href="#门铃响铃事件" class="rp-toc-item rp-link" title="门铃响铃事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">门铃响铃事件</span></a><a href="#g4-门铃响铃触发自动化示例" class="rp-toc-item rp-link" title="G4 门铃响铃触发自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">G4 门铃响铃触发自动化示例</span></a><a href="#nfc-卡扫描事件" class="rp-toc-item rp-link" title="NFC 卡扫描事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">NFC 卡扫描事件</span></a><a href="#g4-门铃-nfc-扫描自动化示例" class="rp-toc-item rp-link" title="G4 门铃 NFC 扫描自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">G4 门铃 NFC 扫描自动化示例</span></a><a href="#指纹识别事件" class="rp-toc-item rp-link" title="指纹识别事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">指纹识别事件</span></a><a href="#g4-门铃指纹识别自动化示例" class="rp-toc-item rp-link" title="G4 门铃指纹识别自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">G4 门铃指纹识别自动化示例</span></a><a href="#车辆检测事件" class="rp-toc-item rp-link" title="车辆检测事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">车辆检测事件</span></a><a href="#车辆检测的工作原理" class="rp-toc-item rp-link" title="车辆检测的工作原理" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">车辆检测的工作原理</span></a><a href="#要求" class="rp-toc-item rp-link" title="要求" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">要求</span></a><a href="#车辆检测自动化示例" class="rp-toc-item rp-link" title="车辆检测自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">车辆检测自动化示例</span></a><a href="#特定车牌自动化示例" class="rp-toc-item rp-link" title="特定车牌自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">特定车牌自动化示例</span></a><a href="#移动检测事件" class="rp-toc-item rp-link" title="移动检测事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">移动检测事件</span></a><a href="#智能检测事件" class="rp-toc-item rp-link" title="智能检测事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">智能检测事件</span></a><a href="#智能检测自动化示例" class="rp-toc-item rp-link" title="智能检测自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">智能检测自动化示例</span></a><a href="#声音检测事件" class="rp-toc-item rp-link" title="声音检测事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">声音检测事件</span></a><a href="#钥匙扣按钮事件" class="rp-toc-item rp-link" title="钥匙扣按钮事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">钥匙扣按钮事件</span></a><a href="#钥匙扣紧急按钮自动化示例" class="rp-toc-item rp-link" title="钥匙扣紧急按钮自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">钥匙扣紧急按钮自动化示例</span></a><a href="#报警主机输入事件" class="rp-toc-item rp-link" title="报警主机输入事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">报警主机输入事件</span></a><a href="#报警主机入口自动化示例" class="rp-toc-item rp-link" title="报警主机入口自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">报警主机入口自动化示例</span></a><a href="#报警主机移动灯光自动化示例" class="rp-toc-item rp-link" title="报警主机移动灯光自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">报警主机移动灯光自动化示例</span></a><a href="#报警主机门状态示例" class="rp-toc-item rp-link" title="报警主机门状态示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">报警主机门状态示例</span></a><a href="#报警主机事件" class="rp-toc-item rp-link" title="报警主机事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">报警主机事件</span></a><a href="#烟雾报警器报警事件" class="rp-toc-item rp-link" title="烟雾报警器报警事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">烟雾报警器报警事件</span></a><a href="#烟雾报警自动化示例" class="rp-toc-item rp-link" title="烟雾报警自动化示例" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">烟雾报警自动化示例</span></a><a href="#烟雾报警器维护事件" class="rp-toc-item rp-link" title="烟雾报警器维护事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">烟雾报警器维护事件</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#视频流延迟" class="rp-toc-item rp-link" title="视频流延迟" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">视频流延迟</span></a><a href="#无法向扬声器播放音频" class="rp-toc-item rp-link" title="无法向扬声器播放音频" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无法向扬声器播放音频</span></a><a href="#liveview-选项对查看器缺失或过时" class="rp-toc-item rp-link" title="Liveview 选项对查看器缺失或过时" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Liveview 选项对查看器缺失或过时</span></a><a href="#nvrerrors-显示-404---reason-not-found-或-502---reason-bad-gateway" class="rp-toc-item rp-link" title="NvrErrors 显示 &quot;404 - Reason: Not Found&quot; 或 &quot;502 - Reason: Bad Gateway&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">NvrErrors 显示 "404 - Reason: Not Found" 或 "502 - Reason: Bad Gateway"</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

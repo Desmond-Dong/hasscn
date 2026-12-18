@@ -1,0 +1,47 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["dcn"],{vg8(s,e,n){n.N(e);var i=n.r("X1"),r=n.r("l");function t(s){let e={a:"a",code:"code",h1:"h1",h2:"h2",h3:"h3",img:"img",li:"li",ol:"ol",p:"p",pre:"pre",span:"span",strong:"strong",ul:"ul",...r.R(),...s.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)(e.h1,{id:"报告问题",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#报告问题",children:"#"}),"报告问题"]}),`
+`,(0,i.jsxs)(e.p,{children:["如果您遇到安装、设置或配置方面的问题，请使用我们的",(0,i.jsx)(e.a,{href:"https://community.home-assistant.io/",rel:"noopener noreferrer",target:"_blank",children:"论坛"}),"寻求帮助。我们拥有庞大的社区，大家会尽力为您提供帮助。"]}),`
+`,(0,i.jsxs)(e.p,{children:["如果您发现了 bug，请在我们的",(0,i.jsx)(e.a,{href:"/home-assistant/help/index.html#bugs-and-feature-requests",children:"跟踪器"}),"之一中报告。为了帮助您和我们的开发人员快速定位问题，请填写提供的模板。"]}),`
+`,(0,i.jsxs)(e.h2,{id:"查找系统信息",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#查找系统信息",children:"#"}),"查找系统信息"]}),`
+`,(0,i.jsx)(e.p,{children:"许多问题报告都需要有关您的 Home Assistant 安装的详细信息。要查找这些信息："}),`
+`,(0,i.jsxs)(e.ol,{children:[`
+`,(0,i.jsxs)(e.li,{children:["前往 ",(0,i.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/system_health/",rel:"noopener noreferrer",target:"_blank",children:(0,i.jsx)(e.img,{src:"https://my.home-assistant.io/badges/system_health.svg",alt:"Open Settings > System > Repairs in your Home Assistant instance."})}),"。"]}),`
+`,(0,i.jsxs)(e.li,{children:["在三个点 [mdi:dots-vertical] 菜单中，选择 ",(0,i.jsx)(e.strong,{children:"System information"}),`。
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:["此",(0,i.jsx)(e.a,{href:"/home-assistant/integrations/system_health/index.html",children:"系统信息对话框"}),"会显示您的 Home Assistant 版本、安装类型、操作系统以及其他系统详细信息。"]}),`
+`]}),`
+`]}),`
+`,(0,i.jsxs)(e.li,{children:["要复制系统信息，请在对话框底部选择 ",(0,i.jsx)(e.strong,{children:"Copy"})," 按钮。"]}),`
+`]}),`
+`,(0,i.jsxs)(e.h2,{id:"问题描述",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#问题描述",children:"#"}),"问题描述"]}),`
+`,(0,i.jsx)(e.p,{children:"请概述您的问题并告诉我们哪里出了问题。请说明您当时想做什么以及实际发生了什么。"}),`
+`,(0,i.jsx)(e.p,{children:"有些集成（integration）需要额外的步骤（安装第三方工具、编译器等）才能使您的设置正常工作。请描述您所采取的步骤，以及必要时重现该问题的步骤。"}),`
+`,(0,i.jsxs)(e.h2,{id:"出现该问题的首个-home-assistant-版本",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#出现该问题的首个-home-assistant-版本",children:"#"}),"出现该问题的首个 Home Assistant 版本"]}),`
+`,(0,i.jsxs)(e.p,{children:["请提供包含该问题的版本。有关查找版本的说明，请参阅",(0,i.jsx)(e.a,{href:"#finding-system-information",children:"查找系统信息"}),"。"]}),`
+`,(0,i.jsxs)(e.h2,{id:"最后一个正常工作的-home-assistant-版本如果已知",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#最后一个正常工作的-home-assistant-版本如果已知",children:"#"}),"最后一个正常工作的 Home Assistant 版本（如果已知）"]}),`
+`,(0,i.jsxs)(e.p,{children:["如果可能，请提供您所知的最后一个正常工作的版本。Home Assistant 发展非常迅速，问题可能已经得到解决，或者是由最近的更改引入的。有关查找版本的说明，请参阅",(0,i.jsx)(e.a,{href:"#finding-system-information",children:"查找系统信息"}),"。"]}),`
+`,(0,i.jsxs)(e.h2,{id:"运行环境",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#运行环境",children:"#"}),"运行环境"]}),`
+`,(0,i.jsxs)(e.p,{children:["运行 Home Assistant 有许多不同的方式。在本节中，请说明您使用的是哪一种：Home Assistant Operating System 还是 Docker 中的 Home Assistant Container。说明您使用的操作系统会很有帮助，因为并非所有操作系统都得到同等程度的支持。有关如何查找此信息的说明，请参阅",(0,i.jsx)(e.a,{href:"#finding-system-information",children:"查找系统信息"}),"。"]}),`
+`,(0,i.jsxs)(e.h2,{id:"集成",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#集成",children:"#"}),"集成"]}),`
+`,(0,i.jsx)(e.p,{children:"请添加相关集成文档的链接。例如："}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"random"})," 传感器的问题：",(0,i.jsx)(e.a,{href:"/home-assistant/integrations/random.html#sensor",children:"/integrations/random#sensor"}),"。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"hue"})," 集成的问题：",(0,i.jsx)(e.a,{href:"/home-assistant/integrations/hue/index.html",children:"/integrations/hue/"}),"。"]}),`
+`]}),`
+`,(0,i.jsxs)(e.h3,{id:"诊断信息",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#诊断信息",children:"#"}),"诊断信息"]}),`
+`,(0,i.jsxs)(e.p,{children:["建议在提交问题报告时一并上传",(0,i.jsx)(e.a,{href:"/home-assistant/docs/configuration/troubleshooting/index.html#debug-logs-and-diagnostics",children:"诊断文件"}),`，以便更快地分类和定位问题。
+生成的诊断文件中包含的信息已经过脱敏处理，以避免泄露任何敏感信息，同时仍能帮助开发人员修复问题。`]}),`
+`,(0,i.jsxs)(e.h3,{id:"与问题相关的-configurationyaml-条目",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#与问题相关的-configurationyaml-条目",children:"#"}),"与问题相关的 ",(0,i.jsx)(e.code,{children:"configuration.yaml"})," 条目"]}),`
+`,(0,i.jsxs)(e.p,{children:["为了排除配置问题，并让开发人员能够快速测试（或许还能重现）您的问题，请添加 ",(0,i.jsx)(e.code,{children:"configuration.yaml"})," 文件中的相关部分。该文件位于您的",(0,i.jsx)(e.a,{href:"/home-assistant/docs/configuration/index.html",children:"配置文件夹"}),"中。"]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"sensor"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  - "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"platform"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" random"})]})]})})}),`
+`,(0,i.jsxs)(e.p,{children:["请确保不要发布您的用户名、密码、API 密钥、访问令牌或其他",(0,i.jsx)(e.a,{href:"/home-assistant/docs/configuration/secrets/index.html",children:"机密信息"}),"。"]}),`
+`,(0,i.jsxs)(e.h3,{id:"回溯和日志信息如适用",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#回溯和日志信息如适用",children:"#"}),"回溯和日志信息（如适用）"]}),`
+`,(0,i.jsxs)(e.p,{children:["如果出现问题，在 ",(0,i.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/logs/",rel:"noopener noreferrer",target:"_blank",children:(0,i.jsx)(e.img,{src:"https://my.home-assistant.io/badges/logs.svg",alt:"Open Settings > System > Logs in your Home Assistant instance."})})," 下的日志中会出现所谓的回溯（traceback）或错误消息。请将其包含在内。它以 ",(0,i.jsx)(e.strong,{children:"Traceback"})," 开头，可能包含有关错误在代码中何处被触发的信息。"]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"Traceback"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" (most "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"recent"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" call"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" last"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"):"})]}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"..."})})]})})}),`
+`,(0,i.jsxs)(e.p,{children:["在某些情况下，还需要",(0,i.jsx)(e.a,{href:"/home-assistant/docs/configuration/troubleshooting/index.html#debug-logs-and-diagnostics",children:"启用调试日志"}),`以获取详细的日志来对问题进行分类。
+启用此功能后，Home Assistant 将记录大量关于该集成的细粒度信息。这有助于调试和修复问题。
+与诊断信息不同，调试日志不会自动脱敏。请确保只包含您认为与问题相关的部分。`]}),`
+`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.a,{href:"/home-assistant/integrations/logger/index.html#viewing-logs",children:"下载日志"}),"，查看是否有与您的集成相关的错误。"]}),`
+`,(0,i.jsxs)(e.h3,{id:"其他信息",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#其他信息",children:"#"}),"其他信息"]}),`
+`,(0,i.jsx)(e.p,{children:"本节可以包含其他详细信息或其他观察结果。往往一些小细节也能提供帮助。"})]})}function a(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...r.R(),...s.components};return e?(0,i.jsx)(e,{...s,children:(0,i.jsx)(t,{...s})}):t(s)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fhelp%2Freporting_issues.md"]={toc:[{id:"查找系统信息",text:"查找系统信息",depth:2},{id:"问题描述",text:"问题描述",depth:2},{id:"出现该问题的首个-home-assistant-版本",text:"出现该问题的首个 Home Assistant 版本",depth:2},{id:"最后一个正常工作的-home-assistant-版本如果已知",text:"最后一个正常工作的 Home Assistant 版本（如果已知）",depth:2},{id:"运行环境",text:"运行环境",depth:2},{id:"集成",text:"集成",depth:2},{id:"诊断信息",text:"诊断信息",depth:3},{id:"与问题相关的-configurationyaml-条目",text:"与问题相关的 `configuration.yaml` 条目",depth:3},{id:"回溯和日志信息如适用",text:"回溯和日志信息（如适用）",depth:3},{id:"其他信息",text:"其他信息",depth:3}],title:"报告问题",headingTitle:"报告问题",frontmatter:{title:"报告问题",description:"报告关于 Home Assistant 的问题 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",related:[{docs:"/docs/configuration/"},{title:"Configuration.yaml 文件"},{docs:"/docs/configuration/troubleshooting/"},{title:"启用调试日志"},{docs:"/more-info/system-information/"},{title:"系统信息"},{url:"https://community.home-assistant.io/"},{title:"论坛"},{docs:"/help/"},{title:"Bug 跟踪器"}],search:!1},description:"报告关于 Home Assistant 的问题 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},n.d(e,{},{default:a})}}]);

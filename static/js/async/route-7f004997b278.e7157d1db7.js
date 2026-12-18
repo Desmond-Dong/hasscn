@@ -1,0 +1,70 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["frm"],{IS(e,r,s){s.N(r);var t=s.r("X1"),n=s.r("l");function i(e){let r={a:"a",code:"code",h1:"h1",h2:"h2",h3:"h3",img:"img",li:"li",p:"p",strong:"strong",ul:"ul",...n.R(),...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(r.h1,{id:"将您的用水量接入-home-assistant",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#将您的用水量接入-home-assistant",children:"#"}),"将您的用水量接入 Home Assistant"]}),`
+`,(0,t.jsx)(r.p,{children:"Home Assistant 也允许您在家庭能源管理中跟踪您的用水量。"}),`
+`,(0,t.jsx)(r.p,{children:"虽然用水量严格来说并不是“能源”，但它仍然是一种值得跟踪和监控的宝贵资源，因为它通常与能源使用（如燃气）紧密相关。此外，通过减少用水量，还可以帮助您降低生态足迹。"}),`
+`,(0,t.jsxs)(r.h3,{id:"家用水表",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#家用水表",children:"#"}),"家用水表"]}),`
+`,(0,t.jsxs)(r.p,{children:["有多种方法可以测量您家中的用水量。读取用水量的方法也有很多种。较老的水表通常只有一个常见的箭头，或者只显示累计用水量。对于这类水表，您可能需要一台配备 ESP32 摄像头的 ",(0,t.jsx)(r.a,{href:"https://github.com/jomjol/AI-on-the-edge-device",rel:"noopener noreferrer",target:"_blank",children:"AI-on-the-edge-device"}),"。虽然有效，但这种方案偏向 DIY，设置起来可能比较繁琐。"]}),`
+`,(0,t.jsx)(r.p,{children:"较新的水表配有一个旋转圆盘，可以通过两种方法读取。第一种方法使用光传感器，第二种方法则使用接近传感器。接近传感器检测磁场的变化，圆盘每旋转一圈代表使用了 1 升水。而光传感器方法基于自相关技术，精度可达 100 毫升，而不是传统的 1 升步进。"}),`
+`,(0,t.jsx)(r.p,{children:"对于大多数水表来说，旋转编码盘配合光传感器版本就足够了。不过，一些较老或特殊的水表可能需要使用接近传感器版本。"}),`
+`,(0,t.jsx)(r.p,{children:"Home Assistant 平台中也内置了可与现有产品连接的集成（integration）。"}),`
+`,(0,t.jsxs)(r.h2,{id:"home-assistant-集成",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-集成",children:"#"}),"Home Assistant 集成"]}),`
+`,(0,t.jsxs)(r.p,{children:["Home Assistant 需要知道正在消耗的水量才能跟踪使用情况。有多种",(0,t.jsx)(r.a,{href:"https://en.wikipedia.org/wiki/Water_metering",rel:"noopener noreferrer",target:"_blank",children:"水表计量（流体流量传感器设备）"}),"硬件选项可用于此目的。根据您的设置，所需的硬件可能由您的公共供水公司提供，或者您可能需要自行购买。"]}),`
+`,(0,t.jsxs)(r.p,{children:["一些带水表的硬件还可能提供其他实用功能或传感器，例如用于控制水阀开关的",(0,t.jsx)(r.a,{href:"/home-assistant/integrations/valve.html",children:"阀门（valve）"}),"，或者温度和压力（用于启用冻结警报）。"]}),`
+`,(0,t.jsx)(r.p,{children:"我们为能够提供用水量信息的现有产品提供了以下集成："}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/droplet.html",children:"Droplet"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/flo.html",children:"Flo"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/flume.html",children:"Flume"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/homewizard.html",children:"HomeWizard Energy"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/streamlabswater.html",children:"StreamLabs"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/suez_water.html",children:"Suez Water"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/watergate.html",children:"Watergate"})}),`
+`]}),`
+`,(0,t.jsx)(r.p,{children:"还有一些基于现有通用 IoT 协议标准的用水量监控产品："}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/zwave_js.html",children:"Z-Wave"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/zha.html",children:"Zigbee"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"/home-assistant/integrations/matter.html",children:"Matter"})}),`
+`]}),`
+`,(0,t.jsxs)(r.h2,{id:"单个用水设备",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#单个用水设备",children:"#"}),"单个用水设备"]}),`
+`,(0,t.jsx)(r.p,{children:"与跟踪单个能源设备类似，Home Assistant 支持跟踪单个设备的用水量。此功能允许您监控家中特定电器或用水设施的用水量，例如洗衣机、洗碗机或单个水龙头。"}),`
+`,(0,t.jsxs)(r.p,{children:["您可以通过将一个设备设置为另一个设备的“上游设备”来创建用水设备的层级结构。这样可以避免重复计数，例如当您同时拥有主水表和各个设备的独立水表时。有关设置设备层级结构和避免重复计数的更多详细信息，请参阅",(0,t.jsx)(r.a,{href:"/home-assistant/docs/energy/individual-devices/index.html",children:"单个设备文档"}),"。"]}),`
+`,(0,t.jsxs)(r.h2,{id:"社区制作的传感器",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#社区制作的传感器",children:"#"}),"社区制作的传感器"]}),`
+`,(0,t.jsx)(r.p,{children:"如果您的家用水表没有旋转圆盘、磁性圆盘或线圈，还有一些替代方案可以将用水监控无缝集成到您的智能家居设置中："}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://github.com/jomjol/AI-on-the-edge-device",rel:"noopener noreferrer",target:"_blank",children:"AI-on-the-edge-device"})," 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。",(0,t.jsx)(r.img,{src:"/home-assistant/images/docs/energy/ai-on-the-edge-device.jpg",alt:"AI-on-the-edge-device 工作流程照片"})]}),`
+`]}),`
+`,(0,t.jsxs)(r.p,{children:["如果您使用的是 Culligan 软水机，您或许可以通过内置的 ",(0,t.jsx)(r.code,{children:"DEBUG PORT"})," 接口获取用水统计数据，包括 ",(0,t.jsx)(r.code,{children:"Gallons"}),"（加仑）、",(0,t.jsx)(r.code,{children:"Gallons Per Minute"}),"（加仑/分钟）和 ",(0,t.jsx)(r.code,{children:"Gallons to Recharge"}),"（再生所需加仑数）："]}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://github.com/LelandSindt/cullAssistant",rel:"noopener noreferrer",target:"_blank",children:"cullAssistant"}),"（ESPHome）"]}),`
+`]}),`
+`,(0,t.jsx)(r.p,{children:"另外，以下商店出售基于 ESPHome 的设备，它们使用 3 相光传感器检测水表中的旋转圆盘，并将其转换为以毫升（ml）为单位的用水量："}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://watermeter.muino.nl/",rel:"noopener noreferrer",target:"_blank",children:"Muino water meter reader"}),"（ESPHome）"]}),`
+`]}),`
+`,(0,t.jsx)(r.p,{children:"另外，以下商店出售基于 ESPHome 的设备，它们使用接近传感器检测水表中的旋转磁铁，并利用该脉冲对每升用水量进行计数："}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://s0tool.nl/",rel:"noopener noreferrer",target:"_blank",children:"S0tool"}),"（“Made for ESPHome”认证）"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://smart-stuff.nl/product/esphome-waterlezer-dongle/",rel:"noopener noreferrer",target:"_blank",children:"Waterlezer dongle"}),"（荷兰语）"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://smartgateways.nl/product/slimme-watermeter-gateway/",rel:"noopener noreferrer",target:"_blank",children:"Slimme Watermeter Gateway"}),"（荷兰语）"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://watermeterkit.nl/",rel:"noopener noreferrer",target:"_blank",children:"watermeterkit.nl"}),"（荷兰语）"]}),`
+`]}),`
+`,(0,t.jsxs)(r.h2,{id:"diy",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#diy",children:"#"}),"DIY"]}),`
+`,(0,t.jsx)(r.p,{children:"也许您想自己动手制作一个？"}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:["Pieter Brinkman 有一篇",(0,t.jsx)(r.a,{href:"https://www.pieterbrinkman.com/2022/02/02/build-a-cheap-water-usage-sensor-using-esphome-home-assistant-and-a-proximity-sensor/",rel:"noopener noreferrer",target:"_blank",children:"关于如何使用 ESPHome 制作自己的水传感器的不错的博客文章"}),"，或者",(0,t.jsx)(r.a,{href:"https://www.ztatz.nl/p1-monitor-watermeter/",rel:"noopener noreferrer",target:"_blank",children:"制作一个水表"}),"，可与 ",(0,t.jsx)(r.a,{href:"/home-assistant/integrations/p1_monitor.html",children:"P1 Monitor"})," 集成配合使用。"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://github.com/jomjol/AI-on-the-edge-device",rel:"noopener noreferrer",target:"_blank",children:"AI-on-the-edge-device"})," 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。",(0,t.jsx)(r.img,{src:"/home-assistant/images/docs/energy/ai-on-the-edge-device.jpg",alt:"AI-on-the-edge-device 工作流程照片"})]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://github.com/nohn/watermeter",rel:"noopener noreferrer",target:"_blank",children:"watermeter"})," 在任何支持 Docker 的系统上运行经典 OCR 和统计模式识别。"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://muino.nl/product/3-phase-muino-light-sensor-encoder/",rel:"noopener noreferrer",target:"_blank",children:"Muino water meter reader 3-phase"})," 使用 3 相传感器技术，使用此传感器可以实现电池供电版本。"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"https://github.com/tronikos/esphome-magnetometer-water-gas-meter",rel:"noopener noreferrer",target:"_blank",children:"使用磁力计读取水表"}),"，使用常见且廉价的磁力计 ",(0,t.jsx)(r.a,{href:"https://esphome.io/components/sensor/qmc5883l/",rel:"noopener noreferrer",target:"_blank",children:"QMC5883L"})," 或 ",(0,t.jsx)(r.a,{href:"https://esphome.io/components/sensor/hmc5883l/",rel:"noopener noreferrer",target:"_blank",children:"HMC5883L"}),"。这应该与 Flume 水传感器兼容的所有水表兼容，而 Flume 与美国约 95% 的水表",(0,t.jsx)(r.a,{href:"https://help.flumewater.com/articles/1618594",rel:"noopener noreferrer",target:"_blank",children:"兼容"}),"。"]}),`
+`,(0,t.jsxs)(r.li,{children:["一些水表使用 ",(0,t.jsx)(r.a,{href:"https://en.wikipedia.org/wiki/Meter-Bus",rel:"noopener noreferrer",target:"_blank",children:"Wireless M-Bus"})," 进行远程抄表。",(0,t.jsx)(r.a,{href:"https://github.com/wmbusmeters/wmbusmeters/",rel:"noopener noreferrer",target:"_blank",children:"wmbusmeters 项目"}),"可以自动捕获、解码、解密 M-Bus 数据包并将其转换为 MQTT。它支持多种 M-Bus 接收器，包括使用 ",(0,t.jsx)(r.a,{href:"https://github.com/xaelsouth/rtl-wmbus",rel:"noopener noreferrer",target:"_blank",children:"rtl-wmbus 库"}),"的 RTL-SDR。您也可以构建一个基于 ESPHome 的 WMBus ",(0,t.jsx)(r.a,{href:"https://github.com/SzczepanLeon/esphome-components",rel:"noopener noreferrer",target:"_blank",children:"接收器"}),"。有一个用于 Home Assistant 的",(0,t.jsx)(r.a,{href:"https://github.com/wmbusmeters/wmbusmeters-ha-addon",rel:"noopener noreferrer",target:"_blank",children:"应用"}),"，便于安装和配置。详情请参阅",(0,t.jsx)(r.a,{href:"https://community.home-assistant.io/t/add-on-request-wmbusmeter/228988",rel:"noopener noreferrer",target:"_blank",children:"社区页面"}),"。"]}),`
+`,(0,t.jsxs)(r.li,{children:["通过 ESP32/ESP8266 和 CC1101 收发器，使用 433 MHz 上的 RADIAN 协议从 Itron EverBlu Cyble Enhanced RF 水表读取用水（或燃气）数据 ",(0,t.jsx)(r.a,{href:"https://github.com/genestealer/everblu-meters-esp8266-improved",rel:"noopener noreferrer",target:"_blank",children:"everblu-meters-esp8266/esp32"}),"。在英国和欧洲广泛使用。通过 MQTT AutoDiscovery 与 Home Assistant 完全集成。根据现有文档，此方法可能也适用于 AnyQuest Cyble Enhanced、EverBlu Cyble 和 AnyQuest Cyble Basic，但这些尚未经过测试。"]}),`
+`]}),`
+`,(0,t.jsxs)(r.p,{children:["如果您手动集成传感器，例如使用 ",(0,t.jsx)(r.a,{href:"/home-assistant/integrations/mqtt.html",children:"MQTT"})," 或 ",(0,t.jsx)(r.a,{href:"/home-assistant/integrations/rest.html",children:"RESTful"})," 集成：请确保为这些传感器设置并提供 ",(0,t.jsx)(r.code,{children:"device_class"}),"、",(0,t.jsx)(r.code,{children:"state_class"})," 和 ",(0,t.jsx)(r.code,{children:"unit_of_measurement"}),"。"]}),`
+`,(0,t.jsx)(r.p,{children:"对于上面列出的任何选项，在购买之前请确保它确实适用于您所拥有的水表类型。"}),`
+`,(0,t.jsxs)(r.h3,{id:"通过-rtl-sdr-无线读取水表",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#通过-rtl-sdr-无线读取水表",children:"#"}),"通过 RTL-SDR 无线读取水表"]}),`
+`,(0,t.jsxs)(r.p,{children:["在美国和加拿大，许多电表、燃气表和水表使用 ",(0,t.jsx)(r.a,{href:"https://en.wikipedia.org/wiki/Automatic_meter_reading",rel:"noopener noreferrer",target:"_blank",children:"AMR（自动抄表）"})," 或 ",(0,t.jsx)(r.a,{href:"https://en.wikipedia.org/wiki/Encoder_receiver_transmitter",rel:"noopener noreferrer",target:"_blank",children:"ERT（编码器收发器）"})," 协议以无线方式广播其读数。您可以使用廉价的 ",(0,t.jsx)(r.a,{href:"https://en.wikipedia.org/wiki/RTL-SDR",rel:"noopener noreferrer",target:"_blank",children:"RTL-SDR"})," USB 电视棒接收这些广播，并使用 ",(0,t.jsx)(r.a,{href:"https://github.com/bemasher/rtlamr",rel:"noopener noreferrer",target:"_blank",children:"rtlamr"}),"（一种用于这些协议的开源接收器）进行解码。"]}),`
+`,(0,t.jsxs)(r.p,{children:["社区项目 ",(0,t.jsx)(r.a,{href:"https://github.com/allangood/rtlamr2mqtt",rel:"noopener noreferrer",target:"_blank",children:"rtlamr2mqtt"})," 将此方案打包成一个 Home Assistant 附加组件，通过 MQTT 发现自动发布您的仪表读数，无需与仪表进行任何物理连接即可在 Home Assistant 中使用这些读数。"]}),`
+`,(0,t.jsxs)(r.p,{children:["此方法适用于美国和加拿大公用事业公司普遍部署的许多 Itron、Badger 及其他兼容 AMR 的仪表，但兼容性因仪表型号和地区而异，且部分仪表使用加密。请查看 ",(0,t.jsx)(r.a,{href:"https://github.com/bemasher/rtlamr/wiki/Compatible-Meters",rel:"noopener noreferrer",target:"_blank",children:"rtlamr wiki"}),"，确认您所用的具体仪表类型是否受支持。"]}),`
+`,(0,t.jsxs)(r.h2,{id:"查看您的用水量",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#查看您的用水量",children:"#"}),"查看您的用水量"]}),`
+`,(0,t.jsxs)(r.p,{children:["一旦 Home Assistant 中有了兼容的用水量传感器，请前往 ",(0,t.jsx)(r.a,{href:"https://my.home-assistant.io/redirect/config_energy/",rel:"noopener noreferrer",target:"_blank",children:(0,t.jsx)(r.img,{src:"https://my.home-assistant.io/badges/config_energy.svg",alt:"Open Settings > Dashboards > Energy in your Home Assistant instance."})})," 并将其添加到 ",(0,t.jsx)(r.strong,{children:"Energy"})," 仪表盘中。然后，Home Assistant 会使用传感器的长期统计数据来计算并显示您随时间变化的用水量。使用 ",(0,t.jsx)(r.strong,{children:"Energy"})," 仪表盘上的日期控件可以查看不同时间段的用水情况。"]}),`
+`,(0,t.jsxs)(r.p,{children:["对于累计式水表，具有 ",(0,t.jsx)(r.code,{children:"state_class: total_increasing"})," 的传感器可以处理水表重置的情况。当传感器数值因水表重置或更换而下降时，Home Assistant 会开始一个新的计量周期，同时将之前累计的用水量保留在其长期统计数据中。"]})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...n.R(),...e.components};return r?(0,t.jsx)(r,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fdocs%2Fenergy%2Fwater.md"]={toc:[{id:"家用水表",text:"家用水表",depth:3},{id:"home-assistant-集成",text:"Home Assistant 集成",depth:2},{id:"单个用水设备",text:"单个用水设备",depth:2},{id:"社区制作的传感器",text:"社区制作的传感器",depth:2},{id:"diy",text:"DIY",depth:2},{id:"通过-rtl-sdr-无线读取水表",text:"通过 RTL-SDR 无线读取水表",depth:3},{id:"查看您的用水量",text:"查看您的用水量",depth:2}],title:"将您的用水量接入 Home Assistant",headingTitle:"将您的用水量接入 Home Assistant",frontmatter:{title:"将您的用水量接入 Home Assistant",description:"了解如何将您的用水量信息添加到 Home Assistant 家庭能源管理中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"了解如何将您的用水量信息添加到 Home Assistant 家庭能源管理中。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},s.d(r,{},{default:a})}}]);

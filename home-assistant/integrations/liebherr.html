@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liebherr - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-5856fb2c836f.414b5af72a.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Liebherr - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 Liebherr SmartDevice 家电集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/liebherr.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/liebherr.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 Liebherr SmartDevice 家电集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/liebherr.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/general.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/blueprint_import.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/liebherr.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="liebherr"><a href="#liebherr" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Liebherr</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Liebherr</strong> 集成 集成允许您通过基于云的 <a href="https://developer.liebherr.com/apis/smartdevice-homeapi/" target="_blank" rel="noopener noreferrer" class="rp-link">SmartDevice HomeAPI</a> 控制和监控 <a href="https://home.liebherr.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Liebherr</a> SmartDevice 冰箱和冷冻柜。通过此集成，您可以监控温度、调整制冷设置，并创建自动化，在温度超过安全食品储存阈值时向您发出警报。</p>
+<p>使用场景：监控食品储存温度、在超过阈值时发送警报、优化能耗，以及在外出时自动调整制冷设置。</p>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>此集成支持以下家电：</p>
+<ul>
+<li>具备 Wi-Fi 连接功能的 Liebherr SmartDevice 冰箱和冷冻柜</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>在设置此集成之前，您需要从 Liebherr SmartDevice 应用获取 API 密钥：</p>
+<ol>
+<li>
+<p>连接您的家电：下载 <a href="https://smartdevice.onelink.me/OrY5/8neax8lp" target="_blank" rel="noopener noreferrer" class="rp-link">SmartDevice 应用</a>，并将您的 Liebherr 家电连接到家庭 WiFi 网络。按照<a href="https://go.liebherr.com/cb2ct1" target="_blank" rel="noopener noreferrer" class="rp-link">设置说明</a>完成初始配置。</p>
+</li>
+<li>
+<p>获取您的 API 密钥：</p>
+<ul>
+<li>打开 SmartDevice 应用。</li>
+<li>前往 <strong>Settings</strong>（设置）。</li>
+<li>选择 <strong>Become a beta tester</strong>（成为 Beta 测试员）。</li>
+<li>激活 <strong>Beta testing HomeAPI</strong>。</li>
+<li>选择 <strong>Generate new key</strong>（生成新密钥）。</li>
+<li>复制 API 密钥。API 密钥只能从应用中复制一次。</li>
+</ul>
+</li>
+<li>
+<p>验证连接：只有通过 SmartDevice 应用连接到互联网的家电才能通过 HomeAPI 访问。仅注册但未主动连接的家电不会出现在 Home Assistant 中。</p>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Liebherr hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=liebherr" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=liebherr" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Liebherr</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<p>当您的家电处于同一网络时，可以自动发现此集成。如果自动发现不起作用，您可以手动添加该集成。</p>
+<ul>
+<li><strong><code>API key</code></strong>：来自 Liebherr SmartDevice 应用的 API 密钥（<strong>Settings</strong> &gt; <strong>Become a beta tester</strong>）。注意：API 密钥只能从应用中复制一次。</li>
+</ul>
+<details>
+<summary>更改温度单位</summary>
+<p>Home Assistant 中显示的温度单位由您的 Home Assistant 系统设置控制，而不是由集成或家电设置控制。</p>
+<p>要在摄氏度和华氏度之间切换：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/general/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/general.svg" alt="Open Settings &gt; System &gt; General in your Home Assistant instance."/></a>。</li>
+<li>在 <strong>Unit system</strong>（单位系统）下，选择以下之一：
+<ul>
+<li><strong>Metric</strong>（公制）对应摄氏度（°C）</li>
+<li><strong>Imperial</strong>（英制）对应华氏度（°F）</li>
+</ul>
+</li>
+<li>温度实体将自动更新为您选择的单位显示。</li>
+</ol>
+<p>Liebherr 家电根据设备本身选择的温度单位运行。Home Assistant 以您在 Home Assistant 设置中配置的单位系统显示温度，并根据需要自动在摄氏度和华氏度之间转换。</p>
+</details>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p><strong>Liebherr</strong> 集成为 SmartDevice 家电中的冰箱和冷冻柜区域提供温度监控、设定点控制、门控制（AutoDoor）、展示照明以及特殊功能管理。</p>
+<h3 class="rp-toc-include" id="遮罩cover"><a href="#遮罩cover" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>遮罩（Cover）</h3>
+<p>此集成为配备 AutoDoor 功能的家电创建遮罩实体。AutoDoor 允许您远程打开和关闭家电门。</p>
+<ul>
+<li><strong>AutoDoor</strong>：控制自动门。支持打开和关闭门。</li>
+</ul>
+<p>对于具有多个制冷区域的家电，每个具有 AutoDoor 的区域都会创建一个单独的遮罩实体：</p>
+<ul>
+<li><strong>顶部区域 AutoDoor</strong>：控制最上层隔间的自动门。</li>
+<li><strong>中部区域 AutoDoor</strong>：控制中间隔间的自动门（如存在）。</li>
+<li><strong>底部区域 AutoDoor</strong>：控制最下层隔间的自动门（如存在）。</li>
+</ul>
+<h3 class="rp-toc-include" id="灯light"><a href="#灯light" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯（Light）</h3>
+<p>此集成创建灯实体，用于控制家电的内部照明。</p>
+<ul>
+<li><strong>展示灯（Presentation light）</strong>：控制家电内部的展示灯，具有 5 个亮度级别。该灯可以打开、关闭或调暗到任何可用的亮度级别。</li>
+</ul>
+<h3 class="rp-toc-include" id="数字number"><a href="#数字number" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数字（Number）</h3>
+<p>此集成创建数字实体，用于控制每个制冷区域的设定点温度。</p>
+<ul>
+<li><strong>设定点（Setpoint）</strong>：制冷区域的目标温度。调整此值以更改所需温度。</li>
+</ul>
+<p>温度范围和单位取决于您家电的功能和设置。</p>
+<p>对于具有多个制冷区域的家电（如冰箱冷冻柜组合），每个区域都会创建一个单独的数字实体：</p>
+<ul>
+<li><strong>顶部区域设定点</strong>：最上层隔间的目标温度</li>
+<li><strong>中部区域设定点</strong>：中间隔间的目标温度（如存在）</li>
+<li><strong>底部区域设定点</strong>：最下层隔间的目标温度（如存在）</li>
+</ul>
+<h3 class="rp-toc-include" id="传感器sensor"><a href="#传感器sensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器（Sensor）</h3>
+<p>此集成为家电中的每个制冷区域创建温度传感器。</p>
+<ul>
+<li><strong>区域温度</strong>：制冷区域内部测得的当前温度。</li>
+</ul>
+<p>对于具有多个制冷区域的家电（如冰箱冷冻柜组合），每个区域都会创建一个单独的传感器：</p>
+<ul>
+<li><strong>顶部区域</strong>：最上层的制冷隔间</li>
+<li><strong>中部区域</strong>：中间隔间（如存在）</li>
+<li><strong>底部区域</strong>：最下层的制冷隔间（如存在）</li>
+</ul>
+<h3 class="rp-toc-include" id="选择select"><a href="#选择select" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择（Select）</h3>
+<p>此集成为家电上可用的特殊功能创建选择实体。并非所有选择项都可用，具体取决于您的家电型号及其功能。对于具有多个制冷区域的家电，每个区域都会创建一个单独的选择实体。</p>
+<ul>
+<li><strong>IceMaker</strong>：控制自动制冰机。选项为 Off（关闭）、On（开启）和 MaxIce（如果家电支持）。MaxIce 可在您需要更多冰块时临时增加产冰量。</li>
+<li><strong>HydroBreeze</strong>：控制 HydroBreeze 喷雾系统，通过定期喷洒细雾保持水果和蔬菜新鲜。选项为 Off（关闭）、Low（低）、Medium（中）和 High（高）。</li>
+<li><strong>BioFresh-Plus</strong>：控制 BioFresh-Plus 隔间的温度设置。选项代表两个 BioFresh-Plus 抽屉的温度组合（例如 0|0、0|-2、-2|-2、-2|0），让您可以为不同类型的新鲜食品优化储存条件。</li>
+</ul>
+<h3 class="rp-toc-include" id="开关switch"><a href="#开关switch" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关（Switch）</h3>
+<p>此集成为家电上可用的特殊运行模式创建开关实体。并非所有开关都可用，具体取决于您的家电型号及其功能。</p>
+<h4 class="rp-toc-include" id="基于区域的开关"><a href="#基于区域的开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于区域的开关</h4>
+<p>这些开关适用于单个制冷区域。对于具有多个区域的家电，每个区域都会创建一个单独的开关：</p>
+<ul>
+<li><strong>SuperCool</strong>：将冷藏室温度快速降至 +2°C，持续长达 12 小时。旨在快速冷却大量新存放的食品或饮料，防止内部温度升高，确保食品的最佳保存。</li>
+<li><strong>SuperFrost</strong>：将冷冻室温度快速降至 -32°C（-26°F），为保留维生素的冷冻创建冷储备。该功能会在冷冻过程完成后自动恢复正常模式，最多 65 小时，有助于节省电力。</li>
+</ul>
+<h4 class="rp-toc-include" id="设备级开关"><a href="#设备级开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备级开关</h4>
+<p>这些开关适用于整个家电：</p>
+<ul>
+<li><strong>PartyMode</strong>：一项 24 小时的便捷设置，通过最大化制冷性能为聚会做准备。它会自动激活 SuperCool 以快速冷却饮料，激活 SuperFrost 以冷冻食品，并在可用时提高产冰量。</li>
+<li><strong>NightMode</strong>：通过静音所有家电声音、停止制冰机并将内部 LED 照明调暗至柔和的光线，优化厨房的安静环境。</li>
+</ul>
+<h2 class="rp-toc-include" id="自动化"><a href="#自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化</h2>
+<p>使用 Liebherr 集成可以创建的自动化示例。</p>
+<h3 class="rp-toc-include" id="夜间模式计划"><a href="#夜间模式计划" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>夜间模式计划</h3>
+<p>为您的 Liebherr 家电设置计划，在就寝时自动启用夜间模式，并在早晨禁用，以实现更安静的夜间运行。</p>
+<!-- -->
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/blueprint_import.svg" alt="Open Import blueprint in your Home Assistant instance."/></a></p>
+<!-- -->
+<details>
+<summary>YAML 配置示例</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Liebherr Night Mode Schedule&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;-</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  Automatically enable night mode at bedtime and disable it in the morning for</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  quieter overnight operation.</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> time</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    at</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;22:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> night_mode_on</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> time</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    at</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;07:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> night_mode_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">choose</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> trigger</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> night_mode_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        sequence</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.my_fridge_night_mode</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> trigger</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> night_mode_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        sequence</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.turn_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.my_fridge_night_mode</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> single</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p><strong>Liebherr</strong> 集成每 5 分钟刷新一次家电列表，以发现新增或移除的家电。家电状态更新（如温度和运行模式）由 SmartDevice HomeAPI 云服务实时独立推送。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li>云依赖：此集成需要互联网连接才能与 Liebherr SmartDevice HomeAPI 云服务通信。如果您的互联网连接中断，您将无法通过 Home Assistant 控制您的家电。</li>
+<li>Beta API：SmartDevice HomeAPI 目前处于 Beta 阶段。随着 Liebherr 持续开发该 API，功能可能会发生变化。</li>
+<li>API 密钥限制：API 密钥只能从 SmartDevice 应用中复制一次。如果丢失，您需要生成一个新的密钥。</li>
+<li>仅限已连接的设备：只有通过 Wi-Fi 主动连接到互联网的家电才会出现在 Home Assistant 中。已注册但未连接的家电无法访问。</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<details>
+<summary>设置期间出现连接错误</summary>
+<p><strong>症状：</strong> 配置流程显示连接错误</p>
+<p>在尝试设置集成时，Home Assistant 无法建立与 Liebherr SmartDevice HomeAPI 云服务的连接。</p>
+<p>要解决此问题，请尝试以下步骤：</p>
+<ol>
+<li>
+<p>检查互联网连接：</p>
+<ul>
+<li>确保您的 Home Assistant 实例具有有效的互联网连接。</li>
+<li>验证您可以从您的网络访问 <code>https://home-api.smartdevice.liebherr.com</code>。</li>
+</ul>
+</li>
+<li>
+<p>验证 API 密钥：</p>
+<ul>
+<li>仔细检查您是否从 SmartDevice 应用复制了完整的 API 密钥。</li>
+<li>确保没有多余的空格或字符。</li>
+</ul>
+</li>
+<li>
+<p>检查 API 状态：</p>
+<ul>
+<li>SmartDevice HomeAPI 是一项 Beta 服务，偶尔可能不可用。</li>
+<li>等待几分钟后再试。</li>
+</ul>
+</li>
+<li>
+<p>重新生成 API 密钥（如有需要）：</p>
+<ul>
+<li>如果您怀疑 API 密钥无效，请在 SmartDevice 应用中生成一个新密钥（<strong>Settings</strong> &gt; <strong>Become a beta tester</strong> &gt; <strong>Generate new key</strong>）。</li>
+</ul>
+</li>
+</ol>
+</details>
+<details>
+<summary>API 密钥无效或已过期</summary>
+<p><strong>症状：</strong> 设置期间出现“身份验证无效”错误，或集成显示“需要重新配置”状态</p>
+<p>API 密钥不正确、已过期，或已在 SmartDevice 应用中重新生成。如果服务端发生更改导致您的凭据失效，也可能出现这种情况。</p>
+<p>要解决此问题，请生成新的 API 密钥并更新集成：</p>
+<ol>
+<li>在 SmartDevice 应用中，前往 <strong>Settings</strong> &gt; <strong>Become a beta tester</strong> &gt; <strong>Generate new key</strong>。</li>
+<li>立即复制新的 API 密钥（只能复制一次）。</li>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>找到 <strong>Liebherr</strong> 集成并选择 <strong>Reconfigure</strong>（重新配置）。</li>
+<li>输入新的 API 密钥并选择 <strong>Submit</strong>（提交）。</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+在 SmartDevice 应用中生成新的 API 密钥将使您之前的密钥失效。生成新密钥后，请立即更新 Home Assistant。</p></div></div>
+</details>
+<details>
+<summary>设置后未找到设备</summary>
+<p><strong>症状：</strong> 设置完成但未出现任何设备</p>
+<p>API 密钥有效，但目前没有家电连接到 Liebherr SmartDevice 云服务。</p>
+<ol>
+<li>
+<p>检查家电连接：</p>
+<ul>
+<li>打开 SmartDevice 应用，验证您的家电显示为已连接（而不仅仅是已注册）。</li>
+<li>确保您的家电具有有效的 WiFi 连接。</li>
+</ul>
+</li>
+<li>
+<p>重新连接家电：</p>
+<ul>
+<li>如果您的家电在应用中显示为已断开连接，请将其重新连接到您的 WiFi 网络。</li>
+<li>按照<a href="https://go.liebherr.com/cb2ct1" target="_blank" rel="noopener noreferrer" class="rp-link">设置说明</a>重新连接。</li>
+</ul>
+</li>
+<li>
+<p>等待同步：</p>
+<ul>
+<li>重新连接家电后，等待几分钟让其与云服务同步。</li>
+<li>再次尝试设置集成。</li>
+</ul>
+</li>
+</ol>
+</details>
+<details>
+<summary>家电变为不可用</summary>
+<p><strong>症状：</strong> 实体显示为不可用</p>
+<p>集成与 Liebherr 云服务的连接丢失。这可能是由于互联网连接问题、API 服务中断或家电离线状态导致的。</p>
+<ol>
+<li>
+<p>检查 API 速率限制：</p>
+<ul>
+<li>如果您在短时间内执行了大量操作，API 可能会临时对您的请求进行速率限制。</li>
+<li>等待几分钟让速率限制重置，家电应会重新变为可用。</li>
+</ul>
+</li>
+<li>
+<p>检查互联网连接：</p>
+<ul>
+<li>确保您的 Home Assistant 实例具有稳定的互联网连接。</li>
+<li>验证您的家电已连接到 Wi-Fi，并在 SmartDevice 应用中显示为在线。</li>
+</ul>
+</li>
+<li>
+<p>检查 API 服务状态：</p>
+<ul>
+<li>SmartDevice HomeAPI 是一项 Beta 服务，偶尔可能不可用。</li>
+<li>等待几分钟让服务恢复。</li>
+</ul>
+</li>
+<li>
+<p>重启集成：</p>
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>选择 <strong>Liebherr</strong> 集成。</li>
+<li>选择三点菜单 [mdi:dots-vertical] 并选择 <strong>Reload</strong>（重新加载）。</li>
+</ul>
+</li>
+</ol>
+</details>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<p>移除集成后，您的 API 密钥在 SmartDevice 应用中仍然有效。要撤销访问权限，请在应用中生成一个新的 API 密钥，这将使旧密钥失效。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#遮罩cover" class="rp-toc-item rp-link" title="遮罩（Cover）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">遮罩（Cover）</span></a><a href="#灯light" class="rp-toc-item rp-link" title="灯（Light）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯（Light）</span></a><a href="#数字number" class="rp-toc-item rp-link" title="数字（Number）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数字（Number）</span></a><a href="#传感器sensor" class="rp-toc-item rp-link" title="传感器（Sensor）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器（Sensor）</span></a><a href="#选择select" class="rp-toc-item rp-link" title="选择（Select）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">选择（Select）</span></a><a href="#开关switch" class="rp-toc-item rp-link" title="开关（Switch）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">开关（Switch）</span></a><a href="#基于区域的开关" class="rp-toc-item rp-link" title="基于区域的开关" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">基于区域的开关</span></a><a href="#设备级开关" class="rp-toc-item rp-link" title="设备级开关" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">设备级开关</span></a><a href="#自动化" class="rp-toc-item rp-link" title="自动化" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">自动化</span></a><a href="#夜间模式计划" class="rp-toc-item rp-link" title="夜间模式计划" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">夜间模式计划</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

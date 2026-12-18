@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板函数 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-36c4258aa13a.3638efb7c6.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="模板函数 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="Home Assistant 中所有可用模板函数、过滤器和测试的参考。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/template-functions/"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/template-functions/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="Home Assistant 中所有可用模板函数、过滤器和测试的参考。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/template-functions/" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/template-functions/index.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="模板函数"><a href="#模板函数" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>模板函数</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>Home Assistant 通过许多自定义函数、过滤器和测试扩展了 <a href="https://jinja.palletsprojects.com/en/latest/templates/" target="_blank" rel="noopener noreferrer" class="rp-link">Jinja2 模板引擎</a>。每一项都有独立页面，包含详细说明、参数与实用示例。</p>
+<p>初次接触模板？请从<a href="/home-assistant/docs/templating/" class="rp-link">模板文档</a>开始学习基础知识。</p>
+<h2 class="rp-toc-include" id="完整清单"><a href="#完整清单" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>完整清单</h2>
+<h3 class="rp-toc-include" id="区域area"><a href="#区域area" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>区域（<code>area</code>）</h3>
+<p>这些模板函数让您可以操作在 Home Assistant 中设置的区域。查询哪些实体或设备属于某个区域，获取区域名称和 ID，并构建可一次性对整个房间进行操作的自动化。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/area_id/" class="rp-link">获取区域 ID：area_id</a>：返回给定区域名称、实体 ID 或设备 ID 的区域 ID。</li>
+<li><a href="/home-assistant/template-functions/area_name/" class="rp-link">获取区域名称：area_name</a>：根据区域 ID、实体 ID 或设备 ID 返回区域名称。</li>
+<li><a href="/home-assistant/template-functions/area_devices/" class="rp-link">获取区域中的设备：area_devices</a>：返回与给定区域关联的设备 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/area_entities/" class="rp-link">获取区域中的实体：area_entities</a>：返回与给定区域关联的实体 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/areas/" class="rp-link">获取所有区域：areas</a>：返回你的 Home Assistant 实例中所有区域 ID 的列表。</li>
+</ul>
+<h3 class="rp-toc-include" id="集合collection"><a href="#集合collection" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集合（<code>collection</code>）</h3>
+<p>这些模板函数帮助您处理数据集合：列表、集合、字典和 JSON。使用它们来合并、过滤、排序和重塑来自实体、API 响应和传入消息的数据。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/select/" class="rp-link">按测试筛选条目：select</a>：筛选列表，仅保留通过给定测试的条目。</li>
+<li><a href="/home-assistant/template-functions/reject/" class="rp-link">按测试移除条目：reject</a>：过滤列表，移除通过给定测试的条目。与 select 相反。</li>
+<li><a href="/home-assistant/template-functions/rejectattr/" class="rp-link">按属性测试移除条目：rejectattr</a>：过滤一个列表，移除指定属性通过测试的条目。selectattr 的反向操作。</li>
+<li><a href="/home-assistant/template-functions/groupby/" class="rp-link">按属性对项目分组：groupby</a>：按共同属性对项目列表进行分组，生成 (grouper, list) 对的列表。</li>
+<li><a href="/home-assistant/template-functions/selectattr/" class="rp-link">按属性筛选条目的测试：selectattr</a>：筛选列表，仅保留指定属性通过测试的条目。</li>
+<li><a href="/home-assistant/template-functions/sum/" class="rp-link">对列表中的值求和：sum</a>：对列表中的所有值求和，支持可选的属性提取和起始值。</li>
+<li><a href="/home-assistant/template-functions/dictsort/" class="rp-link">对字典排序：dictsort</a>：按字典的键或值对字典排序，返回键/值对列表。</li>
+<li><a href="/home-assistant/template-functions/reverse/" class="rp-link">反转列表或字符串：reverse</a>：反转列表中条目的顺序或字符串中字符的顺序。</li>
+<li><a href="/home-assistant/template-functions/merge_response/" class="rp-link">合并动作响应：merge_response</a>：将动作响应字典合并为一个扁平列表。</li>
+<li><a href="/home-assistant/template-functions/combine/" class="rp-link">合并字典：combine</a>：将多个字典合并为一个。</li>
+<li><a href="/home-assistant/template-functions/first/" class="rp-link">获取第一项：first</a>：返回列表的第一项或字符串的第一个字符。</li>
+<li><a href="/home-assistant/template-functions/attr/" class="rp-link">获取对象属性：attr</a>：当属性名来自变量时，从对象中读取该属性。</li>
+<li><a href="/home-assistant/template-functions/length/" class="rp-link">获取集合的长度：length</a>：返回列表中的项数、字符串中的字符数或字典中的键数。也可以使用 count。</li>
+<li><a href="/home-assistant/template-functions/items/" class="rp-link">获取字典键/值对：items</a>：以元组列表的形式返回字典中的键/值对。</li>
+<li><a href="/home-assistant/template-functions/last/" class="rp-link">获取最后一项：last</a>：返回列表的最后一项或字符串的最后一个字符。</li>
+<li><a href="/home-assistant/template-functions/union/" class="rp-link">集合并集：union</a>：返回两个列表中所有不重复的条目（集合并集）。</li>
+<li><a href="/home-assistant/template-functions/difference/" class="rp-link">集合差集：difference</a>：返回在第一个列表中但不在第二个列表中的项（集合差集）。</li>
+<li><a href="/home-assistant/template-functions/intersect/" class="rp-link">集合交集：intersect</a>：返回两个列表中共同的项（集合交集）。</li>
+<li><a href="/home-assistant/template-functions/batch/" class="rp-link">将列表拆分为批次：batch</a>：将列表拆分为指定大小的较小批次。</li>
+<li><a href="/home-assistant/template-functions/slice/" class="rp-link">将列表切分为子列表：slice</a>：将一个列表切分为指定数量的、大小大致相等的子列表。</li>
+<li><a href="/home-assistant/template-functions/from_json/" class="rp-link">解析 JSON 字符串：from_json</a>：将 JSON 字符串解析为 Python 对象。</li>
+<li><a href="/home-assistant/template-functions/sort/" class="rp-link">排序列表：sort</a>：对列表中的项目进行排序，支持基于属性的排序和反向排序。</li>
+<li><a href="/home-assistant/template-functions/symmetric_difference/" class="rp-link">求对称差集：symmetric_difference</a>：返回仅在其中一个列表中出现的项目。</li>
+<li><a href="/home-assistant/template-functions/shuffle/" class="rp-link">随机打乱列表：shuffle</a>：随机打乱列表中的项目顺序。</li>
+<li><a href="/home-assistant/template-functions/to_json/" class="rp-link">序列化为 JSON：to_json</a>：将一个值序列化为 JSON 字符串。</li>
+<li><a href="/home-assistant/template-functions/unique/" class="rp-link">移除重复值：unique</a>：从列表中移除重复值，仅保留唯一项。</li>
+<li><a href="/home-assistant/template-functions/flatten/" class="rp-link">展平嵌套列表：flatten</a>：将嵌套列表展平为单个扁平列表。</li>
+<li><a href="/home-assistant/template-functions/map/" class="rp-link">转换列表项：map</a>：对列表中的每个项目应用过滤器，或从每个项目中提取属性。</li>
+<li><a href="/home-assistant/template-functions/set/" class="rp-link">转换为集合：set</a>：将可迭代对象转换为集合，去除重复值。</li>
+<li><a href="/home-assistant/template-functions/tuple/" class="rp-link">转换为元组：tuple</a>：将可迭代对象转换为元组。</li>
+</ul>
+<h3 class="rp-toc-include" id="比较comparison"><a href="#比较comparison" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>比较（<code>comparison</code>）</h3>
+<p>这些模板测试让您可以在模板中比较值。在 if 条件和过滤器中使用它们来检查相等性、顺序或成员关系。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/ne/" class="rp-link">测试不等于：ne</a>：测试两个值是否不相等。也称为 !=。</li>
+<li><a href="/home-assistant/template-functions/ge/" class="rp-link">测试大于或等于：ge</a>：测试一个值是否大于或等于另一个值。也称为 &gt;=。</li>
+<li><a href="/home-assistant/template-functions/eq/" class="rp-link">测试相等：eq</a>：测试两个值是否相等。也称为 equalto 或 ==。</li>
+<li><a href="/home-assistant/template-functions/gt/" class="rp-link">大于测试：gt</a>：测试一个值是否大于另一个值。也称为 greaterthan 或 &gt;。</li>
+<li><a href="/home-assistant/template-functions/lt/" class="rp-link">小于测试：lt</a>：测试一个值是否小于另一个值。也称为 lessthan 或 &lt;。</li>
+<li><a href="/home-assistant/template-functions/le/" class="rp-link">小于或等于测试：le</a>：测试一个值是否小于或等于另一个值。也称为 &lt;=。</li>
+</ul>
+<h3 class="rp-toc-include" id="日期与时间datetime"><a href="#日期与时间datetime" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>日期与时间（<code>datetime</code>）</h3>
+<p>这些模板函数帮助您处理日期、时间和时长。使用它们获取当前时间、格式化时间戳以便显示、计算某件事发生在多久之前，或在不同时间表示之间进行转换。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/datetime_test/" class="rp-link">测试是否为 datetime：datetime</a>：测试一个值是否为 datetime。</li>
+<li><a href="/home-assistant/template-functions/timedelta/" class="rp-link">创建时间长度：timedelta</a>：根据数值时间组件创建 timedelta 对象。</li>
+<li><a href="/home-assistant/template-functions/utcnow/" class="rp-link">当前 UTC 日期和时间：utcnow</a>：返回当前的 UTC 日期和时间。</li>
+<li><a href="/home-assistant/template-functions/now/" class="rp-link">当前本地日期和时间：now</a>：返回您所在本地时区的当前日期和时间。</li>
+<li><a href="/home-assistant/template-functions/timestamp_utc/" class="rp-link">将时间戳格式化为 UTC 时间：timestamp_utc</a>：将 UNIX 时间戳格式化为 UTC 日期时间字符串。</li>
+<li><a href="/home-assistant/template-functions/timestamp_local/" class="rp-link">将时间戳格式化为本地时间：timestamp_local</a>：将 UNIX 时间戳格式化为本地日期时间字符串。</li>
+<li><a href="/home-assistant/template-functions/as_timedelta/" class="rp-link">解析持续时间字符串：as_timedelta</a>：将 ISO 8601 持续时间字符串解析为 timedelta 对象。</li>
+<li><a href="/home-assistant/template-functions/strptime/" class="rp-link">解析时间字符串：strptime</a>：按指定格式将时间字符串解析为 datetime 对象。</li>
+<li><a href="/home-assistant/template-functions/time_until/" class="rp-link">人类可读的剩余时间：time_until</a>：返回一个人类可读的字符串，描述距离某个日期时间还剩多少时间。</li>
+<li><a href="/home-assistant/template-functions/time_since/" class="rp-link">人类可读的时间间隔：time_since</a>：返回一个人类可读的字符串，描述自某个日期时间以来经过了多少时间。</li>
+<li><a href="/home-assistant/template-functions/timedelta_string/" class="rp-link">人类可读的时长：timedelta_string</a>：返回 timedelta 时长的人类可读字符串表示。</li>
+<li><a href="/home-assistant/template-functions/timestamp_custom/" class="rp-link">使用自定义格式格式化时间戳：timestamp_custom</a>：使用自定义格式将 UNIX 时间戳格式化为字符串。</li>
+<li><a href="/home-assistant/template-functions/relative_time/" class="rp-link">相对时间（已弃用）：relative_time</a>：返回一个人类可读的字符串，描述某个日期时间距今多久。</li>
+<li><a href="/home-assistant/template-functions/today_at/" class="rp-link">在指定时间：today_at</a>：返回今天的日期与指定时间的组合。</li>
+<li><a href="/home-assistant/template-functions/as_timestamp/" class="rp-link">转换为 UNIX 时间戳：as_timestamp</a>：将日期时间对象或字符串转换为 UNIX 时间戳。</li>
+<li><a href="/home-assistant/template-functions/as_local/" class="rp-link">转换为本地时区：as_local</a>：将 datetime 对象转换到您的本地时区。</li>
+<li><a href="/home-assistant/template-functions/as_datetime/" class="rp-link">转换为日期时间：as_datetime</a>：将字符串或时间戳转换为日期时间对象。</li>
+</ul>
+<h3 class="rp-toc-include" id="设备device"><a href="#设备device" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备（<code>device</code>）</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的设备。查询设备名称、ID、属性，并查找哪些实体属于某个设备。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/is_device_attr/" class="rp-link">测试设备属性：is_device_attr</a>：测试设备的特定属性是否具有给定的值。</li>
+<li><a href="/home-assistant/template-functions/device_id/" class="rp-link">获取设备 ID：device_id</a>：返回给定实体 ID 或设备名称对应的设备 ID。</li>
+<li><a href="/home-assistant/template-functions/device_entities/" class="rp-link">获取设备的实体：device_entities</a>：返回与给定设备关联的实体 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/device_name/" class="rp-link">获取设备名称：device_name</a>：根据设备 ID 或实体 ID 返回设备名称。</li>
+<li><a href="/home-assistant/template-functions/device_attr/" class="rp-link">获取设备属性：device_attr</a>：返回设备中特定属性的值。</li>
+</ul>
+<h3 class="rp-toc-include" id="编码encoding"><a href="#编码encoding" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>编码（<code>encoding</code>）</h3>
+<p>这些模板函数用于编码、解码和哈希数据。使用它们将字节转换为可读文本、生成校验和，或为需要特定编码的 API 准备数据。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/base64_encode/" class="rp-link">编码为 base64：base64_encode</a>：将字符串或字节编码为 base64 字符串。</li>
+<li><a href="/home-assistant/template-functions/base64_decode/" class="rp-link">从 base64 解码：base64_decode</a>：解码 base64 编码的字符串。</li>
+<li><a href="/home-assistant/template-functions/from_hex/" class="rp-link">将十六进制字符串解码为字节：from_hex</a>：将十六进制字符串解码为字节。</li>
+<li><a href="/home-assistant/template-functions/pack/" class="rp-link">将值打包为字节：pack</a>：使用 Python struct 格式字符串将值打包为字节。</li>
+<li><a href="/home-assistant/template-functions/unpack/" class="rp-link">将字节解包为值：unpack</a>：使用 Python struct 格式字符串将字节解包为一个值。</li>
+<li><a href="/home-assistant/template-functions/md5/" class="rp-link">MD5 哈希：md5</a>：计算字符串的 MD5 哈希值。</li>
+<li><a href="/home-assistant/template-functions/sha1/" class="rp-link">SHA1 哈希：sha1</a>：计算字符串的 SHA1 哈希值。</li>
+<li><a href="/home-assistant/template-functions/sha256/" class="rp-link">SHA256 哈希：sha256</a>：计算字符串的 SHA256 哈希值。</li>
+<li><a href="/home-assistant/template-functions/sha512/" class="rp-link">SHA512 哈希：sha512</a>：计算字符串的 SHA512 哈希值。</li>
+</ul>
+<h3 class="rp-toc-include" id="实体entity"><a href="#实体entity" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体（<code>entity</code>）</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的实体。获取实体名称、检查可见性，并查询实体所属的集成或配置条目。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/is_hidden_entity/" class="rp-link">测试实体是否隐藏：is_hidden_entity</a>：测试一个实体（entity）是否在实体注册表中处于隐藏状态。</li>
+<li><a href="/home-assistant/template-functions/integration_entities/" class="rp-link">获取某个集成的实体：integration_entities</a>：返回与某个集成或配置条目关联的实体 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/config_entry_id/" class="rp-link">获取配置条目 ID：config_entry_id</a>：从实体 ID 获取配置条目 ID。</li>
+<li><a href="/home-assistant/template-functions/config_entry_attr/" class="rp-link">获取配置条目属性：config_entry_attr</a>：从配置条目中获取特定属性。</li>
+<li><a href="/home-assistant/template-functions/entity_name/" class="rp-link">获取实体名称：entity_name</a>：根据实体 ID 获取实体名称，不包含其设备的名称。</li>
+</ul>
+<h3 class="rp-toc-include" id="楼层floor"><a href="#楼层floor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>楼层（<code>floor</code>）</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的楼层。查询楼层名称和 ID，查找哪些区域属于某个楼层，并获取整个楼层的所有实体。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/floor_id/" class="rp-link">获取楼层 ID：floor_id</a>：根据给定的楼层名称、区域名称、设备 ID 或实体 ID 返回对应的楼层 ID。</li>
+<li><a href="/home-assistant/template-functions/floor_name/" class="rp-link">获取楼层名称：floor_name</a>：根据楼层 ID、区域名称、设备 ID 或实体 ID 返回楼层的名称。</li>
+<li><a href="/home-assistant/template-functions/floor_areas/" class="rp-link">获取楼层上的区域：floor_areas</a>：返回属于给定楼层的区域 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/floor_entities/" class="rp-link">获取楼层上的实体：floor_entities</a>：返回指定楼层上所有实体的实体 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/floors/" class="rp-link">获取所有楼层：floors</a>：返回 Home Assistant 实例中所有楼层 ID 的列表。</li>
+</ul>
+<h3 class="rp-toc-include" id="函数式functional"><a href="#函数式functional" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>函数式（<code>functional</code>）</h3>
+<p>这些模板函数帮助您处理控制流、条件逻辑和通用工具操作。它们让您能够做出决策、转换值，并以灵活的方式处理数据。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/namespace/" class="rp-link">创建可变命名空间：namespace</a>：创建一个可变的命名空间对象，用于在模板中的循环作用域之间存储变量。</li>
+<li><a href="/home-assistant/template-functions/dict/" class="rp-link">创建字典：dict</a>：从关键字参数创建字典。</li>
+<li><a href="/home-assistant/template-functions/apply/" class="rp-link">动态调用函数：apply</a>：以某个值作为参数调用函数，让你可以把任意函数传入需要过滤器（filter）的地方。</li>
+<li><a href="/home-assistant/template-functions/contains/" class="rp-link">检查值是否包含另一个值：contains</a>：测试一个值是否包含另一个值。适用于字符串、列表和字典。</li>
+<li><a href="/home-assistant/template-functions/as_function/" class="rp-link">将宏转换为函数：as_function</a>：将模板宏转换为可复用的函数，你可以将其传递给 map、select 和 reject。</li>
+<li><a href="/home-assistant/template-functions/version/" class="rp-link">解析版本字符串：version</a>：将字符串转换为支持比较运算符的版本对象。</li>
+<li><a href="/home-assistant/template-functions/iif/" class="rp-link">立即 if（三元表达式）：iif</a>：在单个表达式中实现基本 if/else 逻辑的简写方式。</li>
+<li><a href="/home-assistant/template-functions/joiner/" class="rp-link">连接循环迭代：joiner</a>：创建一个辅助元素，用分隔符连接循环迭代，首次调用时返回空字符串。</li>
+<li><a href="/home-assistant/template-functions/range/" class="rp-link">生成数字序列：range</a>：生成一个数字序列，类似于 Python 的 range()。常用于循环特定次数。</li>
+<li><a href="/home-assistant/template-functions/lipsum/" class="rp-link">生成占位文本：lipsum</a>：生成 lorem ipsum 占位文本。可用于测试和原型设计模板。</li>
+<li><a href="/home-assistant/template-functions/random/" class="rp-link">选择随机值：random</a>：从列表中随机选择一个值。每次模板求值时都会返回不同的值。</li>
+<li><a href="/home-assistant/template-functions/cycler/" class="rp-link">循环取值：cycler</a>：创建一个可在值列表之间循环的对象。适用于在循环中交替使用不同的值。</li>
+<li><a href="/home-assistant/template-functions/zip/" class="rp-link">组合可迭代对象：zip</a>：将多个可迭代对象按位置配对，压缩成一个元组列表。</li>
+<li><a href="/home-assistant/template-functions/ord/" class="rp-link">Unicode 码点：ord</a>：返回单个字符的 Unicode 码点。</li>
+</ul>
+<h3 class="rp-toc-include" id="标签label"><a href="#标签label" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>标签（<code>label</code>）</h3>
+<p>这些模板函数让您可以操作 Home Assistant 中的标签。标签是您可以分配给实体、设备和区域以进行组织的标记。使用这些函数查询标签、查找具有特定标签的项目，并构建对已标记项目组进行操作的自动化。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/label_id/" class="rp-link">获取标签 ID：label_id</a>：返回给定标签名称对应的标签 ID。</li>
+<li><a href="/home-assistant/template-functions/label_description/" class="rp-link">获取标签描述：label_description</a>：根据标签 ID 返回标签的描述。</li>
+<li><a href="/home-assistant/template-functions/label_name/" class="rp-link">获取标签名称：label_name</a>：根据标签 ID 返回标签的名称。</li>
+<li><a href="/home-assistant/template-functions/label_areas/" class="rp-link">获取带有标签的区域：label_areas</a>：返回已分配特定标签的区域 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/label_devices/" class="rp-link">获取带有标签的设备：label_devices</a>：返回已分配特定标签的设备 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/label_entities/" class="rp-link">获取带有标签的实体：label_entities</a>：返回被分配了特定标签的实体 ID 列表。</li>
+<li><a href="/home-assistant/template-functions/labels/" class="rp-link">获取所有标签：labels</a>：返回所有标签 ID 的列表，或分配给特定实体、设备或区域的标签。</li>
+</ul>
+<h3 class="rp-toc-include" id="数学math"><a href="#数学math" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数学（<code>math</code>）</h3>
+<p>这些模板函数为您的模板提供数学运算。从基本的算术辅助函数到三角函数、统计和数值约束，它们让您能够对传感器数据、跨房间的平均值等进行计算。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/bitwise_or/" class="rp-link">按位 OR：bitwise_or</a>：对两个值执行按位 OR 运算。</li>
+<li><a href="/home-assistant/template-functions/bitwise_xor/" class="rp-link">按位异或：bitwise_xor</a>：对两个值执行按位异或（XOR，exclusive OR）运算。</li>
+<li><a href="/home-assistant/template-functions/bitwise_and/" class="rp-link">按位与：bitwise_and</a>：对两个值执行按位与运算。</li>
+<li><a href="/home-assistant/template-functions/divisibleby/" class="rp-link">测试是否能被整除：divisibleby</a>：测试一个数字是否能被另一个数字整除。</li>
+<li><a href="/home-assistant/template-functions/even/" class="rp-link">测试是否为偶数：even</a>：测试一个数字是否为偶数。</li>
+<li><a href="/home-assistant/template-functions/log/" class="rp-link">对数：log</a>：返回一个值的对数，可指定底数（默认为自然对数）。</li>
+<li><a href="/home-assistant/template-functions/acos/" class="rp-link">反余弦：acos</a>：返回一个值的反余弦（arc cosine），单位为弧度。</li>
+<li><a href="/home-assistant/template-functions/atan/" class="rp-link">反正切（逆正切）：atan</a>：返回一个值的反正切（逆正切），单位为弧度。</li>
+<li><a href="/home-assistant/template-functions/asin/" class="rp-link">反正弦（逆正弦）：asin</a>：返回某个值的反正弦（逆正弦），单位为弧度。</li>
+<li><a href="/home-assistant/template-functions/clamp/" class="rp-link">将数值限制（钳制）在范围内：clamp</a>：将数值限制在最小值和最大值之间。</li>
+<li><a href="/home-assistant/template-functions/abs/" class="rp-link">绝对值：abs</a>：返回一个数字的绝对值。</li>
+<li><a href="/home-assistant/template-functions/e/" class="rp-link">欧拉数：e</a>：数学常数 e（欧拉数），约等于 2.71828。</li>
+<li><a href="/home-assistant/template-functions/sqrt/" class="rp-link">平方根：sqrt</a>：返回一个值的平方根。</li>
+<li><a href="/home-assistant/template-functions/average/" class="rp-link">平均值（算术平均）：average</a>：计算一组数值的算术平均值。</li>
+<li><a href="/home-assistant/template-functions/odd/" class="rp-link">奇数测试：odd</a>：测试一个数字是否为奇数。</li>
+<li><a href="/home-assistant/template-functions/atan2/" class="rp-link">四象限反正切：atan2</a>：返回 y/x 的四象限反正切值，单位为弧度。</li>
+<li><a href="/home-assistant/template-functions/median/" class="rp-link">统计中位数：median</a>：计算一组数值的统计中位数（中间值）。</li>
+<li><a href="/home-assistant/template-functions/statistical_mode/" class="rp-link">统计众数：statistical_mode</a>：返回一组值中出现频率最高的值。</li>
+<li><a href="/home-assistant/template-functions/wrap/" class="rp-link">循环折返数值：wrap</a>：在给定范围内对数值进行循环折返。</li>
+<li><a href="/home-assistant/template-functions/cos/" class="rp-link">余弦：cos</a>：返回以弧度表示的值的余弦。</li>
+<li><a href="/home-assistant/template-functions/remap/" class="rp-link">在范围之间重新映射数值：remap</a>：将一个数值从一个数字范围重新映射到另一个范围，支持可选的步进和边界处理。</li>
+<li><a href="/home-assistant/template-functions/tan/" class="rp-link">正切：tan</a>：返回以弧度给出的值的正切。</li>
+<li><a href="/home-assistant/template-functions/sin/" class="rp-link">正弦：sin</a>：返回以弧度表示的值的正弦。</li>
+<li><a href="/home-assistant/template-functions/max/" class="rp-link">最大值：max</a>：返回一组值中的最大值。</li>
+<li><a href="/home-assistant/template-functions/min/" class="rp-link">最小值：min</a>：返回一组值中的最小值。</li>
+<li><a href="/home-assistant/template-functions/pi/" class="rp-link">Pi: pi</a>：数学常数 pi，约等于 3.14159。</li>
+<li><a href="/home-assistant/template-functions/tau/" class="rp-link">Tau: tau</a>：数学常数 tau（2 * pi），约为 6.28318。</li>
+</ul>
+<h3 class="rp-toc-include" id="正则表达式regex"><a href="#正则表达式regex" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>正则表达式（<code>regex</code>）</h3>
+<p>这些模板函数让您可以使用正则表达式搜索、匹配和转换文本。当您需要提取字符串的特定部分、验证格式或替换传感器值中的模式时，可以使用它们。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/search/" class="rp-link">测试字符串是否包含模式：search</a>：检查字符串中任意位置是否包含正则表达式模式的模板测试。</li>
+<li><a href="/home-assistant/template-functions/match/" class="rp-link">测试字符串是否匹配模式：match</a>：模板测试，检查字符串是否在开头匹配正则表达式。</li>
+<li><a href="/home-assistant/template-functions/regex_findall/" class="rp-link">查找所有正则表达式匹配：regex_findall</a>：查找字符串中正则表达式模式的所有匹配项，并以列表形式返回。</li>
+<li><a href="/home-assistant/template-functions/regex_findall_index/" class="rp-link">查找指定索引处的正则表达式匹配：regex_findall_index</a>：查找正则表达式模式的所有匹配项，并返回指定索引处的匹配。</li>
+<li><a href="/home-assistant/template-functions/regex_match/" class="rp-link">匹配正则表达式模式：regex_match</a>：测试字符串是否在开头匹配正则表达式模式。</li>
+<li><a href="/home-assistant/template-functions/regex_replace/" class="rp-link">使用正则表达式模式替换：regex_replace</a>：替换字符串中所有匹配正则表达式模式的内容。</li>
+<li><a href="/home-assistant/template-functions/regex_search/" class="rp-link">搜索正则表达式模式：regex_search</a>：在字符串中的任意位置搜索正则表达式模式。</li>
+</ul>
+<h3 class="rp-toc-include" id="修复repairs"><a href="#修复repairs" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>修复（<code>repairs</code>）</h3>
+<p>这些模板函数让您可以读取 Home Assistant 标记的修复问题。使用它们构建仪表盘或通知，以呈现需要您关注的问题。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/issues/" class="rp-link">获取所有修复问题：issues</a>：返回 Home Assistant 中所有当前的修复问题，包括已忽略的问题。</li>
+<li><a href="/home-assistant/template-functions/issue/" class="rp-link">获取特定的修复问题：issue</a>：按集成域和问题 ID 返回特定修复问题；如果不存在，则返回 None。</li>
+</ul>
+<h3 class="rp-toc-include" id="状态state"><a href="#状态state" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>状态（<code>state</code>）</h3>
+<p>这些模板函数让您可以访问和检查实体的状态。它们是 Home Assistant 中大多数模板逻辑的基础，让您能够读取传感器值、检查设备的开或关状态，并对智能家居中的变化做出反应。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/is_state/" class="rp-link">测试实体状态：is_state</a>：测试实体（entity）是否处于特定状态。</li>
+<li><a href="/home-assistant/template-functions/is_state_attr/" class="rp-link">测试状态属性：is_state_attr</a>：测试实体（entity）的特定属性是否具有给定值。</li>
+<li><a href="/home-assistant/template-functions/closest/" class="rp-link">查找最近的实体：closest</a>：查找距离给定位置、家庭或其他实体最近的实体。</li>
+<li><a href="/home-assistant/template-functions/state_attr_translated/" class="rp-link">获取翻译后的属性值：state_attr_translated</a>：返回实体（entity）状态中特定属性的翻译后的值。</li>
+<li><a href="/home-assistant/template-functions/state_translated/" class="rp-link">获取翻译后的状态：state_translated</a>：以您配置的语言返回实体的翻译后状态值。</li>
+<li><a href="/home-assistant/template-functions/states/" class="rp-link">获取实体状态：states</a>：返回实体的状态值，或让你遍历所有实体状态。</li>
+<li><a href="/home-assistant/template-functions/state_attr/" class="rp-link">获取状态属性：state_attr</a>：从实体的状态中返回特定属性的值。</li>
+<li><a href="/home-assistant/template-functions/distance/" class="rp-link">计算距离：distance</a>：计算两点之间或从家出发的距离，单位为公里或英里。</li>
+<li><a href="/home-assistant/template-functions/has_value/" class="rp-link">检查实体是否有值：has_value</a>：测试实体是否存在并具有有效状态（不是 unavailable 或 unknown）。</li>
+<li><a href="/home-assistant/template-functions/expand/" class="rp-link">将组展开为实体：expand</a>：将组和地理位置区域展开为单个实体状态对象的列表。</li>
+</ul>
+<h3 class="rp-toc-include" id="字符串strings"><a href="#字符串strings" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>字符串（<code>strings</code>）</h3>
+<p>这些模板函数帮助您格式化、转换和塑造文本。使用它们构建友好的消息、清理传感器值，或为仪表盘和通知准备文本。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/wordwrap/" class="rp-link">按行宽换行文本：wordwrap</a>：通过插入换行符，将文本按给定的行宽进行换行。</li>
+<li><a href="/home-assistant/template-functions/safe/" class="rp-link">标记为安全 HTML：safe</a>：将字符串标记为安全 HTML，使后续的 escape 过滤器对其不做更改。</li>
+<li><a href="/home-assistant/template-functions/urlencode/" class="rp-link">对值进行 URL 编码：urlencode</a>：对由值组成的字典进行 URL 编码，以便在 HTTP 请求中使用。</li>
+<li><a href="/home-assistant/template-functions/urlize/" class="rp-link">将 URL 转换为 HTML 链接：urlize</a>：将纯文本 URL 转换为 HTML 链接。</li>
+<li><a href="/home-assistant/template-functions/join/" class="rp-link">将列表连接为字符串：join</a>：将值列表连接为单个字符串，每个元素之间使用分隔符。</li>
+<li><a href="/home-assistant/template-functions/ordinal/" class="rp-link">将数字转换为序数词：ordinal</a>：将数字转换为其序数词字符串表示形式（1st、2nd、3rd 等等）。</li>
+<li><a href="/home-assistant/template-functions/truncate/" class="rp-link">将文本截断到指定长度：truncate</a>：将字符串截断到给定长度，如果字符串被缩短则追加省略号。</li>
+<li><a href="/home-assistant/template-functions/xmlattr/" class="rp-link">将字典转换为 HTML 属性：xmlattr</a>：将字典转换为 XML/HTML 属性字符串。</li>
+<li><a href="/home-assistant/template-functions/filesizeformat/" class="rp-link">将字节大小格式化为人类可读格式：filesizeformat</a>：将字节数格式化为人类可读的文件大小字符串，例如 1.2 MB。</li>
+<li><a href="/home-assistant/template-functions/pprint/" class="rp-link">美化输出值：pprint</a>：以易读的格式美化输出值，便于调试模板。</li>
+<li><a href="/home-assistant/template-functions/forceescape/" class="rp-link">强制转义 HTML 字符：forceescape</a>：转义 HTML 特殊字符，即使字符串已被标记为安全。</li>
+<li><a href="/home-assistant/template-functions/striptags/" class="rp-link">去除 HTML 标签：striptags</a>：从字符串中移除所有 HTML/XML 标签，仅保留文本内容。</li>
+<li><a href="/home-assistant/template-functions/trim/" class="rp-link">去除空白字符：trim</a>：去除字符串开头和结尾的空白字符（或指定字符）。</li>
+<li><a href="/home-assistant/template-functions/capitalize/" class="rp-link">首字母大写：capitalize</a>：将字符串的首字符转换为大写，并将其余字符转换为小写。</li>
+<li><a href="/home-assistant/template-functions/indent/" class="rp-link">缩进文本：indent</a>：按给定的空格数缩进文本，并可为第一行和空行提供选项。</li>
+<li><a href="/home-assistant/template-functions/replace/" class="rp-link">替换字符串中的内容：replace</a>：将子字符串的所有出现替换为另一个字符串。</li>
+<li><a href="/home-assistant/template-functions/wordcount/" class="rp-link">统计文本中的单词数：wordcount</a>：统计字符串中的单词数量。</li>
+<li><a href="/home-assistant/template-functions/center/" class="rp-link">在字段中居中文本：center</a>：将字符串在给定宽度的字段中居中，并用空格填充。</li>
+<li><a href="/home-assistant/template-functions/slugify/" class="rp-link">转换为 slug 格式：slugify</a>：将字符串转换为 slug 格式，可指定分隔符字符。</li>
+<li><a href="/home-assistant/template-functions/title/" class="rp-link">转换为标题格式：title</a>：将字符串转换为标题格式，将每个单词的首字母大写。</li>
+<li><a href="/home-assistant/template-functions/upper/" class="rp-link">转换为大写：upper</a>：将字符串中的所有字符转换为大写。</li>
+<li><a href="/home-assistant/template-functions/lower/" class="rp-link">转换为小写：lower</a>：将字符串中的所有字符转换为小写。</li>
+<li><a href="/home-assistant/template-functions/escape/" class="rp-link">转义 HTML 字符：escape</a>：转义字符串中的 HTML 特殊字符，使其以字面文本形式显示。</li>
+<li><a href="/home-assistant/template-functions/format/" class="rp-link">Printf 风格的字符串格式化：format</a>：使用 %s、%d、%f 等 printf 风格的占位符格式化字符串。</li>
+</ul>
+<h3 class="rp-toc-include" id="类型转换type"><a href="#类型转换type" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>类型转换（<code>type</code>）</h3>
+<p>这些模板函数在文本、数字和其他类型之间转换值，并让您可以检查值当前的类型。每当您需要将传感器状态转换为数字进行数学运算，或在处理数据之前验证其结构时，都可以使用它们。</p>
+<ul>
+<li><a href="/home-assistant/template-functions/string_like/" class="rp-link">测试类字符串：string_like</a>：测试一个值是否为字符串、bytes 或 bytearray。</li>
+<li><a href="/home-assistant/template-functions/callable/" class="rp-link">测试是否可调用：callable</a>：测试一个值是否可调用（即函数或方法）。</li>
+<li><a href="/home-assistant/template-functions/iterable/" class="rp-link">测试是否可迭代：iterable</a>：测试一个值是否可迭代。</li>
+<li><a href="/home-assistant/template-functions/false_test/" class="rp-link">测试是否为 false：false</a>：测试某个值是否为 false。</li>
+<li><a href="/home-assistant/template-functions/float_test/" class="rp-link">测试是否为 float：float</a>：测试某个值是否为浮点数类型。</li>
+<li><a href="/home-assistant/template-functions/boolean_test/" class="rp-link">测试是否为布尔值：boolean</a>：测试某个值是否为布尔类型。</li>
+<li><a href="/home-assistant/template-functions/set_test/" class="rp-link">测试是否为集合：set</a>：测试一个值是否为集合（set）。</li>
+<li><a href="/home-assistant/template-functions/true_test/" class="rp-link">测试是否为真：true</a>：测试一个值是否为 true。</li>
+<li><a href="/home-assistant/template-functions/integer_test/" class="rp-link">测试是否为整数：integer</a>：测试某个值是否为整数类型。</li>
+<li><a href="/home-assistant/template-functions/string_test/" class="rp-link">测试是否为字符串：string</a>：测试一个值是否为字符串类型。</li>
+<li><a href="/home-assistant/template-functions/undefined/" class="rp-link">测试是否未定义：undefined</a>：测试变量是否未定义。</li>
+<li><a href="/home-assistant/template-functions/defined/" class="rp-link">测试是否已定义：defined</a>：测试某个变量是否已定义（而非未定义）。</li>
+<li><a href="/home-assistant/template-functions/in_test/" class="rp-link">测试是否在序列中：in</a>：测试某个值是否包含在序列中。</li>
+<li><a href="/home-assistant/template-functions/sameas/" class="rp-link">测试同一对象：sameas</a>：测试一个值是否与另一个值是同一对象（同一性检查）。</li>
+<li><a href="/home-assistant/template-functions/is_number/" class="rp-link">测试值是否为数字：is_number</a>：测试某个值是否可以转换为有限数字。</li>
+<li><a href="/home-assistant/template-functions/round/" class="rp-link">对数字进行四舍五入：round</a>：使用多种舍入方法将数值四舍五入到指定的小数位数。</li>
+<li><a href="/home-assistant/template-functions/typeof/" class="rp-link">获取值的类型：typeof</a>：以字符串形式返回值的类型名称。</li>
+<li><a href="/home-assistant/template-functions/default/" class="rp-link">设置默认值：default</a>：如果变量未定义，则提供回退值。可选地还会替换 none、空值和 false 值。</li>
+<li><a href="/home-assistant/template-functions/multiply/" class="rp-link">数值相乘：multiply</a>：将数值乘以指定的量，转换失败时可返回可选的默认值。</li>
+<li><a href="/home-assistant/template-functions/add/" class="rp-link">为数值添加：add</a>：将指定的数值加到一个数值上，如果转换失败可返回可选的默认值。</li>
+<li><a href="/home-assistant/template-functions/tojson/" class="rp-link">序列化为 JSON：tojson</a>：将值序列化为 JSON 格式的字符串。</li>
+<li><a href="/home-assistant/template-functions/is_defined/" class="rp-link">要求值已定义：is_defined</a>：如果值未定义则强制产生模板错误，确保变量在使用前已存在。</li>
+<li><a href="/home-assistant/template-functions/bool/" class="rp-link">转换为布尔值：bool</a>：将值转换为布尔值（true/false），并可在转换失败时提供可选的默认值。</li>
+<li><a href="/home-assistant/template-functions/float/" class="rp-link">转换为浮点数：float</a>：将值转换为浮点数，转换失败时可返回可选的默认值。</li>
+<li><a href="/home-assistant/template-functions/list/" class="rp-link">转换为列表：list</a>：将值转换为列表。</li>
+<li><a href="/home-assistant/template-functions/int/" class="rp-link">转换为整数：int</a>：将值转换为整数，转换失败时可返回可选的默认值。</li>
+<li><a href="/home-assistant/template-functions/string/" class="rp-link">转换为字符串：string</a>：将一个值转换为其字符串表示形式。</li>
+<li><a href="/home-assistant/template-functions/sequence/" class="rp-link">sequence 测试</a>：测试一个值是否为序列（sequence，列表、元组、字符串或字典）。</li>
+<li><a href="/home-assistant/template-functions/list_test/" class="rp-link">Test if list: list</a>：测试一个值是否为列表。</li>
+<li><a href="/home-assistant/template-functions/mapping/" class="rp-link">Test if mapping: mapping</a>：测试一个值是否为映射（mapping，字典）。</li>
+<li><a href="/home-assistant/template-functions/none/" class="rp-link">Test if none: none</a>：测试一个值是否为 None。</li>
+<li><a href="/home-assistant/template-functions/number_test/" class="rp-link">Test if number: number</a>：测试一个值是否为数字（整数或浮点数）。</li>
+<li><a href="/home-assistant/template-functions/timedelta_test/" class="rp-link">Test if timedelta: timedelta</a>：测试某个值是否为 timedelta。</li>
+<li><a href="/home-assistant/template-functions/tuple_test/" class="rp-link">Test if tuple: tuple</a>：测试一个值是否为元组（tuple）。</li>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/home-assistant/more-info/" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>更多信息</span></span></a><a href="/home-assistant/triggers/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>触发器</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#完整清单" class="rp-toc-item rp-link" title="完整清单" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">完整清单</span></a><a href="#区域area" class="rp-toc-item rp-link" title="区域（area）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">区域（<code>area</code>）</span></a><a href="#集合collection" class="rp-toc-item rp-link" title="集合（collection）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集合（<code>collection</code>）</span></a><a href="#比较comparison" class="rp-toc-item rp-link" title="比较（comparison）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">比较（<code>comparison</code>）</span></a><a href="#日期与时间datetime" class="rp-toc-item rp-link" title="日期与时间（datetime）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">日期与时间（<code>datetime</code>）</span></a><a href="#设备device" class="rp-toc-item rp-link" title="设备（device）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备（<code>device</code>）</span></a><a href="#编码encoding" class="rp-toc-item rp-link" title="编码（encoding）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">编码（<code>encoding</code>）</span></a><a href="#实体entity" class="rp-toc-item rp-link" title="实体（entity）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">实体（<code>entity</code>）</span></a><a href="#楼层floor" class="rp-toc-item rp-link" title="楼层（floor）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">楼层（<code>floor</code>）</span></a><a href="#函数式functional" class="rp-toc-item rp-link" title="函数式（functional）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">函数式（<code>functional</code>）</span></a><a href="#标签label" class="rp-toc-item rp-link" title="标签（label）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">标签（<code>label</code>）</span></a><a href="#数学math" class="rp-toc-item rp-link" title="数学（math）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数学（<code>math</code>）</span></a><a href="#正则表达式regex" class="rp-toc-item rp-link" title="正则表达式（regex）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">正则表达式（<code>regex</code>）</span></a><a href="#修复repairs" class="rp-toc-item rp-link" title="修复（repairs）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">修复（<code>repairs</code>）</span></a><a href="#状态state" class="rp-toc-item rp-link" title="状态（state）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">状态（<code>state</code>）</span></a><a href="#字符串strings" class="rp-toc-item rp-link" title="字符串（strings）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">字符串（<code>strings</code>）</span></a><a href="#类型转换type" class="rp-toc-item rp-link" title="类型转换（type）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">类型转换（<code>type</code>）</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reolink - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-c82b8c9e2857.d7993c9e13.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Reolink - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 Reolink 设备（NVR/摄像头）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/reolink.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/reolink.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 Reolink 设备（NVR/摄像头）集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/reolink.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="/home-assistant/images/screenshots/device-options.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/labs.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__small_notification.jpg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__big_notification.jpg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/automations.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__settings.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__automations_and_scenes.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__create_automation.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__new_automation.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__add_trigger.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__entity.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__state.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__new_trigger.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__entity_select.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__state_select.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__device_tracker_condition.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__cooldown_time_condition.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__add_action.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__camera.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__take_snapshot.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__chose_entity.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__select_fluent_camera.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__screenshot_take_snapshot.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__notifications.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__send_to_mobile_button.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__send_to_mobile.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/rich_notification__save.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__overview.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__dropdown.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__timer.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__automation_when.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__automation_when_timer.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__automation_triggered_by.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__automation_select_first.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__automation_choose.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__automation_start_timer.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__condition.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/reolink/auto_pause__result_when_running.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/network.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/reolink.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="reolink"><a href="#reolink" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Reolink</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Reolink</strong> 集成 允许您控制 <a href="https://reolink.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink</a> 的 NVR 或摄像头。Reolink 摄像头以本地存储著称，无需云订阅或账户。Reolink 摄像头可以在您的网络中完全本地运行，将隐私放在首位。当阻止 Reolink 设备访问互联网时，Home Assistant 集成以及 Reolink 应用/客户端仍将照常工作。Reolink 摄像头以实惠的价格提供出色的日间和夜间视频清晰度。摄像头中的 SD 卡提供本地录制，而可选的 Reolink NVR/Hub 可在室内提供大容量录制空间。正如本文档中的实体列表所示，Reolink 摄像头具有高度可配置性，并与 Home Assistant 紧密集成。</p>
+<p>此集成已获得 Reolink 官方授权，由 @StarkillerOG 担任主要开发者，并在 Reolink 官方资源的支持下构建。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>全新安装的 Reolink 摄像头需要连接到网络并进行初始化。在初始化过程中，需要设置摄像头的凭据。详细说明请参阅<a href="#initial-setup" class="rp-link">初始设置</a>部分。</p>
+<ul>
+<li>在 Reolink 设备上，需要一个具有管理员权限的用户账户才能使此集成正常运行。</li>
+<li>用于 Reolink 设备的密码只能包含字符 <code>a-z, A-Z, 0-9 or @$*~_-+=!?.,:;&#x27;()[]</code>。其他特殊字符会导致此集成所使用的视频流出现编码问题，因此不允许使用。如果密码中使用了不兼容的特殊字符，集成会提示您更改密码。</li>
+</ul>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Reolink hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=reolink" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=reolink" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Reolink</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Host</code></strong>：Reolink 设备的主机名或 IP 地址。例如：&#x27;192.168.1.25&#x27;。您可以在路由器中找到它，或在 Reolink 应用中的 <strong>Settings</strong> &gt; <strong>Device</strong>（顶部图标）&gt; <strong>Networkinformation</strong> &gt; <strong>IP-address</strong> 下找到。通常，Reolink 设备会被自动发现，您无需提供此项。</li>
+<li><strong><code>Username</code></strong>：用于登录 Reolink 设备本身的用户名。不是 Reolink 云账户。</li>
+<li><strong><code>Password</code></strong>：用于登录 Reolink 设备本身的密码。不是 Reolink 云账户。</li>
+</ul>
+<h2 class="rp-toc-include" id="选项"><a href="#选项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选项</h2>
+<p>要为 Reolink 定义选项，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>如果配置了多个 Reolink 实例，请选择要配置的实例。</p>
+</li>
+<li>
+<p>在卡片上，选择齿轮图标 [mdi:cog-outline]。</p>
+<ul>
+<li>如果卡片上没有齿轮图标，则该集成不支持此设备的选项。</li>
+</ul>
+<p><img src="/home-assistant/images/screenshots/device-options.png" alt="屏幕截图：显示&quot;设置 &gt; 设备与服务&quot;页面中集成卡片上的齿轮图标"/></p>
+</li>
+<li>
+<p>编辑选项，然后选择 <strong>提交</strong> 以保存更改。</p>
+</li>
+</ol>
+<ul>
+<li><strong><code>Protocol</code></strong>：在 <abbr title="real-time streaming protocol">RTSP</abbr>、<abbr title="real-time messaging protocol">RTMP</abbr> 或 <abbr title="flash video">FLV</abbr> 流媒体协议之间切换。<abbr title="real-time streaming protocol">RTSP</abbr> 支持 4K 流（h265 编码），而 <abbr title="real-time messaging protocol">RTMP</abbr> 和 <abbr title="flash video">FLV</abbr> 不支持。<abbr title="flash video">FLV</abbr> 对摄像头的要求最低。</li>
+</ul>
+<h2 class="rp-toc-include" id="本文档中实体名称旁的星号"><a href="#本文档中实体名称旁的星号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>本文档中实体名称旁的星号（*）</h2>
+<p>如果下方列出的实体名称旁有星号（*），则表示该实体默认处于禁用状态。要使用此类实体，您必须先<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">启用该实体</a>。</p>
+<h2 class="rp-toc-include" id="数据更新本文档中实体名称旁的加号"><a href="#数据更新本文档中实体名称旁的加号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新：本文档中实体名称旁的加号（+）</h2>
+<p>如果下方列出的实体名称旁有加号（+），则表示该实体支持推送更新。这些实体的状态变化几乎是即时的。
+作为冗余，所有实体的状态也会被轮询。对于连接到 NVR/Hub 的摄像头，轮询间隔为每个摄像头 10 秒，总计最少 60 秒。对于直接连接的摄像头，轮询间隔为 60 秒。对于没有加号（+）的实体，轮询是唯一的更新方式。因此，设备的状态变化可能需要一些时间才能反映到 Home Assistant 中。
+一个例外是固件更新实体，它每 24 小时轮询一次。
+另一个例外是电池供电的摄像头，大多数 实体 仍会每 60 秒进行一次 轮询。但是，会导致摄像头从睡眠中唤醒的实体只会在以下事件期间被轮询：</p>
+<ul>
+<li>摄像头自行唤醒（PIR 事件）且距上次更新超过 1 小时。</li>
+<li>摄像头超过 6 小时未唤醒。</li>
+<li>所有电池供电的摄像头同时未唤醒超过 12 小时。</li>
+</ul>
+<p>可以通过对摄像头的单个 Reolink 实体（例如移动侦测二进制传感器）调用 <code>homeassistant.update_entity</code> 动作来执行所有实体的完整更新，这将唤醒连接到同一 hub/NVR 的所有电池供电摄像头。</p>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<h3 class="rp-toc-include" id="摄像头流"><a href="#摄像头流" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头流</h3>
+<p>此集成会创建若干摄像头实体，每种流类型对应一个具有不同分辨率的实体：</p>
+<ul>
+<li>Fluent（低分辨率）</li>
+<li>Balanced*（中等分辨率）</li>
+<li>Clear*（高分辨率，资源消耗大）</li>
+<li>Snapshots Fluent*（低分辨率）</li>
+<li>Snapshots Clear*（高分辨率）</li>
+</ul>
+<p>Fluent 流摄像头实体默认启用；其他流默认禁用。
+Snapshots 流提供一系列图像快照，以极低的帧率为代价实现极低的延迟；当 RTMP/RTSP/FLV 视频流延迟过大时可以使用它。
+双镜头摄像头为第二个镜头提供额外的流。</p>
+<h4 class="rp-toc-include" id="双向音频"><a href="#双向音频" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>双向音频</h4>
+<p>如果摄像头型号支持双向音频（<a href="#tested-models" class="rp-link">请参阅 Reolink.com 上该摄像头型号的规格</a>），您可以在 Home Assistant 中摄像头实体的实时视图中通过摄像头讲话。</p>
+<p>双向音频有以下要求：</p>
+<ul>
+<li>在 <a href="https://my.home-assistant.io/redirect/labs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/labs.svg" alt="Open Settings &gt; System &gt; Labs in your Home Assistant instance."/></a> 中启用了 <strong>Two-way audio</strong> 预览功能。更多信息请参阅 <a href="/home-assistant/integrations/labs/" class="rp-link">Home Assistant Labs</a>。</li>
+<li>集成的 <strong>Protocol</strong> 选项设置为 <abbr title="real-time streaming protocol">RTSP</abbr>。</li>
+<li>Home Assistant 需通过 HTTPS 打开，因为浏览器只允许通过安全连接访问麦克风。</li>
+</ul>
+<h3 class="rp-toc-include" id="二进制传感器"><a href="#二进制传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制传感器</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">请参阅 Reolink.com 上该摄像头型号的规格</a>），会添加以下二进制传感器：</p>
+<ul>
+<li>移动侦测++</li>
+<li>访客++（门铃按键）</li>
+<li>AI 人体侦测++</li>
+<li>AI 车辆侦测++</li>
+<li>AI 自行车侦测+</li>
+<li>AI 宠物侦测++</li>
+<li>AI 动物侦测++</li>
+<li>AI 人脸侦测++</li>
+<li>AI 包裹侦测++</li>
+<li>AI 婴儿啼哭侦测+（声音侦测）</li>
+<li>AI 越线人体+（最多 3 条线）</li>
+<li>AI 越线车辆+（最多 3 条线）</li>
+<li>AI 越线动物+（最多 3 条线）</li>
+<li>AI 区域入侵人体+（最多 3 个区域）</li>
+<li>AI 区域入侵车辆+（最多 3 个区域）</li>
+<li>AI 区域入侵动物+（最多 3 个区域）</li>
+<li>AI 区域逗留人体+（最多 3 个区域）</li>
+<li>AI 区域逗留车辆+（最多 3 个区域）</li>
+<li>AI 区域逗留动物+（最多 3 个区域）</li>
+<li>AI 物品遗留+（最多 3 个区域）</li>
+<li>AI 物品拿走+（最多 3 个区域）</li>
+<li>防破坏+</li>
+<li>IO 输入+</li>
+<li>睡眠状态+</li>
+</ul>
+<p>++ 这些传感器按以下方式（按顺序）接收事件：TCP 推送、Webhook 推送（直接连接的电池供电摄像头）、ONVIF 推送、ONVIF 长轮询或快速轮询（每 5 秒一次）。
+接收事件的延迟以 TCP 推送为最佳，以快速轮询为最差；系统将使用检测到可用的最快方式，而不会使用较慢的方式。
+作为冗余，这些传感器会与其他所有实体的更新一起每 60 秒轮询一次。
+为确保获得最佳延迟，或者如果未收到移动/AI 事件，请参阅<a href="#motionai-events-not-working-or-delayed" class="rp-link">移动/AI 事件不工作或延迟</a>部分。</p>
+<p>对于 <strong>crossline</strong>、<strong>intrusion</strong>、<strong>linger</strong>、<strong>item forgotten</strong> 和 <strong>item taken</strong> 实体，您需要先在 Reolink 应用中配置线/区域（<strong>Settings</strong> &gt; <strong>Detection alarm</strong> &gt; <strong>Smart event detection</strong>）。在 Reolink 应用中，您最多可以添加 3 个区域/线，并且对于每个区域/线，您可以启用/禁用人体/车辆/动物侦测。在 Reolink 应用中做出更改后的 60 秒内，相应的实体会自动出现在 Home Assistant 中。</p>
+<p><strong>Tamper</strong> 实体仅在启用 <strong>Tamper alarm</strong> 时才会激活。</p>
+<h3 class="rp-toc-include" id="数字number实体"><a href="#数字number实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数字（number）实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">请参阅 Reolink.com 上该摄像头型号的规格</a>），会添加以下数字实体：</p>
+<ul>
+<li>光学变焦控制+</li>
+<li>对焦控制+</li>
+<li>泛光灯开启亮度*+</li>
+<li>泛光灯事件亮度*+</li>
+<li>红外灯亮度</li>
+<li>泛光灯事件开启时长*</li>
+<li>泛光灯事件闪烁时长*</li>
+<li>音量（摄像头）</li>
+<li>对讲音量（摄像头）</li>
+<li>门铃音量（摄像头）</li>
+<li>报警音量（Home Hub）</li>
+<li>消息音量（Home Hub）</li>
+<li>Chime 音量</li>
+<li>Chime 静音时长</li>
+<li>音频降噪*</li>
+<li>守位返回时间</li>
+<li>移动侦测灵敏度</li>
+<li>PIR 灵敏度</li>
+<li>PIR 间隔*</li>
+<li>AI 人脸灵敏度</li>
+<li>AI 人体灵敏度</li>
+<li>AI 车辆灵敏度</li>
+<li>AI 自行车灵敏度</li>
+<li>AI 包裹灵敏度</li>
+<li>AI 宠物灵敏度</li>
+<li>AI 动物灵敏度</li>
+<li>AI 越线灵敏度+（最多 3 条线）</li>
+<li>AI 区域入侵灵敏度+（最多 3 个区域）</li>
+<li>AI 区域逗留灵敏度+（最多 3 个区域）</li>
+<li>AI 物品遗留灵敏度+（最多 3 个区域）</li>
+<li>AI 物品拿走灵敏度+（最多 3 个区域）</li>
+<li>AI 人脸延迟*</li>
+<li>AI 人体延迟*</li>
+<li>AI 车辆延迟*</li>
+<li>AI 自行车延迟*</li>
+<li>AI 包裹延迟*</li>
+<li>AI 宠物延迟*</li>
+<li>AI 动物延迟*</li>
+<li>AI 区域入侵延迟+（最多 3 个区域）</li>
+<li>AI 区域逗留延迟+（最多 3 个区域）</li>
+<li>AI 物品遗留延迟+（最多 3 个区域）</li>
+<li>AI 物品拿走延迟+（最多 3 个区域）</li>
+<li>婴儿啼哭灵敏度</li>
+<li>自动快速回复时长</li>
+<li>自动追踪左边界</li>
+<li>自动追踪右边界</li>
+<li>自动追踪消失时间</li>
+<li>自动追踪停止时间</li>
+<li>日夜切换阈值*</li>
+<li>图像亮度*+（默认 128）</li>
+<li>图像对比度*+（默认 128）</li>
+<li>图像饱和度*+（默认 128）</li>
+<li>图像锐度*+（默认 128）</li>
+<li>图像色调*+（默认 128）</li>
+<li>预录制时长*</li>
+<li>预录制停止电池电量*</li>
+</ul>
+<p><strong>Floodlight turn on brightness</strong> 控制泛光灯在由摄像头内部开启时（参见 <strong>Floodlight mode</strong> 选择实体）或使用 <strong>Floodlight</strong> 灯实体开启时的亮度。
+<strong>Floodlight event brightness</strong> 控制泛光灯在因摄像头侦测到事件（例如人或车辆）而开启时的亮度，参见 <strong>Floodlight event mode</strong> 实体。</p>
+<p>如果 <strong>Floodlight event mode</strong> 不处于 <code>on</code> 状态，<strong>Floodlight event on time</strong> 将处于 <code>unknown</code> 状态。
+如果 <strong>Floodlight event mode</strong> 不处于 <code>flash</code> 状态，<strong>Floodlight event flash time</strong> 将处于 <code>unknown</code> 状态。</p>
+<p>当摄像头未移动且在 <strong>Guard return time</strong> 秒内未侦测到人/宠物/动物/车辆，并且 <strong>Guard return</strong> 开关为开启状态时，摄像头将移回守位。</p>
+<p>当 Reolink 门铃被按下时，将在 <strong>Auto quick reply time</strong> 秒后播放 <strong>Auto quick reply message</strong> 选择实体中的快速回复消息，除非 <strong>Auto quick reply message</strong> 设置为关闭。</p>
+<p>如果 <strong>Auto tracking</strong> 开关实体已启用，并且物体从视野中消失或在 <strong>Auto track disappear time</strong>/<strong>Auto track stop time</strong> 内停止移动，摄像头将返回其原始位置。</p>
+<p><strong>Day night switch threshold</strong> 决定摄像头在何种光照水平下从 <strong>Color</strong> 切换到 <strong>Black &amp; white</strong>。此值仅在 <strong>Day night mode</strong> 选择实体为 <strong>Auto</strong> 时生效。</p>
+<h3 class="rp-toc-include" id="按钮button实体"><a href="#按钮button实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮（button）实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">请参阅 Reolink.com 上该摄像头型号的规格</a>），会添加以下按钮实体：</p>
+<ul>
+<li><abbr title="pan, tilt, and zoom">PTZ</abbr> 停止</li>
+<li>PTZ 左转</li>
+<li>PTZ 右转</li>
+<li>PTZ 上转</li>
+<li>PTZ 下转</li>
+<li>PTZ 左上*</li>
+<li>PTZ 左下*</li>
+<li>PTZ 右上*</li>
+<li>PTZ 右下*</li>
+<li>PTZ 校准</li>
+<li>PTZ 变焦放大*</li>
+<li>PTZ 变焦缩小*</li>
+<li>PTZ 连续旋转*</li>
+<li>守位前往</li>
+<li>守位设置当前位置</li>
+<li>预警笛</li>
+<li>重启*</li>
+<li>同步时间*</li>
+</ul>
+<p><strong>PTZ left</strong>、<strong>right</strong>、<strong>up</strong>、<strong>down</strong>、<strong>left up</strong>、<strong>left down</strong>、<strong>right up</strong>、<strong>right down</strong>、<strong>zoom in</strong> 和 <strong>zoom out</strong> 将使摄像头在相应方向上持续移动，直到调用 <strong>PTZ stop</strong> 或达到硬件限位。
+<strong>PTZ continuous rotation</strong> 将使摄像头持续旋转，直到调用 <strong>PTZ stop</strong> 或再次调用 <strong>PTZ continuous rotation</strong>。</p>
+<p><strong>Guard set current position</strong> 会将当前位置设置为新的守位。</p>
+<p>一些 Reolink <abbr title="pan, tilt, and zoom">PTZ</abbr> 摄像头可以以不同速度移动。对于这些摄像头，<a href="/home-assistant/actions/reolink.ptz_move/" class="rp-link">PTZ move</a> 动作可与 <strong>PTZ left</strong>、<strong>right</strong>、<strong>up</strong>、<strong>down</strong>、<strong>zoom in</strong> 或 <strong>zoom out</strong> 按钮实体配合使用，以指定速度。如果在为动作选择目标时未显示这些按钮实体，则该摄像头不支持自定义 <abbr title="pan, tilt, and zoom">PTZ</abbr> 速度。</p>
+<h3 class="rp-toc-include" id="选择select实体"><a href="#选择select实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择（select）实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">请参阅 Reolink.com 上该摄像头型号的规格</a>），会添加以下选择实体：</p>
+<ul>
+<li>泛光灯模式（Off、Auto、Auto PIR、On at night、Schedule、Adaptive、Auto adaptive）</li>
+<li>泛光灯事件模式（Off、On、Flash）</li>
+<li>日夜模式+（Auto、Color、Black&amp;White）</li>
+<li><abbr title="pan, tilt, and zoom">PTZ</abbr> 预置位</li>
+<li>播放快速回复消息</li>
+<li>自动快速回复消息</li>
+<li>自动追踪方式（Digital、Digital first、Pan/Tilt first）</li>
+<li>门铃 LED（Stay off、Auto、Auto &amp; always on at night）</li>
+<li>HDR*（Off、On、Auto）</li>
+<li>Binning 模式*（Off、On、Auto）</li>
+<li>图像曝光模式*（Auto、Low noise、Anti-smearing、Manual）</li>
+<li>抗频闪*（Off、Other、50 Hz、60 Hz）</li>
+<li>Clear 帧率*</li>
+<li>Fluent 帧率*</li>
+<li>Clear 码率*</li>
+<li>Fluent 码率*</li>
+<li>Chime 移动侦测铃声</li>
+<li>Chime 人体铃声</li>
+<li>Chime 宠物铃声</li>
+<li>Chime 车辆铃声</li>
+<li>Chime 访客铃声</li>
+<li>Hub 报警铃声</li>
+<li>Hub 访客铃声</li>
+<li>Hub 场景模式（Off、Disarmed、Home、Away）</li>
+<li>电池供电工作模式（Power saving、Detection priority、Optimal surveillance、AI extended recording、Custom、Always on pre-recording、Always on continuous recording）</li>
+<li>外接供电工作模式（Alarm recording、Continuous recording、Custom）</li>
+<li>录制打包时长</li>
+<li>预录制帧率*</li>
+<li>录制后时长</li>
+<li>Clear 编码*（h264、h265）</li>
+<li>Fluent 编码*（h264、h265）</li>
+</ul>
+<p><strong>PTZ preset</strong> 预置位可以在 Reolink 应用/Windows/Web 客户端中设置，预置位的名称会在集成启动时加载到 Home Assistant 中。添加新的预置位后，请重启 Reolink 集成。</p>
+<p><strong>Play quick reply messages</strong>/<strong>Auto quick reply messages</strong> 可以在 Reolink 手机应用中录制，并同时提供一个名称。新增或更新的快速回复消息会在集成启动时加载到 Home Assistant 中。添加新的快速回复消息后，请重启 Reolink 集成。</p>
+<p><strong>Hub scene modes</strong> 可以在 Reolink 应用/客户端中设置。场景名称会在集成启动时加载到 Home Assistant 中。添加新的自定义场景后，请重启 Reolink 集成。</p>
+<p>要在 Reolink Chime 上播放铃声，请使用 <a href="/home-assistant/actions/reolink.play_chime/" class="rp-link">Play chime</a> 动作。</p>
+<h3 class="rp-toc-include" id="警笛siren实体"><a href="#警笛siren实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>警笛（siren）实体</h3>
+<p>如果摄像头或主机（hub）支持警笛，将会创建一个警笛实体。
+使用警笛开启动作时，警笛会持续鸣响，直到调用警笛关闭动作。</p>
+<p>在某些摄像头型号上，从关闭命令发出到声音停止之间可能有最多 5 秒的延迟。警笛开启动作支持设置音量和持续时间（在这种情况下无需调用关闭动作）。</p>
+<h3 class="rp-toc-include" id="开关实体"><a href="#开关实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">参见 Reolink.com 上摄像头型号的规格说明</a>），将添加以下开关实体：</p>
+<ul>
+<li>夜间模式红外灯</li>
+<li>录制音频</li>
+<li>事件时警笛</li>
+<li>事件前警笛</li>
+<li>防拆报警*</li>
+<li>自动跟踪</li>
+<li>自动对焦</li>
+<li>布防返回</li>
+<li>PTZ 巡航（开始/停止）</li>
+<li>门铃按键音</li>
+<li>录制</li>
+<li>手动录制+</li>
+<li>预录制</li>
+<li>监控规则</li>
+<li>隐私模式+</li>
+<li>隐私遮蔽</li>
+<li>推送通知</li>
+<li>事件时主机铃声</li>
+<li>事件时邮件</li>
+<li>FTP 上传</li>
+<li>启用 PIR*</li>
+<li>PIR 减少误报*</li>
+<li>门铃 LED</li>
+<li>启用有线门铃*</li>
+</ul>
+<p>当<strong>隐私模式</strong>开启时，几乎所有其他实体都将不可用，因为摄像头会关闭 API 和视频流。当<strong>隐私模式</strong>关闭时，所有实体将重新变为可用。在创建自动化时请考虑这一点；在使用其他实体更改摄像头设置之前，请确保<strong>隐私模式</strong>处于关闭状态。</p>
+<p>只有当在 Reolink 应用/客户端中的<strong>设置</strong>（齿轮图标）&gt; <strong>显示</strong> &gt; <strong>隐私遮蔽</strong>下配置了隐私遮蔽时，才会添加<strong>隐私遮蔽</strong>开关。添加隐私遮蔽后，需要重新加载 Home Assistant 中的 Reolink 集成，<strong>隐私遮蔽</strong>开关才会显示。</p>
+<p>当<strong>夜间模式红外灯</strong>实体设置为关闭时，红外 LED 始终关闭。当<strong>夜间模式红外灯</strong>实体设置为开启时，摄像头处于夜视模式时红外 LED 将点亮。更多信息请参阅<strong>日夜模式</strong>选择实体。</p>
+<p>对于 NVR，在 NVR 设备下将提供<strong>录制</strong>、<strong>推送</strong>、<strong>事件时主机铃声</strong>、<strong>邮件</strong>和 <strong>FTP</strong> 的全局开关，同时在摄像头设备下 NVR 的每个通道也有各自的开关。只有当全局开关和该通道开关都启用时，相应功能才会在给定通道上生效（与 Reolink 应用/客户端中的情况相同）。</p>
+<p>只有在满足以下条件时，才会向手机提供<strong>推送</strong>通知：</p>
+<ul>
+<li>Home Assistant 中的<strong>推送通知</strong>开关为开启。</li>
+<li>对于 NVR，全局开关和通道开关均为开启。</li>
+<li>该手机 Reolink 应用中的推送通知为开启。</li>
+</ul>
+<p>Reolink 应用中的推送通知独立于 Home Assistant 的设置，也独立于连接到同一摄像头的其他手机上的设置。Reolink 这样做是为了让您可以独立地按手机关闭推送通知。</p>
+<p><strong>PTZ 巡航</strong>位置首先需要使用 Reolink <a href="https://support.reolink.com/hc/en-us/articles/360008746833/" target="_blank" rel="noopener noreferrer" class="rp-link">应用</a>/<a href="https://support.reolink.com/hc/en-us/articles/900003738126/" target="_blank" rel="noopener noreferrer" class="rp-link">Windows 客户端</a>/网页客户端进行配置。如果没有配置位置，将不会添加 PTZ 巡航实体。首次添加巡航位置时，需要重启 Reolink 集成。</p>
+<p><strong>手动录制</strong>开关将在 10 分钟后自动关闭。因此，一旦手动录制开关被关闭或已过 10 分钟，录制就会结束。</p>
+<p>轮询<strong>启用有线门铃</strong>开关的状态可能会使有线门铃发出轻微的咔嗒声，具体取决于门铃型号。因此该开关的状态只轮询一次（集成启动后约 1 分钟）。只有当您选择启用此开关时，启动时才可能出现咔嗒声。</p>
+<p><strong>事件前警笛</strong>开关仅在<strong>事件时警笛</strong>开关开启时才生效。</p>
+<h3 class="rp-toc-include" id="灯实体"><a href="#灯实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">参见 Reolink.com 上摄像头型号的规格说明</a>），将添加以下灯实体：</p>
+<ul>
+<li>泛光灯+</li>
+<li>状态 LED</li>
+</ul>
+<p>当<strong>泛光灯</strong>实体为开启时始终开启；为关闭时，则根据摄像头内部的泛光灯模式（关闭、自动、计划）进行控制，请参阅<strong>泛光灯模式</strong>选择实体。</p>
+<h3 class="rp-toc-include" id="传感器实体"><a href="#传感器实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">参见 Reolink.com 上摄像头型号的规格说明</a>），将添加以下传感器实体：</p>
+<ul>
+<li>人员类型+（男人、女人）</li>
+<li>动物类型+（狗、猫）</li>
+<li>车辆类型+（轿车、SUV、皮卡、摩托车）</li>
+<li>PTZ 水平位置+</li>
+<li>PTZ 垂直位置+</li>
+<li>日夜状态+（彩色、黑白、泛光灯彩色）</li>
+<li>Wi-Fi 信号*</li>
+<li>CPU 使用率*</li>
+<li>硬盘/SD 存储空间*</li>
+<li>电池电量百分比+</li>
+<li>电池温度*+</li>
+<li>电池状态*+（放电中、充电中、充电完成）</li>
+</ul>
+<h3 class="rp-toc-include" id="时间实体"><a href="#时间实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>时间实体</h3>
+<p>根据摄像头支持的功能（<a href="#tested-models" class="rp-link">参见 Reolink.com 上摄像头型号的规格说明</a>），将添加以下时间实体：</p>
+<ul>
+<li>泛光灯计划开始*+</li>
+<li>泛光灯计划结束*+</li>
+</ul>
+<p><strong>泛光灯计划开始</strong>和<strong>泛光灯计划结束</strong>用于设置在<strong>泛光灯模式</strong>选择实体设置为<strong>计划</strong>时泛光灯点亮的时间窗口。由于摄像头仅在此模式下存储计划，因此设置任一时间也会将泛光灯切换为<strong>计划</strong>模式。如果配置的时间窗口覆盖当前时间，泛光灯将立即点亮。时间以 24 小时制 <code>HH:MM</code> 格式输入，并使用摄像头自身的时钟和时区进行计算（Home Assistant 不会进行转换）。支持跨午夜的时间窗口，例如开始时间为 <code>22:00</code>、结束时间为 <code>06:00</code>。</p>
+<h3 class="rp-toc-include" id="更新实体"><a href="#更新实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更新实体</h3>
+<p>提供一个更新实体，每 24 小时检查一次固件更新。
+更新检查同时通过摄像头 API 和直接从 <a href="https://reolink.com/download-center/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 下载中心</a>进行。
+因此，即使 Reolink 应用/Windows 客户端/网页客户端不一定能发现该更新，Home Assistant 中的更新实体也可以从 <a href="https://reolink.com/download-center/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 下载中心</a>查找并安装固件更新。</p>
+<h3 class="rp-toc-include" id="用于回放录像的媒体浏览器"><a href="#用于回放录像的媒体浏览器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>用于回放录像的媒体浏览器</h3>
+<p>如果摄像头支持录制到 SD 卡或 NVR/主机（<a href="#tested-models" class="rp-link">参见 Reolink.com 上摄像头型号的规格说明</a>），Reolink 集成将提供一个媒体浏览器，通过它可以访问摄像头的录像。
+在侧边栏中，选择“媒体”&gt;“Reolink”，然后选择您想查看录像的<strong>摄像头</strong>。可选地，选择您想要高还是低<strong>分辨率</strong>的视频流，并选择录像<strong>日期</strong>。这里将显示当天所有可用的视频文件。
+在 Home Assistant 中可以查看最多 1 个月前的录像。</p>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="兼容-home-assistant-认证设备"><a href="#兼容-home-assistant-认证设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>兼容 Home Assistant 认证设备</h2>
+<p>Elite Floodlight WiFi 需要市电供电。通过 USB 供电时无法集成。</p>
+<h2 class="rp-toc-include" id="已测试的型号"><a href="#已测试的型号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已测试的型号</h2>
+<h3 class="rp-toc-include" id="已测试的直连型号"><a href="#已测试的直连型号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已测试的直连型号</h3>
+<p>以下型号已经过测试，确认可以通过直连方式与 Home Assistant 配合使用：</p>
+<ul>
+<li>C1 Pro*</li>
+<li>C2 Pro*</li>
+<li><a href="https://reolink.com/product/cx410/" target="_blank" rel="noopener noreferrer" class="rp-link">CX410</a></li>
+<li><a href="https://reolink.com/product/cx810/" target="_blank" rel="noopener noreferrer" class="rp-link">CX810</a></li>
+<li><a href="https://reolink.com/product/e1-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">E1 Pro</a></li>
+<li><a href="https://reolink.com/product/e1-zoom/" target="_blank" rel="noopener noreferrer" class="rp-link">E1 Zoom</a></li>
+<li><a href="https://reolink.com/product/e1-outdoor/" target="_blank" rel="noopener noreferrer" class="rp-link">E1 Outdoor</a></li>
+<li><a href="https://reolink.com/product/e1-outdoor-poe/" target="_blank" rel="noopener noreferrer" class="rp-link">E1 Outdoor PoE</a></li>
+<li><a href="https://reolink.com/product/e1-outdoor-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">E1 Outdoor Pro</a></li>
+<li><a href="https://reolink.com/product/e331/" target="_blank" rel="noopener noreferrer" class="rp-link">E331</a></li>
+<li><a href="https://reolink.com/product/fe-p/" target="_blank" rel="noopener noreferrer" class="rp-link">FE-P</a>（视频流仅支持“鱼眼”或“五合一”视图，不支持“双全景”、“四分”、“圆柱”、“去鱼眼”或“半球”视图）</li>
+<li><a href="https://reolink.com/product/fe-w/" target="_blank" rel="noopener noreferrer" class="rp-link">FE-W</a>（视频流仅支持“鱼眼”或“五合一”视图，不支持“双全景”、“四分”、“圆柱”、“去鱼眼”或“半球”视图）</li>
+<li><a href="https://reolink.com/product/lumus-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">Lumus Pro</a></li>
+<li>RLC-410*</li>
+<li><a href="https://reolink.com/product/rlc-410w/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-410W</a></li>
+<li>RLC-411*</li>
+<li>RLC-420*</li>
+<li>RLC-423*</li>
+<li><a href="https://reolink.com/product/rlc-510a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-510A</a></li>
+<li>RLC-511*</li>
+<li>RLC-511W*</li>
+<li><a href="https://reolink.com/product/rlc-511wa/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-511WA</a>*</li>
+<li>RLC-520*</li>
+<li><a href="https://reolink.com/product/rlc-520a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-520A</a></li>
+<li>RLC-522*</li>
+<li><a href="https://reolink.com/product/rlc-810a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-810A</a></li>
+<li><a href="https://reolink.com/product/rlc-810wa/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-810WA</a></li>
+<li><a href="https://reolink.com/product/rlc-811a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-811A</a></li>
+<li><a href="https://reolink.com/product/rlc-81ma/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-81MA</a></li>
+<li><a href="https://reolink.com/product/rlc-81pa/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-81PA</a></li>
+<li><a href="https://reolink.com/product/rlc-820a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-820A</a></li>
+<li><a href="https://reolink.com/product/rlc-822a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-822A</a></li>
+<li><a href="https://reolink.com/product/rlc-823a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-823A</a></li>
+<li><a href="https://reolink.com/product/rlc-830a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-830A</a></li>
+<li><a href="https://reolink.com/product/rlc-833a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-833A</a></li>
+<li><a href="https://reolink.com/product/rlc-840a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-840A</a></li>
+<li><a href="https://reolink.com/product/rlc-843a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-843A</a></li>
+<li><a href="https://reolink.com/product/rlc-1212a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-1212A</a></li>
+<li><a href="https://reolink.com/product/rlc-1240a/" target="_blank" rel="noopener noreferrer" class="rp-link">RLC-1240A</a></li>
+<li><a href="https://reolink.com/product/rln8-410/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN8-410 NVR</a></li>
+<li><a href="https://reolink.com/product/rln16-410/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN16-410 NVR</a></li>
+<li><a href="https://reolink.com/product/rln36/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN36 NVR</a></li>
+<li><a href="https://reolink.com/product/rln12w/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN12W NVR</a></li>
+<li><a href="https://reolink.com/product/nvs8/" target="_blank" rel="noopener noreferrer" class="rp-link">NVS8 NVR</a>（RLN8 的零售版）</li>
+<li><a href="https://reolink.com/product/nvs16/" target="_blank" rel="noopener noreferrer" class="rp-link">NVS16 NVR</a>（RLN16 的零售版）</li>
+<li><a href="https://reolink.com/product/rp-pcb8mz/" target="_blank" rel="noopener noreferrer" class="rp-link">RP-PCB8MZ</a></li>
+<li><a href="https://reolink.com/product/reolink-chime/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Chime</a>（连接到门铃或 Home Hub 时）</li>
+<li><a href="https://reolink.com/product/reolink-duo-wifi-v1/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Duo WiFi</a></li>
+<li><a href="https://reolink.com/product/reolink-duo-wifi/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Duo 2 WiFi</a></li>
+<li><a href="https://reolink.com/product/reolink-duo-3v-poe/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Duo 3V PoE</a></li>
+<li>Reolink Duo Floodlight（<a href="https://reolink.com/product/reolink-duo-floodlight-poe/" target="_blank" rel="noopener noreferrer" class="rp-link">PoE</a> 和 <a href="https://reolink.com/product/reolink-duo-floodlight-wifi/" target="_blank" rel="noopener noreferrer" class="rp-link">Wi-Fi</a>）</li>
+<li><a href="https://reolink.com/product/elite-wifi/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Elite WiFi</a></li>
+<li><a href="https://reolink.com/product/reolink-floodlight/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Floodlight PoE 和 Wi-Fi*</a></li>
+<li><a href="https://reolink.com/product/reolink-home-hub/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Home Hub</a></li>
+<li><a href="https://reolink.com/product/home-hub-mini/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Home Hub Mini</a></li>
+<li><a href="https://reolink.com/product/reolink-home-hub-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Home Hub Pro</a></li>
+<li><a href="https://reolink.com/product/reolink-lumus/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Lumus</a></li>
+<li>Reolink Video Doorbell（<a href="https://reolink.com/product/reolink-video-doorbell/" target="_blank" rel="noopener noreferrer" class="rp-link">PoE 黑色</a>、<a href="https://reolink.com/product/reolink-video-doorbell/" target="_blank" rel="noopener noreferrer" class="rp-link">PoE 白色</a>）</li>
+</ul>
+<p>以下电池供电型号已经过测试，确认可以通过直连方式与 Home Assistant 配合使用：</p>
+<ul>
+<li><a href="https://reolink.com/product/reolink-video-doorbell-2nd-gen/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Battery Video Doorbell (2nd Gen)</a></li>
+</ul>
+<p>*这些型号已停产，不再销售，但它们将继续与 Home Assistant 配合使用。</p>
+<h3 class="rp-toc-include" id="已测试的电池供电型号"><a href="#已测试的电池供电型号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已测试的电池供电型号</h3>
+<p>电池供电的 Reolink 摄像头可以借助 Reolink Home Hub 或 NVR 与 Home Assistant 配合使用。Home Hub/NVR 将充当电池供电摄像头与 Home Assistant 之间的桥梁，以节省电池寿命。电池供电摄像头的所有功能都将可用，与常规供电摄像头一样。</p>
+<p>某些电池供电型号也可以在没有 Home Hub 或 NVR 的情况下直接连接到 Home Assistant。这些型号列在<a href="#tested-directly-connected-models" class="rp-link">已测试的直连型号</a>下。直连的电池摄像头使用 webhook 将其移动/AI 事件推送到 Home Assistant，相关要求请参阅<a href="#motionai-events-not-working-or-delayed" class="rp-link">移动/AI 事件不工作或延迟</a>。</p>
+<p>在 Home Assistant 中查看摄像头视频流会使电池摄像头在查看期间保持唤醒，从而消耗电池寿命。因此，请确保不要在经常被查看的仪表盘（如壁挂面板仪表盘）上使用摄像头视频流。您可以通过确认“睡眠状态”实体在电池摄像头未被主动使用时会变为“睡眠中”来检查其是否正常工作。</p>
+<p>以下主机/NVR 已经过测试，确认可以在 Home Assistant 中与电池供电型号配合使用：</p>
+<ul>
+<li><a href="https://reolink.com/product/reolink-home-hub/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Home Hub</a></li>
+<li><a href="https://reolink.com/product/home-hub-mini/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Home Hub Mini</a></li>
+<li><a href="https://reolink.com/product/reolink-home-hub-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Home Hub Pro</a></li>
+<li><a href="https://reolink.com/product/rln8-410/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN8-410 NVR</a>（仅限硬件版本 N7MB01、N3MB01、N2MB02 或 H3MB18。硬件版本 H3MB02 和 H3MB16 自 2022 年以来未获得固件更新）</li>
+<li><a href="https://reolink.com/product/rln16-410/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN16-410 NVR</a>（仅限硬件版本 N6MB01 或 H3MB18。硬件版本 H3MB02 自 2022 年以来未获得固件更新）</li>
+<li><a href="https://reolink.com/product/rln36/" target="_blank" rel="noopener noreferrer" class="rp-link">RLN36 NVR</a></li>
+<li><a href="https://reolink.com/product/nvs8/" target="_blank" rel="noopener noreferrer" class="rp-link">NVS8 NVR</a>（RLN8 的零售版）</li>
+<li><a href="https://reolink.com/product/nvs16/" target="_blank" rel="noopener noreferrer" class="rp-link">NVS16 NVR</a>（RLN16 的零售版）</li>
+</ul>
+<p>以下电池供电型号已经过测试，确认可以通过 Reolink Home Hub/NVR 配合使用：</p>
+<ul>
+<li><a href="https://reolink.com/product/argus-3-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">Argus 3 Pro</a></li>
+<li><a href="https://reolink.com/product/argus-4-pro/" target="_blank" rel="noopener noreferrer" class="rp-link">Argus 4 Pro</a></li>
+<li><a href="https://reolink.com/product/argus-eco/" target="_blank" rel="noopener noreferrer" class="rp-link">Argus Eco</a></li>
+<li><a href="https://reolink.com/product/argus-eco-ultra/" target="_blank" rel="noopener noreferrer" class="rp-link">Argus Eco Ultra</a></li>
+<li><a href="https://reolink.com/product/argus-pt/" target="_blank" rel="noopener noreferrer" class="rp-link">Argus PT</a></li>
+<li><a href="https://reolink.com/product/reolink-altas/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Altas</a></li>
+<li><a href="https://reolink.com/product/altas-pt-ultra/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Altas PT Ultra</a></li>
+<li><a href="https://reolink.com/product/reolink-doorbell-battery/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink Video Doorbell (Battery)</a></li>
+</ul>
+<p>Reolink 提供了<a href="https://support.reolink.com/hc/en-us/articles/32379509281561-Reolink-Home-Hub-Compatibility/" target="_blank" rel="noopener noreferrer" class="rp-link">这份更大的电池摄像头型号列表</a>，这些型号与 Home Hub 兼容，应可与 Home Assistant 配合使用。</p>
+<h3 class="rp-toc-include" id="仅支持通过-nvrhome-hub-使用的型号"><a href="#仅支持通过-nvrhome-hub-使用的型号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>仅支持通过 NVR/Home Hub 使用的型号</h3>
+<p>以下型号不支持直连。
+但是，这些摄像头可以通过 NVR 或 Home Hub 与此集成配合使用，其中 NVR/Home Hub 连接到 Home Assistant。</p>
+<ul>
+<li>B400*</li>
+<li>B500*</li>
+<li>B500W*</li>
+<li>B800*</li>
+<li>B800W*</li>
+<li>B1200*</li>
+<li>D400*</li>
+<li>D500*</li>
+<li>D800*</li>
+<li>D1200*</li>
+<li>E1</li>
+</ul>
+<p>*这些型号仅作为包含 NVR 的套装销售。</p>
+<h3 class="rp-toc-include" id="不兼容的型号"><a href="#不兼容的型号" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>不兼容的型号</h3>
+<p>Reolink LTE 摄像头不适用于此集成。</p>
+<ul>
+<li>Reolink Go Plus</li>
+<li>Reolink Go PT Plus</li>
+<li>Reolink Go PT Ultra</li>
+<li>Reolink Go Ranger PT</li>
+<li>Reolink Go Ultra</li>
+<li>Reolink TrackMix LTE</li>
+<li>Reolink TrackMix LTE Plus</li>
+</ul>
+<h2 class="rp-toc-include" id="初始设置"><a href="#初始设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>初始设置</h2>
+<h3 class="rp-toc-include" id="1-初始化并配置摄像头凭据"><a href="#1-初始化并配置摄像头凭据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>1. 初始化并配置摄像头凭据。</h3>
+<p>全新的 Reolink 摄像头首先需要连接到网络并进行初始化。初始化期间，需要设置摄像头的凭据。
+有几种方法可以实现这一点：</p>
+<h4 class="rp-toc-include" id="通过应用客户端连接-reolink"><a href="#通过应用客户端连接-reolink" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过应用/客户端连接 Reolink</h4>
+<p>推荐的方法是使用 <a href="https://reolink.com/software-and-manual/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 移动应用、Windows 或 Mac 客户端</a>，并按照屏幕上的说明操作。</p>
+<h4 class="rp-toc-include" id="通过-web-浏览器连接-reolink"><a href="#通过-web-浏览器连接-reolink" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 Web 浏览器连接 Reolink</h4>
+<p>当您的摄像头有 LAN 端口时（大多数 Wi-Fi 摄像头也有 LAN 端口）：</p>
+<ol>
+<li>首先使用 LAN 线缆将摄像头连接到您的网络。</li>
+<li>找到摄像头的 IP 地址（例如在路由器中查看），然后在 Web 浏览器中访问该 IP 地址。</li>
+<li>按照屏幕上的说明先设置凭据（在 Home Assistant 中使用相同的凭据）。</li>
+<li>如果它是 Wi-Fi 摄像头：
+<ul>
+<li>转到 <strong>设置</strong>（齿轮图标）&gt; <strong>网络</strong>，填写您的 Wi-Fi SSID 和密码。
+<ul>
+<li>如果您同时有 2.4 GHz 和 5 GHz 网络，请查看摄像头的用户指南，了解支持哪种工作频率。</li>
+</ul>
+</li>
+<li>之后您可以断开 LAN 线缆，摄像头将自动切换到 Wi-Fi 连接。</li>
+</ul>
+</li>
+</ol>
+<h4 class="rp-toc-include" id="二维码"><a href="#二维码" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二维码</h4>
+<p>您也可以使用自制的二维码连接 Wi-Fi 摄像头。连接后，按照 <strong>Web 浏览器</strong> 下的说明操作。
+使用 ISO-8859-1 字符编码（不是 UTF-8）创建包含以下 XML 字符串的二维码：</p>
+<div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>&lt;QR&gt;&lt;S&gt;ssid&lt;/S&gt;&lt;P&gt;password&lt;/P&gt;&lt;C&gt;last4&lt;/C&gt;&lt;/QR&gt;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>使用您 Wi-Fi 网络的 <code>ssid</code> 和 <code>password</code>。
+<code>last4</code> 是摄像头本身（底部）印制的二维码的最后 4 位数字。
+通常，这些数字直接印在二维码下方。或者，您可以扫描二维码并获取最后 4 位数字。</p>
+<p>然后，将摄像头对准二维码并通电。初始化、读取二维码并连接到您的 Wi-Fi 大约需要一分钟。</p>
+<h3 class="rp-toc-include" id="2-在-home-assistant-中添加集成"><a href="#2-在-home-assistant-中添加集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>2. 在 Home Assistant 中添加集成</h3>
+<p>使用您在步骤 1 中设置的凭据，在 Home Assistant 中设置 Reolink 集成。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<h3 class="rp-toc-include" id="移除直接连接的摄像头nvrhome-hub"><a href="#移除直接连接的摄像头nvrhome-hub" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除直接连接的摄像头/NVR/Home Hub</h3>
+<p>移除直接连接的摄像头/NVR/Home Hub 可以通过按照以下步骤移除集成来完成：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<p>这也会从 Home Assistant 中移除所有连接到 NVR/Home Hub 的摄像头/响铃器。</p>
+<h3 class="rp-toc-include" id="从-nvrhome-hub-移除摄像头"><a href="#从-nvrhome-hub-移除摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 NVR/Home Hub 移除摄像头</h3>
+<p>从 NVR/Home Hub 移除摄像头可以通过按照以下步骤删除设备来完成：</p>
+<ol>
+<li>如果摄像头直接连接到 NVR（PoE），请先物理断开摄像头与 NVR 之间的以太网线缆。</li>
+<li>然后按照 <a href="https://support.reolink.com/hc/en-us/articles/900003769346-How-to-delete-offline-camera-information-on-Channel-Management-Page-via-Reolink-NVR-New-UI-/" target="_blank" rel="noopener noreferrer" class="rp-link">NVR 说明</a> 或 <a href="https://support.reolink.com/hc/en-us/articles/33883674141977-How-to-Change-Camera-Order-Remove-Device-from-Reolink-Home-Hub/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Hub 说明</a> 从 NVR/Home Hub 移除摄像头。</li>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>从集成条目列表中，选择您要从中移除摄像头的 NVR/Home Hub 集成实例下方的 <strong>x 个设备</strong>。</li>
+<li>从设备列表中选择您要移除的摄像头</li>
+<li>在 <strong>设备信息</strong> 下方，选择三点 [mdi:dots-vertical] 菜单。然后选择 <strong>删除</strong>。</li>
+</ol>
+<h3 class="rp-toc-include" id="移除响铃器"><a href="#移除响铃器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除响铃器</h3>
+<p>从门铃移除响铃器可以通过按照以下步骤删除响铃器来完成：</p>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>从集成条目列表中，选择您要从中移除响铃器的门铃/NVR/Home Hub 集成实例下方的 <strong>x 个设备</strong>。</li>
+<li>从设备列表中选择您要移除的响铃器</li>
+<li>在 <strong>设备信息</strong> 下方，选择三点 [mdi:dots-vertical] 菜单。然后选择 <strong>删除</strong>。</li>
+</ol>
+<p>这也会在 Reolink 应用/客户端中解除响铃器与门铃的配对。因此，按下门铃时响铃器将不再响铃。</p>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<h3 class="rp-toc-include" id="在仪表盘中显示摄像头"><a href="#在仪表盘中显示摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在仪表盘中显示摄像头</h3>
+<p>在仪表盘中显示摄像头的一种方法是使用图片概览卡片。
+例如，您可以在卡片上放置箭头按钮来<a href="/home-assistant/dashboards/picture-glance/#creating-a-card-to-control-the-camera" class="rp-link">控制摄像头</a>。</p>
+<h3 class="rp-toc-include" id="发送富通知"><a href="#发送富通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>发送富通知</h3>
+<p>当有人按响 Reolink 门铃，或 Reolink 摄像头检测到运动、人员等事件时，您可以在手机上接收富通知。</p>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__small_notification.jpg" alt="Screenshot: Small phone notification"/>
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__big_notification.jpg" alt="Screenshot: Expanded phone notification"/>
+</p>
+<details>
+<summary>富通知教程</summary>
+<p>先决条件：</p>
+<ul>
+<li>此 <a href="#configuration" class="rp-link">Reolink 集成</a></li>
+<li><a href="https://companion.home-assistant.io/docs/getting_started#setting-up" target="_blank" rel="noopener noreferrer" class="rp-link">Android 或 iOS 伴侣应用</a></li>
+<li><a href="/home-assistant/docs/configuration/remote/" class="rp-link">Home Assistant 的远程访问</a>。虽然您可以在没有远程访问的情况下接收文本通知，但要在通知中看到摄像头图像（富通知），手机需要能够访问 Home Assistant。当手机与 Home Assistant 位于同一网络时，即使没有远程访问，富通知也始终有效。</li>
+</ul>
+<ol>
+<li>要接收此类富通知，我们将要在 Home Assistant 中创建一个自动化。在 Home Assistant 中转到 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a> 并选择 <strong>创建自动化</strong> &gt; <strong>创建新自动化</strong>。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/reolink/rich_notification__settings.png" alt="Settings button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__automations_and_scenes.png" alt="Automations &amp; scenes button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__create_automation.png" alt="Create automation button"/></p>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__new_automation.png" alt="Screenshot: new automation"/>
+</p>
+<ol start="2">
+<li>在 <strong>当</strong> 下，选择：<strong>添加触发器</strong> &gt; <strong>实体</strong> &gt; <strong>状态</strong>。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/reolink/rich_notification__add_trigger.png" alt="Add trigger"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__entity.png" alt="Entity"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__state.png" alt="State"/></p>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__new_trigger.png" alt="Screenshot: new trigger"/>
+</p>
+<p>然后在 <strong>实体</strong> 下，从下拉列表中选择与您要接收富通知的摄像头事件对应的二进制传感器。对于 Reolink 集成，选项包括：</p>
+<div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>- binary_sensor.*camera name*_motion</span></span>
+<span class="line"><span>- binary_sensor.*camera name*_person</span></span>
+<span class="line"><span>- binary_sensor.*camera name*_vehicle</span></span>
+<span class="line"><span>- binary_sensor.*camera name*_pet</span></span>
+<span class="line"><span>- binary_sensor.*camera name*_animal</span></span>
+<span class="line"><span>- binary_sensor.*camera name*_visitor（门铃按下）</span></span>
+<span class="line"><span>- binary_sensor.*camera name*_package</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__entity_select.png" alt="Screenshot: Entity select"/>
+</p>
+<p>请注意，这些实体名称将翻译为您配置 Home Assistant 时使用的语言。您可以键入以搜索所有实体。如果您想为多个摄像头事件（如人员检测和车辆检测）发送相同消息，可以添加多个触发器。您也可以为每个事件创建具有不同消息的多个自动化。在本例中，我们选择了用于门铃按下的访客检测：</p>
+<ol start="3">
+<li>在 <strong>到</strong> 下选择检测到事件时的状态：对于 visitor 选择 <strong>开启</strong>，对于其他传感器选择 <strong>检测到</strong>：</li>
+</ol>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__state_select.png" alt="Screenshot: State select"/>
+</p>
+<ol start="4">
+<li>在 <strong>并且如果</strong> 下，您可以<strong>可选地</strong>限制通知需要发送的时机。</li>
+</ol>
+<ul>
+<li>
+<p>例如，仅在您不在家时。如果您在应用设置期间允许位置跟踪，伴侣应用将基于您手机的 GPS 提供 device_tracker 实体。我们将以此为例，但您可以根据需要添加任意数量的条件：</p>
+<p>选择 <strong>+ 添加条件</strong> &gt; <strong>实体</strong> &gt; <strong>状态</strong>。然后在 <strong>实体</strong> 下选择您手机的 device_tracker 实体，并在 <strong>状态</strong> 下选择 <strong>在家</strong>。</p>
+</li>
+</ul>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__device_tracker_condition.png" alt="Screenshot: Device tracker condition"/>
+</p>
+<ul>
+<li>
+<p>如果您想使用冷却时间来限制发送的通知数量，可以使用以下模板条件：</p>
+<p>再次选择 <strong>添加条件</strong> &gt; <strong>其他条件</strong> &gt; <strong>模板</strong>。然后，在 <strong>值模板</strong> 下，键入以下内容：</p>
+</li>
+</ul>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-foreground)">{{</span><span style="color:var(--shiki-token-string)">as_timestamp(now()) - as_timestamp(state_attr(&#x27;automation.reolink_push&#x27;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-token-string-expression)"> &#x27;last_triggered&#x27;</span><span style="color:var(--shiki-token-string)">)</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-token-string)"> 0) &gt; 30</span><span style="color:var(--shiki-foreground)">}}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>automation.reolink_push</code> 是此自动化的名称，将在步骤 7 中设置，<code>30</code> 是冷却时间（以秒为单位）。</p>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__cooldown_time_condition.png" alt="Screenshot: cooldown time condition"/>
+</p>
+<ol start="5">
+<li>在 <strong>则执行</strong> 下，选择 <strong>添加动作</strong> &gt; <strong>摄像头</strong> &gt; <strong>拍摄快照</strong>。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/reolink/rich_notification__add_action.png" alt="Add action button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__camera.png" alt="Camera button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__take_snapshot.png" alt="Take snapshot button"/></p>
+<p>在 <strong>目标</strong> 下，选择 <strong>选择实体</strong> 并选择您要将图像添加到通知中的摄像头。</p>
+<p><img src="/home-assistant/images/integrations/reolink/rich_notification__chose_entity.png" alt="Choose entity button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__select_fluent_camera.png" alt="Select Fluent camera"/></p>
+<p>在 <strong>文件名</strong> 下，填写 <code>/media/reolink_snapshot/last_snapshot_doorbell.jpg</code>。第一部分 <code>/media/</code> 绝对必要，以便您的手机在收到通知时能够访问保存的图像。文件夹和文件名的其余部分可以随意更改，只要您在步骤 6 中填写相同的文件名即可。</p>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__screenshot_take_snapshot.png" alt="Screenshot: take snapshot"/>
+</p>
+<ol start="6">
+<li>通过在下方选择 <strong>添加动作</strong> &gt; <strong>通知</strong> &gt; <strong>通过 mobile_app_<phone name=""> 发送通知</phone></strong> 来添加另一个动作。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/reolink/rich_notification__add_action.png" alt="Add action button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__notifications.png" alt="Notifications button"/>
+<img src="/home-assistant/images/integrations/reolink/rich_notification__send_to_mobile_button.png" alt="Send a notification via mobile app"/></p>
+<p>在 <strong>消息</strong> 下，键入您希望在通知中接收的文本。例如，“有人按了门铃”。
+如果您想为通知设置标题，请选择 <strong>标题</strong> 选项。例如，如果您有多台摄像头向您发送通知，请选择摄像头名称：<code>Doorbell</code>。
+选择 <strong>数据</strong> 选项并填写 <code>image: /media/local/reolink_snapshot/last_snapshot_doorbell.jpg</code>。请注意，步骤 5 的文件名中的 <code>/media/</code> 现在需要更改为 <code>/media/local/</code>。文件名的其余部分需要与步骤 5 中相同。</p>
+<p class="img">
+  <img src="/home-assistant/images/integrations/reolink/rich_notification__send_to_mobile.png" alt="Screenshot: send notification"/>
+</p>
+<p>您可以进一步个性化通知，甚至控制当您在手机上点击通知时会发生什么，<a href="https://companion.home-assistant.io/docs/notifications/notifications-basic/" target="_blank" rel="noopener noreferrer" class="rp-link">在此处了解更多信息</a>。</p>
+<ol start="7">
+<li>选择 <strong>保存</strong>，为您的自动化命名，例如 <code>doorbell notification</code>，然后再次选择 <strong>保存</strong>。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/reolink/rich_notification__save.png" alt="Save"/></p>
+<p>一切就绪，按响您的门铃，然后在手机上查看通知。请记住，需要满足 <strong>并且如果</strong> 下的条件，否则您将不会收到通知。</p>
+</details>
+<h3 class="rp-toc-include" id="自动化创意"><a href="#自动化创意" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化创意</h3>
+<ul>
+<li>一旦摄像头检测到人员、车辆或动物，就打开摄像头附近的（户外）灯光，以提高夜间图像清晰度。</li>
+<li>当您到家时（例如基于地理围栏）关闭通知和录制，并在您离家时重新开启。</li>
+<li>将富通知自动暂停一段时间</li>
+</ul>
+<details>
+<summary>自动暂停富通知教程</summary>
+<p><strong>目标</strong>：本教程结束时，您将在仪表盘上拥有一个带有不同时间选项的下拉菜单，用于暂停通知。时间结束后，通知将再次激活。效果如下：</p>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__overview.png" alt="Overview of end result"/></p>
+<ol>
+<li>
+<p>首先，从 <strong>设置</strong> &gt; <strong>设备与服务</strong> &gt; <strong>辅助元素</strong> &gt; <strong>+ 创建辅助元素</strong> &gt; <strong>下拉菜单</strong> 创建下拉菜单。</p>
+<ul>
+<li>决定您想要多少个时间延迟选项。</li>
+<li>将它们全部添加到下拉菜单中，如下所示。</li>
+<li>您的第一个条目需要是“通知已激活”（或类似措辞），用于表示通知已开启。</li>
+<li>您可以根据需要定义任意数量的时间选项。并且您可以定义任何时间间隔，例如 22 分钟、2 小时。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__dropdown.png" alt="Dropdown"/></p>
+</li>
+<li>
+<p>接下来，同样从 <strong>辅助元素</strong> 菜单创建一个 <strong>计时器</strong>。</p>
+<ul>
+<li>
+<p>将持续时间保留为全零。选中 <strong>恢复状态和时间</strong> 复选框。</p>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__timer.png" alt="Timer"/></p>
+</li>
+</ul>
+</li>
+<li>
+<p>现在您将创建一个新的自动化脚本。</p>
+<ul>
+<li>对于 <strong>当</strong>，选择 <strong>+ 添加触发器</strong> &gt; <strong>实体</strong> &gt; <strong>状态</strong>，并为实体选择您的下拉框，在 <strong>从</strong> 中选择您的“通知已激活”或您为顶部项选择的任何内容。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__automation_when.png" alt="Automation When dropdown"/></p>
+</li>
+<li>
+<p>使用 <strong>+ 添加触发器</strong> &gt; <strong>实体</strong> &gt; <strong>状态</strong> 添加另一个触发器，并为实体选择您的计时器，在 <strong>到</strong> 中选择“空闲”。</p>
+<ul>
+<li>现在选择此触发器的三点 [mdi:dots-vertical] 菜单，然后按 <strong>编辑 ID</strong>。在 <strong>触发器 ID</strong> 中键入“TIMER DONE”。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__automation_when_timer.png" alt="Automation When timer"/></p>
+</li>
+<li>
+<p><strong>并且如果</strong> 部分没有任何内容。在 <strong>则执行</strong> 部分，选择 <strong>添加动作</strong> &gt; <strong>块</strong> &gt; <strong>选择</strong>。</p>
+<ul>
+<li>您将拥有与下拉框中时间数量一样多的选项，外加一个用于重置下拉框的选项。</li>
+<li>首先，我们创建重置下拉框的选项。这需要是第一个选项。</li>
+<li>在 <strong>选项 1</strong> 下，选择 <strong>+ 添加条件</strong> &gt; <strong>其他条件</strong> &gt; <strong>由...触发</strong>。</li>
+<li>现在勾选“TIMER DONE”前面的复选框。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__automation_triggered_by.png" alt="Automation Triggered by"/></p>
+</li>
+<li>
+<p>在此 <strong>选项 1</strong> 下添加一个动作，选择 <strong>选择</strong> 作为您的动作，然后选择 <strong>第一个</strong>。</p>
+<ul>
+<li>然后输入您的下拉框作为实体。</li>
+<li>当计时器结束时，这会将您的下拉框更改回第一个条目。</li>
+<li>这将允许您的通知自动化再次运行。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__automation_select_first.png" alt="Automation Select first"/></p>
+</li>
+<li>
+<p>现在我们来编写用于暂停通知的第一个选项。</p>
+<ul>
+<li>在 <strong>选项 2</strong> 下，选择 <strong>+ 添加条件</strong> &gt; <strong>实体</strong> &gt; <strong>状态</strong>。</li>
+<li>您的下拉框放入 <strong>实体</strong>，对于 <strong>状态</strong> 选择您的第一个时间延迟。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__automation_choose.png" alt="Automation Choose"/></p>
+</li>
+<li>
+<p>对于 <strong>+ 添加动作</strong>，选择 <strong>辅助元素</strong> &gt; <strong>计时器</strong> &gt; <strong>启动</strong>，并输入您的计时器实体。</p>
+<ul>
+<li>勾选持续时间框，并输入您用于第一个时间延迟的时间延迟。格式为 HH:MM:SS</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__automation_start_timer.png" alt="Automation Start timer"/></p>
+</li>
+<li>
+<p>这里只剩下根据您的下拉框中的条目数量来复制选项 2。</p>
+<ul>
+<li>对于每个新选项，您唯一需要做的更改是为下拉框选择正确的状态（时间量），然后更改计时器中的时间量。</li>
+<li>您可以通过点击选项最右侧的三点 [mdi:dots-vertical] 菜单轻松复制。</li>
+</ul>
+</li>
+<li>
+<p>最后，您需要应用此新功能。</p>
+<ul>
+<li>进入您的富通知自动化，或者任何您希望拥有暂停控制的自动化，并添加一个条件。</li>
+<li>下面是一个示例。在 <strong>并且如果</strong> 中按 <strong>+ 添加条件</strong> &gt; <strong>实体</strong> &gt; <strong>状态</strong>，选择下拉框作为实体，并选择第一个条目“通知已激活”作为状态。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__condition.png" alt="Condition"/></p>
+</li>
+<li>
+<p>将下拉框和计时器添加到您的仪表盘，一切就绪。</p>
+<ul>
+<li>以下是它运行（保持通知暂停）时的样子。</li>
+<li>您可以通过选择计时器，然后选择完成来提前结束它。这会结束计时器，使其进入空闲状态，自动化会将下拉框重置为激活状态。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/reolink/auto_pause__result_when_running.png" alt="Result when running"/></p>
+</li>
+</ol>
+</details>
+<ul>
+<li>当有人按下门铃时，在全屋的扬声器（Echo Dot/Google Home/智能中枢）上播放铃声。</li>
+<li>当门铃被按下时，暂停电视并在电视上显示通知徽标（仅当电视已开启时）。</li>
+<li>仅在不在家时（地理围栏）播放 Reolink 门铃的快速回复消息</li>
+<li>如果一台摄像头/运动传感器检测到事件，则唤醒并开始附近其他电池摄像头录制。</li>
+<li>当一台摄像头检测到人员、车辆或动物时，打开附近其他摄像头的聚光灯或警笛。</li>
+<li>如果摄像头检测到人员/车辆/动物，则使用 PTZ 预置位将其他 PTZ 摄像头指向该方向。</li>
+<li>使用 PTZ 预置位和快照服务在不同方向制作延时摄影。</li>
+<li>根据日落/日出时间或（户外）灯光的状态切换日夜模式（彩色/红外黑白），而不是依赖内置光线传感器。</li>
+<li>根据时间和/或您是否在家（地理围栏）更改摄像头音量</li>
+<li>当检测到人员/车辆/动物时，提高摄像头的帧率和最大比特率，并在无检测 1 分钟后再次降低。这可以节省存储空间，因此您可以在 24/7 录制时录制更长时间，而不会影响事件期间的图像清晰度。</li>
+<li>如果摄像头检测到人员，则按顺序并带有一定时间延迟打开靠近窗户的室内灯光，使其看起来像有人在家。</li>
+<li>当有人按门铃时，在墙面面板、平板电脑或 Google Home 显示屏上全屏显示摄像头视频流。</li>
+<li>根据日落/日出切换摄像头的 HDR 模式</li>
+<li>创建一个输入布尔值辅助元素，以便轻松禁用所有摄像头的通知，并在 1 小时后自动再次启用通知。</li>
+</ul>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li>Reolink Home Assistant 集成中不提供文本转语音。</li>
+<li>4K 摄像头视频流采用 H265 编码，浏览器（如 Chrome、Firefox、Edge 或 Safari）对播放 H265 编码的支持仍然非常有限，因此 4K 清晰视频流可能无法在所有浏览器中或所有手机的 Home Assistant Companion 应用中播放。默认情况下，Home Assistant 中仅启用较低分辨率的 Fluent 摄像头实体。此 Fluent 视频流采用 H264 编码，可在任何浏览器或手机上播放。</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="无法设置该集成"><a href="#无法设置该集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法设置该集成</h3>
+<ul>
+<li>较新的 Reolink 设备可以设置为<strong>账户设备</strong>，而不是<strong>本地设备</strong>。账户设备绑定到 Reolink 云账户，不允许使用用户名和密码进行本地登录，因此 Home Assistant 无法连接到它。在 Reolink 应用中，账户设备会在设备名称旁标有个人资料图标 [mdi:account]（请参阅 <a href="https://support.reolink.com/articles/22170873096729-Introduction-to-the-Icons-on-Reolink-App/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 关于 Reolink 应用中图标的文章</a>）。你也可以使用 Reolink 应用设备列表左上角的选择器，在<strong>所有设备</strong>、<strong>本地设备</strong>和<strong>账户设备</strong>之间切换，以查看你的设备列在哪个类别下。如果收到设备被配置为账户设备的错误，请在 Reolink 应用中将设备切换为<strong>本地设备</strong>：打开设备并转到<strong>设备设置</strong> &gt; <strong>高级</strong> &gt; <strong>恢复</strong>。之后，该设备会在账户设备列表中显示<strong>访问错误</strong>；点击它并选择<strong>删除</strong>。然后使用 <strong>+</strong> 图标（通过二维码、UID 或 LAN）再次添加设备，并通过创建密码完成初始设置，使其作为本地设备添加。有关更多信息，请参阅 <a href="https://support.reolink.com/articles/61043321354265-Introduction-to-Reolink-Local-Device-and-Account-Device/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 关于本地设备和账户设备的文章</a>。</li>
+<li>在 Home Assistant 设备和 Reolink 设备之间使用 VLAN 或其他网络限制是可行的，但如果配置不当，也已知会导致问题。确保未阻止 HTTP（端口 80）、HTTPS（端口 443）、RTMP（端口 1935）、RTSP（端口 554）、ONVIF（端口 8000）和 TCP（端口 9000）通信。对于直接连接 Reolink 电池摄像头，Home Assistant 设备和电池摄像头之间的所有 UDP 端口都需要不受限制。遇到问题时，请先测试将 Reolink 设备移到与 Home Assistant 设备相同的 VLAN，并解除它们之间的所有限制，是否能解决问题。</li>
+<li>较旧的固件版本不会公开集成正常运行所需的必要信息。在设置集成之前，确保摄像头已更新到<a href="https://reolink.com/download-center/" target="_blank" rel="noopener noreferrer" class="rp-link">最新固件</a>。请注意，Reolink 应用/Windows/Web 客户端中的自动更新和检查更新功能通常不会显示最新的可用固件版本。因此，请在线查看 <a href="https://reolink.com/download-center/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 下载中心</a> 中的版本。</li>
+<li>直接连接或通过 Home Hub 或 NVR 连接电池摄像头时，请确保摄像头在设置期间在线。处于睡眠状态且无法唤醒、电池耗尽或超出 Wi-Fi 范围的电池摄像头无法被 Home Assistant 访问。请检查你是否可以在 <a href="https://reolink.com/software-and-manual/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 移动应用、Windows 或 Mac 客户端</a>中打开摄像头的实时视图，必要时为电池充电，或将摄像头移近 Wi-Fi 接入点。</li>
+</ul>
+<p>以下步骤不适用于直接连接的电池摄像头，因为这些摄像头没有 HTTP(S) Web 服务器。</p>
+<ul>
+<li>在浏览器中通过摄像头的 IP 地址 <code>https://&lt;your-camera-ip&gt;</code> 测试能否访问摄像头。如果无法访问，请在 <a href="https://reolink.com/software-and-manual/" target="_blank" rel="noopener noreferrer" class="rp-link">Reolink 移动应用、Windows 或 Mac 客户端</a>中确保至少启用一个 HTTP/HTTPS 端口，路径为<strong>设置</strong> &gt; <strong>顶部摄像头型号框</strong> &gt; <strong>网络信息</strong> &gt; <strong>高级</strong>（移动端）或<strong>设置</strong> &gt; <strong>网络</strong> &gt; <strong>高级</strong> &gt; <strong>端口设置</strong>（PC）。请参阅 Reolink 网站上的<a href="https://support.reolink.com/hc/en-us/articles/900000621783-How-to-Set-up-Reolink-Ports-Settings/" target="_blank" rel="noopener noreferrer" class="rp-link">附加说明</a>。</li>
+<li>在某些较旧的摄像头型号上，需要启用 RTMP 端口，HTTP(S) 端口才能正常工作。如果在一个 HTTP/HTTPS 端口已启用的情况下收到 <code>Cannot connect to host</code> 错误，请确保此端口也已启用。</li>
+<li>如果启用 HTTP/HTTPS 端口后，集成和浏览器仍无法连接到摄像头，请尝试在摄像头上创建新用户；这在某些情况下可以解决问题。</li>
+</ul>
+<h3 class="rp-toc-include" id="实体间歇性变为不可用"><a href="#实体间歇性变为不可用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体间歇性变为不可用</h3>
+<ul>
+<li>请注意，当隐私模式开启时，几乎所有实体（包括移动/AI 侦测和摄像头视频流）都会变为不可用。检查<strong>隐私模式</strong>实体的历史记录，以查看这是否导致问题。</li>
+<li>建议在路由器中为 Reolink 摄像头/NVR 设置静态 IP 地址，以防止 IP 地址变化时出现（临时）连接问题。</li>
+<li>不要在 Reolink 设备本身设置静态 IP，而是将<strong>连接类型</strong>保留为 <strong>DHCP</strong>，路径为<strong>设置</strong> &gt; <strong>网络</strong> &gt; <strong>网络信息</strong> &gt; <strong>设置</strong>。如果你在 Reolink 设备本身将其设置为<strong>静态</strong>，已知会在网络中产生不正确的 DHCP 请求。不正确的 DHCP 请求会导致 Home Assistant 为摄像头使用错误的 IP 地址，从而引发连接问题。该问题源自 Reolink 固件，即使你在 Reolink 设备中设置了静态 IP 地址，它仍会继续发送 DHCP 请求。</li>
+<li>Reolink 摄像头支持的并发连接数量有限。因此，同时使用 Frigate、Blue Iris 或 Scrypted 等第三方软件，或同时使用 ONVIF 集成，可能导致摄像头断开连接。这会导致 Home Assistant 中 Reolink 实体短暂不可用。尤其是当连接来自运行 Home Assistant 的同一设备（IP）时，Reolink 摄像头可能会混淆，从而放弃一个连接而选择来自同一主机 IP 的另一个连接。如果你遇到实体断开连接/不可用，请先暂时关闭其他连接（如 Frigate），以诊断这是否是问题所在。如果确实是问题所在，你可以尝试将第三方软件移到不同的主机（IP 地址），因为已知这通常能解决问题。你也可以尝试在 Home Assistant 和/或第三方软件中将协议切换为 FLV，因为已知这对摄像头的资源占用更低。</li>
+<li>如果 Reolink 实体短时间变为不可用，摄像头可能因请求过多而过载，导致短暂连接中断。要解决此问题，首先检查集成是否使用推送方法（<code>TCP push</code>、<code>Webhook push</code> 或 <code>ONVIF push</code>），而不是 <code>ONVIF long polling</code>（资源占用高）或 <code>Fast polling</code>（资源占用非常高），请参阅<a href="#motionai-events-not-working-or-delayed" class="rp-link">移动/AI 事件不工作或延迟</a>部分。此外，尝试切换到 <abbr title="flash video">FLV</abbr> 流传输协议，它对摄像头的资源占用最低，请参阅<a href="#options" class="rp-link">选项</a>部分。</li>
+</ul>
+<h3 class="rp-toc-include" id="电池电量消耗过快"><a href="#电池电量消耗过快" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>电池电量消耗过快</h3>
+<p>Reolink Home Assistant 集成理应仅每 6 小时唤醒电池摄像头几秒钟，或在电池摄像头自行唤醒时执行数据更新（每小时最多一次）。这不应显著影响电池续航。你可以使用<strong>睡眠状态</strong>实体检查运行是否正确。但是，有几个因素会显著影响电池续航：</p>
+<ul>
+<li>确保在 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> &gt; Reolink 集成卡片 &gt; <strong>x 个设备</strong> &gt; 选择电池摄像头 &gt; 选择摄像头视频流（对所有已启用的视频流执行此操作）&gt; 齿轮图标 [mdi:cog-outline] 下，为所有电池摄像头实体关闭<strong>预加载摄像头视频流</strong>选项。预加载摄像头视频流会保持一个活动视频流处于打开状态，使摄像头保持唤醒。这会消耗电池。</li>
+<li>确保<strong>手动录制</strong>开关已关闭。此开关开启时，摄像头会保持唤醒并录制。过度使用此实体会消耗电池。</li>
+<li>使用 Reolink 电池摄像头实体的<strong>自动化</strong>可能会唤醒摄像头。更改设置或请求快照会将电池摄像头唤醒 10-30 秒。当自动化非常频繁地触发时，可能会导致电池过度消耗。</li>
+<li>某些可用于在仪表盘中查看摄像头的<strong>自定义卡片</strong>已知会使电池摄像头持续唤醒，从而消耗其电池。</li>
+<li>查看包含 Reolink 电池摄像头图片实体卡片的<strong>仪表盘</strong>会唤醒该摄像头，以显示最新快照和/或视频流。因此，建议将图片实体卡片放在单独的仪表盘/标签页中，仅在确实想要查看电池摄像头视频流时访问。</li>
+</ul>
+<h3 class="rp-toc-include" id="启动缓慢"><a href="#启动缓慢" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>启动缓慢</h3>
+<ul>
+<li>如果你使用 NVR 或 Home Hub，请检查是否有摄像头当前离线或无法访问。例如，这可能发生在电池完全耗尽的电池摄像头、网络线缆未插好或损坏的 PoE 摄像头、网络凭据过时或电源未插好的 Wi-Fi 摄像头，或 IP 地址已更改的摄像头上。为加快启动速度，请使摄像头重新在线，或在 Reolink 应用中将其从 NVR 或 Home Hub 移除（对于 NVR，可使用鼠标和屏幕）。</li>
+<li>如果你的 Home Assistant 设备和 Reolink 设备被 VLAN 或其他网络限制隔开，请遵循前面<strong>无法设置该集成</strong>部分中的指导。相同的网络限制也可能导致启动缓慢问题。</li>
+</ul>
+<h3 class="rp-toc-include" id="视频流或录像无法播放"><a href="#视频流或录像无法播放" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>视频流或录像无法播放</h3>
+<ul>
+<li>大多数 Reolink 摄像头使用 h265 编码进行高分辨率录像和清晰视频流，以节省存储空间和带宽。并非所有浏览器或应用都支持播放此 h265 编码。因此，高分辨率录像和/或清晰视频流可能无法在你访问 Home Assistant 的所有设备上正常工作。要查看 Reolink 摄像头使用的是 h264 还是 h265 编码，请<a href="/home-assistant/docs/configuration/troubleshooting/#download-diagnostics" class="rp-link">下载诊断文本文件</a>，并在文本文件中找到 <code>&quot;encoding main&quot;: &quot;h265&quot;</code> 或 <code>&quot;encoding main&quot;: &quot;h264&quot;</code>。低分辨率录像和 Fluent 视频流始终使用 h264 编码，因此不会受此问题影响。</li>
+</ul>
+<h3 class="rp-toc-include" id="移动ai-事件不工作或延迟"><a href="#移动ai-事件不工作或延迟" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移动/AI 事件不工作或延迟</h3>
+<p>二进制移动/AI 事件传感器使用以下方法之一接收事件：<code>TCP push</code>、<code>Webhook push</code>、<code>ONVIF push</code>、<code>ONVIF long polling</code> 或 <code>Fast polling</code>。
+推送方法会使二进制移动/AI 事件传感器的状态变化比 ONVIF long polling 略快。
+此外，推送方法对摄像头的负担比 ONVIF long polling 或 fast polling 更小，因此可减少连接问题。</p>
+<ul>
+<li><strong>TCP 推送</strong>用于大多数非电池供电的设备，以及通过 Reolink Home Hub 或 NVR 连接的电池摄像头。TCP 推送没有任何特殊要求。</li>
+<li><strong>Webhook 推送</strong>用于直接连接到 Home Assistant（不是通过 Home Hub 或 NVR）的电池摄像头。电池摄像头不会保持连接打开以节省电池续航，因此它们会将移动/AI 事件推送到 Home Assistant 的 webhook。webhook 地址基于在 <a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open network settings in your Home Assistant instance."/></a> 中配置的（本地）<strong>Home Assistant URL</strong>。支持 HTTP 和 HTTPS 地址。</li>
+<li><strong>ONVIF 推送</strong>、<strong>ONVIF 长轮询</strong>和<strong>快速轮询</strong>用作不支持 TCP 推送的设备的回退方案。</li>
+</ul>
+<p>电池摄像头仅支持 <code>Webhook push</code>；它们不支持用于移动/AI 事件的 ONVIF 或轮询。因此，只有当以下条件满足时，直接连接到 Home Assistant 的电池摄像头的移动/AI 事件才会被接收：</p>
+<ul>
+<li>电池摄像头运行的固件版本支持 webhook。确保摄像头已更新到<a href="https://reolink.com/download-center/" target="_blank" rel="noopener noreferrer" class="rp-link">最新固件</a>。对于<a href="#tested-directly-connected-models" class="rp-link">直接连接测试型号</a>下列出的所有电池摄像头，都有支持 webhook 推送的固件版本可用。如果固件不支持 webhook，Home Assistant 日志中会显示警告 <code>does not support webhooks, no motion/AI push updates</code>。在这种情况下，通过 Reolink Home Hub 或 NVR 连接电池摄像头是接收移动/AI 事件的替代方案。</li>
+<li>在 <a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open network settings in your Home Assistant instance."/></a> 中的 <strong>Home Assistant URL</strong> 下配置了可访问 Home Assistant 的（本地）地址。</li>
+<li>电池摄像头能够通过该地址访问 Home Assistant。Reolink 设备与 Home Assistant 之间的网络限制（如 VLAN 或防火墙）必须允许此流量。</li>
+</ul>
+<p>ONVIF 推送具有以下网络配置要求：</p>
+<ul>
+<li>
+<p>Reolink 产品无法将 ONVIF 移动事件推送到 HTTPS 地址（SSL）。
+因此，请确保在 <a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open network settings in your Home Assistant instance."/></a> 中的 <strong>Home Assistant URL</strong> 下配置了可访问 Home Assistant 的（本地）HTTP 地址。
+例如，有效地址可以是 <code>http://192.168.1.10:8123</code>，其中 <code>192.168.1.10</code> 是 Home Assistant 设备的 IP。</p>
+</li>
+<li>
+<p>Reolink 设备必须能够通过该地址访问 Home Assistant。Reolink 设备与 Home Assistant 之间的网络限制（如 VLAN 或防火墙）必须允许此流量。</p>
+</li>
+<li>
+<p>由于需要 HTTP 地址，ONVIF 推送与全局 SSL 证书不兼容。
+因此，请确保未配置全局 SSL 证书：在 <a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open Settings &gt; System &gt; Network in your Home Assistant instance."/></a> &gt; <strong>HTTP 服务器</strong>下，将 <strong>SSL 证书路径</strong>和 <strong>SSL 密钥路径</strong>留空。有关更多信息，请参阅 <a href="/home-assistant/integrations/http/#http-server-settings" class="rp-link">HTTP 服务器设置</a>。
+仍然可以为外部连接强制使用 SSL 证书，例如使用 <a href="https://github.com/home-assistant/addons/tree/master/nginx_proxy" target="_blank" rel="noopener noreferrer" class="rp-link">NGINX 加载项</a>或 <a href="https://github.com/hassio-addons/addon-nginx-proxy-manager" target="_blank" rel="noopener noreferrer" class="rp-link">NGINX Proxy Manager 加载项</a>，而不是全局强制使用 SSL 证书。</p>
+</li>
+</ul>
+<p>要查看 Reolink 集成当前使用的是 <code>TCP push</code>、<code>Webhook push</code>、<code>ONVIF push</code>、<code>ONVIF long polling</code> 还是 <code>Fast polling</code>，请<a href="/home-assistant/docs/configuration/troubleshooting/#download-diagnostics" class="rp-link">下载诊断文本文件</a>，并在 txt 文件中找到 <code>&quot;event connection&quot;: &quot;TCP push&quot;\&quot;Webhook push&quot;\&quot;ONVIF push&quot;\&quot;ONVIF long polling&quot;\&quot;Fast polling&quot;</code>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#选项" class="rp-toc-item rp-link" title="选项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">选项</span></a><a href="#本文档中实体名称旁的星号" class="rp-toc-item rp-link" title="本文档中实体名称旁的星号（*）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">本文档中实体名称旁的星号（*）</span></a><a href="#数据更新本文档中实体名称旁的加号" class="rp-toc-item rp-link" title="数据更新：本文档中实体名称旁的加号（+）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新：本文档中实体名称旁的加号（+）</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#摄像头流" class="rp-toc-item rp-link" title="摄像头流" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">摄像头流</span></a><a href="#双向音频" class="rp-toc-item rp-link" title="双向音频" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">双向音频</span></a><a href="#二进制传感器" class="rp-toc-item rp-link" title="二进制传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">二进制传感器</span></a><a href="#数字number实体" class="rp-toc-item rp-link" title="数字（number）实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数字（number）实体</span></a><a href="#按钮button实体" class="rp-toc-item rp-link" title="按钮（button）实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮（button）实体</span></a><a href="#选择select实体" class="rp-toc-item rp-link" title="选择（select）实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">选择（select）实体</span></a><a href="#警笛siren实体" class="rp-toc-item rp-link" title="警笛（siren）实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">警笛（siren）实体</span></a><a href="#开关实体" class="rp-toc-item rp-link" title="开关实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">开关实体</span></a><a href="#灯实体" class="rp-toc-item rp-link" title="灯实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯实体</span></a><a href="#传感器实体" class="rp-toc-item rp-link" title="传感器实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器实体</span></a><a href="#时间实体" class="rp-toc-item rp-link" title="时间实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">时间实体</span></a><a href="#更新实体" class="rp-toc-item rp-link" title="更新实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">更新实体</span></a><a href="#用于回放录像的媒体浏览器" class="rp-toc-item rp-link" title="用于回放录像的媒体浏览器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">用于回放录像的媒体浏览器</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#兼容-home-assistant-认证设备" class="rp-toc-item rp-link" title="兼容 Home Assistant 认证设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">兼容 Home Assistant 认证设备</span></a><a href="#已测试的型号" class="rp-toc-item rp-link" title="已测试的型号" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已测试的型号</span></a><a href="#已测试的直连型号" class="rp-toc-item rp-link" title="已测试的直连型号" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">已测试的直连型号</span></a><a href="#已测试的电池供电型号" class="rp-toc-item rp-link" title="已测试的电池供电型号" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">已测试的电池供电型号</span></a><a href="#仅支持通过-nvrhome-hub-使用的型号" class="rp-toc-item rp-link" title="仅支持通过 NVR/Home Hub 使用的型号" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">仅支持通过 NVR/Home Hub 使用的型号</span></a><a href="#不兼容的型号" class="rp-toc-item rp-link" title="不兼容的型号" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">不兼容的型号</span></a><a href="#初始设置" class="rp-toc-item rp-link" title="初始设置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">初始设置</span></a><a href="#1-初始化并配置摄像头凭据" class="rp-toc-item rp-link" title="1. 初始化并配置摄像头凭据。" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">1. 初始化并配置摄像头凭据。</span></a><a href="#通过应用客户端连接-reolink" class="rp-toc-item rp-link" title="通过应用/客户端连接 Reolink" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通过应用/客户端连接 Reolink</span></a><a href="#通过-web-浏览器连接-reolink" class="rp-toc-item rp-link" title="通过 Web 浏览器连接 Reolink" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通过 Web 浏览器连接 Reolink</span></a><a href="#二维码" class="rp-toc-item rp-link" title="二维码" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">二维码</span></a><a href="#2-在-home-assistant-中添加集成" class="rp-toc-item rp-link" title="2. 在 Home Assistant 中添加集成" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">2. 在 Home Assistant 中添加集成</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#移除直接连接的摄像头nvrhome-hub" class="rp-toc-item rp-link" title="移除直接连接的摄像头/NVR/Home Hub" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">移除直接连接的摄像头/NVR/Home Hub</span></a><a href="#从-nvrhome-hub-移除摄像头" class="rp-toc-item rp-link" title="从 NVR/Home Hub 移除摄像头" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 NVR/Home Hub 移除摄像头</span></a><a href="#移除响铃器" class="rp-toc-item rp-link" title="移除响铃器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">移除响铃器</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#在仪表盘中显示摄像头" class="rp-toc-item rp-link" title="在仪表盘中显示摄像头" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在仪表盘中显示摄像头</span></a><a href="#发送富通知" class="rp-toc-item rp-link" title="发送富通知" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">发送富通知</span></a><a href="#自动化创意" class="rp-toc-item rp-link" title="自动化创意" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化创意</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#无法设置该集成" class="rp-toc-item rp-link" title="无法设置该集成" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无法设置该集成</span></a><a href="#实体间歇性变为不可用" class="rp-toc-item rp-link" title="实体间歇性变为不可用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">实体间歇性变为不可用</span></a><a href="#电池电量消耗过快" class="rp-toc-item rp-link" title="电池电量消耗过快" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">电池电量消耗过快</span></a><a href="#启动缓慢" class="rp-toc-item rp-link" title="启动缓慢" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">启动缓慢</span></a><a href="#视频流或录像无法播放" class="rp-toc-item rp-link" title="视频流或录像无法播放" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">视频流或录像无法播放</span></a><a href="#移动ai-事件不工作或延迟" class="rp-toc-item rp-link" title="移动/AI 事件不工作或延迟" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">移动/AI 事件不工作或延迟</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

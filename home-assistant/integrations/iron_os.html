@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IronOS - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-8605d075bc81.87766bdc9b.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="IronOS - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将基于 IronOS 的 Pinecil V2 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/iron_os.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/iron_os.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将基于 IronOS 的 Pinecil V2 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/iron_os.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/blueprint_import.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/iron_os.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="ironos"><a href="#ironos" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>IronOS</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>IronOS</strong> 集成 可将 Home Assistant 与 PINE64 的 Pinecil V2 电烙铁无缝连接，实现远程监控和控制。该集成提供温度、功率以及各种其他设置和诊断信息的实时更新。</p>
+<h2 class="rp-toc-include" id="关于-ironos"><a href="#关于-ironos" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于 IronOS</h2>
+<p><strong>IronOS</strong> 是一款用于智能电烙铁的开源固件，提供功率协商、电池保护和可自定义设置等高级功能。它最初为 TS100 开发，现在支持多种设备，包括首款支持 BLE 的 Pinecil V2。该固件功能完备，支持 31 种语言。</p>
+<h2 class="rp-toc-include" id="如何使用此集成"><a href="#如何使用此集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如何使用此集成</h2>
+<p>IronOS 集成让您可以从 Home Assistant 监控和控制智能电烙铁，并自动化相关任务。例如，当电烙铁进入焊接模式时自动打开排烟风扇，并在放下烙铁时将其关闭。您还可以在仪表盘上直接监控烙铁头和手柄的温度，以及功率消耗和输入电压。</p>
+<h2 class="rp-toc-include" id="最低要求"><a href="#最低要求" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>最低要求</h2>
+<ul>
+<li><strong>Pinecil V2</strong> 需要 IronOS v2.21 或更高版本才能连接到 Home Assistant。请参阅 <a href="https://pine64.org/documentation/Pinecil/Firmware/" target="_blank" rel="noopener noreferrer" class="rp-link">Pinecil 文档</a>了解更新说明。</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>IronOS 集成要求您的设备位于 Home Assistant 的蓝牙范围内，Home Assistant 必须配备<a href="/home-assistant/integrations/bluetooth/" class="rp-link">蓝牙适配器</a>。如果设备超出范围，可以在范围内放置一个 <a href="https://esphome.io/projects/?type=bluetooth" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome 蓝牙代理</a>。在这种情况下，Home Assistant 上不需要蓝牙适配器。</p>
+<p>Home Assistant 会检测附近的 IronOS 设备。发现的设备将显示在 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 的“已发现”部分。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 IronOS device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=iron_os" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=iron_os" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>IronOS</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h3 class="rp-toc-include" id="配置参数"><a href="#配置参数" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置参数</h3>
+<ul>
+<li><strong><code>&quot;Address&quot;</code></strong>：检测到的 IronOS 设备的蓝牙地址。</li>
+</ul>
+<h2 class="rp-toc-include" id="数字控件"><a href="#数字控件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数字控件</h2>
+<ul>
+<li><strong>设定温度：</strong> 允许您为电烙铁烙铁头设置所需的目标温度。</li>
+</ul>
+<h2 class="rp-toc-include" id="二进制传感器"><a href="#二进制传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制传感器</h2>
+<ul>
+<li><strong>烙铁头：</strong> 指示当前是否已将烙铁头连接到设备。</li>
+</ul>
+<h2 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h2>
+<ul>
+<li><strong>烙铁头温度：</strong> 监控电烙铁烙铁头的当前温度。</li>
+<li><strong>手柄温度：</strong> 显示电烙铁手柄的温度。</li>
+<li><strong>估算功率：</strong> 显示电烙铁的估算功耗。</li>
+<li><strong>直流输入电压：</strong> 报告提供给电烙铁的电压水平。</li>
+<li><strong>最后移动时间：</strong> 指示电烙铁最后一次移动的时间（相对于设备的运行时间），可用于活动监控。</li>
+<li><strong>工作模式：</strong> 指示电烙铁的当前工作状态，例如空闲、焊接、增压、休眠、设置或调试。</li>
+<li><strong>烙铁头最高温度：</strong> 指示当前插入的电烙铁烙铁头支持的最高温度。</li>
+<li><strong>功率级别：</strong> 显示脉宽调制（PWM）的占空比（以百分比表示），指示电烙铁的当前功率输出（例如，“50%”表示 50% 的占空比）。</li>
+<li><strong>电源来源：</strong> 识别电烙铁当前使用的电源，例如直流输入、USB Quick Charge、USB Power Delivery 或 USB Power Delivery VBUS。</li>
+<li><strong>原始烙铁头电压：</strong> 测量电烙铁热电偶处的原始电压，随后进行偏移补偿并转换为烙铁头温度。</li>
+<li><strong>烙铁头电阻：</strong> 指示当前插入的电烙铁烙铁头的电阻（例如，短烙铁头为“6.2 Ω”，普通烙铁头为“8 Ω”）</li>
+<li><strong>运行时间：</strong> 跟踪电烙铁自上次开机以来的总运行时间。</li>
+<li><strong>霍尔效应强度：</strong>（可选）此功能需要设备<a href="https://pine64.org/documentation/Pinecil/Modifications/Hall_effect_sensor/" target="_blank" rel="noopener noreferrer" class="rp-link">改装霍尔效应传感器</a>。如果支架上装有钕磁铁，则可实现接近检测，并可用于根据烙铁与支架的接近程度校准其进入休眠模式的时机。</li>
+</ul>
+<h2 class="rp-toc-include" id="更新"><a href="#更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更新</h2>
+<ul>
+<li><strong>固件：</strong> 更新实体指示固件是否为最新版本，或者您的设备是否有更新的 IronOS 版本可用。有关如何更新设备的更多信息，请参阅 <a href="https://ralim.github.io/IronOS/" target="_blank" rel="noopener noreferrer" class="rp-link">IronOS 文档</a>。</li>
+</ul>
+<h2 class="rp-toc-include" id="设备设置与配置"><a href="#设备设置与配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备设置与配置</h2>
+<p>以下控件允许您自定义焊接设备的设置和选项。某些控件默认处于停用状态，因为它们要么是高级设置，要么不太关键，或者通常无需调整。</p>
+<h3 class="rp-toc-include" id="基本设置"><a href="#基本设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基本设置</h3>
+<ul>
+<li>
+<p><strong>增压（Boost）：</strong> 启用或禁用增压功能。启用后，按住前面按钮会暂时将烙铁头提升到增压温度。</p>
+</li>
+<li>
+<p><strong>增压温度：</strong> 定义按住前面按钮时激活的临时温度提升。</p>
+</li>
+<li>
+<p><strong>休眠温度：</strong> 设备在指定的不活动时间（无移动或按钮按下）后降至的温度。</p>
+</li>
+<li>
+<p><strong>休眠超时：</strong> 设备进入休眠模式并降至休眠温度之前所需的不活动持续时间。</p>
+</li>
+<li>
+<p><strong>长按温度步进：</strong> 按住按钮时的温度调整增量。默认为 10°。</p>
+</li>
+<li>
+<p><strong>短按温度步进：</strong> 短按按钮时的温度调整增量。默认为 1°。</p>
+</li>
+<li>
+<p><strong>运动灵敏度：</strong> 控制设备对移动的敏感程度。数值越高灵敏度越高（例如，0 = 关闭运动检测）。</p>
+</li>
+<li>
+<p><strong>霍尔效应灵敏度：</strong> 配置霍尔效应传感器（如果存在）检测磁铁以激活休眠模式的灵敏度。</p>
+</li>
+<li>
+<p><strong>显示亮度：</strong> 调整电烙铁显示屏的亮度。</p>
+</li>
+<li>
+<p><strong>按钮锁定模式：</strong> 配置是否可以锁定按钮以防止意外按压，选项包括禁用、完全锁定或仅增压。</p>
+</li>
+<li>
+<p><strong>显示方向模式：</strong> 设置显示方向，选项包括左手、右手或自动调整。</p>
+</li>
+<li>
+<p><strong>启动行为：</strong> 定义设备开机时进入的模式：禁用、休眠模式、空闲模式（移动前不加热）或焊接模式。</p>
+</li>
+<li>
+<p><strong>烙铁头类型：</strong> 选择正在使用的烙铁头类型：TS100 长头/Hakko T12、Pinecil 短头或 PTS200 短头。自动检测选项可自动识别烙铁头类型。此功能需要 IronOS v2.23 或更高版本。</p>
+</li>
+<li>
+<p><strong>霍尔效应休眠超时：</strong> 指定当霍尔效应传感器（如果存在）检测到与磁铁接近时，设备进入休眠模式前的不活动持续时间。此功能需要 IronOS v2.23 或更高版本。</p>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="用户界面设置"><a href="#用户界面设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>用户界面设置</h3>
+<ul>
+<li><strong>滚动速度：</strong> 调整菜单中描述文本的滚动速度，选项包括慢速或快速。</li>
+<li><strong>温度显示单位：</strong> 设置温度显示单位为摄氏度（C°）或华氏度（F°）。</li>
+<li><strong>动画速度：</strong> 调整菜单中图标动画的速度，选项包括关闭、慢速、中速或快速。</li>
+<li><strong>开机画面持续时间：</strong> 设置开机画面的持续时间，选项包括关闭、1–5 秒或循环。</li>
+<li><strong>动画循环：</strong> 控制菜单动画是否应连续循环。此设置仅在动画速度启用时适用。</li>
+<li><strong>详细空闲屏幕：</strong> 在空闲屏幕上启用更详细的视图，与默认的图标视图相比显示包含更多信息的文本。</li>
+<li><strong>详细焊接屏幕：</strong> 在焊接屏幕上以文本格式启用更详细的视图，减少图形化视觉元素的使用。</li>
+<li><strong>反色屏幕：</strong> 反转 OLED 屏幕的颜色。</li>
+<li><strong>交换 +/- 按钮：</strong> 在调整屏幕上反转用于增加和减少温度的按钮分配。</li>
+<li><strong>冷却屏幕闪烁：</strong> 使空闲屏幕在烙铁头温度超过 50°C 时闪烁烙铁头温度，作为烙铁头仍然很热的警告。</li>
+</ul>
+<h3 class="rp-toc-include" id="电源管理"><a href="#电源管理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>电源管理</h3>
+<ul>
+<li><strong>保持唤醒脉冲持续时间：</strong> 指定保持连接的移动电源唤醒的功率脉冲持续时间。较短的持续时间可最大限度地减少功率浪费和不必要的发热。</li>
+<li><strong>保持唤醒脉冲延迟：</strong> 调整功率脉冲之间的间隔。较长的延迟可减少不必要的发热，但必须足够短以防止移动电源关机。</li>
+<li><strong>保持唤醒脉冲强度：</strong> 启用并设置功率脉冲的功率。功率脉冲会短暂激活加热元件以汲取足够的功率，防止连接的移动电源进入休眠模式。</li>
+<li><strong>电源来源：</strong> 设置电源类型，选项包括外部电源或 3S 至 6S 电池配置。</li>
+<li><strong>每节电池最低电压：</strong> 设置关机前每节电池的最低电压。此值将乘以电池节数（例如，3S：3–3.7V，4–6S：2.4–3.7V）。</li>
+<li><strong>Power Delivery 超时：</strong> 定义固件在切换到 Quick Charge 之前尝试协商 USB-PD 的时长。建议使用较低的值以加快 PD 协商。</li>
+<li><strong>功率限制：</strong> 为设备设置自定义功率上限，以将<strong>平均</strong>功率保持在此值以下。注意：无法控制峰值功率。使用 USB-PD 时，限制将是此设置与电源标称功率中的较低者。</li>
+<li><strong>Quick Charge 电压：</strong> 调整 Quick Charge 协商的最大电压。不影响 USB-PD。为确保安全，请确保该设置与电源的额定电流相符。</li>
+<li><strong>Power Delivery 3.1 EPR（扩展功率范围）：</strong> 启用 EPR 模式，允许使用<a href="https://pine64.org/documentation/Pinecil/Power_supplies/Power_supplies/#epr-pd31-140w-chargers" target="_blank" rel="noopener noreferrer" class="rp-link">兼容的 USB-C 电源</a>提供高达 28V 的输入电压。选项为 <em>on</em>、<em>off</em> 和 <em>safe</em>（不会动态请求更多功率）。<em>safe</em> 选项需要 IronOS v2.23 或更高版本。</li>
+</ul>
+<h3 class="rp-toc-include" id="高级设置"><a href="#高级设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>高级设置</h3>
+<p>这些设置面向有技术经验的用户，更改前需要仔细考虑。</p>
+<ul>
+<li><strong>分压器：</strong> 微调测量的电压，以补偿不同设备之间电压检测电阻的差异。</li>
+<li><strong>校准偏移：</strong> 调整热电偶测量的校准，热电偶测量决定了烙铁头显示的温度。</li>
+<li><strong>校准 CJC（冷端补偿）：</strong> 在下次启动时启动热电偶校准，以提高温度精度。仅在温度读数持续不准确时才需要。校准前请确保设备处于室温。更多详情，请参阅<a href="https://ralim.github.io/IronOS/Settings/#setting-calibrate-cjc-at-next-boot" target="_blank" rel="noopener noreferrer" class="rp-link">文档</a>。</li>
+</ul>
+<h3 class="rp-toc-include" id="保存与恢复"><a href="#保存与恢复" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>保存与恢复</h3>
+<ul>
+<li><strong>保存设置：</strong> 保存当前配置以使其永久生效。在进行更改后使用此功能，以确保更改在设备重启后仍然保留。</li>
+<li><strong>恢复默认设置：</strong> 将所有配置选项重置为出厂默认值。注意：此操作无法撤销，所有自定义设置都将丢失。要保留自定义设置，请在恢复默认值之前创建一个 场景。</li>
+</ul>
+<h2 class="rp-toc-include" id="自动化"><a href="#自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化</h2>
+<p>通过一个即用型蓝图开始使用这个 IronOS 自动化示例！</p>
+<h3 class="rp-toc-include" id="焊接排烟风扇自动化"><a href="#焊接排烟风扇自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>焊接排烟风扇自动化</h3>
+<p>在开始焊接时自动激活排烟风扇，并在电烙铁空闲时将其停用。</p>
+<p><a href="https://my.home-assistant.io/redirect/blueprint_import/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/blueprint_import.svg" alt="Open Import blueprint in your Home Assistant instance."/></a></p>
+<details>
+<summary>YAML 配置示例</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor.pinecil_operating_mode</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> soldering</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> start soldering</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    from</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor.pinecil_operating_mode</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    from</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> soldering</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> idle</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> stop soldering</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">if</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> trigger</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-string-expression)">start soldering</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    then</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.fume_extractor</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">if</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> trigger</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-string-expression)">stop soldering</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    then</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.turn_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.fume_extractor</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>此集成在设备通电期间保持活动的蓝牙连接，每 5 秒刷新一次数据。</p>
+<h3 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h3>
+<ul>
+<li>IronOS 不支持通过蓝牙开机、从休眠中唤醒或从空闲模式唤醒。这些操作受到限制，以确保安全并防止设备的意外操作。</li>
+<li>无法从 Home Assistant 更新设备，因为 IronOS 不支持无线（OTA）更新。</li>
+</ul>
+<h3 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h3>
+<ul>
+<li>
+<p><strong>错误：<code>Characteristic f6d70xxx-5a10-4eba-aa55-33e27f9bc533 was not found!</code></strong>：</p>
+<p>使用 ESPHome BLE 代理时，可能会出现此错误，因为缓存的 GATT 特征（characteristic）最大数量过小。IronOS 在 Pinecil V2 上公开了超过 60 个特征，超出了默认限制。要解决此问题，请使用以下设置重新编译 ESPHome 蓝牙代理的固件：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">esp32</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  board</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> ${board}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  framework</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> esp-idf</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    sdkconfig_options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      CONFIG_BT_GATTC_MAX_CACHE_CHAR</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;100&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</li>
+</ul>
+<p>无论如何，在报告问题时，请启用<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics" class="rp-link">调试日志</a>，重启集成，并在问题再次出现时立即停止调试日志（<em>调试日志文件将自动开始下载</em>）。此外，如果仍然可行，请同时下载<a href="/home-assistant/integrations/diagnostics" class="rp-link">诊断</a>数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成可以通过以下步骤移除：</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</p>
+</li>
+<li>
+<p>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。</p>
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>要确认，请选择<strong>删除</strong>。</p>
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>
+<p>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</p>
+</li>
+<li>
+<p>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。</p>
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+<li>
+<p>Home Assistant 将自动重新发现该设备。如果您不想看到它，请选择忽略。</p>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#关于-ironos" class="rp-toc-item rp-link" title="关于 IronOS" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">关于 IronOS</span></a><a href="#如何使用此集成" class="rp-toc-item rp-link" title="如何使用此集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">如何使用此集成</span></a><a href="#最低要求" class="rp-toc-item rp-link" title="最低要求" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">最低要求</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#配置参数" class="rp-toc-item rp-link" title="配置参数" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配置参数</span></a><a href="#数字控件" class="rp-toc-item rp-link" title="数字控件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数字控件</span></a><a href="#二进制传感器" class="rp-toc-item rp-link" title="二进制传感器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">二进制传感器</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#更新" class="rp-toc-item rp-link" title="更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">更新</span></a><a href="#设备设置与配置" class="rp-toc-item rp-link" title="设备设置与配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设备设置与配置</span></a><a href="#基本设置" class="rp-toc-item rp-link" title="基本设置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">基本设置</span></a><a href="#用户界面设置" class="rp-toc-item rp-link" title="用户界面设置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">用户界面设置</span></a><a href="#电源管理" class="rp-toc-item rp-link" title="电源管理" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">电源管理</span></a><a href="#高级设置" class="rp-toc-item rp-link" title="高级设置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">高级设置</span></a><a href="#保存与恢复" class="rp-toc-item rp-link" title="保存与恢复" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">保存与恢复</span></a><a href="#自动化" class="rp-toc-item rp-link" title="自动化" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">自动化</span></a><a href="#焊接排烟风扇自动化" class="rp-toc-item rp-link" title="焊接排烟风扇自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">焊接排烟风扇自动化</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

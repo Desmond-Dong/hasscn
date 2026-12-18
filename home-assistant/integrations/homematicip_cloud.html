@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomematicIP Cloud - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-2095481df4b9.e7a707dcc6.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="HomematicIP Cloud - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 Homematic IP 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/homematicip_cloud.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/homematicip_cloud.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 Homematic IP 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/homematicip_cloud.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/homematicip_cloud.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="homematicip-cloud"><a href="#homematicip-cloud" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>HomematicIP Cloud</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>HomematicIP Cloud</strong> 集成 集成将 Home Assistant 连接到 <a href="https://www.homematic-ip.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Homematic IP</a> 云端，即 Homematic IP 应用所使用的同一云端。您的 Homematic IP 安装中的设备和分组会出现在 Home Assistant 中，一旦云端报告变更，这些变更就会立即到达。</p>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (<code>HmIP-HCU1</code>). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under <em>Climate</em>, <em>Sensors</em>, and <em>Binary sensors</em>. If your device isn&#x27;t listed, see <a href="#troubleshooting" class="rp-link">troubleshooting</a>.</p>
+<p>您在 Homematic IP 应用中设置的分组也会出现：供暖分组显示为 climate 实体，开关分组显示为 switch，百叶窗分组显示为 cover，安防分组显示为 binary sensor。</p>
+<h3 class="rp-toc-include" id="alarm-control-panel"><a href="#alarm-control-panel" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Alarm control panel</h3>
+<ul>
+<li>带内部和外部安防区域的组合报警控制面板（<code>HmIP-SecurityZone</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="binary-sensors"><a href="#binary-sensors" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Binary sensors</h3>
+<ul>
+<li>接入点云连接和布防受阻（<code>HmIP-HAP</code>、<code>HmIP-HAP-B1</code>、<code>HmIP-HAP2</code>）</li>
+<li>门窗触点，包括旋转把手传感器（<code>HmIP-SWDO</code>、<code>HmIP-SWDO-PL</code>、<code>HmIP-SWDO-I</code>、<code>HmIP-SWDM</code>、<code>HmIP-SWDM-B2</code>、<code>HmIP-SRH</code>）</li>
+<li>触点接口（<code>HmIP-FCI1</code>、<code>HmIP-FCI6</code>、<code>HmIP-SCI</code>）</li>
+<li>烟雾探测器（<code>HmIP-SWSD</code>、<code>HmIP-SWSD-2</code>）</li>
+<li>运动和存在传感器（<code>HmIP-SMI</code>、<code>HmIP-SMI55</code>、<code>HmIPW-SMI55</code>、<code>HmIP-SMO</code>、<code>HmIP-SMO-A</code>、<code>HmIP-SMO230-A</code>、<code>HmIP-SPI</code>、<code>HmIPW-SPI</code>）</li>
+<li>加速度、倾斜和振动传感器（<code>HmIP-SAM</code>、<code>HmIP-STV</code>、<code>ELV-SH-CTV</code>、<code>ELV-SH-TACO</code>）</li>
+<li>雨水传感器（<code>HmIP-SRD</code>）</li>
+<li>水浸传感器（<code>HmIP-SWD</code>）</li>
+<li>天气传感器的风暴、日照和雨水（<code>HmIP-SWO-B</code>、<code>HmIP-SWO-PL</code>、<code>HmIP-SWO-PR</code>）</li>
+<li>断水供水装置的水报警（<code>HmIP-WSS</code>、<code>HmIP-WSS-GB</code>）</li>
+<li>可插拔电源监控（`HmIP-PMFS``）</li>
+<li>有线输入模块，16 和 32 通道（<code>HmIPW-DRI16</code>、<code>HmIPW-DRI32</code>）</li>
+<li>电池供电设备的低电量，包括报警警笛（<code>HmIP-ASIR</code>、<code>HmIP-ASIR-O</code>、<code>HmIP-ASIR-B1</code>）</li>
+<li>Full Flush Lock Controller 的玻璃破碎和锁状态传感器（<code>HmIP-FLC</code>）</li>
+<li>门锁传感器（<code>HmIP-DLS</code>）</li>
+<li>墙面恒温器的供暖输出，在恒温器的开关输出启用时显示（<code>HmIP-BWTH</code>、<code>HmIP-WGT</code>、<code>HmIP-WGT-A</code>、<code>HmIP-WGTC</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="buttons"><a href="#buttons" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Buttons</h3>
+<ul>
+<li>壁挂式车库门控制器（<code>HmIP-WGC</code>）</li>
+<li>Full Flush Lock Controller 的开门器（<code>HmIP-FLC</code>）</li>
+<li>Full Flush Door Controller 的开门器（<code>HmIP-FDC</code>）</li>
+<li>识别（Identify），使设备发出信号指示其位置，适用于支持该功能的设备</li>
+</ul>
+<h3 class="rp-toc-include" id="climate"><a href="#climate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Climate</h3>
+<p>该集成为每个房间创建一个 climate 实体，作为 Homematic IP 供暖分组（<code>HmIP-HeatingGroup</code>）。该分组从该房间内以下任意设备读取温度和湿度，并驱动其后的地暖或散热器执行器：</p>
+<ul>
+<li>墙面恒温器（<code>HmIP-WTH</code>、<code>HmIP-WTH-1</code>、<code>HmIP-WTH-2</code>、<code>HmIP-WTH-B</code>、<code>HmIPW-WTH</code>、<code>HmIP-BWTH</code>、<code>HmIP-BWTH-24</code>、<code>HmIP-WGT</code>、<code>HmIP-WGT-A</code>、<code>HmIP-WGTC</code>、<code>ALPHA-IP-RBG</code>、<code>ALPHA-IP-RBGa</code>）</li>
+<li>散热器恒温器（<code>HmIP-eTRV</code>、<code>HmIP-eTRV-2</code>、<code>HmIP-eTRV-2-UK</code>、<code>HmIP-eTRV-2-B</code>、<code>HmIP-eTRV-2-B1</code>、<code>HmIP-eTRV-3</code>、<code>HmIP-eTRV-C</code>、<code>HmIP-eTRV-CL</code>、<code>HmIP-eTRV-E</code>、<code>HmIP-eTRV-F</code>）</li>
+<li>温度和湿度传感器（<code>HmIP-STH</code>、<code>HmIP-STHD</code>）</li>
+</ul>
+<p>地暖执行器通过 climate 分组操作（<code>HMIP-FAL230-C6</code>、<code>HMIP-FAL230-C10</code>、<code>HMIP-FAL24-C6</code>、<code>HMIP-FAL24-C10</code>、<code>HMIP-FALMOT-C8</code>、<code>HMIP-FALMOT-C12</code>、<code>HmIPW-FALMOT-C12</code>）。</p>
+<h3 class="rp-toc-include" id="covers"><a href="#covers" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Covers</h3>
+<ul>
+<li>百叶窗执行器（<code>HmIP-BROLL</code>、<code>HmIP-FROLL</code>）</li>
+<li>窗帘执行器（<code>HmIP-BBL</code>、<code>HmIP-FBL</code>、<code>HMIP-DRBLI4</code>、<code>HmIPW-DRBL4</code>）</li>
+<li>车库门模块（<code>HmIP-MOD-TM</code>、<code>HMIP-MOD-HO</code>）</li>
+<li>Hunter Douglas 和 Erfal 窗帘（<code>HMIP-HDM1</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="events"><a href="#events" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Events</h3>
+<ul>
+<li>遥控器、壁挂式按钮及其他带按键设备的按钮按下（<code>HmIP-RC8</code>、<code>HmIP-MOD-RC8</code>、<code>HmIP-WRC2</code>、<code>HmIPW-WRC2</code>、<code>HmIP-WRC6</code>、<code>HmIP-WRC6-230</code>、<code>HmIPW-WRC6</code>、<code>HmIP-WRCC2</code>、<code>HmIP-WRCR</code>、<code>HmIP-BRC2</code>、<code>HmIP-KRC4</code>、<code>HmIP-KRCA</code>、<code>HmIP-KRC-K</code>、<code>HmIP-DBB</code>、<code>HmIP-WGC</code>、<code>HmIP-WGS</code>、<code>HmIP-SMI55</code>、<code>ELV-SH-CRC</code>），请参阅<a href="#button-events" class="rp-link">按钮事件</a></li>
+<li>暴露 <code>DOOR_BELL_INPUT</code> 通道的设备的门铃事件，例如 <code>HmIP-DSD-PCB</code> 和 <code>HmIP-DBB</code></li>
+</ul>
+<h3 class="rp-toc-include" id="fans"><a href="#fans" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Fans</h3>
+<ul>
+<li>壁挂式通用执行器，作为通风执行器（<code>HmIP-WUA</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="lights"><a href="#lights" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lights</h3>
+<ul>
+<li>调光执行器（<code>HmIP-BDT</code>、<code>HmIP-FDT</code>、<code>HmIP-PDT</code>、<code>HmIP-DRDI3</code>）</li>
+<li>带按键的通用调光器（<code>HmIP-UDI-PB2</code>）</li>
+<li>灯带和 RGBW 控制器（<code>HmIP-LSC</code>、<code>HmIP-RGBW</code>）；<code>HmIP-LSC</code> 还支持色温</li>
+<li>带信号灯或电表的开关执行器（<code>HmIP-BSL</code>、<code>HmIP-BSM</code>）</li>
+<li>壁挂式遥控器的状态灯（<code>HmIP-WRC6-230</code>、<code>HmIPW-WRC6</code>）</li>
+<li>组合信号装置的灯（<code>HmIP-MP3P</code>）</li>
+<li>有线调光模块，3 通道（<code>HmIPW-DRD3</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="locks"><a href="#locks" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Locks</h3>
+<ul>
+<li>门锁驱动（<code>HmIP-DLD</code>、<code>HmIP-DLP</code>）</li>
+</ul>
+<p>Full Flush Lock Controller（<code>HmIP-FLC</code>）没有 lock 实体。其锁状态是一个 binary sensor，其开门器是一个 button。</p>
+<h3 class="rp-toc-include" id="sensors"><a href="#sensors" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sensors</h3>
+<ul>
+<li>接入点占空比（<code>HmIP-HAP</code>、<code>HmIP-HAP-B1</code>、<code>HmIP-HAP2</code>）</li>
+<li>接入点客户端角色，即 Home Assistant 在 Homematic IP 用户管理中的角色，在设置或重新认证后显示（<code>HmIP-HAP</code>、<code>HmIP-HAP-B1</code>、<code>HmIP-HAP2</code>）</li>
+<li>墙面恒温器（<code>HmIP-WTH</code>、<code>HmIP-WTH-1</code>、<code>HmIP-WTH-2</code>、<code>HmIP-WTH-B</code>、<code>HmIPW-WTH</code>、<code>HmIP-BWTH</code>、<code>HmIP-WGT</code>、<code>HmIP-WGT-A</code>、<code>HmIP-WGTC</code>、<code>ALPHA-IP-RBG</code>、<code>ALPHA-IP-RBGa</code>）</li>
+<li>散热器恒温器（<code>HmIP-eTRV</code>、<code>HmIP-eTRV-2</code>、<code>HmIP-eTRV-3</code>、<code>HmIP-eTRV-C</code>、<code>HmIP-eTRV-CL</code>、<code>HmIP-eTRV-E</code>、<code>HmIP-eTRV-F</code>）</li>
+<li>温度和湿度传感器（<code>HmIP-STH</code>、<code>HmIP-STHD</code>、<code>HmIP-STHO</code>、<code>HmIP-STHO-A</code>、<code>ELV-SH-CTH</code>）</li>
+<li>带两个探头的外部温度传感器（<code>HmIP-STE2-PCB</code>、<code>ELV-SH-PTI2</code>）</li>
+<li>天气传感器，包含温度、湿度、照度、风力和雨水（<code>HmIP-SWO-B</code>、<code>HmIP-SWO-PL</code>、<code>HmIP-SWO-PR</code>）</li>
+<li>光照传感器，室外型（<code>HmIP-SLO</code>）</li>
+<li>运动和存在传感器，照度（<code>HmIP-SMI</code>、<code>HmIP-SMI55</code>、<code>HmIPW-SMI55</code>、<code>HmIP-SMO</code>、<code>HmIP-SMO230-A</code>、<code>HmIP-SPI</code>、<code>HmIPW-SPI</code>）</li>
+<li>带方向识别的通行传感器（<code>HmIP-SPDR</code>）</li>
+<li>旋转把手传感器的窗户状态（<code>HmIP-SRH</code>）</li>
+<li>倾斜和振动传感器的倾斜角度和倾斜状态（<code>HmIP-STV</code>、<code>ELV-SH-CTV</code>、<code>ELV-SH-TACO</code>）</li>
+<li>带电表的开关执行器的功率和能量（<code>HmIP-PSM</code>、<code>HmIP-PSM-CH</code>、<code>HmIP-PSM-IT</code>、<code>HmIP-PSM-UK</code>、<code>HmIP-PSM-PE</code>、<code>HmIP-PSMCO</code>、<code>HmIP-BSM</code>、<code>HmIP-BSM-I</code>、<code>HmIP-FSM</code>、<code>HmIP-FSM16</code>、<code>HmIP-USBSM</code>）</li>
+<li>能量和燃气表接口（<code>HmIP-ESI</code>）</li>
+<li>地暖执行器，阀位和阀门适配状态（<code>HmIP-FAL230-C6</code>、<code>HmIP-FAL230-C10</code>、<code>HmIP-FAL24-C6</code>、<code>HmIP-FAL24-C10</code>、<code>HmIP-FALMOT-C8</code>、<code>HmIP-FALMOT-C12</code>、<code>HmIPW-FALMOT-C12</code>）</li>
+<li>电动地暖执行器的阀门状态（<code>HmIP-FALMOT-C8</code>、<code>HmIP-FALMOT-C12</code>、<code>HmIPW-FALMOT-C12</code>）</li>
+<li>烟雾探测器污垢程度（<code>HmIP-SWSD-2</code>）</li>
+<li>细粉尘传感器（<code>HmIP-SFD</code>）</li>
+<li>土壤湿度传感器（<code>ELV-SH-SMSI</code>）</li>
+<li>超声波距离传感器接口，距离和高度（<code>ELV-SH-DUSI</code>）</li>
+<li>二氧化碳传感器（<code>HmIP-SCTH230</code>、<code>HmIP-WGTC</code>、<code>HmIPW-SCTHD</code>）</li>
+<li>智能浇灌执行器的水流量和水量（<code>ELV-SH-WSM</code>）</li>
+<li>断水供水装置的水流量（<code>HmIP-WSS</code>、<code>HmIP-WSS-GB</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="sirens"><a href="#sirens" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sirens</h3>
+<ul>
+<li>组合信号装置，包含其声音和音量（<code>HmIP-MP3P</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="switches"><a href="#switches" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Switches</h3>
+<ul>
+<li>可插拔开关和电表（<code>HmIP-PS</code>、<code>HmIP-PSM</code>、<code>HmIP-PSM-CH</code>、<code>HmIP-PSM-IT</code>、<code>HmIP-PSM-UK</code>、<code>HmIP-PSM-PE</code>、<code>HmIP-PSMCO</code>、<code>HmIP-USBSM</code>）</li>
+<li>嵌入式开关执行器和电表（<code>HmIP-FSM</code>、<code>HmIP-FSM16</code>）</li>
+<li>带按键输入的嵌入式开关执行器（<code>HmIP-FSI6</code>、<code>HmIP-FSI16</code>）</li>
+<li>带电表的品牌开关用开关执行器，嵌入式（<code>HmIP-BSM-I</code>）</li>
+<li>集电极开路模块接收器，8 通道（<code>HmIP-MOD-OC8</code>）</li>
+<li>多 IO 盒（<code>HmIP-MIOB</code>）</li>
+<li>开关电路板（<code>HmIP-PCBS</code>、<code>HmIP-PCBS2</code>、<code>HmIP-PCBS-BAT</code>）</li>
+<li>供暖系统用开关执行器，2 通道（<code>HmIP-WHS2</code>）</li>
+<li>有线开关执行器，4 和 8 通道（<code>HmIPW-DRS4</code>、<code>HmIPW-DRS8</code>）</li>
+<li>有线输入输出模块，6 通道（<code>HmIPW-FIO6</code>）</li>
+<li>DIN 导轨开关执行器（<code>HMIP-DRSI1</code>、<code>HMIP-DRSI4</code>）</li>
+<li>开关执行器，2 通道（<code>ELV-SH-BS2</code>）</li>
+<li>开关盒，8 通道（<code>ELV-SH-SB8</code>）</li>
+<li>可开关电源，25 W（<code>ELV-SH-SPS25</code>）</li>
+<li>墙面恒温器和壁挂式设备的开关输出（<code>HmIP-WGT</code>、<code>HmIP-WGT-A</code>、<code>HmIP-WGTC</code>、<code>HmIP-WGS</code>、<code>HmIP-WRC6-230</code>、<code>HmIP-FWI</code>、<code>HmIP-SCTH230</code>、<code>HmIP-SMO230-A</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="valves"><a href="#valves" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Valves</h3>
+<ul>
+<li>智能浇灌执行器（<code>ELV-SH-WSM</code>）</li>
+<li>断水供水装置（<code>HmIP-WSS</code>、<code>HmIP-WSS-GB</code>）</li>
+</ul>
+<h3 class="rp-toc-include" id="weather"><a href="#weather" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Weather</h3>
+<ul>
+<li>天气传感器，基础版、增强版和专业版（<code>HmIP-SWO-B</code>、<code>HmIP-SWO-PL</code>、<code>HmIP-SWO-PR</code>）</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<ul>
+<li>一个 Homematic IP 接入点或 Home Control Unit（<code>HmIP-HCU1</code>），已在 Homematic IP 应用中设置。</li>
+<li>接入点 ID（SGTIN），印在接入点背面。</li>
+<li>接入点的 PIN 码（如果您在 Homematic IP 应用中设置了的话）。</li>
+</ul>
+<p>在设置过程中，Home Assistant 会要求输入接入点 ID 和 PIN 码，然后要求您按下接入点上的蓝色按钮。对于 Home Control Unit，请在开始之前按下设备顶部的按钮，并在 5 分钟内完成设置。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 HomematicIP Cloud hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=homematicip_cloud" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=homematicip_cloud" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>HomematicIP Cloud</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h2 class="rp-toc-include" id="手动配置"><a href="#手动配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>手动配置</h2>
+<p>除了通过 UI，您还可以在 <code>configuration.yaml</code> 文件中添加接入点。使用 <a href="https://pypi.org/project/homematicip/" target="_blank" rel="noopener noreferrer" class="rp-link">homematicip</a> Python 包的 <code>hmip_generate_auth_token</code> 命令生成认证令牌，然后添加接入点：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">homematicip_cloud</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">accesspoint</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> IDENTIFIER</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    authtoken</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> AUTHTOKEN</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Location2</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    accesspoint</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> IDENTIFIER2</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    authtoken</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> AUTHTOKEN2</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">name</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用于标识您的接入点的名称，用作设备名称的前缀。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">accesspoint</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> true</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 接入点 ID（Serialized Global Trade Item Number，即 SGTIN）。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">authtoken</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> true</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;使用 `hmip_generate_auth_token` 生成的认证令牌。&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<h3 class="rp-toc-include" id="设备和分组"><a href="#设备和分组" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备和分组</h3>
+<p>您在 Homematic IP 应用中添加或删除的设备和分组会镜像到 Home Assistant。分组会立即出现和消失。设备会立即消失，并在大约 30 秒后出现。请在该时间内为 Homematic IP 应用中的新设备命名，否则 Home Assistant 会使用基于设备类型的默认名称。您之后可以在 Home Assistant 中重命名该设备。</p>
+<h3 class="rp-toc-include" id="报警系统"><a href="#报警系统" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报警系统</h3>
+<p>较新的 Homematic IP 报警系统在窗户打开或设备不可达时会拒绝布防。此时 Home Assistant 会报告一个错误并指出这些设备，接入点的 <strong>Arming blocked</strong> binary sensor 会开启。它只遵循从 Home Assistant 发送的命令，并保持开启直到下一条命令通过。</p>
+<p>若仍要布防报警系统，请使用 <a href="/home-assistant/actions/homematicip_cloud.arm_anyway/" class="rp-link"><code>homematicip_cloud.arm_anyway</code></a> 动作。它会以 <code>away</code> 或 <code>home</code> 模式布防报警系统，并使阻止布防的传感器不受监控。</p>
+<h3 class="rp-toc-include" id="门锁和开门器"><a href="#门锁和开门器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>门锁和开门器</h3>
+<p>要控制 <code>HmIP-DLD</code> 门锁驱动或 <code>HmIP-FLC</code> 和 <code>HmIP-FDC</code> 的开门器，请在 Homematic IP 应用的 <strong>Access Control</strong> 下允许 Home Assistant 进行控制。</p>
+<p>The door opener is a button entity. If the access authorization has a PIN, use the <a href="/home-assistant/actions/homematicip_cloud.pull_latch/" class="rp-link"><code>homematicip_cloud.pull_latch</code></a> action with its <code>pin</code> field instead, because the button cannot pass a PIN.</p>
+<h3 class="rp-toc-include" id="按钮事件"><a href="#按钮事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮事件</h3>
+<p>带物理按钮的设备为每个按钮提供一个 event 实体。它会报告短按释放（<code>short_release</code>）、长按（<code>long_press</code>）和长按释放（<code>long_release</code>），您可以用它们来触发自动化。</p>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+如果某个按钮在 Homematic IP 应用中直接与执行器配对（<em>Direct Device Connection</em>，在德语应用中称为 <em>Direktverknüpfung</em>），云端看不到该按下操作，因此 Home Assistant 也无法对其做出反应。要在 Home Assistant 中使用该按钮，请要么在 Homematic IP 应用中移除直接配对，要么在 Homematic IP 应用中添加一个引用该按钮的自动化。之后云端会将按下操作转发给 Home Assistant。</p></div></div>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+所有对接入点进行操作的动作都接受一个可选的 <code>accesspoint_id</code> 参数（Serialized Global Trade Item Number，即 SGTIN）。如果您的安装中只有一个接入点，可以省略此参数。如果有多个接入点，您可以在集成页面顶部找到该 ID，或查看印在接入点背面的 ID。</p></div></div>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="homematicip-cloud-自动化示例"><a href="#homematicip-cloud-自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>HomematicIP Cloud 自动化示例</h2>
+<p>您的 Homematic IP 安装中的按钮、传感器和执行器可以控制 Home Assistant 中的任何设备，反之亦然。以下是一些帮助您入门的想法。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p></div></div>
+<h3 class="rp-toc-include" id="自动化用按钮切换灯光"><a href="#自动化用按钮切换灯光" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：用按钮切换灯光</h3>
+<p>当您短暂按下按钮时切换灯光。</p>
+<ul>
+<li><strong>触发器</strong>：收到事件
+<ul>
+<li><strong>目标</strong>：您按钮的 event 实体</li>
+<li><strong>事件类型</strong>：<strong>Short release</strong></li>
+</ul>
+</li>
+<li><strong>动作</strong>：切换灯光
+<ul>
+<li><strong>目标</strong>：您的灯</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>用按钮切换灯光的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Toggle the living room light with button 3&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: event.wall_switch_button_3</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      options:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        event_type:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - short_release</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: light.toggle</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: light.living_room</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化通过双击激活场景"><a href="#自动化通过双击激活场景" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：通过双击激活场景</h3>
+<p>云端将双击作为两个 <code>short_release</code> 事件传递。在第一个事件之后，等待半秒以接收第二个。</p>
+<details>
+<summary>双击激活场景的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Movie scene on a double press of button 3&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: event.wall_switch_button_3</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      options:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        event_type:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - short_release</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - wait_for_trigger:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        - trigger: event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            entity_id: event.wall_switch_button_3</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          options:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            event_type:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">              - short_release</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      timeout: &quot;00:00:00.500&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      continue_on_timeout: false</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: scene.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: scene.movie_night</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化按住按钮时调暗灯光"><a href="#自动化按住按钮时调暗灯光" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：按住按钮时调暗灯光</h3>
+<p>按钮在您按住时报告 <code>long_press</code>，在您松开时报告 <code>long_release</code>。逐步调暗灯光，直到收到释放事件。</p>
+<details>
+<summary>按住按钮调节灯光亮度的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Dim the living room light while holding button 3&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: event.wall_switch_button_3</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      options:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        event_type:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - long_press</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - repeat:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        sequence:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - action: light.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">              entity_id: light.living_room</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">              brightness_step_pct: -5</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - delay: &quot;00:00:00.200&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        while:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - condition: state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            entity_id: event.wall_switch_button_3</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            attribute: event_type</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            state: long_press</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化检测到漏水时切断水源"><a href="#自动化检测到漏水时切断水源" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：检测到漏水时切断水源</h3>
+<p>一旦水浸传感器检测到水，立即关闭断水供水装置，并发送通知。</p>
+<ul>
+<li><strong>触发器</strong>：状态
+<ul>
+<li><strong>实体</strong>：您的水浸传感器</li>
+<li><strong>到</strong>：<strong>Wet</strong></li>
+</ul>
+</li>
+<li><strong>动作</strong>：
+<ul>
+<li><strong>关闭阀门</strong>
+<ul>
+<li><strong>目标</strong>：您的断水供水装置</li>
+</ul>
+</li>
+<li><strong>发送通知消息</strong>
+<ul>
+<li><strong>目标</strong>：您的手机</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>漏水时关闭水阀的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Shut off the water on a leak&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: binary_sensor.water_sensor_basement</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      to: &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: valve.close_valve</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: valve.water_stop</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: notify.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: notify.mobile_app_phone</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        message: &quot;Water detected in the basement, the water supply is closed.&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>Home Assistant 保持与 Homematic IP 云端的连接，实时接收每一次变更，无需 轮询。如果连接中断，所有实体将变为不可用，直到连接恢复。之后 Home Assistant 会重新加载所有设备的当前状态。</p>
+<p>云端限制一个 IP 地址可以发送的请求数量。如果它对您的地址进行了限流，Homematic IP 应用也会显示一条通知，Home Assistant 会等待限流结束后再重新连接。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li><code>HmIP-DLD</code> 门锁驱动只能在无 PIN 码的情况下工作。请确保在 Homematic IP 应用中未为该设备设置 PIN 码。</li>
+<li>开门器按钮无法传递 PIN 码。请改用 <code>homematicip_cloud.pull_latch</code> 动作。</li>
+<li>直接与执行器配对的按钮的按下操作不会到达 Home Assistant。</li>
+<li>没有双击事件。双击会作为两个 <code>short_release</code> 事件到达。</li>
+</ul>
+<h2 class="rp-toc-include" id="troubleshooting"><a href="#troubleshooting" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Troubleshooting</h2>
+<details>
+<summary>按下按钮后设置不继续</summary>
+<h3 class="rp-toc-include" id="symptom-setup-keeps-waiting-for-the-access-point"><a href="#symptom-setup-keeps-waiting-for-the-access-point" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: Setup keeps waiting for the access point</h3>
+<p>You pressed the button on the access point, but setup doesn&#x27;t continue.</p>
+<h4 class="rp-toc-include" id="description"><a href="#description" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. The primary access point&#x27;s LED is blue, and the other access points&#x27; LEDs are turquoise. The primary access point isn&#x27;t always the HmIP-HAP.</p>
+<h4 class="rp-toc-include" id="resolution"><a href="#resolution" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>During setup, enter the primary access point&#x27;s SGTIN under <strong>Access point ID (SGTIN)</strong>, then press the button on that access point.</li>
+<li>If the colors are hard to tell apart, try setting up the other access point.</li>
+</ol>
+</details>
+<details>
+<summary>无法控制锁或开门器</summary>
+<h3 class="rp-toc-include" id="symptom-a-lock-or-door-opener-does-not-react"><a href="#symptom-a-lock-or-door-opener-does-not-react" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: A lock or door opener does not react</h3>
+<p>The device shows its state in Home Assistant, but nothing happens when you lock, unlock, or open it.</p>
+<h4 class="rp-toc-include" id="resolution-1"><a href="#resolution-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>Allow Home Assistant to control the device under <strong>Access Control</strong> in the Homematic IP app, see <a href="#door-locks-and-door-openers" class="rp-link">door locks and door openers</a>.</li>
+<li>For the <code>HmIP-DLD</code>, also make sure that no PIN is set.</li>
+</ol>
+</details>
+<details>
+<summary>所有实体都不可用</summary>
+<h3 class="rp-toc-include" id="symptom-all-homematicip-cloud-entities-are-unavailable"><a href="#symptom-all-homematicip-cloud-entities-are-unavailable" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: All HomematicIP Cloud entities are unavailable</h3>
+<p>The entities of all your Homematic IP devices are unavailable at the same time.</p>
+<h4 class="rp-toc-include" id="description-1"><a href="#description-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>Home Assistant has lost the connection to the Homematic IP cloud.</p>
+<h4 class="rp-toc-include" id="resolution-2"><a href="#resolution-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>Check whether the Homematic IP app still reaches your devices.</li>
+<li>If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed. Home Assistant then reconnects by itself.</li>
+</ol>
+</details>
+<details>
+<summary>缺少设备或值</summary>
+<h3 class="rp-toc-include" id="symptom-a-device-or-value-from-the-homematic-ip-app-is-missing"><a href="#symptom-a-device-or-value-from-the-homematic-ip-app-is-missing" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: A device or value from the Homematic IP app is missing</h3>
+<p>A device shows up in the Homematic IP app but not in Home Assistant, or a value is missing.</p>
+<h4 class="rp-toc-include" id="description-2"><a href="#description-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>The <a href="https://github.com/hahn-th/homematicip-rest-api" target="_blank" rel="noopener noreferrer" class="rp-link">homematicip Python library</a> that the integration uses most likely does not support it yet. Support for a device lands in the library first and reaches Home Assistant with a later release.</p>
+<h4 class="rp-toc-include" id="resolution-3"><a href="#resolution-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，打开 <strong>HomematicIP Cloud</strong> 集成，然后选择 <strong>Download diagnostics</strong>。设备 ID、标签、位置和令牌会被替换为占位符，因此您可以公开分享该文件。</li>
+<li>在该库的仓库中打开一个<a href="https://github.com/hahn-th/homematicip-rest-api/issues/new" target="_blank" rel="noopener noreferrer" class="rp-link">新 issue</a>，说明设备型号及其用途，并附上诊断文件。</li>
+</ol>
+</details>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#alarm-control-panel" class="rp-toc-item rp-link" title="Alarm control panel" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Alarm control panel</span></a><a href="#binary-sensors" class="rp-toc-item rp-link" title="Binary sensors" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Binary sensors</span></a><a href="#buttons" class="rp-toc-item rp-link" title="Buttons" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Buttons</span></a><a href="#climate" class="rp-toc-item rp-link" title="Climate" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Climate</span></a><a href="#covers" class="rp-toc-item rp-link" title="Covers" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Covers</span></a><a href="#events" class="rp-toc-item rp-link" title="Events" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Events</span></a><a href="#fans" class="rp-toc-item rp-link" title="Fans" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Fans</span></a><a href="#lights" class="rp-toc-item rp-link" title="Lights" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Lights</span></a><a href="#locks" class="rp-toc-item rp-link" title="Locks" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Locks</span></a><a href="#sensors" class="rp-toc-item rp-link" title="Sensors" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Sensors</span></a><a href="#sirens" class="rp-toc-item rp-link" title="Sirens" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Sirens</span></a><a href="#switches" class="rp-toc-item rp-link" title="Switches" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Switches</span></a><a href="#valves" class="rp-toc-item rp-link" title="Valves" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Valves</span></a><a href="#weather" class="rp-toc-item rp-link" title="Weather" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Weather</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#手动配置" class="rp-toc-item rp-link" title="手动配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">手动配置</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#设备和分组" class="rp-toc-item rp-link" title="设备和分组" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备和分组</span></a><a href="#报警系统" class="rp-toc-item rp-link" title="报警系统" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">报警系统</span></a><a href="#门锁和开门器" class="rp-toc-item rp-link" title="门锁和开门器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">门锁和开门器</span></a><a href="#按钮事件" class="rp-toc-item rp-link" title="按钮事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮事件</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#homematicip-cloud-自动化示例" class="rp-toc-item rp-link" title="HomematicIP Cloud 自动化示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">HomematicIP Cloud 自动化示例</span></a><a href="#自动化用按钮切换灯光" class="rp-toc-item rp-link" title="自动化：用按钮切换灯光" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：用按钮切换灯光</span></a><a href="#自动化通过双击激活场景" class="rp-toc-item rp-link" title="自动化：通过双击激活场景" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：通过双击激活场景</span></a><a href="#自动化按住按钮时调暗灯光" class="rp-toc-item rp-link" title="自动化：按住按钮时调暗灯光" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：按住按钮时调暗灯光</span></a><a href="#自动化检测到漏水时切断水源" class="rp-toc-item rp-link" title="自动化：检测到漏水时切断水源" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：检测到漏水时切断水源</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#troubleshooting" class="rp-toc-item rp-link" title="Troubleshooting" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting</span></a><a href="#symptom-setup-keeps-waiting-for-the-access-point" class="rp-toc-item rp-link" title="Symptom: Setup keeps waiting for the access point" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: Setup keeps waiting for the access point</span></a><a href="#description" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-a-lock-or-door-opener-does-not-react" class="rp-toc-item rp-link" title="Symptom: A lock or door opener does not react" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: A lock or door opener does not react</span></a><a href="#resolution-1" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-all-homematicip-cloud-entities-are-unavailable" class="rp-toc-item rp-link" title="Symptom: All HomematicIP Cloud entities are unavailable" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: All HomematicIP Cloud entities are unavailable</span></a><a href="#description-1" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-2" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-a-device-or-value-from-the-homematic-ip-app-is-missing" class="rp-toc-item rp-link" title="Symptom: A device or value from the Homematic IP app is missing" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: A device or value from the Homematic IP app is missing</span></a><a href="#description-2" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-3" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

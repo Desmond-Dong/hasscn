@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BleBox devices - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-14da33fea2df.02cf55b9a6.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="BleBox devices - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="如何将 BleBox 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/blebox.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/blebox.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="如何将 BleBox 设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/blebox.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/automations.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/automation_create_button.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/automation_creation.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/webhook_trigger.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/webhook_get_method.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/automation_action.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/wbox_add_action.jpg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/wbox_webhook_action_steps.jpg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/wbox_remote_controls.jpg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/wbox_remote.jpg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/blebox/wbox_remote_actions.jpg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/repairs.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/blebox.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="blebox-devices"><a href="#blebox-devices" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>BleBox devices</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><a href="https://blebox.eu/" target="_blank" rel="noopener noreferrer" class="rp-link">BleBox</a> 生产用于家庭自动化的紧凑型、低功耗、功能丰富的 Wi-Fi 设备。您可以在 <a href="https://blebox.eu/en/products/" target="_blank" rel="noopener noreferrer" class="rp-link">BleBox 产品页面</a> 和 <a href="https://blebox.eu/en/products/katalog/" target="_blank" rel="noopener noreferrer" class="rp-link">BleBox 产品目录</a> 中查看完整的产品系列。</p>
+<h2 class="rp-toc-include" id="使用场景"><a href="#使用场景" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用场景</h2>
+<ul>
+<li>自动控制您的卷帘、百叶窗以及车库门或大门。例如，在日落时或风速超过设定阈值时关闭它们。</li>
+<li>通过单一仪表盘管理您的灯具和调光器，并创建根据一天中的时间或人员占用情况调节亮度的自动化。</li>
+<li>使用 smartMeter DIN 设备监测能耗，并将数据用于 Home Assistant 能源仪表盘。</li>
+<li>使用 saunaBox 或 thermoBox 自动化您的桑拿房或供暖系统，设置目标温度，让您到家时即可使用。</li>
+<li>通过 actionBox 作为桥接，从墙壁按钮和遥控器触发自动化，无需更换您现有的开关。</li>
+<li>当 floodSensor 检测到水，或 airSensor 报告的空气质量降至可接受水平以下时，接收通知。</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>在 Home Assistant 能够发现您的 BleBox 设备之前，该设备必须已连接到您的 Wi-Fi 网络。</p>
+<ol>
+<li>按照 <a href="https://blebox.eu/start" target="_blank" rel="noopener noreferrer" class="rp-link">BleBox 入门指南</a>，使用 wBox 应用将您的设备连接到 Wi-Fi 网络。</li>
+<li>连接后，Home Assistant 将自动发现该设备。</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+为获得最佳体验，请确保您的 BleBox 设备已安装最新的可用固件。</p></div></div>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 BleBox devices device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=blebox" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=blebox" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>BleBox devices</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Host</code></strong>：您的 BleBox 设备的 IP 地址或主机名，例如 <code>192.168.1.100</code> 或 <code>blebox-device.local</code>。主机名只有在您的本地网络中能够解析时才有效。您可以在路由器或 wBox 应用中找到该地址。</li>
+<li><strong><code>Port</code></strong>：用于与您的 BleBox 设备通信的端口。默认端口为 <code>80</code>。</li>
+<li><strong><code>Username</code></strong>：您的 BleBox 设备的用户名（如果您已设置访问凭据）。此项为可选。</li>
+<li><strong><code>Password</code></strong>：您的 BleBox 设备的密码（如果您已设置访问凭据）。此项为可选。</li>
+</ul>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>此集成使用本地轮询来获取 BleBox 设备的当前状态。轮询间隔取决于实体类型：</p>
+<ul>
+<li>灯光、传感器、开关和气候实体每 5 秒轮询一次。</li>
+<li>二进制传感器、按钮和卷帘每 30 秒轮询一次（Home Assistant 默认值）。</li>
+</ul>
+<h2 class="rp-toc-include" id="blebox-控制器"><a href="#blebox-控制器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>BleBox 控制器</h2>
+<h3 class="rp-toc-include" id="rollergate"><a href="#rollergate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>rollerGate</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能"><a href="#主要支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+<li>停止</li>
+</ul>
+<h3 class="rp-toc-include" id="gatebox"><a href="#gatebox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>gateBox</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-1"><a href="#主要支持的功能-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开（触发主输出）</li>
+<li>关闭（触发主输出）</li>
+<li>大门状态（打开、关闭、未知）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能"><a href="#附加功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<p>辅助输出的呈现方式取决于您在 wBox 应用或设备网页上的配置方式：</p>
+<ul>
+<li>如果设置为停止，则卷帘实体支持<strong>停止</strong>。</li>
+<li>如果设置为行人门或其他功能，则会添加一个按钮实体来触发该输出。</li>
+</ul>
+<h3 class="rp-toc-include" id="gatebox-pro"><a href="#gatebox-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>gateBox Pro</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-2"><a href="#主要支持的功能-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开（触发主输出）</li>
+<li>关闭（触发主输出）</li>
+<li>大门状态（打开、关闭、未知）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-1"><a href="#附加功能-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<p>辅助输出的呈现方式取决于您在 wBox 应用或设备网页上的配置方式：</p>
+<ul>
+<li>如果设置为停止，则卷帘实体支持<strong>停止</strong>。</li>
+<li>如果设置为行人门或其他功能，则会添加一个按钮实体来触发该输出。</li>
+</ul>
+<h3 class="rp-toc-include" id="doorbox"><a href="#doorbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>doorBox</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-3"><a href="#主要支持的功能-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>门状态（打开、关闭、未知）</li>
+</ul>
+<h3 class="rp-toc-include" id="doorbox-pro"><a href="#doorbox-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>doorBox PRO</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-4"><a href="#主要支持的功能-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>门状态（打开、关闭、未知）</li>
+</ul>
+<h3 class="rp-toc-include" id="saunabox"><a href="#saunabox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>saunaBox</h3>
+<p>此集成将 BleBox 设备作为气候（climate）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-5"><a href="#主要支持的功能-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>设置目标温度</li>
+<li>读取当前温度</li>
+</ul>
+<h3 class="rp-toc-include" id="thermobox"><a href="#thermobox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>thermoBox</h3>
+<p>此集成将 BleBox 设备作为 1 个气候（climate）实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-6"><a href="#主要支持的功能-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>设置目标温度</li>
+<li>读取当前温度</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-2"><a href="#附加功能-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>更改运行模式（制冷/制热）需要直接访问设备或通过 wBox 应用进行</li>
+</ul>
+<h3 class="rp-toc-include" id="shutterbox"><a href="#shutterbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>shutterBox</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-7"><a href="#主要支持的功能-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>停止</li>
+<li>位置</li>
+<li>角度调节（90 度和 180 度模式）</li>
+</ul>
+<h3 class="rp-toc-include" id="shutterboxdc"><a href="#shutterboxdc" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>shutterBoxDC</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-8"><a href="#主要支持的功能-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>停止</li>
+<li>位置</li>
+<li>角度调节</li>
+</ul>
+<h3 class="rp-toc-include" id="shutterbox-din"><a href="#shutterbox-din" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>shutterBox DIN</h3>
+<p>此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-9"><a href="#主要支持的功能-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>停止</li>
+<li>位置</li>
+<li>角度调节（90 度和 180 度模式）</li>
+</ul>
+<h3 class="rp-toc-include" id="switchbox"><a href="#switchbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBox</h3>
+<p>此集成将 BleBox 设备作为 1 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-10"><a href="#主要支持的功能-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+<li>电压测量</li>
+</ul>
+<h3 class="rp-toc-include" id="switchbox-din"><a href="#switchbox-din" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBox DIN</h3>
+<p>此集成将 BleBox 设备作为 1 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-11"><a href="#主要支持的功能-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+<li>电压测量</li>
+</ul>
+<h3 class="rp-toc-include" id="switchboxd"><a href="#switchboxd" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBoxD</h3>
+<p>此集成将 BleBox 设备作为 2 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-12"><a href="#主要支持的功能-12" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+<li>电压测量</li>
+</ul>
+<h3 class="rp-toc-include" id="switchboxd-din"><a href="#switchboxd-din" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBoxD DIN</h3>
+<p>此集成将 BleBox 设备作为 2 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-13"><a href="#主要支持的功能-13" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+<li>电压测量</li>
+</ul>
+<h3 class="rp-toc-include" id="switchboxdc"><a href="#switchboxdc" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBoxDC</h3>
+<p>此集成将 BleBox 设备作为 1 个开关（switch）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-14"><a href="#主要支持的功能-14" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="switchboxd-dc-din"><a href="#switchboxd-dc-din" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBoxD DC DIN</h3>
+<p>此集成将 BleBox 设备作为 2 个开关（switch）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-15"><a href="#主要支持的功能-15" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="switchbox-light"><a href="#switchbox-light" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBox LIGHT</h3>
+<p>此集成将 BleBox 设备作为 1 个开关（switch）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-16"><a href="#主要支持的功能-16" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="switchboxt-pro"><a href="#switchboxt-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switchBoxT PRO</h3>
+<p>此集成将 BleBox 设备作为 3 个开关（switch）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-17"><a href="#主要支持的功能-17" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="dimmerbox"><a href="#dimmerbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>dimmerBox</h3>
+<p>此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-18"><a href="#主要支持的功能-18" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="wlightbox"><a href="#wlightbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>wLightBox</h3>
+<p>此集成将 BleBox 设备添加到 Home Assistant，作为：</p>
+<ul>
+<li>多个 MONO 灯光实体，</li>
+<li>1 或 2 个 CCT 灯光实体，</li>
+<li>1 个 RGB、RGBW 或 RGBCCT 灯光实体。</li>
+</ul>
+<h4 class="rp-toc-include" id="主要支持的功能-19"><a href="#主要支持的功能-19" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+<li>颜色（仅限 RGB、RGBW、RGBCCT 模式）</li>
+<li>白色色温控制（仅限 RGBCCT 和 CCT 模式）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-3"><a href="#附加功能-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改控制模式（线性/伽马校正）。</li>
+<li>可在 wBox 应用中更改颜色模式（MONO/CCT）。</li>
+<li>您可以创建自己的效果。效果创建器可在 wBox 应用中使用。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="wlightbox-pro"><a href="#wlightbox-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>wLightBox PRO</h3>
+<p>此集成将 BleBox 设备添加到 Home Assistant，作为：</p>
+<ul>
+<li>多个 MONO 灯光实体，</li>
+<li>1 或 2 个 CCT 灯光实体，</li>
+<li>1 个 RGB、RGBW 或 RGBCCT 灯光实体。</li>
+</ul>
+<h4 class="rp-toc-include" id="主要支持的功能-20"><a href="#主要支持的功能-20" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+<li>颜色（仅限 RGB、RGBW、RGBCCT 模式）</li>
+<li>白色色温控制（仅限 RGBCCT 和 CCT 模式）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-4"><a href="#附加功能-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改控制模式（线性/伽马校正）。</li>
+<li>可在 wBox 应用中更改颜色模式（MONO/CCT）。</li>
+<li>您可以创建自己的效果。效果创建器可在 wBox 应用中使用。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="wlightboxs"><a href="#wlightboxs" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>wLightBoxS</h3>
+<p>此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-21"><a href="#主要支持的功能-21" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="dacboxd-dc"><a href="#dacboxd-dc" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>dacBoxD DC</h3>
+<p>此集成将 BleBox 设备作为 2 个 MONO 灯光实体或 1 个 CCT 灯光实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-22"><a href="#主要支持的功能-22" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>亮度/线性百分比控制（取决于设备设置）</li>
+<li>白色色温控制（仅限 CCT 模式）</li>
+<li>效果</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-5"><a href="#附加功能-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改控制模式（线性/伽马校正）。</li>
+<li>可在 wBox 应用中更改颜色模式（MONO/CCT）。</li>
+<li>可以创建自定义效果。效果创建器可在 wBox 应用中使用。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="wlightboxs-pro"><a href="#wlightboxs-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>wLightBoxS PRO</h3>
+<p>此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-23"><a href="#主要支持的功能-23" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="pixelbox"><a href="#pixelbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>pixelBox</h3>
+<p>此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-24"><a href="#主要支持的功能-24" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+<li>颜色</li>
+</ul>
+<h3 class="rp-toc-include" id="tempsensor"><a href="#tempsensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tempSensor</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-25"><a href="#主要支持的功能-25" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取温度</li>
+</ul>
+<h3 class="rp-toc-include" id="tempsensorac"><a href="#tempsensorac" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tempSensorAC</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-26"><a href="#主要支持的功能-26" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取所有探头的温度</li>
+</ul>
+<h3 class="rp-toc-include" id="tempsensor-pro"><a href="#tempsensor-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tempSensor PRO</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-27"><a href="#主要支持的功能-27" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取所有探头的温度</li>
+</ul>
+<h3 class="rp-toc-include" id="tempsensor-din"><a href="#tempsensor-din" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tempSensor DIN</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-28"><a href="#主要支持的功能-28" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取所有探头的温度</li>
+</ul>
+<h3 class="rp-toc-include" id="floodsensor"><a href="#floodsensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>floodSensor</h3>
+<p>此集成将 BleBox 设备作为湿度二进制传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-29"><a href="#主要支持的功能-29" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取湿度状态，为“检测到”或“已清除”。</li>
+</ul>
+<h3 class="rp-toc-include" id="humiditysensor"><a href="#humiditysensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>humiditySensor</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-30"><a href="#主要支持的功能-30" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取湿度</li>
+<li>定期读取温度</li>
+</ul>
+<h3 class="rp-toc-include" id="rainsensor"><a href="#rainsensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>rainSensor</h3>
+<p>此集成将 BleBox 设备作为二进制传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-31"><a href="#主要支持的功能-31" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取降雨检测状态</li>
+</ul>
+<h3 class="rp-toc-include" id="inputsensord"><a href="#inputsensord" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>inputSensorD</h3>
+<p>此集成将 BleBox 设备作为 2 个二进制传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-32"><a href="#主要支持的功能-32" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取 2 个输入传感器的状态</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+如果您需要即时响应（无本地轮询延迟），也可以像 <a href="#actionbox-actionboxs-and-proxibox" class="rp-link">actionBox、actionBoxS 和 proxiBox</a> 一样，使用 Webhook 和自动化来集成该设备。</p></div></div>
+<h3 class="rp-toc-include" id="inputsensorq"><a href="#inputsensorq" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>inputSensorQ</h3>
+<p>此集成将 BleBox 设备作为 4 个二进制传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-33"><a href="#主要支持的功能-33" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取 4 个输入传感器的状态</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+如果您需要即时响应（无本地轮询延迟），也可以像 <a href="#actionbox-actionboxs-and-proxibox" class="rp-link">actionBox、actionBoxS 和 proxiBox</a> 一样，使用 Webhook 和自动化来集成该设备。</p></div></div>
+<h3 class="rp-toc-include" id="airsensor"><a href="#airsensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>airSensor</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-34"><a href="#主要支持的功能-34" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取：
+<ul>
+<li>pm1</li>
+<li>pm2.5</li>
+<li>pm10</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="co2sensor"><a href="#co2sensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>co2Sensor</h3>
+<p>此集成将 BleBox 设备作为 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-35"><a href="#主要支持的功能-35" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取 CO2 浓度</li>
+<li>定期读取 CO2 浓度等级描述</li>
+</ul>
+<h3 class="rp-toc-include" id="windsensor-pro"><a href="#windsensor-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>windSensor PRO</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-36"><a href="#主要支持的功能-36" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取当前风速</li>
+</ul>
+<h3 class="rp-toc-include" id="luxsensor"><a href="#luxsensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>luxSensor</h3>
+<p>此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-37"><a href="#主要支持的功能-37" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取照度（单位：lx）</li>
+</ul>
+<h3 class="rp-toc-include" id="opensensor"><a href="#opensensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>openSensor</h3>
+<p>此集成将 BleBox 设备作为 1 个传感器实体和 1 个二进制传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-38"><a href="#主要支持的功能-38" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取打开状态（根据配置为 2 或 3 种状态）</li>
+<li>定期读取打开/关闭状态（二进制传感器）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-6"><a href="#附加功能-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改检测模式。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="tanksensor-pro"><a href="#tanksensor-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tankSensor PRO</h3>
+<p>此集成将 BleBox 设备作为 3 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-39"><a href="#主要支持的功能-39" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取水箱液位</li>
+<li>定期读取液体高度</li>
+<li>定期读取液体体积</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+根据设备配置，某些读数可能不可用。如果探头未配置，Home Assistant 会显示修复提示。详情请参阅 <a href="#tanksensor-probe-is-not-configured" class="rp-link">tankSensor 探头未配置</a>。</p></div></div>
+<h3 class="rp-toc-include" id="energymeter-din"><a href="#energymeter-din" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>energyMeter DIN</h3>
+<p>此集成将 BleBox 设备作为多个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-40"><a href="#主要支持的功能-40" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>定期读取能耗（有功和无功，正向和反向）</li>
+<li>定期读取功率（有功、无功和视在）</li>
+<li>定期读取电压、电流和频率</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-7"><a href="#附加功能-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中配置相数（1 或 3）。</li>
+<li>可在 wBox 应用中启用/禁用反向电能测量。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="actionboxactionboxs-和-proxibox"><a href="#actionboxactionboxs-和-proxibox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>actionBox、actionBoxS 和 proxiBox</h3>
+<p>本集成不直接支持 actionBox、actionBoxS 和 proxiBox 设备。不过，可以通过 webhooks 和 wBox 手机应用，使用自动化将这些设备集成到 Home Assistant 中。</p>
+<ul>
+<li>使用 actionBox 及其 4 个输入，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。</li>
+<li>使用各有一个输入的 actionBoxS 和 proxiBox，您可以在 Home Assistant 中配置最多 2 个自动化（短按和长按/触摸）。</li>
+</ul>
+<p>使用 webhooks 将 actionBox、actionBoxS 或 proxiBox 集成到 Home Assistant 包含两个步骤：</p>
+<ul>
+<li><a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">在 Home Assistant 中生成兼容的 webhook</a></li>
+<li><a href="#configuring-the-device-in-the-wbox-app" class="rp-link">在 wBox 应用中配置设备</a></li>
+</ul>
+<h4 class="rp-toc-include" id="在-home-assistant-中生成兼容的-webhook"><a href="#在-home-assistant-中生成兼容的-webhook" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 Home Assistant 中生成兼容的 webhook</h4>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a>，在右下角选择 <strong>Create automation</strong> 按钮。</p>
+<p><img src="/home-assistant/images/integrations/blebox/automation_create_button.png" alt="Automations page with Create automation button"/></p>
+</li>
+<li>
+<p>选择 <strong>Create new automation</strong>。</p>
+<p><img src="/home-assistant/images/integrations/blebox/automation_creation.png" alt="Create automation dialog"/></p>
+</li>
+<li>
+<p>选择 <strong>Webhook</strong> 作为触发器类型。记下 webhook ID，稍后会用到。</p>
+<p><img src="/home-assistant/images/integrations/blebox/webhook_trigger.png" alt="New automation with webhook trigger"/></p>
+</li>
+<li>
+<p>在 webhook ID 旁边，选择 [mdi:cog] 齿轮图标，并确保已启用 <strong>GET</strong> 方法。</p>
+<p><img src="/home-assistant/images/integrations/blebox/webhook_get_method.png" alt="Webhook settings with GET method enabled"/></p>
+</li>
+<li>
+<p>通过选择 webhook ID 旁边的复制图标，将 webhook URL 复制到剪贴板。保存以备后用。</p>
+</li>
+<li>
+<p>如有需要，添加所需的条件（<strong>And if</strong> 部分）和动作（<strong>Then do</strong> 部分）。</p>
+<p><img src="/home-assistant/images/integrations/blebox/automation_action.png" alt="Automation with action configured"/></p>
+</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+webhook ID 稍后在第二阶段会用到，需要输入到 wBox 手机应用中。您可以选择使用更方便的文本值。但请记住，这是您网络中验证 webhook 的唯一凭据。请像对待密码一样对待此 ID。</p></div></div>
+<h4 class="rp-toc-include" id="在-wbox-应用中配置设备"><a href="#在-wbox-应用中配置设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 wBox 应用中配置设备</h4>
+<ol>
+<li>
+<p>通过添加类型为 &quot;send URL&quot; 的动作来配置设备。</p>
+<p><img src="/home-assistant/images/integrations/blebox/wbox_add_action.jpg" alt="wBox app Actions screen with Add action button"/></p>
+</li>
+<li>
+<p>输入您在生成 webhook 时复制的 webhook URL。这就是该动作的 URL 地址。</p>
+<p><img src="/home-assistant/images/integrations/blebox/wbox_webhook_action_steps.jpg" alt="wBox app steps: setting trigger, entering webhook URL, summary, and actions list"/></p>
+</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+要使此集成流程正常工作，webhook URL 的主机必须能够在设备网络中被解析并访问。如有疑问，请参阅<a href="/home-assistant/triggers/webhook/" class="rp-link">使用 webhook 触发器的自动化的一般文档</a>。</p></div></div>
+<h3 class="rp-toc-include" id="配有-actionbox-或-simon-go-control-中枢的遥控器"><a href="#配有-actionbox-或-simon-go-control-中枢的遥控器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配有 actionBox 或 Simon GO Control 中枢的遥控器</h3>
+<p>本集成不直接支持 BleBox μWiFi 遥控器或 Simon GO Control B。您仍然可以将每个遥控器与一个中枢配对，用它们在 Home Assistant 中触发自动化。中枢接收来自遥控器的按钮按下操作，并调用 Home Assistant 中的 webhook。</p>
+<p>您可以使用以下遥控器：</p>
+<ul>
+<li>μRemote（4 个通道，每个通道 3 个按钮 = 12 个自动化）</li>
+<li>sRemote（1 个通道，4 个按钮 = 4 个自动化）</li>
+<li>inBox（4 个通道，每个支持短按和长按 = 8 个自动化）</li>
+<li>Simon 24 GO、Simon 54 GO 或 Simon 55 GO 系列的 Simon GO Control B</li>
+</ul>
+<p>您可以使用以下设备作为中枢：</p>
+<ul>
+<li>actionBox</li>
+<li>Simon 24 GO、Simon 54 GO 或 Simon 55 GO 系列的 Simon GO Control</li>
+</ul>
+<p>您可以将任何这些遥控器与任何这些中枢配对，因此 BleBox 和 Simon GO 设备可以协同工作。例如，您可以将 μRemote 与 Simon GO Control 配对，或将 Simon GO Control B 与 actionBox 配对。</p>
+<p>当您按下已配对遥控器上的按钮时，中枢的反应就像其某个输入上发生了触发器一样。例如，按下与 actionBox 配对的 μRemote 上的按钮 1，会触发该 actionBox 上配置了“输入 1 短按”触发器的所有动作。</p>
+<p>遥控器按钮只激活您分配给它的那一个触发器。这不同于连接到中枢输入的物理按钮，后者的短按还会激活其他匹配的触发器，例如“上升沿”。因此，中枢通过遥控器可以处理比物理按钮更多的独立动作。</p>
+<p>一个 actionBox 最多支持 20 个已配对的遥控器。它提供 4 个输入和 5 种触发器类型，因此您可以通过单个 actionBox 设置最多 20 个自动化。</p>
+<p>集成遥控器包含三个步骤：</p>
+<ul>
+<li><a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">在 Home Assistant 中生成兼容的 webhook</a></li>
+<li>为中枢<a href="#configuring-the-device-in-the-wbox-app" class="rp-link">在 wBox 应用中配置设备</a></li>
+<li><a href="#configuring-the-remote-in-the-wbox-app" class="rp-link">在 wBox 应用中配置遥控器</a></li>
+</ul>
+<h4 class="rp-toc-include" id="在-wbox-应用中配置遥控器"><a href="#在-wbox-应用中配置遥控器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 wBox 应用中配置遥控器</h4>
+<ol>
+<li>
+<p>按照 <a href="https://blebox.eu/en/manuals/" target="_blank" rel="noopener noreferrer" class="rp-link">BleBox 手册页面</a>上提供的遥控器配对说明，将遥控器与中枢配对。</p>
+</li>
+<li>
+<p>在 wBox 应用中，前往中枢设置并选择 <strong>Remote controls</strong> 选项卡。</p>
+<p><img src="/home-assistant/images/integrations/blebox/wbox_remote_controls.jpg" alt="wBox app Remote controls tab showing paired remote"/></p>
+</li>
+<li>
+<p>选择已配对的遥控器，然后选择 <strong>Actions</strong>。</p>
+<p><img src="/home-assistant/images/integrations/blebox/wbox_remote.jpg" alt="wBox app paired remote detail with Actions option"/></p>
+</li>
+<li>
+<p>编辑遥控器动作：</p>
+<ul>
+<li>选择遥控器按钮应模拟的触发器，例如“短按”。</li>
+<li>选择遥控器按钮应模拟的中枢输入，例如输入 1。</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/blebox/wbox_remote_actions.jpg" alt="wBox app remote actions editor showing button gesture and input number"/></p>
+</li>
+<li>
+<p>配置完成后，按下遥控器上的按钮会触发中枢，中枢会调用您在<a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">在 Home Assistant 中生成兼容的 webhook</a> 部分中设置的 webhook URL。</p>
+</li>
+</ol>
+<hr/>
+<h2 class="rp-toc-include" id="blebox-inside---simon-24-go"><a href="#blebox-inside---simon-24-go" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>&quot;BleBox inside&quot; - Simon 24 GO</h2>
+<p>Simon 24 GO 是一系列集成了 BleBox Wi-Fi 模块的墙壁开关和配件。完整产品系列可在 <a href="https://www.kontakt-simon.com.pl/pl/Katalog/1426/" target="_blank" rel="noopener noreferrer" class="rp-link">Simon 24 GO 目录</a>中查看。</p>
+<h3 class="rp-toc-include" id="simon-24-go-shutter-nez1w01"><a href="#simon-24-go-shutter-nez1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO SHUTTER (NEZ1W.01)</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-41"><a href="#主要支持的功能-41" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>停止</li>
+<li>位置</li>
+<li>百叶调节（90 度和 180 度模式）</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-switchshutt"><a href="#simon-24-go-switchshutt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO SWITCHSHUTT</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为开关（switch）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-42"><a href="#主要支持的功能-42" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-switch-new1w01"><a href="#simon-24-go-switch-new1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO SWITCH (NEW1W.01)</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-43"><a href="#主要支持的功能-43" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-switch-d-new2w01"><a href="#simon-24-go-switch-d-new2w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO SWITCH D (NEW2W.01)</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-44"><a href="#主要支持的功能-44" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-switch-q-new4w01"><a href="#simon-24-go-switch-q-new4w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO SWITCH Q (NEW4W.01)</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为开关实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-45"><a href="#主要支持的功能-45" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-dimmer-230v-nesl1w01"><a href="#simon-24-go-dimmer-230v-nesl1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO DIMMER 230V (NESL1W.01)</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为灯（light）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-46"><a href="#主要支持的功能-46" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-led-mono"><a href="#simon-24-go-led-mono" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO LED MONO</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）作为灯实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-47"><a href="#主要支持的功能-47" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-rgbw-nesrgb1w01"><a href="#simon-24-go-rgbw-nesrgb1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO RGBW (NESRGB1W.01)</h3>
+<p>本集成将 Simon 24 GO 设备（&quot;blebox inside&quot;）添加到 Home Assistant，作为：</p>
+<ul>
+<li>多个 MONO 灯实体，</li>
+<li>1 或 2 个 CCT 灯实体，</li>
+<li>1 个 RGB 或 RGBW 灯实体。</li>
+</ul>
+<h4 class="rp-toc-include" id="主要支持的功能-48"><a href="#主要支持的功能-48" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+<li>颜色（仅限 RGB、RGBW 模式）</li>
+<li>白色色温控制（仅限 CCT 模式）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-8"><a href="#附加功能-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改控制模式（线性 / 伽马校正）。</li>
+<li>可在 wBox 应用中更改颜色模式（MONO/CCT）。</li>
+<li>您可以创建自己的效果。效果创建器可在 wBox 应用中使用。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-24-go-control-nek1w01-和-simon-24-go-groupshutt"><a href="#simon-24-go-control-nek1w01-和-simon-24-go-groupshutt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO CONTROL (NEK1W.01) 和 Simon 24 GO GROUPSHUTT</h3>
+<p>本集成不直接支持 Simon 24 GO Control 和 Simon 24 GO groupShutt 设备。不过，可以通过 webhooks 和 wBox 手机应用，使用自动化将这些设备集成到 Home Assistant 中。</p>
+<ul>
+<li>使用 Simon 24 GO Control 及其 4 个按钮，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。</li>
+</ul>
+<p>配置包含两个步骤：</p>
+<ul>
+<li><a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">在 Home Assistant 中生成兼容的 webhook</a></li>
+<li><a href="#configuring-the-device-in-the-wbox-app" class="rp-link">在 wBox 应用中配置设备</a></li>
+</ul>
+<p>Simon 24 GO Control 也可以作为遥控器（如 μRemote 或 Simon GO Control B）的中枢使用。详情请参阅<a href="#remotes-with-an-actionbox-or-simon-go-control-hub" class="rp-link">配有 actionBox 或 Simon GO Control 中枢的遥控器</a>。</p>
+<h3 class="rp-toc-include" id="simon-24-go-control-b-nenb1w01"><a href="#simon-24-go-control-b-nenb1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 24 GO CONTROL B (NENB1W.01)</h3>
+<p>本集成不直接支持 Simon 24 GO Control B 设备。您可以将其作为遥控器与 actionBox 或 Simon GO Control 中枢配对使用。详情请参阅<a href="#remotes-with-an-actionbox-or-simon-go-control-hub" class="rp-link">配有 actionBox 或 Simon GO Control 中枢的遥控器</a>。</p>
+<h2 class="rp-toc-include" id="blebox-inside---simon-54-go"><a href="#blebox-inside---simon-54-go" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>&quot;BleBox inside&quot; - Simon 54 GO</h2>
+<p>Simon 54 GO 是一系列集成了 BleBox Wi-Fi 模块的墙壁开关和配件。完整产品系列可在 <a href="https://www.kontakt-simon.com.pl/pl/Katalog/1252/" target="_blank" rel="noopener noreferrer" class="rp-link">Simon 54 GO 目录</a>中查看。</p>
+<h3 class="rp-toc-include" id="simon-54-go-shutter-dez1w01"><a href="#simon-54-go-shutter-dez1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO SHUTTER (DEZ1W.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-49"><a href="#主要支持的功能-49" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>停止</li>
+<li>位置</li>
+<li>百叶调节（90 度和 180 度模式）</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-switchshutt"><a href="#simon-54-go-switchshutt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO SWITCHSHUTT</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为开关实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-50"><a href="#主要支持的功能-50" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-switch-dew1wa01"><a href="#simon-54-go-switch-dew1wa01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO SWITCH (DEW1WA.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-51"><a href="#主要支持的功能-51" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-switch-d-dew2w01"><a href="#simon-54-go-switch-d-dew2w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO SWITCH D (DEW2W.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-52"><a href="#主要支持的功能-52" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-switch-q-dew4w01"><a href="#simon-54-go-switch-q-dew4w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO SWITCH Q (DEW4W.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为开关实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-53"><a href="#主要支持的功能-53" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-dimmer-230v-desl1w01"><a href="#simon-54-go-dimmer-230v-desl1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO DIMMER 230V (DESL1W.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为灯实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-54"><a href="#主要支持的功能-54" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-led-mono-desw1w01"><a href="#simon-54-go-led-mono-desw1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO LED MONO (DESW1W.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）作为灯实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-55"><a href="#主要支持的功能-55" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-rgbw-desrgb1w01"><a href="#simon-54-go-rgbw-desrgb1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO RGBW (DESRGB1W.01)</h3>
+<p>本集成将 Simon 54 GO 设备（&quot;blebox inside&quot;）添加到 Home Assistant，作为：</p>
+<ul>
+<li>多个 MONO 灯实体，</li>
+<li>1 或 2 个 CCT 灯实体，</li>
+<li>1 个 RGB 或 RGBW 灯实体。</li>
+</ul>
+<h4 class="rp-toc-include" id="主要支持的功能-56"><a href="#主要支持的功能-56" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+<li>颜色（仅限 RGB、RGBW 模式）</li>
+<li>白色色温控制（仅限 CCT 模式）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-9"><a href="#附加功能-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改控制模式（线性 / 伽马校正）。</li>
+<li>可在 wBox 应用中更改颜色模式（MONO/CCT）。</li>
+<li>您可以创建自己的效果。效果创建器可在 wBox 应用中使用。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-54-go-control-dek1w01-和-simon-54-go-groupshutt"><a href="#simon-54-go-control-dek1w01-和-simon-54-go-groupshutt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO CONTROL (DEK1W.01) 和 Simon 54 GO GROUPSHUTT</h3>
+<p>本集成不直接支持 Simon 54 GO Control 和 Simon 54 GO groupShutt 设备。不过，可以通过 webhooks 和 wBox 手机应用，使用自动化将这些设备集成到 Home Assistant 中。</p>
+<ul>
+<li>使用 Simon 54 GO Control 及其 4 个按钮，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。</li>
+</ul>
+<p>配置包含两个步骤：</p>
+<ul>
+<li><a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">在 Home Assistant 中生成兼容的 webhook</a></li>
+<li><a href="#configuring-the-device-in-the-wbox-app" class="rp-link">在 wBox 应用中配置设备</a></li>
+</ul>
+<p>Simon 54 GO Control 也可以作为遥控器（如 μRemote 或 Simon GO Control B）的中枢使用。详情请参阅<a href="#remotes-with-an-actionbox-or-simon-go-control-hub" class="rp-link">配有 actionBox 或 Simon GO Control 中枢的遥控器</a>。</p>
+<h3 class="rp-toc-include" id="simon-54-go-control-b-denb1w01"><a href="#simon-54-go-control-b-denb1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 54 GO CONTROL B (DENB1W.01)</h3>
+<p>本集成不直接支持 Simon 54 GO Control B 设备。您可以将其作为遥控器与 actionBox 或 Simon GO Control 中枢配对使用。详情请参阅<a href="#remotes-with-an-actionbox-or-simon-go-control-hub" class="rp-link">配有 actionBox 或 Simon GO Control 中枢的遥控器</a>。</p>
+<h2 class="rp-toc-include" id="blebox-inside---simon-55-go"><a href="#blebox-inside---simon-55-go" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>&quot;BleBox inside&quot; - Simon 55 GO</h2>
+<p>Simon 55 GO 是一系列集成了 BleBox Wi-Fi 模块的墙壁开关和配件。完整产品系列可在 <a href="https://www.kontakt-simon.com.pl/pl/Katalog/1257/" target="_blank" rel="noopener noreferrer" class="rp-link">Simon 55 GO 目录</a>中查看。</p>
+<h3 class="rp-toc-include" id="simon-55-go-shutter-tez1w01"><a href="#simon-55-go-shutter-tez1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO SHUTTER (TEZ1W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="主要支持的功能-57"><a href="#主要支持的功能-57" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主要支持的功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>停止</li>
+<li>位置</li>
+<li>百叶调节（90 度和 180 度模式）</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-socket-tegz1w02"><a href="#simon-55-go-socket-tegz1w02" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO SOCKET (TEGZ1W.02)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个开关实体和 3 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能"><a href="#支持的主要功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+<li>电压测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-switchshutt"><a href="#simon-55-go-switchshutt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO SWITCHSHUTT</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个开关实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-1"><a href="#支持的主要功能-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-switch-tew1w01"><a href="#simon-55-go-switch-tew1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO SWITCH (TEW1W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个开关实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-2"><a href="#支持的主要功能-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-switch-d-tew2w01"><a href="#simon-55-go-switch-d-tew2w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO SWITCH D (TEW2W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个开关实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-3"><a href="#支持的主要功能-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>有功功率测量</li>
+<li>上一小时能耗测量</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-switch-q-tew4w01"><a href="#simon-55-go-switch-q-tew4w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO SWITCH Q (TEW4W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个开关实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-4"><a href="#支持的主要功能-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-dimmer-230v-tesl1w01"><a href="#simon-55-go-dimmer-230v-tesl1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO DIMMER 230V (TESL1W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个灯光实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-5"><a href="#支持的主要功能-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-led-mono-tesw1w01"><a href="#simon-55-go-led-mono-tesw1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO LED MONO (TESW1W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个灯光实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-6"><a href="#支持的主要功能-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-rgbw-tesrgb1w01"><a href="#simon-55-go-rgbw-tesrgb1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO RGBW (TESRGB1W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）添加到 Home Assistant，作为：</p>
+<ul>
+<li>多个 MONO 灯光实体，</li>
+<li>1 或 2 个 CCT 灯光实体，</li>
+<li>1 个 RGB 或 RGBW 灯光实体。</li>
+</ul>
+<h4 class="rp-toc-include" id="支持的主要功能-7"><a href="#支持的主要功能-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+<li>颜色（仅 RGB、RGBW 模式）</li>
+<li>白色色温控制（仅 CCT 模式）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-10"><a href="#附加功能-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改控制模式（线性 / 伽马校正）。</li>
+<li>可在 wBox 应用中更改颜色模式（MONO/CCT）。</li>
+<li>您可以创建自己的效果。效果创建器可在 wBox 应用中使用。</li>
+<li>设置更改后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-thermo-tetd2w01"><a href="#simon-55-go-thermo-tetd2w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO THERMO (TETD2W.01)</h3>
+<p>本集成将 Simon 55 GO 设备（&quot;blebox inside&quot;）作为一个气候实体和 2 个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-8"><a href="#支持的主要功能-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>设置目标温度</li>
+<li>读取当前温度</li>
+</ul>
+<h3 class="rp-toc-include" id="simon-55-go-control-tek1w01-和-simon-55-go-groupshutt"><a href="#simon-55-go-control-tek1w01-和-simon-55-go-groupshutt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO CONTROL (TEK1W.01) 和 Simon 55 GO GROUPSHUTT</h3>
+<p>本集成不直接支持 Simon 55 GO Control 和 Simon 55 GO groupShutt 设备。不过，可以通过 wBox 移动应用使用基于 webhook 的自动化（automation）来将这些设备集成到 Home Assistant。</p>
+<ul>
+<li>使用 Simon 55 GO Control 及其 4 个按钮，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。</li>
+</ul>
+<p>配置分为两个步骤：</p>
+<ul>
+<li><a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">在 Home Assistant 中生成兼容的 webhook</a></li>
+<li><a href="#configuring-the-device-in-the-wbox-app" class="rp-link">在 wBox 应用中配置设备</a></li>
+</ul>
+<p>Simon 55 GO Control 还可以作为遥控器的集线器（hub）使用，例如 μRemote 或 Simon GO Control B。
+详情请参阅<a href="#remotes-with-an-actionbox-or-simon-go-control-hub" class="rp-link">带 actionBox 或 Simon GO Control 集线器的遥控器</a>。</p>
+<h3 class="rp-toc-include" id="simon-55-go-control-b-tenb1w01"><a href="#simon-55-go-control-b-tenb1w01" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Simon 55 GO CONTROL B (TENB1W.01)</h3>
+<p>本集成不直接支持 Simon 55 GO Control B 设备。
+您可以将其作为遥控器与 actionBox 或 Simon GO Control 集线器配对使用。
+详情请参阅<a href="#remotes-with-an-actionbox-or-simon-go-control-hub" class="rp-link">带 actionBox 或 Simon GO Control 集线器的遥控器</a>。</p>
+<h2 class="rp-toc-include" id="blebox-inside---其他制造商"><a href="#blebox-inside---其他制造商" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>&quot;BleBox inside&quot; - 其他制造商</h2>
+<p>以下设备使用由其他制造商嵌入的 BleBox Wi-Fi 模块。每款设备均以自己的品牌销售。</p>
+<h3 class="rp-toc-include" id="fakro-ftp-vftu-v-wifi"><a href="#fakro-ftp-vftu-v-wifi" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>FAKRO FTP-V/FTU-V WiFi</h3>
+<p>本集成将 Fakro 设备（&quot;blebox inside&quot;）作为一个卷帘（cover）实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-9"><a href="#支持的主要功能-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+</ul>
+<h3 class="rp-toc-include" id="fakro-arfarp-wifi"><a href="#fakro-arfarp-wifi" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>FAKRO ARF/ARP WiFi</h3>
+<p>本集成将 Fakro 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-10"><a href="#支持的主要功能-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+</ul>
+<h3 class="rp-toc-include" id="fakro-arzamzvmz-wifi"><a href="#fakro-arzamzvmz-wifi" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>FAKRO ARZ/AMZ/VMZ WiFi</h3>
+<p>本集成将 Fakro 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-11"><a href="#支持的主要功能-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+</ul>
+<h3 class="rp-toc-include" id="sabaj-tv-k-smrt-4---wifi-rj-45"><a href="#sabaj-tv-k-smrt-4---wifi-rj-45" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SABAJ TV K-SMRT-4 - WIFI RJ-45</h3>
+<p>本集成将 SABAJ 设备（&quot;blebox inside&quot;）作为一个按钮实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-12"><a href="#支持的主要功能-12" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>向上</li>
+<li>向下</li>
+<li>收藏（Fav）</li>
+</ul>
+<h3 class="rp-toc-include" id="wiśniowski-rico"><a href="#wiśniowski-rico" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Wiśniowski RiCo</h3>
+<p>本集成将 Wiśniowski 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<ul>
+<li>打开（触发主输出）</li>
+<li>关闭（触发主输出）</li>
+<li>停止（触发次输出）</li>
+<li>门状态（打开、关闭、未知）- 仅 Pro 版本</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-11"><a href="#附加功能-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>&quot;停止&quot;需要将设备的次触发设置为停止（通过网站或手机应用）</li>
+</ul>
+<h3 class="rp-toc-include" id="polfendo-smartgatecontrol"><a href="#polfendo-smartgatecontrol" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Polfendo smartGateControl</h3>
+<p>本集成将 Polfendo 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-13"><a href="#支持的主要功能-13" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+<li>停止</li>
+</ul>
+<h3 class="rp-toc-include" id="plast-met-smart-light-bosspio"><a href="#plast-met-smart-light-bosspio" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Plast-met SMART LIGHT BOSSPIO</h3>
+<p>本集成将 Plast-met 设备（&quot;blebox inside&quot;）作为一个灯光实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-14"><a href="#支持的主要功能-14" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="plast-met-smart-light-simpio"><a href="#plast-met-smart-light-simpio" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Plast-met SMART LIGHT SIMPIO</h3>
+<p>本集成将 Plast-met 设备（&quot;blebox inside&quot;）作为一个灯光实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-15"><a href="#支持的主要功能-15" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="tedee-relay-module"><a href="#tedee-relay-module" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Tedee relay module</h3>
+<p>本集成将 Tedee 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-16"><a href="#支持的主要功能-16" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>门状态（打开、关闭、未知）</li>
+</ul>
+<h3 class="rp-toc-include" id="darco-ero-32ws-0"><a href="#darco-ero-32ws-0" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>DARCO ERO-32WS-0</h3>
+<p>本集成将 DARCO 设备（&quot;blebox inside&quot;）作为一个灯光实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-17"><a href="#支持的主要功能-17" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>开</li>
+<li>关</li>
+<li>效果</li>
+<li>亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="selt-pergola-dc"><a href="#selt-pergola-dc" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SELT pergola DC</h3>
+<p>本集成将 SELT 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-18"><a href="#支持的主要功能-18" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+<li>倾斜角度调节</li>
+</ul>
+<h3 class="rp-toc-include" id="selt-smartscreen"><a href="#selt-smartscreen" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SELT smartScreen</h3>
+<p>本集成将 SELT 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-19"><a href="#支持的主要功能-19" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>位置</li>
+<li>倾斜角度调节</li>
+</ul>
+<h3 class="rp-toc-include" id="wikęd-doorunit"><a href="#wikęd-doorunit" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Wikęd doorUnit</h3>
+<p>本集成将 Wikęd 设备（&quot;blebox inside&quot;）作为一个卷帘实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-20"><a href="#支持的主要功能-20" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>打开</li>
+<li>门状态（打开、关闭、未知）</li>
+</ul>
+<h3 class="rp-toc-include" id="pstryk-smartenergymeter"><a href="#pstryk-smartenergymeter" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Pstryk smartEnergyMeter</h3>
+<p>本集成将 Pstryk 设备（&quot;blebox inside&quot;）作为多个传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-21"><a href="#支持的主要功能-21" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>周期性读取能耗（有功和无功，正向和反向）</li>
+<li>周期性读取功率（有功、无功和视在）</li>
+<li>周期性读取电压、电流和频率</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-12"><a href="#附加功能-12" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中配置相数（1 或 3）。</li>
+<li>可在 wBox 应用中启用/禁用反向电能测量。</li>
+<li>设置更改后，需要重新加载设备。</li>
+</ul>
+<h3 class="rp-toc-include" id="drutex-smartwindow"><a href="#drutex-smartwindow" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Drutex SmartWindow</h3>
+<p>本集成将 Drutex 设备（&quot;blebox inside&quot;）作为一个传感器实体和一个二进制传感器实体添加到 Home Assistant。</p>
+<h4 class="rp-toc-include" id="支持的主要功能-22"><a href="#支持的主要功能-22" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的主要功能</h4>
+<ul>
+<li>周期性读取打开状态（根据配置为 2 到 5 种状态）</li>
+<li>周期性读取打开/关闭状态（二进制传感器）</li>
+</ul>
+<h4 class="rp-toc-include" id="附加功能-13"><a href="#附加功能-13" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加功能</h4>
+<ul>
+<li>可在 wBox 应用中更改检测模式。</li>
+<li>更改设置后，需要重新加载设备。</li>
+</ul>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<h3 class="rp-toc-include" id="日落时关闭卷帘"><a href="#日落时关闭卷帘" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>日落时关闭卷帘</h3>
+<p>天黑后卷帘保持打开会影响您的隐私和家居安全。您可以使用此蓝图（blueprint）在每天日落时自动关闭您的 shutterBox 百叶窗。</p>
+<h3 class="rp-toc-include" id="离家时关闭大门"><a href="#离家时关闭大门" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>离家时关闭大门</h3>
+<p>匆忙出门时很容易忘记关闭大门。您可以使用此蓝图在最后一个人离开家时自动关闭您的 gateBox 或 rollerGate。</p>
+<h3 class="rp-toc-include" id="风速过高时关闭卷帘"><a href="#风速过高时关闭卷帘" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风速过高时关闭卷帘</h3>
+<p>强风可能会损坏留在室外打开的百叶窗和遮阳篷。您可以使用此蓝图在 windSensor PRO 检测到风速超过安全阈值时自动关闭您的卷帘。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="设备未被自动发现"><a href="#设备未被自动发现" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备未被自动发现</h3>
+<h4 class="rp-toc-include" id="症状"><a href="#症状" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>设备连接到网络后未出现在 Home Assistant 中。</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 只能发现位于同一网段的 BleBox 设备。</p>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>使用 wBox 应用确认设备已连接到您的 Wi-Fi 网络。</li>
+<li>确认设备与您的 Home Assistant 实例位于同一网段。如果设备位于不同的子网，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，选择 <strong>Add integration</strong>，搜索 <strong>BleBox</strong>，并输入设备的 IP 地址来手动添加。</li>
+<li>如果设备位于同一网段但仍未被发现，请重启 Home Assistant。</li>
+</ol>
+<h3 class="rp-toc-include" id="集成显示为不可用"><a href="#集成显示为不可用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集成显示为不可用</h3>
+<h4 class="rp-toc-include" id="症状-1"><a href="#症状-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>之前正常工作的设备在 Home Assistant 中显示为不可用。</p>
+<h4 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>设备的 IP 地址可能因 DHCP 租约续期而发生了变化。</p>
+<h4 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>在路由器的 DHCP 客户端列表或 wBox 应用中查看设备当前的 IP 地址。</li>
+<li>为防止再次发生，请在路由器设置中为设备分配静态 IP 地址或 DHCP 保留地址。</li>
+<li>如果 IP 地址已更改，请删除现有的集成条目，并使用新的 IP 地址重新添加。</li>
+</ol>
+<h3 class="rp-toc-include" id="tanksensor-探头未配置"><a href="#tanksensor-探头未配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tankSensor 探头未配置</h3>
+<h4 class="rp-toc-include" id="症状-2"><a href="#症状-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>一个 tankSensor 实体显示为不可用，并且 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 中出现名为 <strong><em>Device</em>: <em>Sensor</em> probe not configured</strong> 的修复项。</p>
+<h4 class="rp-toc-include" id="描述-2"><a href="#描述-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>设备报告该传感器的探头未配置，因此无法提供读数。Home Assistant 会为每个受影响的传感器生成一个修复项。</p>
+<h4 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>打开 wBox 应用并进入您的 tankSensor 设置。</li>
+<li>配置探头。</li>
+</ol>
+<p>探头配置完成后，传感器将重新开始报告读数，修复项会自动消失。您无需在 Home Assistant 中进行任何更改。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li>某些设备设置只能通过 wBox 应用更改。更改这些设置后，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，选择相应设备并选择 <strong>Reload</strong> 来重新加载受影响的设备。</li>
+<li>某些设备不能直接作为 Home Assistant 实体支持，可以改用 <a href="#generating-the-compatible-webhook-in-home-assistant" class="rp-link">webhook 自动化</a>进行集成。</li>
+</ul>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程。在 Home Assistant 或您的 BleBox 设备上无需执行任何额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#使用场景" class="rp-toc-item rp-link" title="使用场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用场景</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#blebox-控制器" class="rp-toc-item rp-link" title="BleBox 控制器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">BleBox 控制器</span></a><a href="#rollergate" class="rp-toc-item rp-link" title="rollerGate" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">rollerGate</span></a><a href="#主要支持的功能" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#gatebox" class="rp-toc-item rp-link" title="gateBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">gateBox</span></a><a href="#主要支持的功能-1" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#gatebox-pro" class="rp-toc-item rp-link" title="gateBox Pro" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">gateBox Pro</span></a><a href="#主要支持的功能-2" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-1" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#doorbox" class="rp-toc-item rp-link" title="doorBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">doorBox</span></a><a href="#主要支持的功能-3" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#doorbox-pro" class="rp-toc-item rp-link" title="doorBox PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">doorBox PRO</span></a><a href="#主要支持的功能-4" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#saunabox" class="rp-toc-item rp-link" title="saunaBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">saunaBox</span></a><a href="#主要支持的功能-5" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#thermobox" class="rp-toc-item rp-link" title="thermoBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">thermoBox</span></a><a href="#主要支持的功能-6" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-2" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#shutterbox" class="rp-toc-item rp-link" title="shutterBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">shutterBox</span></a><a href="#主要支持的功能-7" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#shutterboxdc" class="rp-toc-item rp-link" title="shutterBoxDC" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">shutterBoxDC</span></a><a href="#主要支持的功能-8" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#shutterbox-din" class="rp-toc-item rp-link" title="shutterBox DIN" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">shutterBox DIN</span></a><a href="#主要支持的功能-9" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchbox" class="rp-toc-item rp-link" title="switchBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBox</span></a><a href="#主要支持的功能-10" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchbox-din" class="rp-toc-item rp-link" title="switchBox DIN" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBox DIN</span></a><a href="#主要支持的功能-11" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchboxd" class="rp-toc-item rp-link" title="switchBoxD" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBoxD</span></a><a href="#主要支持的功能-12" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchboxd-din" class="rp-toc-item rp-link" title="switchBoxD DIN" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBoxD DIN</span></a><a href="#主要支持的功能-13" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchboxdc" class="rp-toc-item rp-link" title="switchBoxDC" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBoxDC</span></a><a href="#主要支持的功能-14" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchboxd-dc-din" class="rp-toc-item rp-link" title="switchBoxD DC DIN" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBoxD DC DIN</span></a><a href="#主要支持的功能-15" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchbox-light" class="rp-toc-item rp-link" title="switchBox LIGHT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBox LIGHT</span></a><a href="#主要支持的功能-16" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#switchboxt-pro" class="rp-toc-item rp-link" title="switchBoxT PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switchBoxT PRO</span></a><a href="#主要支持的功能-17" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#dimmerbox" class="rp-toc-item rp-link" title="dimmerBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">dimmerBox</span></a><a href="#主要支持的功能-18" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#wlightbox" class="rp-toc-item rp-link" title="wLightBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">wLightBox</span></a><a href="#主要支持的功能-19" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-3" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#wlightbox-pro" class="rp-toc-item rp-link" title="wLightBox PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">wLightBox PRO</span></a><a href="#主要支持的功能-20" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-4" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#wlightboxs" class="rp-toc-item rp-link" title="wLightBoxS" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">wLightBoxS</span></a><a href="#主要支持的功能-21" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#dacboxd-dc" class="rp-toc-item rp-link" title="dacBoxD DC" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">dacBoxD DC</span></a><a href="#主要支持的功能-22" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-5" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#wlightboxs-pro" class="rp-toc-item rp-link" title="wLightBoxS PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">wLightBoxS PRO</span></a><a href="#主要支持的功能-23" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#pixelbox" class="rp-toc-item rp-link" title="pixelBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">pixelBox</span></a><a href="#主要支持的功能-24" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#tempsensor" class="rp-toc-item rp-link" title="tempSensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tempSensor</span></a><a href="#主要支持的功能-25" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#tempsensorac" class="rp-toc-item rp-link" title="tempSensorAC" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tempSensorAC</span></a><a href="#主要支持的功能-26" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#tempsensor-pro" class="rp-toc-item rp-link" title="tempSensor PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tempSensor PRO</span></a><a href="#主要支持的功能-27" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#tempsensor-din" class="rp-toc-item rp-link" title="tempSensor DIN" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tempSensor DIN</span></a><a href="#主要支持的功能-28" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#floodsensor" class="rp-toc-item rp-link" title="floodSensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">floodSensor</span></a><a href="#主要支持的功能-29" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#humiditysensor" class="rp-toc-item rp-link" title="humiditySensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">humiditySensor</span></a><a href="#主要支持的功能-30" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#rainsensor" class="rp-toc-item rp-link" title="rainSensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">rainSensor</span></a><a href="#主要支持的功能-31" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#inputsensord" class="rp-toc-item rp-link" title="inputSensorD" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">inputSensorD</span></a><a href="#主要支持的功能-32" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#inputsensorq" class="rp-toc-item rp-link" title="inputSensorQ" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">inputSensorQ</span></a><a href="#主要支持的功能-33" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#airsensor" class="rp-toc-item rp-link" title="airSensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">airSensor</span></a><a href="#主要支持的功能-34" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#co2sensor" class="rp-toc-item rp-link" title="co2Sensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">co2Sensor</span></a><a href="#主要支持的功能-35" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#windsensor-pro" class="rp-toc-item rp-link" title="windSensor PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">windSensor PRO</span></a><a href="#主要支持的功能-36" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#luxsensor" class="rp-toc-item rp-link" title="luxSensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">luxSensor</span></a><a href="#主要支持的功能-37" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#opensensor" class="rp-toc-item rp-link" title="openSensor" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">openSensor</span></a><a href="#主要支持的功能-38" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-6" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#tanksensor-pro" class="rp-toc-item rp-link" title="tankSensor PRO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tankSensor PRO</span></a><a href="#主要支持的功能-39" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#energymeter-din" class="rp-toc-item rp-link" title="energyMeter DIN" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">energyMeter DIN</span></a><a href="#主要支持的功能-40" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-7" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#actionboxactionboxs-和-proxibox" class="rp-toc-item rp-link" title="actionBox、actionBoxS 和 proxiBox" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">actionBox、actionBoxS 和 proxiBox</span></a><a href="#在-home-assistant-中生成兼容的-webhook" class="rp-toc-item rp-link" title="在 Home Assistant 中生成兼容的 webhook" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">在 Home Assistant 中生成兼容的 webhook</span></a><a href="#在-wbox-应用中配置设备" class="rp-toc-item rp-link" title="在 wBox 应用中配置设备" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">在 wBox 应用中配置设备</span></a><a href="#配有-actionbox-或-simon-go-control-中枢的遥控器" class="rp-toc-item rp-link" title="配有 actionBox 或 Simon GO Control 中枢的遥控器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配有 actionBox 或 Simon GO Control 中枢的遥控器</span></a><a href="#在-wbox-应用中配置遥控器" class="rp-toc-item rp-link" title="在 wBox 应用中配置遥控器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">在 wBox 应用中配置遥控器</span></a><a href="#blebox-inside---simon-24-go" class="rp-toc-item rp-link" title="&quot;BleBox inside&quot; - Simon 24 GO" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">"BleBox inside" - Simon 24 GO</span></a><a href="#simon-24-go-shutter-nez1w01" class="rp-toc-item rp-link" title="Simon 24 GO SHUTTER (NEZ1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO SHUTTER (NEZ1W.01)</span></a><a href="#主要支持的功能-41" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-switchshutt" class="rp-toc-item rp-link" title="Simon 24 GO SWITCHSHUTT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO SWITCHSHUTT</span></a><a href="#主要支持的功能-42" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-switch-new1w01" class="rp-toc-item rp-link" title="Simon 24 GO SWITCH (NEW1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO SWITCH (NEW1W.01)</span></a><a href="#主要支持的功能-43" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-switch-d-new2w01" class="rp-toc-item rp-link" title="Simon 24 GO SWITCH D (NEW2W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO SWITCH D (NEW2W.01)</span></a><a href="#主要支持的功能-44" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-switch-q-new4w01" class="rp-toc-item rp-link" title="Simon 24 GO SWITCH Q (NEW4W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO SWITCH Q (NEW4W.01)</span></a><a href="#主要支持的功能-45" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-dimmer-230v-nesl1w01" class="rp-toc-item rp-link" title="Simon 24 GO DIMMER 230V (NESL1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO DIMMER 230V (NESL1W.01)</span></a><a href="#主要支持的功能-46" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-led-mono" class="rp-toc-item rp-link" title="Simon 24 GO LED MONO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO LED MONO</span></a><a href="#主要支持的功能-47" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-24-go-rgbw-nesrgb1w01" class="rp-toc-item rp-link" title="Simon 24 GO RGBW (NESRGB1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO RGBW (NESRGB1W.01)</span></a><a href="#主要支持的功能-48" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-8" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#simon-24-go-control-nek1w01-和-simon-24-go-groupshutt" class="rp-toc-item rp-link" title="Simon 24 GO CONTROL (NEK1W.01) 和 Simon 24 GO GROUPSHUTT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO CONTROL (NEK1W.01) 和 Simon 24 GO GROUPSHUTT</span></a><a href="#simon-24-go-control-b-nenb1w01" class="rp-toc-item rp-link" title="Simon 24 GO CONTROL B (NENB1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 24 GO CONTROL B (NENB1W.01)</span></a><a href="#blebox-inside---simon-54-go" class="rp-toc-item rp-link" title="&quot;BleBox inside&quot; - Simon 54 GO" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">"BleBox inside" - Simon 54 GO</span></a><a href="#simon-54-go-shutter-dez1w01" class="rp-toc-item rp-link" title="Simon 54 GO SHUTTER (DEZ1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO SHUTTER (DEZ1W.01)</span></a><a href="#主要支持的功能-49" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-switchshutt" class="rp-toc-item rp-link" title="Simon 54 GO SWITCHSHUTT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO SWITCHSHUTT</span></a><a href="#主要支持的功能-50" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-switch-dew1wa01" class="rp-toc-item rp-link" title="Simon 54 GO SWITCH (DEW1WA.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO SWITCH (DEW1WA.01)</span></a><a href="#主要支持的功能-51" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-switch-d-dew2w01" class="rp-toc-item rp-link" title="Simon 54 GO SWITCH D (DEW2W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO SWITCH D (DEW2W.01)</span></a><a href="#主要支持的功能-52" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-switch-q-dew4w01" class="rp-toc-item rp-link" title="Simon 54 GO SWITCH Q (DEW4W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO SWITCH Q (DEW4W.01)</span></a><a href="#主要支持的功能-53" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-dimmer-230v-desl1w01" class="rp-toc-item rp-link" title="Simon 54 GO DIMMER 230V (DESL1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO DIMMER 230V (DESL1W.01)</span></a><a href="#主要支持的功能-54" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-led-mono-desw1w01" class="rp-toc-item rp-link" title="Simon 54 GO LED MONO (DESW1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO LED MONO (DESW1W.01)</span></a><a href="#主要支持的功能-55" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-54-go-rgbw-desrgb1w01" class="rp-toc-item rp-link" title="Simon 54 GO RGBW (DESRGB1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO RGBW (DESRGB1W.01)</span></a><a href="#主要支持的功能-56" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#附加功能-9" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#simon-54-go-control-dek1w01-和-simon-54-go-groupshutt" class="rp-toc-item rp-link" title="Simon 54 GO CONTROL (DEK1W.01) 和 Simon 54 GO GROUPSHUTT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO CONTROL (DEK1W.01) 和 Simon 54 GO GROUPSHUTT</span></a><a href="#simon-54-go-control-b-denb1w01" class="rp-toc-item rp-link" title="Simon 54 GO CONTROL B (DENB1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 54 GO CONTROL B (DENB1W.01)</span></a><a href="#blebox-inside---simon-55-go" class="rp-toc-item rp-link" title="&quot;BleBox inside&quot; - Simon 55 GO" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">"BleBox inside" - Simon 55 GO</span></a><a href="#simon-55-go-shutter-tez1w01" class="rp-toc-item rp-link" title="Simon 55 GO SHUTTER (TEZ1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO SHUTTER (TEZ1W.01)</span></a><a href="#主要支持的功能-57" class="rp-toc-item rp-link" title="主要支持的功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">主要支持的功能</span></a><a href="#simon-55-go-socket-tegz1w02" class="rp-toc-item rp-link" title="Simon 55 GO SOCKET (TEGZ1W.02)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO SOCKET (TEGZ1W.02)</span></a><a href="#支持的主要功能" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-switchshutt" class="rp-toc-item rp-link" title="Simon 55 GO SWITCHSHUTT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO SWITCHSHUTT</span></a><a href="#支持的主要功能-1" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-switch-tew1w01" class="rp-toc-item rp-link" title="Simon 55 GO SWITCH (TEW1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO SWITCH (TEW1W.01)</span></a><a href="#支持的主要功能-2" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-switch-d-tew2w01" class="rp-toc-item rp-link" title="Simon 55 GO SWITCH D (TEW2W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO SWITCH D (TEW2W.01)</span></a><a href="#支持的主要功能-3" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-switch-q-tew4w01" class="rp-toc-item rp-link" title="Simon 55 GO SWITCH Q (TEW4W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO SWITCH Q (TEW4W.01)</span></a><a href="#支持的主要功能-4" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-dimmer-230v-tesl1w01" class="rp-toc-item rp-link" title="Simon 55 GO DIMMER 230V (TESL1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO DIMMER 230V (TESL1W.01)</span></a><a href="#支持的主要功能-5" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-led-mono-tesw1w01" class="rp-toc-item rp-link" title="Simon 55 GO LED MONO (TESW1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO LED MONO (TESW1W.01)</span></a><a href="#支持的主要功能-6" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-rgbw-tesrgb1w01" class="rp-toc-item rp-link" title="Simon 55 GO RGBW (TESRGB1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO RGBW (TESRGB1W.01)</span></a><a href="#支持的主要功能-7" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#附加功能-10" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#simon-55-go-thermo-tetd2w01" class="rp-toc-item rp-link" title="Simon 55 GO THERMO (TETD2W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO THERMO (TETD2W.01)</span></a><a href="#支持的主要功能-8" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#simon-55-go-control-tek1w01-和-simon-55-go-groupshutt" class="rp-toc-item rp-link" title="Simon 55 GO CONTROL (TEK1W.01) 和 Simon 55 GO GROUPSHUTT" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO CONTROL (TEK1W.01) 和 Simon 55 GO GROUPSHUTT</span></a><a href="#simon-55-go-control-b-tenb1w01" class="rp-toc-item rp-link" title="Simon 55 GO CONTROL B (TENB1W.01)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Simon 55 GO CONTROL B (TENB1W.01)</span></a><a href="#blebox-inside---其他制造商" class="rp-toc-item rp-link" title="&quot;BleBox inside&quot; - 其他制造商" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">"BleBox inside" - 其他制造商</span></a><a href="#fakro-ftp-vftu-v-wifi" class="rp-toc-item rp-link" title="FAKRO FTP-V/FTU-V WiFi" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">FAKRO FTP-V/FTU-V WiFi</span></a><a href="#支持的主要功能-9" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#fakro-arfarp-wifi" class="rp-toc-item rp-link" title="FAKRO ARF/ARP WiFi" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">FAKRO ARF/ARP WiFi</span></a><a href="#支持的主要功能-10" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#fakro-arzamzvmz-wifi" class="rp-toc-item rp-link" title="FAKRO ARZ/AMZ/VMZ WiFi" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">FAKRO ARZ/AMZ/VMZ WiFi</span></a><a href="#支持的主要功能-11" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#sabaj-tv-k-smrt-4---wifi-rj-45" class="rp-toc-item rp-link" title="SABAJ TV K-SMRT-4 - WIFI RJ-45" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">SABAJ TV K-SMRT-4 - WIFI RJ-45</span></a><a href="#支持的主要功能-12" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#wiśniowski-rico" class="rp-toc-item rp-link" title="Wiśniowski RiCo" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Wiśniowski RiCo</span></a><a href="#附加功能-11" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#polfendo-smartgatecontrol" class="rp-toc-item rp-link" title="Polfendo smartGateControl" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Polfendo smartGateControl</span></a><a href="#支持的主要功能-13" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#plast-met-smart-light-bosspio" class="rp-toc-item rp-link" title="Plast-met SMART LIGHT BOSSPIO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Plast-met SMART LIGHT BOSSPIO</span></a><a href="#支持的主要功能-14" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#plast-met-smart-light-simpio" class="rp-toc-item rp-link" title="Plast-met SMART LIGHT SIMPIO" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Plast-met SMART LIGHT SIMPIO</span></a><a href="#支持的主要功能-15" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#tedee-relay-module" class="rp-toc-item rp-link" title="Tedee relay module" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Tedee relay module</span></a><a href="#支持的主要功能-16" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#darco-ero-32ws-0" class="rp-toc-item rp-link" title="DARCO ERO-32WS-0" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">DARCO ERO-32WS-0</span></a><a href="#支持的主要功能-17" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#selt-pergola-dc" class="rp-toc-item rp-link" title="SELT pergola DC" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">SELT pergola DC</span></a><a href="#支持的主要功能-18" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#selt-smartscreen" class="rp-toc-item rp-link" title="SELT smartScreen" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">SELT smartScreen</span></a><a href="#支持的主要功能-19" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#wikęd-doorunit" class="rp-toc-item rp-link" title="Wikęd doorUnit" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Wikęd doorUnit</span></a><a href="#支持的主要功能-20" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#pstryk-smartenergymeter" class="rp-toc-item rp-link" title="Pstryk smartEnergyMeter" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Pstryk smartEnergyMeter</span></a><a href="#支持的主要功能-21" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#附加功能-12" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#drutex-smartwindow" class="rp-toc-item rp-link" title="Drutex SmartWindow" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Drutex SmartWindow</span></a><a href="#支持的主要功能-22" class="rp-toc-item rp-link" title="支持的主要功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的主要功能</span></a><a href="#附加功能-13" class="rp-toc-item rp-link" title="附加功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">附加功能</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#日落时关闭卷帘" class="rp-toc-item rp-link" title="日落时关闭卷帘" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">日落时关闭卷帘</span></a><a href="#离家时关闭大门" class="rp-toc-item rp-link" title="离家时关闭大门" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">离家时关闭大门</span></a><a href="#风速过高时关闭卷帘" class="rp-toc-item rp-link" title="风速过高时关闭卷帘" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">风速过高时关闭卷帘</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#设备未被自动发现" class="rp-toc-item rp-link" title="设备未被自动发现" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备未被自动发现</span></a><a href="#症状" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#集成显示为不可用" class="rp-toc-item rp-link" title="集成显示为不可用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集成显示为不可用</span></a><a href="#症状-1" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#描述-1" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-1" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#tanksensor-探头未配置" class="rp-toc-item rp-link" title="tankSensor 探头未配置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tankSensor 探头未配置</span></a><a href="#症状-2" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#描述-2" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-2" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["00"],{GI(e,r,s){s.N(r);var d=s.r("X1"),i=s.r("l");function n(e){let r={a:"a",br:"br",code:"code",h1:"h1",h2:"h2",h3:"h3",h4:"h4",li:"li",ol:"ol",p:"p",strong:"strong",...i.R(),...e.components};return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)(r.h1,{id:"home-assistant-正在迁移到-discord",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-正在迁移到-discord",children:"#"}),"Home Assistant 正在迁移到 Discord"]}),`
+`,(0,d.jsxs)(r.p,{children:["社区在成长，事物在变化。我们理解有些人不喜欢变化，这正是我们努力让聊天平台从 Gitter 平滑过渡到 ",(0,d.jsx)(r.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"Discord"})," 的原因，希望对每个人都尽可能顺利。现在只需",(0,d.jsx)(r.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"轻轻一点"}),"即可加入我们！"]}),`
+`,(0,d.jsxs)(r.p,{children:["点击 ",(0,d.jsx)(r.code,{children:"Read on →"})," 了解更多关于我们迁移的原因。"]}),`
+`,`
+`,(0,d.jsxs)(r.h3,{id:"轻松加入",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#轻松加入",children:"#"}),"轻松加入"]}),`
+`,(0,d.jsx)(r.p,{children:"Discord 是一个非常容易加入的平台。新用户无需先创建账户即可立即加入对话。只需提供你的名字，你就进来了！"}),`
+`,(0,d.jsx)(r.p,{children:"这对我们来说非常有价值，将使 Home Assistant 比以往更加易于接触。"}),`
+`,(0,d.jsxs)(r.h3,{id:"出色的应用",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#出色的应用",children:"#"}),"出色的应用"]}),`
+`,(0,d.jsx)(r.p,{children:"关于 Gitter，我们最不喜欢的就是它为 iOS 和 Android 设备提供的应用质量。而 Discord 拥有我们试用过的最快、功能最丰富的移动应用！对于那些喜欢直接从手机向聊天室发布图片的人来说……现在可以了。不仅如此，他们还为 Windows、macOS 甚至 Linux 提供了打磨精良的客户端。如果你更喜欢基于浏览器的聊天客户端，他们的网页客户端将非常适合你。"}),`
+`,(0,d.jsxs)(r.h3,{id:"管理工具",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#管理工具",children:"#"}),"管理工具"]}),`
+`,(0,d.jsx)(r.p,{children:"到目前为止我们相当幸运，聊天室中没有太多不当行为（垃圾信息发送者、捣乱者等）。然而，随着社区不断壮大，这个常见问题可能会出现。Discord 拥有的功能可以帮助我们在这种行为失控之前将其制止。"}),`
+`,(0,d.jsxs)(r.h3,{id:"出色的多服务器支持",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#出色的多服务器支持",children:"#"}),"出色的多服务器支持"]}),`
+`,(0,d.jsxs)(r.p,{children:["你已经有 Discord 账户了吗？太好了！你可以使用该账户立即",(0,d.jsx)(r.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"加入对话"}),"。一个 Discord 账户可用于所有 Discord 服务器。在服务器之间切换或加入新服务器都非常容易。Discord 消息还可以跨服务器使用，因此你的私人对话不会局限于单个服务器。"]}),`
+`,(0,d.jsxs)(r.h3,{id:"托管服务",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#托管服务",children:"#"}),"托管服务"]}),`
+`,(0,d.jsx)(r.p,{children:"我们是自托管应用和服务的忠实粉丝，但大家都知道它们需要相当多的维护和关注才能保持平稳运行。Discord 托管在它们自己的服务器上，所以最好让它们维护服务，而我们则专注于改进 Home Assistant，为你带来新的、令人兴奋的功能！"}),`
+`,(0,d.jsxs)(r.h3,{id:"功能丰富",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#功能丰富",children:"#"}),"功能丰富"]}),`
+`,(0,d.jsxs)(r.p,{children:["语法高亮、语音聊天、搜索聊天室、私信，甚至自定义表情符号！Discord 拥有一套出色的功能，将让我们在很长一段时间内都感到满意。（悄悄告诉你……加入我们的服务器后，去看看 ",(0,d.jsx)(r.code,{children:":ponder:"})," 表情符号吧！）"]}),`
+`,(0,d.jsxs)(r.h2,{id:"加入我们",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#加入我们",children:"#"}),"加入我们！"]}),`
+`,(0,d.jsxs)(r.p,{children:["你被说服并准备好切换了吗？加入我们，我们只有",(0,d.jsx)(r.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"一键之遥"}),"！"]}),`
+`,(0,d.jsx)(r.p,{children:"还没有被说服？请花一点时间在下面的评论中联系我们，就这一变化提供你的反馈，以便我们帮助你和其他所有人更轻松地完成切换。"}),`
+`,(0,d.jsxs)(r.h2,{id:"细则",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#细则",children:"#"}),"细则……"]}),`
+`,(0,d.jsxs)(r.p,{children:["在切换聊天平台的过程中，我们决定为聊天社区制定一套我们认为非常公平的规则。随着社区的发展，这些规则可能会发生变化。另外，请务必查看 ",(0,d.jsx)(r.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"#welcome-rules"})," 频道，以获取我们聊天服务器的最新规则。"]}),`
+`,(0,d.jsxs)(r.h3,{id:"规则",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#规则",children:"#"}),"规则……"]}),`
+`,(0,d.jsxs)(r.h4,{id:"规则-1",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#规则-1",children:"#"}),"规则："]}),`
+`,(0,d.jsxs)(r.p,{children:[(0,d.jsx)(r.strong,{children:"在参与对话之前"}),"，请仔细阅读这些规则。"]}),`
+`,(0,d.jsxs)(r.ol,{children:[`
+`,(0,d.jsxs)(r.li,{children:[`
+`,(0,d.jsxs)(r.p,{children:[(0,d.jsx)(r.strong,{children:"新成员：欢迎！"})," 首先请阅读 ",(0,d.jsx)(r.a,{href:"/faq/",children:"FAQ"}),"。欢迎自我介绍，我们在这里都是朋友！"]}),`
+`]}),`
+`,(0,d.jsxs)(r.li,{children:[`
+`,(0,d.jsxs)(r.p,{children:["如果你有问题，请在发帖前先查看 ",(0,d.jsx)(r.a,{href:"/faq/",children:"FAQ"})," 和",(0,d.jsx)(r.a,{href:"/docs/",children:"相关文档"}),"。"]}),`
+`]}),`
+`,(0,d.jsxs)(r.li,{children:[`
+`,(0,d.jsxs)(r.p,{children:["不要侮辱、贬低或辱骂社区成员。任何关于辱骂行为的举报都将被严肃对待，",(0,d.jsx)(r.strong,{children:"并会导致封禁。"})]}),`
+`]}),`
+`,(0,d.jsxs)(r.li,{children:[`
+`,(0,d.jsxs)(r.p,{children:["我们的版主们热心地志愿贡献时间，帮助为每个人维护这个美好的社区。任何针对他们或关于他们的不当或无建设性的评论",(0,d.jsx)(r.strong,{children:"都将导致封禁。"})]}),`
+`]}),`
+`,(0,d.jsxs)(r.li,{children:[`
+`,(0,d.jsxs)(r.p,{children:[(0,d.jsx)(r.a,{href:"https://discord.gg/8X8DTH4",rel:"noopener noreferrer",target:"_blank",children:"#devs"})," 仅用于",(0,d.jsx)(r.strong,{children:"开发讨论"}),"。",(0,d.jsx)(r.a,{href:"https://discord.gg/pywKZRT",rel:"noopener noreferrer",target:"_blank",children:"#general"})," 用于一般讨论、支持问题以及为他人提供帮助。请根据讨论内容使用相应的频道。"]}),`
+`]}),`
+`,(0,d.jsxs)(r.li,{children:[`
+`,(0,d.jsx)(r.p,{children:"不容忍垃圾信息，包括但不限于：自我推广、刷屏、代码墙（超过 15 行）以及未经批准的机器人。"}),`
+`]}),`
+`]}),`
+`,(0,d.jsx)(r.p,{children:'这些规则不容随意解读，不存在"漏洞"。任何声称自己没有违反规则是因为"规则里没写"的人，都将受到相应的处罚。如果你对某些事情不确定，请询问我本人（@dale3h）或社区。'}),`
+`,(0,d.jsxs)(r.p,{children:["如果你对服务器上的任何事情或任何人有任何问题，请私信（PM）我（@dale3h）并提供相关细节。",(0,d.jsx)(r.strong,{children:"如果我不知情，我无法帮助任何人。"})]}),`
+`,(0,d.jsxs)(r.h4,{id:"违规与封禁",children:[(0,d.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#违规与封禁",children:"#"}),"违规与封禁："]}),`
+`,(0,d.jsxs)(r.p,{children:["一次严重违规，或未理会轻微违规的警告，",(0,d.jsx)(r.strong,{children:"将被处以封禁"}),"。这一点没有商量余地。"]}),`
+`,(0,d.jsx)(r.p,{children:"谨启，"}),`
+`,(0,d.jsxs)(r.p,{children:[(0,d.jsx)(r.strong,{children:"Dale Higgs"}),(0,d.jsx)(r.br,{}),`
+Home Assistant 社区负责人`]})]})}function h(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...i.R(),...e.components};return r?(0,d.jsx)(r,{...e,children:(0,d.jsx)(n,{...e})}):n(e)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2017-07-03-home-assistant-is-moving-to-discord.md"]={toc:[{id:"轻松加入",text:"轻松加入",depth:3},{id:"出色的应用",text:"出色的应用",depth:3},{id:"管理工具",text:"管理工具",depth:3},{id:"出色的多服务器支持",text:"出色的多服务器支持",depth:3},{id:"托管服务",text:"托管服务",depth:3},{id:"功能丰富",text:"功能丰富",depth:3},{id:"加入我们",text:"加入我们！",depth:2},{id:"细则",text:"细则……",depth:2},{id:"规则",text:"规则……",depth:3},{id:"规则-1",text:"规则：",depth:4},{id:"违规与封禁",text:"违规与封禁：",depth:4}],title:"Home Assistant 正在迁移到 Discord",headingTitle:"Home Assistant 正在迁移到 Discord",frontmatter:{title:"Home Assistant 正在迁移到 Discord",description:"Home Assistant 聊天社区正在迁移到 Discord。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Home Assistant 聊天社区正在迁移到 Discord。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},s.d(r,{},{default:h})}}]);

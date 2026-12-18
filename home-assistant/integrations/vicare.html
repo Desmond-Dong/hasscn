@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viessmann ViCare - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-3f694f8030f5.d31c29b753.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Viessmann ViCare - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 Viessmann 供暖、通风和能源设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/vicare.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/vicare.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 Viessmann 供暖、通风和能源设备与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/vicare.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/vicare.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="viessmann-vicare"><a href="#viessmann-vicare" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Viessmann ViCare</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Viessmann ViCare</strong> 集成 将 Home Assistant 连接到 <a href="https://www.viessmann-climatesolutions.com" target="_blank" rel="noopener noreferrer" class="rp-link">Viessmann</a> 云，即 ViCare 应用所使用的同一个云。它显示您的设备上报的数值，并让您可以从 Home Assistant 控制供暖、生活热水（<abbr title="domestic hot water">DHW</abbr>）和通风。</p>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>您在 ViCare 应用中能看到的设备都可以添加到 Home Assistant。该集成可识别以下设备系列：</p>
+<ul>
+<li><strong>燃气锅炉</strong>：Vitodens、Vitocrossal 和 Vitopend</li>
+<li><strong>燃油锅炉</strong>：Vitoladens、Vitorondens 和 Vitoradial</li>
+<li><strong>颗粒燃料锅炉</strong>：Vitoligno</li>
+<li><strong>热泵</strong>：Vitocal，包括 Vitocaldens 等混合系统</li>
+<li><strong>燃料电池供暖</strong>：Vitovalor 和 Vitoblo</li>
+<li><strong>电力储存</strong>：Vitocharge VX3</li>
+<li><strong>通风</strong>：Vitoair 和 Vitovent 机组，以及 Vitopure 空气净化器</li>
+<li><strong>软水器</strong>：Vitoset Aqua</li>
+<li><strong>ViCare Smart Climate</strong>：散热器恒温器、房间传感器、地暖分配器和中继器</li>
+</ul>
+<p>内置 Wi-Fi 的新设备直接连接到云。较旧的设备需要 Vitoconnect 网关。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>Home Assistant 需要在 Viessmann 开发者门户中拥有自己的 API 客户端：</p>
+<ol>
+<li>使用您的 ViCare 应用账户登录 <a href="https://app.developer.viessmann-climatesolutions.com" target="_blank" rel="noopener noreferrer" class="rp-link">Viessmann 开发者门户</a>。</li>
+<li>在仪表盘的 <strong>Clients</strong> 部分，选择 <strong>Add</strong> 并使用以下设置创建一个客户端：
+<ul>
+<li><strong>Name</strong>：<code>HomeAssistant</code></li>
+<li><strong>Redirect URIs</strong>：<code>https://my.home-assistant.io/redirect/oauth</code></li>
+<li>如果表单提供 <strong>Google reCAPTCHA</strong>，请将其禁用。</li>
+</ul>
+</li>
+<li>复制新客户端的 <strong>Client ID</strong>。</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+新客户端可能需要长达一小时才能生效。在此之前，Home Assistant 找不到任何设备。</p></div></div>
+<p>当 Home Assistant 在设置过程中要求输入应用凭据时，请输入 <strong>Client ID</strong>。<strong>Client Secret</strong> 字段不会被使用，因此您可以输入任意值。</p>
+<p>API 访问是免费的。Viessmann 目前不提供付费方案。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Viessmann ViCare hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=vicare" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=vicare" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Viessmann ViCare</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p>该集成为设备上报的数据点创建实体，因此实体因设备而异。单个物理设备通常具有多种类型的实体。</p>
+<h3 class="rp-toc-include" id="供暖"><a href="#供暖" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>供暖</h3>
+<p>每个供暖回路都有一个 <strong>Heating</strong> 气候实体。如果设备测量室温，它显示室温，否则显示供水温度。</p>
+<p>气候实体的 HVAC 模式映射到 Viessmann 的运行模式：</p>
+<ul>
+<li><code>off</code>：<code>standby</code>，关闭供暖和生活热水。没有待机功能的设备则使用 <code>dhw</code>（仅热水）或 <code>forcedReduced</code>。</li>
+<li><code>heat</code>：<code>forcedNormal</code>，持续以正常温度供暖。</li>
+<li><code>auto</code>：设备支持的 <code>dhwAndHeatingCooling</code>、<code>dhwAndHeating</code>、<code>heatingCooling</code> 和 <code>heating</code> 中的第一个。这些模式遵循设备中编程的时间表，在降低温度和正常温度之间切换。</li>
+<li><code>cool</code>：<code>cooling</code>，适用于可以制冷的热泵。</li>
+</ul>
+<p>每个供暖回路还有一个 <strong>Operating mode</strong> 选择器，提供设备上报的所有运行模式，例如 <strong>DHW only</strong>、<strong>DHW and heating</strong> 或 <strong>Standby</strong>。气候实体将其中多个模式映射到同一个 HVAC 模式，但选择器会直接设置每一个模式。</p>
+<p><code>climate.set_temperature</code> 动作会更改当前活动程序的温度：遵循您的时间表的降低温度或正常温度，或者如果预设处于活动状态则为该预设的温度。预设 <em>eco</em> 和 <em>comfort</em> 是 Viessmann 的同名程序，并在 8 小时后结束。Eco 将目标温度降低 3 °C，comfort 则加热到您配置的温度。数字实体用于设置降低、正常和 comfort 程序的温度，以及供暖曲线的斜率和偏移。</p>
+<p>假期程序显示为 <strong>Holiday</strong> 和 <strong>Holiday at home</strong> 二进制传感器，并带有其开始和结束日期的传感器。</p>
+<h3 class="rp-toc-include" id="热水"><a href="#热水" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>热水</h3>
+<p><strong>Domestic hot water</strong> 热水器实体显示热水温度并设置其目标温度。它无法打开或关闭热水。如果您的设备有 <strong>DHW operating mode</strong> 选择器，请使用它，或使用供暖回路的 <strong>Operating mode</strong> 选择器。</p>
+<p><strong>Activate one-time charge</strong> 按钮加热热水一次，也可以在时间表之外进行。根据设备的不同，它会加热到正常温度或 <strong>DHW secondary temperature</strong>。<strong>Deactivate one-time charge</strong> 按钮可停止加热。</p>
+<p>如果您的设备有生活热水循环泵，您可以使用 <a href="/home-assistant/actions/vicare.get_circulation_schedule/" class="rp-link">Get circulation schedule</a> 动作读取其每周时间表，并使用 <a href="/home-assistant/actions/vicare.set_circulation_schedule/" class="rp-link">Set circulation schedule</a> 动作进行更改。</p>
+<h3 class="rp-toc-include" id="通风"><a href="#通风" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通风</h3>
+<p>通风机组显示为带有其风速和预设的风扇。它们的快速模式（quickmode），例如 <strong>Intensive</strong>、<strong>Eco</strong>、<strong>Boost</strong> 和 <strong>Silent</strong>，显示为开关。一次只能激活一个快速模式，因此在打开另一个之前请先关闭当前激活的模式。</p>
+<h3 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h3>
+<p>传感器和二进制传感器涵盖温度、压力、能源和燃气消耗、压缩机和燃烧器状态等，具体取决于您的设备上报的内容。</p>
+<p>ViCare 房间控制的各个房间显示为名为 <strong>Room 0</strong>、<strong>Room 1</strong> 等的独立设备，每个设备都有一个温度传感器和一个湿度传感器，以及一个 <strong>Window</strong> 和一个 <strong>Condensation risk</strong> 二进制传感器。Viessmann API 不提供房间名称，因此请根据需要重命名设备并将其分配到区域。</p>
+<p>Vitoset Aqua 软水器具有以下传感器：</p>
+<ul>
+<li><strong>Salt supply</strong>：盐可使用的天数</li>
+<li><strong>Water consumption</strong>：总用水量（升）</li>
+<li><strong>Water consumption today</strong>：今日用水量（升）</li>
+<li><strong>Water flow</strong>：当前水流量（升/分钟）</li>
+</ul>
+<p>上报其产生热量的热泵具有以下传感器：</p>
+<ul>
+<li><strong>Heat production</strong>：当前热输出</li>
+<li><strong>Heating heat production today</strong>：今日用于供暖的热量</li>
+<li><strong>DHW heat production today</strong>：今日用于生活热水的热量</li>
+</ul>
+<p>上报其内部泵的设备有一个 <strong>Internal pump</strong> 二进制传感器，显示泵是否正在运行。</p>
+<p>上报其内部泵调节幅度的设备具有以下传感器：</p>
+<ul>
+<li><strong>Internal pump modulation</strong>：内部泵的当前调节幅度（百分比）</li>
+<li><strong>Internal pump target modulation</strong>：设备向内部泵请求的调节幅度（百分比）</li>
+</ul>
+<p>并非每个设备都同时上报两者。有些燃气锅炉只上报目标值。</p>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="viessmann-vicare-自动化示例"><a href="#viessmann-vicare-自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Viessmann ViCare 自动化示例</h2>
+<p>将供暖接入 Home Assistant 后，您可以将其与其他设备结合使用，例如太阳能系统或气象站。以下是一些入门示例。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p></div></div>
+<h3 class="rp-toc-include" id="自动化利用太阳能盈余加热热水"><a href="#自动化利用太阳能盈余加热热水" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：利用太阳能盈余加热热水</h3>
+<p>当您向电网输送超过 2 kW 太阳能电力持续 10 分钟时，将热水目标温度提高到 60 °C。设备仅在其热水时间表的时间段内加热热水，因此请确保时间表覆盖日照时段。在此示例中，电网功率传感器以负值表示输出。请使用第二个自动化（例如在晚上）再次降低目标温度。</p>
+<ul>
+<li><strong>触发器</strong>：数值状态越过阈值
+<ul>
+<li><strong>实体</strong>：您的电网功率传感器</li>
+<li><strong>低于</strong>：<code>-2000</code></li>
+<li><strong>持续</strong>：10 分钟</li>
+</ul>
+</li>
+<li><strong>动作</strong>：设置热水器目标温度
+<ul>
+<li><strong>目标</strong>：您设备的 <strong>Domestic hot water</strong> 实体</li>
+<li><strong>温度</strong>：<code>60</code></li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>用富余太阳能加热热水的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Hot water boost with solar surplus&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: sensor.grid_power</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      below: -2000</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      for: &quot;00:10:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: water_heater.set_temperature</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: water_heater.vitocal_domestic_hot_water</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        temperature: 60</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化仅在夏季使用热水"><a href="#自动化仅在夏季使用热水" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：仅在夏季使用热水</h3>
+<p>一旦室外持续一天保持温暖，就停止供暖，并继续供应热水。</p>
+<ul>
+<li><strong>触发器</strong>：数值状态越过阈值
+<ul>
+<li><strong>实体</strong>：您设备的 <strong>Outside temperature</strong> 传感器</li>
+<li><strong>高于</strong>：<code>18</code></li>
+<li><strong>持续</strong>：24 小时</li>
+</ul>
+</li>
+<li><strong>动作</strong>：选择选项
+<ul>
+<li><strong>目标</strong>：您供暖回路的 <strong>Operating mode</strong> 选择器</li>
+<li><strong>选项</strong>：<strong>DHW only</strong></li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>仅在夏季供应热水的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Summer mode for the heating&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: sensor.vitocal_outside_temperature</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      above: 18</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      for: &quot;24:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: select.select_option</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: select.vitocal_operating_mode</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        option: dhw</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化供暖离线时通知"><a href="#自动化供暖离线时通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：供暖离线时通知</h3>
+<p>当您的供暖在 Home Assistant 中不可用一小时时收到通知，例如因为网关失去连接。</p>
+<ul>
+<li><strong>触发器</strong>：状态
+<ul>
+<li><strong>实体</strong>：您设备的 <strong>Heating</strong> 气候实体</li>
+<li><strong>到</strong>：不可用</li>
+<li><strong>持续</strong>：1 小时</li>
+</ul>
+</li>
+<li><strong>动作</strong>：发送通知消息
+<ul>
+<li><strong>目标</strong>：My Device（<code>notify.my_device</code>）</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>供暖离线时通知的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Heating offline&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: climate.vitocal_heating</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      to: unavailable</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      for: &quot;01:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: notify.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: notify.my_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        message: &quot;The heating has been offline in Home Assistant for an hour.&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化家中无人时暂停循环"><a href="#自动化家中无人时暂停循环" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：家中无人时暂停循环</h3>
+<p>此自动化在所有人离开时保存循环时间表，关闭泵，并在有人回来后恢复已保存的时间表。</p>
+<ul>
+<li><strong>触发器</strong>：数值状态越过阈值
+<ul>
+<li><strong>实体</strong>：Home</li>
+<li><strong>低于</strong>：<code>1</code></li>
+</ul>
+</li>
+<li><strong>动作</strong>：Viessmann ViCare: Get circulation schedule
+<ul>
+<li><strong>目标</strong>：Main water heater</li>
+<li><strong>响应变量</strong>：<code>saved</code></li>
+</ul>
+</li>
+<li><strong>动作</strong>：Viessmann ViCare: Set circulation schedule
+<ul>
+<li><strong>目标</strong>：Main water heater</li>
+<li><strong>Monday</strong> 至 <strong>Sunday</strong>：已选中，无时段</li>
+</ul>
+</li>
+<li><strong>动作</strong>：等待触发器
+<ul>
+<li><strong>触发器</strong>：数值状态越过阈值
+<ul>
+<li><strong>实体</strong>：Home</li>
+<li><strong>高于</strong>：<code>0</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>动作</strong>：Viessmann ViCare: Set circulation schedule
+<ul>
+<li><strong>目标</strong>：Main water heater</li>
+<li><strong>数据</strong>（YAML 模式）：热水器已保存的时间表，如示例 YAML 所示</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>无人在家时暂停循环的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Pause circulation while nobody is home&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: zone.home</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      below: 1</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: vicare.get_circulation_schedule</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: water_heater.main_water_heater</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      response_variable: saved</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: vicare.set_circulation_schedule</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: water_heater.main_water_heater</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        monday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        tuesday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        wednesday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        thursday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        friday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        saturday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        sunday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - wait_for_trigger:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        - trigger: numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          entity_id: zone.home</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          above: 0</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: vicare.set_circulation_schedule</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: water_heater.main_water_heater</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data: &quot;{{ saved[&#x27;water_heater.main_water_heater&#x27;] }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化周末关闭循环"><a href="#自动化周末关闭循环" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：周末关闭循环</h3>
+<p>此自动化在每周五晚上关闭周六和周日的循环泵。工作日的时间表保持不变。</p>
+<ul>
+<li><strong>触发器</strong>：时间
+<ul>
+<li><strong>在时间</strong>：<code>20:00:00</code></li>
+<li><strong>星期</strong>：Friday</li>
+</ul>
+</li>
+<li><strong>动作</strong>：Viessmann ViCare: Set circulation schedule
+<ul>
+<li><strong>目标</strong>：Main water heater</li>
+<li><strong>Saturday</strong> 和 <strong>Sunday</strong>：已选中，无时段</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>周末关闭循环的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Turn off circulation on weekends&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: time</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      at: &quot;20:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      weekday: fri</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: vicare.set_circulation_schedule</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: water_heater.main_water_heater</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        saturday: []</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        sunday: []</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>该集成每 60 秒轮询一次 Viessmann 云。同一网关后面的设备共享一个请求。如果有多个网关，间隔会随网关数量增加，以使总量保持在 API 限制之内：两个网关时每 120 秒一次，三个网关时每 180 秒一次。</p>
+<p>Viessmann 允许每个 API 客户端在 24 小时内进行 1,450 次 API 调用。轮询占用了其中大部分，而您从 Home Assistant 发送的每个命令也会计入。达到限制后，Viessmann 会阻止后续请求，直到 24 小时窗口结束，在此期间实体将变为不可用。ViCare 应用使用自己的客户端，不计入 Home Assistant 的限制。</p>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+请仅将您的 API 客户端用于一个 Home Assistant 安装。共享同一客户端 ID 的两个安装或其他工具也会共享其限制，并会触及该限制。</p></div></div>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li>数值的时效性取决于最近一次轮询。在 ViCare 应用或设备上所做的更改会在下一次轮询时显示在 Home Assistant 中。</li>
+<li>热水器实体仅设置目标温度。打开或关闭热水需通过运行模式选择器进行。</li>
+<li>Viessmann API 不提供 ViCare 房间控制的房间名称。</li>
+</ul>
+<h2 class="rp-toc-include" id="troubleshooting"><a href="#troubleshooting" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Troubleshooting</h2>
+<details>
+<summary>重定向 URI 无效</summary>
+<h3 class="rp-toc-include" id="symptom-the-browser-shows-invalid-redirection-uri"><a href="#symptom-the-browser-shows-invalid-redirection-uri" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: The browser shows &quot;Invalid redirection URI&quot;</h3>
+<p>在添加或重新认证集成时，您会在浏览器中看到此错误：</p>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>{&quot;error&quot;:&quot;invalid_request&quot;, &quot;error_description&quot;:&quot;Invalid redirection URI.&quot;}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="description"><a href="#description" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>Viessmann does not accept the redirect URI that Home Assistant sends for your <strong>Client ID</strong>. Either the redirect URI of your API client is not set, or the <strong>Client ID</strong> belongs to a client that does not allow it. The ViCare app&#x27;s client, which older guides use, only allows <code>vicare://oauth-callback/everest</code>, which Home Assistant cannot use.</p>
+<h4 class="rp-toc-include" id="resolution"><a href="#resolution" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>If you used a <strong>Client ID</strong> from an older guide, create your own API client (see <a href="#prerequisites" class="rp-link">prerequisites</a>) and use its <strong>Client ID</strong>.</li>
+<li>In the <a href="https://app.developer.viessmann-climatesolutions.com" target="_blank" rel="noopener noreferrer" class="rp-link">Viessmann developer portal</a>, set the <strong>Redirect URIs</strong> of your API client to exactly <code>https://my.home-assistant.io/redirect/oauth</code> and save. It may take up to an hour to become active.</li>
+<li>Add or re-authenticate the integration again.</li>
+</ol>
+</details>
+<details>
+<summary>客户端未注册</summary>
+<h3 class="rp-toc-include" id="symptom-the-browser-shows-client-not-registered"><a href="#symptom-the-browser-shows-client-not-registered" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: The browser shows &quot;Client not registered&quot;</h3>
+<p>在添加集成时，您会在浏览器中看到此错误：</p>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>{&quot;error&quot;:&quot;invalid_request&quot;, &quot;error_description&quot;:&quot;Client not registered.&quot;}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="description-1"><a href="#description-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>The <strong>Client ID</strong> sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old <strong>Client ID</strong> as an application credential and reuses it automatically, even after you remove the integration.</p>
+<h4 class="rp-toc-include" id="resolution-1"><a href="#resolution-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在右上角，选择三个点 [mdi:dots-vertical] 菜单并选择 <strong>Application credentials</strong>。</li>
+<li>选择 <strong>Viessmann ViCare</strong> 凭据，选择三个点 [mdi:dots-vertical] 菜单并选择 <strong>Delete</strong>。</li>
+<li>再次添加集成。设置过程现在会再次要求输入应用凭据；请输入您在 <a href="https://app.developer.viessmann-climatesolutions.com" target="_blank" rel="noopener noreferrer" class="rp-link">Viessmann 开发者门户</a>中当前客户端的 <strong>Client ID</strong>。</li>
+</ol>
+</details>
+<details>
+<summary>设备暂时不可用</summary>
+<h3 class="rp-toc-include" id="symptom-the-entities-of-a-device-are-unavailable-for-a-while"><a href="#symptom-the-entities-of-a-device-are-unavailable-for-a-while" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: The entities of a device are unavailable for a while</h3>
+<p>The entities of a device become unavailable and come back later. The Home Assistant log shows <code>GATEWAY_OFFLINE</code>.</p>
+<h4 class="rp-toc-include" id="description-2"><a href="#description-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>The Viessmann cloud loses contact with the gateway from time to time.</p>
+<h4 class="rp-toc-include" id="resolution-2"><a href="#resolution-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>Wait. The connection usually comes back on its own.</li>
+<li>If it does not, power cycle the gateway.</li>
+</ol>
+</details>
+<details>
+<summary>缺少设备或值</summary>
+<h3 class="rp-toc-include" id="symptom-a-device-has-only-a-few-entities-or-a-value-is-missing"><a href="#symptom-a-device-has-only-a-few-entities-or-a-value-is-missing" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Symptom: A device has only a few entities, or a value is missing</h3>
+<p>Your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant.</p>
+<h4 class="rp-toc-include" id="description-3"><a href="#description-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Description</h4>
+<p>The integration only creates entities for the data points that the Viessmann API reports for your device. A missing value most likely needs support in <a href="https://github.com/openviess/PyViCare" target="_blank" rel="noopener noreferrer" class="rp-link">PyViCare</a>, the library that reads the data for Home Assistant.</p>
+<h4 class="rp-toc-include" id="resolution-3"><a href="#resolution-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Resolution</h4>
+<ol>
+<li>Go to <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>, open the <strong>Viessmann ViCare</strong> integration, and select <strong>Download diagnostics</strong>. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.</li>
+<li>Open a <a href="https://github.com/openviess/PyViCare/issues/new" target="_blank" rel="noopener noreferrer" class="rp-link">new issue</a> in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.</li>
+</ol>
+</details>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程。集成移除后，您可以前往 <a href="https://app.developer.viessmann-climatesolutions.com" target="_blank" rel="noopener noreferrer" class="rp-link">Viessmann 开发者门户</a>并删除您为 Home Assistant 创建的客户端，从而移除该 API 客户端（假设它仅被此集成使用）。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#供暖" class="rp-toc-item rp-link" title="供暖" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">供暖</span></a><a href="#热水" class="rp-toc-item rp-link" title="热水" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">热水</span></a><a href="#通风" class="rp-toc-item rp-link" title="通风" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通风</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#viessmann-vicare-自动化示例" class="rp-toc-item rp-link" title="Viessmann ViCare 自动化示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Viessmann ViCare 自动化示例</span></a><a href="#自动化利用太阳能盈余加热热水" class="rp-toc-item rp-link" title="自动化：利用太阳能盈余加热热水" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：利用太阳能盈余加热热水</span></a><a href="#自动化仅在夏季使用热水" class="rp-toc-item rp-link" title="自动化：仅在夏季使用热水" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：仅在夏季使用热水</span></a><a href="#自动化供暖离线时通知" class="rp-toc-item rp-link" title="自动化：供暖离线时通知" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：供暖离线时通知</span></a><a href="#自动化家中无人时暂停循环" class="rp-toc-item rp-link" title="自动化：家中无人时暂停循环" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：家中无人时暂停循环</span></a><a href="#自动化周末关闭循环" class="rp-toc-item rp-link" title="自动化：周末关闭循环" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：周末关闭循环</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#troubleshooting" class="rp-toc-item rp-link" title="Troubleshooting" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting</span></a><a href="#symptom-the-browser-shows-invalid-redirection-uri" class="rp-toc-item rp-link" title="Symptom: The browser shows &quot;Invalid redirection URI&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: The browser shows "Invalid redirection URI"</span></a><a href="#description" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-the-browser-shows-client-not-registered" class="rp-toc-item rp-link" title="Symptom: The browser shows &quot;Client not registered&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: The browser shows "Client not registered"</span></a><a href="#description-1" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-1" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-the-entities-of-a-device-are-unavailable-for-a-while" class="rp-toc-item rp-link" title="Symptom: The entities of a device are unavailable for a while" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: The entities of a device are unavailable for a while</span></a><a href="#description-2" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-2" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#symptom-a-device-has-only-a-few-entities-or-a-value-is-missing" class="rp-toc-item rp-link" title="Symptom: A device has only a few entities, or a value is missing" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Symptom: A device has only a few entities, or a value is missing</span></a><a href="#description-3" class="rp-toc-item rp-link" title="Description" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Description</span></a><a href="#resolution-3" class="rp-toc-item rp-link" title="Resolution" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Resolution</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

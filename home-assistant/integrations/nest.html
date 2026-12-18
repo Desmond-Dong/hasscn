@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Nest - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-3f8a3fd38cf5.d8169a0270.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Google Nest - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="如何将 Nest 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/nest.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/nest.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="如何将 Nest 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/nest.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/setup_prompt.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/api_project_needed.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/console_project_id.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/enable_sdm_api.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/create_credentials.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/oauth_client_id.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/oauth_redirect_uri.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/oauth_created.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/device_access.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/accept_terms.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/project_name.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/device_access_oauth_client_id.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/cloud_pubsub_create_topic.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/cloud_pubsub_add_principal.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/cloud_pubsub_add_principal_role.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/device_access_topic_disabled.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/device_access_validate_pubsub.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/device_access_complete.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/oauth_approve.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/oauth_app_verification.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/oauth_grant1.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/config_flow_with_topic.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/config_flow_subscription.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/automations.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/device_triggers.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/google_home_notification_settings.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/application_credentials.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/redirect_uri_mismatch.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/nest/redirect_uris_fix.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/nest.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><p><strong>Google Nest</strong> 集成 允许您将一些<a href="https://developers.google.com/nest/device-access/supported-devices" target="_blank" rel="noopener noreferrer" class="rp-link">受支持的</a> Google <a href="https://store.google.com/us/category/connected_home?" target="_blank" rel="noopener noreferrer" class="rp-link">Nest</a> 设备集成到 Home Assistant 中。此集成使用 <a href="https://developers.google.com/nest/device-access/api" target="_blank" rel="noopener noreferrer" class="rp-link">Smart Device Management</a> API 和 Google 的 Cloud Pubsub 来高效地监听设备状态变化或其他事件。请参阅<a href="https://developers.google.com/nest/device-access/supported-devices" target="_blank" rel="noopener noreferrer" class="rp-link">受支持的设备</a>以了解 SDM API 支持的所有设备。</p>
+<p>目前 Home Assistant 中支持以下设备类型：</p>
+<ul>
+<li><a href="#climate" class="rp-link">气候</a></li>
+<li><a href="#sensor" class="rp-link">传感器</a></li>
+<li><a href="#camera" class="rp-link">摄像头</a></li>
+<li><a href="#event" class="rp-link">事件</a></li>
+</ul>
+<p>摄像头和门铃使用<a href="#automation-and-device-triggers" class="rp-link">自动化和设备触发器</a>来处理事件，并使用<a href="#media-source" class="rp-link">媒体源</a>在受支持的设备上捕获媒体图像。其他设备类型（如烟雾和一氧化碳报警器或安防系统）目前不受 SDM API 支持。</p>
+<p>您可以控制向 Home Assistant 公开的信息和功能。您可以授权单个设备、多个设备，或为任何特定设备授权不同级别的功能，例如运动事件、实时视频流。该集成足够灵活，可以根据您的授权进行调整。</p>
+<h1 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<ul>
+<li>
+<p>自 2025 年 1 月 23 日起，Nest Device Access Console 的 Pub/Sub 设置流程已发生变化。<strong>请确保您使用的是最新版本的 Home Assistant。</strong></p>
+</li>
+<li>
+<p>Nest Smart Device Management（SDM）API <strong>需要支付 5 美元的费用</strong>。在购买之前，请确保您的设备是<a href="https://developers.google.com/nest/device-access/supported-devices" target="_blank" rel="noopener noreferrer" class="rp-link">受支持的</a>。</p>
+</li>
+<li>
+<p>SDM API 还与某些 Google 账户类型或安全设置不兼容，包括 Google Workspace 和高级保护计划（Advanced Protection Program）。请参阅下方的<a href="#known-limitations" class="rp-link">已知限制</a>。</p>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<details>
+<summary>重要提示：请先移除现有的 Google 凭据</summary>
+<p>如果您之前设置过 Google 集成或 Nest 集成，应在继续之前移除任何现有的 Google 集成凭据。</p>
+<p>要移除现有凭据：</p>
+<ol>
+<li>前往 <strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>。</li>
+<li>选择右上角的三点（⋮）菜单。</li>
+<li>检查列表中是否有之前的 Google 或 Nest 集成。</li>
+<li>通过选择并点击“删除”来移除任何现有的 Google/Nest 集成。</li>
+</ol>
+<p>这可确保 Home Assistant 使用您最新的 Google 集成配置，并防止身份验证冲突。</p>
+</details>
+<p>要将 <strong>Nest</strong> 集成添加到您的 Home Assistant，请使用此 My 按钮：
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=nest" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<p><img src="/home-assistant/images/integrations/nest/setup_prompt.png" alt="设置提示的截图"/></p>
+<details>
+<summary>手动配置步骤</summary>
+<ol>
+<li>浏览到您的 Home Assistant 实例。</li>
+<li>前往 <strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>。</li>
+<li>在右下角，选择
+<strong><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=nest" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></strong> 按钮。</li>
+<li>从列表中选择 <strong>Nest</strong>，然后按照屏幕上的说明操作。</li>
+</ol>
+</details>
+<p>集成设置步骤将引导您完成配置 Google Cloud 项目、Device Access 项目，最后将您的账户链接到 Home Assistant 的过程。请确保您运行的是最新版本的 Home Assistant。</p>
+<details>
+<summary>创建并配置 Cloud 项目 [Cloud Console]</summary>
+<p>完成本节后，您将拥有一个已启用必要 API 的 Cloud 项目</p>
+<ol>
+<li>
+<p>前往 <a href="https://console.developers.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="rp-link">Google Cloud Console</a>。</p>
+</li>
+<li>
+<p>如果这是您第一次访问，您可能需要创建一个新的 Google Cloud 项目。点击 <strong>Create Project</strong>，然后点击 <strong>New
+Project</strong>。
+<img src="/home-assistant/images/integrations/nest/api_project_needed.png" alt="没有现有项目的 APIs and Services Cloud Console 截图"/></p>
+</li>
+<li>
+<p>为您的 Cloud 项目命名，然后点击 <strong>Create</strong>。</p>
+</li>
+<li>
+<p>您需要保留您的 <em>Cloud Project ID</em> 以启用订阅来接收设备的更新。访问 <a href="https://console.cloud.google.com/home/dashboard" target="_blank" rel="noopener noreferrer" class="rp-link">Cloud Console</a> 并复制 Home Assistant 所需的 <em>Project ID</em>。</p>
+<p><img src="/home-assistant/images/integrations/nest/console_project_id.png" alt="成功截图"/></p>
+</li>
+<li>
+<p>前往 <a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener noreferrer" class="rp-link">APIs &amp; Services &gt; Library</a>，您可以在其中启用 API。</p>
+</li>
+<li>
+<p>在 API 库中搜索 <a href="https://console.cloud.google.com/apis/library/smartdevicemanagement.googleapis.com" target="_blank" rel="noopener noreferrer" class="rp-link">Smart Device management</a> 并点击 <strong>Enable</strong>。</p>
+<p><img src="/home-assistant/images/integrations/nest/enable_sdm_api.png" alt="搜索 SDM API 的截图"/></p>
+</li>
+<li>
+<p>在 Cloud Console 的 API 库中搜索 <a href="https://console.developers.google.com/apis/library/pubsub.googleapis.com" target="_blank" rel="noopener noreferrer" class="rp-link">Cloud Pub/Sub API</a> 并点击 <strong>Enable</strong>。</p>
+</li>
+</ol>
+<p>现在您已拥有一个云项目，可用于下一节配置 OAuth 身份验证。</p>
+</details>
+<details>
+<summary>配置 OAuth 同意屏幕 [Cloud Console]</summary>
+<p>完成本节后，您将配置好 OAuth 同意屏幕，这是让 Home Assistant 访问您的云项目所必需的。</p>
+<ol>
+<li>
+<p>前往 Google Auth Platform Console 中的<a href="https://console.cloud.google.com/auth/branding" target="_blank" rel="noopener noreferrer" class="rp-link">品牌信息页面</a>。</p>
+</li>
+<li>
+<p>如果提示配置 OAuth，请点击 <strong>Get started</strong> 并按照设置向导操作。当向导询问用户类型时，选择 <strong>External</strong>，并且仅在 OAuth 同意配置创建完成后才继续。</p>
+</li>
+<li>
+<p>点击左侧边栏中的 <strong>Branding</strong>。填写必填字段：</p>
+<ul>
+<li><strong>App name</strong>：输入一个名称（例如 Home Assistant）。这将在 OAuth 登录流程中显示。</li>
+<li><strong>User support email</strong>：选择您的 Google 账户电子邮箱。</li>
+<li><strong>Application home page</strong>：输入一个占位符 URL，例如 <code>https://www.home-assistant.io</code>。</li>
+<li><strong>Application privacy policy link</strong>：输入一个占位符 URL，例如 <code>https://www.home-assistant.io/privacy</code>。</li>
+<li><strong>Authorized domains</strong>：选择 <strong>Add Domain</strong>，然后包含前两点中 URL 的域名，例如：<code>home-assistant.io</code>。</li>
+<li><strong>Developer contact email</strong>：在开发者联系信息下输入您的电子邮箱地址。</li>
+</ul>
+<p>将所有其他字段（App logo、Application terms of service）留空，以避免触发 Google 的验证流程。选择 <strong>Save</strong>。</p>
+</li>
+<li>
+<p>点击左侧边栏中的 <strong>Audience</strong>。</p>
+<ul>
+<li>在 <strong>User type</strong> 下，确认显示为 <strong>External</strong>。</li>
+<li>在 <strong>Test users</strong> 下，点击 <strong>+ Add users</strong> 并添加您的 Google 账户电子邮箱（例如您的 @gmail.com 地址）。点击 <strong>Save</strong>。</li>
+</ul>
+</li>
+<li>
+<p>仍在 <strong>Audience</strong> 页面上，在 <strong>Publishing status</strong> 下，点击 <strong>Publish app</strong> 并选择 <strong>Confirm</strong>，将状态设置为 <strong>In production</strong>。</p>
+<p>请确保状态不是 <strong>Testing</strong>，否则您将每 7 天被注销一次。</p>
+<p>警告提示您的应用将对任何拥有 Google 账户的用户可用。这指的是如果有人找到 URL 时，您在品牌信息页面上输入的字段。这不会暴露您的 Google 账户或 Nest 数据。</p>
+</li>
+</ol>
+</details>
+<details>
+<summary>配置 OAuth 应用凭据 [Cloud Console]</summary>
+<p>完成本节后，您将获得应用凭据设置所需的 OAuth <em>Client ID</em> 和 <em>Client Secret</em>。</p>
+<p>以下步骤使用 <em>Web Application Auth</em> 和 <em>My Home Assistant</em> 来处理 Google 严格的 URL 验证规则，例如要求 SSL 和可公开解析的重定向 URL。</p>
+<ol>
+<li>
+<p>导航到<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="rp-link">凭据</a>页面并点击 <strong>Create Credentials</strong>。
+<img src="/home-assistant/images/integrations/nest/create_credentials.png" alt="APIs and Services Cloud Console 截图"/></p>
+</li>
+<li>
+<p>从下拉列表中选择 <em>OAuth client ID</em>。
+<img src="/home-assistant/images/integrations/nest/oauth_client_id.png" alt="OAuth client ID 选择截图"/></p>
+</li>
+<li>
+<p>在 Application type 中输入 <em>Web Application</em>。</p>
+</li>
+<li>
+<p>为您的凭据选择一个名称。</p>
+</li>
+<li>
+<p>添加 <strong>Authorized redirect URIs</strong> 并输入 <code>https://my.home-assistant.io/redirect/oauth</code></p>
+</li>
+<li>
+<p>点击 <em>Create</em> 创建凭据。
+<img src="/home-assistant/images/integrations/nest/oauth_redirect_uri.png" alt="创建 OAuth 凭据的截图"/></p>
+</li>
+<li>
+<p>您现在应该会看到 <em>OAuth client created</em> 消息。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_created.png" alt="OAuth Client ID 和 Client Secret 的截图"/></p>
+</li>
+<li>
+<p>复制 <em>OAuth Client ID</em> 和 <em>OAuth Client Secret</em> 并在关闭此窗口之前安全地保存它们。Google 仅在创建时显示完整的客户端密钥，因此您以后无法检索它。如果您丢失了密钥，则需要生成一个新的。按照<a href="/home-assistant/integrations/application_credentials" class="rp-link">应用凭据的说明</a>在 Home Assistant 中添加凭据。</p>
+</li>
+</ol>
+</details>
+<details>
+<summary>创建 Device Access 项目 [Device Access Console]</summary>
+<p>现在您已经配置好了身份验证，接下来将创建一个 Nest Device Access 项目，这<em>需要支付 5 美元的费用</em>。完成后，您将拥有一个 <em>Device Access Project ID</em>。</p>
+<ol>
+<li>前往 <a href="https://developers.google.com/nest/device-access/registration" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access Registration</a> 页面。</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+在继续之前，请阅读页面上的警告，包括 Google 账户类型的限制。</p></div></div>
+<ol start="2">
+<li>
+<p>选择按钮 <strong><a href="https://console.nest.google.com/device-access/" target="_blank" rel="noopener noreferrer" class="rp-link">Go to the Device Access Console</a></strong>。
+<img src="/home-assistant/images/integrations/nest/device_access.png" alt="Device Access Registration 的截图"/></p>
+</li>
+<li>
+<p>勾选“接受服务条款”复选框，并选择 <strong>Continue to Payment</strong>，您需要支付费用（目前为 5 美元）。
+<img src="/home-assistant/images/integrations/nest/accept_terms.png" alt="接受条款的截图"/></p>
+</li>
+<li>
+<p>现在 <a href="https://console.nest.google.com/device-access/project-list" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access Console</a> 应该可见了。选择 <strong>Create project</strong>。</p>
+</li>
+<li>
+<p>为您的 Device Access 项目命名并选择 <strong>Next</strong>。
+<img src="/home-assistant/images/integrations/nest/project_name.png" alt="为项目命名的截图"/></p>
+</li>
+<li>
+<p>接下来，系统会要求您提供在上一步中创建的 <strong>OAuth client ID</strong>，然后选择 <strong>Next</strong>。
+<img src="/home-assistant/images/integrations/nest/device_access_oauth_client_id.png" alt="Device Access Console OAuth client ID 的截图"/></p>
+</li>
+<li>
+<p>暂时保持 <strong>Enable Events</strong> 未勾选，然后 <strong>Create project</strong>。您需要一个 Pub/Sub 主题
+（在下一节中创建）来启用事件。这需要在
+Google Cloud Pub/Sub 控制台中进行额外的设置，所以我们暂时跳过这一步，在
+下一节中再回来处理。</p>
+</li>
+<li>
+<p>您现在已拥有 Home Assistant 所需的 <em>Device Access Project ID</em>。</p>
+</li>
+</ol>
+</details>
+<details>
+<summary>启用事件和 Pub/Sub 主题 [Device Access &amp; Cloud Console]</summary>
+<p>自 2025 年 1 月 23 日起，Nest Device Access Console 的 Pub/Sub 设置流程已发生变化。<strong>请确保您使用的是最新版本的 Home Assistant。</strong>。</p>
+<p>本节介绍如何为您的 Device Access 项目配置 Pub/Sub 主题，
+以发布您家中设备的事件。Home Assistant 和 Device Access 项目必须配置为使用 <em>Topic Name</em>，否则您将无法接收事件。</p>
+<p>Home Assistant 可以在 <strong>Link Google Account</strong> 或 <strong>Reconfigure</strong> 步骤中自动在您的 Google Cloud 项目中创建 Pub/Sub 主题并为您配置权限。或者，如果您希望在链接账户之前在 Google Cloud Console 中手动创建和配置主题，请按照以下说明操作。</p>
+<ol>
+<li>
+<p>前往 <a href="https://console.cloud.google.com/cloudpubsub/topic/list" target="_blank" rel="noopener noreferrer" class="rp-link">Pub/Sub Google Cloud Console</a>。</p>
+</li>
+<li>
+<p>选择 <strong>Create Topic</strong>。</p>
+</li>
+<li>
+<p>输入一个 <strong>Topic ID</strong>，例如 <code>home-assistant-nest</code>。您可以保留默认设置。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/cloud_pubsub_create_topic.png" alt="OAuth 确认的截图"/></p>
+<ol start="4">
+<li>
+<p>选择 <strong>Create</strong> 创建主题。</p>
+</li>
+<li>
+<p>您现在已拥有 Device Access Console 和 Home Assistant 所需的 <strong>Topic Name</strong>。包含您的 Cloud Project ID 和 <strong>Topic ID</strong> 的完整 <strong>Topic Name</strong>，例如 <code>projects/&lt;cloud console id&gt;/topics/home-assistant-nest</code>。</p>
+</li>
+<li>
+<p>接下来，您需要授予 Device Access Console 向您的主题发布的权限。从 <a href="https://console.cloud.google.com/cloudpubsub/topic/list" target="_blank" rel="noopener noreferrer" class="rp-link">Pub/Sub 主题列表</a>中，选择您刚创建的主题以打开它，然后打开 <strong>Permissions</strong> 标签页并选择 <strong>Add principal</strong>。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/cloud_pubsub_add_principal.png" alt="向 Pub/Sub 主题添加 principal 的截图"/></p>
+<ol start="7">
+<li>
+<p>在 <strong>New principals</strong> 中，输入 <code>sdm-publisher@googlegroups.com</code>。</p>
+</li>
+<li>
+<p>在 <strong>Assign roles</strong> 部分，选择 <strong>Role</strong> 下拉菜单。在 <strong>Pub/Sub</strong> 下，选择 <strong>Pub/Sub Publisher</strong>（或在搜索框中输入 <code>Pub/Sub Publisher</code> 来查找它）。选择 <strong>Save</strong>。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/cloud_pubsub_add_principal_role.png" alt="选择 Pub/Sub Publisher 角色的截图"/></p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+请在<strong>主题</strong>本身上授予该角色（使用主题的 <strong>Permissions</strong> 标签页），而不是在项目的 <strong>IAM &amp; Admin</strong> 页面上。</p></div></div>
+<ol start="9">
+<li>
+<p>接下来，您可以配置 Device Access Console 以使用此主题。访问 <a href="https://console.nest.google.com/device-access/" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access Console</a>。</p>
+</li>
+<li>
+<p>选择您之前创建的 Device Access 项目。它应该显示 Pub/Sub 主题
+为已禁用。如果显示了现有主题，您可以将其删除并使用
+您刚创建的主题，以避免混淆。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/device_access_topic_disabled.png" alt="OAuth 确认的截图"/></p>
+<ol start="11">
+<li>
+<p>选择 <strong>Pub/Sub topic</strong> 旁边的 <em>...</em>，然后选择 <strong>Enable events with PubSub topic</strong>。</p>
+</li>
+<li>
+<p>输入完整的 Pub/Sub <strong>Topic Name</strong> 并选择 <strong>Add &amp; Validate</strong>。如果您看到错误，请
+再次检查前面的步骤，并配置主题和权限。</p>
+</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/device_access_validate_pubsub.png" alt="OAuth 确认的截图"/></p>
+<ol start="13">
+<li>您已成功配置了 Home Assistant 使用的事件和 Pub/Sub 主题。</li>
+</ol>
+<p><img src="/home-assistant/images/integrations/nest/device_access_complete.png" alt="OAuth 确认的截图"/></p>
+</details>
+<details>
+<summary>链接 Google 账户</summary>
+<p>在本节中，您将通过生成<em>身份验证令牌</em>来授权 Home Assistant 访问您的账户。</p>
+<p>请参阅下方的<a href="#troubleshooting" class="rp-link">故障排除</a>，了解解决常见配置错误的步骤，这些错误会导致来自 Google 的 <em>Can&#x27;t link...</em> 或 <em>Error 400</em> 等错误。</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，您应该已经在进行设置流程。如果没有，请返回并点击上方的 <em>My: Add Integration</em> 按钮以开始设置。该集成将要求您提供所有必要的集成配置。</p>
+</li>
+<li>
+<p>在 Home Assistant 中输入所有配置信息后，会打开一个新标签页，允许您选择一个 Google 账户。这应该是您在上面配置的同一个开发者账户。</p>
+</li>
+<li>
+<p><em>Google Nest permissions</em> 屏幕将允许您选择要配置的设备，并让您从多个家庭中选择设备。您可能希望启用所有功能，但是，您可以不选择任何您不希望与 Home Assistant 一起使用的功能。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_approve.png" alt="Nest 权限授权的截图"/></p>
+</li>
+<li>
+<p>您将被重定向到另一个账户选择页面。</p>
+</li>
+<li>
+<p>您可能会看到一个警告屏幕，提示 <em>Google hasn&#x27;t verified this app</em>，因为您设置了一个未经验证的开发者项目。选择 <strong>Advanced</strong>，然后选择 <strong>Go to home-assistant.io (unsafe)</strong> 以继续。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_app_verification.png" alt="OAuth 警告的截图"/></p>
+</li>
+<li>
+<p>查看 Home Assistant 请求的访问权限，然后选择 <strong>Continue</strong> 以允许它访问您的 Google 账户。</p>
+<p><img src="/home-assistant/images/integrations/nest/oauth_grant1.png" alt="授予访问您的 Google 账户权限的截图"/></p>
+</li>
+<li>
+<p>您现在将看到一个由 <em>My Home Assistant</em> 托管的页面，询问您是否希望<em>将账户链接到 Home Assistant？</em>选择 <strong>Link Account</strong> 以继续。</p>
+</li>
+<li>
+<p>如果一切顺利，接下来您将配置事件和 Pub/Sub 主题。从您的 Google Cloud 项目中选择一个现有的 Pub/Sub 主题，或选择 <strong>Create new topic</strong> 让 Home Assistant 自动创建一个主题并授予 <code>sdm-publisher@googlegroups.com</code> 向其发布的权限。</p>
+<p><img src="/home-assistant/images/integrations/nest/config_flow_with_topic.png" alt="Pub/Sub 主题选择的截图"/></p>
+</li>
+<li>
+<p>确认 Device Access Console 已配置为使用所选的 Pub/Sub <strong>Topic Name</strong>（如果您尚未这样做，请按照上方 <strong>启用事件和 Pub/Sub 主题</strong> 中的步骤 9–13 在 Device Access Console 中使用此主题名称启用事件），然后选择 <strong>Submit</strong> 以继续。</p>
+</li>
+<li>
+<p>Home Assistant 使用<em>订阅（Subscription）</em>来订阅发布在主题上的设备事件。选择 <strong>Create new subscription</strong> 让 Home Assistant 自动创建一个订阅，或为该主题选择一个现有的订阅。
+<img src="/home-assistant/images/integrations/nest/config_flow_subscription.png" alt="Pub/Sub 订阅选择的截图"/></p>
+</li>
+<li>
+<p>如果一切顺利，您已准备就绪！</p>
+</li>
+</ol>
+</details>
+<h2 class="rp-toc-include" id="气候"><a href="#气候" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>气候</h2>
+<p>所有 Google Nest 温控器型号都会以 <code>climate</code> 实体的形式呈现，这些实体使用 SDM API 中的 <a href="https://developers.google.com/nest/device-access/traits/device/thermostat-hvac" target="_blank" rel="noopener noreferrer" class="rp-link">Thermostat Traits</a>。温控器的状态变化会通过 Cloud Pubsub 订阅者报告给 Home Assistant。</p>
+<p>假设有一个名为 <code>Upstairs</code> 的温控器，则会创建一个类似 <code>climate.upstairs</code> 的 climate 实体。</p>
+<p>:::note
+此功能由以下权限启用：</p>
+<ul>
+<li><em>允许 Home Assistant 访问和控制您的温控器</em>
+:::</li>
+</ul>
+<h2 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h2>
+<p>所有 Google Nest 温控器型号都具有从 SDM API 公开的特性（trait）。传感器的初始值在启动时获取，然后通过 Cloud Pubsub 订阅者定期更新。以下特性支持传感器：</p>
+<ul>
+<li><a href="https://developers.google.com/nest/device-access/traits/device/temperature" target="_blank" rel="noopener noreferrer" class="rp-link">Temperature</a></li>
+<li><a href="https://developers.google.com/nest/device-access/traits/device/humidity" target="_blank" rel="noopener noreferrer" class="rp-link">Humidity</a></li>
+<li><a href="https://developers.google.com/nest/device-access/traits/device/fan" target="_blank" rel="noopener noreferrer" class="rp-link">Fan</a></li>
+</ul>
+<p>如果您的温控器支持风扇定时器，Home Assistant 会基于 Fan 特性添加一个时间戳传感器，显示风扇将关闭的时间。该值表示特定的日期和时间，而不是倒计时或剩余时长。当风扇定时器未激活时，传感器状态为 <code>unknown</code>。</p>
+<p>假设有一个名为 <code>Upstairs</code> 的温控器，则会创建类似 <code>sensor.upstairs_temperature</code>、<code>sensor.upstairs_humidity</code> 或 <code>sensor.upstairs_fan_timer_timeout</code>（如果支持）的传感器。</p>
+<p>:::note
+此功能由以下权限启用：</p>
+<ul>
+<li><em>允许 Home Assistant 访问和控制您的温控器</em>
+:::</li>
+</ul>
+<h2 class="rp-toc-include" id="摄像头"><a href="#摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头</h2>
+<p>Home Assistant 支持 SDM API 的所有功能。但是，每个摄像头或门铃设备都有一组不同的内置功能。摄像头设备具有以下一种实时流类型：</p>
+<ul>
+<li><strong>RTSP</strong>：这些设备的 HLS 流由 Home Assistant Core 提供。这些摄像头支持服务器端的 <code>camera</code> 操作，例如流录制或图像预览。请参阅 <a href="/home-assistant/integrations/stream#ll-hls" class="rp-link">Low Latency HLS</a>，这是降低流延迟的一个很好的启用选项。</li>
+<li><strong>WebRTC</strong>：这些设备支持浏览器与摄像头之间的直接通信以及超低延迟的流。<a href="/home-assistant/dashboards/picture-glance/" class="rp-link">Picture Glance Card</a> 可以在网格中显示实时流，并将 <em>Camera View</em> 设置为 <code>live</code>（不推荐用于电池供电的摄像头）。不支持流录制等 <code>camera</code> 操作。</li>
+</ul>
+<p>假设有一个名为 <code>Front Yard</code> 的摄像头，则会创建一个类似 <code>camera.front_yard</code> 的摄像头。</p>
+<p>:::note
+此功能由以下权限启用：</p>
+<ul>
+<li><em>允许 Home Assistant 查看和显示您摄像头的实时流</em></li>
+<li><em>Nest 或 Google Home 应用中的其他权限</em>。
+:::</li>
+</ul>
+<p>所有摄像头还公开用于自动化的事件实体。某些摄像头型号还支持通过设备触发器捕获媒体（快照或片段）。下表总结了每个设备<a href="https://developers.google.com/nest/device-access/supported-devices" target="_blank" rel="noopener noreferrer" class="rp-link">支持的 SDM API 功能</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>设备</th><th style="text-align:center">实时流</th><th style="text-align:center">事件实体 / 触发器</th><th style="text-align:center">触发器的<br/>媒体来源</th></tr></thead><tbody><tr><td>Nest Cam (indoor, wired)<br/>Nest Cam (outdoor, battery)</td><td style="text-align:center">WebRTC</td><td style="text-align:center">移动<br/>人员</td><td style="text-align:center">不适用</td></tr><tr><td>Nest Cam Indoor<br/>Nest Cam IQ Indoor<br/>Nest Cam IQ Outdoor<br/>Nest Cam Outdoor</td><td style="text-align:center">RTSP<br/>录制</td><td style="text-align:center">移动<br/>人员<br/>声音</td><td style="text-align:center">快照 (jpg)</td></tr><tr><td>Nest Cam with floodlight</td><td style="text-align:center">WebRTC</td><td style="text-align:center">移动<br/>人员</td><td style="text-align:center">不适用</td></tr><tr><td>Nest Doorbell (battery)</td><td style="text-align:center">WebRTC</td><td style="text-align:center">移动<br/>人员<br/>门铃</td><td style="text-align:center">片段预览 (mp4, gif)</td></tr><tr><td>Nest Doorbell (wired, 1st gen)</td><td style="text-align:center">RTSP<br/>录制</td><td style="text-align:center">移动<br/>人员<br/>声音<br/>门铃</td><td style="text-align:center">快照 (jpg)</td></tr><tr><td>Nest Doorbell (wired, 2nd gen)</td><td style="text-align:center">WebRTC</td><td style="text-align:center">移动<br/>人员<br/>门铃</td><td style="text-align:center">片段预览 (mp4, gif)</td></tr><tr><td>Nest Hub Max</td><td style="text-align:center">RTSP<br/>录制</td><td style="text-align:center">移动<br/>人员<br/>声音<br/></td><td style="text-align:center">快照 (jpg)</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="事件"><a href="#事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件</h2>
+<p>所有门铃和摄像头都支持事件实体。有关如何在自动化中使用事件实体的更多信息，请参阅<a href="/home-assistant/integrations/event/" class="rp-link">事件（Event）</a>集成文档。</p>
+<p>根据上述摄像头功能，有两类可用的事件实体：</p>
+<ul>
+<li><code>motion</code>：适用于支持 <code>camera_motion</code>、<code>camera_person</code> 或 <code>camera_sound</code> 中任意事件类型的摄像头</li>
+<li><code>doorbell</code>：适用于所有作为门铃并支持 <code>ring</code> 事件的摄像头。在上面的摄像头功能表中，此功能列为“门铃”。</li>
+</ul>
+<p>Nest 事件实体在收到事件消息时会立即更新，而无需等待任何媒体被获取。媒体支持请参阅设备触发器。</p>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="设备触发器"><a href="#设备触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备触发器</h2>
+<p>Nest 集成可与<a href="/home-assistant/triggers/device/" class="rp-link">设备触发器</a>配合使用，以在 Home Assistant 中启用自动化。您应查阅<a href="/home-assistant/getting-started/automation/" class="rp-link">教程：创建您的第一个自动化</a>或<a href="/home-assistant/docs/automation/" class="rp-link">自动化</a>文档以了解完整详情。</p>
+<p>设备触发器会等待与事件关联的任何媒体下载完成后才触发。如需无需媒体的即时通知，请使用事件实体。</p>
+<p><a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a></p>
+<p><img src="/home-assistant/images/integrations/nest/device_triggers.png" alt="Screenshot Device Triggers"/></p>
+<details>
+<summary>设备触发器 / 事件 payload 示例</summary>
+<p>这是一个设备触发器的 <code>nest_event</code> 载荷示例，您可以用它来驱动自动化。</p>
+<p>门铃设备触发器载荷使用 <code>doorbell_chime</code> 事件，而不是 <code>ring</code>。</p>
+<div class="rp-codeblock language-json"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="json"><code><span class="line"><span style="color:var(--shiki-foreground)">{</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;event_type&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;nest_event&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;data&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;device_id&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;EXAMPLE_DEVICE_ID&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;type&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;doorbell_chime&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;timestamp&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;2022-01-26T04:56:54.031000+00:00&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;nest_event_id&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;EXAMPLE_EVENT_ID&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;attachment&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          &quot;image&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;/api/nest/event_media/DEVICE_ID/EVENT_ID/thumbnail&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          &quot;video&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;/api/nest/event_media/DEVICE_ID/EVENT_ID&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        }</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">        &quot;zones&quot;</span><span style="color:var(--shiki-foreground)">: [</span><span style="color:var(--shiki-token-string-expression)">&quot;Zone 1&quot;</span><span style="color:var(--shiki-foreground)">]</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<ul>
+<li><code>device_id</code>：摄像头的 Home Assistant 设备标识符</li>
+<li><code>nest_event_id</code>：标识该事件的不透明标识符。</li>
+<li><code>attachment</code>：如果设备支持快照或片段，则可能存在，具体取决于设备的功能。这是一个可以从媒体来源获取媒体的 URL。</li>
+<li><code>zones</code>：触发事件的地理位置区域（zone）（如果可用）。区域在 Google Home 应用中配置，但并非所有摄像头都支持。命名区域之外区域中的事件的区域名称将为空。</li>
+</ul>
+</details>
+<p>继续阅读下文的 <em>媒体来源附件</em>，了解如何在通知操作中使用媒体。</p>
+<p>:::note
+此功能由以下权限启用：</p>
+<ul>
+<li><em>允许 Home Assistant 知道摄像头何时有事件</em></li>
+<li><em>允许 Home Assistant 知道门铃何时有事件</em></li>
+<li><em>Nest 或 Google Home 应用中的其他权限和通知设置</em>。
+:::</li>
+</ul>
+<h2 class="rp-toc-include" id="google-home-应用通知设置"><a href="#google-home-应用通知设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Google Home 应用通知设置</h2>
+<p>Google Home 应用的通知设置不仅控制哪些通知发送到您的手机，还控制哪些内容发布到 Pub/Sub 订阅源。</p>
+<p>例如，如果您启用了 <em>Away-only notifications</em>（仅离开时通知），Home Assistant 将只在您的手机离开家时才接收事件。</p>
+<p>另一个可能不直观的事情是，在设备历史记录中看到事件并不意味着它已发布到订阅源。但是，如果您收到了推送通知，则设置很可能正常工作。</p>
+<p>注意：具体设置及其对订阅源的影响可能因摄像头型号或应用版本而异。</p>
+<p>如果您仍然没有收到通知，可以阅读这份[来自 Google 的故障排除指南]<!-- -->
+(<a href="https://support.google.com/googlenest/answer/9230439#zippy=%2Cyour-camera-detected-something-but-you-didnt-get-a-camera-alert" target="_blank" rel="noopener noreferrer" class="rp-link">https://support.google.com/googlenest/answer/9230439#zippy=%2Cyour-camera-detected-something-but-you-didnt-get-a-camera-alert</a>)</p>
+<!-- -->
+<details>
+<summary>Google Home App Notification Settings</summary>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Google Home 应用设置</th><th style="text-align:center">说明</th></tr></thead><tbody><tr><td>通知：推送</td><td style="text-align:center">任何检测事件要发布所必需的</td></tr><tr><td>通知：仅离开时</td><td style="text-align:center">仅在检测到用户离开家时才会发布事件</td></tr><tr><td>已查看：移动</td><td style="text-align:center"><code>移动</code> 事件要发布所必需的</td></tr><tr><td>已查看：人员</td><td style="text-align:center"><code>人员</code> 事件要发布所必需的</td></tr></tbody></table></div>
+<p><img src="/home-assistant/images/integrations/nest/google_home_notification_settings.png" alt="Screenshot of Google Home App Notification Settings"/></p>
+</details>
+<h2 class="rp-toc-include" id="媒体来源"><a href="#媒体来源" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体来源</h2>
+<p>Nest <a href="/home-assistant/integrations/media_source" class="rp-link">媒体来源</a>平台允许您浏览最近摄像头事件的片段。Home Assistant 并非旨在作为网络视频录像机（NVR）平台，但是，支持对最近事件的基本捕获。</p>
+<p>上表描述了哪些设备支持图像快照或 10 帧 mp4 视频片段。</p>
+<h3 class="rp-toc-include" id="媒体附件"><a href="#媒体附件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体附件</h3>
+<p>媒体来源 API 可用于<a href="https://companion.home-assistant.io/docs/notifications/notification-attachments" target="_blank" rel="noopener noreferrer" class="rp-link">伴侣应用附件</a>，作为上述设备触发器（如 <em>门铃按下</em>）的通知操作。您需要熟悉您的摄像头支持的媒体来源，以及伴侣应用的媒体功能。</p>
+<ul>
+<li>
+<p><code>/api/nest/event_media/DEVICE_ID/EVENT_ID</code>：事件的媒体，根据摄像头类型支持图像快照（jpg）或片段预览（mp4）。</p>
+</li>
+<li>
+<p><code>/api/nest/event_media/DEVICE_ID/EVENT_ID/thumbnail</code>：媒体的缩略图预览，根据摄像头类型支持图像快照（jpg）或片段预览（gif）。</p>
+</li>
+</ul>
+<p>您可以在<a href="/home-assistant/getting-started/automation/" class="rp-link">自动化</a>中使用 Nest 设备触发器载荷字段 <code>attachment.image</code> 或 <code>attachment.video</code>，通过<a href="https://www.home-assistant.io/getting-started/automation-action/" target="_blank" rel="noopener noreferrer" class="rp-link">动作</a>发送通知，如下面的示例所示。</p>
+<details>
+<summary>示例 action：面向 Android 或 iOS 的 Clip Preview（mp4）附件</summary>
+<p>适用于支持片段预览并配合 iOS 使用的摄像头示例，iOS 可以在通知中渲染视频。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_iphone</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Doorbell Pressed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Someone pressed the doorbell</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    image</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.event.data.attachment.image }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    video</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.event.data.attachment.video }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<details>
+<summary>示例 action：面向 Android 或 iOS 的 Clip Preview 缩略图（gif）</summary>
+<p>适用于支持片段预览但转码为动态 gif 的摄像头示例（Android 无法渲染视频通知）。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app_android</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Doorbell Pressed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Someone pressed the doorbell</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    image</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.event.data.attachment.image }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<details>
+<summary>示例 action：面向 Android 或 iOS 的 Snapshot（jpg）附件</summary>
+<p>适用于在 Android 或 iOS 上支持快照（jpg）的摄像头示例。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.mobile_app</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Doorbell Pressed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Someone pressed the doorbell</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    image</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.event.data.attachment.image }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<p>:::note
+此功能由以下权限启用：</p>
+<ul>
+<li><em>根据您选择从此设备共享的事件，允许 Home Assistant 访问摄像头视频片段</em></li>
+<li><em>根据您选择从此设备共享的事件，允许 Home Assistant 访问摄像头快照</em></li>
+<li><em>Nest 或 Google Home 应用中的其他权限</em>。
+:::</li>
+</ul>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<h3 class="rp-toc-include" id="google-账户类型"><a href="#google-账户类型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Google 账户类型</h3>
+<p>可以使用 SDM API 的 Google 账户存在限制。详情请参阅<a href="https://developers.google.com/nest/device-access/registration" target="_blank" rel="noopener noreferrer" class="rp-link">设备访问注册</a>文档。</p>
+<p>主要限制如下：</p>
+<ul>
+<li>不支持 Google Workspace 账户。只能使用消费者账户（例如 gmail.com）。</li>
+<li>一旦 Google 账户与您的设备访问项目关联，就无法更改。在继续之前，请确保您已登录正确的 Google 账户。</li>
+</ul>
+<p>请记住，5 美元的注册费不予退还。</p>
+<h3 class="rp-toc-include" id="google-高级保护计划"><a href="#google-高级保护计划" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Google 高级保护计划</h3>
+<p>设备控制所需的“受限”API 范围会被自动阻止 <a href="https://landing.google.com/intl/en_in/advancedprotection/" target="_blank" rel="noopener noreferrer" class="rp-link">Google 高级保护计划</a>用户使用。</p>
+<p>:::important
+解决方法：如果您已启用 AP，请创建并使用一个次要的标准 Google 账户（非 AP）来托管设备：</p>
+<ol>
+<li>
+<p>创建一个<em>没有</em>高级保护的新 Google 账户（如果您还没有的话）。</p>
+</li>
+<li>
+<p>使用这个新账户在 Google Home 应用中创建一个新的<strong>家庭（Home）</strong>。</p>
+</li>
+<li>
+<p>将您的 Nest 设备从主账户中移除，并重新添加到这个新的<strong>家庭</strong>中。请注意，这可能会删除某些设备已保存的视频历史记录或设置。</p>
+</li>
+<li>
+<p>邀请您的主账户（启用 AP 的账户）作为新<strong>家庭</strong>的<strong>家庭成员</strong>。这使您可以在手机上的 Google Home 应用中保留控制权。</p>
+</li>
+<li>
+<p>使用新的标准账户凭据连接 Home Assistant。
+:::</p>
+</li>
+</ol>
+<p>*[AP]: Advanced Protection Program</p>
+<h3 class="rp-toc-include" id="google-home-应用迁移与摄像头"><a href="#google-home-应用迁移与摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Google Home 应用迁移与摄像头</h3>
+<p>将摄像头迁移到 Google Home 应用会将摄像头从 RTSP 转换为 WebRTC，这会导致快照功能丢失。此外，还有一个已知问题，即这些事件的媒体目前不会发布；此问题已报告给 Nest SDM 团队，是其迁移过程中一个意外的副作用。</p>
+<h3 class="rp-toc-include" id="部分支持的温度传感器"><a href="#部分支持的温度传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>部分支持的温度传感器</h3>
+<p>SDM API 不支持额外的 Nest 温度传感器。API 报告的温度将从当前配置为活动传感器的设备中获取，可以通过手动选择或 Nest 应用中提供的日程进行调整。如果有多个传感器可用，则仅显示来自活动传感器的温度。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="无法关联-google-账户"><a href="#无法关联-google-账户" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法关联 Google 账户</h3>
+<h4 class="rp-toc-include" id="症状无法关联到-project-name如果问题仍然存在请联系-project-name"><a href="#症状无法关联到-project-name如果问题仍然存在请联系-project-name" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：无法关联到 [Project Name]：如果问题仍然存在，请联系 [Project Name]</h4>
+<h5 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>错误 <em>无法关联到 [Project Name]</em> 通常意味着所使用的 <em>OAuth Client ID</em> 在 Home Assistant 的<a href="/home-assistant/integrations/application_credentials/" class="rp-link">应用凭据</a>中不匹配。</p>
+<h5 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>最简单的方法是从 Home Assistant 中移除应用凭据，然后验证所使用的 <em>OAuth Client ID</em> 在以下三个位置必须保持一致：</p>
+<ul>
+<li>
+<p><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="rp-link">Google Cloud Console</a> - 如有需要，请参阅上面的说明创建新的 Web Auth OAuth 凭据。</p>
+</li>
+<li>
+<p><a href="https://console.nest.google.com/device-access/project-list" target="_blank" rel="noopener noreferrer" class="rp-link">设备访问项目</a> - 您的设备访问项目的 OAuth Client ID 必须指向 Google Cloud Console 中的 Web Auth OAuth Client ID。</p>
+</li>
+<li>
+<p>确保您在设备访问控制台和 Google Cloud Console 中使用的是同一个 Google 账户。例如，请仔细检查屏幕右上角的头像和账户名称。</p>
+</li>
+<li>
+<p><a href="/home-assistant/integrations/application_credentials/" class="rp-link">应用凭据</a> - Home Assistant 需要使用相同的凭据进行配置。如果不匹配，请删除任何现有条目，然后手动输入或在设置过程中重新输入。</p>
+<p><img src="/home-assistant/images/integrations/nest/application_credentials.png" alt="Screenshot of success"/></p>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="症状无法访问合作伙伴信息或无法检索信息"><a href="#症状无法访问合作伙伴信息或无法检索信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：无法访问合作伙伴信息或无法检索信息</h4>
+<h5 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>在账户关联过程中显示的错误 <em>无法访问合作伙伴信息</em> 或 <em>无法检索信息</em> 意味着所使用的 Google 账户无法访问 Google Home。</p>
+<h5 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ul>
+<li>您可以在 Google Home 应用中整理您的家庭和设备，并跨账户<a href="https://support.google.com/googlenest/answer/9155535" target="_blank" rel="noopener noreferrer" class="rp-link">共享家庭和设备</a>。确保所使用的账户有权访问该家庭。</li>
+<li>如果您以前有 Nest 账户，请确保它已成功迁移到 Google 账户。如果您的 Google Home 有多个成员，则最初设置该家庭的个人必须先完成将其 Nest 账户迁移到 Google 账户的操作，然后您才能与 Home Assistant 建立连接。</li>
+</ul>
+<h4 class="rp-toc-include" id="症状错误-400redirect_uri_mismatch"><a href="#症状错误-400redirect_uri_mismatch" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：错误 400：redirect_uri_mismatch</h4>
+<h5 class="rp-toc-include" id="描述-2"><a href="#描述-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>此错误 <em>错误 400：redirect_uri_mismatch</em> 意味着您的 OAuth Client ID 未配置为与 <em>My Home Assistant</em> 回调 URL 匹配。自您最初设置以来，Home Assistant 的重定向 URL 行为可能已经发生了变化！</p>
+<h5 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>对于使用默认配置的用户：</p>
+<ul>
+<li>
+<p>错误消息中应显示重定向 URI <code>https://my.home-assistant.io/redirect/oauth</code>。如果错误消息中的 URL 不同，则说明您运行的是较旧版本的 Home Assistant，需要升级或手动禁用了 My Home Assistant（见下文）。</p>
+<p><img src="/home-assistant/images/integrations/nest/redirect_uri_mismatch.png" alt="Screenshot of success"/></p>
+</li>
+<li>
+<p>返回 <a href="https://console.developers.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="rp-link">API Console</a> 并选择您的 <em>OAuth 2.0 Client ID</em>。</p>
+</li>
+<li>
+<p>将 URL <code>https://my.home-assistant.io/redirect/oauth</code> 添加到 <em>Authorized redirect URIs</em> 列表中，点击 <strong>Save</strong> 并重新开始流程。</p>
+<p><img src="/home-assistant/images/integrations/nest/redirect_uris_fix.png" alt="Screenshot of success"/></p>
+</li>
+</ul>
+<p>对于手动禁用了 <em>My Home Assistant</em> 的用户：</p>
+<ul>
+<li>
+<p>Google 应用严格的<a href="https://developers.google.com/identity/protocols/oauth2/web-server#uri-validation" target="_blank" rel="noopener noreferrer" class="rp-link">重定向 URI 验证规则</a>以确保您的登录凭据安全。实际上，这意味着您必须<em>通过 SSL</em> 和<em>公共顶级域名</em>访问 Home Assistant。请参阅有关<a href="/home-assistant/docs/configuration/securing/" class="rp-link">安全保护</a>的文档，并注意您实际上并不需要启用远程访问。</p>
+</li>
+<li>
+<p>如果您的安装中没有 <a href="/home-assistant/integrations/my" class="rp-link">My Home Assistant</a>，您可以使用 <code>&lt;HOME_ASSISTANT_URL&gt;/auth/external/callback</code> 作为重定向 URI。</p>
+</li>
+<li>
+<p><code>&lt;HOME_ASSISTANT_URL&gt;</code> 必须与配置/身份验证过程中使用的相同。</p>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="症状出现问题如果问题仍然存在请联系此应用的开发者"><a href="#症状出现问题如果问题仍然存在请联系此应用的开发者" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：出现问题：如果问题仍然存在，请联系此应用的开发者</h4>
+<h5 class="rp-toc-include" id="描述-3"><a href="#描述-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>这通常意味着您使用了错误类型的凭据，或者账户之间的凭据混淆了。</p>
+<h5 class="rp-toc-include" id="解决方法-3"><a href="#解决方法-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>请确保 <a href="https://console.developers.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="rp-link">Google Cloud Console</a> 中的凭据是按照上述说明创建的 <em>Web Application</em> 凭据。如果您在当前浏览器会话中登录了多个 Google 账户，Google 在切换页面时可能会默认使用第一个登录的账户。为避免这种情况，请退出其他账户，或使用仅登录所需 Google 账户的隐私/无痕浏览器窗口。</p>
+<h4 class="rp-toc-include" id="症状出现问题请在几分钟后重试"><a href="#症状出现问题请在几分钟后重试" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：出现问题，请在几分钟后重试</h4>
+<h5 class="rp-toc-include" id="描述-4"><a href="#描述-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>根据 Google 的<a href="https://developers.google.com/nest/device-access/reference/errors/pcm" target="_blank" rel="noopener noreferrer" class="rp-link">合作伙伴连接管理器错误参考</a>，此错误涵盖了合作伙伴连接中所有其他未记录的内部错误。导致此错误的问题之一是 Nest 应用和 Google Home 应用之间的同步问题。</p>
+<h5 class="rp-toc-include" id="解决方法-4"><a href="#解决方法-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>确认您的 Nest 设备在 Google Home 应用和 Nest 应用中的同一个家庭下可见。如果在 Google Home 中缺失，请在 Nest 应用中创建一个新的虚拟家庭，这会触发同步过程。（这是 Google 支持团队推荐的解决方法）。一旦 Nest 设备在 Google Home 应用中可见，即可删除该虚拟条目。</p>
+<h4 class="rp-toc-include" id="症状错误-403access_denied-或-访问被阻止home-assistantio-尚未完成-google-的验证流程"><a href="#症状错误-403access_denied-或-访问被阻止home-assistantio-尚未完成-google-的验证流程" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：错误 403：access_denied 或 访问被阻止：home-assistant.io 尚未完成 Google 的验证流程</h4>
+<h5 class="rp-toc-include" id="描述-5"><a href="#描述-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>错误 <em>错误 403：access_denied</em> 意味着 OAuth 同意屏幕可能配置有误，原因可能是它不允许访问您的 Google 账户，或者您输入了触发 Google 验证流程的额外信息。当您向品牌页面添加额外信息时，Google 会要求进行验证。</p>
+<h4 class="rp-toc-include" id="解决方法-5"><a href="#解决方法-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>访问 OAuth <a href="https://console.cloud.google.com/auth/verification" target="_blank" rel="noopener noreferrer" class="rp-link">验证中心</a>并确认 <em>Verification Status</em> 为 <em>Verification not required</em>。如果需要验证：</p>
+<ol>
+<li>
+<p>前往 <a href="https://console.cloud.google.com/auth/branding" target="_blank" rel="noopener noreferrer" class="rp-link">品牌信息</a> 页面。</p>
+</li>
+<li>
+<p>删除不需要的多余字段并保存。请参阅上方的设置说明，确保不要输入额外的字段。</p>
+</li>
+<li>
+<p>删除应用徽标以及上方设置说明中未列出的任何字段，然后选择<strong>保存</strong>。保留应用主页、隐私政策链接和已获授权的网域，因为 Google 在发布应用时需要这些信息。</p>
+</li>
+<li>
+<p>在左侧边栏中，选择<strong>品牌信息</strong>。填写必填字段：</p>
+<ul>
+<li><strong>应用名称</strong>：输入一个名称（例如 Home Assistant）。该名称会在 OAuth 登录流程中显示。</li>
+<li><strong>用户支持电子邮件</strong>：选择您的 Google 账户电子邮箱。</li>
+<li>在<strong>应用网域</strong>下，为<strong>应用主页</strong>输入 <code>https://home-assistant.io</code>，为<strong>应用隐私政策链接</strong>输入 <code>https://home-assistant.io/privacy</code>。在发布应用之前，Google 要求提供这两项。</li>
+<li>在<strong>已获授权的网域</strong>下，选择<strong>添加网域</strong>并输入 <code>home-assistant.io</code>。</li>
+<li><strong>开发者联系电子邮件</strong>：在开发者联系信息下输入您的电子邮箱地址。</li>
+</ul>
+<p>将<strong>应用徽标</strong>留空，因为上传徽标会触发 Google 的验证流程。<strong>应用服务条款</strong>为可选项。选择<strong>保存</strong>。</p>
+</li>
+</ol>
+<p>此外，您需要按照以下步骤确保受众（Audience）配置正确：</p>
+<ol>
+<li>访问 OAuth <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener noreferrer" class="rp-link">受众</a> 页面。</li>
+<li>确保账户设置为<em>正式版（In production）</em>。</li>
+</ol>
+<p>现在您可以重复集成设置和账户关联步骤。</p>
+<h4 class="rp-toc-include" id="症状错误invalid_client-no-application-name"><a href="#症状错误invalid_client-no-application-name" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：错误：invalid_client no application name</h4>
+<h5 class="rp-toc-include" id="描述-6"><a href="#描述-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>错误 <em>Error: invalid_client no application name</em> 表示该项目的 OAuth 同意屏幕尚未完全配置，需要补充更多信息。</p>
+<h4 class="rp-toc-include" id="解决方法-6"><a href="#解决方法-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>访问 <a href="https://console.developers.google.com/apis/credentials/consent" target="_blank" rel="noopener noreferrer" class="rp-link">OAuth 同意屏幕</a>，填写必填字段（应用名称、支持电子邮件、应用主页、应用隐私政策链接、已获授权的网域、开发者电子邮箱），其余保持默认设置。</p>
+<h3 class="rp-toc-include" id="找不到设备"><a href="#找不到设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>找不到设备</h3>
+<h4 class="rp-toc-include" id="症状设备未出现在-home-assistant-中"><a href="#症状设备未出现在-home-assistant-中" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：设备未出现在 Home Assistant 中</h4>
+<h5 class="rp-toc-include" id="描述-7"><a href="#描述-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>这通常意味着 Home Assistant 无法访问该设备，因为 SDM API 未返回该设备。</p>
+<h5 class="rp-toc-include" id="解决方法-7"><a href="#解决方法-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>您可以在 Nest <a href="https://nestservices.google.com/partnerconnections" target="_blank" rel="noopener noreferrer" class="rp-link">合作伙伴连接管理器</a> 中管理与 Home Assistant 共享的设备和权限。Home Assistant 会自动更新以反映您所做的任何更改。更多详情，请参阅 <a href="https://developers.google.com/nest/device-access/authorize#modify_account_permissions" target="_blank" rel="noopener noreferrer" class="rp-link">SDM API 故障排除</a> 文档。</p>
+<h4 class="rp-toc-include" id="症状温控器未出现在-home-assistant-中或不可用"><a href="#症状温控器未出现在-home-assistant-中或不可用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：温控器未出现在 Home Assistant 中或不可用</h4>
+<p>有报告称，由于 SDM API 中的错误，温控器可能不会出现或不可用。让 API 恢复工作的一个常见解决方法是尝试以下步骤：</p>
+<ul>
+<li>重启温控器设备。更多详情，请参阅<a href="https://support.google.com/googlenest/answer/9247296" target="_blank" rel="noopener noreferrer" class="rp-link">如何重启或重置 Nest 温控器</a>。</li>
+<li>在官方 Nest 应用或 <a href="https://home.nest.com" target="_blank" rel="noopener noreferrer" class="rp-link">https://home.nest.com</a> 上：将温控器移动到另一个房间或虚拟/临时房间。</li>
+<li>Home Assistant 会自动更新以反映您所做的任何更改，并会发现 API 中出现的新设备。</li>
+</ul>
+<h4 class="rp-toc-include" id="症状api-被禁用时设备不出现"><a href="#症状api-被禁用时设备不出现" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：API 被禁用时设备不出现</h4>
+<h5 class="rp-toc-include" id="描述-8"><a href="#描述-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>当 SDM API 被禁用时，它可能不会为已授权的账户返回设备。</p>
+<h5 class="rp-toc-include" id="解决方法-8"><a href="#解决方法-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>请仔细检查 GCP 配置是否正确，并<a href="https://developers.google.com/nest/device-access/get-started#set_up_google_cloud_platform" target="_blank" rel="noopener noreferrer" class="rp-link">启用 API</a>，然后在 OAuth 设置流程中授权至少一台设备。如果在此处遇到问题，您可能需要按照 Google 的说明操作，并直接对 API 发出命令，直到成功获取设备。</p>
+<h3 class="rp-toc-include" id="身份验证问题"><a href="#身份验证问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>身份验证问题</h3>
+<h4 class="rp-toc-include" id="症状经常需要重新进行身份验证"><a href="#症状经常需要重新进行身份验证" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：经常需要重新进行身份验证</h4>
+<h5 class="rp-toc-include" id="描述-9"><a href="#描述-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>您可能会被要求比预期更频繁地重新进行身份验证，例如每 7 天一次。这意味着 OAuth 同意屏幕配置有误，或者您的身份验证令牌因其他原因被 Google 撤销。</p>
+<h5 class="rp-toc-include" id="解决方法-9"><a href="#解决方法-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ul>
+<li>最可能的原因是 <em>OAuth 同意屏幕</em> 默认设置为<em>测试（Testing）</em>，这会使令牌在 7 天后过期。</li>
+<li>按照上述步骤将其设置为<em>正式版（Production）</em>以解决此问题，并再次重新授权您的集成以获取新令牌。</li>
+<li>您也可能会看到错误消息 <em>invalid_grant: Token has been expired or revoked</em>。</li>
+<li>有关令牌可能过期的更多原因，请参阅 <a href="https://developers.google.com/identity/protocols/oauth2#expiration" target="_blank" rel="noopener noreferrer" class="rp-link">Google Identity: Refresh token expiration</a>。</li>
+</ul>
+<h3 class="rp-toc-include" id="集成设置失败"><a href="#集成设置失败" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集成设置失败</h3>
+<h4 class="rp-toc-include" id="症状配置错误无法创建订阅者未找到-subscriptionname"><a href="#症状配置错误无法创建订阅者未找到-subscriptionname" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：配置错误：无法创建订阅者，未找到 <code>subscription/name</code></h4>
+<h5 class="rp-toc-include" id="描述-10"><a href="#描述-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>集成启动失败，因为它尝试使用一个在您的 Google 账户中未找到的订阅名称来创建订阅者。默认情况下，Google pub/sub 订阅在 31 天不活动后会被删除（<a href="https://cloud.google.com/knowledge/kb/pub-sub-subscriptions-disappeared-without-any-deletion-logs-000004170" target="_blank" rel="noopener noreferrer" class="rp-link">参考</a>）。如果发生这种情况，集成将失败，您会在 Home Assistant 日志中看到上述日志行。</p>
+<h5 class="rp-toc-include" id="解决方法-10"><a href="#解决方法-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>要修复订阅者：</p>
+<ol>
+<li>前往 <a href="https://console.nest.google.com/device-access/project-list" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access 控制台</a>，确认 Pub/Sub 主题已启用。</li>
+<li>在 Home Assistant 中，前往 <strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> &gt; Nest</strong>，打开集成条目菜单，选择<strong>重新配置</strong>以选择或创建 Pub/Sub 主题和订阅。</li>
+<li>（可选）为防止将来过期，请前往您的 <a href="https://console.cloud.google.com/cloudpubsub/subscription/list" target="_blank" rel="noopener noreferrer" class="rp-link">Google Cloud Console Pub/Sub 订阅页面</a>，编辑由 Nest 创建的 Pub/Sub 订阅，使其默认不过期。</li>
+</ol>
+<h3 class="rp-toc-include" id="nest-集成数据问题"><a href="#nest-集成数据问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Nest 集成数据问题</h3>
+<h4 class="rp-toc-include" id="症状未收到摄像头移动和人员事件"><a href="#症状未收到摄像头移动和人员事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：未收到摄像头移动和人员事件</h4>
+<p>Nest 集成订阅一个 Google Pub/sub 订阅以监听摄像头移动或人员事件。Google Home 应用中的设置也控制着发布哪些事件，因此如果设置不当，您可能无法收到事件。</p>
+<h4 class="rp-toc-include" id="解决方法-11"><a href="#解决方法-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ul>
+<li>确认您已允许 Home Assistant 访问摄像头视频流，并且权限已在<a href="https://nestservices.google.com/partnerconnections" target="_blank" rel="noopener noreferrer" class="rp-link">合作伙伴连接管理器</a>中正确设置。</li>
+<li>如果您仍然没有看到事件，可能需要调整 Google Home 应用的设置。详情请参阅 <a href="#google-home-app-notification-settings" class="rp-link">Google Home 应用通知设置</a>。</li>
+</ul>
+<h4 class="rp-toc-include" id="症状设备未收到更新的信息"><a href="#症状设备未收到更新的信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：设备未收到更新的信息</h4>
+<h5 class="rp-toc-include" id="描述-11"><a href="#描述-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>您可能会发现 Google Home 中的更改意外地未反映在 Home Assistant 中。Nest 集成订阅来自 Google Pub/sub 订阅的更新，信息过时的问题通常表明订阅者配置存在问题。</p>
+<p>在一切配置正确的情况下，传感器或温控器温度设定点等内容的更改应立即发布到主题，并由 Home Assistant 订阅者接收。</p>
+<h5 class="rp-toc-include" id="解决方法-12"><a href="#解决方法-12" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ul>
+<li>
+<p>要了解有关 Google Pub/Sub 工作原理的更多信息，请参阅<a href="https://cloud.google.com/pubsub/docs/pull#pull-workflow" target="_blank" rel="noopener noreferrer" class="rp-link">拉取订阅工作流文档</a>。以下部分中的步骤将：</p>
+<ol>
+<li>验证 Nest Device Access 控制台是否已配置用于发布消息的 Pub/Sub 主题</li>
+<li>（可选）验证主题消息发布。这些步骤适用于某些主题配置。</li>
+<li>验证 Pub/Sub 订阅消息路由</li>
+<li>验证 Home Assistant 是否正在 Pub/Sub 订阅上接收消息</li>
+</ol>
+</li>
+<li>
+<p><strong>验证 Nest Device Access 控制台配置</strong></p>
+<ol>
+<li>访问 <a href="https://console.nest.google.com/device-access/project-list" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access 控制台</a></li>
+<li>点击 Home Assistant 设备访问项目</li>
+<li>验证 <em>Pub/Sub 主题</em> 是否为<em>已启用</em>。如果不是，请按照集成配置说明操作。</li>
+<li>如果 Pub/Sub 主题以 <code>projects/&lt;your cloud project&gt;/topics/home-assistant-</code> 开头，则您使用的是由 Home Assistant 创建的主题。您可以按照下一部分中的步骤验证该主题。</li>
+<li>如果 Pub/Sub 主题以 <code>projects/sdm-prod/topics</code> 开头，则您使用的是旧版 Google 托管的主题。Google 将于 2026 年 11 月 30 日停止向这些主题发布事件。要进行迁移，请前往 <strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> &gt; Nest</strong>，打开集成条目菜单，选择<strong>重新配置</strong>。选择<strong>创建新主题</strong>（或选择您的 Google Cloud 项目中的现有主题），然后按照屏幕上的说明禁用旧主题，并在创建新订阅之前在 Device Access 控制台中启用新主题的事件。更多信息，请参阅 Google 的<a href="https://developers.google.com/nest/device-access/subscribe-to-events#enable_events" target="_blank" rel="noopener noreferrer" class="rp-link">事件迁移说明</a>。</li>
+</ol>
+</li>
+<li>
+<p><strong>（可选）验证主题消息发布。</strong></p>
+<ol>
+<li>访问 Pub/Sub 主题的 <a href="https://console.cloud.google.com/cloudpubsub/topic/list" target="_blank" rel="noopener noreferrer" class="rp-link">Cloud Console</a></li>
+<li>点击与 Device Access 控制台配置匹配的 Home Assistant 主题 ID。</li>
+<li>查看<em>订阅</em>标签页，确认存在一个订阅 ID。这将在下一部分中进行验证。</li>
+<li>点击<em>指标</em>标签页，将缩放设置为<em>6 小时</em>或<em>1 天</em>。</li>
+<li>查看<em>已发布消息数</em>。这统计的是设备发布到主题的消息。如果消息数量与您的预期不符，则表明：
+<ul>
+<li>设备连接到 Google 时出现问题：验证该设备在 Google Home 应用中是否正常工作。</li>
+<li>SDM API 存在问题：这需要 <a href="https://developers.google.com/nest/device-access/support" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access 支持</a> 来诊断或解决。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>验证 Pub/Sub 订阅消息路由</strong></p>
+<ol>
+<li>访问 Pub/Sub 订阅的 <a href="https://console.cloud.google.com/cloudpubsub/subscription/list" target="_blank" rel="noopener noreferrer" class="rp-link">Cloud Console</a></li>
+<li>点击 Home Assistant 订阅 ID</li>
+<li>确认<em>主题名称</em>与上方 Nest Device Access 控制台中的相同。</li>
+<li>查看底部面板中的<em>指标</em>标签页，其中包括：</li>
+</ol>
+<ul>
+<li><em>投递指标</em>：<em>发布消息数</em>显示发布到主题并路由到订阅的消息。您可能需要向下滚动才能看到此内容。</li>
+<li><em>最旧未确认消息的存续时间</em>显示 Home Assistant nest 集成未完全接收的消息。有关诊断此问题，请参阅下一部分。</li>
+</ul>
+<ol start="5">
+<li>点击<em>消息</em>标签页</li>
+<li>点击<em>拉取</em>以查看在主题上发布的已接收消息的样本。这些对应于上一部分中通过<em>已发布消息数</em>可选验证的消息。如果没有发布任何消息，则表明：</li>
+</ol>
+<ul>
+<li>订阅配置错误：确认<em>主题 ID</em> 与 Device Access 控制台匹配。如果不匹配，请按照集成配置说明解决此问题。</li>
+<li>设备连接到 Google 时出现问题：验证该设备在 Google Home 应用中是否正常工作。</li>
+<li>SDM API 存在问题：这需要 <a href="https://developers.google.com/nest/device-access/support" target="_blank" rel="noopener noreferrer" class="rp-link">Device Access 支持</a> 来诊断或解决。</li>
+</ul>
+<ol start="7">
+<li>点击某条已接收消息的箭头以<em>查看所有行内容</em>，以便更轻松地查看已接收消息的完整内容。您可以确认消息包含您期望看到的信息，并与下一部分中 Home Assistant 接收到的消息相对应。</li>
+</ol>
+</li>
+<li>
+<p><strong>验证 Home Assistant 是否正在接收消息</strong></p>
+<ol>
+<li>为 Nest 集成启用调试日志。有关说明，请参阅<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics" class="rp-link">调试日志和诊断</a>。</li>
+<li>查看原始日志</li>
+<li>成功接收的事件消息将出现在调试日志中，类似于以下内容：</li>
+</ol>
+<details>
+</details></li>
+</ul>
+<summary>调试日志示例：收到 1 条消息</summary>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>  2025-11-08 09:15:57.620 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Received 1 messages</span></span>
+<span class="line"><span>  2025-11-08 09:15:57.621 DEBUG (MainThread) [google_nest_sdm.event] EventMessage raw_data={&#x27;eventId&#x27;: &#x27;xxxxxx-yyyy-zzzz-aaaa&#x27;, &#x27;timestamp&#x27;: &#x27;2025-11-08T17:15:56.470930Z&#x27;, &#x27;resourceUpdate&#x27;: {&#x27;name&#x27;: &#x27;enterprises/...&#x27;}}</span></span>
+<span class="line"><span>  2025-11-08 09:15:57.621 DEBUG (MainThread) [google_nest_sdm.device] Processing update xxxxxx-yyyy-zzzz-aaaa @ 2025-11-08 17:15:56.470930+00:00</span></span>
+<span class="line"><span>  2025-11-08 09:15:57.621 DEBUG (MainThread) [google_nest_sdm.device] Trait update {&#x27;sdm.devices.traits.ThermostatMode&#x27;: {&#x27;mode&#x27;: &#x27;COOL&#x27;, &#x27;availableModes&#x27;: [&#x27;HEAT&#x27;, &#x27;COOL&#x27;, &#x27;HEATCOOL&#x27;, &#x27;OFF&#x27;]}, &#x27;sdm.devices.traits.ThermostatEco&#x27;: {&#x27;availableModes&#x27;: [&#x27;OFF&#x27;, &#x27;MANUAL_ECO&#x27;], &#x27;mode&#x27;: &#x27;OFF&#x27;, &#x27;heatCelsius&#x27;: 4.4444427, &#x27;coolCelsius&#x27;: 24.444443}, &#x27;sdm.devices.traits.ThermostatTemperatureSetpoint&#x27;: {&#x27;coolCelsius&#x27;: 25.997345}, &#x27;name&#x27;: &#x27;enterprises/&lt;project id&gt;/devices/&lt;device_id&gt;&#x27;}</span></span>
+<span class="line"><span>  2025-11-08 09:17:14.406 DEBUG (MainThread) [google_nest_sdm.subscriber_client] Sending streaming pull request (acking 1 messages)</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+
+<ol start="4">
+<li>订阅拉取请求是长时间运行的，并且每隔几分钟会重新连接一次。这是正常现象，您会看到类似 <code>API error in streaming pull</code> 然后是 <code>Event stream connection established</code> 的调试消息。<a href="https://cloud.google.com/pubsub/docs/pull#pull-workflow" target="_blank" rel="noopener noreferrer" class="rp-link">拉取订阅工作流文档</a>更详细地描述了其工作原理。以下调试日志表明订阅连接工作正常。</li>
+</ol>
+  <details>
+<summary>调试日志示例：事件流连接已建立</summary>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>  2025-11-08 09:19:50.827 DEBUG (MainThread) [google_nest_sdm.subscriber_client] API error in streaming pull: 503 The service was unable to fulfill your request. Please try again. [code=8a75]</span></span>
+<span class="line"><span>  2025-11-08 09:19:50.828 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Disconnected from event stream: API error when streaming iterator: 503 The service was unable to fulfill your request. Please try again. [code=8a75]</span></span>
+<span class="line"><span>  2025-11-08 09:19:50.830 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Reconnecting stream in 10.0 seconds</span></span>
+<span class="line"><span>  ...</span></span>
+<span class="line"><span>  2025-11-08 09:20:00.837 DEBUG (MainThread) [google_nest_sdm.subscriber_client] Sending streaming pull request for projects/&lt;your cloud project&gt;/subscriptions/home-assistant-prod</span></span>
+<span class="line"><span>  ...</span></span>
+<span class="line"><span>  2025-11-08 09:20:01.004 DEBUG (MainThread) [google_nest_sdm.streaming_manager] Event stream connection established</span></span>
+<span class="line"><span>  2025-11-08 09:20:01.004 DEBUG (MainThread) [google_nest_sdm.subscriber_client] Starting streaming iterator</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<ol start="5">
+<li>确认调试日志中 <code>Sending streaming pull request</code> 消息里的订阅 ID 与上文在云控制台中验证的订阅 ID 相匹配。如果不匹配，请按照集成配置说明解决此问题。</li>
+</ol>
+<ul>
+<li>在报告 Nest 集成的问题时，请包含诸如设备发布的消息以及调试日志中的详细信息。</li>
+</ul>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<p>删除集成后，您可能还希望移除在设置过程中添加到 Google 账户中的未使用信息。有关如何查找 OAuth 凭据和 Device Access 项目的配置位置，请参阅集成配置说明。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#气候" class="rp-toc-item rp-link" title="气候" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">气候</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#摄像头" class="rp-toc-item rp-link" title="摄像头" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">摄像头</span></a><a href="#事件" class="rp-toc-item rp-link" title="事件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">事件</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#设备触发器" class="rp-toc-item rp-link" title="设备触发器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设备触发器</span></a><a href="#google-home-应用通知设置" class="rp-toc-item rp-link" title="Google Home 应用通知设置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Google Home 应用通知设置</span></a><a href="#媒体来源" class="rp-toc-item rp-link" title="媒体来源" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">媒体来源</span></a><a href="#媒体附件" class="rp-toc-item rp-link" title="媒体附件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">媒体附件</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#google-账户类型" class="rp-toc-item rp-link" title="Google 账户类型" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Google 账户类型</span></a><a href="#google-高级保护计划" class="rp-toc-item rp-link" title="Google 高级保护计划" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Google 高级保护计划</span></a><a href="#google-home-应用迁移与摄像头" class="rp-toc-item rp-link" title="Google Home 应用迁移与摄像头" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Google Home 应用迁移与摄像头</span></a><a href="#部分支持的温度传感器" class="rp-toc-item rp-link" title="部分支持的温度传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">部分支持的温度传感器</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#无法关联-google-账户" class="rp-toc-item rp-link" title="无法关联 Google 账户" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无法关联 Google 账户</span></a><a href="#症状无法关联到-project-name如果问题仍然存在请联系-project-name" class="rp-toc-item rp-link" title="症状：无法关联到 [Project Name]：如果问题仍然存在，请联系 [Project Name]" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：无法关联到 [Project Name]：如果问题仍然存在，请联系 [Project Name]</span></a><a href="#症状无法访问合作伙伴信息或无法检索信息" class="rp-toc-item rp-link" title="症状：无法访问合作伙伴信息或无法检索信息" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：无法访问合作伙伴信息或无法检索信息</span></a><a href="#症状错误-400redirect_uri_mismatch" class="rp-toc-item rp-link" title="症状：错误 400：redirect_uri_mismatch" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：错误 400：redirect_uri_mismatch</span></a><a href="#症状出现问题如果问题仍然存在请联系此应用的开发者" class="rp-toc-item rp-link" title="症状：出现问题：如果问题仍然存在，请联系此应用的开发者" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：出现问题：如果问题仍然存在，请联系此应用的开发者</span></a><a href="#症状出现问题请在几分钟后重试" class="rp-toc-item rp-link" title="症状：出现问题，请在几分钟后重试" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：出现问题，请在几分钟后重试</span></a><a href="#症状错误-403access_denied-或-访问被阻止home-assistantio-尚未完成-google-的验证流程" class="rp-toc-item rp-link" title="症状：错误 403：access_denied 或 访问被阻止：home-assistant.io 尚未完成 Google 的验证流程" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：错误 403：access_denied 或 访问被阻止：home-assistant.io 尚未完成 Google 的验证流程</span></a><a href="#解决方法-5" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状错误invalid_client-no-application-name" class="rp-toc-item rp-link" title="症状：错误：invalid_client no application name" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：错误：invalid_client no application name</span></a><a href="#解决方法-6" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#找不到设备" class="rp-toc-item rp-link" title="找不到设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">找不到设备</span></a><a href="#症状设备未出现在-home-assistant-中" class="rp-toc-item rp-link" title="症状：设备未出现在 Home Assistant 中" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：设备未出现在 Home Assistant 中</span></a><a href="#症状温控器未出现在-home-assistant-中或不可用" class="rp-toc-item rp-link" title="症状：温控器未出现在 Home Assistant 中或不可用" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：温控器未出现在 Home Assistant 中或不可用</span></a><a href="#症状api-被禁用时设备不出现" class="rp-toc-item rp-link" title="症状：API 被禁用时设备不出现" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：API 被禁用时设备不出现</span></a><a href="#身份验证问题" class="rp-toc-item rp-link" title="身份验证问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">身份验证问题</span></a><a href="#症状经常需要重新进行身份验证" class="rp-toc-item rp-link" title="症状：经常需要重新进行身份验证" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：经常需要重新进行身份验证</span></a><a href="#集成设置失败" class="rp-toc-item rp-link" title="集成设置失败" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集成设置失败</span></a><a href="#症状配置错误无法创建订阅者未找到-subscriptionname" class="rp-toc-item rp-link" title="症状：配置错误：无法创建订阅者，未找到 subscription/name" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：配置错误：无法创建订阅者，未找到 <code>subscription/name</code></span></a><a href="#nest-集成数据问题" class="rp-toc-item rp-link" title="Nest 集成数据问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Nest 集成数据问题</span></a><a href="#症状未收到摄像头移动和人员事件" class="rp-toc-item rp-link" title="症状：未收到摄像头移动和人员事件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：未收到摄像头移动和人员事件</span></a><a href="#解决方法-11" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状设备未收到更新的信息" class="rp-toc-item rp-link" title="症状：设备未收到更新的信息" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：设备未收到更新的信息</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

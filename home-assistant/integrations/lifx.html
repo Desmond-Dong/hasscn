@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFX - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-a2d25b0e1f5d.766f7e5601.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="LIFX - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 LIFX 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/lifx.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/lifx.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 LIFX 集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/lifx.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/lifx.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="lifx"><a href="#lifx" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LIFX</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>LIFX</strong> 集成 通过本地网络控制 <a href="https://www.lifx.com" target="_blank" rel="noopener noreferrer" class="rp-link">LIFX</a> 灯具，无需经过 LIFX 云。您可以用它来开关灯具、设置颜色和亮度，以及启动 LIFX 灯具支持的动画效果。</p>
+<h2 class="rp-toc-include" id="使用场景"><a href="#使用场景" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用场景</h2>
+<ul>
+<li>当互联网连接中断时，灯具仍能正常响应，因为 Home Assistant 通过本地网络直接与灯具通信，而不是通过 LIFX 云。</li>
+<li>将灯具用作通知。当门铃响起或洗衣机完成时，让客厅灯光闪烁，这能触及语音播报无法覆盖的人群。</li>
+<li>通过在任何支持 Sky 效果的 LIFX 灯具上定时运行该效果，在日出中醒来，或在日落中入眠。</li>
+<li>夜间仅使用 LIFX Ceiling 的上照灯或 LIFX Mirror 的背光灯柔和地照亮房间。需要更多光线时再打开另一个组件。</li>
+<li>将主题“涂绘”到一组灯具上，让每盏灯显示其中一种颜色。在具有多个分区的灯具（如 Beam 或 Tile）上，主题会跨越各个分区展开。</li>
+<li>在夜间（例如凌晨 2 点到 4 点）在 LIFX Clean 灯具上运行 HEV 循环，此时房间无人使用。</li>
+</ul>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>该集成支持所有 LIFX 灯具。您能获得哪些功能取决于灯具的能力：</p>
+<ul>
+<li><strong>白色灯具</strong>，如 LIFX White 和 Filament，支持亮度调节，部分型号还支持色温调节。</li>
+<li><strong>彩色灯具</strong>，如 LIFX Color、Mini、GU10、BR30、PAR38 和 Downlight，增加了完整的颜色控制。</li>
+<li><strong>多分区灯具</strong>（multizone）拥有一条可单独控制的分区。</li>
+<li><strong>矩阵灯具</strong>（matrix）拥有一块可单独控制的分区网格。</li>
+<li><strong>LIFX Clean</strong> 灯具增加了 HEV LED。HEV 代表<a href="https://www.lifx.com/pages/an-informational-guide-to-hev-disinfection" target="_blank" rel="noopener noreferrer" class="rp-link">高能可见光</a>。LIFX 已<a href="https://support.lifx.com/hc/en-us/articles/14509275849623-Using-antibacterial-HEV-on-your-LIFX-Clean" target="_blank" rel="noopener noreferrer" class="rp-link">测试</a>其可消除表面上超过 90% 的金黄色葡萄球菌和大肠杆菌，具体取决于距离和时间。让这些 LED 运行一段设定时间称为一次 HEV 循环，或 Clean 循环。</li>
+<li><strong>LIFX Nightvision</strong> 灯具增加了红外 LED。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+有些灯具有多个版本在售。例如 Candle 和 Downlight 各有彩色版和仅色温版，而且只有部分版本的 Candle 拥有分区网格。Home Assistant 会询问灯具支持哪些功能，因此您只会看到它实际可用的控制项。</p></div></div>
+<p>多分区和矩阵灯具支持额外效果，并可将涂绘的主题在其分区上展开。灯具属于哪个类别并不总是显而易见，以下列出：</p>
+<ul>
+<li><strong>多分区</strong>：Beam、Indoor/Outdoor Neon Flex、Lightstrip、Permanent Outdoor、String 和 Z。</li>
+<li><strong>矩阵</strong>：Candle Color、Ceiling、Luna、Mirror、Path、Spot、Tile 和 Tube。</li>
+</ul>
+<p>运行固件 4 或更高版本的矩阵灯具还能运行 Sky 效果。这包括 LIFX Ceiling、Luna、Mirror、E26 Candle 和 E26 Tube，但不包括仍运行固件 3 的矩阵灯具，例如 E12 Candle。有关各类别功能的详细信息，请参阅<a href="#light-effects" class="rp-link">灯光效果</a>和<a href="#themes" class="rp-link">主题</a>。</p>
+<h2 class="rp-toc-include" id="不支持的设备"><a href="#不支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>不支持的设备</h2>
+<p>LIFX Switch 不受此集成支持，因为它不使用 LIFX LAN 协议。您可以改用 <a href="/home-assistant/integrations/matter" class="rp-link">Matter</a> 集成或 <a href="/home-assistant/integrations/homekit_controller" class="rp-link">HomeKit Controller</a> 集成将其添加到 Home Assistant。详情请参阅 <a href="#lifx-switch" class="rp-link">LIFX Switch</a>。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 LIFX device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=lifx" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=lifx" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>LIFX</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Host</code></strong>：要添加的灯具的主机名或 IP 地址。仅填写此项时，Home Assistant 会询问该地址上应答的灯具它的身份。</li>
+<li><strong><code>Serial number</code></strong>：要添加的灯具的十二位序列号，印在灯具本身上，也显示在 LIFX 应用中。仅填写此项时，Home Assistant 会通过广播寻找应答该序列号的灯具，因此灯具必须位于 Home Assistant 可通过广播到达的网络中。</li>
+</ul>
+<p>Home Assistant 会在<a href="/home-assistant/integrations/network" class="rp-link">网络配置</a>中启用的每个网络上自动发现 LIFX 灯具。如果某个灯具未被发现，您可以手动添加，输入其主机、序列号或两者。如果两者都留空，Home Assistant 会搜索您的网络，并让您从找到的灯具中选择。</p>
+<p>同时提供两者是最直接的方式，因为 Home Assistant 会直接与该地址通信，无需先搜索灯具。只提供主机适用于您不知道序列号的情况；而当灯具位于 Home Assistant 无法通过广播到达的网络时，这两种方式之一是必需的，因为仅凭序列号只能通过广播来解析。</p>
+<h2 class="rp-toc-include" id="设备名称与区域"><a href="#设备名称与区域" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备名称与区域</h2>
+<p>添加 LIFX 设备时，它会以 LIFX 应用中的标签命名，并被放入以其分组命名的区域（area）中。如果尚无该名称的区域，Home Assistant 会创建它。</p>
+<h2 class="rp-toc-include" id="更改灯具的地址"><a href="#更改灯具的地址" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更改灯具的地址</h2>
+<p>如果灯具的 IP 地址发生变化，Home Assistant 通常会自行获取变更，因为 DHCP、Zeroconf/HomeKit 和广播发现都可以更新已添加灯具的地址。</p>
+<p>要手动更改地址，例如对于位于 Home Assistant 无法通过广播到达的网络中的灯具，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，选择 <strong>LIFX</strong>，打开灯具旁边的三个点 [mdi:dots-vertical] 菜单，然后选择 <strong>Reconfigure</strong>。输入新的主机。Home Assistant 会询问该地址上的灯具它的身份，如果它与您正在重新配置的灯具不同，则会拒绝更改。</p>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p><strong>LIFX</strong> 集成提供以下实体（entity）。</p>
+<h3 class="rp-toc-include" id="灯光"><a href="#灯光" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯光</h3>
+<ul>
+<li>
+<p><strong>Light</strong></p>
+<ul>
+<li><strong>描述</strong>：控制灯具的电源、亮度、颜色和效果。该实体使用设备名称。</li>
+<li><strong>适用于</strong>：所有 LIFX 灯具</li>
+<li><strong>备注</strong>：颜色、色温和过渡支持取决于型号。多分区或矩阵灯具显示单一颜色，即所有分区的平均值。Home Assistant 无法显示每个分区的颜色。</li>
+</ul>
+</li>
+<li>
+<p><strong>Uplight</strong> 和 <strong>Downlight</strong></p>
+<ul>
+<li><strong>描述</strong>：控制 LIFX Ceiling 的两个组件。上照灯照射天花板，下照灯照亮房间。</li>
+<li><strong>适用于</strong>：LIFX Ceiling 灯具</li>
+<li><strong>备注</strong>：默认禁用。请参阅 <a href="#ceiling-and-mirror-components" class="rp-link">Ceiling 和 Mirror 组件</a>。</li>
+</ul>
+</li>
+<li>
+<p><strong>Front</strong> 和 <strong>Back</strong></p>
+<ul>
+<li><strong>描述</strong>：控制 LIFX Mirror 的两个组件。前灯是围绕镜面玻璃、朝向房间的光环。背光灯照亮镜子后面的墙壁。</li>
+<li><strong>适用于</strong>：LIFX Mirror 灯具</li>
+<li><strong>备注</strong>：默认禁用。请参阅 <a href="#ceiling-and-mirror-components" class="rp-link">Ceiling 和 Mirror 组件</a>。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="ceiling-和-mirror-组件"><a href="#ceiling-和-mirror-组件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Ceiling 和 Mirror 组件</h4>
+<p>默认情况下，LIFX Ceiling 和 LIFX Mirror 各显示为一盏灯。它们各自还有两个可以单独启用和控制的组件。主灯实体始终控制整盏灯。启用或禁用一个组件的灯实体会对另一个组件产生相同效果。Home Assistant 在控制一个组件时需要知道另一个组件的状态，例如决定关闭其中一个时是否应关闭整盏灯的电源。禁用主灯实体也会禁用其组件，启用一个组件也会启用主灯实体。</p>
+<ul>
+<li>关闭一个组件不会影响另一个。如果一个组件已关闭而另一个被关闭，主灯实体将改为断电。</li>
+<li>Home Assistant 会尝试以组件关闭时的颜色和亮度将其重新打开，即使重启后也是如此。这并不总是可行。如果期间在 LIFX 应用中更改了颜色，组件将以新颜色打开。如果 Home Assistant 不知道亮度，它会使用另一个组件的亮度。如果这也无法实现，它会将组件设置为 80% 亮度。</li>
+<li>我们建议使用 Home Assistant 来开关组件，因为它在关闭组件时会保存组件的颜色和亮度。这使组件更有可能以原样重新打开。</li>
+<li>组件无法运行效果。请在主灯实体上启动效果，效果会作用于整盏灯。</li>
+</ul>
+<h3 class="rp-toc-include" id="按钮"><a href="#按钮" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h3>
+<ul>
+<li>
+<p><strong>Identify</strong></p>
+<ul>
+<li><strong>描述</strong>：让灯具以最大亮度闪烁三次，然后恢复到之前的状态。如果灯具处于关闭状态，会在闪烁期间打开，之后再次关闭。</li>
+<li><strong>适用于</strong>：所有 LIFX 灯具</li>
+</ul>
+</li>
+<li>
+<p><strong>Restart</strong></p>
+<ul>
+<li><strong>描述</strong>：以与物理断电重启相同的方式重启灯具。这是让灯具请求新 DHCP 租约的好方法。</li>
+<li><strong>适用于</strong>：所有 LIFX 灯具</li>
+</ul>
+</li>
+</ul>
+<p>两个按钮都是配置实体。</p>
+<h3 class="rp-toc-include" id="选择器"><a href="#选择器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择器</h3>
+<ul>
+<li>
+<p><strong>Infrared brightness</strong></p>
+<ul>
+<li><strong>描述</strong>：设置可见亮度较低时红外 LED 的运行亮度。</li>
+<li><strong>选项</strong>：<code>Disabled</code>、<code>25%</code>、<code>50%</code> 或 <code>100%</code></li>
+<li><strong>适用于</strong>：LIFX Nightvision 灯具</li>
+<li><strong>备注</strong>：配置实体。在自动化或脚本中，使用 <a href="/home-assistant/actions/select.select_option/" class="rp-link"><strong>Select option</strong></a> 动作（action）来更改它。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mood</strong></p>
+<ul>
+<li><strong>描述</strong>：以 LIFX 应用的方式将应用中的某个 Mood 应用到灯具。</li>
+<li><strong>选项</strong>：任何<a href="#themes" class="rp-link">可用主题</a>，以类别和名称显示</li>
+<li><strong>适用于</strong>：多分区和矩阵灯具</li>
+<li><strong>备注</strong>：配置实体。它会显示 Home Assistant 通过此选择器或 <a href="/home-assistant/actions/lifx.set_mood/" class="rp-link"><strong>Set mood</strong></a> 动作应用的 Mood，只要灯具仍显示它。对灯具的任何更改（包括亮度）都会将其设为未知，启动或停止效果也是如此。在 Move 效果运行期间应用 Mood 时它也会保持未知，即使 Move 继续使用该 Mood。Home Assistant 重启后它也是未知的，并且不会跟随在 LIFX 应用中选择的 Mood。</li>
+</ul>
+</li>
+<li>
+<p><strong>Theme</strong></p>
+<ul>
+<li><strong>描述</strong>：将内置主题之一涂绘到灯具上。</li>
+<li><strong>选项</strong>：任何<a href="#themes" class="rp-link">可用主题</a>，以类别和名称显示。列表还保留<a href="#themes" class="rp-link">已重命名的主题</a>，它们涂绘的是其对应的新主题。</li>
+<li><strong>适用于</strong>：多分区和矩阵灯具</li>
+<li><strong>备注</strong>：配置实体。它会显示 Home Assistant 通过此选择器、<a href="/home-assistant/actions/lifx.paint_theme/" class="rp-link"><strong>Paint theme</strong></a> 动作或 Morph 效果涂绘的主题，只要灯具仍显示它。它在与 <strong>Mood</strong> 相同的情况下变为未知，在 Move 效果运行期间也是如此，即使 Move 是以主题启动的。应用 Mood 会将其设为未知，涂绘主题会将 <strong>Mood</strong> 设为未知。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h3>
+<ul>
+<li><strong>RSSI</strong>
+<ul>
+<li><strong>描述</strong>：报告灯具当前的 Wi-Fi 信号强度。</li>
+<li><strong>适用于</strong>：所有 LIFX 灯具</li>
+<li><strong>备注</strong>：诊断实体，<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>。要使用它，请先启用该实体。Home Assistant 仅在实体启用时才向灯具询问信号强度，从而在每次更新时节省一次请求。单位取决于灯具的固件。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="二元传感器"><a href="#二元传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二元传感器</h3>
+<ul>
+<li><strong>Clean cycle</strong>
+<ul>
+<li><strong>描述</strong>：指示当前是否正在运行 HEV 循环。</li>
+<li><strong>适用于</strong>：LIFX Clean 灯具</li>
+<li><strong>备注</strong>：诊断实体。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="灯光效果"><a href="#灯光效果" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯光效果</h3>
+<p>LIFX 灯具可以运行动画效果。有些效果由 Home Assistant 生成并发送到灯具，另一些则在灯具自身的固件上运行。</p>
+<p>灯具提供哪些效果取决于其类型：</p>
+<ul>
+<li>白色灯具：Pulse 和 Stop。</li>
+<li>彩色灯具：Color loop、Pulse 和 Stop。</li>
+<li>多分区灯具，如 LIFX Z、Beam 和 Neon Flex：Color loop、Move、Pulse 和 Stop。</li>
+<li>矩阵灯具，如 LIFX Ceiling、Tile、Candle、Path 和 Tube：Color loop、Flame、Morph、Pulse 和 Stop，运行固件 4 或更高版本的灯具还支持 Sky。</li>
+<li>LIFX Mirror：矩阵灯具提供的所有效果，外加 <a href="/home-assistant/actions/lifx.effect_colorsweep/" class="rp-link">Color sweep</a>。LIFX 应用将此效果作为 <strong>Makeup Check</strong> 提供，即 Mirror 的 <strong>FX</strong> 按钮的默认动作。</li>
+</ul>
+<p>LIFX 手机应用将 Sky 效果拆分为三个独立效果：<strong>Clouds</strong>、<strong>Sunrise</strong> 和 <strong>Sunset</strong>。在 Home Assistant 中，它们是一个带有 <strong>Sky type</strong> 选项的动作。</p>
+<p>要以默认设置启动效果，请使用 <a href="/home-assistant/actions/light.turn_on/" class="rp-link"><strong>Turn on light</strong></a> 动作的 <strong>Effect</strong> 选项：</p>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Start a LIFX pulse effect&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: binary_sensor.office_motion</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      to: &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: light.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - light.office</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - light.kitchen</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        effect: effect_pulse</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<p>要控制效果的外观，请改用其专用动作。每个动作都在<a href="#list-of-actions" class="rp-link">动作列表</a>中说明。</p>
+<p>无论灯具处于开启还是关闭状态，固件效果都可以启动和停止。默认情况下，启动效果会打开灯具。将 <strong>Power on</strong> 设置为 false 可保持电源状态不变。</p>
+<h3 class="rp-toc-include" id="主题"><a href="#主题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>主题</h3>
+<p>该集成包含 369 个预定义主题。除 Library 外的每个类别都与 LIFX 应用中的类别对应，并包含相同的主题。Library 主题是 LIFX 应用中没有的额外主题。</p>
+<p>可以使用 <a href="/home-assistant/actions/lifx.paint_theme/" class="rp-link"><strong>Paint theme</strong></a> 动作将主题涂绘到任何 LIFX 灯具上。多分区或矩阵灯具会将主题在其分区上展开，而单分区灯具会从主题中随机选取一种颜色。</p>
+<p>您也可以在启动 <a href="/home-assistant/actions/lifx.effect_move/" class="rp-link"><strong>Move 效果</strong></a>或 <a href="/home-assistant/actions/lifx.effect_morph/" class="rp-link"><strong>Morph 效果</strong></a>时设置主题。要从设备页面手动应用主题，请使用多分区和矩阵灯具具有的 <strong>Theme</strong> 选择实体。</p>
+<p>这些主题同时兼作 LIFX 应用的 Moods。<a href="/home-assistant/actions/lifx.set_mood/" class="rp-link"><strong>Set mood</strong></a> 动作和 <strong>Mood</strong> 选择器以 LIFX 应用的方式应用主题，而 <strong>Paint theme</strong> 则保持 Home Assistant 自己的安排。每个主题下拉菜单都以类别和名称显示每个主题，例如 <strong>Moods &gt; Dream</strong>。</p>
+<p>以下主题可用：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>类别</th><th>主题</th></tr></thead><tbody><tr><td>Moods</td><td><code>blissful</code>, <code>cheerful</code>, <code>dream</code>, <code>energizing</code>, <code>focus</code>, <code>gentle</code>, <code>mellow</code>, <code>peaceful</code>, <code>powerful</code>, <code>pride</code>, <code>romance</code>, <code>sleepy</code>, <code>soothing</code>, <code>tranquil</code>, <code>warming</code></td></tr><tr><td>Nature</td><td><code>aurora</code>, <code>beach</code>, <code>clouds</code>, <code>coral_reef</code>, <code>forrest</code>, <code>ocean</code>, <code>outback</code>, <code>storm_front</code>, <code>summer_dusk</code></td></tr><tr><td>Holidays</td><td><code>calaveras</code>, <code>canada_day</code>, <code>christmas</code>, <code>diwali</code>, <code>festive</code>, <code>fireworks_finale</code>, <code>halloween</code>, <code>hanukkah</code>, <code>independence</code>, <code>kwanzaa</code>, <code>memorial_day</code>, <code>oktoberfest</code>, <code>ramadan</code>, <code>st_patricks_day</code>, <code>thanksgiving</code>, <code>valentines</code></td></tr><tr><td>Music</td><td><code>classic_rock</code>, <code>classical</code>, <code>dance_pop</code>, <code>disco</code>, <code>funk</code>, <code>garage_rock</code>, <code>hip_hop_rap</code>, <code>indie_pop</code>, <code>jazz</code>, <code>lo_fi</code>, <code>pop</code>, <code>psychedelic_rock</code>, <code>punk</code>, <code>synthwave</code></td></tr><tr><td>Space</td><td><code>earth</code>, <code>jupiter</code>, <code>mars</code>, <code>mercury</code>, <code>moon</code>, <code>neptune</code>, <code>pluto</code>, <code>saturn</code>, <code>sun</code>, <code>uranus</code>, <code>venus</code></td></tr><tr><td>Play</td><td><code>exciting</code>, <code>fantasy</code>, <code>party</code>, <code>sci_fi</code>, <code>spacey</code>, <code>stardust</code>, <code>zombie</code></td></tr><tr><td>Art Series</td><td><code>bijutsukai</code>, <code>gauguin</code>, <code>hokusai</code>, <code>kandinsky</code>, <code>klimt</code>, <code>marc</code>, <code>matisse</code>, <code>mondrian</code>, <code>monet</code>, <code>munch</code>, <code>rousseau</code>, <code>van_gogh</code>, <code>vermeer</code></td></tr><tr><td>Worldly</td><td><code>afghanistan</code>, <code>albania</code>, <code>algeria</code>, <code>andorra</code>, <code>angola</code>, <code>antigua_and_barbuda</code>, <code>argentina</code>, <code>armenia</code>, <code>australia</code>, <code>austria</code>, <code>azerbaijan</code>, <code>bahamas</code>, <code>bahrain</code>, <code>bangladesh</code>, <code>barbados</code>, <code>belarus</code>, <code>belgium</code>, <code>belize</code>, <code>benin</code>, <code>bhutan</code>, <code>bolivia</code>, <code>bosnia_and_herzegovina</code>, <code>botswana</code>, <code>brazil</code>, <code>brunei</code>, <code>bulgaria</code>, <code>burkina_faso</code>, <code>burundi</code>, <code>cabo_verde</code>, <code>cambodia</code>, <code>cameroon</code>, <code>canada</code>, <code>central_african_republic</code>, <code>chad</code>, <code>chile</code>, <code>china</code>, <code>colombia</code>, <code>comoros</code>, <code>costa_rica</code>, <code>cote_divoire</code>, <code>croatia</code>, <code>cuba</code>, <code>curacao</code>, <code>cyprus</code>, <code>czechia</code>, <code>denmark</code>, <code>djibouti</code>, <code>dominica</code>, <code>dominican_republic</code>, <code>dr_congo</code>, <code>ecuador</code>, <code>egypt</code>, <code>el_salvador</code>, <code>england</code>, <code>equatorial_guinea</code>, <code>eritrea</code>, <code>estonia</code>, <code>eswatini</code>, <code>ethiopia</code>, <code>european_union</code>, <code>fiji</code>, <code>finland</code>, <code>france</code>, <code>gabon</code>, <code>gambia</code>, <code>georgia</code>, <code>germany</code>, <code>ghana</code>, <code>greece</code>, <code>grenada</code>, <code>guatemala</code>, <code>guinea</code>, <code>guinea_bissau</code>, <code>guyana</code>, <code>haiti</code>, <code>honduras</code>, <code>hong_kong</code>, <code>hungary</code>, <code>iceland</code>, <code>india</code>, <code>indonesia</code>, <code>iran</code>, <code>iraq</code>, <code>israel</code>, <code>italy</code>, <code>jamaica</code>, <code>japan</code>, <code>jordan</code>, <code>kazakhstan</code>, <code>kenya</code>, <code>kiribati</code>, <code>kosovo</code>, <code>kuwait</code>, <code>kyrgyzstan</code>, <code>laos</code>, <code>latvia</code>, <code>lebanon</code>, <code>lesotho</code>, <code>liberia</code>, <code>libya</code>, <code>liechtenstein</code>, <code>lithuania</code>, <code>luxembourg</code>, <code>madagascar</code>, <code>malawi</code>, <code>malaysia</code>, <code>maldives</code>, <code>mali</code>, <code>malta</code>, <code>marshall_islands</code>, <code>mauritania</code>, <code>mauritius</code>, <code>mexico</code>, <code>micronesia</code>, <code>moldova</code>, <code>monaco</code>, <code>mongolia</code>, <code>montenegro</code>, <code>morocco</code>, <code>mozambique</code>, <code>myanmar</code>, <code>namibia</code>, <code>nauru</code>, <code>nepal</code>, <code>netherlands</code>, <code>new_zealand</code>, <code>nicaragua</code>, <code>niger</code>, <code>nigeria</code>, <code>north_korea</code>, <code>north_macedonia</code>, <code>northern_ireland</code>, <code>norway</code>, <code>oman</code>, <code>pakistan</code>, <code>palau</code>, <code>palestine</code>, <code>panama</code>, <code>papua_new_guinea</code>, <code>paraguay</code>, <code>peru</code>, <code>philippines</code>, <code>poland</code>, <code>portugal</code>, <code>puerto_rico</code>, <code>qatar</code>, <code>republic_of_ireland</code>, <code>republic_of_the_congo</code>, <code>romania</code>, <code>russia</code>, <code>rwanda</code>, <code>saint_kitts_and_nevis</code>, <code>saint_lucia</code>, <code>saint_vincent_and_the_grenadines</code>, <code>samoa</code>, <code>san_marino</code>, <code>sao_tome_and_principe</code>, <code>saudi_arabia</code>, <code>scotland</code>, <code>senegal</code>, <code>serbia</code>, <code>seychelles</code>, <code>sierra_leone</code>, <code>singapore</code>, <code>slovakia</code>, <code>slovenia</code>, <code>solomon_islands</code>, <code>somalia</code>, <code>south_africa</code>, <code>south_korea</code>, <code>south_sudan</code>, <code>spain</code>, <code>sri_lanka</code>, <code>sudan</code>, <code>suriname</code>, <code>sweden</code>, <code>switzerland</code>, <code>syria</code>, <code>taiwan</code>, <code>tajikistan</code>, <code>tanzania</code>, <code>thailand</code>, <code>timor_leste</code>, <code>togo</code>, <code>tonga</code>, <code>trinidad_and_tobago</code>, <code>tunisia</code>, <code>turkiye</code>, <code>turkmenistan</code>, <code>tuvalu</code>, <code>uganda</code>, <code>ukraine</code>, <code>united_arab_emirates</code>, <code>united_kingdom</code>, <code>uruguay</code>, <code>usa</code>, <code>uzbekistan</code>, <code>vanuatu</code>, <code>vatican_city</code>, <code>venezuela</code>, <code>vietnam</code>, <code>wales</code>, <code>yemen</code>, <code>zambia</code>, <code>zimbabwe</code></td></tr><tr><td>Archives</td><td><code>arlington</code>, <code>autumn_table</code>, <code>baubles</code>, <code>be_my_valentine</code>, <code>bedroom_glow_up</code>, <code>blood_moon</code>, <code>bloodlust</code>, <code>book_of_the_dead</code>, <code>candy_cane</code>, <code>candy_cane_twist</code>, <code>cranberry_harvest</code>, <code>crystal_twist</code>, <code>deck_the_halls</code>, <code>dinner_for_two</code>, <code>eternal</code>, <code>extraterrestrial</code>, <code>fall</code>, <code>fright_night</code>, <code>ghostly</code>, <code>gold_star</code>, <code>graveyard_chill</code>, <code>haunted_fog</code>, <code>leprechaun_treasure</code>, <code>lucky_shamrock</code>, <code>menorah</code>, <code>midnight_shadows</code>, <code>mistletoe</code>, <code>molly_malone</code>, <code>movie_night_romance</code>, <code>old_glory</code>, <code>parade</code>, <code>paranormal</code>, <code>pine_glow</code>, <code>poppy</code>, <code>pumpkin_glow</code>, <code>pumpkin_party</code>, <code>pumpkin_spice</code>, <code>redrum</code>, <code>sage_and_cedar</code>, <code>santas_candy</code>, <code>santas_workshop</code>, <code>scream_queen</code>, <code>self_care_sanctuary</code>, <code>slasher</code>, <code>snake_banisher</code>, <code>snowflake</code>, <code>spiders_lair</code>, <code>taps</code>, <code>the_tricolour</code>, <code>toxic_cauldron</code>, <code>turkey_dinner</code>, <code>vampires_den</code>, <code>warm_ember</code>, <code>whats_the_craic</code>, <code>wheat_glow</code>, <code>winter_night</code>, <code>winter_wonderland</code>, <code>witchs_ritual</code>, <code>witchy</code>, <code>zombie_apocalypse</code></td></tr><tr><td>Library</td><td><code>arctic</code>, <code>autumn</code>, <code>bias_lighting</code>, <code>cherry_blossom</code>, <code>cyberpunk</code>, <code>deep_sea</code>, <code>desert</code>, <code>epic</code>, <code>evening</code>, <code>galaxy</code>, <code>hygge</code>, <code>neon</code>, <code>relaxing</code>, <code>serene</code>, <code>sports</code>, <code>spring</code>, <code>tropical</code>, <code>vaporwave</code>, <code>water</code></td></tr></tbody></table></div>
+<p>为与 LIFX 应用保持一致，一些主题已被重命名或停用。旧名称仍然有效，因此现有自动化会继续运行，但新内容请使用替代名称：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>主题</th><th>改用</th></tr></thead><tbody><tr><td><code>aurora_borealis</code></td><td><code>aurora</code></td></tr><tr><td><code>energising</code></td><td><code>energizing</code></td></tr><tr><td><code>fire</code></td><td><code>warm_ember</code></td></tr><tr><td><code>focusing</code></td><td><code>gentle</code></td></tr><tr><td><code>forest</code></td><td><code>forrest</code></td></tr><tr><td><code>holly</code></td><td><code>christmas</code></td></tr><tr><td><code>intense</code></td><td><code>fantasy</code></td></tr><tr><td><code>love</code></td><td><code>romance</code></td></tr><tr><td><code>proud</code></td><td><code>pride</code></td></tr><tr><td><code>pumpkin</code></td><td><code>pumpkin_spice</code></td></tr><tr><td><code>santa</code></td><td><code>candy_cane</code></td></tr><tr><td><code>shamrock</code></td><td><code>st_patricks_day</code></td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="lifx-自动化示例"><a href="#lifx-自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LIFX 自动化示例</h2>
+<p>以下是一些使用 LIFX 集成所提供动作的自动化示例：</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p></div></div>
+<h3 class="rp-toc-include" id="自动化按门铃时闪烁灯光"><a href="#自动化按门铃时闪烁灯光" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：按门铃时闪烁灯光</h3>
+<p>让客厅灯光脉冲闪烁几次，这样即使把门铃声音调低，你也能注意到有人按门铃。</p>
+<ul>
+<li><strong>触发器</strong>：状态改变
+<ul>
+<li><strong>实体</strong>：门铃传感器</li>
+<li><strong>到</strong>：On</li>
+</ul>
+</li>
+<li><strong>动作</strong>：LIFX: Pulse effect
+<ul>
+<li><strong>目标</strong>：客厅（<code>light.living_room</code>）</li>
+<li><strong>模式</strong>：Breathe</li>
+<li><strong>颜色名称</strong>：<code>white</code></li>
+<li><strong>循环次数</strong>：<code>3</code></li>
+</ul>
+</li>
+</ul>
+<p>使用蓝图即可选择传感器、灯光和闪烁颜色，无需编写任何 YAML。</p>
+<h3 class="rp-toc-include" id="自动化傍晚在天花板灯上显示天空场景"><a href="#自动化傍晚在天花板灯上显示天空场景" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：傍晚在天花板灯上显示天空场景</h3>
+<p>在日落时，在 LIFX Ceiling 灯上启动 Sky 效果，使用缓慢的日落场景。之后若要让灯光恢复正常控制，请使用 <a href="/home-assistant/actions/lifx.effect_stop/" class="rp-link"><strong>停止效果</strong></a> 动作。</p>
+<ul>
+<li><strong>触发器</strong>：日落</li>
+<li><strong>动作</strong>：LIFX: Sky effect
+<ul>
+<li><strong>目标</strong>：卧室天花板（<code>light.bedroom_ceiling</code>）</li>
+<li><strong>天空类型</strong>：Sunset</li>
+<li><strong>速度</strong>：<code>120</code> 秒</li>
+</ul>
+</li>
+</ul>
+<p>使用蓝图可以选择灯光、天空类型、速度，以及日落之后多久启动效果。</p>
+<h3 class="rp-toc-include" id="自动化夜间运行-hev-循环"><a href="#自动化夜间运行-hev-循环" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：夜间运行 HEV 循环</h3>
+<p>每天凌晨 2 点，在 LIFX Clean 灯上启动一个两小时的 HEV 循环。该示例的运行时间为凌晨 2 点到 4 点，此时房间最可能是空的。如果你的作息不同，请调整开始时间。我们强烈建议每个循环至少连续运行两小时。</p>
+<ul>
+<li><strong>触发器</strong>：时间
+<ul>
+<li><strong>在</strong>：<code>02:00</code></li>
+</ul>
+</li>
+<li><strong>动作</strong>：LIFX: Set HEV cycle state
+<ul>
+<li><strong>目标</strong>：浴室（<code>light.bathroom</code>）</li>
+<li><strong>启用</strong>：On</li>
+<li><strong>持续时间</strong>：<code>7200</code> 秒</li>
+</ul>
+</li>
+</ul>
+<p>使用蓝图可以选择开始时间、LIFX Clean 灯，以及循环运行的时长。</p>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p><strong>LIFX</strong> 集成每 10 秒通过本地网络轮询每盏灯一次。在 Home Assistant 之外所做的更改（例如通过 LIFX 应用或墙壁开关）可能需要这么长时间才会显示出来。当 Home Assistant 更改灯光或启动效果后，它会立即重新读取灯光状态，并在过渡结束后再读取一次，而不是等待下一次轮询。</p>
+<p>未响应轮询的灯会继续显示其最后已知的状态。只有连续错过三次轮询后，它才会变为不可用，而任何一次响应都会重置计数。这样可以在繁忙的 Wi-Fi 或 Thread 网络上偶发丢包时，避免灯光闪烁为不可用状态。</p>
+<p>Home Assistant 还会每 15 分钟搜索一次 LIFX 灯，以发现新灯并更新已添加灯的地址。Zeroconf/HomeKit 和 DHCP 发现也能找到灯。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<h3 class="rp-toc-include" id="从单个-lifx-条目升级"><a href="#从单个-lifx-条目升级" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从单个 LIFX 条目升级</h3>
+<p>较旧版本的集成可能会将所有 LIFX 灯添加到一个共享的 <strong>LIFX</strong> 条目下。升级时该条目会被移除，因为它不保存任何灯的地址。随后每盏灯都会被重新发现，并作为各自的条目提供，请从 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open 设置 &gt; 设备与服务 in your Home Assistant instance."/></a> 中添加它们。</p>
+<h3 class="rp-toc-include" id="sky-效果"><a href="#sky-效果" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sky 效果</h3>
+<p>Sky 效果需要运行固件 4 或更高版本的矩阵灯。对于仍运行固件 3 的矩阵灯（例如 E12 Candle），不会提供此效果。</p>
+<h3 class="rp-toc-include" id="ceiling-和-mirror-组件上的效果"><a href="#ceiling-和-mirror-组件上的效果" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Ceiling 和 Mirror 组件上的效果</h3>
+<p>LIFX Ceiling 或 Mirror 的组件实体无法运行效果。请改为在主灯实体上启动效果，效果会作用于整盏灯。更多详情，请参阅 <a href="#ceiling-and-mirror-components" class="rp-link">Ceiling 和 Mirror 组件</a>。</p>
+<h3 class="rp-toc-include" id="矩阵灯上的单个区域"><a href="#矩阵灯上的单个区域" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>矩阵灯上的单个区域</h3>
+<p>Home Assistant 无法设置矩阵灯（例如 Tile、Ceiling 或 Mirror）上单个区域的颜色。<a href="/home-assistant/actions/lifx.set_state/" class="rp-link"><strong>设置状态</strong></a> 动作的 <strong>Zones</strong> 选项仅适用于多区域灯。要在矩阵灯上显示多种颜色，请使用 <a href="/home-assistant/actions/lifx.paint_theme/" class="rp-link"><strong>绘制主题</strong></a> 动作或某种效果。</p>
+<h3 class="rp-toc-include" id="homekit-accessory-protocol"><a href="#homekit-accessory-protocol" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>HomeKit Accessory Protocol</h3>
+<p>大多数 LIFX 设备还通过 HomeKit Accessory Protocol（HAP）支持 Apple HomeKit。如果设备尚未通过 Apple 设备添加到 HomeKit，你可以改用 <a href="/home-assistant/integrations/homekit_controller" class="rp-link">HomeKit Controller</a> 集成将其添加到 Home Assistant。</p>
+<p>与该集成相比，HomeKit Controller 提供推送更新、加密通信，并且网络流量明显更少。它还允许你使用该集成不支持的 LIFX 设备。</p>
+<p>支持 HAP 且尚未添加到原生 HomeKit 的设备会被两种方式同时发现。你可以为同一设备同时设置两个集成，也可以忽略不需要的发现。</p>
+<h3 class="rp-toc-include" id="lifx-switch"><a href="#lifx-switch" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LIFX Switch</h3>
+<p>该集成不支持 LIFX Switch。你有另外两种方式将其添加到 Home Assistant。</p>
+<p>运行 <a href="https://support.lifx.com/hc/en-us/articles/34857864915095-Matter-Firmware-Updates-for-LIFX-Devices" target="_blank" rel="noopener noreferrer" class="rp-link">固件 4.100</a> 或更高版本的 LIFX Switch 支持通过 Wi-Fi 使用 Matter，因此你可以使用 <a href="/home-assistant/integrations/matter" class="rp-link">Matter</a> 集成添加它。如果该开关已与其他生态系统（例如 Apple Home 或 Google Home）配对，请先使用该应用生成新的配对码，然后再将其添加到 Home Assistant。</p>
+<p>你也可以将 <a href="/home-assistant/integrations/homekit_controller" class="rp-link">HomeKit Controller</a> 集成用于运行 <a href="https://support.lifx.com/hc/en-us/articles/14509330704663-Switch-3-90-Update-Legacy-Non-Matter-Firmware" target="_blank" rel="noopener noreferrer" class="rp-link">固件 3.90</a> 或更高版本的 LIFX Switch。请先按照 LIFX 文档获取 HomeKit 配对码，因为设置过程中需要用到它。如果你不使用 Apple Home，此选项可以让开关完全保留在 Home Assistant 中。</p>
+<p>使用 HomeKit Controller 时，开关上的每个按钮都会被发现为<a href="/home-assistant/integrations/homekit_controller#stateless-switches-and-sensors" class="rp-link">无状态开关</a>，而不会作为实体出现在 Home Assistant 中。配置为连接非 LIFX 设备的继电器则会显示为普通开关。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="灯未被发现"><a href="#灯未被发现" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯未被发现</h3>
+<p>LIFX 灯通过 LIFX UDP 广播、Zeroconf、HomeKit 和 DHCP 被发现。广播、Zeroconf 和 HomeKit 发现都需要 Home Assistant 在与灯相同的子网上拥有<a href="/home-assistant/integrations/network" class="rp-link">网络接口</a>。</p>
+<p>要解决此问题，请尝试以下步骤：</p>
+<ol>
+<li>如果你有多个网络接口，请确保在<a href="/home-assistant/integrations/network" class="rp-link">网络配置</a>中启用了与灯位于同一子网的那个接口。</li>
+<li>如果你的灯位于 Home Assistant 无法直接访问的独立网络上，请改为按主机手动添加每盏灯。仅凭序列号在这里不起作用，因为 Home Assistant 必须通过广播才能解析序列号。</li>
+</ol>
+<h3 class="rp-toc-include" id="lifx-switch-未被发现"><a href="#lifx-switch-未被发现" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LIFX Switch 未被发现</h3>
+<h4 class="rp-toc-include" id="症状cannot-add-pairing-as-device-can-no-longer-be-found"><a href="#症状cannot-add-pairing-as-device-can-no-longer-be-found" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;Cannot add pairing as device can no longer be found&quot;</h4>
+<p>在使用 <a href="/home-assistant/integrations/homekit_controller" class="rp-link">HomeKit Controller</a> 集成添加 LIFX Switch 时，开关未被发现，或设置失败并显示此消息。</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>LIFX Switch 只在启动后的 15 分钟内广播其 HomeKit 支持。</p>
+<h4 class="rp-toc-include" id="解决方案"><a href="#解决方案" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方案</h4>
+<p><a href="https://support.lifx.com/hc/en-us/articles/14509114093335-Troubleshooting-Switch" target="_blank" rel="noopener noreferrer" class="rp-link">重启你的 LIFX Switch</a>，然后在 15 分钟内重新开始设置。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>该集成遵循标准的集成移除流程。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#使用场景" class="rp-toc-item rp-link" title="使用场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用场景</span></a><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#不支持的设备" class="rp-toc-item rp-link" title="不支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">不支持的设备</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#设备名称与区域" class="rp-toc-item rp-link" title="设备名称与区域" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设备名称与区域</span></a><a href="#更改灯具的地址" class="rp-toc-item rp-link" title="更改灯具的地址" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">更改灯具的地址</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#灯光" class="rp-toc-item rp-link" title="灯光" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯光</span></a><a href="#ceiling-和-mirror-组件" class="rp-toc-item rp-link" title="Ceiling 和 Mirror 组件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Ceiling 和 Mirror 组件</span></a><a href="#按钮" class="rp-toc-item rp-link" title="按钮" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#选择器" class="rp-toc-item rp-link" title="选择器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">选择器</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#二元传感器" class="rp-toc-item rp-link" title="二元传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">二元传感器</span></a><a href="#灯光效果" class="rp-toc-item rp-link" title="灯光效果" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯光效果</span></a><a href="#主题" class="rp-toc-item rp-link" title="主题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">主题</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#lifx-自动化示例" class="rp-toc-item rp-link" title="LIFX 自动化示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">LIFX 自动化示例</span></a><a href="#自动化按门铃时闪烁灯光" class="rp-toc-item rp-link" title="自动化：按门铃时闪烁灯光" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：按门铃时闪烁灯光</span></a><a href="#自动化傍晚在天花板灯上显示天空场景" class="rp-toc-item rp-link" title="自动化：傍晚在天花板灯上显示天空场景" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：傍晚在天花板灯上显示天空场景</span></a><a href="#自动化夜间运行-hev-循环" class="rp-toc-item rp-link" title="自动化：夜间运行 HEV 循环" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：夜间运行 HEV 循环</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#从单个-lifx-条目升级" class="rp-toc-item rp-link" title="从单个 LIFX 条目升级" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从单个 LIFX 条目升级</span></a><a href="#sky-效果" class="rp-toc-item rp-link" title="Sky 效果" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Sky 效果</span></a><a href="#ceiling-和-mirror-组件上的效果" class="rp-toc-item rp-link" title="Ceiling 和 Mirror 组件上的效果" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Ceiling 和 Mirror 组件上的效果</span></a><a href="#矩阵灯上的单个区域" class="rp-toc-item rp-link" title="矩阵灯上的单个区域" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">矩阵灯上的单个区域</span></a><a href="#homekit-accessory-protocol" class="rp-toc-item rp-link" title="HomeKit Accessory Protocol" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">HomeKit Accessory Protocol</span></a><a href="#lifx-switch" class="rp-toc-item rp-link" title="LIFX Switch" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">LIFX Switch</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#灯未被发现" class="rp-toc-item rp-link" title="灯未被发现" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯未被发现</span></a><a href="#lifx-switch-未被发现" class="rp-toc-item rp-link" title="LIFX Switch 未被发现" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">LIFX Switch 未被发现</span></a><a href="#症状cannot-add-pairing-as-device-can-no-longer-be-found" class="rp-toc-item rp-link" title="症状：&quot;Cannot add pairing as device can no longer be found&quot;" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状："Cannot add pairing as device can no longer be found"</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方案" class="rp-toc-item rp-link" title="解决方案" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方案</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

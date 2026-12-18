@@ -1,0 +1,123 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["dzi"],{OS(e,s,t){t.N(s);var n=t.r("X1"),r=t.r("l"),i=t.r("A");function h(e){let s={a:"a",code:"code",div:"div",h1:"h1",h2:"h2",img:"img",li:"li",link:"link",p:"p",pre:"pre",script:"script",span:"span",strong:"strong",template:"template",ul:"ul",...r.R(),...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(s.h1,{id:"what-the-heck-2026家中人人都有发言权",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#what-the-heck-2026家中人人都有发言权",children:"#"}),'"What the Heck?!" 2026：家中人人都有发言权']}),`
+`,(0,n.jsxs)(s.div,{className:"wth-blog-hero-wrap",children:[`
+`,(0,n.jsx)(s.link,{rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"}),`
+`,(0,n.jsx)(s.link,{rel:"stylesheet",href:"/home-assistant/stylesheets/homeassistant/pages/wth-blog-header/index.css"}),`
+`,(0,n.jsx)(s.img,{className:"wth-blog-hero-fallback",src:"/home-assistant/images/blog/2026-10-what-the-heck/art.webp",alt:"“What the Heck?!” 2026: Everyone at home gets a say",width:"1200",height:"630",style:{border:"0",boxShadow:"none",height:"auto"}}),`
+`,(0,n.jsx)(s.template,{id:"wth-blog-hero"}),`
+`,(0,n.jsx)(s.script,{children:`
+  (function () {
+    try {
+      var gl = document.createElement("canvas").getContext("webgl2");
+      if (gl && gl.getExtension("EXT_color_buffer_float")) document.documentElement.classList.add("wth-3d");
+      var lose = gl && gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+    } catch (error) {}
+  })();
+`}),`
+`,(0,n.jsx)(s.script,{children:`
+  (function () {
+    var template = document.getElementById("wth-blog-hero");
+    var image = template && template.parentNode.querySelector(".wth-blog-hero-fallback");
+    if (!image || !("content" in template)) return;
+    image.replaceWith(template.content.cloneNode(true));
+  })();
+`}),`
+`,(0,n.jsx)(s.script,{type:"importmap",children:`
+  {
+    "imports": {
+      "three": "/javascripts/wth/three.min.js"
+    }
+  }
+`}),`
+`,(0,n.jsx)(s.script,{src:"/home-assistant/javascripts/wth/logo.js",type:"module",onError:"document.documentElement.classList.remove('wth-3d')"}),`
+`,(0,n.jsx)(s.script,{src:"/home-assistant/javascripts/wth/hero-background.js",type:"module"}),`
+`]}),`
+`,(0,n.jsx)(i.P,{type:"note",title:"Note",children:(0,n.jsxs)(s.p,{children:[`
+整个十一月都是"搞什么鬼？！"之月。欢迎在我们的论坛 `,(0,n.jsx)(s.a,{href:"https://community.home-assistant.io/c/month-of-what-the-heck/64",target:"_blank",rel:"noopener noreferrer",children:"WTH 分类"})," 中告诉我们，Home Assistant 有哪些让你觉得困难、困惑或恼火的地方。所有人都可以参与，今年我们特别希望听到新用户、非技术用户，以及那些住在由别人搭建的智能家居里的人的声音。你自己运行 Home Assistant？那就问问和你同住的人对此的感受吧！"]})}),`
+`,(0,n.jsx)(s.p,{children:"让我先坦白一件事。"}),`
+`,(0,n.jsx)(s.p,{children:'我以开发 Home Assistant 为职业，整天都在和它打交道。即便如此，在我自己的家里，也总有那么一些时刻，和我同住的人会看着我，一脸茫然地问："搞什么鬼？！"'}),`
+`,(0,n.jsx)(s.p,{children:"我最近的一次呢？是头像。"}),`
+`,(0,n.jsx)(s.p,{children:'很长一段时间里，你在 Home Assistant 中的个人头像其实并不归你自己改。只有管理员才能改，而且藏在设置里。所以如果我们家有人想换头像，每次都得来找我。对于一张字面意义上就是"你的脸"的东西来说，这有点奇怪，不是吗？'}),`
+`,(0,n.jsxs)(s.p,{children:["从 ",(0,n.jsx)(s.a,{href:"/home-assistant/blog/2026-10-07-release-202610/index.html#a-tidier-profile-page",children:"Home Assistant 2026.10"}),' 开始，每个用户，无论是不是管理员，都可以直接在自己的个人资料中更改头像。一个很小的改动，对吧？然而，我 13 岁的女儿 Lilly 现在大约每周就换一次头像。我正式丢掉了"家庭头像管理员"这份工作。史上最棒的降职 😄']}),`
+`,(0,n.jsx)(s.p,{children:"这么小的一件事，却大大提升了她在 Home Assistant 中的归属感。而这正是我们每天埋头开发时最容易忽视的东西。"}),`
+`,(0,n.jsxs)(s.p,{children:["所以，你猜怎么着？又到了这个时候。",(0,n.jsx)(s.strong,{children:'整个十一月，我们将举办"搞什么鬼？！"之月'})," 🎉"]}),`
+`,`
+`,(0,n.jsxs)(s.h2,{id:"等等这到底是什么活动",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#等等这到底是什么活动",children:"#"}),"等等，这到底是什么活动？"]}),`
+`,(0,n.jsx)(s.p,{children:'我们一直重视你的反馈，但很少直接开口征求那些尖锐的意见。今年十一月，情况变了。整整一个月，我们敞开大门。不需要技术术语，不需要花哨的格式。只需要回答一个简单的问题：Home Assistant 里有什么让你直呼"搞什么鬼"？！'}),`
+`,(0,n.jsx)(s.p,{children:"那个你永远找不到的设置。那个你的家突然自己动了、而家里没人知道为什么的时刻。那个你一直盼着、不敢相信至今还没有的功能。所有那些你已经默默学会忍受的、大大小小的烦恼。"}),`
+`,(0,n.jsxs)(s.p,{children:["我们想听到它们。",(0,n.jsx)(s.strong,{children:"全部。"})]}),`
+`,(0,n.jsx)(s.p,{children:"我们每两年才举办一次，这是有意为之。两年的时间足够发生很多变化，无论是 Home Assistant 本身，还是它周围的智能家居世界。技术在进步，我们对智能家居的期望也在变化。上次让你烦恼的问题可能早已解决，而今天又可能有新的东西让你抓狂。"}),`
+`,(0,n.jsxs)(s.h2,{id:"我们为什么要做这件事",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#我们为什么要做这件事",children:"#"}),"我们为什么要做这件事"]}),`
+`,(0,n.jsxs)(s.p,{children:["今年，",(0,n.jsx)(s.a,{href:"https://www.openhomefoundation.org",target:"_blank",rel:"noopener noreferrer",children:"Open Home Foundation"})," 一直专注于让 Home Assistant 更容易上手。换句话说：Home Assistant 不仅应该为搭建它的人服务，还应该为住在家里每一个人服务。"]}),`
+`,(0,n.jsx)(s.p,{children:"到目前为止，我们已经取得了不错的进展。但说实话：开发 Home Assistant 的人在发现 Home Assistant 哪里令人困惑这件事上，实在不擅长。我们知道每个东西在哪里。我们知道各种变通办法。我们多年前就不再困惑了。"}),`
+`,(0,n.jsx)(s.p,{children:"这让我们成为糟糕的测试对象。而你，恰恰相反，是完美的测试对象。你家里的每个人也都是。"}),`
+`,(0,n.jsx)(s.p,{children:"所以，这个月属于你。来（友善地）吐槽、讨论、畅想，告诉我们什么能让 Home Assistant 对你来说更好用。"}),`
+`,(0,n.jsxs)(s.h2,{id:"今年我们想听到每个人的声音",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#今年我们想听到每个人的声音",children:"#"}),"今年，我们想听到每个人的声音"]}),`
+`,(0,n.jsx)(s.p,{children:"往届的 WTH 之月都很棒。但我们听到的大多数反馈都来自一个非常特定的群体：折腾党。那些以写 YAML 为乐、运行十几个应用、知道什么是实体 ID 的人。"}),`
+`,(0,n.jsx)(s.p,{children:"我就是你们中的一员。我们是很可爱的人。请继续把 WTH 发过来 😄"}),`
+`,(0,n.jsx)(s.p,{children:"但今年，我也想明确地邀请其他所有人。"}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"你刚开始使用 Home Assistant。"}),' 一切都还很新鲜，你在设置过程中那种"咦？"的感觉对我们来说非常宝贵。趁你还没习惯，赶紧记下来！']}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:'你不认为自己是个"技术型"的人。'})," 你使用 Home Assistant，但不想折腾它。你只希望一切开箱即用。告诉我们哪些地方让你感觉并非如此。"]}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"你住在别人运行 Home Assistant 的家里。"}),' 你的伴侣、父母、室友或孩子搭建了这一切，而你现在每天都要与之共处。你是否曾感到被自己的家"锁"在了外面？这是我们听到声音最少的群体，也可能是我们能学到最多的群体。Home Assistant 支撑着一个个完整的家庭，而这些家庭中的大多数人从未打开过设置页面。']}),`
+`]}),`
+`,(0,n.jsxs)(s.h2,{id:"给我们这些在家里运行-home-assistant-的人布置的作业",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#给我们这些在家里运行-home-assistant-的人布置的作业",children:"#"}),"给我们这些在家里运行 Home Assistant 的人布置的作业"]}),`
+`,(0,n.jsx)(s.p,{children:"如果你是家里维护 Home Assistant 的那个人，我想请你帮个小忙。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"去问问和你同住的人，他们对它的感受如何。"})}),`
+`,(0,n.jsx)(s.p,{children:'不要问"它好用吗？"，因为他们会礼貌地回答"好用"。要真正地问他们。提前提醒：你可能不会喜欢所有的答案。我 certainly 没有。但这样的对话能让你学到很多。可以用这些问题来开启话题：'}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsx)(s.li,{children:"使用 Home Assistant 时，最让你恼火的一件事是什么？"}),`
+`,(0,n.jsx)(s.li,{children:"你能在应用或仪表盘上找到你需要的东西吗？你会在哪里迷路？"}),`
+`,(0,n.jsx)(s.li,{children:'当 Home Assistant 做了意料之外的事情时，你能明白为什么吗？你会怎么处理？（答案是"打电话找你"？嗯，我就知道。）'}),`
+`,(0,n.jsx)(s.li,{children:"有没有什么是你想自己在 Home Assistant 里做或修改的，但你不知道怎么做（或者不敢动手）？"}),`
+`,(0,n.jsx)(s.li,{children:"如果你能改变 Home Assistant 的一件事，那会是什么？"}),`
+`]}),`
+`,(0,n.jsxs)(s.p,{children:["然后把听到的内容带到论坛。更好的做法是：帮他们亲自发帖，用他们自己的话。",(0,n.jsx)(s.strong,{children:"他们的原话正是我们需要的。"})]}),`
+`,(0,n.jsxs)(s.h2,{id:"活动怎么进行",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#活动怎么进行",children:"#"}),"活动怎么进行"]}),`
+`,(0,n.jsxs)(s.p,{children:["所有 WTH 都发到我们社区论坛的 ",(0,n.jsx)(s.a,{href:"https://community.home-assistant.io/c/month-of-what-the-heck/64",target:"_blank",rel:"noopener noreferrer",children:'"搞什么鬼？！"之月分类'}),"。为了让活动对每个人都实用（且有趣），请遵守几条简单的准则："]}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"先搜索，再投票。"})," 可能已经有人提过同样的问题了。给他们的主题投一票——这能告诉我们问题有多普遍——并在回复中补充你自己的经历。每个故事都能增加背景信息。"]}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"每个主题只发一个 WTH。"})," 这样才能对每个问题进行讨论、投票和跟踪。"]}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"描述场景，而不是解决方案。"}),' 告诉我们发生了什么、你期望什么、为什么让你烦恼。你不需要知道怎么修复，也不需要任何技术术语。"我想关掉厨房的灯，但在应用里找不到它们在哪"就是一个完美的 WTH。']}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"保持友善。"})," 我们都在这里，是因为我们关心 Home Assistant、我们的家，以及住在家里的人。这也包括开发 Home Assistant 的人，他们中的许多是志愿者，在业余时间做这些事。"]}),`
+`]}),`
+`,(0,n.jsxs)(s.p,{children:["该分类在",(0,n.jsx)(s.strong,{children:"整个十一月"}),"开放。"]}),`
+`,(0,n.jsxs)(s.h2,{id:"接下来会发生什么",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#接下来会发生什么",children:"#"}),"接下来会发生什么？"]}),`
+`,(0,n.jsx)(s.p,{children:"我们会阅读所有的 WTH。是的，真的。"}),`
+`,(0,n.jsx)(s.p,{children:"在往届活动中，贡献者会在活动还在进行时就认领 WTH 并修复它们。我很乐意看到这一幕再次发生。如果你是贡献者，并且发现了一个你能解决的问题：放手去做吧！"}),`
+`,(0,n.jsx)(s.p,{children:"除了快速修复之外，你分享的一切都能帮助我们理解 Home Assistant 接下来该往哪里走。它将塑造我们如何让 Home Assistant 对每个人都易于使用，而不仅仅是握有管理员账号的那个人。"}),`
+`,(0,n.jsxs)(s.h2,{id:"那么搞什么鬼",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#那么搞什么鬼",children:"#"}),"那么，搞什么鬼？！"]}),`
+`,(0,n.jsx)(s.p,{children:"无论你从早期就开始运行 Home Assistant，上周才安装它，还是只是和一个不停谈论它的人住在一起：这个月都是为你准备的。"}),`
+`,(0,n.jsx)(s.p,{children:"告诉我们是什么让 Home Assistant 变得困难，是什么让你叹气，以及与它共同生活是什么感觉。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.a,{href:"https://community.home-assistant.io/c/month-of-what-the-heck/64",target:"_blank",rel:"noopener noreferrer",children:"前往论坛，分享你的 WTH！"})}),`
+`,(0,n.jsx)(s.p,{children:"我期待着阅读每一条反馈（好吧……至少我会尽最大努力 😅）。"}),`
+`,(0,n.jsx)(s.p,{children:"../Frenck"}),`
+`,(0,n.jsxs)(s.h2,{id:"常见问题",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#常见问题",children:"#"}),"常见问题"]}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"发帖需要账号吗？"})}),`
+`,(0,n.jsxs)(s.p,{children:["是的，你需要在我们的 ",(0,n.jsx)(s.a,{href:"https://community.home-assistant.io",target:"_blank",rel:"noopener noreferrer",children:"社区论坛"})," 上注册一个免费账号。注册只需一分钟。"]}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我有很多想说的！应该都放在一个主题里吗？"})}),`
+`,(0,n.jsx)(s.p,{children:"不，请为每个问题单独创建一个主题。你可以创建的 WTH 主题数量没有限制。较小的主题更容易讨论、投票和被认领。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我自己不运行 Home Assistant，是我家里的其他人运行的。我还能发帖吗？"})}),`
+`,(0,n.jsx)(s.p,{children:"当然可以！你正是我们今年最想听到声音的人。你不需要了解幕后是如何运作的；只需告诉我们与它共同生活是什么感觉。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我替家里的某个人发帖，可以吗？"})}),`
+`,(0,n.jsx)(s.p,{children:"完全可以。只需注明内容来自他们，并尽可能使用他们的原话。他们如何描述问题，能告诉我们很多信息。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"英语不是我的母语，我还能参加吗？"})}),`
+`,(0,n.jsx)(s.p,{children:"当然可以！论坛使用英语，但不要因此却步。你可以随意使用 AI 或翻译工具来翻译你的 WTH。如果这样做，请在帖子中说明，并将你的原文放在下方的隐藏详情块中，像这样："}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(s.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"text",children:(0,n.jsxs)(s.code,{children:[(0,n.jsx)(s.span,{className:"line",children:(0,n.jsx)(s.span,{children:'[details="Original text"]'})}),`
+`,(0,n.jsx)(s.span,{className:"line",children:(0,n.jsx)(s.span,{children:"Your text in your own language."})}),`
+`,(0,n.jsx)(s.span,{className:"line",children:(0,n.jsx)(s.span,{children:"[/details]"})})]})})}),`
+`,(0,n.jsxs)(s.p,{children:["这样，翻译就不会丢失任何信息，人们也随时可以查看你原本的意思。这与我们在 ",(0,n.jsx)(s.a,{href:"https://developers.home-assistant.io/docs/ai_policy",target:"_blank",rel:"noopener noreferrer",children:"AI 政策"})," 中采用的方法相同。"]}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"必须是关于 Home Assistant 本身的吗？那移动伴侣应用、文档或网站呢？"})}),`
+`,(0,n.jsx)(s.p,{children:"这些都算。只要是你的 Home Assistant 使用体验的一部分，就是一个有效的 WTH。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我上一届发的 WTH 还没解决。可以再发一次吗？"})}),`
+`,(0,n.jsx)(s.p,{children:"可以！这是新的一届，自那以后发生了很多变化。请创建一个新的 WTH，并可以链接到旧的那条。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"所有被报告的问题都会被修复吗？"})}),`
+`,(0,n.jsx)(s.p,{children:"不，这一点无法保证。活动的目标是让你在整整一个月里能轻松地告诉我们什么让你烦恼。你分享的内容能帮助我们理解 Home Assistant 哪里难用，并影响我们接下来的工作方向。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我的 WTH 是票数最高的之一，所以它一定会被修复，对吧？"})}),`
+`,(0,n.jsx)(s.p,{children:"这不是人气竞赛。投票能帮助我们了解有多少人遇到同样的问题，但不能保证任何问题一定会被处理。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我真的很想要一个新的集成或应用，这样我才能使用我的设备。这里是提这种需求的地方吗？"})}),`
+`,(0,n.jsxs)(s.p,{children:["不是，本次活动不接受新集成或新应用的请求。请为此在 GitHub 上提交 ",(0,n.jsx)(s.a,{href:"https://github.com/orgs/home-assistant/discussions",target:"_blank",rel:"noopener noreferrer",children:"功能请求"}),"。"]}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我发现了一个 bug，而且我熟悉 GitHub。应该在哪里报告？"})}),`
+`,(0,n.jsx)(s.p,{children:"如果你熟悉使用 GitHub，请直接在那里提交 issue。这样问题会直接到达能修复它的人手中，我们也能跟踪它的进展。"}),`
+`,(0,n.jsx)(s.p,{children:(0,n.jsx)(s.strong,{children:"我是贡献者，想修复一个 WTH。我该如何让大家知道？"})}),`
+`,(0,n.jsx)(s.p,{children:"太棒了！在 WTH 主题中回复，并附上你的 pull request 链接。这样，关注该主题的每个人都知道事情正在推进。"})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...r.R(),...e.components};return s?(0,n.jsx)(s,{...e,children:(0,n.jsx)(h,{...e})}):h(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2026-10-29-what-the-heck-2026-everyone-at-home-gets-a-say.md"]={toc:[{id:"等等这到底是什么活动",text:"等等，这到底是什么活动？",depth:2},{id:"我们为什么要做这件事",text:"我们为什么要做这件事",depth:2},{id:"今年我们想听到每个人的声音",text:"今年，我们想听到每个人的声音",depth:2},{id:"给我们这些在家里运行-home-assistant-的人布置的作业",text:"给我们这些在家里运行 Home Assistant 的人布置的作业",depth:2},{id:"活动怎么进行",text:"活动怎么进行",depth:2},{id:"接下来会发生什么",text:"接下来会发生什么？",depth:2},{id:"那么搞什么鬼",text:"那么，搞什么鬼？！",depth:2},{id:"常见问题",text:"常见问题",depth:2}],title:'"What the Heck?!" 2026：家中人人都有发言权',headingTitle:'"What the Heck?!" 2026：家中人人都有发言权',frontmatter:{title:'"What the Heck?!" 2026：家中人人都有发言权',description:'Home Assistant 的"What the Heck?!"月将于 2026 年 11 月回归。无论你是亲手搭建的人，还是只是与它共同生活的用户，都来告诉我们是什么让 Home Assistant 难以使用。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。',search:!1},description:'Home Assistant 的"What the Heck?!"月将于 2026 年 11 月回归。无论你是亲手搭建的人，还是只是与它共同生活的用户，都来告诉我们是什么让 Home Assistant 难以使用。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。'},t.d(s,{},{default:a})}}]);

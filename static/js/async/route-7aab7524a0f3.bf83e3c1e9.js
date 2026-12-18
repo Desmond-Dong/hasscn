@@ -1,0 +1,52 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["cj7"],{qOz(s,e,n){n.N(e);var r=n.r("X1"),i=n.r("l");function t(s){let e={a:"a",code:"code",details:"details",h2:"h2",img:"img",li:"li",p:"p",pre:"pre",span:"span",strong:"strong",summary:"summary",ul:"ul",...i.R(),...s.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)(e.p,{children:[(0,r.jsx)(e.strong,{children:"London Air"})," 集成 集成会查询由帝国理工学院提供的",(0,r.jsx)(e.a,{href:"https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json",rel:"noopener noreferrer",target:"_blank",children:"伦敦空气质量数据源"}),"。系统会为您选择的每个伦敦行政区添加一个传感器。每个传感器的状态即为该行政区的整体空气质量。可以选择所有伦敦行政区，但并非所有行政区都有可用数据，而且哪些行政区有数据也可能随时间变化。"]}),`
+`,(0,r.jsxs)(e.p,{children:["一个行政区可以在其境内不同地理位置拥有多个监测站点，每个站点最多可监测六种不同的污染物。这些污染物包括一氧化碳（CO）、二氧化氮（NO2）、臭氧（O3）、二氧化硫（SO2）以及 PM2.5 和 PM10 颗粒物，具体描述见 ",(0,r.jsx)(e.a,{href:"https://api.erg.ic.ac.uk/AirQuality/Information/Species/Json",rel:"noopener noreferrer",target:"_blank",children:"API 文档"}),"。每个站点的 ",(0,r.jsx)(e.code,{children:"latitude"})," 和 ",(0,r.jsx)(e.code,{children:"longitude"})," 可以通过传感器的 ",(0,r.jsx)(e.code,{children:"data"})," 属性访问，该站点监测的污染物详情也是如此。传感器的 ",(0,r.jsx)(e.code,{children:"sites"})," 属性显示该传感器覆盖了多少个监测站点。传感器的 ",(0,r.jsx)(e.code,{children:"updated"})," 属性标明数据最后一次发布的时间。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"配置",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#配置",children:"#"}),"配置"]}),`
+`,(0,r.jsx)(e.p,{children:"要将 London Air service 添加到您的 Home Assistant 实例，请使用此 My 按钮："}),`
+`,(0,r.jsx)(e.p,{children:(0,r.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/config_flow_start/?domain=london_air",rel:"noopener noreferrer",target:"_blank",children:(0,r.jsx)(e.img,{src:"https://my.home-assistant.io/badges/config_flow_start.svg",alt:"Open Add integration in your Home Assistant instance."})})}),`
+`,(0,r.jsxs)(e.details,{children:[`
+`,(0,r.jsx)(e.summary,{children:"手动配置步骤"}),`
+`,(0,r.jsx)(e.p,{children:`如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：`}),`
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsx)(e.p,{children:"浏览到您的 Home Assistant 实例。"}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:["转到 ",(0,r.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/integrations/",rel:"noopener noreferrer",target:"_blank",children:(0,r.jsx)(e.img,{src:"https://my.home-assistant.io/badges/integrations.svg",alt:"Open Settings > Devices & services in your Home Assistant instance."})}),"。"]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:[`在右下角，选择
+`,(0,r.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/config_flow_start/?domain=london_air",rel:"noopener noreferrer",target:"_blank",children:(0,r.jsx)(e.img,{src:"https://my.home-assistant.io/badges/config_flow_start.svg",alt:"Open Add integration in your Home Assistant instance."})})," 按钮。"]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:["搜索 ",(0,r.jsx)(e.strong,{children:"London Air"})," 并选择它。"]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsx)(e.p,{children:"按照屏幕上的说明完成设置。"}),`
+`]}),`
+`]}),`
+`]}),`
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:(0,r.jsx)(e.code,{children:"Locations"})}),"：要追踪的伦敦行政区。默认选择所有行政区。"]}),`
+`]}),`
+`,(0,r.jsxs)(e.h2,{id:"数据更新",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#数据更新",children:"#"}),"数据更新"]}),`
+`,(0,r.jsxs)(e.p,{children:[(0,r.jsx)(e.strong,{children:"London Air"})," 集成每 30 分钟轮询一次数据源。该数据源每小时更新一次，但更新时间可能会有所变化。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"传感器属性",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#传感器属性",children:"#"}),"传感器属性"]}),`
+`,(0,r.jsxs)(e.p,{children:["要查看传感器 ",(0,r.jsx)(e.code,{children:"data"})," 属性中的可用数据，请使用 ",(0,r.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/tools_template/",rel:"noopener noreferrer",target:"_blank",children:(0,r.jsx)(e.img,{src:"https://my.home-assistant.io/badges/tools_template.svg",alt:"Open Settings > Tools > Template in your Home Assistant instance."})}),"。",(0,r.jsx)(e.code,{children:"data"})," 包含一个受监测站点的列表，监测站点的数量由 ",(0,r.jsx)(e.code,{children:"sites"})," 属性给出。如果某个传感器有四个站点，可以使用 ",(0,r.jsx)(e.code,{children:"data[3]"})," 通过索引站点列表来访问第四个站点。每个站点是一个包含多个字段的字典，其中包括该站点的 ",(0,r.jsx)(e.code,{children:"latitude"})," 和 ",(0,r.jsx)(e.code,{children:"longitude"}),"、",(0,r.jsx)(e.code,{children:"pollutants_status"}),"、",(0,r.jsx)(e.code,{children:"site_code"}),"、",(0,r.jsx)(e.code,{children:"site_name"})," 和 ",(0,r.jsx)(e.code,{children:"site_type"}),"。字段 ",(0,r.jsx)(e.code,{children:"number_of_pollutants"})," 标明监测了多少种污染物（最多六种），字段 ",(0,r.jsx)(e.code,{children:"pollutants"})," 返回一个包含每种污染物数据的列表。要访问站点零的列表中的第一种污染物，请使用 ",(0,r.jsx)(e.code,{children:"attributes.data[0].pollutants[0]"}),"。",(0,r.jsx)(e.code,{children:"pollutants"})," 中的每个条目都是一个字典，包含污染物的 ",(0,r.jsx)(e.code,{children:"code"}),"、",(0,r.jsx)(e.code,{children:"description"}),"、",(0,r.jsx)(e.code,{children:"index"}),"、",(0,r.jsx)(e.code,{children:"quality"})," 以及 ",(0,r.jsx)(e.code,{children:"summary"})," 字段。然后可以添加",(0,r.jsx)(e.a,{href:"/home-assistant/integrations/template.html",children:"模板传感器"}),"来显示这些属性，例如："]}),`
+`,(0,r.jsx)(r.Fragment,{children:(0,r.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,r.jsxs)(e.code,{children:[(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"# Example template sensors"})}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"template"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  - "}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"sensor"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"    - "}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"name"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "Updated"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"      state"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" \"{{ state_attr('sensor.merton', 'updated') }}\""})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"    - "}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"name"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "Merton PM10"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"      state"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:" >"})]}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"        {{ state_attr('sensor.merton', 'data')[0].pollutants"})}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"           | selectattr('code', 'eq', 'PM10')"})}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"           | map(attribute='summary')"})}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"           | first }}"})}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"    - "}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"name"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "Westminster NO2"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"      state"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:" >"})]}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"        {{ state_attr('sensor.westminster', 'data')[0].pollutants"})}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"           | selectattr('code', 'eq', 'NO2')"})}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"           | map(attribute='summary')"})}),`
+`,(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"           | first }}"})})]})})})]})}function a(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,r.jsx)(e,{...s,children:(0,r.jsx)(t,{...s})}):t(s)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Flondon_air.md"]={toc:[{id:"配置",text:"配置",depth:2},{id:"数据更新",text:"数据更新",depth:2},{id:"传感器属性",text:"传感器属性",depth:2}],title:"London Air",headingTitle:"",frontmatter:{title:"London Air",ha_release:.52,ha_domain:"london_air",ha_integration_type:"service",ha_category:["Air quality & pollen"],ha_iot_class:"Cloud Polling",ha_quality_scale:"legacy",ha_config_flow:!0,ha_codeowners:["@MichaelMKKelly"],ha_platforms:["sensor"],description:"按区域和污染物类型显示伦敦空气质量的当前状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"按区域和污染物类型显示伦敦空气质量的当前状态。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},n.d(e,{},{default:a})}}]);

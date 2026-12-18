@@ -1,0 +1,106 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["ctb"],{sb(s,e,r){r.N(e);var i=r.r("X1"),n=r.r("l"),l=r.r("A");function d(s){let e={a:"a",code:"code",details:"details",h1:"h1",h2:"h2",h3:"h3",img:"img",li:"li",p:"p",pre:"pre",span:"span",strong:"strong",summary:"summary",ul:"ul",...n.R(),...s.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)(e.h1,{id:"获取所有修复问题issues",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#获取所有修复问题issues",children:"#"}),"获取所有修复问题：issues"]}),`
+`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.code,{children:"issues"})," 模板函数返回 Home Assistant 中所有当前的修复问题。修复问题是 Home Assistant 检测到并标记为需要你注意的问题，例如已弃用的集成、配置错误或需要手动干预的设备。结果是一个字典，其中每个键都是一个 ",(0,i.jsx)(e.code,{children:"(domain, issue_id)"})," 元组，每个值都是包含该问题详细信息的字典。"]}),`
+`,(0,i.jsx)(e.p,{children:"这对于构建用于监控 Home Assistant 安装健康状况的仪表盘卡片或 自动化 很有用。例如，你可能想在仪表盘上显示修复问题的数量，在新问题出现时发送 通知，或创建一个模板传感器来跟踪是否有任何修复问题在等待你处理。"}),`
+`,(0,i.jsxs)(e.h2,{id:"用法",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#用法",children:"#"}),"用法"]}),`
+`,(0,i.jsx)(e.p,{children:"以下是使用此模板函数的方法。复制任意示例并根据你的设置进行调整。"}),`
+`,(0,i.jsx)(e.p,{children:(0,i.jsx)(e.strong,{children:"作为函数"})}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"jinja",children:(0,i.jsx)(e.code,{children:(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{{ issues() | length }}"})})})})}),`
+`,(0,i.jsxs)(e.p,{children:["输出（",(0,i.jsx)(e.code,{children:"integer"}),"）：",(0,i.jsx)(e.code,{children:"3"})]}),`
+`,(0,i.jsxs)(e.h2,{id:"函数签名",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#函数签名",children:"#"}),"函数签名"]}),`
+`,(0,i.jsx)(e.p,{children:"签名是该模板函数的技术摘要。它显示了函数的名称、它接受的值（称为参数），以及每个参数期望的数据类型（例如一段文本或一个数字）。"}),`
+`,(0,i.jsxs)(e.p,{children:["带有 ",(0,i.jsx)(e.code,{children:"="})," 且其后跟有值的函数参数是可选的。如果省略这些参数，将自动使用所示的默认值。"]}),`
+`,(0,i.jsxs)(e.p,{children:["不带 ",(0,i.jsx)(e.code,{children:"="})," 的函数参数通常是必需的。少数可选参数没有默认值，因此签名中它们同样不带 ",(0,i.jsx)(e.code,{children:"="}),"。要确认某个参数是否为必需参数，请查看签名下方的参数列表。每个参数都标记为 ",(0,i.jsx)(e.strong,{children:"Required"}),"（必需）或 ",(0,i.jsx)(e.strong,{children:"Optional"}),"（可选）。"]}),`
+`,(0,i.jsxs)(e.p,{children:["最常见的没有默认值的可选参数是 ",(0,i.jsx)(e.code,{children:"default"}),"。",(0,i.jsx)(e.code,{children:"default"})," 参数用于设置函数无法产生结果时返回的值，例如，当 ",(0,i.jsx)(e.code,{children:"float"})," 收到的文本不是数字时。如果省略 ",(0,i.jsx)(e.code,{children:"default"}),"，就没有回退值，因此大多数函数会引发错误，模板也会失败。每个函数的参数列表会说明具体会发生什么。如果设置了 ",(0,i.jsx)(e.code,{children:"default"}),"，函数将改为返回你设置的值。"]}),`
+`,(0,i.jsxs)(e.details,{children:[`
+`,(0,i.jsx)(e.summary,{children:"如何阅读函数签名"}),`
+`,(0,i.jsxs)(e.p,{children:["下面以 ",(0,i.jsx)(e.code,{children:"round"})," 过滤器的签名为例："]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"text",children:(0,i.jsxs)(e.code,{children:[(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:"round("})}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:"    value: Any,"})}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:"    precision: int = 0,"})}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:'    method: str = "common",'})}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:"    default: Any,"})}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:") -> float | int | Any"})})]})})}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"round"})," 是函数的名称。"]}),`
+`,(0,i.jsxs)(e.li,{children:["括号内是参数。每个参数都有一个名称，其后是冒号和该参数期望的值类型。类型只是告诉你应传递哪种值。对于 ",(0,i.jsx)(e.code,{children:"default: Any"}),"，你传递的是任意类型的值，例如 ",(0,i.jsx)(e.code,{children:"0"})," 或 ",(0,i.jsx)(e.code,{children:'"unknown"'}),"，而不是 ",(0,i.jsx)(e.code,{children:"Any"})," 这个词。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"= 0"})," 和 ",(0,i.jsx)(e.code,{children:'= "common"'})," 是默认值。你可以省略 ",(0,i.jsx)(e.code,{children:"precision"})," 和 ",(0,i.jsx)(e.code,{children:"method"}),"，",(0,i.jsx)(e.code,{children:"round"})," 会使用这些默认值。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"default"})," 没有 ",(0,i.jsx)(e.code,{children:"="}),"，但参数列表将 ",(0,i.jsx)(e.code,{children:"default"})," 标记为可选。如果省略 ",(0,i.jsx)(e.code,{children:"default"}),"，且 ",(0,i.jsx)(e.code,{children:"round"})," 收到的值不是数字，",(0,i.jsx)(e.code,{children:"round"})," 会引发错误。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"->"})," 显示函数返回值的类型。"]}),`
+`,(0,i.jsxs)(e.li,{children:["在签名中，",(0,i.jsx)(e.code,{children:"|"}),' 表示"或"。该函数返回一个小数、一个整数，或你作为 ',(0,i.jsx)(e.code,{children:"default"})," 传递的值。"]}),`
+`]}),`
+`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.code,{children:"round"})," 是一个过滤器，因此第一个参数 ",(0,i.jsx)(e.code,{children:"value"})," 就是 ",(0,i.jsx)(e.code,{children:"|"})," 之前的值。例如，",(0,i.jsx)(e.code,{children:"{{ 3.14159 | round(2) }}"})," 返回 ",(0,i.jsx)(e.code,{children:"3.14"}),"。"]}),`
+`,(0,i.jsx)(e.p,{children:"你会最常看到的类型："}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"str"}),"：文本，例如 ",(0,i.jsx)(e.code,{children:'"hello"'})]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"int"}),"：整数，例如 ",(0,i.jsx)(e.code,{children:"5"})]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"float"}),"：小数，例如 ",(0,i.jsx)(e.code,{children:"3.14"})]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"bool"}),"：",(0,i.jsx)(e.code,{children:"true"})," 或 ",(0,i.jsx)(e.code,{children:"false"})]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"list"}),"：值列表，例如 ",(0,i.jsx)(e.code,{children:"[1, 2, 3]"}),"。",(0,i.jsx)(e.code,{children:"list[str]"})," 是一个文本列表。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"dict"}),"：键值对的集合，例如 ",(0,i.jsx)(e.code,{children:'{"name": "Kitchen"}'})]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"datetime"})," 和 ",(0,i.jsx)(e.code,{children:"timedelta"}),"：日期和时间，以及持续时间。详情请参阅",(0,i.jsx)(e.a,{href:"/home-assistant/docs/templating/dates-and-times/index.html",children:"日期和时间"}),"。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"None"}),"：无值"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"Any"}),"：任意类型的值"]}),`
+`]}),`
+`,(0,i.jsx)(e.p,{children:"有些签名使用特殊形式："}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"*args"})," 表示你可以传递任意数量的值，以逗号分隔。例如，",(0,i.jsx)(e.code,{children:"average(1, 2, 3)"}),"。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"value | name(...)"})," 表示该函数是一个过滤器。",(0,i.jsx)(e.code,{children:"|"})," 之前的值会作为第一个参数传递给该过滤器。有些过滤器的签名（例如 ",(0,i.jsx)(e.code,{children:"round"})," 的示例）则将该值显示为括号内的第一个参数。"]}),`
+`]}),`
+`]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"python",children:(0,i.jsx)(e.code,{children:(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"issues"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:"()"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" -> dict"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:"["}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"tuple"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:"["}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:"str"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:","}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" str"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:"],"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" dict"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:"["}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:"str"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:","}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" Any"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-punctuation)"},children:"]]"})]})})})}),`
+`,(0,i.jsxs)(e.h3,{id:"函数参数",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#函数参数",children:"#"}),"函数参数"]}),`
+`,(0,i.jsx)(e.p,{children:"此函数不接受任何参数。它会返回所有当前的修复问题。"}),`
+`,(0,i.jsxs)(e.h2,{id:"了解修复问题",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#了解修复问题",children:"#"}),"了解修复问题"]}),`
+`,(0,i.jsxs)(e.p,{children:["修复问题由 集成 在检测到需要你注意的问题时创建。此函数返回你在 ",(0,i.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/repairs/",rel:"noopener noreferrer",target:"_blank",children:(0,i.jsx)(e.img,{src:"https://my.home-assistant.io/badges/repairs.svg",alt:"Open Settings > System > Repairs in your Home Assistant instance."})})," 中看到的相同问题，包括你已忽略的问题。每个问题都包含以下键："]}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"domain"}),"：创建该问题的集成。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"issue_id"}),"：该问题在所属域内的唯一标识符。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"created"}),"：问题首次出现的时间，为 ISO 8601 时间戳字符串。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"dismissed_version"}),"：你忽略该问题时所处的 Home Assistant 版本；如果你尚未忽略它，则为 ",(0,i.jsx)(e.code,{children:"None"}),"。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"config_entry_id"}),"：提出该问题的集成条目的 ID；如果该问题未关联到条目，则为 ",(0,i.jsx)(e.code,{children:"None"}),"。"]}),`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"is_persistent"}),"：Home Assistant 是否会在重启后保留该问题。"]}),`
+`]}),`
+`,(0,i.jsxs)(e.p,{children:["大多数问题不是持久性的。只有持久性问题（其中 ",(0,i.jsx)(e.code,{children:"is_persistent"})," 为 ",(0,i.jsx)(e.code,{children:"true"}),"）还包含诸如 ",(0,i.jsx)(e.code,{children:"severity"}),"、",(0,i.jsx)(e.code,{children:"translation_key"}),"、",(0,i.jsx)(e.code,{children:"translation_placeholders"}),"、",(0,i.jsx)(e.code,{children:"learn_more_url"})," 和 ",(0,i.jsx)(e.code,{children:"breaks_in_ha_version"})," 之类的详细信息。当 ",(0,i.jsx)(e.code,{children:"severity"})," 存在时，其值为 ",(0,i.jsx)(e.code,{children:"critical"}),"、",(0,i.jsx)(e.code,{children:"error"})," 或 ",(0,i.jsx)(e.code,{children:"warning"}),"。Repairs 页面会为每个问题显示严重级别，但模板只能获取持久性问题的 ",(0,i.jsx)(e.code,{children:"severity"}),"。"]}),`
+`,(0,i.jsx)(e.p,{children:(0,i.jsx)(e.strong,{children:"列出所有问题"})}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"jinja",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"for"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" issue "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"in"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" issues().values() %}"})]}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  {{ issue.domain }}: {{ issue.issue_id }}"})}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"endfor"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" %}"})]})]})})}),`
+`,(0,i.jsxs)(e.p,{children:["输出（",(0,i.jsx)(e.code,{children:"string"}),"）："]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"text",children:(0,i.jsxs)(e.code,{children:[(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:"backup: automatic_backup_failed"})}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{children:"zwave_js: invalid_server_version"})})]})})}),`
+`,(0,i.jsxs)(e.h2,{id:"注意事项",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#注意事项",children:"#"}),"注意事项"]}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:["返回一个以 ",(0,i.jsx)(e.code,{children:"(domain, issue_id)"})," 元组为键的字典，而不是普通列表。"]}),`
+`,(0,i.jsxs)(e.li,{children:["你已忽略的问题也会包含在内。已忽略的问题具有 ",(0,i.jsx)(e.code,{children:"dismissed_version"}),"，因此如果你只关心尚未忽略的问题，请按该键进行过滤。"]}),`
+`,(0,i.jsx)(e.li,{children:"来自你已禁用的集成条目的问题不会包含在内。"}),`
+`,(0,i.jsxs)(e.li,{children:["诸如 ",(0,i.jsx)(e.code,{children:"severity"})," 之类的详细信息仅适用于持久性问题，因此按 ",(0,i.jsx)(e.code,{children:"severity"})," 过滤会跳过大多数问题。"]}),`
+`]}),`
+`,(0,i.jsxs)(e.h2,{id:"自己动手试试",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#自己动手试试",children:"#"}),"自己动手试试"]}),`
+`,(0,i.jsxs)(e.p,{children:["准备好测试了吗？打开 ",(0,i.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/tools_template/",rel:"noopener noreferrer",target:"_blank",children:(0,i.jsx)(e.img,{src:"https://my.home-assistant.io/badges/tools_template.svg",alt:"Open Settings > Tools > Template in your Home Assistant instance."})}),"，将示例粘贴到",(0,i.jsx)(e.strong,{children:"模板编辑器"}),"中，观察右侧的结果更新。编辑这些值，看看该函数如何适应你自己的 实体。"]}),`
+`,(0,i.jsxs)(e.h2,{id:"更多示例",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#更多示例",children:"#"}),"更多示例"]}),`
+`,(0,i.jsx)(e.p,{children:"在自动化和模板中会用到此功能的真实场景。复制任意示例，并根据你的设置进行调整。"}),`
+`,(0,i.jsxs)(e.h3,{id:"统计所有问题",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#统计所有问题",children:"#"}),"统计所有问题"]}),`
+`,(0,i.jsx)(e.p,{children:"在仪表盘上显示修复问题的总数，包括你已忽略的问题。"}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"jinja",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"set"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" all_issues "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"="}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" issues() %}"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{{ all_issues | length }} repair issue{{ "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:'"s"'}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:" if"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" all_issues | length "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"!="}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" 1 }}"})]})]})})}),`
+`,(0,i.jsxs)(e.p,{children:["输出（",(0,i.jsx)(e.code,{children:"string"}),"）：",(0,i.jsx)(e.code,{children:"3 repair issues"})]}),`
+`,(0,i.jsxs)(e.h3,{id:"跳过已忽略的问题",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#跳过已忽略的问题",children:"#"}),"跳过已忽略的问题"]}),`
+`,(0,i.jsx)(e.p,{children:"仅统计你尚未忽略的问题。"}),`
+`,(0,i.jsx)(e.p,{children:(0,i.jsx)(e.strong,{children:"跳过已忽略的问题"})}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"jinja",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"set"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" open_issues "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"="}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" issues().values()"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  | rejectattr("}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:'"dismissed_version"'}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:") | list %}"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"if"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" open_issues | length "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:">"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" 0 %}"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  {{ open_issues | length }} open issue{{ "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:'"s"'}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:" if"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" open_issues | length "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"!="}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" 1 }}"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"else"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" %}"})]}),`
+`,(0,i.jsx)(e.span,{className:"line",children:(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  All clear"})}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"{% "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"endif"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" %}"})]})]})})}),`
+`,(0,i.jsxs)(e.p,{children:["输出（",(0,i.jsx)(e.code,{children:"string"}),"）：",(0,i.jsx)(e.code,{children:"2 open issues"})]}),`
+`,(0,i.jsxs)(e.h2,{id:"仍然遇到问题",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#仍然遇到问题",children:"#"}),"仍然遇到问题？"]}),`
+`,(0,i.jsxs)(e.p,{children:["Home Assistant 社区乐于快速提供帮助：加入 ",(0,i.jsx)(e.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"Discord"})," 进行实时聊天，在",(0,i.jsx)(e.a,{href:"https://community.home-assistant.io",rel:"noopener noreferrer",target:"_blank",children:"社区论坛"}),"上发布你的模板和预期结果，或在",(0,i.jsx)(e.a,{href:"https://reddit.com/r/homeassistant",rel:"noopener noreferrer",target:"_blank",children:"我们的 subreddit /r/homeassistant"})," 上分享。"]}),`
+`,(0,i.jsx)(l.P,{type:"tip",title:"Tip",children:(0,i.jsx)(e.p,{children:`
+像 ChatGPT 或 Claude 这样的 AI 助手也可以在你用通俗的语言描述需求时，为你解释或修复模板。`})}),`
+`,(0,i.jsxs)(e.h2,{id:"相关模板函数",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#相关模板函数",children:"#"}),"相关模板函数"]}),`
+`,(0,i.jsx)(e.p,{children:"这些函数与此函数搭配使用效果良好："}),`
+`,(0,i.jsxs)(e.ul,{children:[`
+`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.a,{href:"/home-assistant/template-functions/issue/index.html",children:"获取特定的修复问题：issue"})," - 按集成域和问题 ID 返回特定修复问题；如果不存在，则返回 None。"]}),`
+`]})]})}function c(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...n.R(),...s.components};return e?(0,i.jsx)(e,{...s,children:(0,i.jsx)(d,{...s})}):d(s)}c.__RSPRESS_PAGE_META={},c.__RSPRESS_PAGE_META["home-assistant%2Ftemplate-functions%2Fissues.md"]={toc:[{id:"用法",text:"用法",depth:2},{id:"函数签名",text:"函数签名",depth:2},{id:"函数参数",text:"函数参数",depth:3},{id:"了解修复问题",text:"了解修复问题",depth:2},{id:"注意事项",text:"注意事项",depth:2},{id:"自己动手试试",text:"自己动手试试",depth:2},{id:"更多示例",text:"更多示例",depth:2},{id:"统计所有问题",text:"统计所有问题",depth:3},{id:"跳过已忽略的问题",text:"跳过已忽略的问题",depth:3},{id:"仍然遇到问题",text:"仍然遇到问题？",depth:2},{id:"相关模板函数",text:"相关模板函数",depth:2}],title:"获取所有修复问题：issues",headingTitle:"获取所有修复问题：issues",frontmatter:{title:"获取所有修复问题：issues",function_name:"issues",description:"返回 Home Assistant 中所有当前的修复问题，包括已忽略的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",available_as:["function"],category:"repairs",return_type:"dict",limited:!0,requires_hass:!0,since:2024.6,related_functions:["issue"],search:!1},description:"返回 Home Assistant 中所有当前的修复问题，包括已忽略的问题。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},r.d(e,{},{default:c})}}]);

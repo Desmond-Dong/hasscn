@@ -1,0 +1,13 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["rg"],{UNM(e,s,n){n.N(s);var i=n.r("X1"),t=n.r("l"),a=n.r("A");function r(e){let s={a:"a",code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...t.R(),...e.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)(s.h1,{id:"image",children:[(0,i.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#image",children:"#"}),"Image"]}),`
+`,(0,i.jsxs)(s.p,{children:[(0,i.jsx)(s.strong,{children:"Image"})," 集成 集成允许其他集成显示静态图像。"]}),`
+`,(0,i.jsxs)(a.P,{type:"note",title:"Note",children:[(0,i.jsxs)(s.p,{children:[`
+`,(0,i.jsx)(s.strong,{children:"构建块集成"})]}),(0,i.jsx)(s.p,{children:"此 image 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。"}),(0,i.jsx)(s.p,{children:"构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 image 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。"}),(0,i.jsx)(s.p,{children:"如果您的某个集成具有此构建块，本页面将记录 image 构建块所提供的功能。"})]}),`
+`,(0,i.jsxs)(s.h2,{id:"图像状态",children:[(0,i.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#图像状态",children:"#"}),"图像状态"]}),`
+`,(0,i.jsxs)(s.p,{children:["图像实体（entity）的 状态 是一个时间戳，显示图像上次更改的日期和时间，例如 ",(0,i.jsx)(s.code,{children:"2026-01-01T12:00:00.123456+00:00"}),"。Home Assistant 界面会以您本地的日期和时间格式显示它。"]}),`
+`,(0,i.jsx)(s.p,{children:"此外，该实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态："}),`
+`,(0,i.jsxs)(s.ul,{children:[`
+`,(0,i.jsxs)(s.li,{children:[(0,i.jsx)(s.strong,{children:"不可用"}),"（",(0,i.jsx)(s.code,{children:"unavailable"}),"）：实体当前不可用。"]}),`
+`,(0,i.jsxs)(s.li,{children:[(0,i.jsx)(s.strong,{children:"未知"}),"（",(0,i.jsx)(s.code,{children:"unknown"}),"）：状态尚不清楚。"]}),`
+`]}),`
+`,(0,i.jsxs)(s.h2,{id:"动作列表",children:[(0,i.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#动作列表",children:"#"}),"动作列表"]}),`
+`,(0,i.jsxs)(s.p,{children:["此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅",(0,i.jsx)(s.a,{href:"/home-assistant/actions/index.html",children:"动作参考"}),"。"]})]})}function h(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...t.R(),...e.components};return s?(0,i.jsx)(s,{...e,children:(0,i.jsx)(r,{...e})}):r(e)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Fimage.md"]={toc:[{id:"图像状态",text:"图像状态",depth:2},{id:"动作列表",text:"动作列表",depth:2}],title:"Image",headingTitle:"Image",frontmatter:{title:"Image",ha_release:2023.7,ha_domain:"image",ha_integration_type:"entity",ha_quality_scale:"internal",ha_codeowners:["@home-assistant/core"],description:"关于如何在 Home Assistant 中集成图像的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"关于如何在 Home Assistant 中集成图像的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},n.d(s,{},{default:h})}}]);

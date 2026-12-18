@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeKit Bridge - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-b3ae403ccf51.0d6c975577.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="HomeKit Bridge - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="在 Home Assistant 中设置 HomeKit Bridge 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/homekit.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/homekit.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="在 Home Assistant 中设置 HomeKit Bridge 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/homekit.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="/home-assistant/images/screenshots/homekit_pairing_example.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/homekit.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><p><strong>HomeKit Bridge</strong> 集成 集成可以让您的 Home Assistant 实体（entity）在 Apple HomeKit 中可用，
+从而可以通过 Apple 的“家庭”应用和 Siri 进行控制；即使这些设备本身并不原生支持 HomeKit。</p>
+<p>请务必先阅读下面列出的<a href="#considerations" class="rp-link">注意事项</a>，以免日后遇到麻烦。不过，如果您确实遇到了问题，请查看
+<a href="#troubleshooting" class="rp-link">故障排除</a>部分。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+如果您想通过 Home Assistant 控制仅支持 HomeKit 的设备，
+请查看 <a href="/home-assistant/integrations/homekit_controller/" class="rp-link">HomeKit Device</a> 集成，
+它可以将支持 HomeKit 的设备接入 Home Assistant。</p></div></div>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 HomeKit Bridge integration 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=homekit" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=homekit" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>HomeKit Bridge</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h2 class="rp-toc-include" id="手动配置"><a href="#手动配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>手动配置</h2>
+<p>如果您想对实体发布到 HomeKit 的方式进行特定更改、覆盖 HomeKit 集成用于与您的网络通信的 IP 地址，或更改
+HomeKit 用于向网络通告自身的 IP 地址，则需要通过 <code>configuration.yaml</code> 文件中的一个条目来配置
+HomeKit 集成。</p>
+<p>以下是其外观示例：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example configuration.yaml entry configuring HomeKit</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      include_domains</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">alarm_control_panel</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">light</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">media_player</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      include_entity_globs</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">binary_sensor.*_occupancy</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      include_entities</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">binary_sensor.living_room_motion</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">valve.front_lawn</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_config</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      alarm_control_panel.home</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        code</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1234</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      binary_sensor.living_room_motion</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        linked_battery_sensor</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor.living_room_motion_battery</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        low_battery_threshold</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 31</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      fan.air_purifier</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> air_purifier</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        linked_filter_life_level_sensor</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor.air_purifier_filter_life_level</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      light.kitchen_table</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Kitchen Table Light</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      lock.front_door</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        code</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1234</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      media_player.living_room</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        feature_list</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">feature</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> on_off</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">feature</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> play_pause</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">feature</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> play_stop</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">feature</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> toggle_mute</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      switch.bedroom_outlet</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> outlet</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      valve.front_lawn</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sprinkler</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      camera.back_porch</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        support_audio</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> true</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      sensor.some_co_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        co_threshold</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1000</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      sensor.some_co2_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        co2_threshold</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1000</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> HASS Bridge 2</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    port</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 21065</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      include_domains</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">        - </span><span style="color:var(--shiki-token-string-expression)">light</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> HomeKit 配置。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> true</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> map</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  keys</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    port</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> HomeKit 扩展的端口。如果您要添加多个实例，它们的 port 值必须不同。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 21063</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    name</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 在同一本地网络上使用该集成的每个 Home Assistant 实例都必须唯一。长度在 `3` 到 `25` 个字符之间。允许使用字母数字和空格。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;`Home Assistant Bridge`&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    ip_address</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 本地网络 IP 地址。仅当 Home Assistant 的默认值不起作用时才需要。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    mode</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> HomeKit 可以通过桥接（bridge）公开实体，也可以将单个实体作为配件（accessory）公开，电视媒体播放器需要后者。（[配件模式](#accessory-mode)）</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;`bridge`&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    advertise_ip</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 如果您需要覆盖用于 mDNS 通告的 IP 地址。（例如，在 Docker 中使用网络隔离，并配合处于反射器模式的 `avahi-daemon` 等 mDNS 转发器）</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用于筛选要包含在 HomeKit 中或从 HomeKit 中排除的实体。（[配置筛选器](#configure-filter)）</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> map</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      keys</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        include_domains</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 要包含的域（domain）。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        include_entity_globs</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 包含所有匹配所列模式的实体（例如，`binary_sensor.*_motion`）。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        include_entities</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 要包含的实体。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        exclude_domains</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 要排除的域。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        exclude_entity_globs</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 排除所有匹配所列模式的实体（例如，`sensor.*_motion`）。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        exclude_entities</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 要排除的实体。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_config</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 针对特定实体的配置。所有下级键都是相应域的实体 ID（entity id），例如 `alarm_control_panel.alarm`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> map</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      keys</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">        &#x27;`ENTITY_ID`&#x27;</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 针对特定实体的附加选项。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> map</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          keys</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            name</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 实体在 HomeKit 中显示的名称。HomeKit 会在首次运行时缓存该名称，因此必须[重置](#resetting-accessories)配件才能使任何更改生效。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_battery_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作配件电池的 `sensor` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_doorbell_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作 `lock` 或 `camera` 配件门铃传感器以启用门铃通知的 `binary_sensor` 或 `event` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_filter_change_indication_binary_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作空气净化器配件滤网需要更换指示器的 `binary_sensor` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_filter_life_level_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作空气净化器配件滤网寿命水平的 `sensor` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_humidity_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作加湿器/除湿器配件湿度传感器的 `sensor` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_pm25_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作空气净化器配件 PM2.5 传感器的 `sensor` 实体的 `entity_id`。设置后，`fan` 配件的 `type` 将默认为 `air_purifier`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_motion_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作摄像头配件运动传感器以启用运动通知的 `binary_sensor` 或 `event` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_obstruction_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作车库门（cover）配件障碍物传感器以启用障碍物状态跟踪的 `binary_sensor` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_temperature_sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作空气净化器配件温度传感器的 `sensor` 实体的 `entity_id`。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_valve_duration</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用作阀门开关（开关类型为 `faucet`、`shower`、`sprinkler` 或 `valve`）或阀门配件默认运行时长的 `input_number` 或 `number` 实体的 `entity_id`。为 `linked_valve_duration` 配置的实体的状态、最小值、最大值和步长必须以秒为单位。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            linked_valve_end_time</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用于计算阀门开关（开关类型为 `faucet`、`shower`、`sprinkler` 或 `valve`）或阀门配件剩余时间的 `sensor`（时间戳）实体的 `entity_id`。结束时间必须由 Home Assistant 维护。HomeKit 不会更新此传感器的状态。最大值根据为 `linked_valve_duration` 配置的实体设置，或使用默认值 48 小时。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            low_battery_threshold</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 配件开始报告低电量之前的最低电池电量。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 20</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            code</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 用于`布防/撤防`警报器或`上锁/解锁`门锁的代码。仅适用于 `alarm_control_panel` 或 `lock` 实体。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;`&lt;No code&gt;`&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            feature_list</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `media_player` 实体。要为给定实体添加的功能字典列表。类似于平台模式。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              keys</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">                feature</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">                  description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 要添加到实体表示中的功能名称。有效功能包括 `on_off`、`play_pause`、`play_stop` 和 `toggle_mute`。media_player 实体必须支持该功能才有效。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">                  required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> true</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">                  type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            type</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `switch`、`fan`、`climate` 和 `valve` 实体。要在 HomeKit 中创建的配件类型。`switch` 实体的有效类型为 `faucet`、`outlet`、`shower`、`sprinkler`、`switch` 和 `valve`。`fan` 实体的有效类型为 `fan` 和 `air_purifier`。`climate` 实体的有效类型为 `heater_cooler` 和 `thermostat`。`valve` 实体的有效类型为 `faucet`、`shower`、`sprinkler` 和 `valve`。对于 `climate` 实体，如果保持未设置，则会自动选择类型。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;`switch` for `switch` entities, `fan` for `fan` entities, chosen automatically for `climate` entities, and `valve` for `valve` entities&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            stream_count</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。摄像头可以支持的并发流数量。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 3</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            stream_address</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。向 RTP 客户端推流时使用的源 IP 地址。如果您的 Home Assistant 主机有多个网络接口，可能需要选择特定的 IP。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> local IP from Home Assistant</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            stream_source</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用作流源的 URL、文件或其他有效的 FFmpeg 输入字符串，而不是默认的摄像头源。对于不原生支持流媒体（MJPEG）的摄像头实体，此项为必填。如果在流源中未找到 `-i`，则会将其前置以构建 FFmpeg 输入。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> stream source from camera entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            support_audio</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。摄像头是否支持音频。除非此标志设置为 `True`，否则音频将被禁用。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> boolean</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;`False`&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            max_width</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。摄像头支持的最大宽度。用于生成通告的视频分辨率。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1920</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            max_height</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。摄像头支持的最大高度。用于生成通告的视频分辨率。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1080</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            max_fps</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。摄像头支持的最大 FPS（每秒帧数）。用于生成通告的视频分辨率。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 30</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            audio_map</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于纯音频流的 FFmpeg [流选择映射](https://ffmpeg.org/ffmpeg.html#Stream-selection)。默认选择输入流中的第一个音频流。如果您的输入流有多个音频流，则可能需要调整此项。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;`0:a:0`&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            video_map</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于纯视频流的 FFmpeg [流选择映射](https://ffmpeg.org/ffmpeg.html#Stream-selection)。默认选择输入流中的第一个视频流。如果您的输入流有多个视频流，则可能需要调整此项。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;`0:v:0`&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            audio_packet_size</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于向 HomeKit 客户端推流音频的 RTP 数据包大小。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 188</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            video_packet_size</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于向 HomeKit 客户端推流视频的 RTP 数据包大小。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1316</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            video_codec</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于转码的 FFmpeg 视频编解码器。当视频源已经使用 `H264`（MPEG4）编码时，`copy` 选项可以降低 CPU 负载。`h264_v4l2m2m` 可在支持的硬件上使用，例如 Raspberry Pi，以将编码卸载到硬件。`h264_omx` 选项仅适用于自定义 FFmpeg 构建，并可在 Raspberry Pi 上启用 GPU 硬件加速。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> libx264</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              available options</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> copy, libx264, h264_v4l2m2m, h264_omx, h264_qsv</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            video_profile_names</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于转码的 FFmpeg 视频配置文件名称，仅在 `video_codec` 不是 `copy` 时相关。某些编码器（例如 Raspberry Pi 的 `h264_v4l2m2m`）不使用标准的 `[&quot;baseline&quot;, &quot;main&quot;, &quot;high&quot;]` 配置文件名称，而是期望 `[&quot;0&quot;, &quot;2&quot;, &quot;4&quot;]`。如有需要，可使用此选项覆盖默认名称。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> [</span><span style="color:var(--shiki-token-string-expression)">&quot;baseline&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-token-string-expression)"> &quot;main&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-token-string-expression)"> &quot;high&quot;</span><span style="color:var(--shiki-foreground)">]</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            audio_codec</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `camera` 实体。用于转码的 FFmpeg 音频编解码器。当音频源已经使用 `libopus` 编码时，`copy` 选项可以降低 CPU 负载。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> string</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> libopus</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              available options</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> copy, libopus</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            co_threshold</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `device_class` 为 `carbon_monoxide` 的 `sensor` 实体。用作 HomeKit 向用户发出警告/通知的阈值。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 25</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            co2_threshold</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 仅适用于 `device_class` 为 `carbon_dioxide` 或 `entity_id` 中包含 `co2` 的 `sensor` 实体。用作 HomeKit 向用户发出警告/通知的阈值。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> integer</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1000</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    devices</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 为所有匹配的设备 ID 包含设备触发器。建议改为在 UI 中通过选项进行配置。</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      required</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> list</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="设置"><a href="#设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设置</h2>
+<p>要在 Home Assistant 中启用 HomeKit Bridge 集成，请在您的配置文件中添加以下内容：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example for HomeKit setup</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>Home Assistant 启动后，实体（entity）（取决于过滤器）如果<a href="#supported-integrations" class="rp-link">受支持</a>，就会暴露给 HomeKit。要添加它们：</p>
+<ol>
+<li>打开 Home Assistant 前端。如以下示例所示，将显示一个新卡片，其中包含配对二维码和 <code>pin code</code>。注意：如果未显示 PIN 码，请检查 Home Assistant 界面左下角的“通知”（铃铛图标）。</li>
+<li>打开 Apple 的 <code>Home</code> 应用。</li>
+<li>点击 <code>Add Accessory</code>，然后扫描二维码，或选择 <code>Don&#x27;t Have a Code or Can&#x27;t Scan?</code> 并选择 <code>Home Assistant Bridge</code>。</li>
+<li>点击 <code>Add Anyway</code>，确认您正在添加一个 <code>Uncertified Accessory</code>。</li>
+<li>输入 <code>PIN</code> 码（如果已扫描二维码，则跳过此步骤）。</li>
+<li>按照设置流程点击 <code>Next</code>，最后点击右上角的 <code>Done</code>。</li>
+<li>现在 <code>Home Assistant Bridge</code> 和配件应已列在 <code>Home</code> 应用中。</li>
+</ol>
+<p>设置完成后，您应该能够通过 Apple 的 Home 和 Siri 控制 Home Assistant 的集成。</p>
+<p class="img">
+  <img src="/home-assistant/images/screenshots/homekit_pairing_example.png"/>
+</p>
+<h2 class="rp-toc-include" id="迁移-home-assistant-安装"><a href="#迁移-home-assistant-安装" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>迁移 Home Assistant 安装</h2>
+<p>如果您在迁移到新的 Home Assistant 设备或安装时希望保留 HomeKit 配对，除了复制配置文件外，还需要复制配置目录中的 <code>.storage/homekit.*</code> 文件。请注意，根据您的操作系统，该文件夹通常默认是隐藏的。</p>
+<p>在复制之前，请确保先完全停止旧的和新的 Home Assistant 实例，否则将无法正常工作。</p>
+<h2 class="rp-toc-include" id="注意事项"><a href="#注意事项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>注意事项</h2>
+<h3 class="rp-toc-include" id="配件-id"><a href="#配件-id" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配件 ID</h3>
+<p>目前，此集成使用 <code>entity_id</code> 为 <code>HomeKit</code> 生成唯一的 <code>accessory id (aid)</code>。<code>aid</code> 用于标识设备并保存为其所做的所有配置。但是，这意味着如果您决定更改一个没有 <code>unique_id</code> 的 <code>entity_id</code>，则在 <code>Home</code> 应用中为此配件所做的所有配置都将丢失。</p>
+<h3 class="rp-toc-include" id="设备数量限制"><a href="#设备数量限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备数量限制</h3>
+<p>HomeKit Accessory Protocol 规范仅允许每个桥接最多 150 个唯一配件（<code>aid</code>）。在配置过滤器时请注意这一点。如果您计划超过 150 个设备的限制，可以创建多个桥接。如果您需要通过 <code>entity_config</code> 为某些实体进行特定配置，请确保将它们添加到通过 <code>YAML</code> 配置的桥接中。</p>
+<h3 class="rp-toc-include" id="多个-homekit-实例"><a href="#多个-homekit-实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>多个 HomeKit 实例</h3>
+<p>如果您通过 UI 创建 HomeKit 集成（例如，<strong>设置</strong> &gt; <strong>设备与服务</strong>），则必须<strong>仅</strong>通过 UI 进行配置。虽然 UI 目前提供的配置选项有限，但任何尝试通过 <code>configuration.yaml</code> 文件配置在 UI 中创建的 HomeKit 实例，都会导致在另一个端口上运行另一个 HomeKit 实例。</p>
+<p>建议仅在 UI 中编辑在 UI 中创建的 HomeKit 实例，同样，仅在 YAML 中编辑在 YAML 中创建的 HomeKit 实例。</p>
+<h3 class="rp-toc-include" id="恒温配件类型"><a href="#恒温配件类型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>恒温配件类型</h3>
+<p>气候（climate）实体以两种配件类型之一暴露给 HomeKit。提供两种或更多风速或可关闭摆动模式的空调和热泵会被列为 Heater Cooler（暖风冷风）配件类型。这将模式、目标温度、制热和制冷阈值、风速和摆动放在一个磁贴上，与设备的工作方式相匹配。其他所有设备（例如中央恒温器）则作为 Thermostat（恒温器）配件暴露。控制目标湿度的气候实体始终保持为 Thermostat，因为 Heater Cooler 配件无法控制湿度。</p>
+<p>此选择是在实体首次添加到 HomeKit 时自动做出的。在此功能引入之前已暴露的实体会保留其 Thermostat 配件，您可以随时将它们切换为 Heater Cooler 配件。</p>
+<p>您也可以随时自行选择配件类型。对于在 UI 中创建的桥接，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，在 HomeKit 桥接上选择 <strong>Configure</strong>，并在 climate 步骤中为每个气候实体选择 <strong>Thermostat</strong> 或 <strong>Heater Cooler</strong>。对于在 YAML 中设置的桥接，请在 <code>entity_config</code> 中将实体的 <code>type</code> 设置为 <code>heater_cooler</code> 或 <code>thermostat</code>：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example configuration.yaml entry</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  entity_config</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    climate.living_room</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> heater_cooler</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>配件会保留其标识符（由实体 ID 派生），因此在配件类型更改时，其房间分配和名称都会保留。任何引用旧控件的 Home 应用场景或自动化可能需要针对新磁贴重新创建。</p>
+<h3 class="rp-toc-include" id="配件模式"><a href="#配件模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配件模式</h3>
+<p>在将摄像头、基于活动的遥控器（支持活动的 <code>remote</code>）、锁或电视媒体播放器（设备类为 <code>tv</code> 或 <code>receiver</code> 的 <code>media_player</code>）暴露给 HomeKit 时，必须将 <code>mode</code> 设置为 <code>accessory</code>，并且应设置相关的 <code>include</code> 过滤器以仅包含单个实体。</p>
+<p>要在 UI 中快速添加所有配件模式实体：</p>
+<ol>
+<li>通过 UI 创建一个新桥接（例如，<strong><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=homekit" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>）。</li>
+<li>选择 <code>media_player</code>、<code>remote</code>、<code>lock</code> 和 <code>camera</code> 域。</li>
+<li>正常完成流程。</li>
+<li>将为每个尚未拥有条目的、必须以配件模式运行的实体创建额外的 HomeKit 条目。</li>
+<li>如果您已经为非配件模式实体创建了另一个 HomeKit 桥接，则可以安全地移除新桥接。</li>
+<li><a href="#setup" class="rp-link">配对每个桥接或配件</a>。</li>
+</ol>
+<p>要以配件模式添加单个实体：</p>
+<ol>
+<li>通过 UI 创建一个新桥接（例如，<strong><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=homekit" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>）</li>
+<li>在配对桥接之前，访问该桥接的选项。</li>
+<li>将模式更改为 <code>accessory</code></li>
+<li>选择实体。</li>
+<li>完成选项流程</li>
+<li><a href="#setup" class="rp-link">配对该配件</a>。</li>
+</ol>
+<h3 class="rp-toc-include" id="homekit-secure-video"><a href="#homekit-secure-video" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>HomeKit Secure Video</h3>
+<p>摄像头可以在检测到移动时录制到 HomeKit Secure Video。这需要：</p>
+<ul>
+<li>一个家庭中枢（home hub）和 iCloud+ 计划。</li>
+<li>摄像头处于<a href="#accessory-mode" class="rp-link">配件模式</a>。</li>
+<li>摄像头的一个移动传感器。当它属于同一设备时，或通过 <code>linked_motion_sensor</code> 时，会自动关联。</li>
+</ul>
+<p>要开启此功能，请前往 <strong>设置</strong> &gt; <strong>设备与服务</strong>，在摄像头的 HomeKit 条目上选择 <strong>Configure</strong>，并将 <strong>Camera mode</strong> 设置为 <strong>HomeKit Secure Video (H.264 recording)</strong>。然后在 Home 应用中为摄像头开启录制。</p>
+<p>每次录制都会运行 FFmpeg，将视频编码为家庭中枢选择的格式。这需要性能较好的 CPU。如果摄像头设置为原生 H.264（<code>video_codec: copy</code>），则流会按原样录制。此时摄像头必须发送关键帧间隔为 4 秒或更短的 H.264。每次录制都会打开自己的摄像头连接。没有预缓冲时，录制的第一部分会等待摄像头的下一个关键帧。使用转码时，这可能超过家庭中枢的等待时间，因此请尽可能使用原生 H.264。</p>
+<p>没有预缓冲，因此移动事件的前几秒不会出现在录制中。在 Home 应用中关闭摄像头也会停止实时视频和快照。</p>
+<p>录制内容通过随机 TCP 端口发送到家庭中枢，该端口在每次启动时都会更改。Docker 端口映射无法转发它，因此请使用主机网络。另请参阅<a href="#firewall" class="rp-link">防火墙</a>。</p>
+<h2 class="rp-toc-include" id="配置过滤器"><a href="#配置过滤器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置过滤器</h2>
+<p>默认情况下，除<a href="/home-assistant/docs/configuration/customizing-entities/#hidden-entities" class="rp-link">隐藏实体</a>和分类实体（config、diagnostic 和 system 实体）之外的所有实体都会被包含。要限制哪些实体暴露给 <code>HomeKit</code>，您可以使用 <code>filter</code> 参数。请记住，只有<a href="#supported-integrations" class="rp-link">受支持的集成</a>才能被添加。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example filter to include specified domains and exclude specified entities</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    include_domains</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">alarm_control_panel</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">light</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    include_entity_globs</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">binary_sensor.*_occupancy</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    exclude_entities</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">light.kitchen_light</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>过滤器按以下方式应用：</p>
+<ol>
+<li>无过滤器
+<ul>
+<li>包含所有实体</li>
+</ul>
+</li>
+<li>仅包含
+<ul>
+<li>实体列在 entities include 中：包含</li>
+<li>否则，实体匹配 domain include：包含</li>
+<li>否则，实体匹配 glob include：包含</li>
+<li>否则：排除</li>
+</ul>
+</li>
+<li>仅排除
+<ul>
+<li>实体列在 exclude 中：排除</li>
+<li>否则，实体匹配 domain exclude：排除</li>
+<li>否则，实体匹配 glob exclude：排除</li>
+<li>否则：包含</li>
+</ul>
+</li>
+<li>domain 和/或 glob 包含（可能也有排除）
+<ul>
+<li>实体列在 entities include 中：包含</li>
+<li>否则，实体列在 entities exclude 中：排除</li>
+<li>否则，实体匹配 glob include：包含</li>
+<li>否则，实体匹配 glob exclude：排除</li>
+<li>否则，实体匹配 domain include：包含</li>
+<li>否则：排除</li>
+</ul>
+</li>
+<li>domain 和/或 glob 排除（无 domain 和/或 glob 包含）
+<ul>
+<li>实体列在 entities include 中：包含</li>
+<li>否则，实体列在 exclude 中：排除</li>
+<li>否则，实体匹配 glob exclude：排除</li>
+<li>否则，实体匹配 domain exclude：排除</li>
+<li>否则：包含</li>
+</ul>
+</li>
+<li>无 domain 和/或 glob 包含或排除
+<ul>
+<li>实体列在 entities include 中：包含</li>
+<li>否则：排除</li>
+</ul>
+</li>
+</ol>
+<p>实体 glob 中可以使用以下字符：</p>
+<p><code>*</code> - 星号代表零个、一个或多个字符
+<code>?</code> - 问号代表零个或一个字符</p>
+<p>隐藏实体和分类实体（config、diagnostic 和 system 实体）不会被包含，除非它们被 <code>include_entity_globs</code> 或 <code>include_entities</code> 显式匹配，或在包含模式下在 UI 中被选中。</p>
+<h2 class="rp-toc-include" id="docker-网络隔离"><a href="#docker-网络隔离" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Docker 网络隔离</h2>
+<p>即使在启用了网络隔离的临时 Docker 容器中（例如，不使用主机网络），也可以使用 <code>advertise_ip</code> 选项来运行此集成。</p>
+<p>您可能需要在 Home Assistant 的<a href="/home-assistant/integrations/network" class="rp-link">网络配置</a>中设置其使用的默认网络接口。</p>
+<p>要使用 <code>advertise_ip</code>，请将该选项添加到您的 <code>homekit</code> 配置中：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  advertise_ip</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;STATIC_IP_OF_YOUR_DOCKER_HOST&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>重启您的 Home Assistant 实例。此功能需要在 Docker 主机上运行 mDNS 转发器，例如以反射器模式运行的 <code>avahi-daemon</code>。</p>
+<h2 class="rp-toc-include" id="防火墙"><a href="#防火墙" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>防火墙</h2>
+<p>如果您的 Home Assistant 系统上配置了防火墙，请确保打开以下端口：</p>
+<ul>
+<li>UDP：5353</li>
+<li>TCP：21063（或集成设置中配置/使用的 <code>port</code>）。</li>
+<li>TCP：启用 <a href="#homekit-secure-video" class="rp-link">HomeKit Secure Video</a> 时每个摄像头一个随机端口。它在每次启动时都会更改，因此请允许来自家庭中枢的所有 TCP 端口。</li>
+</ul>
+<h2 class="rp-toc-include" id="受支持的集成"><a href="#受支持的集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>受支持的集成</h2>
+<p>目前支持以下集成：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>集成</th><th>类型名称</th><th>描述</th></tr></thead><tbody><tr><td>alarm_control_panel</td><td>SecuritySystem</td><td>所有安防系统。</td></tr><tr><td>automation / button / input_boolean / input_button / lawn_mower / remote / scene / script / vacuum</td><td>Switch</td><td>全部表示为开关。</td></tr><tr><td>input_select / select</td><td>Switch</td><td>表示为一个电源插排，每个选项对应一个按钮。</td></tr><tr><td>binary_sensor</td><td>Sensor</td><td>支持 <code>co2</code>、<code>door</code>、<code>garage_door</code>、<code>gas</code>、<code>moisture</code>、<code>motion</code>、<code>occupancy</code>、<code>opening</code>、<code>smoke</code> 和 <code>window</code> 设备类。其他情况默认使用 <code>occupancy</code> 设备类。</td></tr><tr><td>camera</td><td>Camera</td><td>所有摄像头设备。配件模式下的摄像头可以录制到 <a href="#homekit-secure-video" class="rp-link">HomeKit Secure Video</a>。</td></tr><tr><td>climate</td><td>Thermostat</td><td>所有气候设备。</td></tr><tr><td>cover</td><td>GarageDoorOpener</td><td>所有支持 <code>open</code> 和 <code>close</code> 且 <code>device_class</code> 为 <code>garage</code> 或 <code>gate</code> 的卷帘（cover）。</td></tr><tr><td>cover</td><td>WindowCovering</td><td>所有支持 <code>set_cover_position</code> 的卷帘。</td></tr><tr><td>cover</td><td>Door</td><td>所有支持 <code>set_cover_position</code> 且 <code>device_class</code> 为 <code>door</code> 的卷帘。</td></tr><tr><td>cover</td><td>WindowCovering</td><td>所有通过值映射支持 <code>open_cover</code> 和 <code>close_cover</code> 的卷帘。（<code>open</code> -&gt; <code>&gt;=50</code>；<code>close</code> -&gt; <code>&lt;50</code>）</td></tr><tr><td>cover</td><td>WindowCovering</td><td>所有通过值映射支持 <code>open_cover</code>、<code>stop_cover</code> 和 <code>close_cover</code> 的卷帘。（<code>open</code> -&gt; <code>&gt;70</code>；<code>close</code> -&gt; <code>&lt;30</code>；<code>stop</code> -&gt; 介于两者之间的任何值）</td></tr><tr><td>device_tracker / person</td><td>Sensor</td><td>支持 <code>occupancy</code> 设备类。</td></tr><tr><td>fan</td><td>Fan / AirPurifier</td><td>支持 <code>on / off</code>、<code>direction</code> 和 <code>oscillating</code>。默认表示为风扇，但可以通过 <code>entity_config</code> 中的 <code>type</code> 更改。当存在关联的 PM2.5 传感器时，默认为空气净化器。</td></tr><tr><td>fan</td><td>Fan / AirPurifier</td><td>所有通过值映射支持 <code>speed</code> 和 <code>speed_list</code> 的风扇：假定 <code>speed_list</code> 包含按升序排列的值。HomeKit 的数值范围映射到 <code>speed_list</code> 中相应的条目。<code>speed_list</code> 的第一个条目应等同于 <code>off</code>，以匹配 HomeKit 的风扇速度概念。（示例：<code>speed_list</code> = [<code>off</code>, <code>low</code>, <code>high</code>]；<code>off</code> -&gt; <code>&lt;= 33</code>；<code>low</code> -&gt; 介于 <code>33</code> 和 <code>66</code> 之间；<code>high</code> -&gt; <code>&gt; 66</code>）。对于表示为空气净化器的风扇同样适用（见上文）。</td></tr><tr><td>humidifier</td><td>HumidifierDehumidifier</td><td>加湿器和除湿器设备。</td></tr><tr><td>light</td><td>Light</td><td>支持 <code>on / off</code>、<code>brightness</code> 和 <code>rgb_color</code>。</td></tr><tr><td>lock</td><td>DoorLock</td><td>支持 <code>lock / unlock</code>。门铃事件/传感器可以通过 <code>linked_doorbell_sensor</code> 关联。</td></tr><tr><td>media_player</td><td>MediaPlayer</td><td>表示为一系列开关，根据实体的 <code>supported_features</code> 和 <code>entity_config</code> 中指定的 <code>mode</code> 列表，控制 <code>on / off</code>、<code>play / pause</code>、<code>play / stop</code> 或 <code>mute</code>。</td></tr><tr><td>media_player</td><td>TelevisionMediaPlayer</td><td>所有 <code>device_class</code> 为 <code>tv</code> 的媒体播放器。在 HomeKit 中表示为电视和遥控器配件，根据实体的 <code>supported_features</code> 控制 <code>on / off</code>、<code>play / pause</code>、<code>select source</code> 或 <code>volume increase / decrease</code>。需要 iOS 12.2/macOS 10.14.4 或更高版本。</td></tr><tr><td>media_player</td><td>ReceiverMediaPlayer</td><td>所有 <code>device_class</code> 为 <code>receiver</code> 的媒体播放器。在 HomeKit 中表示为接收器和遥控器配件，根据实体的 <code>supported_features</code> 控制 <code>on / off</code>、<code>play / pause</code>、<code>select source</code> 或 <code>volume increase / decrease</code>。需要 iOS 12.2/macOS 10.14.4 或更高版本。</td></tr><tr><td>sensor</td><td>TemperatureSensor</td><td>所有 <code>unit_of_measurement</code> 为 <code>°C</code> 或 <code>°F</code> 且 <code>device_class</code> 为 <code>temperature</code> 的传感器。</td></tr><tr><td>sensor</td><td>HumiditySensor</td><td>所有 <code>unit_of_measurement</code> 为 <code>%</code> 且 <code>device_class</code> 为 <code>humidity</code> 的传感器。</td></tr><tr><td>sensor</td><td>AirQualitySensor</td><td>所有 <code>entity_id</code> 中包含 <code>gas</code>/<code>pm10</code>/<code>pm25</code>，或 <code>device_class</code> 为 <code>gas</code>/<code>pm10</code>/<code>pm25</code>/<code>nitrogen_dioxide</code>/<code>ozone</code>/<code>sulphur_dioxide</code>/<code>volatile_organic_compounds</code> 的传感器。VOC 映射使用世界卫生组织（WHO）发布的欧洲 IAQ 指南。</td></tr><tr><td>sensor</td><td>CarbonMonoxideSensor</td><td>所有 <code>device_class</code> 为 <code>carbon_monoxide</code> 的传感器</td></tr><tr><td>sensor</td><td>CarbonDioxideSensor</td><td>所有 <code>entity_id</code> 中包含 <code>co2</code>，或 <code>device_class</code> 为 <code>carbon_dioxide</code> 的传感器</td></tr><tr><td>传感器</td><td>LightSensor</td><td>所有 <code>unit_of_measurement</code> 为 <code>lm</code> 或 <code>lx</code>，或 <code>device_class</code> 为 <code>illuminance</code> 的传感器</td></tr><tr><td>开关</td><td>Switch</td><td>默认表示为开关，但可以通过 <code>entity_config</code> 中的 <code>type</code> 进行更改。阀门开关（类型为 <code>faucet</code>、<code>shower</code>、<code>sprinkler</code> 或 <code>valve</code>）可以通过 <code>linked_valve_duration</code> 和 <code>linked_valve_end_time</code> 进行关联。</td></tr><tr><td>water_heater</td><td>WaterHeater</td><td>所有 <code>water_heater</code> 设备。</td></tr><tr><td>device_automation</td><td>DeviceTriggerAccessory</td><td>所有支持触发器的设备。</td></tr><tr><td>阀门</td><td>Valve</td><td>默认表示为通用阀门，但可以通过 <code>entity_config</code> 中的 <code>type</code> 进行更改。阀门实体（类型为 <code>faucet</code>、<code>shower</code>、<code>sprinkler</code> 或 <code>valve</code>）可以通过 <code>linked_valve_duration</code> 和 <code>linked_valve_end_time</code> 进行关联。</td></tr></tbody></table></div>
+<h1 class="rp-toc-include" id="设备触发器"><a href="#设备触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备触发器</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>支持触发器的设备可以通过在 <strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong> 中访问桥接器的选项来添加到桥接器中。</p>
+<p>桥接的设备触发器在无状态可编程开关上表示为单次按下按钮。这允许在设备触发器触发时运行 HomeKit 自动化。由于 Apple Home 应用目前只显示按钮的编号而不显示名称，用户可能会发现在 <code>Eve for HomeKit</code> 应用中更容易识别按钮的名称。</p>
+<h2 class="rp-toc-include" id="ios-遥控小组件"><a href="#ios-遥控小组件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>iOS 遥控小组件</h2>
+<p>以 <code>TelevisionMediaPlayer</code> 和 <code>ReceiverMediaPlayer</code> 暴露的实体可以在控制中心的 Apple 遥控器小组件中进行控制。播放、暂停、音量增大和音量减小应根据实体的 <code>supported_features</code> 开箱即用。但是，如果您的电视可以通过 <code>media_player</code> 实体之外的其他方式控制（例如，向红外发射器执行操作），则可以构建自动化来利用这些事件。</p>
+<p>当在控制中心遥控小组件中按下某个按键时，将触发 <code>homekit_tv_remote_key_pressed</code> 事件。按键名称将在事件数据的 <code>key_name</code> 字段中提供。示例：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> homekit_tv_remote_key_pressed</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        key_name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> arrow_right</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">  # Send the arrow right key via a Broadlink IR blaster</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> remote.send_command</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> remote.living_room_ir_blaster</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        command</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> b64:YOUR_IR_CODE</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="事件"><a href="#事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件</h2>
+<p>HomeKit 集成会发出 <code>homekit_state_change</code> 事件。这些事件可用于自动化中，以了解实体的状态何时从 HomeKit 发生更改。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example for handling a HomeKit event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> homekit_state_change</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.garage_door</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> open_cover</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> persistent_notification.create</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;The garage door got opened via HomeKit&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="所有或部分设备间歇性无响应"><a href="#所有或部分设备间歇性无响应" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>所有或部分设备间歇性无响应</h3>
+<p>HomeKit 很大程度上依赖您的家庭中枢来跟踪蓝牙设备。此外，每个家庭中枢都必须跟踪您桥接的每个 HomeKit 配件。如果您有很多配件，尤其是摄像头或蓝牙设备，<strong>请考虑在较旧的家庭中枢上禁用 HomeKit</strong>。</p>
+<h4 class="rp-toc-include" id="以下测试是在-home-assistant-20216hap-python-350和-iostvos-146-上进行的"><a href="#以下测试是在-home-assistant-20216hap-python-350和-iostvos-146-上进行的" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>以下测试是在 Home Assistant 2021.6（HAP-python 3.5.0）和 iOS/tvOS 14.6 上进行的</h4>
+<p>以下家庭中枢在测试 400 个配件时表现出色：</p>
+<ul>
+<li>HomePod</li>
+<li>HomePod Mini</li>
+<li>Apple TV 4k Gen 2（使用以太网而非 Wi-Fi 时效果最佳）</li>
+</ul>
+<p>以下家庭中枢在测试 300 个配件时表现出色：</p>
+<ul>
+<li>Apple TV 4k Gen 1（使用以太网而非 Wi-Fi 时效果最佳）</li>
+</ul>
+<p>以下家庭中枢被报告在配件较多时会出现问题：</p>
+<ul>
+<li>Apple TV HD</li>
+<li>各种 iPad 型号</li>
+</ul>
+<h3 class="rp-toc-include" id="通过-yaml-创建时的重置"><a href="#通过-yaml-创建时的重置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 YAML 创建时的重置</h3>
+<ol>
+<li>在 <strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong> 面板中删除 <code>HomeKit</code> 集成。</li>
+<li><strong>重启</strong> Home Assistant。</li>
+<li>配置将自动从 YAML 重新导入。</li>
+<li><a href="#setup" class="rp-link">配对桥接器或配件</a>。</li>
+</ol>
+<h3 class="rp-toc-include" id="通过-集成-面板创建时的重置"><a href="#通过-集成-面板创建时的重置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 <strong>集成</strong> 面板创建时的重置</h3>
+<ol>
+<li>在 <strong>集成</strong> 面板中删除 <code>HomeKit</code> 集成。</li>
+<li>在 <strong>集成</strong> 面板中重新创建 <code>HomeKit</code> 集成。</li>
+<li><a href="#setup" class="rp-link">配对桥接器或配件</a>。</li>
+</ol>
+<h3 class="rp-toc-include" id="配对期间的错误"><a href="#配对期间的错误" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配对期间的错误</h3>
+<p>如果您在配对期间遇到任何问题，请确保将以下内容添加到您的 <code>configuration.yaml</code> 中，以尝试确定问题所在。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">logger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  default</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> warning</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  logs</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    homeassistant.components.homekit</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> debug</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    pyhap</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> debug</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>按照上述说明进行重置。</p>
+<h3 class="rp-toc-include" id="最小配置"><a href="#最小配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>最小配置</h3>
+<p>如果在尝试（<a href="#errors-during-pairing" class="rp-link">配对期间的错误</a>）中的步骤后配对仍然失败，可能是由某个特定实体引起的。尝试使用如下最小配置进行重置：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">homekit</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    include_entities</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">demo.demo</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="pin-码未显示为持久状态"><a href="#pin-码未显示为持久状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>PIN 码未显示为持久状态</h4>
+<p>您可能已经配对了 <code>Home Assistant Bridge</code>。如果没有，请按照上述说明进行重置。</p>
+<h4 class="rp-toc-include" id="home-assistant-bridge-未出现在家庭应用中用于配对"><a href="#home-assistant-bridge-未出现在家庭应用中用于配对" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a><code>Home Assistant Bridge</code> 未出现在家庭应用中（用于配对）</h4>
+<p>这通常与设置和网络有关。请务必检查下面的其他问题，但可能有用的方法包括：</p>
+<ul>
+<li>检查您的路由器配置</li>
+<li>尝试使用 Wi-Fi <strong>和</strong> 局域网</li>
+<li>更改默认<a href="#port" class="rp-link">端口</a></li>
+</ul>
+<p>请记住，iOS 设备需要与 Home Assistant 设备处于同一本地网络中才能进行配对。</p>
+<h4 class="rp-toc-include" id="home-assistant-bridge-未出现在家庭应用中用于配对--docker"><a href="#home-assistant-bridge-未出现在家庭应用中用于配对--docker" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a><code>Home Assistant Bridge</code> 未出现在家庭应用中（用于配对）- Docker</h4>
+<p>在您的 <code>docker-compose.yaml</code> 中设置 <code>network_mode: host</code>。如果您还有其他问题，这个 <a href="https://github.com/home-assistant/core/issues/15692" target="_blank" rel="noopener noreferrer" class="rp-link">issue</a> 可能会有所帮助。</p>
+<p>您也可以尝试在反射器模式下使用 <code>avahi-daemon</code>，并配合 <code>advertise_ip</code> 选项，参见上文。</p>
+<h4 class="rp-toc-include" id="home-assistant-bridge-未出现在家庭应用中用于配对--virtualbox"><a href="#home-assistant-bridge-未出现在家庭应用中用于配对--virtualbox" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a><code>Home Assistant Bridge</code> 未出现在家庭应用中（用于配对）- VirtualBox</h4>
+<p>将网络模式配置为 <code>networkbridge</code>。否则 Home Assistant Bridge 将不会暴露到网络中。</p>
+<h4 class="rp-toc-include" id="配件未出现在家庭应用中用于配对--使用-macvtap-适配器的-libvirt-qemukvm-虚拟机"><a href="#配件未出现在家庭应用中用于配对--使用-macvtap-适配器的-libvirt-qemukvm-虚拟机" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配件未出现在家庭应用中（用于配对）- 使用 macvtap 适配器的 Libvirt QEMU/KVM 虚拟机</h4>
+<p>详情请参阅<a href="/home-assistant/integrations/zeroconf/#troubleshooting" class="rp-link">零配置网络</a>集成。</p>
+<h4 class="rp-toc-include" id="配对卡住---zeroconf-错误"><a href="#配对卡住---zeroconf-错误" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配对卡住 - zeroconf 错误</h4>
+<p>配对最终失败，您可能会看到错误消息 <code>NonUniqueNameException</code>，您可能需要在 <code>zeroconf</code> 集成配置中启用 <code>default_interface: true</code>，并设置一个唯一的名称，例如 <code>name: MyHASS42</code>。</p>
+<p>如果您之前已经配对过（即使未成功），您可能需要删除 <code>.homekit.state</code> 文件才能再次成功配对。参见<a href="#errors-during-pairing" class="rp-link">配对期间的错误</a>。</p>
+<h4 class="rp-toc-include" id="配对卡住---仅在调试配置下有效"><a href="#配对卡住---仅在调试配置下有效" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配对卡住 - 仅在调试配置下有效</h4>
+<p>当过滤器设置为仅包含 <code>demo.demo</code> 时配对正常，但在正常配置下失败。参见<a href="#specific-entity-doesnt-work" class="rp-link">特定实体不起作用</a></p>
+<h4 class="rp-toc-include" id="配对卡住---无错误"><a href="#配对卡住---无错误" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配对卡住 - 无错误</h4>
+<ol>
+<li>确保您没有尝试添加超过 150 个配件，参见<a href="#device-limit" class="rp-link">设备限制</a>。在极少数情况下，您的某个实体与 HomeKit 集成不兼容。使用<a href="#configure-filter" class="rp-link">过滤器</a>找出是哪一个。欢迎在 <code>home-assistant</code> 仓库中提交新的 issue，以便我们解决它。</li>
+<li>检查日志，并搜索 <code>Starting accessory Home Assistant Bridge on address</code>。确保 Home Assistant Bridge 连接到了正确的网络接口。如果没有，请显式设置 <code>homekit.ip_address</code> 配置变量。</li>
+</ol>
+<h3 class="rp-toc-include" id="正常使用中的问题"><a href="#正常使用中的问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>正常使用中的问题</h3>
+<h4 class="rp-toc-include" id="桥接器自发解除配对"><a href="#桥接器自发解除配对" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>桥接器自发解除配对</h4>
+<p>多位用户报告 iOS 12 及更早版本的设备会自发移除配对。请确保所有对家庭拥有管理员权限的 iOS 设备都运行 iOS 13 或更高版本。如果您无法将设备更新到 iOS 13，请在设备的 iCloud 设置中禁用 <code>Home</code>。</p>
+<h4 class="rp-toc-include" id="我的实体没有显示"><a href="#我的实体没有显示" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我的实体没有显示</h4>
+<p>检查您的实体的域是否<a href="#supported-integrations" class="rp-link">受支持</a>。如果是，请检查您的<a href="#configure-filter" class="rp-link">过滤器</a>设置。确保拼写正确，尤其是在使用 <code>include_entities</code> 时。</p>
+<h4 class="rp-toc-include" id="homekit-在第二个-home-assistant-实例上不起作用"><a href="#homekit-在第二个-home-assistant-实例上不起作用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>HomeKit 在第二个 Home Assistant 实例上不起作用</h4>
+<p>要在同一本地网络上将 HomeKit 集成与多个不同的 Home Assistant 实例一起使用，您需要为其中至少一个设置自定义名称。<a href="#name" class="rp-link">config/name</a></p>
+<h4 class="rp-toc-include" id="特定实体不起作用"><a href="#特定实体不起作用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>特定实体不起作用</h4>
+<p>尽管我们尽了最大努力，但仍有一些实体尚不能与 HomeKit 集成一起使用。结果是配对完全失败，或者所有 Home Assistant 配件都停止工作。使用过滤器确定是哪个实体导致了问题。最好的方法是逐步添加更多实体进行配对尝试。如果成功，请取消配对并重复，直到找到导致问题的实体。为了帮助他人和开发者，请在此处提交新的 issue：<a href="https://github.com/home-assistant/core/issues/new" target="_blank" rel="noopener noreferrer" class="rp-link">core/issues/new</a></p>
+<p>如果您的 iCloud 账户登录了任何 iOS 12.x 设备，<code>device_class: tv</code> 或 <code>device_class: receiver</code> 的媒体播放器实体可能会触发此情况。过滤该实体或将 iOS 12.x 设备从 iCloud 注销，重启其他设备后应该可以解决此问题。</p>
+<h4 class="rp-toc-include" id="所有配件都显示为无响应"><a href="#所有配件都显示为无响应" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>所有配件都显示为无响应</h4>
+<p>有报告称路由器中的 IGMP 设置会导致 HomeKit 出现问题。这导致 Home Assistant（重新）启动几分钟后，所有 Home Assistant HomeKit 配件都停止响应。如果您遇到此问题，请仔细检查路由器的 IGMP 设置。默认的 IGMP 设置通常效果最好。</p>
+<p>参见<a href="#specific-entity-doesnt-work" class="rp-link">特定实体不起作用</a></p>
+<h4 class="rp-toc-include" id="配件无响应---重启或更新后"><a href="#配件无响应---重启或更新后" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配件无响应 - 重启或更新后</h4>
+<p>参见<a href="#resetting-accessories" class="rp-link">重置配件</a>和<a href="#unpairing-and-re-pairing" class="rp-link">取消配对与重新配对</a>。</p>
+<h4 class="rp-toc-include" id="关联的电池传感器未被识别"><a href="#关联的电池传感器未被识别" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关联的电池传感器未被识别</h4>
+<p>尝试从 HomeKit 中移除该实体，然后重新添加。如果您将此配置选项添加到 HomeKit 中已有的实体，则对该实体的配置选项所做的任何更改，在该配件从 HomeKit 中移除并重新添加之前都不会生效。参见<a href="#resetting-accessories" class="rp-link">重置配件</a>。</p>
+<h4 class="rp-toc-include" id="我的媒体播放器没有显示为电视或接收器配件"><a href="#我的媒体播放器没有显示为电视或接收器配件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我的媒体播放器没有显示为电视或接收器配件</h4>
+<p><code>device_class: tv</code> 或 <code>device_class: receiver</code> 的媒体播放器实体将在运行 iOS 12.2/macOS 10.14.4 或更高版本的设备上显示为电视或接收器配件。如有需要，请尝试从 HomeKit 中移除该实体然后重新添加，尤其是当该 <code>media_player</code> 之前被暴露为一系列开关时。对现有配件所做的任何更改（包括更改支持的功能），在该配件从 HomeKit 中移除并重新添加之前都不会生效。参见<a href="#resetting-accessories" class="rp-link">重置配件</a>。</p>
+<p><a href="/home-assistant/integrations/universal/#harmony-remote-example" class="rp-link">通用媒体播放器</a>有一个示例，展示如何使用它来包装现有实体，使其能够在 HomeKit 中用作电视配件。</p>
+<h4 class="rp-toc-include" id="无法控制电视媒体播放器的音量"><a href="#无法控制电视媒体播放器的音量" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法控制电视媒体播放器的音量？</h4>
+<p>音量和播放/暂停控件将显示在遥控应用或控制中心中。如果您的电视支持通过 Home Assistant 控制音量，您可以在屏幕上选中遥控器时，使用设备侧面的音量按钮来控制音量。</p>
+<h4 class="rp-toc-include" id="摄像头视频无法串流"><a href="#摄像头视频无法串流" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头视频无法串流</h4>
+<p>确保 <a href="/home-assistant/integrations/ffmpeg" class="rp-link"><code>ffmpeg</code></a> 集成配置正确。验证您的视频流可以直接使用 <code>ffplay &lt;stream_source&gt;</code> 或 <a href="https://www.videolan.org/" target="_blank" rel="noopener noreferrer" class="rp-link">VLC Media Player</a> 播放。如果您更改了摄像头的实体配置，可能需要<a href="#resetting-accessories" class="rp-link">重置配件</a>。</p>
+<h4 class="rp-toc-include" id="摄像头串流不稳定或缓慢"><a href="#摄像头串流不稳定或缓慢" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头串流不稳定或缓慢</h4>
+<p>如果您的摄像头支持原生 H.264 流，Home Assistant 可以避免转换视频流，这是一项开销很大的操作。要在通过 YAML 配置时启用原生 H.264 串流，请将 <code>video_codec</code> 更改为 <code>copy</code>。要在通过 UI 设置 HomeKit 时允许原生 H.264 串流，请在 UI 中转到 <strong>设置</strong> &gt; <strong>设备与服务</strong>，点击您的 HomeKit Bridge 的 <strong>选项</strong>，然后在 <code>支持原生 H.264 流的摄像头</code> 屏幕上勾选您的摄像头对应的复选框。</p>
+<h4 class="rp-toc-include" id="多个摄像头视频流"><a href="#多个摄像头视频流" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>多个摄像头视频流</h4>
+<p>可以使用 <code>stream_count</code> 配置选项配置多个视频流。</p>
+<h4 class="rp-toc-include" id="摄像头音频无法串流"><a href="#摄像头音频无法串流" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头音频无法串流</h4>
+<p>确保摄像头的实体配置中 <code>support_audio</code> 为 <code>True</code>。</p>
+<h4 class="rp-toc-include" id="摄像头移动通知"><a href="#摄像头移动通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头移动通知</h4>
+<p>可以通过 <code>linked_motion_sensor</code> 配置设置关联移动传感器，以启用移动通知。</p>
+<h4 class="rp-toc-include" id="门铃按钮通知"><a href="#门铃按钮通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>门铃按钮通知</h4>
+<p>可以通过 <code>linked_doorbell_sensor</code> 配置设置关联门铃传感器，以启用移动通知。</p>
+<h4 class="rp-toc-include" id="摄像头较多时-homekit-卡顿或设备响应缓慢"><a href="#摄像头较多时-homekit-卡顿或设备响应缓慢" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摄像头较多时 HomeKit 卡顿或设备响应缓慢</h4>
+<p>HomeKit 摄像头快照在拍摄快照期间会占用 HomeKit 连接。为避免此问题，请在<a href="#mode" class="rp-link">配件模式</a>下为每个摄像头创建一个单独的 <code>HomeKit</code> 实例。</p>
+<h4 class="rp-toc-include" id="重置配件"><a href="#重置配件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重置配件</h4>
+<p>您可以使用<a href="/home-assistant/actions/homekit.reset_accessory/" class="rp-link">重置配件</a>动作（action）配合一个或多个实体 ID 来重置配置可能已更改的配件。这在将媒体播放器的设备类别更改为 <code>tv</code>、关联电池，或 Home Assistant 为现有实体添加新的 HomeKit 功能支持时非常有用。</p>
+<p>在较早版本的 Home Assistant 上，您可以通过从 HomeKit 中移除该实体（通过<a href="#configure-filter" class="rp-link">过滤器</a>）然后重新添加配件来重置配件。</p>
+<p>无论采用哪种策略，配件的行为都将如同首次设置一样，因此您需要恢复名称、分组、房间、场景和/或自动化设置。</p>
+<h4 class="rp-toc-include" id="取消配对与重新配对"><a href="#取消配对与重新配对" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>取消配对与重新配对</h4>
+<p>HomeKit 集成会记住每个已配对设备的公钥。有时，由于配对失败，设备配对的公钥可能会丢失。如果一个或多个设备将配件显示为不可用，则可能需要取消配对并重新配对设备，以确保集成拥有每个已配对客户端的公钥。<a href="/home-assistant/actions/homekit.unpair/" class="rp-link">取消配对配件或桥接器</a>动作将强制移除所有配对，并允许与配件重新配对。从 UI 设置 HomeKit 时，这避免了有时耗时的删除并创建新实例的过程。</p>
+<p>配件的行为将如同首次设置一样，因此您需要恢复名称、分组、房间、场景和/或自动化设置。</p>
+<h4 class="rp-toc-include" id="空气质量传感器实体"><a href="#空气质量传感器实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>空气质量传感器实体</h4>
+<p>HomeKit 提供五个值来表示空气质量：优（Excellent）、良（Good）、一般（Fair）、较差（Inferior）和差（Poor）。对于 Home Assistant 中的 PM2.5 传感器实体，使用原始密度值（µg/m3）根据 <a href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf" target="_blank" rel="noopener noreferrer" class="rp-link">2024 年美国 AQI</a> 标准确定对应的值。映射如下：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>HomeKit</th><th>美国 AQI</th><th>PM2.5 µg/m³</th></tr></thead><tbody><tr><td>Excellent</td><td>Good (0-50)</td><td>0.0 到 9.0</td></tr><tr><td>Good</td><td>Moderate (51-100)</td><td>9.1 到 35.4</td></tr><tr><td>Fair</td><td>Unhealthy for Sensitive Groups (101-150)</td><td>35.5 到 55.4</td></tr><tr><td>Inferior</td><td>Unhealthy (151-200)</td><td>55.5 到 125.4</td></tr><tr><td>Poor</td><td>Very Unhealthy (201+)</td><td>125.5+</td></tr></tbody></table></div>
+<p>臭氧和二氧化硫传感器实体使用 8 小时臭氧和 1 小时二氧化硫的美国 AQI 断点进行映射。该值首先转换为 ppb。臭氧传感器可以以 <code>ppb</code>、<code>ppm</code> 或 <code>µg/m³</code> 为单位报告。二氧化硫传感器可以以 <code>ppb</code> 或 <code>µg/m³</code> 为单位报告。没有单位或单位未在此列出的传感器，假定为以 <code>µg/m³</code> 报告。映射如下：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>HomeKit</th><th>美国 AQI</th><th>臭氧 ppb</th><th>二氧化硫 ppb</th></tr></thead><tbody><tr><td>Excellent</td><td>Good (0-50)</td><td>0 到 54</td><td>0 到 35</td></tr><tr><td>Good</td><td>Moderate (51-100)</td><td>55 到 70</td><td>36 到 75</td></tr><tr><td>Fair</td><td>Unhealthy for Sensitive Groups (101-150)</td><td>71 到 85</td><td>76 到 185</td></tr><tr><td>Inferior</td><td>Unhealthy (151-200)</td><td>86 到 105</td><td>186 到 304</td></tr><tr><td>Poor</td><td>Very Unhealthy (201+)</td><td>106+</td><td>305+</td></tr></tbody></table></div><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#手动配置" class="rp-toc-item rp-link" title="手动配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">手动配置</span></a><a href="#设置" class="rp-toc-item rp-link" title="设置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设置</span></a><a href="#迁移-home-assistant-安装" class="rp-toc-item rp-link" title="迁移 Home Assistant 安装" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">迁移 Home Assistant 安装</span></a><a href="#注意事项" class="rp-toc-item rp-link" title="注意事项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">注意事项</span></a><a href="#配件-id" class="rp-toc-item rp-link" title="配件 ID" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配件 ID</span></a><a href="#设备数量限制" class="rp-toc-item rp-link" title="设备数量限制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备数量限制</span></a><a href="#多个-homekit-实例" class="rp-toc-item rp-link" title="多个 HomeKit 实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">多个 HomeKit 实例</span></a><a href="#恒温配件类型" class="rp-toc-item rp-link" title="恒温配件类型" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">恒温配件类型</span></a><a href="#配件模式" class="rp-toc-item rp-link" title="配件模式" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配件模式</span></a><a href="#homekit-secure-video" class="rp-toc-item rp-link" title="HomeKit Secure Video" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">HomeKit Secure Video</span></a><a href="#配置过滤器" class="rp-toc-item rp-link" title="配置过滤器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置过滤器</span></a><a href="#docker-网络隔离" class="rp-toc-item rp-link" title="Docker 网络隔离" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Docker 网络隔离</span></a><a href="#防火墙" class="rp-toc-item rp-link" title="防火墙" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">防火墙</span></a><a href="#受支持的集成" class="rp-toc-item rp-link" title="受支持的集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">受支持的集成</span></a><a href="#ios-遥控小组件" class="rp-toc-item rp-link" title="iOS 遥控小组件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">iOS 遥控小组件</span></a><a href="#事件" class="rp-toc-item rp-link" title="事件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">事件</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#所有或部分设备间歇性无响应" class="rp-toc-item rp-link" title="所有或部分设备间歇性无响应" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">所有或部分设备间歇性无响应</span></a><a href="#以下测试是在-home-assistant-20216hap-python-350和-iostvos-146-上进行的" class="rp-toc-item rp-link" title="以下测试是在 Home Assistant 2021.6（HAP-python 3.5.0）和 iOS/tvOS 14.6 上进行的" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">以下测试是在 Home Assistant 2021.6（HAP-python 3.5.0）和 iOS/tvOS 14.6 上进行的</span></a><a href="#通过-yaml-创建时的重置" class="rp-toc-item rp-link" title="通过 YAML 创建时的重置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过 YAML 创建时的重置</span></a><a href="#通过-集成-面板创建时的重置" class="rp-toc-item rp-link" title="通过 集成 面板创建时的重置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过 <strong>集成</strong> 面板创建时的重置</span></a><a href="#配对期间的错误" class="rp-toc-item rp-link" title="配对期间的错误" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配对期间的错误</span></a><a href="#最小配置" class="rp-toc-item rp-link" title="最小配置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">最小配置</span></a><a href="#pin-码未显示为持久状态" class="rp-toc-item rp-link" title="PIN 码未显示为持久状态" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">PIN 码未显示为持久状态</span></a><a href="#home-assistant-bridge-未出现在家庭应用中用于配对" class="rp-toc-item rp-link" title="Home Assistant Bridge 未出现在家庭应用中（用于配对）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc"><code>Home Assistant Bridge</code> 未出现在家庭应用中（用于配对）</span></a><a href="#home-assistant-bridge-未出现在家庭应用中用于配对--docker" class="rp-toc-item rp-link" title="Home Assistant Bridge 未出现在家庭应用中（用于配对）- Docker" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc"><code>Home Assistant Bridge</code> 未出现在家庭应用中（用于配对）- Docker</span></a><a href="#home-assistant-bridge-未出现在家庭应用中用于配对--virtualbox" class="rp-toc-item rp-link" title="Home Assistant Bridge 未出现在家庭应用中（用于配对）- VirtualBox" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc"><code>Home Assistant Bridge</code> 未出现在家庭应用中（用于配对）- VirtualBox</span></a><a href="#配件未出现在家庭应用中用于配对--使用-macvtap-适配器的-libvirt-qemukvm-虚拟机" class="rp-toc-item rp-link" title="配件未出现在家庭应用中（用于配对）- 使用 macvtap 适配器的 Libvirt QEMU/KVM 虚拟机" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">配件未出现在家庭应用中（用于配对）- 使用 macvtap 适配器的 Libvirt QEMU/KVM 虚拟机</span></a><a href="#配对卡住---zeroconf-错误" class="rp-toc-item rp-link" title="配对卡住 - zeroconf 错误" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">配对卡住 - zeroconf 错误</span></a><a href="#配对卡住---仅在调试配置下有效" class="rp-toc-item rp-link" title="配对卡住 - 仅在调试配置下有效" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">配对卡住 - 仅在调试配置下有效</span></a><a href="#配对卡住---无错误" class="rp-toc-item rp-link" title="配对卡住 - 无错误" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">配对卡住 - 无错误</span></a><a href="#正常使用中的问题" class="rp-toc-item rp-link" title="正常使用中的问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">正常使用中的问题</span></a><a href="#桥接器自发解除配对" class="rp-toc-item rp-link" title="桥接器自发解除配对" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">桥接器自发解除配对</span></a><a href="#我的实体没有显示" class="rp-toc-item rp-link" title="我的实体没有显示" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">我的实体没有显示</span></a><a href="#homekit-在第二个-home-assistant-实例上不起作用" class="rp-toc-item rp-link" title="HomeKit 在第二个 Home Assistant 实例上不起作用" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">HomeKit 在第二个 Home Assistant 实例上不起作用</span></a><a href="#特定实体不起作用" class="rp-toc-item rp-link" title="特定实体不起作用" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">特定实体不起作用</span></a><a href="#所有配件都显示为无响应" class="rp-toc-item rp-link" title="所有配件都显示为无响应" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">所有配件都显示为无响应</span></a><a href="#配件无响应---重启或更新后" class="rp-toc-item rp-link" title="配件无响应 - 重启或更新后" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">配件无响应 - 重启或更新后</span></a><a href="#关联的电池传感器未被识别" class="rp-toc-item rp-link" title="关联的电池传感器未被识别" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">关联的电池传感器未被识别</span></a><a href="#我的媒体播放器没有显示为电视或接收器配件" class="rp-toc-item rp-link" title="我的媒体播放器没有显示为电视或接收器配件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">我的媒体播放器没有显示为电视或接收器配件</span></a><a href="#无法控制电视媒体播放器的音量" class="rp-toc-item rp-link" title="无法控制电视媒体播放器的音量？" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">无法控制电视媒体播放器的音量？</span></a><a href="#摄像头视频无法串流" class="rp-toc-item rp-link" title="摄像头视频无法串流" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">摄像头视频无法串流</span></a><a href="#摄像头串流不稳定或缓慢" class="rp-toc-item rp-link" title="摄像头串流不稳定或缓慢" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">摄像头串流不稳定或缓慢</span></a><a href="#多个摄像头视频流" class="rp-toc-item rp-link" title="多个摄像头视频流" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">多个摄像头视频流</span></a><a href="#摄像头音频无法串流" class="rp-toc-item rp-link" title="摄像头音频无法串流" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">摄像头音频无法串流</span></a><a href="#摄像头移动通知" class="rp-toc-item rp-link" title="摄像头移动通知" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">摄像头移动通知</span></a><a href="#门铃按钮通知" class="rp-toc-item rp-link" title="门铃按钮通知" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">门铃按钮通知</span></a><a href="#摄像头较多时-homekit-卡顿或设备响应缓慢" class="rp-toc-item rp-link" title="摄像头较多时 HomeKit 卡顿或设备响应缓慢" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">摄像头较多时 HomeKit 卡顿或设备响应缓慢</span></a><a href="#重置配件" class="rp-toc-item rp-link" title="重置配件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">重置配件</span></a><a href="#取消配对与重新配对" class="rp-toc-item rp-link" title="取消配对与重新配对" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">取消配对与重新配对</span></a><a href="#空气质量传感器实体" class="rp-toc-item rp-link" title="空气质量传感器实体" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">空气质量传感器实体</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

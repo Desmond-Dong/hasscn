@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝牙 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-0160fd51959d.11f90ba14f.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="蓝牙 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="蓝牙是一种短距离无线技术。传感器、门锁和植物监测仪通常使用其低功耗版本——低功耗蓝牙（Bluetooth Low Energy）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/connectivity/bluetooth.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/connectivity/bluetooth.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="蓝牙是一种短距离无线技术。传感器、门锁和植物监测仪通常使用其低功耗版本——低功耗蓝牙（Bluetooth Low Energy）。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/connectivity/bluetooth.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_bluetooth.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/bluetooth_advertisement_monitor.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/bluetooth_connection_monitor.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/connectivity/bluetooth.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="蓝牙"><a href="#蓝牙" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝牙</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>蓝牙是一种短距离无线技术。许多智能家居设备，例如传感器、门锁和植物监测仪，都使用低功耗蓝牙（Bluetooth Low Energy，BLE）。这种版本的蓝牙功耗极低，因此电池供电的设备可以长时间运行。</p>
+<p>Home Assistant 支持低功耗蓝牙设备。不支持蓝牙经典（Bluetooth Classic）和蓝牙 LE 音频（Bluetooth LE Audio）设备，例如扬声器和耳机。</p>
+<p>Home Assistant 通过连接到运行 Home Assistant 的系统的<a href="#bluetooth-adapters" class="rp-link">蓝牙适配器</a>，或通过网络中的<a href="#bluetooth-proxies" class="rp-link">蓝牙代理</a>接收蓝牙信号。<a href="/home-assistant/integrations/bluetooth/" class="rp-link">蓝牙</a>集成会对它们进行管理。在附近发现的兼容设备会显示在 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 中。</p>
+<p>本页面介绍了连接蓝牙设备的各种方式，以及如何检查和改善您的蓝牙连接。</p>
+<h2 class="rp-toc-include" id="连接蓝牙设备的方式"><a href="#连接蓝牙设备的方式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>连接蓝牙设备的方式</h2>
+<h3 class="rp-toc-include" id="蓝牙代理"><a href="#蓝牙代理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝牙代理</h3>
+<p>蓝牙代理是放置在家中其他位置的小型设备。它接收附近设备的蓝牙信号，并通过 Wi-Fi 或以太网将信号转发给 Home Assistant。由于蓝牙本身的覆盖范围较短，您可以添加多个代理来扩展蓝牙在各个房间和楼层的覆盖范围。当 Home Assistant 连接到某个设备时，它会自动选择信号最好的代理。</p>
+<p>与直接连接到系统的适配器相比，推荐使用蓝牙代理，因为您可以将代理放置在靠近想要控制的设备的位置。</p>
+<ul>
+<li><a href="https://www.home-assistant.io/connect/aux-2/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Connect AUX-2</a> 无需刷机或配置即可作为蓝牙代理使用。将其添加到 Home Assistant 后，它就会开始发现您家周围的蓝牙设备。</li>
+<li>运行 ESPHome 的 ESP32 设备可以作为蓝牙代理。对于某些设备，有现成的蓝牙代理项目，可以直接从浏览器安装。要查看可用项目，请参阅 <a href="https://esphome.io/projects/?type=bluetooth" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome 蓝牙代理项目</a>。</li>
+<li>一些 Shelly 和 SMLIGHT 设备也可以作为蓝牙代理。它们只能监听<a href="#advertisement" class="rp-link">广播</a>，无法与设备建立<a href="#connection" class="rp-link">连接</a>。因此不推荐使用它们。</li>
+</ul>
+<p>有关每种代理类型支持的功能，请参阅<a href="#remote-adapters-bluetooth-proxies" class="rp-link">远程适配器（蓝牙代理）</a>。</p>
+<h3 class="rp-toc-include" id="蓝牙适配器"><a href="#蓝牙适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝牙适配器</h3>
+<p>蓝牙适配器是直接连接到运行 Home Assistant 的系统的蓝牙硬件，例如内置无线电、USB 加密狗或蓝牙卡。</p>
+<p>如果您使用本地适配器，建议使用 Home Assistant Operating System，因为它包含针对其他操作系统中未解决问题的蓝牙补丁。有关要求，请参阅 <a href="/home-assistant/integrations/bluetooth/#requirements-for-linux-systems" class="rp-link">Linux 系统要求</a>。有关已知可用的适配器以及不受支持的适配器，请参阅<a href="#installing-a-usb-bluetooth-adapter" class="rp-link">安装 USB 蓝牙适配器</a>。</p>
+<h2 class="rp-toc-include" id="查看您的蓝牙适配器和代理"><a href="#查看您的蓝牙适配器和代理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看您的蓝牙适配器和代理</h2>
+<p>您可以在 <strong>Bluetooth</strong> 配置面板中集中查看所有蓝牙适配器和代理。本地适配器和代理统称为扫描器（scanner），因为它们都为 Home Assistant 接收蓝牙信号。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_bluetooth/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_bluetooth.svg" alt="Open Settings &gt; Connectivity &gt; Bluetooth in your Home Assistant instance."/></a>。
+<ul>
+<li>顶部的状态摘要会显示当前有多少个蓝牙连接处于活动状态。</li>
+</ul>
+</li>
+<li>在 <strong>My network</strong> 下，您可以查看蓝牙设置的概览，分为适配器、连接和广播。
+<ul>
+<li>要打开网络图，请选择 <strong>Show map</strong>。该图显示您的蓝牙设备如何通过扫描器连接到 Home Assistant。图例可区分 Home Assistant、扫描器、已知设备和未知设备。选择一个设备可以高亮显示其连接，或使用搜索框查找特定设备。</li>
+</ul>
+</li>
+<li>要查看扫描器，请选择 <strong>Adapters</strong>。对于每个扫描器，您可以看到其名称、区域、状态和功能。
+<ul>
+<li>要更改特定扫描器的设置，请选择其旁边的 [mdi:cog-outline] 齿轮图标。对于蓝牙代理，这会打开提供它的集成（integration）的选项，例如 ESPHome。详情请参阅<a href="/home-assistant/integrations/bluetooth/#configuration-options" class="rp-link">配置选项</a>。</li>
+<li>要查看更多详情，请选择一个扫描器以打开其设备页面。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="安装-usb-蓝牙适配器"><a href="#安装-usb-蓝牙适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>安装 USB 蓝牙适配器</h2>
+<p>某些系统可能不带蓝牙，需要 USB 适配器。首次安装适配器时，可能需要多次重启才能完全识别设备。</p>
+<p>如果遇到蓝牙连接不稳定的情况，在蓝牙适配器和 Home Assistant 服务器之间安装一根短的 USB 延长线可能会提高可靠性。</p>
+<p>在开发和测试中，此蓝牙集成的开发者主要使用 <a href="https://www.feasycom.com/datasheet/fsc-bp119.pdf" target="_blank" rel="noopener noreferrer" class="rp-link">Feasycom FSC-BP119</a>（CSR8510A10）📶。</p>
+<h3 class="rp-toc-include" id="已知可用的高性能适配器"><a href="#已知可用的高性能适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知可用的高性能适配器</h3>
+<h4 class="rp-toc-include" id="基于-cambridge-silicon-radiocsr的适配器"><a href="#基于-cambridge-silicon-radiocsr的适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于 Cambridge Silicon Radio（CSR）的适配器</h4>
+<ul>
+<li>ANNE PRO CSR 4.0（CSR8510A10）</li>
+<li>Avantree BTDG-40S（CSR8510A10）</li>
+<li>DIGITUS DN-30210-1（CSR8510A10）</li>
+<li>Enbiawit BT403（CSR8510A10）</li>
+<li>Feasycom FSC-BP119（CSR8510A10）📶</li>
+<li>Gold Touch E-USB-BT4（CSR8510A10）</li>
+<li>HIDEEZ BT0015-01（CSR8510A10）</li>
+<li>Maxesla CSR 4.0（CSR8510A10）</li>
+<li>Nuu You BT40（CSR8510A10）</li>
+<li>ORICO BTA-403（CSR8510A10）</li>
+<li>ORICO BTA-409（CSR8510A10）</li>
+<li>Panda Wireless PBU40（CSR8510A10）</li>
+<li>PlanexCOMM BT-Micro4（CSR8510A10）</li>
+<li>QGOO BT-06A（CSR8510A10）</li>
+<li>ROCKETEK BT4Y（CSR8510A10）</li>
+<li>SABRENT BT-UB40（CSR8510A10）</li>
+<li>Sena UD100-G03（CSR8510A10）📶</li>
+<li>StarTech USBBT1EDR4（CSR8510A10）</li>
+<li>Techkey PBT06H（CSR8510A10）</li>
+<li>TRENDnet TBW-106UB（CSR8510A10）</li>
+<li>TRENDnet TBW-107UB（CSR8510A10）</li>
+<li>UGREEN CM109（CSR8510A10）</li>
+<li>Warmstor WBT-AD01（CSR8510A10）</li>
+<li>WAVLINK WL-BT4001（CSR8510A10）</li>
+</ul>
+<p>📶 表示带外置天线</p>
+<p>这些适配器中的大多数可以同时保持五（5）个连接。</p>
+<p>这些适配器通常提供最快的连接速度，并且不需要额外的驱动程序或补丁文件。</p>
+<h4 class="rp-toc-include" id="基于-broadcombcm的适配器"><a href="#基于-broadcombcm的适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于 Broadcom（BCM）的适配器</h4>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+这些适配器可能需要 <a href="https://github.com/winterheart/broadcom-bt-firmware" target="_blank" rel="noopener noreferrer" class="rp-link"></a><a href="https://github.com/winterheart/broadcom-bt-firmware" target="_blank" rel="noopener noreferrer" class="rp-link">https://github.com/winterheart/broadcom-bt-firmware</a> 提供的额外补丁文件才能稳定运行。</p><p>目前在使用 Home Assistant Operating System 时，没有受支持的方法来安装这些补丁文件。</p></div></div>
+<details>
+<summary>基于 Broadcom (BCM) 的适配器</summary>
+<ul>
+<li>ASUS USB-BT400（BCM20702A0）</li>
+<li>Cable Matters 604002-BLK（BCM20702A0）</li>
+<li>GMYLE 3340（BCM20702A0）</li>
+<li>IOGEAR GBU521W6（BCM20702A0）</li>
+<li>INSIGNIA NS-PCY5BMA（BCM20702A0）</li>
+<li>Kinivo BTD-400（BCM20702A0）</li>
+<li>LM Technologies LM506（BCM20702A1）</li>
+<li>LM Technologies LM1010（BCM20702A0）📶</li>
+<li>Plugable USB-BT4LE（BCM20702A0）</li>
+<li>SoundBot SB342（BCM20702A0）</li>
+<li>StarTech USBBT2EDR4（BCM20702A0）</li>
+<li>Targus ACB10US1（BCM20702A0）</li>
+</ul>
+</details>
+<p>📶 表示带外置天线</p>
+<p>这些适配器中的大多数可以同时保持七（7）个连接。</p>
+<h4 class="rp-toc-include" id="基于-cypress-的适配器"><a href="#基于-cypress-的适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于 Cypress 的适配器</h4>
+<ul>
+<li>Raspberry Pi 3B+（CYW43455）</li>
+<li>Raspberry Pi 4B（CYW43455）</li>
+</ul>
+<p>这些适配器通过 UART 总线连接，这可能会限制其性能。</p>
+<h4 class="rp-toc-include" id="高性能的判定方法"><a href="#高性能的判定方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>高性能的判定方法</h4>
+<p>性能主要由芯片和适配器的 Linux 驱动程序共同决定。一些使用相同芯片的厂商性能不佳，被列为不受支持。</p>
+<p>适配器要被标记为高性能，必须满足以下要求：</p>
+<ul>
+<li>在大约 1 秒或更短时间内建立连接</li>
+<li>每秒至少处理来自一个设备的广播且不丢失数据</li>
+<li>95% 的连接尝试在两次内成功</li>
+<li>在 Home Assistant 2022.11.1 或更高版本以及 Home Assistant Operating System 9.3 或更高版本下满足上述要求</li>
+<li>必须能够同时保持五（5）个连接</li>
+</ul>
+<p>性能测试使用了以下硬件：</p>
+<ul>
+<li>在 BlueZ 缓存 GATT 服务后，与 Nanoleaf A19 灯泡 NL45-0800 的活动连接</li>
+<li>来自 Oral-B iO Series 8 的广播</li>
+<li>仅限外置适配器：运行 Home Assistant Operating System 9.3 的 Home Assistant Blue，并使用 USB 延长线。</li>
+</ul>
+<h3 class="rp-toc-include" id="已知可用的适配器"><a href="#已知可用的适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知可用的适配器</h3>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+已知可用的适配器列表列出了不满足高性能要求但通常可以工作的适配器。这些适配器的性能差异很大，建立连接可能需要长达三十秒或更长时间。这些适配器也可能会漏掉一些广播，例如按键或温度更新。</p></div></div>
+<h4 class="rp-toc-include" id="realtek-rtl8761bu-适配器"><a href="#realtek-rtl8761bu-适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Realtek RTL8761BU 适配器</h4>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+这些适配器没有复位引脚。当它们停止响应时，目前内核无法自动将其复位，可能需要物理拔出并重新插入才能恢复工作。</p></div></div>
+<details>
+<summary>Realtek RTL8761BU 适配器</summary>
+<ul>
+<li>ASUS USB-BT500（RTL8761BU）</li>
+<li>Avantree DG45（RTL8761BU）</li>
+<li>COMCAST CF-B03（RTL8761BU）</li>
+<li>COMCAST CF-B05（RTL8761BU）📶</li>
+<li>EDUP LOVE EP-B3536（RTL8761BU）📶</li>
+<li>ISEKIE KW-B3519（RTL8761BU）</li>
+<li>Maxuni BT-501（RTL8761BU）</li>
+<li>MPOW BH45A（RTL8761BU）</li>
+<li>Plugable USB-BT5（RTL8761BU）</li>
+<li>StarTech USBA-BLUETOOTH-V5-C2（RTL8761BU）</li>
+<li>SUMEE BT501（RTL8761BU）</li>
+<li>UGREEN CM390（RTL8761BU）</li>
+<li>XDO BT802（RTL8761BU）📶</li>
+<li>ZEXMTE BT-505（RTL8761BU）📶</li>
+<li>ZEXMTE BT-DG54（RTL8761BU）📶</li>
+<li>ZEXMTE Z01（RTL8761BU）📶</li>
+<li>ZETSAGE BH451A（RTL8761BU）📶</li>
+</ul>
+</details>
+<p>📶 表示带外置天线</p>
+<h4 class="rp-toc-include" id="其他适配器"><a href="#其他适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>其他适配器</h4>
+<ul>
+<li>UGREEN CM749（Barrot 芯片，USB ID <code>33fa:0010</code>）📶</li>
+</ul>
+<p>📶 表示带外置天线</p>
+<h3 class="rp-toc-include" id="不受支持的适配器"><a href="#不受支持的适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>不受支持的适配器</h3>
+<details>
+<summary>Unsupported adapters</summary>
+<ul>
+<li>Alfa AWUS036EACS（RTL8821CU）- 频繁的连接失败和掉线</li>
+<li>BASEUS BR8651A01 BA04 - 广播掉线</li>
+<li>Belkin F8T003 ver 2. - 无法成功设置和添加</li>
+<li>Bluegiga BLED112 - 尚无适用于 USB ID <code>2458:0001</code> 的驱动程序</li>
+<li>EDIMAX EW-7611ULB（RTL8723BU）- 频繁的连接失败和掉线</li>
+<li>EDUP EP-AC1661（RTL8821CU）- 频繁的连接失败和掉线</li>
+<li>eppfun AK3040G（ATS2851）- 尚无适用于 USB ID <code>10d7:b012</code> 的驱动程序</li>
+<li>eppfun AK3040A（ATS2851）- 尚无适用于 USB ID <code>10d7:b012</code> 的驱动程序</li>
+<li>KOAMTAC KBD 401G（CSR8510A10）- 适配器不稳定且掉线</li>
+<li>TRIPP-LITE CU885A/U261-001-BT4（CSR8510A10）- 适配器不稳定且掉线</li>
+<li>QUMOX Bluetooth 5.0（Barrot 8041A02）- 没有可用的驱动程序</li>
+<li>UGREEEN CM591（ATS2851）- 尚无适用于 USB ID <code>10d7:b012</code> 的驱动程序</li>
+<li>tp-link UB400（CSR4）- 活动连接频繁失败</li>
+<li>tp-link UB500（RTL8761BU）- 活动连接频繁失败</li>
+<li>USB ID 为 <code>0a12:0001</code> 的 CSR 4.0 克隆产品 - 不可恢复的驱动程序故障：这些克隆产品在插入时通常会在系统日志中显示类似 <code>CSR: Unbranded CSR clone detected; adding workarounds and force-suspending once...</code> 的消息。
+<ul>
+<li>多个标有 CSR 4.0 的无品牌适配器</li>
+<li>5 CORE CSR 4.0</li>
+</ul>
+</li>
+</ul>
+</details>
+<p>📶 表示带外置天线</p>
+<h2 class="rp-toc-include" id="多个适配器"><a href="#多个适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>多个适配器</h2>
+<p>蓝牙集成采用自动故障转移和连接路径逻辑来实现高可用性。</p>
+<p>对多个本地蓝牙适配器的支持仅在 Linux 系统上可用。请将适配器彼此放置得足够远，以减少干扰。</p>
+<p>以下添加多个适配器的方法已知可行：</p>
+<ul>
+<li><a href="#remote-adapters-bluetooth-proxies" class="rp-link">远程适配器（蓝牙代理）</a></li>
+<li>长 USB 延长线</li>
+<li>USB-Ethernet 延长器</li>
+<li><a href="https://usbip.sourceforge.net/" target="_blank" rel="noopener noreferrer" class="rp-link">USB/IP</a></li>
+</ul>
+<p>遵循<a href="https://contributors.home-assistant.io/core/integrations/bluetooth/#best-practices" target="_blank" rel="noopener noreferrer" class="rp-link">库作者最佳实践</a>的集成将通过信号最好的适配器自动连接，并在某个适配器不可用时故障转移到其他活动适配器。</p>
+<h2 class="rp-toc-include" id="扫描模式"><a href="#扫描模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫描模式</h2>
+<p>每个蓝牙适配器都可以配置为使用三种扫描模式之一。对于大多数设置，推荐使用 <strong>Auto</strong>。要更改它，请按照<a href="/home-assistant/integrations/bluetooth/#configuration-options" class="rp-link">配置选项</a>中的步骤操作。这也适用于 ESPHome 和 Shelly 蓝牙代理，它们具有相同的扫描模式。Shelly 代理还有一个 <strong>Disabled</strong> 模式，用于关闭蓝牙扫描器。</p>
+<ul>
+<li><strong>Auto</strong>：大部分时间被动监听，仅在设备或集成需要更多详细信息时短暂切换到主动扫描。与持续主动扫描相比，这可以节省蓝牙设备上约 95% 到 96% 的与扫描相关的电池消耗，同时仍能快速发现设备和更新。</li>
+<li><strong>Active</strong>：持续向设备请求完整信息。更新最快，但会消耗您周围设备更多的电量。</li>
+<li><strong>Passive</strong>：仅监听，从不向设备请求额外信息。对您的设备耗电最少，但某些细节可能会缺失，因为一些集成需要主动扫描才能工作。</li>
+</ul>
+<p>Auto 和 Passive 都需要支持被动扫描的适配器。在 Linux 上，这需要 BlueZ 5.63 或更高版本并启用实验性功能（Home Assistant Operating System 9.4 及更高版本可用）。在不支持被动扫描的适配器上，Auto 会自动回退到 Active。</p>
+<h2 class="rp-toc-include" id="远程适配器蓝牙代理"><a href="#远程适配器蓝牙代理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>远程适配器（蓝牙代理）</h2>
+<p>蓝牙集成支持从外部适配器接收不需要活动连接的设备和传感器的广播数据，以及建立活动连接。远程扫描器的数量仅受主机系统性能的限制。</p>
+<p>在许多情况下，蓝牙代理比直接连接的适配器或卡更好，因为 Linux 内核更新曾破坏过蓝牙功能，而且对于较新的适配器，Linux 上的蓝牙驱动程序支持通常落后于其他操作系统。对于虚拟化其实例的用户来说，蓝牙代理尤其有吸引力，因为 USB 直通可能会带来额外的问题。</p>
+<p>添加多个远程适配器以增加范围或可用连接槽位时，请将它们彼此分开足够远，以避免相互干扰。</p>
+<p>在蓝牙代理的开发和测试中，Home Assistant 蓝牙集成团队主要使用 <a href="https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware" target="_blank" rel="noopener noreferrer" class="rp-link">Olimex ESP32-POE-ISO-EA</a> 以及 <a href="https://www.olimex.com/Products/IoT/ESP32/BOX-ESP32-POE-ISO/" target="_blank" rel="noopener noreferrer" class="rp-link">Olimex BOX-ESP32-POE-ISO-EA-F</a>。这些设备与 <a href="https://esphome.io/projects/" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome 现成项目</a>兼容。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><ul>
+<li>与标准的非 <code>EA</code> 型号相比，<code>-EA</code> 版本具有明显更好的射频性能。</li>
+<li>如果 <code>ESP32-POE-ISO-EA</code> 缺货，<code>ESP32-POE-ISO-EA-IND</code> 是一个不错的替代品。</li>
+<li><strong>不推荐</strong>使用 <code>ESP32-POE-ISO-WROVER-EA</code> 型号，因为它使用不同的引脚配置，与 ESPHome 现成项目不兼容。
+:::</li>
+</ul><p>支持以下远程适配器：</p><ul>
+<li><a href="https://esphome.io/projects/?type=bluetooth" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome</a>
+<ul>
+<li>蓝牙广播监听：固件为 2022.8.2 或更高版本的 ESPHome ESP32 设备</li>
+<li>蓝牙广播打包：固件为 2023.6.0 或更高版本的 ESPHome ESP32 设备</li>
+<li>单个活动连接：固件为 2022.9.3 或更高版本的 ESPHome ESP32 设备</li>
+<li>多个活动连接：固件为 2022.11.0 或更高版本的 ESPHome ESP32 设备</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/shelly/" class="rp-link">Shelly</a>
+<ul>
+<li>蓝牙广播监听：Shelly Gen2+ 设备</li>
+<li>蓝牙广播打包：Shelly Gen2+ 设备</li>
+<li>单个活动连接：不支持</li>
+<li>多个活动连接：不支持</li>
+</ul>
+</li>
+<li><a href="/home-assistant/integrations/smlight/" class="rp-link">SMLIGHT</a>
+<ul>
+<li>蓝牙广播监听：SMLIGHT SLZB-U 设备</li>
+<li>蓝牙广播打包：SMLIGHT SLZB-U 设备</li>
+<li>单个活动连接：不支持</li>
+<li>多个活动连接：不支持</li>
+</ul>
+</li>
+</ul><p>蓝牙广播打包可减少 Home Assistant 与代理之间的流量，显著提升性能，并减少共享无线电的设备上蓝牙和 WiFi 争夺空中时间的时间。</p><p>在 ESPHome ESP32 设备上，<a href="#connection" class="rp-link">活动连接</a>默认开启。要关闭它们，请使用<a href="https://esphome.io/components/bluetooth_proxy/#configuration" target="_blank" rel="noopener noreferrer" class="rp-link">蓝牙代理组件</a>的 <code>active</code> 选项。</p><h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2><h3 class="rp-toc-include" id="广播监视器"><a href="#广播监视器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>广播监视器</h3><p>配置好 Bluetooth 后，<a href="https://my.home-assistant.io/redirect/bluetooth_advertisement_monitor/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/bluetooth_advertisement_monitor.svg" alt="Open Bluetooth advertisement monitor in your Home Assistant instance."/></a> 允许您查看范围内正在广播的设备。</p><h3 class="rp-toc-include" id="连接监视器"><a href="#连接监视器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>连接监视器</h3><p>配置好 Bluetooth 后，<a href="https://my.home-assistant.io/redirect/bluetooth_connection_monitor/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/bluetooth_connection_monitor.svg" alt="Open Bluetooth connection monitor in your Home Assistant instance."/></a> 允许您查看当前已连接的设备。</p><h3 class="rp-toc-include" id="改善连接时间"><a href="#改善连接时间" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>改善连接时间</h3><p>连接时间和性能在很大程度上取决于 Bluetooth 适配器以及干扰情况。</p><p>:::warning
+当切换到性能更好的适配器时，请禁用旧的、性能较差的适配器。建立连接时会考虑最佳信号和可用的连接槽位，性能将受限于信号最佳、能到达远程设备的性能最差的适配器。</p></div></div>
+<p>以下适配器按性能从最好到最差排列：</p>
+<ul>
+<li>运行 ESPHome 2023.6.0 或更高版本、并使用<a href="https://esphome.io/components/esp32_ble_tracker/#configuration-variables" target="_blank" rel="noopener noreferrer" class="rp-link">被动扫描</a>的<a href="#remote-adapters-bluetooth-proxies" class="rp-link">以太网连接的 Bluetooth 代理</a></li>
+<li>使用<a href="#scanning-modes" class="rp-link">被动扫描</a>的<a href="#known-working-high-performance-adapters" class="rp-link">USB 高性能适配器</a></li>
+<li>运行 ESPHome 2023.6.0 或更高版本、并使用<a href="https://esphome.io/components/esp32_ble_tracker/#configuration-variables" target="_blank" rel="noopener noreferrer" class="rp-link">被动扫描</a>的<a href="#remote-adapters-bluetooth-proxies" class="rp-link">Wi-Fi 连接的 Bluetooth 代理</a></li>
+<li>运行 ESPHome 2023.6.0 或更高版本、并使用<a href="https://esphome.io/components/esp32_ble_tracker/#configuration-variables" target="_blank" rel="noopener noreferrer" class="rp-link">主动扫描</a>的<a href="#remote-adapters-bluetooth-proxies" class="rp-link">以太网连接的 Bluetooth 代理</a></li>
+<li>使用主动扫描的<a href="#known-working-high-performance-adapters" class="rp-link">USB 高性能适配器</a></li>
+<li>运行 ESPHome 2023.6.0 或更高版本、并使用<a href="https://esphome.io/components/esp32_ble_tracker/#configuration-variables" target="_blank" rel="noopener noreferrer" class="rp-link">主动扫描</a>的<a href="#remote-adapters-bluetooth-proxies" class="rp-link">Wi-Fi 连接的 Bluetooth 代理</a></li>
+<li>使用<a href="#scanning-modes" class="rp-link">被动扫描</a>的<a href="#cypress-based-adapters" class="rp-link">板载高性能适配器</a></li>
+<li>使用主动扫描的<a href="#cypress-based-adapters" class="rp-link">板载高性能适配器</a></li>
+<li>使用<a href="#scanning-modes" class="rp-link">被动扫描</a>的<a href="#known-working-adapters" class="rp-link">已知可正常工作的适配器</a></li>
+<li>使用主动扫描的<a href="#known-working-adapters" class="rp-link">已知可正常工作的适配器</a></li>
+</ul>
+<h3 class="rp-toc-include" id="bluetooth-与其他设备的干扰"><a href="#bluetooth-与其他设备的干扰" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Bluetooth 与其他设备的干扰</h3>
+<p>无线电的干扰源可能导致传输/接收丢失或连接问题，其症状表现为发送和接收 Bluetooth 消息时出现错误/失败，从而造成性能显著下降。以下是一些基本但至关重要的技巧，可帮助您获得一个良好的设置起点，以实现更好的信号质量、覆盖范围和更远的传输距离。</p>
+<p>遵循以下所有优化技巧，应能显著改善您的 Bluetooth 无线电适配器的接收效果。以下见解描述了如何规避低功耗 2.4 GHz 数字无线电的已知局限。它可以解决或避免许多由干扰或 Bluetooth 无线电适配器/设备放置不当引起的已知问题。</p>
+<p>计算机、外围设备和设备会产生<a href="https://en.wikipedia.org/wiki/Electromagnetic_interference" target="_blank" rel="noopener noreferrer" class="rp-link">电磁干扰（也称为 EMI/EMI/RMI）</a>，这会干扰 2.4 GHz 无线电频段上的信号传输，并降低与您的 Bluetooth 适配器/设备的无线通信质量。</p>
+<p>例如，未屏蔽的 USB 3 端口及其线缆是出了名的会影响 2.4 GHz 无线电接收。请使用一根足够长的、屏蔽良好的 USB 延长线，将您的 Bluetooth 适配器尽可能远离任何潜在的 EMI/EMI/RMI 干扰源。</p>
+<h4 class="rp-toc-include" id="应能改善大多数-bluetooth-设置的简单措施以及常见的干扰根源"><a href="#应能改善大多数-bluetooth-设置的简单措施以及常见的干扰根源" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>应能改善大多数 Bluetooth 设置的简单措施以及常见的干扰根源</h4>
+<ul>
+<li>Bluetooth 适配器硬件：
+<ul>
+<li>旧款/过时的 Bluetooth 适配器硬件性能不佳，或 Bluetooth 适配器天线质量差：
+<ul>
+<li>购买并使用基于较新/现代芯片硬件的受支持 Bluetooth USB 适配器。
+<ul>
+<li>考虑使用带有外置天线的 Bluetooth 适配器。</li>
+<li>较旧的适配器虽然可能可以使用，但它们可能硬件过时或固件陈旧，从而无法可靠运行。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Bluetooth 适配器上的固件质量差或过时：
+<ul>
+<li>将 Bluetooth 适配器上的 Bluetooth 芯片固件更新到最新版本。如果制造商或芯片厂商提供了固件，更新固件通常很简单。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Bluetooth 适配器对射频干扰（RFI）敏感，非常容易受到各种类型的 EMI/EMF 干扰：
+<ul>
+<li>Bluetooth 适配器放置位置不佳，或 Bluetooth 适配器天线方向错误：
+<ul>
+<li>使用较长的 USB 延长线，将 Bluetooth 适配器放置在远离干扰和障碍物的位置。
+<ul>
+<li>确保 USB 延长线屏蔽良好（较粗的线缆通常具备此特性）。
+<ul>
+<li>USB 延长线使调整 Bluetooth 适配器/天线的方向更加容易。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>尝试不同的物理放置位置和 Bluetooth 适配器或其天线的朝向：
+<ul>
+<li>Bluetooth 适配器的最佳放置位置是尽可能靠近房屋的中央。</li>
+<li>尽量将 Bluetooth 适配器放置在距离墙壁、天花板和地板有一定距离的地方。</li>
+<li>尝试调整适配器外置天线（或整个 Bluetooth 适配器）的不同朝向。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>USB 3.0 端口/计算机/外围设备是造成 RFI/EMI/EMF 干扰的已知元凶。（参见文献 <a href="https://www.usb.org/sites/default/files/327216.pdf" target="_blank" rel="noopener noreferrer" class="rp-link">1</a> 和 <a href="https://www.unit3compliance.co.uk/2-4ghz-intra-system-or-self-platform-interference-demonstration/" target="_blank" rel="noopener noreferrer" class="rp-link">2</a>）。
+<ul>
+<li>确保只将 Bluetooth USB 适配器连接到 USB 2.0 端口（而不是 USB 3.x 端口）。
+<ul>
+<li>如果您的计算机只有 USB 3.x 端口，则请通过带供电的 USB 2.0 集线器连接适配器：
+<ul>
+<li>USB 2.0 集线器会将 USB 3.0 转换为 USB 2.0 端口，从而避免 USB 3.0 的 EMF。
+<ul>
+<li>使用外置电源的 USB 2.0 集线器可确保满足供电需求。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>通过添加全金属外壳/机箱/外罩来屏蔽任何未屏蔽的计算机/外围设备/设备。
+<ul>
+<li>单板计算机和 USB 3.x 硬盘尤其被认为是 EMF/EMI/RFI 的来源。
+<ul>
+<li>请注意，金属外壳可能会降低内置 Bluetooth 适配器的性能。</li>
+</ul>
+</li>
+<li>此外，对于此类外围设备/设备，也务必使用屏蔽良好的 USB 线缆。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>来自 Wi-Fi 路由器、Wi-Fi 接入点或其他设备的 2.4 GHz 射频干扰（RFI）：
+<ul>
+<li>虽然 Bluetooth 的设计可以与 Wi-Fi 共存，但 Wi-Fi 较强的信号可能会造成干扰。
+<ul>
+<li>为保险起见，尽量将您的 Bluetooth 适配器放置在远离 Wi-Fi 接入点的位置。</li>
+</ul>
+</li>
+<li>将 Bluetooth 适配器远离电源线/电缆、电源和家用电器。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="bluetooth-术语"><a href="#bluetooth-术语" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Bluetooth 术语</h2>
+<p>本节介绍 Home Assistant 文档中用于描述 Bluetooth 连接的关键术语。</p>
+<h3 class="rp-toc-include" id="bluetooth-适配器"><a href="#bluetooth-适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Bluetooth 适配器</h3>
+<p>直接连接到运行 Home Assistant 的系统的 Bluetooth 硬件。Home Assistant 通过操作系统与其通信。在 Linux 上，Home Assistant 通过 <a href="https://en.wikipedia.org/wiki/D-Bus" target="_blank" rel="noopener noreferrer" class="rp-link">D-Bus</a> 使用 <a href="http://www.bluez.org/" target="_blank" rel="noopener noreferrer" class="rp-link">BlueZ</a>。要选择适配器，请参阅 <a href="#bluetooth-adapters" class="rp-link">Bluetooth 适配器</a>。</p>
+<h3 class="rp-toc-include" id="bluetooth-代理远程适配器"><a href="#bluetooth-代理远程适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Bluetooth 代理（远程适配器）</h3>
+<p>一种独立的联网设备，它接收附近设备的 Bluetooth 信号并将其转发给 Home Assistant。Bluetooth 代理也称为远程适配器。要选择代理，请参阅 <a href="#bluetooth-proxies" class="rp-link">Bluetooth 代理</a>。</p>
+<h3 class="rp-toc-include" id="扫描器"><a href="#扫描器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫描器</h3>
+<p>对为 Home Assistant 接收 Bluetooth 信号的任何设备的统称。本地 Bluetooth 适配器和 Bluetooth 代理都是扫描器。在 Home Assistant 中，所有这些都会显示为扫描器。</p>
+<h3 class="rp-toc-include" id="广播"><a href="#广播" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>广播</h3>
+<p>Bluetooth 设备广播的一种小消息，用于宣告自身的存在并共享基本信息，例如传感器读数。读取广播不需要建立连接，因此范围内的任何扫描器都可以接收到它们。</p>
+<h3 class="rp-toc-include" id="连接"><a href="#连接" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>连接</h3>
+<p>Home Assistant 与 Bluetooth 设备之间的活动双向链路，也称为活动连接。有些设备只广播消息，而另一些设备则需要建立连接，Home Assistant 才能从中读取数据或发送命令。要建立连接，Home Assistant 需要一个能够连接到设备的适配器或代理。有些代理只能监听广播，无法连接到设备。</p>
+<h3 class="rp-toc-include" id="扫描模式-1"><a href="#扫描模式-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫描模式</h3>
+<p>扫描器查找 Bluetooth 设备的方式。在<strong>主动</strong>模式下，扫描器会向设备询问更多详细信息，这会消耗这些设备更多的电量。在<strong>被动</strong>模式下，扫描器只进行监听，耗电量最少，但可能会遗漏一些详细信息。<strong>自动</strong>模式在支持的情况下使用被动扫描，不支持时回退到主动扫描。详情请参阅<a href="#scanning-modes" class="rp-link">扫描模式</a>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#连接蓝牙设备的方式" class="rp-toc-item rp-link" title="连接蓝牙设备的方式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">连接蓝牙设备的方式</span></a><a href="#蓝牙代理" class="rp-toc-item rp-link" title="蓝牙代理" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">蓝牙代理</span></a><a href="#蓝牙适配器" class="rp-toc-item rp-link" title="蓝牙适配器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">蓝牙适配器</span></a><a href="#查看您的蓝牙适配器和代理" class="rp-toc-item rp-link" title="查看您的蓝牙适配器和代理" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">查看您的蓝牙适配器和代理</span></a><a href="#安装-usb-蓝牙适配器" class="rp-toc-item rp-link" title="安装 USB 蓝牙适配器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">安装 USB 蓝牙适配器</span></a><a href="#已知可用的高性能适配器" class="rp-toc-item rp-link" title="已知可用的高性能适配器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">已知可用的高性能适配器</span></a><a href="#基于-cambridge-silicon-radiocsr的适配器" class="rp-toc-item rp-link" title="基于 Cambridge Silicon Radio（CSR）的适配器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">基于 Cambridge Silicon Radio（CSR）的适配器</span></a><a href="#基于-broadcombcm的适配器" class="rp-toc-item rp-link" title="基于 Broadcom（BCM）的适配器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">基于 Broadcom（BCM）的适配器</span></a><a href="#基于-cypress-的适配器" class="rp-toc-item rp-link" title="基于 Cypress 的适配器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">基于 Cypress 的适配器</span></a><a href="#高性能的判定方法" class="rp-toc-item rp-link" title="高性能的判定方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">高性能的判定方法</span></a><a href="#已知可用的适配器" class="rp-toc-item rp-link" title="已知可用的适配器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">已知可用的适配器</span></a><a href="#realtek-rtl8761bu-适配器" class="rp-toc-item rp-link" title="Realtek RTL8761BU 适配器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Realtek RTL8761BU 适配器</span></a><a href="#其他适配器" class="rp-toc-item rp-link" title="其他适配器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">其他适配器</span></a><a href="#不受支持的适配器" class="rp-toc-item rp-link" title="不受支持的适配器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">不受支持的适配器</span></a><a href="#多个适配器" class="rp-toc-item rp-link" title="多个适配器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">多个适配器</span></a><a href="#扫描模式" class="rp-toc-item rp-link" title="扫描模式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">扫描模式</span></a><a href="#远程适配器蓝牙代理" class="rp-toc-item rp-link" title="远程适配器（蓝牙代理）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">远程适配器（蓝牙代理）</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#广播监视器" class="rp-toc-item rp-link" title="广播监视器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">广播监视器</span></a><a href="#连接监视器" class="rp-toc-item rp-link" title="连接监视器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">连接监视器</span></a><a href="#改善连接时间" class="rp-toc-item rp-link" title="改善连接时间" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">改善连接时间</span></a><a href="#bluetooth-与其他设备的干扰" class="rp-toc-item rp-link" title="Bluetooth 与其他设备的干扰" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Bluetooth 与其他设备的干扰</span></a><a href="#应能改善大多数-bluetooth-设置的简单措施以及常见的干扰根源" class="rp-toc-item rp-link" title="应能改善大多数 Bluetooth 设置的简单措施以及常见的干扰根源" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">应能改善大多数 Bluetooth 设置的简单措施以及常见的干扰根源</span></a><a href="#bluetooth-术语" class="rp-toc-item rp-link" title="Bluetooth 术语" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Bluetooth 术语</span></a><a href="#bluetooth-适配器" class="rp-toc-item rp-link" title="Bluetooth 适配器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Bluetooth 适配器</span></a><a href="#bluetooth-代理远程适配器" class="rp-toc-item rp-link" title="Bluetooth 代理（远程适配器）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Bluetooth 代理（远程适配器）</span></a><a href="#扫描器" class="rp-toc-item rp-link" title="扫描器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫描器</span></a><a href="#广播" class="rp-toc-item rp-link" title="广播" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">广播</span></a><a href="#连接" class="rp-toc-item rp-link" title="连接" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">连接</span></a><a href="#扫描模式-1" class="rp-toc-item rp-link" title="扫描模式" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫描模式</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

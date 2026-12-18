@@ -1,0 +1,246 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Mijn Farmad Apotheek
+
+**Mijn Farmad Apotheek** 集成 集成让您可以使用您的 [Mijn Farmad Apotheek](https://procura.farmad.be/) 账户，在 Home Assistant 中搜索药店的商品目录并订购药品以供自取。Mijn Farmad Apotheek 是连接到 Farmad 的药店的在线服务，Farmad 是一个被佛兰德斯地区 1000 多家药店使用的平台。
+
+该集成不添加任何实体。您通过它的两个按需运行的动作来使用它：搜索药店的商品目录，以及订购一件商品以供自取。
+
+## 使用场景
+
+- 按固定周期订购即将用完的药品，无需每次都打开应用。
+- 在订购前查看商品在您药店的价格和库存。
+- 当您在 Home Assistant 中跟踪的库存不足时，下新订单。
+
+## 前提条件
+
+- 一个 Mijn Farmad Apotheek 应用账户，注册于一家连接到 Farmad 的药店。如果您还没有账户，请在应用中或在 [Farmad 网站](https://procura.farmad.be/)上创建一个。
+- 在应用中至少有一家药店与您的账户关联。
+
+## 配置
+
+要将 Mijn Farmad Apotheek service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mijn_farmad_apotheek)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=mijn_farmad_apotheek) 按钮。
+
+- 搜索 **Mijn Farmad Apotheek** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Email`**：您的 Mijn Farmad Apotheek 账户的电子邮箱地址。
+- **`Password`**：您的 Mijn Farmad Apotheek 账户的密码。它仅用于登录，绝不会被存储。
+- **`One-time code`**：您的身份验证器应用中当前的六位验证码。仅当您的账户需要双因素认证时才会要求输入。
+
+## 支持的功能
+
+- 搜索动作通过商品名称或 CNK 代码在药店的商品目录中查找商品，并返回最多 25 条包含价格和库存的匹配结果。
+- 订购动作在一家药店为一件商品下单。订单在自取时付款。
+- 两个动作中的 **Pharmacy** 字段填写药店的 APB 号码，例如 `343602`。
+- 只有拥有管理员权限的用户才能运行订购动作。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/index.md)。
+
+## Mijn Farmad Apotheek 自动化示例
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：每月订购一件商品
+
+此自动化按月度计划订购一件已知商品，并附带给药剂师的备注。请先创建一个日历，例如使用 [Local Calendar](/home-assistant/integrations/local_calendar/index.md) 集成，然后添加一个在每月第一天 09:00 重复的事件。要查找您商品的 CNK 代码，请使用 [Search medication](/home-assistant/actions/mijn_farmad_apotheek.search_medication/index.md) 动作。
+
+- **触发器**：日历事件开始
+  - **日历**：Medication orders (`calendar.medication_orders`)
+- **动作**：Mijn Farmad Apotheek: Order medication
+  - **Product**：3093242
+  - **Quantity**：2
+  - **Pharmacy**：343602
+  - **Comment**：For monthly pickup
+
+<details>
+<summary>每月订购一件商品的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Order a product every month"
+  description: "Orders two packages of a known product every month."
+  triggers:
+    - trigger: calendar.event_started
+      target:
+        entity_id: calendar.medication_orders
+  actions:
+    - action: mijn_farmad_apotheek.order_medication
+      data:
+        product: "3093242"
+        quantity: 2
+        apb: "343602"
+        comment: "For monthly pickup"
+```
+
+</details>
+
+</details>
+
+## 数据更新
+
+该集成不会按计划获取任何数据。每个动作在您运行时都会联系 Farmad，因此搜索结果显示当前的价格和库存。
+
+如果 Farmad 拒绝已存储的会话，动作将失败，Home Assistant 会要求您重新登录。
+
+您的密码仅用于登录，绝不会被存储。该集成只保留您的电子邮箱地址以及 Farmad 返回的令牌，并在需要时刷新这些令牌。
+
+## 已知限制
+
+### 身份验证
+
+- 该集成在每个 Home Assistant 实例中仅支持一个账户。
+
+### 订购
+
+- 每个订单只包含一件商品。要订购多件商品，请为每件商品调用一次订购动作。
+- 订单在自取时付款。不支持在线支付。
+
+### 语言
+
+- 搜索结果和订单确认中的商品名称为荷兰语。
+
+## 故障排除
+
+<details>
+<summary>无法设置该集成</summary>
+
+### 症状：设置表单显示错误消息
+
+设置该集成时失败并显示错误消息。
+
+#### 描述
+
+设置表单显示以下错误之一：
+
+- **Failed to connect**：无法连接到 Farmad。
+- **Invalid authentication**：电子邮箱地址或密码错误。
+
+#### 解决方法
+
+对于连接错误，请检查 Home Assistant 是否可以访问互联网，然后重试。对于身份验证错误，请使用您的凭据登录 Mijn Farmad Apotheek 应用来检查它们是否正确。
+
+</details>
+
+<details>
+<summary>动作失败，因为药店未关联</summary>
+
+### 症状：您的账户无权访问该药店
+
+动作失败，并显示您的账户无权访问该药店的消息。
+
+#### 描述
+
+**Pharmacy** 字段中的 APB 号码不属于与您账户关联的药店，例如号码中有拼写错误。
+
+#### 解决方法
+
+1. 检查 APB 号码，如有需要请更正。
+2. 如果号码正确，请在 Mijn Farmad Apotheek 应用中关联该药店，然后再次运行动作。
+
+</details>
+
+<details>
+<summary>订购失败，因为草稿购物篮不为空</summary>
+
+### 症状：订购失败，因为草稿购物篮不为空
+
+订购动作失败，并显示该药店的草稿购物篮中仍有商品或备注的消息。
+
+#### 描述
+
+应用为每家药店保留一个草稿购物篮。订购动作拒绝向已包含商品或备注的草稿购物篮中下单，因此它不会覆盖您在应用中开始准备的购物篮。当订单在到达药店之前失败时，该集成会移除它添加到草稿购物篮中的商品。当订单无法被确认时，商品可能会留在草稿购物篮中，因为药店可能已经接受了该订单。
+
+#### 解决方法
+
+1. 打开 Mijn Farmad Apotheek 应用。
+2. 当草稿购物篮中包含无法确认的订单的商品时，请先查看订单历史，如果其状态仍不明确，请联系药店。
+3. 一旦确认订单未成功下达，请提交草稿购物篮以完成其中的订单，或者清空购物篮并再次运行动作以下达新订单。
+
+</details>
+
+<details>
+<summary>订单无法被确认</summary>
+
+### 症状：订单无法被确认
+
+订购动作失败，并显示订单无法被确认的消息。
+
+#### 描述
+
+订单已发送，但在连接断开之前药店未确认。订单可能仍然已经下达。
+
+#### 解决方法
+
+在再次运行动作之前，请先查看 Mijn Farmad Apotheek 应用中的订单历史，以免重复订购同一商品。
+
+</details>
+
+<details>
+<summary>动作失败，因为会话已过期</summary>
+
+### 症状：Farmad 会话已过期
+
+动作失败，并显示 Farmad 会话已过期的消息，或者 Home Assistant 要求您重新登录 Mijn Farmad Apotheek。
+
+#### 描述
+
+已存储的会话不再被 Farmad 接受。
+
+#### 解决方法
+
+当 Home Assistant 提示您时，请重新登录。
+
+</details>
+
+如果您的问题未在此处列出，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/index.md#debug-logs-and-diagnostics)并检查日志：
+
+1. 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+2. 选择 Mijn Farmad Apotheek。
+3. 在页面右上角，打开三个点 \[mdi:dots-vertical] 菜单，并选择 **Enable debug logging**。
+4. 运行出现错误的动作，然后打开同一菜单，选择 **Disable debug logging**，并下载日志文件。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 \[mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/index.md#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/index.md#deleting-application-credentials)。

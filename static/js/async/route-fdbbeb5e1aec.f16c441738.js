@@ -1,0 +1,9 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["dh"],{emC(e,r,s){s.N(r);var n=s.r("X1"),o=s.r("l");function i(e){let r={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...o.R(),...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(r.h1,{id:"docker-环境无法正常工作",children:[(0,n.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#docker-环境无法正常工作",children:"#"}),"Docker 环境无法正常工作"]}),`
+`,(0,n.jsx)(r.p,{children:"Docker 是 Supervisor 大部分操作的核心，因此正确配置 Docker 并使其按 Supervisor 预期的方式运行非常重要。"}),`
+`,(0,n.jsx)(r.p,{children:"如果未满足以下任何要求，Supervisor 将被标记为不健康："}),`
+`,(0,n.jsxs)(r.ul,{children:[`
+`,(0,n.jsx)(r.li,{children:(0,n.jsx)(r.a,{href:"/home-assistant/more-info/unsupported/software.html",children:"运行不受支持的软件"})}),`
+`,(0,n.jsx)(r.li,{children:(0,n.jsx)(r.a,{href:"/home-assistant/more-info/unsupported/docker_version.html",children:"运行不受支持的 Docker 版本"})}),`
+`,(0,n.jsx)(r.li,{children:(0,n.jsx)(r.a,{href:"/home-assistant/more-info/unsupported/lxc.html",children:"在 LXC 下运行 Supervisor"})}),`
+`,(0,n.jsx)(r.li,{children:(0,n.jsx)(r.a,{href:"https://www.home-assistant.io/more-info/unsupported/privileged",rel:"noopener noreferrer",target:"_blank",children:"未以特权模式运行 Supervisor"})}),`
+`]})]})}function t(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...o.R(),...e.components};return r?(0,n.jsx)(r,{...e,children:(0,n.jsx)(i,{...e})}):i(e)}t.__RSPRESS_PAGE_META={},t.__RSPRESS_PAGE_META["home-assistant%2Fmore-info%2Funhealthy%2Fdocker.md"]={toc:[],title:"Docker 环境无法正常工作",headingTitle:"Docker 环境无法正常工作",frontmatter:{title:"Docker 环境无法正常工作",description:"有关 Docker 环境配置错误导致系统被标记为不健康的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"有关 Docker 环境配置错误导致系统被标记为不健康的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},s.d(r,{},{default:t})}}]);

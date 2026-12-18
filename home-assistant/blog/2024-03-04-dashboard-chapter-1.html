@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>官方认证的仪表板第一章：拖放、Sections 视图与全新网格系统设计！ - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-4d3e73171d76.8b76c10125.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="官方认证的仪表板第一章：拖放、Sections 视图与全新网格系统设计！ - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="哇！终于等到了！！万事俱备，我们的仪表板实验性拖放功能终于与大家见面了！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/blog/2024-03-04-dashboard-chapter-1.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/blog/2024-03-04-dashboard-chapter-1.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="哇！终于等到了！！万事俱备，我们的仪表板实验性拖放功能终于与大家见面了！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/blog/2024-03-04-dashboard-chapter-1.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-types.png"/><link rel="preload" as="image" href="/home-assistant/images/dashboards/masonry.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-masonry-problem.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-case-studies.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-create-new-view.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-blank-sections-view.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-section-button.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-responsive-design.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-examples.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system.gif"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-available-cards.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-arrangement-methods-comparison.png"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif"/><link rel="preload" as="image" href="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/blog/2024-03-04-dashboard-chapter-1.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客首页</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-12-03-a-new-home-for-opendisplay" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">OpenDisplay 的新家</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-12-02-release-202612" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">2026.12：遮阳帘之下 🪟</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-12-01-companion-app-ending-support-for-android-6" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Companion app：结束对 Android 6.0 的支持</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-19-community-day-2026-you-knocked-it-out-of-the-park" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">2026 社区日：你们的表现太出色了！</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-18-aeotec-joins-works-with-home-assistant" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Aeotec 加入 Works with Home Assistant</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-11-no-device-left-behind-home-assistant-connect-aux-2" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">不让任何设备掉队：Home Assistant Connect AUX-2</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-04-release-202611" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">2026.11: A lot in store!</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-11-03-naming-things-in-home-assistant" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">由您的反馈塑造的 Home Assistant 命名方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-10-29-what-the-heck-2026-everyone-at-home-gets-a-say" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">"What the Heck?!" 2026：家中人人都有发言权</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/2026-10-27-everything-smart-home-joins-works-with-home-assistant" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">Everything Smart Home 加入 Works with Home Assistant 计划</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="官方认证的仪表板第一章拖放sections-视图与全新网格系统设计"><a href="#官方认证的仪表板第一章拖放sections-视图与全新网格系统设计" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>官方认证的仪表板第一章：拖放、Sections 视图与全新网格系统设计！</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>太棒了！终于来了！！群星汇聚，我们面向仪表盘的实验性拖拽功能终于与大家见面了！🥲</p>
+<p>Home Assistant 致力于成为最好的智能家居平台，而智能家居能让住户自动化、控制、观察并预判家中的舒适度、安全性和各种便利。除了语音助手之外，仪表盘也是帮助用户实现这一目标的绝佳方式！</p>
+<p>因此，我们一直在努力让仪表盘的自定义和组织尽可能简单直观，并打造一个开箱即用就更加实用、友好且相关的默认仪表盘。去年四月，<a href="https://github.com/matthiasdebaat" target="_blank" rel="noopener noreferrer" class="rp-link">Matthias</a> 和<a href="https://github.com/madelena" target="_blank" rel="noopener noreferrer" class="rp-link">我</a>联手共同攻克这个问题，我们将这一系列针对现有仪表盘的改进命名为&quot;Grace 计划&quot;，以已故的极具影响力且才华横溢的 <a href="https://www.nationalww2museum.org/war/articles/grace-hopper-woman-computer" target="_blank" rel="noopener noreferrer" class="rp-link">Grace Hopper 海军上将</a>命名。</p>
+<p>经过数月的用户研究和构思，以确保我们的设计能够<a href="https://building.open-home.io/open-home-approval-factor/#home-approval-factor" target="_blank" rel="noopener noreferrer" class="rp-link">&quot;获得家庭认可&quot;</a>——也就是对你、你的家人、你的客人、你的室友等人都简单直观易用——我们很高兴在 <a href="https://github.com/piitaya" target="_blank" rel="noopener noreferrer" class="rp-link">Paul</a> 以及出色的前端团队的帮助下，在即将发布的 2024.3 版本中分享我们成功的第一个成果。我们希望这些功能能帮助你更快、更轻松地把属于你和你的家的梦想仪表盘从想法变为现实。</p>
+<p>如果你对这些功能及其背后的设计思路感到好奇，请继续阅读，并观看我们上周的<a href="https://www.youtube.com/watch?v=XyBy0ckkiDU" target="_blank" rel="noopener noreferrer" class="rp-link">特别直播</a>。你也可以试用我们更新的<a href="https://demo.home-assistant.io/#/lovelace/home" target="_blank" rel="noopener noreferrer" class="rp-link">演示</a>，并<a href="http://home-assistant.io/join-research" target="_blank" rel="noopener noreferrer" class="rp-link">加入 Home Assistant 用户测试小组</a>参与其中！最后，感谢你通过<a href="https://www.nabucasa.com" target="_blank" rel="noopener noreferrer" class="rp-link">订阅 Home Assistant Link</a>（前身为 Home Assistant Cloud）来支持我们的努力！</p>
+<p class="img">
+    <lite-youtube videoid="XyBy0ckkiDU" videotitle="A Home-Approved Dashboard - Chapter 1: What about Grace?"></lite-youtube>
+</p>
+<p>祝您使用愉快！</p>
+<p>~ Madelena 🥳</p>
+<!-- -->
+<h2 class="rp-toc-include" id="什么是-grace-计划"><a href="#什么是-grace-计划" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>什么是 Grace 计划？</h2>
+<p>Grace 是我们为一系列构建在 <a href="https://www.home-assistant.io/blog/2019/01/23/lovelace-released/" target="_blank" rel="noopener noreferrer" class="rp-link">Lovelace</a>（我们仪表盘的框架）之上的改进所使用的代号。我们的目标是保留 Lovelace 的优势，例如其灵活性和可扩展性，同时缓解其不足，例如陡峭的学习曲线、缺乏可扩展性以及布局响应性差的问题。</p>
+<h2 class="rp-toc-include" id="三种布局的问题"><a href="#三种布局的问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>三种布局的问题</h2>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-types.png" alt="The three basic view layouts: Panel, Sidebar, and Masonry"/>
+    三种基本视图布局：Panel、Sidebar 和 Masonry
+</p>
+<p>我们的仪表盘默认自带 3 种<a href="https://www.home-assistant.io/dashboards/views/#type" target="_blank" rel="noopener noreferrer" class="rp-link">视图布局类型</a>：Panel，即一张卡片覆盖整个视图；Sidebar，即卡片的双栏布局；以及 <a href="https://www.home-assistant.io/dashboards/masonry/" target="_blank" rel="noopener noreferrer" class="rp-link">Masonry</a>，它是其中最强大的一种。</p>
+<p>虽然 Masonry 在创建紧凑、节省屏幕空间的仪表盘方面表现出色，但它排列卡片的逻辑对许多用户来说可能并不直观和可预测，这导致创建和自定义卡片布局时的用户体验令人沮丧。而且由于布局逻辑取决于每张卡片的高度，我们仪表盘中可用卡片的高度不一就成了双刃剑：哪怕高度只差 1 个像素，都可能让一张你以为会显示在最左列的卡片被挤到最右边。</p>
+<p class="img">
+    <img src="/home-assistant/images/dashboards/masonry.png" alt="Image showing how masonry arranges cards based on size."/>
+    Masonry 根据尺寸排列卡片。
+</p>
+<p>更重要的是，与大多数其他智能家居应用不同，Home Assistant 以提供选择而自豪。就仪表盘视图布局而言，选择意味着仪表盘应该能够在对用户最方便的任何屏幕上显示——无论是手机、平板电脑、大显示器还是其他显示设备。虽然 Masonry 布局很擅长构建整齐的卡片墙，但正如其名字所暗示的，它是一堵不关心砖块如何砌放的卡片墙，因此用户记住的卡片位置肌肉记忆在每次仪表盘显示在另一个屏幕上时都会丢失。</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-masonry-problem.png" alt="Masonry does not care about where exactly cards are placed when the screen size changes."/>
+    当屏幕尺寸变化时，Masonry 并不关心卡片的确切位置。
+</p>
+<p>在过去几年里，我们尝试创建更直观的方案来重新排列由 Masonry 布局的卡片，但最终这些方案都无法很好地适配多种屏幕尺寸。与此同时，我们的用户想出了自己的解决办法，许多人避开我们的默认视图布局，以便创建更可预测、更易记忆的仪表盘。事实证明，&quot;拖拽&quot;不仅仅是一个工程问题，它也是一个设计问题。</p>
+<p>为了解决布局的这些问题，我们意识到 Masonry 布局、对多种屏幕尺寸的兼容性以及轻松的&quot;拖拽&quot;卡片重排无法共存。在过去一年中，我们构思并确定了几种解决方案，即：</p>
+<ol>
+<li><a href="#the-new-sections-view" class="rp-link">全新的 Sections 视图布局</a></li>
+<li><a href="#the-grid-system" class="rp-link">一套设计网格系统</a>，以及</li>
+<li><a href="#drag-and-drop-rearrangement-of-cards-and-sections" class="rp-link">一种&quot;Z-Grid&quot;自动重排模式</a>。</li>
+</ol>
+<p>让我们深入了解每种解决方案，看看它们如何协同工作，让你的仪表盘更易于自定义和使用！</p>
+<h2 class="rp-toc-include" id="全新的-sections-视图"><a href="#全新的-sections-视图" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>全新的 Sections 视图</h2>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-case-studies.png" alt="Case studies of our users&#x27; dashboards"/>
+    用户仪表盘的案例研究
+</p>
+<p>在整个项目过程中，我们查看了数十个由你们创建并发布在我们讨论板上的不同仪表盘。我们注意到的一点是，我们的高级用户都会自然而然地倾向于创建&quot;分区&quot;，即由分组标题划分的不同卡片的组合，他们通常使用<a href="https://www.home-assistant.io/dashboards/grid/" target="_blank" rel="noopener noreferrer" class="rp-link">网格</a>和 <a href="https://www.home-assistant.io/dashboards/markdown/" target="_blank" rel="noopener noreferrer" class="rp-link">markdown</a> 卡片手动实现。</p>
+<p>Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十张卡片，涵盖各种按钮、开关、图表、指示器等等。通过将卡片分组为&quot;分区&quot;，用户在寻找某张卡片时可以减少需要浏览的项目数量，因为他们可以先查找相关的分组标题，然后缩小范围在该分组中扫描信息。而且通过将分区中的卡片打包进网格卡片，分区内卡片的相对位置不会受到屏幕尺寸变化的影响，因此卡片的空间记忆得以保留，带来更快、更轻松的体验。</p>
+<p class="img">
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
+    仪表盘分区示例
+</p>
+<p>对于全新的 Sections 视图，我们将这些分区作为视图的基本单元，并简化其创建和编辑流程。用户无需再摆弄网格卡片和 markdown 卡片来手动组装分区，分区现在自带所有这些功能，甚至更多。</p>
+<h3 class="rp-toc-include" id="sections-入门"><a href="#sections-入门" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sections 入门</h3>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+全新的 Sections 视图是实验性的！请暂时不要在其上构建你的日常仪表盘！</p></div></div>
+<p class="img">
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-create-new-view.png" alt="The Create New View configuration screen"/>
+    创建新视图的配置界面
+</p>
+<p>要开始使用全新的 Sections 视图，请在你的仪表盘上创建一个新视图，并选择 <strong>Sections（实验性）</strong> 作为视图类型。我们目前还没有提供迁移现有仪表盘的选项。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+如果你使用的是默认仪表盘，请阅读如何 <a href="/home-assistant/dashboards/#get-started-with-your-own-dashboard" class="rp-link">创建新仪表盘</a>。</p></div></div>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-blank-sections-view.png" alt="A new dashboard view laid out in Sections"/>
+    以 Sections 布局的新仪表盘视图
+</p>
+<p>你将看到一个干净的新仪表盘视图，其中已经为你创建了一个分区。</p>
+<ul>
+<li>
+<p>要添加新分区，请选择 <strong>创建分区</strong> 按钮。
+<img height="56px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-section-button.png" alt="Add Section button"/></p>
+</li>
+<li>
+<p>要编辑分区的名称，请选择分区右上角的 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> <strong>编辑</strong> 按钮。（提示：你可以为分区添加任何描述性文字，包括表情符号！）当分区没有名称时，分区标题将被隐藏。</p>
+</li>
+<li>
+<p>要删除分区，请选择分区右上角的 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png" alt="Delete icon"/> <strong>删除</strong> 按钮。系统会要求你确认删除。</p>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="填充内容"><a href="#填充内容" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>填充内容</h3>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
+    以 Sections 视图布局的完整仪表盘
+</p>
+<p>有多种方式可以向分区添加卡片并填充你的仪表盘：</p>
+<details>
+<summary>使用添加卡片按钮</summary>
+<ol>
+<li>
+<p>添加卡片最简单的方式是选择分区内的 <strong>添加卡片</strong> [Button icon] 按钮。</p>
+</li>
+<li>
+<p>将出现&quot;添加卡片&quot;对话框，其中有两个选项：</p>
+<ul>
+<li>
+<p><strong>按卡片类型</strong></p>
+  <p class="img">
+      <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Card type dialog"/>按卡片类型添加卡片的对话框
+  </p>
+<p>如果你很清楚想为某个实体使用什么卡片，可以在此界面浏览可用卡片列表。对于 Sections 视图，我们推荐 Tile 卡片，它现在被固定在&quot;建议卡片&quot;区域的顶部。</p>
+</li>
+<li>
+<p><strong>按实体</strong></p>
+  <p class="img">
+      <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Entity dialog"/>按实体添加卡片的对话框
+  </p>
+<p>如果你想一次性添加一批实体，请在此列表中选择一个或多个实体。</p>
+  <p class="img">
+      <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png" alt="Card suggestions"/>卡片建议
+  </p>
+  Home Assistant 将显示要添加的卡片的预览，它们将作为 Sections 视图的默认形式以 Tile 卡片显示。点击&quot;添加到仪表盘&quot;按钮即可完成操作。
+</li>
+</ul>
+</li>
+</ol>
+</details>
+<details>
+<summary>在设备页面使用添加到仪表板按钮</summary>
+<p class="img">
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg" alt="Add to Dashboard feature on the device page"/>设备页面上的&quot;添加到仪表盘&quot;功能
+</p>
+<p>另一种添加属于同一设备的一批传感器或控件的便捷方法是从设备页面添加它们。</p>
+<ol>
+<li>
+<p>通过设置导航到该设备的页面。</p>
+</li>
+<li>
+<p>点击屏幕上的 <strong>添加到仪表盘</strong> 按钮。</p>
+</li>
+<li>
+<p>系统会提示你选择要将它们添加到哪个仪表盘视图。如果你选择使用 Sections 视图布局的视图，这些传感器或控件将作为 Tile 卡片添加到新分区中。</p>
+</li>
+</ol>
+</details>
+<h3 class="rp-toc-include" id="响应式设计"><a href="#响应式设计" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>响应式设计</h3>
+<p>全新 Sections 视图的一大优势是，现在构建适配多种屏幕尺寸的仪表盘要容易得多。</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-responsive-design.png" alt="Sections view adapt nicely to different screen sizes."/>
+    Sections 视图能很好地适应不同的屏幕尺寸。
+</p>
+<p>视图将根据可用的水平空间重新排列分区，而每个分区内卡片的列数保持不变，从而保留你对卡片位置的肌肉记忆。</p>
+<h2 class="rp-toc-include" id="网格系统"><a href="#网格系统" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>网格系统</h2>
+<p>我们目前的仪表盘视图以列的方式组织，卡片高度不一，并且默认使用 Masonry 布局。由于卡片的高度会有小幅变化，因此很难预测当把一张卡片移动到另一列时，或者当屏幕尺寸变化导致所有卡片移动时（例如在平板电脑和手机上查看仪表盘时），卡片会&quot;落&quot;在哪里。这给仪表盘的自定义体验带来了阻碍。</p>
+<p>接下来介绍网格系统，它是平面设计原则的堡垒。</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-examples.png" alt="Examples of grid systems in use"/>
+    网格系统的应用示例
+</p>
+<p>排版网格系统在现代平面设计和印刷出版中有着悠久的历史，始于 20 世纪初欧洲构成主义和几何艺术运动兴起时期，它关注视觉图像背后隐藏的节奏。网格系统易于重复使用，因此非常适合生成无限多的页面，同时还能确保印刷品的审美比例和一致性。它们还为页面带来秩序，帮助用户理解页面上各元素之间的关系，以及一个元素是否从属于另一个元素。</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system.gif" alt="The Home Assistant dashboard grid system"/>
+    Home Assistant 仪表盘网格系统
+</p>
+<p>当 UI 以结构化布局设计时，那种结构和秩序感会在用户的第一印象中传递出来。</p>
+<p>通过引入一套具有规则行高和列宽倍数的卡片网格系统，我们可以帮助用户以可预测的方式更轻松地重新排列卡片，让 Home Assistant 更容易地将仪表盘适配到不同的屏幕尺寸，当然，还能让仪表盘看起来更整洁、更美观。</p>
+<p class="img">
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-available-cards.png" alt="Cards currently optimized for the grid system: Sensor card, Tile card, and Button card"/>
+    目前已针对网格系统优化的卡片：Sensor 卡片、Tile 卡片和 Button 卡片
+</p>
+<p>为了实现网格系统，我们目前正在标准化卡片的宽度和高度，首先从 Tile 卡片、Button 卡片和 Sensor 卡片开始。这些卡片将在网格中占据合适大小的空间，而其他卡片目前默认会占据分区的整个宽度。</p>
+<p>对于卡片开发者，我们很快会提供更多关于如何让你的自定义卡片适配网格系统的信息。</p>
+<h2 class="rp-toc-include" id="卡片和分区的拖拽重排"><a href="#卡片和分区的拖拽重排" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>卡片和分区的拖拽重排</h2>
+<p>有了分区和网格系统，我们终于可以实现一种直观的卡片和分区排列方式——通过拖拽操作，卡片如何重排是可预测的，同时通过可视化信息层级而不打乱卡片之间的空间关系，创建一个易于导航和记忆的仪表盘。用户再也不用祈祷并猜测卡片在改变顺序后会落在哪里了！</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-arrangement-methods-comparison.png" alt="Comparison of four card arrangement methods"/>
+    四种卡片排列方式的对比
+</p>
+<p>在整个设计过程中，我们研究了几种不同的卡片排列方式。最终，我们选择了&quot;Z-Grid&quot;作为默认方案，因为它简单、可预测且易于记忆，尽管它可能比其他方案占用更多空间。Z-Grid 的工作原理很简单：从左到右排列分区，当一行排满时开始新的一行。行高由该行中最高的分区决定，而列宽保持恒定以实现响应式设计。</p>
+<h3 class="rp-toc-include" id="如何拖拽"><a href="#如何拖拽" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如何拖拽</h3>
+<p>当你的仪表盘处于编辑模式时：</p>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
+    通过拖拽重新排列分区
+</p>
+<ul>
+<li>要重新排列分区，只需按住 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> <strong>移动</strong> 手柄，然后将光标或手指移向你想要的位置。其他分区会为所选分区的落点让出位置。</li>
+</ul>
+<p class="img">
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
+    通过拖拽重新排列分区
+</p>
+<ul>
+<li>要重新排列卡片，按住卡片上的任意位置，然后将光标或手指移向你想要的位置。</li>
+</ul>
+<p>（说明这么简短，你是不是很爱？为简洁欢呼！🦄）</p>
+<h2 class="rp-toc-include" id="接下来是什么参与进来吧"><a href="#接下来是什么参与进来吧" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>接下来是什么？参与进来吧！</h2>
+<p>带拖拽功能的全新 Sections 视图只是 Grace 计划（获得家庭认可的仪表盘）的第一步。我们很清楚在设计和开发过程中下一步要走向哪里，但在继续之前，我们想先听听你的意见，以便确定优先级并打造最能帮助你的产品。</p>
+<p>为了收集你和你的家庭成员的反馈，我们决定以不完整的形态尽早发布这个<em>实验</em>，供你试用全新的 Sections 视图。如果你感到好奇，欢迎查看<a href="https://demo.home-assistant.io/#/lovelace/home" target="_blank" rel="noopener noreferrer" class="rp-link">我们更新的演示</a>来把玩一番，享受乐趣！</p>
+<p>我们希望确保新的默认仪表盘不仅适合你，也适合住在你家中的每一个人。我们也很想听听他们的想法。请毫不犹豫地在下方留下你的评论！</p>
+<h3 class="rp-toc-include" id="加入-home-assistant-用户测试小组"><a href="#加入-home-assistant-用户测试小组" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>加入 Home Assistant 用户测试小组！</h3>
+<p>我们会不定期发布用户测试，帮助我们做出更艰难的产品和设计决策。加入我们的用户测试小组，你将帮助引导我们产品的方向，还能抢先一睹正在开发中的潜在设计。</p>
+<p>请<a href="http://home-assistant.io/join-research" target="_blank" rel="noopener noreferrer" class="rp-link">填写此表单</a>加入 Home Assistant 用户测试小组！</p>
+<p>非常感谢所有参加用户访谈的朋友们，感谢 <a href="https://www.youtube.com/c/EverythingSmartHome" target="_blank" rel="noopener noreferrer" class="rp-link">Everything Smart Home 的 Lewis</a> 为我们的案例研究分享了他的仪表盘宝库，当然，还要感谢出色的 <a href="https://nabucasa.com" target="_blank" rel="noopener noreferrer" class="rp-link">Nabu Casa</a> 团队。💖</p>
+<p>今天就到这里！感谢阅读。迫不及待想向你展示接下来的内容！</p>
+<p>~ Madelena</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/blog/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>博客首页</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#什么是-grace-计划" class="rp-toc-item rp-link" title="什么是 Grace 计划？" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">什么是 Grace 计划？</span></a><a href="#三种布局的问题" class="rp-toc-item rp-link" title="三种布局的问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">三种布局的问题</span></a><a href="#全新的-sections-视图" class="rp-toc-item rp-link" title="全新的 Sections 视图" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">全新的 Sections 视图</span></a><a href="#sections-入门" class="rp-toc-item rp-link" title="Sections 入门" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Sections 入门</span></a><a href="#填充内容" class="rp-toc-item rp-link" title="填充内容" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">填充内容</span></a><a href="#响应式设计" class="rp-toc-item rp-link" title="响应式设计" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">响应式设计</span></a><a href="#网格系统" class="rp-toc-item rp-link" title="网格系统" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">网格系统</span></a><a href="#卡片和分区的拖拽重排" class="rp-toc-item rp-link" title="卡片和分区的拖拽重排" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">卡片和分区的拖拽重排</span></a><a href="#如何拖拽" class="rp-toc-item rp-link" title="如何拖拽" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">如何拖拽</span></a><a href="#接下来是什么参与进来吧" class="rp-toc-item rp-link" title="接下来是什么？参与进来吧！" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">接下来是什么？参与进来吧！</span></a><a href="#加入-home-assistant-用户测试小组" class="rp-toc-item rp-link" title="加入 Home Assistant 用户测试小组！" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">加入 Home Assistant 用户测试小组！</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板中的触发器数据 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-65dcab860419.79ab7bb71c.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="模板中的触发器数据 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="查看每种类型的触发器传递给自动化模板的数据，以及自动化的状态和运行上下文。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/docs/automation/trigger-data.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/docs/automation/trigger-data.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="查看每种类型的触发器传递给自动化模板的数据，以及自动化的状态和运行上下文。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/docs/automation/trigger-data.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/docs/automation/trigger-data.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">自动化</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/docs/automation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">概述</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/basics" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">基础知识</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/trigger" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/condition" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/action" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/modes" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/using_blueprints" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">使用蓝图</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/editor" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">可视化编辑器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/yaml" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">YAML 配置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/troubleshooting" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">故障排除</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="模板中的触发器数据"><a href="#模板中的触发器数据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>模板中的触发器数据</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>当触发器启动自动化时，触发器会向自动化传递关于发生了什么的数据，例如哪个实体发生了变化，以及它的旧状态和新状态。你可以在条件和动作的<a href="/home-assistant/docs/templating/" class="rp-link">模板</a>中使用这些触发器数据。例如，你可以关闭触发自动化的那盏灯，或者在通知中放入触发它的传感器的名称。</p>
+<h2 class="rp-toc-include" id="模板变量"><a href="#模板变量" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>模板变量</h2>
+<p>触发器数据位于 <code>trigger</code> 变量中。要在模板中使用触发器数据的某个属性，请写 <code>trigger.</code> 后跟属性名称，例如 <code>{{ trigger.to_state.state }}</code>。每种类型的触发器传递的属性不同。完整列表请参阅<a href="#trigger-properties" class="rp-link">触发器属性</a>。</p>
+<p>自动化还有另外两个变量：</p>
+<ul>
+<li><code>this</code>：自动化<a href="#state-of-the-automation" class="rp-link">自身的状态</a>。</li>
+<li><code>context</code>：<a href="#context-of-the-run" class="rp-link">运行的上下文</a>。仅在动作中可用。</li>
+</ul>
+<p>例如：</p>
+<ul>
+<li><code>{{ trigger.platform }}</code> 是触发器的类型，例如 <code>state</code> 或 <code>calendar</code></li>
+<li><code>{{ trigger.to_state.name }}</code> 是触发状态触发器的实体的名称</li>
+<li><code>{{ this.attributes.friendly_name }}</code> 是自动化的名称</li>
+</ul>
+<h2 class="rp-toc-include" id="查看某次运行的触发器数据"><a href="#查看某次运行的触发器数据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看某次运行的触发器数据</h2>
+<p>要了解触发器传递哪些属性，可以查看一次真实运行的触发器数据：</p>
+<ul>
+<li>在自动化编辑器中，当触发器响应时，选择其所在行上的 <strong>Triggered</strong> 消息。<strong>Triggering event detail</strong> 对话框会显示触发器数据。详情请参阅<a href="/home-assistant/docs/automation/testing/#checking-what-triggered-an-automation" class="rp-link">检查是什么触发了自动化</a>。</li>
+<li>在一次运行的<a href="/home-assistant/docs/automation/testing/#traces" class="rp-link">追踪</a>中，选择该触发器。在 <strong>Step details</strong> 下的 <strong>Changed variables</strong> 中会显示触发器数据。</li>
+</ul>
+<p>当你使用 <strong>Run actions</strong> 运行自动化的动作，或使用 <strong>Trigger automation</strong> 动作启动自动化时，没有触发器数据。<code>trigger.platform</code> 为 <code>None</code>，使用其他触发器属性的模板会失败。要使用真实的触发器数据测试自动化，请<a href="/home-assistant/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation" class="rp-link">使用模拟触发器</a>。</p>
+<h2 class="rp-toc-include" id="触发器属性"><a href="#触发器属性" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>触发器属性</h2>
+<p>模板变量 <code>trigger</code> 包含启动自动化的<a href="/home-assistant/docs/automation/trigger/" class="rp-link">触发器</a>的数据。所有触发器都包含一些共享属性，每种类型的触发器还会添加自己的属性。</p>
+<h3 class="rp-toc-include" id="所有触发器的属性"><a href="#所有触发器的属性" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>所有触发器的属性</h3>
+<p>所有触发器都包含以下属性：</p>
+<ul>
+<li><code>trigger.platform</code>：触发器的类型，例如 <code>state</code> 或 <code>calendar</code>。对于键中包含点的触发器，例如<a href="#entity-triggers" class="rp-link">实体触发器</a>，它是完整的触发器键，例如 <code>light.turned_on</code>。</li>
+<li><code>trigger.alias</code>：触发器的别名，如果触发器没有别名则为 <code>None</code>。</li>
+<li><code>trigger.id</code>：触发器的 <a href="/home-assistant/docs/automation/trigger/#trigger-id" class="rp-link"><code>id</code></a>。如果你没有设置 <code>id</code>，则与 <code>trigger.idx</code> 相同。要根据哪个触发器启动了自动化而执行不同的操作，请使用 <a href="/home-assistant/conditions/trigger/" class="rp-link"><strong>Triggered by</strong></a> 条件。</li>
+<li><code>trigger.idx</code>：触发器在触发器列表中的位置，以字符串表示。第一个触发器是 <code>&quot;0&quot;</code>，因此要与字符串比较，例如 <code>trigger.idx == &quot;0&quot;</code>。</li>
+</ul>
+<p>大多数触发器还包含 <code>trigger.description</code>，这是一段描述是什么触发了自动化的简短文本，例如 <code>state of light.kitchen</code>。<a href="#sentence-triggers" class="rp-link">句子</a>触发器和<a href="#persistent-notification-triggers" class="rp-link">持久通知</a>触发器不包含 <code>trigger.description</code>。</p>
+<h3 class="rp-toc-include" id="实体触发器"><a href="#实体触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体触发器</h3>
+<p>实体触发器对一个或多个实体的变化做出响应，例如 <strong>Light turned on</strong>。在 YAML 中，实体触发器使用实体的域名和触发器的名称，例如 <code>trigger: light.turned_on</code>。</p>
+<p>以下是实体触发器可用的属性：</p>
+<ul>
+<li><code>trigger.platform</code>：完整的触发器键，例如 <code>light.turned_on</code>。</li>
+<li><code>trigger.entity_id</code>：发生变化的实体的实体 ID。</li>
+<li><code>trigger.from_state</code>：实体的上一个[状态对象]。</li>
+<li><code>trigger.to_state</code>：实体的新[状态对象]。</li>
+<li><code>trigger.for</code>：实体必须在新状态下保持多长时间的 Timedelta 对象，如果触发器没有持续时间则为 <code>None</code>。</li>
+<li><code>trigger.description</code>：<code>state of</code> 后跟实体 ID，例如 <code>state of light.kitchen</code>。</li>
+</ul>
+<p>其他一些具有完整触发器键的触发器包含不同的属性：</p>
+<ul>
+<li>本页描述的<a href="#calendar-triggers" class="rp-link">日历</a>、<a href="#moon-triggers" class="rp-link">月亮</a>和<a href="#sun-triggers" class="rp-link">太阳</a>触发器</li>
+<li><a href="/home-assistant/triggers/timer.remaining_time_reached/#trigger-variables" class="rp-link"><strong>Timer remaining time reached</strong></a>，在其自己的页面上描述</li>
+<li>待办事项触发器，例如 <a href="/home-assistant/triggers/todo.item_added/#trigger-variables" class="rp-link"><strong>To-do item added</strong></a>，在其自己的页面上描述</li>
+</ul>
+<h3 class="rp-toc-include" id="日历触发器"><a href="#日历触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>日历触发器</h3>
+<p>以下是<a href="/home-assistant/integrations/calendar/#automation" class="rp-link"><strong>Calendar</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>calendar</code>。对于 <strong>Calendar event started</strong> 和 <strong>Calendar event ended</strong> 触发器，它是完整的触发器键：<code>calendar.event_started</code> 或 <code>calendar.event_ended</code>。</li>
+<li><code>trigger.event</code>：触发器事件类型，为 <code>start</code> 或 <code>end</code>。</li>
+<li><code>trigger.entity_id</code>：日历的实体 ID。</li>
+<li><code>trigger.offset</code>：包含事件偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。</li>
+<li><code>trigger.calendar_event</code>：匹配到的日历事件对象。</li>
+<li><code>trigger.calendar_event.summary</code>：日历事件的标题或摘要。</li>
+<li><code>trigger.calendar_event.start</code>：日历事件的开始日期或日期和时间，为 ISO 8601 字符串，例如 <code>2026-10-17</code> 或 <code>2026-10-17T11:30:00-07:00</code>。</li>
+<li><code>trigger.calendar_event.end</code>：日历事件的结束日期或日期和时间，为 ISO 8601 字符串，例如 <code>2026-10-18</code> 或 <code>2026-10-17T11:45:00-07:00</code>。对于全天事件，结束日期是事件最后一天的次日。</li>
+<li><code>trigger.calendar_event.all_day</code>：如果事件跨越整天则为 <code>true</code>，否则为 <code>false</code>。</li>
+<li><code>trigger.calendar_event.description</code>：日历事件的详细描述（如果有）。</li>
+<li><code>trigger.calendar_event.location</code>：日历事件的位置信息（如果有）。</li>
+<li><code>trigger.calendar_event.status</code>：日历事件的状态，为 <code>confirmed</code> 或 <code>tentative</code>（如果有）。这是事件本身的状态，而不是你对邀请的回复。</li>
+<li><code>trigger.calendar_event.uid</code>：日历事件的唯一 ID（如果有）。</li>
+<li><code>trigger.calendar_event.rrule</code>：重复日历事件的重复规则，例如 <code>FREQ=WEEKLY;BYDAY=MO</code>（如果有）。</li>
+<li><code>trigger.calendar_event.recurrence_id</code>：重复日历事件中此次发生的 ID（如果有）。</li>
+</ul>
+<p><code>start</code> 和 <code>end</code> 中的时区取决于日历集成。</p>
+<h3 class="rp-toc-include" id="设备触发器"><a href="#设备触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/device/" class="rp-link"><strong>Device</strong> 触发器</a>可用的属性。</p>
+<p>设备触发器建立在另一种类型的触发器之上，例如<a href="#state-triggers" class="rp-link">状态</a>、<a href="#numeric-state-triggers" class="rp-link">数值状态</a>、<a href="#event-triggers" class="rp-link">事件</a>或<a href="#zone-triggers" class="rp-link">地理位置区域</a>触发器。它包含该触发器的属性，但 <code>trigger.platform</code> 除外：</p>
+<ul>
+<li><code>trigger.platform</code>：对于大多数设备触发器为 <code>device</code>。一些集成使用不同的值。例如，MQTT 设备触发器使用 <code>mqtt</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="事件触发器"><a href="#事件触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件触发器</h3>
+<p>当配置的事件类型的<a href="/home-assistant/docs/configuration/events/" class="rp-link">事件</a>触发时，事件触发器会做出响应。</p>
+<p>以下是<a href="/home-assistant/triggers/event/" class="rp-link"><strong>Manual event received</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>event</code>。</li>
+<li><code>trigger.event</code>：匹配到的事件对象。</li>
+<li><code>trigger.event.event_type</code>：事件类型。</li>
+<li><code>trigger.event.data</code>：可选的事件数据。</li>
+<li><code>trigger.event.context</code>：事件的上下文。例如，<code>trigger.event.context.user_id</code> 是导致该事件的用户的 ID（如果有）。</li>
+</ul>
+<h3 class="rp-toc-include" id="地理位置触发器"><a href="#地理位置触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>地理位置触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/geo_location/" class="rp-link"><strong>Geolocation</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>geo_location</code>。</li>
+<li><code>trigger.entity_id</code>：地理位置实体的实体 ID。</li>
+<li><code>trigger.from_state</code>：实体的上一个[状态对象]。如果实体刚刚创建则为 <code>None</code>。</li>
+<li><code>trigger.to_state</code>：实体的新[状态对象]。如果实体已被移除则为 <code>None</code>。</li>
+<li><code>trigger.event</code>：触发器事件类型，为 <code>enter</code> 或 <code>leave</code>。</li>
+<li><code>trigger.source</code>：创建触发器事件的地理位置平台。</li>
+<li><code>trigger.zone</code>：地理位置区域的状态对象。</li>
+</ul>
+<h3 class="rp-toc-include" id="home-assistant-触发器"><a href="#home-assistant-触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home Assistant 触发器</h3>
+<p>对于自动化，推荐使用 Home Assistant 触发器，而不是 <a href="/home-assistant/docs/configuration/events/#homeassistant_start-homeassistant_started" class="rp-link">homeassistant_start 或 homeassistant_stop 事件</a>。</p>
+<p>具有完整触发器键的 Home Assistant 触发器包含以下属性：</p>
+<ul>
+<li><a href="/home-assistant/triggers/homeassistant.restart_required/" class="rp-link"><strong>Restart required</strong></a>（<code>homeassistant.restart_required</code>）：<code>trigger.sources</code>，按域名列出请求重启的集成。<code>trigger.description</code> 为 <code>Home Assistant restart required</code>。</li>
+<li><a href="/home-assistant/triggers/homeassistant.host_reboot_required/" class="rp-link"><strong>Host reboot required</strong></a>（<code>homeassistant.host_reboot_required</code>）：没有更多属性。<code>trigger.description</code> 为 <code>host reboot required</code>。</li>
+</ul>
+<p>以下是<a href="/home-assistant/triggers/homeassistant/" class="rp-link"><strong>Home Assistant</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>homeassistant</code>。</li>
+<li><code>trigger.event</code>：触发器事件类型，为 <code>start</code> 或 <code>shutdown</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="月亮触发器"><a href="#月亮触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>月亮触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/moon.phase_changed/" class="rp-link"><strong>Moon phase changed</strong></a> 触发器可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>moon.phase_changed</code>。</li>
+<li><code>trigger.phase</code>：新的月相，例如 <code>full_moon</code>。</li>
+<li><code>trigger.previous_phase</code>：上一个月相，例如 <code>waxing_gibbous</code>。</li>
+<li><code>trigger.description</code>：<code>moon phase changed</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="mqtt-触发器"><a href="#mqtt-触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>MQTT 触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/mqtt/" class="rp-link"><strong>MQTT message received</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>mqtt</code>。</li>
+<li><code>trigger.topic</code>：接收到载荷的主题。</li>
+<li><code>trigger.payload</code>：载荷。</li>
+<li><code>trigger.payload_json</code>：解析为 JSON 的载荷。仅在载荷是有效 JSON 时可用。它可以是字典、列表或单个值，例如数字。</li>
+<li><code>trigger.qos</code>：载荷的 QoS。</li>
+</ul>
+<h3 class="rp-toc-include" id="数值状态触发器"><a href="#数值状态触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数值状态触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/numeric_state/" class="rp-link"><strong>Numeric state crossed threshold</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>numeric_state</code>。</li>
+<li><code>trigger.entity_id</code>：触发器监视的实体 ID。</li>
+<li><code>trigger.below</code>：低于阈值（如果有）。如果阈值由实体设置，则为该实体的实体 ID。</li>
+<li><code>trigger.above</code>：高于阈值（如果有）。如果阈值由实体设置，则为该实体的实体 ID。</li>
+<li><code>trigger.from_state</code>：实体的上一个[状态对象]。如果实体刚刚创建则为 <code>None</code>。</li>
+<li><code>trigger.to_state</code>：触发触发器的新[状态对象]。</li>
+<li><code>trigger.for</code>：状态满足高于/低于条件多长时间的 Timedelta 对象，如果触发器没有持续时间则为 <code>None</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="持久通知触发器"><a href="#持久通知触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>持久通知触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/persistent_notification/" class="rp-link"><strong>Persistent notification</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>persistent_notification</code>。</li>
+<li><code>trigger.update_type</code>：持久通知更新的类型：<code>added</code>、<code>removed</code> 或 <code>updated</code>。</li>
+<li><code>trigger.notification</code>：触发持久通知触发器的通知对象。</li>
+<li><code>trigger.notification.notification_id</code>：通知 ID。</li>
+<li><code>trigger.notification.title</code>：通知的标题（如果有）。</li>
+<li><code>trigger.notification.message</code>：通知的消息。</li>
+<li><code>trigger.notification.created_at</code>：指示通知创建时间的 DateTime 对象，为 UTC 时间。</li>
+</ul>
+<h3 class="rp-toc-include" id="句子触发器"><a href="#句子触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>句子触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/conversation/" class="rp-link"><strong>Sentence</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>conversation</code>。</li>
+<li><code>trigger.sentence</code>：你所说或所输入的句子的文本。</li>
+<li><code>trigger.slots</code>：包含匹配到的槽位值的对象。</li>
+<li><code>trigger.details</code>：按名称包含匹配到的槽位详细信息的对象，例如<a href="/home-assistant/triggers/conversation/#sentence-wildcards" class="rp-link">通配符</a>。每个详细信息包含：
+<ul>
+<li><code>name</code>：槽位的名称。</li>
+<li><code>text</code>：匹配到的文本。</li>
+<li><code>value</code>：输出值。更多信息请参阅<a href="https://contributors.home-assistant.io/translate/voice/template-syntax/#lists" target="_blank" rel="noopener noreferrer" class="rp-link">列表</a>。</li>
+</ul>
+</li>
+<li><code>trigger.device_id</code>：捕获命令的设备 ID（如果有）。</li>
+<li><code>trigger.satellite_id</code>：捕获命令的卫星设备的实体 ID（如果有）。</li>
+<li><code>trigger.user_input</code>：包含命令详细信息的对象，例如 <code>text</code>、<code>language</code>、<code>conversation_id</code>、<code>agent_id</code>、<code>device_id</code> 和 <code>satellite_id</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="状态触发器"><a href="#状态触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>状态触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/state/" class="rp-link"><strong>State changed</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>state</code>。</li>
+<li><code>trigger.entity_id</code>：触发器监视的实体 ID。</li>
+<li><code>trigger.from_state</code>：实体的上一个[状态对象]。如果实体刚刚创建则为 <code>None</code>。</li>
+<li><code>trigger.to_state</code>：触发触发器的新[状态对象]。如果实体已被移除则为 <code>None</code>。</li>
+<li><code>trigger.for</code>：状态在新状态下保持多长时间的 Timedelta 对象，如果触发器没有持续时间则为 <code>None</code>。</li>
+<li><code>trigger.attribute</code>：触发器监视的属性，如果触发器监视状态则为 <code>None</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="太阳触发器"><a href="#太阳触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>太阳触发器</h3>
+<p>以下是<a href="/home-assistant/docs/automation/trigger/#sun-trigger" class="rp-link"><strong>Sun</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>sun</code>。</li>
+<li><code>trigger.event</code>：刚刚发生的事件：<code>sunset</code> 或 <code>sunrise</code>。</li>
+<li><code>trigger.offset</code>：包含事件偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。</li>
+</ul>
+<p>具有完整触发器键的太阳触发器，例如 <strong>Sunrise</strong>（<code>sun.sunrise</code>），则具有以下属性：</p>
+<ul>
+<li><code>trigger.platform</code>：完整的触发器键，例如 <code>sun.sunrise</code>。</li>
+<li><code>trigger.description</code>：<code>sun event</code> 后跟事件，例如 <code>sun event sunrise</code> 或 <code>sun event golden_hour_started</code>。</li>
+<li><code>trigger.type</code>：仅用于 <strong>Dawn</strong>（<code>sun.dawn</code>）和 <strong>Dusk</strong>（<code>sun.dusk</code>）。你设置的暮光类型：<code>civil</code>、<code>nautical</code> 或 <code>astronomical</code>。</li>
+<li><code>trigger.period</code>：仅用于黄金时刻和蓝色时刻触发器，例如 <strong>Golden hour started</strong>（<code>sun.golden_hour_started</code>）。你设置的时段：<code>any</code>、<code>morning</code> 或 <code>evening</code>。它是触发器的选项，而不是它响应时的时刻。</li>
+</ul>
+<p><strong>Sun elevation changed</strong>（<code>sun.elevation_changed</code>）和 <strong>Sun elevation crossed threshold</strong>（<code>sun.elevation_crossed_threshold</code>）具有不同的属性，因为它们是 <code>sun.sun</code> 的<a href="#entity-triggers" class="rp-link">实体触发器</a>。</p>
+<h3 class="rp-toc-include" id="标签触发器"><a href="#标签触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>标签触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/tag/" class="rp-link"><strong>Tag</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>tag</code>。</li>
+<li><code>trigger.event</code>：<code>tag_scanned</code> 事件对象。</li>
+<li><code>trigger.event.data.tag_id</code>：捕获到的标签 ID。</li>
+<li><code>trigger.event.data.name</code>：标签的名称，如果标签没有名称则为 <code>None</code>。</li>
+<li><code>trigger.event.data.device_id</code>：捕获标签的设备 ID，如果未知则为 <code>None</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="模板触发器"><a href="#模板触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>模板触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/template/" class="rp-link"><strong>Template</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>template</code>。</li>
+<li><code>trigger.entity_id</code>：导致变化的实体 ID。</li>
+<li><code>trigger.from_state</code>：导致变化的实体的上一个[状态对象]。</li>
+<li><code>trigger.to_state</code>：导致模板发生变化的实体的新[状态对象]。</li>
+<li><code>trigger.for</code>：模板为真多长时间的 Timedelta 对象，如果触发器没有持续时间则为 <code>None</code>。</li>
+</ul>
+<p>如果模板因时间而变化，例如因为它使用了 <code>now()</code>，则 <code>trigger.entity_id</code>、<code>trigger.from_state</code> 和 <code>trigger.to_state</code> 为 <code>None</code>。</p>
+<h3 class="rp-toc-include" id="时间触发器"><a href="#时间触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>时间触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/time/" class="rp-link"><strong>Time</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>time</code>。</li>
+<li><code>trigger.now</code>：触发时间触发器的 DateTime 对象，为你所在的本地时区。</li>
+<li><code>trigger.entity_id</code>：<strong>Date and/or time</strong> 辅助元素或设置时间的传感器的实体 ID，如果触发器使用固定时间则为 <code>None</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="时间模式触发器"><a href="#时间模式触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>时间模式触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/time_pattern/" class="rp-link"><strong>Time pattern</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>time_pattern</code>。</li>
+<li><code>trigger.now</code>：触发时间模式触发器的 DateTime 对象，为你所在的本地时区。如果触发器每秒响应一次，例如使用 <code>seconds: &quot;*&quot;</code>，则 <code>trigger.now</code> 为 UTC 时间。在这种情况下要获取本地时间，请使用 <a href="/home-assistant/template-functions/as_local/" class="rp-link"><code>as_local(trigger.now)</code></a>。</li>
+</ul>
+<h3 class="rp-toc-include" id="webhook-触发器"><a href="#webhook-触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Webhook 触发器</h3>
+<p>以下是<a href="/home-assistant/triggers/webhook/" class="rp-link"><strong>Webhook</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>webhook</code>。</li>
+<li><code>trigger.webhook_id</code>：被触发的 webhook ID。</li>
+<li><code>trigger.json</code>：请求的 JSON 数据（如果请求具有 JSON 内容类型）。</li>
+<li><code>trigger.data</code>：请求的表单数据（如果请求没有 JSON 内容类型）。</li>
+<li><code>trigger.query</code>：请求的 URL 查询参数。如果请求没有查询参数则为空。</li>
+</ul>
+<h3 class="rp-toc-include" id="地理位置区域触发器"><a href="#地理位置区域触发器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>地理位置区域触发器</h3>
+<p>以下是<a href="/home-assistant/docs/automation/trigger/#zone-trigger" class="rp-link"><strong>Zone</strong> 触发器</a>可用的属性。</p>
+<ul>
+<li><code>trigger.platform</code>：<code>zone</code>。</li>
+<li><code>trigger.entity_id</code>：触发器监视的实体 ID。</li>
+<li><code>trigger.from_state</code>：实体的上一个[状态对象]。如果实体刚刚创建则为 <code>None</code>。</li>
+<li><code>trigger.to_state</code>：实体的新[状态对象]。如果实体已被移除则为 <code>None</code>。</li>
+<li><code>trigger.zone</code>：地理位置区域的状态对象。</li>
+<li><code>trigger.event</code>：触发器观察到的事件：<code>enter</code> 或 <code>leave</code>。</li>
+</ul>
+<p>具有完整触发器键的地理位置区域触发器，例如 <strong>Zone entered</strong>（<code>zone.entered</code>），是<a href="#entity-triggers" class="rp-link">实体触发器</a>。</p>
+<h2 class="rp-toc-include" id="自动化的状态"><a href="#自动化的状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化的状态</h2>
+<p>模板变量 <code>this</code> 包含自动化被触发那一刻、新运行开始之前的自动化[状态对象]。你也可以在 <a href="/home-assistant/docs/automation/trigger/#trigger-variables" class="rp-link"><code>trigger_variables</code></a> 中使用 <code>this</code>。在动作运行期间，<code>this</code> 不会改变，即使自动化的状态发生了变化。要了解是谁或什么导致了这次运行，请参阅<a href="#context-of-the-run" class="rp-link">运行的上下文</a>。</p>
+<p>以下是 <code>this</code> 最有用的属性：</p>
+<ul>
+<li><code>this.attributes.last_triggered</code>：本次运行之前自动化上次运行的时间，如果自动化从未运行过则为 <code>None</code>。只有当自动化的条件满足时，运行才会被计入。可以用它来限制自动化执行操作的频率，例如，最多每小时发送一次通知。</li>
+<li><code>this.entity_id</code>：自动化的实体 ID。用它来引用自动化本身，例如在蓝图中，因为你事先不知道实体 ID。</li>
+<li><code>this.attributes.friendly_name</code>：自动化的名称。</li>
+<li><code>this.attributes.current</code>：已经存在的自动化运行的数量。在 <strong>Queued</strong> 模式下，这包括在队列中等待的运行。仅当自动化的<a href="/home-assistant/docs/automation/modes/" class="rp-link">模式</a>为 <strong>Parallel</strong> 或 <strong>Queued</strong> 时才有用。</li>
+<li><code>this.attributes.id</code>：自动化的 ID（如果有）。</li>
+</ul>
+<h2 class="rp-toc-include" id="运行的上下文"><a href="#运行的上下文" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>运行的上下文</h2>
+<p>模板变量 <code>context</code> 包含当前运行的上下文。你可以在自动化的动作和脚本中使用 <code>context</code>。<code>context</code> 在自动化或脚本的 <code>variables</code> 部分中不可用，在自动化的条件中也不可用。</p>
+<p><code>context</code> 具有以下属性：</p>
+<ul>
+<li><code>context.id</code>：运行的 ID。</li>
+<li><code>context.parent_id</code>：在自动化中，触发自动化的事件的上下文 ID。</li>
+<li><code>context.user_id</code>：启动运行的用户的 ID（如果有）。在自动化中，<code>context.user_id</code> 始终为空。</li>
+</ul>
+<p>要了解是哪个用户导致自动化运行，请改用触发器的上下文。例如，对于状态触发器使用 <code>trigger.to_state.context.user_id</code>，对于事件触发器使用 <code>trigger.event.context.user_id</code>。</p>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<h3 class="rp-toc-include" id="当一个人改变位置时通知"><a href="#当一个人改变位置时通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>当一个人改变位置时通知</h3>
+<p>该通知使用实体的旧状态和新状态，以及触发器的 ID。</p>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id: device_tracker.paulus</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      id: paulus_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: notify.notify</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        message: &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          Paulus just changed from {{ trigger.from_state.state }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          to {{ trigger.to_state.state }}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          This was triggered by {{ trigger.id }}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h3 class="rp-toc-include" id="向主题中指定的通知器发送-mqtt-消息"><a href="#向主题中指定的通知器发送-mqtt-消息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>向主题中指定的通知器发送 MQTT 消息</h3>
+<p>MQTT 主题的最后一部分选择通知器，载荷即为消息。</p>
+<!-- -->
+<!-- -->
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: mqtt</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      topic: &quot;/notify/+&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        notify.{{ trigger.topic.split(&#x27;/&#x27;)[-1] }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        message: &quot;{{ trigger.payload }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<!-- -->
+<h3 class="rp-toc-include" id="关闭忘记关掉的灯"><a href="#关闭忘记关掉的灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关闭忘记关掉的灯</h3>
+<p>一个触发器监视多盏灯。动作会关闭触发自动化的那盏灯。</p>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    # Multiple entities for which you want to perform the same action.</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: state</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      entity_id:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        - light.bedroom_closet</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        - light.kiddos_closet</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        - light.linen_closet</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      to: &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      # Trigger when someone leaves one of those lights on for 10 minutes.</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      for: &quot;00:10:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: light.turn_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        # Turn off whichever entity triggered the automation.</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: &quot;{{ trigger.entity_id }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h3 class="rp-toc-include" id="当特定的人扫描标签时关灯"><a href="#当特定的人扫描标签时关灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>当特定的人扫描标签时关灯</h3>
+<p>触发器只对特定用户的标签扫描做出响应。条件会检查事件数据中被扫描标签的 ID。</p>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    # When an NFC tag is scanned by Home Assistant...</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: event</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      event_type: tag_scanned</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      # ...By certain people</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      context:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        user_id:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - 06cbf6deafc54cf0b2ffa49552a396ba</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - 2df8a2a6e0be4d5d962aad2d39ed4c9c</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  conditions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    # Check NFC tag (ID) is the one by the front door</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - condition: template</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      value_template: &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        {{ trigger.event.data.tag_id</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">           == &#x27;8b6d6755-b4d5-4c23-818b-cf224d221ab7&#x27; }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    # Turn off various lights</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: light.turn_off</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - light.kitchen</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - light.bedroom</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - light.living_room</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/docs/automation/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>概述</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#模板变量" class="rp-toc-item rp-link" title="模板变量" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">模板变量</span></a><a href="#查看某次运行的触发器数据" class="rp-toc-item rp-link" title="查看某次运行的触发器数据" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">查看某次运行的触发器数据</span></a><a href="#触发器属性" class="rp-toc-item rp-link" title="触发器属性" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">触发器属性</span></a><a href="#所有触发器的属性" class="rp-toc-item rp-link" title="所有触发器的属性" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">所有触发器的属性</span></a><a href="#实体触发器" class="rp-toc-item rp-link" title="实体触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">实体触发器</span></a><a href="#日历触发器" class="rp-toc-item rp-link" title="日历触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">日历触发器</span></a><a href="#设备触发器" class="rp-toc-item rp-link" title="设备触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备触发器</span></a><a href="#事件触发器" class="rp-toc-item rp-link" title="事件触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">事件触发器</span></a><a href="#地理位置触发器" class="rp-toc-item rp-link" title="地理位置触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">地理位置触发器</span></a><a href="#home-assistant-触发器" class="rp-toc-item rp-link" title="Home Assistant 触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Home Assistant 触发器</span></a><a href="#月亮触发器" class="rp-toc-item rp-link" title="月亮触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">月亮触发器</span></a><a href="#mqtt-触发器" class="rp-toc-item rp-link" title="MQTT 触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">MQTT 触发器</span></a><a href="#数值状态触发器" class="rp-toc-item rp-link" title="数值状态触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数值状态触发器</span></a><a href="#持久通知触发器" class="rp-toc-item rp-link" title="持久通知触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">持久通知触发器</span></a><a href="#句子触发器" class="rp-toc-item rp-link" title="句子触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">句子触发器</span></a><a href="#状态触发器" class="rp-toc-item rp-link" title="状态触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">状态触发器</span></a><a href="#太阳触发器" class="rp-toc-item rp-link" title="太阳触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">太阳触发器</span></a><a href="#标签触发器" class="rp-toc-item rp-link" title="标签触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">标签触发器</span></a><a href="#模板触发器" class="rp-toc-item rp-link" title="模板触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">模板触发器</span></a><a href="#时间触发器" class="rp-toc-item rp-link" title="时间触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">时间触发器</span></a><a href="#时间模式触发器" class="rp-toc-item rp-link" title="时间模式触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">时间模式触发器</span></a><a href="#webhook-触发器" class="rp-toc-item rp-link" title="Webhook 触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Webhook 触发器</span></a><a href="#地理位置区域触发器" class="rp-toc-item rp-link" title="地理位置区域触发器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">地理位置区域触发器</span></a><a href="#自动化的状态" class="rp-toc-item rp-link" title="自动化的状态" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">自动化的状态</span></a><a href="#运行的上下文" class="rp-toc-item rp-link" title="运行的上下文" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">运行的上下文</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#当一个人改变位置时通知" class="rp-toc-item rp-link" title="当一个人改变位置时通知" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">当一个人改变位置时通知</span></a><a href="#向主题中指定的通知器发送-mqtt-消息" class="rp-toc-item rp-link" title="向主题中指定的通知器发送 MQTT 消息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">向主题中指定的通知器发送 MQTT 消息</span></a><a href="#关闭忘记关掉的灯" class="rp-toc-item rp-link" title="关闭忘记关掉的灯" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">关闭忘记关掉的灯</span></a><a href="#当特定的人扫描标签时关灯" class="rp-toc-item rp-link" title="当特定的人扫描标签时关灯" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">当特定的人扫描标签时关灯</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

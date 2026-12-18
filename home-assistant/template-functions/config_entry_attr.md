@@ -1,0 +1,170 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 获取配置条目属性：config_entry_attr
+
+`config_entry_attr` 模板函数根据配置条目 ID 从配置条目中返回特定属性。您可以检索 `domain`、`title`、`state`、`source`、`disabled_by` 和 `pref_disable_polling` 等属性。如果配置条目不存在，则返回 `None`。
+
+这对于检查 实体 背后的配置非常有用。例如，您可能想检查某个配置条目是否仍已加载并正常工作、查明它属于哪个 集成 域，或者在 通知 中显示配置条目的标题。结合 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/index.md)，您可以将任何实体追溯到其配置条目，并读取有关它的详细信息。
+
+## 用法
+
+以下是使用此模板函数的方法。复制任意示例并根据你的设置进行调整。
+
+**作为函数**
+
+```jinja
+{{ config_entry_attr("01234567890abcdef01234567890abcd", "title") }}
+```
+
+输出（`string`）：`Living Room Hue Bridge`
+
+**作为过滤器**
+
+```jinja
+{{ "01234567890abcdef01234567890abcd" | config_entry_attr("title") }}
+```
+
+输出（`string`）：`Living Room Hue Bridge`
+
+## 函数签名
+
+签名是该模板函数的技术摘要。它显示了函数的名称、它接受的值（称为参数），以及每个参数期望的数据类型（例如一段文本或一个数字）。
+
+带有 `=` 且其后跟有值的函数参数是可选的。如果省略这些参数，将自动使用所示的默认值。
+
+不带 `=` 的函数参数通常是必需的。少数可选参数没有默认值，因此签名中它们同样不带 `=`。要确认某个参数是否为必需参数，请查看签名下方的参数列表。每个参数都标记为 **Required**（必需）或 **Optional**（可选）。
+
+最常见的没有默认值的可选参数是 `default`。`default` 参数用于设置函数无法产生结果时返回的值，例如，当 `float` 收到的文本不是数字时。如果省略 `default`，就没有回退值，因此大多数函数会引发错误，模板也会失败。每个函数的参数列表会说明具体会发生什么。如果设置了 `default`，函数将改为返回你设置的值。
+
+<details>
+<summary>如何阅读函数签名</summary>
+
+下面以 `round` 过滤器的签名为例：
+
+```text
+round(
+    value: Any,
+    precision: int = 0,
+    method: str = "common",
+    default: Any,
+) -> float | int | Any
+```
+
+- `round` 是函数的名称。
+- 括号内是参数。每个参数都有一个名称，其后是冒号和该参数期望的值类型。类型只是告诉你应传递哪种值。对于 `default: Any`，你传递的是任意类型的值，例如 `0` 或 `"unknown"`，而不是 `Any` 这个词。
+- `= 0` 和 `= "common"` 是默认值。你可以省略 `precision` 和 `method`，`round` 会使用这些默认值。
+- `default` 没有 `=`，但参数列表将 `default` 标记为可选。如果省略 `default`，且 `round` 收到的值不是数字，`round` 会引发错误。
+- `->` 显示函数返回值的类型。
+- 在签名中，`|` 表示"或"。该函数返回一个小数、一个整数，或你作为 `default` 传递的值。
+
+`round` 是一个过滤器，因此第一个参数 `value` 就是 `|` 之前的值。例如，`{{ 3.14159 | round(2) }}` 返回 `3.14`。
+
+你会最常看到的类型：
+
+- `str`：文本，例如 `"hello"`
+- `int`：整数，例如 `5`
+- `float`：小数，例如 `3.14`
+- `bool`：`true` 或 `false`
+- `list`：值列表，例如 `[1, 2, 3]`。`list[str]` 是一个文本列表。
+- `dict`：键值对的集合，例如 `{"name": "Kitchen"}`
+- `datetime` 和 `timedelta`：日期和时间，以及持续时间。详情请参阅[日期和时间](/home-assistant/docs/templating/dates-and-times/index.md)。
+- `None`：无值
+- `Any`：任意类型的值
+
+有些签名使用特殊形式：
+
+- `*args` 表示你可以传递任意数量的值，以逗号分隔。例如，`average(1, 2, 3)`。
+- `value | name(...)` 表示该函数是一个过滤器。`|` 之前的值会作为第一个参数传递给该过滤器。有些过滤器的签名（例如 `round` 的示例）则将该值显示为括号内的第一个参数。
+
+</details>
+
+```signature
+config_entry_attr(
+    config_entry_id: str,
+    attr_name: str,
+) -> Any
+```
+
+### 函数参数
+
+可以为该函数提供以下参数。
+
+- **`config_entry_id`**（`string`，必需）：要查找的配置条目 ID。您可以从 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/index.md) 获取该 ID。
+- **`attr_name`**（`string`，必需）：要检索的属性。必须是以下之一：`domain`、`title`、`state`、`source`、`disabled_by` 或 `pref_disable_polling`。
+
+## 可用属性
+
+可以从配置条目中检索以下属性：
+
+- `domain`：集成域（例如 `hue`、`zwave_js`）。
+- `title`：配置条目的用户自定义标题。
+- `state`：配置条目的当前状态（例如 `loaded`、`setup_error`、`not_loaded`）。
+- `source`：配置条目的创建方式（例如 `user`、`discovery`）。
+- `disabled_by`：配置条目被禁用的原因，如果未禁用则为 `None`。
+- `pref_disable_polling`：是否已为此配置条目禁用轮询。
+
+## 注意事项
+
+- 当配置条目不存在时，返回 `None`。
+- 仅允许使用上面列出的固定属性名称。任何其他属性名称都会导致错误**无效的配置条目属性**，即使该配置条目不存在也是如此。
+- 配置条目 ID 必须是文本。如果它是 `None`，模板将失败并出现错误**必须提供配置条目 ID**。例如，当您为在 YAML 中设置的实体传入 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/index.md) 的结果时，就会发生这种情况，因为该实体没有配置条目。
+- 输入的是配置条目 ID，而不是实体 ID。请先使用 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/index.md) 从实体进行解析。
+
+## 自己动手试试
+
+准备好测试了吗？打开 [![Open Settings > Tools > Template in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_template.svg)](https://my.home-assistant.io/redirect/tools_template/)，将示例粘贴到**模板编辑器**中，观察右侧的结果更新。编辑这些值，看看该函数如何适应你自己的 实体。
+
+## 更多示例
+
+在自动化和模板中会用到此功能的真实场景。复制任意示例，并根据你的设置进行调整。
+
+### 从实体检查配置条目的状态
+
+查找实体背后的配置条目并检查其状态，以查看集成是否正在运行。
+
+```jinja
+{% set entry_id = config_entry_id("light.living_room") %}
+{{ config_entry_attr(entry_id, "state") }}
+```
+
+输出（`string`）：`loaded`
+
+### 获取实体的集成域
+
+查明哪个集成负责特定实体。
+
+```jinja
+{% set entry_id = config_entry_id("sensor.power_meter") %}
+{{ config_entry_attr(entry_id, "domain") }}
+```
+
+输出（`string`）：`shelly`
+
+### 检查配置条目是否为自动发现
+
+确定配置条目是手动设置的，还是自动发现的。
+
+```jinja
+{% set entry_id = config_entry_id("light.bedroom") %}
+{{ config_entry_attr(entry_id, "source") }}
+```
+
+输出（`string`）：`discovery`
+
+## 仍然遇到问题？
+
+Home Assistant 社区乐于快速提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你的模板和预期结果，或在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant) 上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也可以在你用通俗的语言描述需求时，为你解释或修复模板。
+:::
+
+## 相关模板函数
+
+这些函数与此函数搭配使用效果良好：
+
+- [获取配置条目 ID：config_entry_id](/home-assistant/template-functions/config_entry_id/index.md) - 从实体 ID 获取配置条目 ID。
+
+- [获取某个集成的实体：integration_entities](/home-assistant/template-functions/integration_entities/index.md) - 返回与某个集成或配置条目关联的实体 ID 列表。
+
+- [获取状态属性：state_attr](/home-assistant/template-functions/state_attr/index.md) - 从实体的状态中返回特定属性的值。

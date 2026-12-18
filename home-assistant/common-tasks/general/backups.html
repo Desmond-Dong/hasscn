@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>备份 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-5d87dba9f54e.126bfc3e96.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="备份 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="如何创建、存储、下载和恢复 Home Assistant 的备份，包括自动备份、备份位置、加密和故障排除。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/common-tasks/general/backups.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/common-tasks/general/backups.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="如何创建、存储、下载和恢复 Home Assistant 的备份，包括自动备份、备份位置、加密和故障排除。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/common-tasks/general/backups.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/system_health.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/supervisor_backups.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_perform_action.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/repairs.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/storage.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/system_dashboard.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/logs.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/supervisor.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/common-tasks/general/backups.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="备份"><a href="#备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>备份</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>定期备份您的 Home Assistant 设置非常重要。您可能已经花费了大量时间来配置系统和创建自动化。请妥善保管您的配置，以便能够<a href="#restoring-a-backup" class="rp-link">恢复</a>系统或将 Home Assistant 迁移到新硬件。</p>
+<h2 class="rp-toc-include" id="备份包含的内容及其存储位置"><a href="#备份包含的内容及其存储位置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>备份包含的内容及其存储位置</h2>
+<p>备份默认是加密的，并以压缩归档文件（.tar）的形式存储。默认情况下，Home Assistant 将其存储在本地以下文件夹之一：</p>
+<ul>
+<li>在 Home Assistant Operating System 上，备份位于 <code>/backup</code> 文件夹中。</li>
+<li>在 Home Assistant Container 上，例如当您在 Docker 中运行 Home Assistant 时，备份位于配置目录的 <code>backups</code> 文件夹中。</li>
+</ul>
+<p>在 Home Assistant OS 上，您可以选择备份包含的内容。创建备份时，可以选择以下部分：</p>
+<ul>
+<li><strong>Home Assistant 设置</strong>是恢复系统所需的最低要求。它包括 <code>config</code> 文件夹和 <code>ssl</code> 文件夹中的 SSL 证书。自动备份始终包含它们。</li>
+<li><strong>历史记录</strong>是传感器的历史数据，包括您的能源仪表盘。它存储在默认数据库中。如果您在其他系统上使用 MariaDB 或 PostgreSQL 数据库，则不包含该数据库。</li>
+<li><strong>媒体</strong>是 <code>media</code> 文件夹，例如包含摄像头录像。</li>
+<li><strong>共享文件夹</strong>是 <code>share</code> 文件夹。应用程序经常使用它来存放自定义或较旧的配置。</li>
+<li><strong>本地应用文件夹</strong>包含您自己创建的应用的文件。已安装的应用及其数据在<strong>应用</strong>下备份。</li>
+<li><strong>应用</strong>允许您包含所有应用、不包含任何应用，或选择您想要的应用。</li>
+</ul>
+<p>某些操作仍使用较旧的术语。完整备份包含所有这些部分，除非您排除了历史记录。部分备份仅包含您选择的部分。例如，请参阅<a href="/home-assistant/actions/hassio.backup_full/" class="rp-link">创建完整备份</a>和<a href="/home-assistant/actions/hassio.backup_partial/" class="rp-link">创建部分备份</a>。</p>
+<p>在 Home Assistant Container 上，备份包含 Home Assistant 设置，以及（如果您选择的话）历史记录。应用、媒体和共享文件夹以及网络存储仅在 Home Assistant OS 上可用。</p>
+<h2 class="rp-toc-include" id="备份中不包含的内容"><a href="#备份中不包含的内容" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>备份中不包含的内容</h2>
+<p>某些文件永远不会包含在备份中，因为 Home Assistant 会重新创建它们，或者因为它们会使备份变得非常大。备份不包含以下文件：</p>
+<ul>
+<li>日志文件，例如 <code>home-assistant.log</code>。</li>
+<li>缓存和临时文件，例如包含缓存的文本转语音音频的 <code>tts</code> 文件夹，以及 <code>.cache</code> 文件夹。</li>
+<li>配置文件夹内 <code>backups</code> 和 <code>tmp_backups</code> 文件夹中的备份文件，这样备份就不会包含较旧的备份。您复制到配置文件夹中其他位置的备份文件则会被包含。</li>
+<li>在 Home Assistant Operating System 上，被 Home Assistant 标记为损坏的文件。</li>
+</ul>
+<p>历史记录只有在您选择它时才会被包含。在 Home Assistant Operating System 上，媒体文件夹、共享文件夹和应用也是如此。要查看可以选择哪些部分，请参阅<a href="#what-a-backup-contains-and-where-its-stored" class="rp-link">备份包含的内容及其存储位置</a>。</p>
+<p>如果 Home Assistant 将其历史记录存储在另一个数据库中，例如 MariaDB 或 PostgreSQL，则该数据库不属于备份中的 Home Assistant 设置。它的备份方式取决于其运行位置：</p>
+<ul>
+<li>在 Home Assistant Operating System 上，如果您以应用的形式运行该数据库，例如 <strong>MariaDB</strong> 应用，则该数据库会随应用一起备份。请将该应用包含在备份中。</li>
+<li>如果数据库运行在另一个系统上，则它永远不会包含在备份中。请单独备份它，例如使用该数据库的备份工具。</li>
+</ul>
+<p>有关其他数据库的更多信息，请参阅<a href="/home-assistant/integrations/recorder/#custom-database-engines" class="rp-link">自定义数据库引擎</a>。</p>
+<h2 class="rp-toc-include" id="准备备份"><a href="#准备备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>准备备份</h2>
+<p>在创建备份之前，请检查是否可以减小备份的大小。如果您想使用备份将系统迁移到新硬件（例如从 Raspberry Pi Compute Module 4 迁移到 Raspberry Pi Compute Module 5），这一点尤其重要。</p>
+<ol>
+<li>检查您的配置目录中是否包含大型数据库文件：
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/system_health/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/system_health.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a>。</li>
+<li>从三个点 [mdi:dots-vertical] 菜单中选择<strong>系统信息</strong>，在<strong>Recorder</strong>部分下查找<strong>预计数据库大小（MiB）</strong>。</li>
+<li>默认情况下，数据保留 10 天。如果您已将其修改为更长的期限，请查看 <a href="/home-assistant/integrations/recorder/" class="rp-link"><code>recorder</code></a> 集成页面，了解将数据库数据保持在不会引起问题的大小的选项。</li>
+<li>记下 <code>purge_keep_days</code> 选项以及包含和排除选项。</li>
+</ul>
+</li>
+<li>在 Home Assistant OS 上，要检查您总共使用了多少空间，请前往 <a href="https://my.home-assistant.io/redirect/system_health/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/system_health.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a>。
+<ul>
+<li>从三个点 [mdi:dots-vertical] 菜单中选择<strong>系统信息</strong>，然后在 <strong>Home Assistant Supervisor</strong> &gt; <strong>磁盘使用情况</strong>下查看。</li>
+<li>如果您安装了不再使用的应用，请卸载这些应用。有些应用需要相当多的空间。有关步骤，请参阅<a href="/home-assistant/common-tasks/os/apps/#uninstalling-an-app" class="rp-link">卸载应用</a>。</li>
+</ul>
+</li>
+<li>如果您想将备份存储在网络存储上，而不仅仅是本地系统上，请按照<a href="/home-assistant/common-tasks/os/#add-a-new-network-storage" class="rp-link">添加新网络存储</a>上的步骤操作，并选择<strong>备份</strong>选项。</li>
+</ol>
+<h2 class="rp-toc-include" id="设置自动备份流程"><a href="#设置自动备份流程" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设置自动备份流程</h2>
+<p>自动备份流程会按计划创建备份，并删除旧的自动备份。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>。</li>
+<li>在<strong>设置备份</strong>卡片上，选择<strong>设置备份</strong>。
+<ul>
+<li>结果：将打开<strong>加密密钥</strong>步骤。</li>
+</ul>
+</li>
+<li>在<strong>下载应急工具包</strong>下，选择<strong>下载</strong>，并将文件存储在安全的地方。
+<ul>
+<li>您需要应急工具包中的加密密钥来恢复您的备份。</li>
+<li>要了解有关备份加密的更多信息，请参阅<a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a>的文档。</li>
+</ul>
+</li>
+<li>选择<strong>下一步</strong>。</li>
+<li>选择如何设置您的自动备份：
+<ul>
+<li>要使用推荐的设置，请选择<strong>推荐</strong>。Home Assistant 每天备份除媒体、共享文件夹和本地应用文件夹之外的所有内容，并保留最近 3 个备份。它将备份存储在此系统上，如果您已登录，还会存储在 Home Assistant Link 上。
+<ul>
+<li>结果：Home Assistant 保存设置并创建第一个备份。您已完成。</li>
+</ul>
+</li>
+<li>要选择您自己的设置，请选择<strong>自定义</strong>，然后继续下一步。</li>
+</ul>
+</li>
+<li>在<strong>自动备份</strong>步骤中，定义计划：
+<ul>
+<li>在<strong>计划</strong>下，选择<strong>每天</strong>，或选择<strong>自定义日期</strong>以在特定日期备份。</li>
+<li>在<strong>时间</strong>下，选择<strong>系统最佳</strong>让 Home Assistant 在清理其数据库后选择一个时间。要自己选择时间，请选择<strong>自定义</strong>。
+<ul>
+<li>确保选择一个所有备份位置都可用的时间。否则，不可用位置的备份将失败。</li>
+</ul>
+</li>
+<li>在<strong>保留</strong>下，定义要保留多少个备份或保留多少天。
+<ul>
+<li>较旧的自动备份会被删除。例如：如果您每天备份并保留 7 个备份，则超过 7 天的备份会被删除。</li>
+<li>这些保留设置不会删除手动备份。但是，每当上传新备份时，Home Assistant Link 都会替换其之前的备份，即使之前的备份是手动创建的。</li>
+<li>应用更新备份有自己的限制。有关详细信息，请参阅<a href="#app-update-backups" class="rp-link">应用更新备份</a>。</li>
+</ul>
+</li>
+<li>选择<strong>下一步</strong>。</li>
+</ul>
+</li>
+<li>在<strong>备份数据</strong>步骤中，定义您要备份的数据，然后选择<strong>下一步</strong>。
+<ul>
+<li>建议不包含媒体和共享文件夹，以减小备份的大小。</li>
+<li>大型备份的恢复时间也更长。</li>
+<li>有些应用可能也相当大。</li>
+</ul>
+</li>
+<li>在<strong>位置</strong>步骤中，打开您要存储备份的位置。
+<ul>
+<li>要了解有关位置的更多信息，请参阅<a href="#defining-backup-locations" class="rp-link">定义备份位置</a>部分。</li>
+</ul>
+</li>
+<li>选择<strong>保存并创建备份</strong>。
+<ul>
+<li>结果：Home Assistant 保存设置并创建第一个备份。</li>
+</ul>
+</li>
+</ol>
+<p>要稍后更改这些设置，请前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>，然后在<strong>自动备份</strong>卡片上选择<strong>配置备份设置</strong>。在 Home Assistant OS 上，此页面还有<strong>更新时的备份偏好</strong>。它定义 Home Assistant 是否在更新之前创建备份。您可以在每次更新时更改此设置。</p>
+<p>要再次下载应急工具包，或显示或更改您的加密密钥，请使用备份页面上的<strong>加密密钥</strong>卡片。</p>
+<h2 class="rp-toc-include" id="定义备份位置"><a href="#定义备份位置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>定义备份位置</h2>
+<p>在系统崩溃的情况下，您可能需要备份。如果您只将备份存储在设备本身上，您将无法轻松访问它们。建议在另一个系统上（Home Assistant 之外）保留一份副本，最好还有一份异地副本。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+您可以在<a href="/home-assistant/integrations/#backup" class="rp-link">这里</a>找到提供备份位置的集成概览。</p></div></div>
+<h3 class="rp-toc-include" id="关于-home-assistant-link-上的备份存储"><a href="#关于-home-assistant-link-上的备份存储" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于 Home Assistant Link 上的备份存储</h3>
+<p>如果您拥有 Home Assistant Link，您可以在 Home Assistant Link 上存储最大 5 GB 的备份。此云存储空间可供所有现有和新的 Home Assistant Link 订阅者使用，无需额外费用。它存储一个备份文件：最后保存到 Home Assistant Link 的备份。这些备份始终是加密的。要恢复加密的备份，您需要存储在<a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a>中的加密密钥。</p>
+<h3 class="rp-toc-include" id="定义自动备份的备份位置"><a href="#定义自动备份的备份位置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>定义自动备份的备份位置</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>，然后在<strong>自动备份</strong>卡片上选择<strong>配置备份设置</strong>。</li>
+<li>在<strong>位置</strong>下，打开您要使用的所有备份位置。
+<ul>
+<li>如果您在列表中没有看到 Home Assistant Link，说明您没有<a href="https://www.nabucasa.com/config/" target="_blank" rel="noopener noreferrer" class="rp-link">登录</a>。</li>
+<li>如果您想备份到您的 NAS（例如 <a href="/home-assistant/integrations/synology_dsm/#backup-location" class="rp-link">Synology</a>）或云服务提供商（例如 <a href="/home-assistant/integrations/google_drive/" class="rp-link">Google Drive</a> 或 <a href="/home-assistant/integrations/onedrive/" class="rp-link">Microsoft OneDrive</a>），请查看它们的集成文档，了解设置 Home Assistant 备份的具体说明。</li>
+<li>如果您没有看到您的网络存储或本地磁盘，说明您尚未以<strong>备份</strong>用途添加它。请按照<a href="/home-assistant/common-tasks/os/#add-a-new-network-storage" class="rp-link">添加新网络存储</a>或<a href="/home-assistant/common-tasks/os/#adding-a-local-disk" class="rp-link">添加本地磁盘</a>上的步骤操作，并选择<strong>备份</strong>用途。</li>
+</ul>
+</li>
+<li>要更改某个位置的加密或保留设置，请选择其旁边的齿轮图标 [mdi:cog]。
+<ul>
+<li>在<strong>加密</strong>下，选择<strong>关闭</strong>或<strong>打开</strong>。Home Assistant Link 上的备份始终是加密的。</li>
+<li>在<strong>此系统的保留设置</strong>或其他位置的保留设置下，选择<strong>使用全局设置</strong>，或仅为该位置设置保留策略。Home Assistant Link 始终只保留一个备份。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="使用备份动作创建备份自动化"><a href="#使用备份动作创建备份自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用备份动作创建备份自动化</h2>
+<p>如果 UI 中提供的备份自动化设置不符合您的使用场景，您可以使用 <a href="/home-assistant/actions/backup.create_automatic/" class="rp-link"><code>backup.create_automatic</code></a> 动作手动配置您自己的备份自动化。</p>
+<p>在您自己的自动化中使用 <a href="https://my.home-assistant.io/redirect/tools_perform_action/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_perform_action.svg" alt="Open Settings &gt; Developer tools &gt; Actions in your Home Assistant instance."/></a> 动作，可以让您按照您喜欢的任何计划创建自动备份，甚至可以在其周围添加条件和动作。例如，您可以创建一个由日历触发、打开您的 NAS、等待其上线，然后触发备份的自动化。</p>
+<p>要在自动备份失败时收到通知，请使用<a href="/home-assistant/integrations/backup/#event-entity" class="rp-link">备份集成</a>的事件实体和传感器。</p>
+<h2 class="rp-toc-include" id="创建手动备份"><a href="#创建手动备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>创建手动备份</h2>
+<p>这会立即创建一个备份。您可以随时创建手动备份，与您可能定义的任何自动备份无关。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>。</li>
+<li>在右下角，选择<strong>立即备份</strong>。
+<ul>
+<li>如果您尚未设置备份，则会打开设置页面。请按照<a href="#setting-up-an-automatic-backup-process" class="rp-link">设置自动备份流程</a>上的步骤操作。</li>
+</ul>
+</li>
+<li>选择<strong>手动备份</strong>。</li>
+<li>在<strong>备份数据</strong>步骤中，定义您要备份的数据，然后选择<strong>下一步</strong>。
+<ul>
+<li>建议不包含媒体和共享文件夹，以减小备份的大小。</li>
+<li>大型备份的恢复时间也更长。</li>
+<li>有些应用可能也相当大。</li>
+</ul>
+</li>
+<li>在<strong>同步</strong>步骤中，输入<strong>备份名称</strong>，并选择<strong>位置</strong>。
+<ul>
+<li>要了解有关位置的更多信息，请参阅<a href="#defining-backup-locations" class="rp-link">定义备份位置</a>部分。</li>
+<li>要将备份存储在 Home Assistant Link 上，请在备份数据中包含 Home Assistant 设置。</li>
+</ul>
+</li>
+<li>要开始备份过程，请选择<strong>创建备份</strong>。
+<ul>
+<li><strong>备份</strong>页面顶部的进度条会显示进度，包括向某些位置的上传进度。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="下载您的本地备份"><a href="#下载您的本地备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>下载您的本地备份</h2>
+<p>当您从 Home Assistant 备份页面下载备份时，它会被即时解密，以便您可以使用自己喜欢的归档工具查看数据。这适用于所有备份位置，包括 Home Assistant Link，前提是备份使用您当前的加密密钥。如果备份使用不同的密钥，Home Assistant 会要求输入该密钥。您也可以下载加密的备份。</p>
+<p>要将本地备份存储到另一个设备上，您可以从备份页面下载它，或从备份文件夹中复制它。</p>
+<h3 class="rp-toc-include" id="从备份页面下载备份"><a href="#从备份页面下载备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从备份页面下载备份</h3>
+<ol>
+<li>在 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a> 下，选择 <strong>显示所有备份</strong>。</li>
+<li>在列表中，在您要下载的备份所在行，选择三个点 [mdi:dots-vertical] 菜单，然后选择 <strong>下载</strong>。
+<ul>
+<li>结果：备份将存储在您计算机的 <strong>下载</strong> 文件夹中。</li>
+</ul>
+</li>
+<li>如果备份存储在多个位置，您可以选择从哪里下载：
+<ul>
+<li>选择该备份，然后在 <strong>位置</strong> 下，选择三个点 [mdi:dots-vertical]，并选择 <strong>从此位置下载</strong>。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="从备份文件夹复制备份"><a href="#从备份文件夹复制备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从备份文件夹复制备份</h3>
+<p>在 Home Assistant Operating System 上，您还可以直接从 <code>backup</code> 文件夹复制备份。</p>
+<ol>
+<li>如果尚未操作，请使用其中列出的一种方法<a href="/home-assistant/common-tasks/os/#configuring-access-to-files" class="rp-link">配置对 Home Assistant 文件的访问</a>。
+<ul>
+<li>例如，<a href="/home-assistant/common-tasks/os/#installing-and-using-the-samba-share-app" class="rp-link">使用 Samba share 应用</a>。</li>
+</ul>
+</li>
+<li>在文件资源管理器中，访问 Home Assistant，打开 <code>backup</code> 文件夹并将文件复制到您的计算机。</li>
+</ol>
+<h2 class="rp-toc-include" id="从-home-assistant-link-下载备份"><a href="#从-home-assistant-link-下载备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant Link 下载备份</h2>
+<p>如果您在创建备份时已登录 Home Assistant Link 并启用了 Link 备份，则您的最新备份会存储在 Home Assistant Link 上。</p>
+<p>您可以从 Home Assistant 的备份页面下载备份，也可以从您的 Home Assistant Link 账户下载。</p>
+<h3 class="rp-toc-include" id="从备份页面下载-home-assistant-link-备份"><a href="#从备份页面下载-home-assistant-link-备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从备份页面下载 Home Assistant Link 备份</h3>
+<ol>
+<li>在 Home Assistant 中，前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>，并选择 <strong>显示所有备份</strong>。</li>
+<li>从列表中选择该备份。</li>
+<li>在 <strong>位置</strong> 下，选择三个点 [mdi:dots-vertical]，并选择 <strong>从此位置下载</strong>。</li>
+</ol>
+<h3 class="rp-toc-include" id="从您的-home-assistant-link-账户下载备份"><a href="#从您的-home-assistant-link-账户下载备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从您的 Home Assistant Link 账户下载备份</h3>
+<ol>
+<li>登录您的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Link 账户</a>。</li>
+<li>在 <strong>Link 服务</strong> &gt; <strong>备份</strong> 下，找到最新的可用备份文件，并选择 <strong>下载</strong>。</li>
+</ol>
+<h2 class="rp-toc-include" id="应用更新备份"><a href="#应用更新备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>应用更新备份</h2>
+<p>在 Home Assistant Operating System 上，Home Assistant 可以在更新应用之前创建该应用的备份。此应用更新备份包含该应用及其数据，因此您可以在需要时回退到应用的先前版本。</p>
+<ul>
+<li>应用更新备份存储在默认的本地备份位置。默认是系统本身，除非您添加了用于备份的网络存储或本地磁盘。您添加的第一个具有 <strong>备份</strong> 用途的存储将成为默认位置。详情请参阅<a href="/home-assistant/common-tasks/os/#default-local-backup-location" class="rp-link">默认本地备份位置</a>。</li>
+<li>默认情况下，Home Assistant 为每个应用保留一个应用更新备份，并删除较旧的备份。</li>
+<li>自动备份的保留策略不会删除应用更新备份。</li>
+</ul>
+<h3 class="rp-toc-include" id="更改应用更新备份设置"><a href="#更改应用更新备份设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更改应用更新备份设置</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>，并选择 <strong>应用更新备份</strong> 卡片。
+<ul>
+<li>结果：将打开 <strong>应用更新备份</strong> 页面。</li>
+</ul>
+</li>
+<li>在 <strong>更新时的备份偏好</strong> 下，选择 <strong>更新前备份</strong> 或 <strong>跳过备份</strong>。
+<ul>
+<li>您仍然可以在每次更新应用时更改此设置。</li>
+</ul>
+</li>
+<li>在 <strong>保留</strong> 下，输入每个应用要保留的应用更新备份数量。</li>
+</ol>
+<h2 class="rp-toc-include" id="删除过时的备份"><a href="#删除过时的备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>删除过时的备份</h2>
+<p>如果您为自动备份定义了保留策略，旧的自动备份将被自动删除。保留策略不会删除手动备份，因此您可能仍有一些想要删除的旧备份。Home Assistant Link 是个例外：它只保留最后上传到它的备份，即使是手动备份也是如此。</p>
+<p>您可以在 Home Assistant 中删除备份。Home Assistant Link 上的备份也可以从您的 Home Assistant Link 账户中删除。</p>
+<h3 class="rp-toc-include" id="在-home-assistant-中删除备份"><a href="#在-home-assistant-中删除备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 Home Assistant 中删除备份</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>，并选择 <strong>显示所有备份</strong>。</li>
+<li>删除一个或多个备份：
+<ul>
+<li>要删除单个备份，请从列表中选择它。然后，选择三个点 [mdi:dots-vertical] 菜单，并选择 <strong>删除</strong>。</li>
+<li>要删除多个备份，请选择 [mdi:format-list-checks] <strong>进入选择模式</strong> 按钮。选择您要删除的备份，然后选择 <strong>删除所选</strong>。</li>
+<li>建议至少保留一个最近的备份，以便在需要时恢复您的系统。</li>
+<li>结果：备份将从其所有位置删除，包括 Home Assistant Link。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="从您的-home-assistant-link-账户删除备份"><a href="#从您的-home-assistant-link-账户删除备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从您的 Home Assistant Link 账户删除备份</h3>
+<ol>
+<li>登录您的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Link 账户</a>。</li>
+<li>在 <strong>备份</strong> 下，删除该备份。</li>
+</ol>
+<h2 class="rp-toc-include" id="恢复备份"><a href="#恢复备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>恢复备份</h2>
+<p>使用备份有两种方式：</p>
+<ul>
+<li>在您当前的系统上恢复您的设置。</li>
+<li>在引导设置（onboarding）过程中，将您的配置迁移到新设备或已恢复出厂设置的设备上。</li>
+</ul>
+<h3 class="rp-toc-include" id="预计耗时"><a href="#预计耗时" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>预计耗时</h3>
+<p>恢复备份所需的时间取决于备份的大小和您的硬件。Home Assistant 会重新安装 Home Assistant Core 和所有应用。对于较大的安装，恢复大约需要 45 分钟。</p>
+<p>Home Assistant 直接从备份进行恢复，而不会先创建临时副本。这可以节省可用空间和时间，尤其是对于网络存储上的备份。</p>
+<p>在恢复运行期间，请不要关闭或拔掉系统电源。要检查恢复是否仍在运行，请参阅<a href="#symptom-the-restore-seems-stuck-or-shows-not-found" class="rp-link">恢复似乎卡住或显示“未找到”</a>。</p>
+<h3 class="rp-toc-include" id="在引导设置过程中恢复备份"><a href="#在引导设置过程中恢复备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在引导设置过程中恢复备份</h3>
+<p>您可以在引导设置过程中使用备份来恢复您的配置。</p>
+<p><strong>迁移</strong>：如果您想从一台设备迁移到另一台设备，此步骤同样适用。在这种情况下，在新设备上使用旧设备的备份。目标设备可以是不同的设备类型。例如，您可以从 Raspberry Pi 迁移到另一台设备。</p>
+<h4 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h4>
+<ul>
+<li>此步骤假设您已经在目标设备上完成了<a href="/home-assistant/installation/" class="rp-link">安装</a>步骤，并且现在正在查看<a href="/home-assistant/getting-started/onboarding/" class="rp-link">引导设置</a>过程中的欢迎界面。</li>
+<li>您创建备份所用设备的登录凭据。</li>
+<li>包含解密备份所需密钥的<a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a>。</li>
+<li>在 Home Assistant Operating System 上，系统必须满足以下条件，否则恢复不会开始：
+<ul>
+<li>已连接到互联网。</li>
+<li>上传备份后至少有 2 GB 的可用存储空间。
+<ul>
+<li>您无法在引导设置过程中检查可用存储空间。您可以改为查看旧系统使用了多少存储空间：在旧系统上，前往 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a>。从三个点 [mdi:dots-vertical] 菜单中，选择 <strong>系统信息</strong>。在 <strong>Home Assistant Supervisor</strong> 下，查看 <strong>磁盘已用</strong>。</li>
+<li>新设备的存储空间必须大于此值，再加上至少 2 GB。</li>
+</ul>
+</li>
+<li>系统状态良好。要检查，请在浏览器中前往 <code>http://homeassistant.local:4357</code>。Observer 将打开，并在 <strong>健康状态</strong> 下显示 <strong>健康</strong>。</li>
+<li>如果由于上述条件之一导致恢复未开始，请参阅<a href="#symptom-the-restore-is-blocked-from-execution" class="rp-link">恢复被阻止执行</a>。</li>
+</ul>
+</li>
+<li><strong>所需存储容量</strong>：如果您要将安装迁移到新设备，请确保新设备的存储容量大于现有设备。
+<ul>
+<li>迁移之前，在旧系统上检查您使用了多少存储空间。</li>
+<li>前往 <strong><a href="https://my.home-assistant.io/redirect/system_health/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/system_health.svg" alt="Open Settings &gt; System &gt; Repairs &gt; ... &gt; System Information in your Home Assistant instance."/></a></strong>，在 <strong>Home Assistant Supervisor</strong> 下，查看 <strong>磁盘已用</strong> 值。
+<ul>
+<li>目标设备必须有比源设备更多的可用空间。</li>
+<li>如果您的目标设备是 Home Assistant Yellow，请注意相关的是 eMMC 的大小。</li>
+<li>恢复过程主要使用 eMMC，而不是 NVMe。</li>
+<li>备份文件的大小并不能说明您安装的大小。要了解您安装的大小，您需要检查上面提到的 <strong>磁盘已用</strong> 值。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>如果您正在迁移到新设备：
+<ul>
+<li>您无需将备份传输到 USB 或 SD 卡上以带到您的设备。</li>
+<li>您将能够从您正在访问引导设置的设备上传备份文件。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="在引导设置过程中恢复备份-1"><a href="#在引导设置过程中恢复备份-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在引导设置过程中恢复备份</h4>
+<ol>
+<li>如果您正在迁移到新设备，并且之前连接了控制器或无线电（例如 Z-Wave 棒或 Connect ZBT-2）：
+<ul>
+<li>请确保将它们插入新设备。</li>
+</ul>
+</li>
+<li>选择您要恢复的备份。它可以是您计算机上的备份文件，也可以是存储在 Home Assistant Link 上的备份。
+<ul>
+<li>要从您的计算机恢复备份文件：
+<ul>
+<li>在欢迎界面上，选择 <strong>上传备份</strong>。</li>
+<li>选择 <strong>选择备份文件</strong>。
+<ul>
+<li>文件资源管理器将在您正在查看 Home Assistant 用户界面的设备上打开。</li>
+<li>您可以从那里访问任何已连接的网络驱动器。</li>
+</ul>
+</li>
+<li>选择备份文件。</li>
+</ul>
+</li>
+<li>要从 Home Assistant Link 恢复备份：
+<ul>
+<li>在欢迎界面上，选择 <strong>Home Assistant Link</strong>。</li>
+<li>登录 Home Assistant Link。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>在对话框中，选择您要恢复的所有部分。
+<ul>
+<li>您当前的系统将被您选择恢复的部分覆盖。</li>
+<li>如果您想恢复包含所有目录和应用的完整配置，请选择所有内容。</li>
+</ul>
+</li>
+<li>输入存储在创建备份的系统的<a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a>中的加密密钥。
+<ul>
+<li>恢复后，新备份将使用保存在已恢复设置中的加密密钥。通常，这就是您输入的密钥。为确保您拥有正确的密钥，请在恢复后重新<a href="/home-assistant/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe" class="rp-link">下载应急工具包</a>。</li>
+<li>如果密钥不被接受，请参阅<a href="#symptom-the-provided-encryption-key-was-incorrect" class="rp-link">加密密钥不被接受</a>。</li>
+</ul>
+</li>
+<li>要开始该过程，请选择 <strong>恢复备份</strong>。
+<ul>
+<li>恢复可能需要一段时间，具体取决于数据量。</li>
+<li>请不要刷新页面。只需等待。
+<ul>
+<li>如果您刷新页面，您将看到“未找到”消息。这是因为系统正在关闭、擦除并从备份重新安装。在此期间，它将无法访问。</li>
+</ul>
+</li>
+<li>如果您之前的安装直接为 <a href="/home-assistant/integrations/http" class="rp-link"><code>http</code> 集成</a> 启用了证书，则恢复完成后，它将不再响应 <code>http://</code> 请求。在这种情况下，请改用 <code>https://</code>（添加了 <code>s</code>）。</li>
+</ul>
+</li>
+<li>在登录界面，输入您创建备份所用系统的凭据。
+<ul>
+<li>登录密码和用户名必须与您创建备份时使用的相同。</li>
+<li>您的仪表盘应显示与您创建备份时相同的所有元素。</li>
+<li>如果某些设备显示为不可用，您可能需要唤醒电池供电的设备。</li>
+</ul>
+</li>
+<li>如果您在之前的系统上连接了<a href="/home-assistant/common-tasks/os/#network-storage" class="rp-link">网络存储</a>，请前往 <a href="https://my.home-assistant.io/redirect/storage/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/storage.svg" alt="Open 设置 &gt; 系统 &gt; 存储 in your Home Assistant instance."/></a>，并检查每个网络存储是否已列出并已连接。
+<ul>
+<li>如果在恢复过程中无法访问某个共享，其设置仍会被恢复。请确保该共享可用。然后，在网络存储旁边，选择重新加载 [mdi:reload] 按钮。</li>
+<li>如果缺少某个网络存储，请重新添加。步骤请参阅<a href="/home-assistant/common-tasks/os/#add-a-new-network-storage" class="rp-link">添加新的网络存储</a>。</li>
+</ul>
+</li>
+<li>如果您有 Zigbee 设备，并且迁移到了内置 Zigbee 无线电的新设备：
+<ul>
+<li>由于这现在是不同的 Zigbee 无线电，您需要<a href="/home-assistant/integrations/zha/#migrating-to-a-new-zigbee-adapter-inside-zha" class="rp-link">迁移 Zigbee</a>。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="在您当前的系统上恢复备份"><a href="#在您当前的系统上恢复备份" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在您当前的系统上恢复备份</h3>
+<p>在 Home Assistant Operating System 上，只有当系统满足以下条件时，恢复才会开始：</p>
+<ul>
+<li>已连接到互联网。</li>
+<li>至少有 2 GB 的可用存储空间。要检查，请前往 <a href="https://my.home-assistant.io/redirect/system_dashboard/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/system_dashboard.svg" alt="Open 设置 &gt; 系统 in your Home Assistant instance."/></a>。在 <strong>存储</strong> 下，描述会显示有多少可用存储空间，例如 <code>35% used - 20.5 GB free</code>。</li>
+<li>系统状态良好。要检查，请前往 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a>。如果没有列出 <strong>系统不健康 - …</strong> 修复项，则系统状态良好。</li>
+</ul>
+<p>如果由于上述条件之一导致恢复未开始，请参阅<a href="#symptom-the-restore-is-blocked-from-execution" class="rp-link">恢复被阻止执行</a>。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open 设置 &gt; 系统 &gt; 备份 in your Home Assistant instance."/></a>，并选择 <strong>显示所有备份</strong>。
+<ul>
+<li>要从您的计算机恢复备份文件，请先上传它：选择三个点 [mdi:dots-vertical] 菜单，选择 <strong>上传备份</strong>，然后选择 <strong>选择备份文件</strong>。选择文件，然后选择 <strong>上传备份</strong>。</li>
+</ul>
+</li>
+<li>从备份列表中，选择您要从中恢复的备份。</li>
+<li>在 <strong>选择要恢复的内容</strong> 下，选择您要恢复的部分：
+<ul>
+<li>您当前的系统将被您选择恢复的部分覆盖。</li>
+<li>如果您想恢复包含所有目录和应用的完整配置，请选择所有内容。</li>
+<li>如果您只想恢复特定元素，请仅选择您要恢复的文件夹和应用。</li>
+<li>列表仅显示此备份中包含的部分：
+<ul>
+<li><strong>设置和历史记录</strong> 包含 Home Assistant 的设置和传感器的历史记录。如果备份不包含历史记录，则此选项称为 <strong>设置</strong>。其旁边的版本是创建该备份的 Home Assistant 版本。</li>
+<li><strong>共享文件夹</strong> 是 <code>share</code> 文件夹。应用经常将其用于自定义或较旧的配置。</li>
+<li><strong>本地应用文件夹</strong> 包含您自己创建的应用的文件。</li>
+<li>通过 <strong>SSL 证书</strong>，您可以恢复包含您的 SSL 证书的 <code>ssl</code> 文件夹。创建备份时，它们是 Home Assistant 设置的一部分。</li>
+<li><strong>媒体</strong> 是 <code>media</code> 文件夹，例如包含摄像头录像。</li>
+<li>在 <strong>应用</strong> 下，列表会显示备份中的应用。每个应用都会与其数据一起恢复。您可以单独选择每个应用。</li>
+</ul>
+</li>
+<li>更多详情，请参阅<a href="#what-a-backup-contains-and-where-its-stored" class="rp-link">备份包含的内容及其存储位置</a>。</li>
+<li>在 Home Assistant Operating System 上，备份中的网络存储也会被恢复。如果此系统已有一个同名的网络存储，备份中的那个将替换它。</li>
+</ul>
+</li>
+<li>选择 <strong>恢复</strong>。
+<ul>
+<li>结果：将打开 <strong>恢复备份</strong> 对话框。</li>
+<li>如果备份使用的加密密钥与此系统上的不同，请输入该密钥。</li>
+<li>如果您恢复 Home Assistant 设置，新备份将使用保存在这些设置中的加密密钥。为确保您拥有正确的密钥，请在恢复后重新<a href="/home-assistant/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe" class="rp-link">下载应急工具包</a>。</li>
+<li>如果密钥不被接受，请参阅<a href="#symptom-the-provided-encryption-key-was-incorrect" class="rp-link">加密密钥不被接受</a>。</li>
+<li>要开始恢复，请选择 <strong>恢复</strong>。</li>
+<li>这可能需要一段时间，具体取决于需要压缩或解压缩的数据量。</li>
+</ul>
+</li>
+<li>恢复完成后，Home Assistant 将重启以应用新设置。
+<ul>
+<li>您将失去与 UI 的连接，重启完成后它将恢复。</li>
+</ul>
+</li>
+<li>在登录界面，输入与创建备份时相同的密码和用户名。</li>
+</ol>
+<h2 class="rp-toc-include" id="备份故障排除"><a href="#备份故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>备份故障排除</h2>
+<details>
+<summary>备份失败且未显示原因</summary>
+<h3 class="rp-toc-include" id="症状上次自动备份失败或创建备份失败"><a href="#症状上次自动备份失败或创建备份失败" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“上次自动备份失败”或“创建备份失败”</h3>
+<p>自动备份或手动备份失败，且 Home Assistant 未说明原因。</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>原因在 Home Assistant 的日志中。在 Home Assistant Operating System 上，备份由 Supervisor 创建。因此 Home Assistant Core 日志中只显示错误的摘要。详细信息在 Supervisor 日志中。</p>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>。</li>
+<li>在 <strong>Search logs</strong> 中输入 <code>backup</code>。
+<ul>
+<li>结果：列表中显示备份错误。它们以 <code>Error creating backup:</code> 开头，并包含原因，例如 <code>Could not lock database within 30 seconds</code>。</li>
+</ul>
+</li>
+<li>在 Home Assistant Operating System 上，还要检查 Supervisor 日志。在右上角，选择 <strong>Home Assistant Core</strong> &gt; <strong>Supervisor</strong>。然后，在 <strong>Search logs</strong> 中再次输入 <code>backup</code>。
+<ul>
+<li>结果：Supervisor 日志显示详细信息，例如哪个应用或文件夹无法备份，以及原因。</li>
+</ul>
+</li>
+<li>在下方的问题中查找原因。如果未列出，请用它搜索<a href="https://community.home-assistant.io" target="_blank" rel="noopener noreferrer" class="rp-link">社区论坛</a>。</li>
+</ol>
+</details>
+<details>
+<summary>备份因 I/O 错误或只读文件系统而失败</summary>
+<h3 class="rp-toc-include" id="症状errno-5-io-error或errno-30-read-only-file-system"><a href="#症状errno-5-io-error或errno-30-read-only-file-system" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“[Errno 5] I/O error”或“[Errno 30] Read-only file system”</h3>
+<p>备份失败，日志中显示 <code>[Errno 5] I/O error</code> 或 <code>[Errno 30] Read-only file system</code>。</p>
+<h4 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>系统无法可靠地读取或写入备份要写入的存储。这可能是 Home Assistant 自身的存储，或者是您用作备份位置的<a href="/home-assistant/common-tasks/os/#network-storage" class="rp-link">网络存储</a>。</p>
+<p>如果是 Home Assistant 自身的存储，备份往往是最先失败的操作，因为它要读写大量文件。同样的问题也可能影响 Home Assistant 的其他部分，例如记录历史或保存设置。</p>
+<p><code>Read-only file system</code> 表示存储不接受任何更改。在 Home Assistant 自身的存储上，发生严重错误后系统会停止写入，以保护其中的数据。在系统重启之前，Home Assistant 无法保存任何更改。在网络存储上，共享可能被设置为只读。</p>
+<p>这可能由以下问题之一引起：</p>
+<ul>
+<li>存储设备（如 SD 卡或 SSD）已磨损或即将故障。</li>
+<li>与存储的连接不稳定，例如外置 SSD 的 USB 线缆或适配器。</li>
+<li>用作备份位置的网络存储出现问题。例如，共享为只读，或连接中断。</li>
+</ul>
+<h4 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>首先，确定是哪个存储出现问题。如果是 Home Assistant 自身的存储，请确保您在另一台设备上有备份及其加密密钥。然后，查找并修复原因。</p>
+<ol>
+<li>如果您使用网络存储作为备份位置，请检查错误是否与它有关。
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>，在右上角选择 <strong>Home Assistant Core</strong> &gt; <strong>Supervisor</strong>。</li>
+<li>找到该错误。其中包含无法读取或写入的文件的路径。</li>
+<li>如果路径中包含 <code>mounts/</code> 后跟您的网络存储名称，则问题出在网络存储上。请检查共享是否可用，以及您在 Home Assistant 中输入的用户是否有写入权限。其他步骤不适用。</li>
+</ol>
+</li>
+<li>检查您是否在其他位置（如 <a href="#about-the-backup-storage-on-home-assistant-link" class="rp-link">Home Assistant Link</a> 或网络存储）有最近的备份。
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open Settings &gt; System &gt; Backups in your Home Assistant instance."/></a>，选择 <strong>Show all backups</strong>。<strong>Locations</strong> 列显示每个备份的存储位置。</li>
+<li>其他位置上的备份不受该存储问题的影响。如果您有最近的备份，请继续执行第 6 步。</li>
+</ul>
+</li>
+<li>如果您完全无法访问 Home Assistant，请使用来自其他位置的备份。
+<ul>
+<li>如果您在其他位置没有备份，则无法通过 Home Assistant 获取本地备份。</li>
+<li>要将以后的备份也存储到其他位置，请参阅<a href="#defining-backup-locations" class="rp-link">定义备份位置</a>。</li>
+</ul>
+</li>
+<li>如果您的所有备份都存储在本地，请将最新的一个复制到另一台设备。可使用以下方式之一：
+<ul>
+<li>从备份页面<a href="#downloading-your-local-backups" class="rp-link">下载它</a>。即使 Home Assistant 只能在<a href="/home-assistant/integrations/recovery_mode/" class="rp-link">恢复模式</a>下启动，此方法也有效。</li>
+<li>在 Home Assistant Operating System 上，如果已安装 <a href="/home-assistant/common-tasks/os/#installing-and-using-the-samba-share-app" class="rp-link">Samba share 应用</a>，可以从 <code>backup</code> 文件夹复制它。</li>
+</ul>
+</li>
+<li>如果您无法下载或复制备份，它可能已损坏。请尝试更早的备份。</li>
+<li>确保您拥有要恢复的备份的加密密钥。密钥位于<a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a>中。
+<ul>
+<li>如果您已没有应急工具包，请立即下载：前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open Settings &gt; System &gt; Backups in your Home Assistant instance."/></a>。在 <strong>Encryption key</strong> 卡片上，在 <strong>Download emergency kit</strong> 旁边选择 <strong>Download</strong>。</li>
+<li>此应急工具包包含您当前的密钥。如果您在创建备份之后更改了密钥，则需要更改之前的应急工具包。Home Assistant 已不再保留旧密钥。</li>
+<li>当前密钥也存储在受影响的存储上。如果您在保存密钥之前更换了存储，则无法恢复使用该密钥的备份。</li>
+</ul>
+</li>
+<li>重启系统，然后创建一个新备份。某些错误（如只读文件系统）在重启后可能会消失。
+<ul>
+<li>要重启，请参阅<a href="/home-assistant/common-tasks/general/restarting/#rebooting-the-system" class="rp-link">重启系统</a>。</li>
+<li>如果存储通过 USB 连接（如外置 SSD），请改为<a href="/home-assistant/common-tasks/general/restarting/#shutting-down-the-system" class="rp-link">关闭系统</a>。重新连接线缆，然后再次启动系统。</li>
+<li>如果错误再次出现且存储通过 USB 连接，请尝试更换线缆或适配器。</li>
+</ul>
+</li>
+<li>在 Home Assistant Operating System 上，检查存储设备的磨损程度。前往 <a href="https://my.home-assistant.io/redirect/storage/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/storage.svg" alt="Open Settings &gt; System &gt; Storage in your Home Assistant instance."/></a>。
+<ul>
+<li>在 <strong>Disk metrics</strong> 卡片上，<strong>Lifetime</strong> 显示设备预期寿命已使用的比例。设备以估算值的形式报告此数据。</li>
+<li>较高的数值可以解释这些错误。较低的数值也不能排除设备故障的可能。</li>
+<li><strong>Lifetime</strong> 仅对报告其磨损程度的 NVMe SSD 和 eMMC 存储显示。</li>
+</ul>
+</li>
+<li>如果错误持续出现，请更换存储设备。然后，在新存储上<a href="/home-assistant/installation/" class="rp-link">安装 Home Assistant</a>，并在<a href="#restoring-a-backup-during-onboarding" class="rp-link">引导设置期间恢复备份</a>。
+<ul>
+<li>如果您在 Home Assistant Operating System 上更换 SD 卡，也可以将数据迁移到 SSD。具体步骤请参阅<a href="/home-assistant/common-tasks/os/#using-external-data-disk" class="rp-link">使用外部数据盘</a>。</li>
+<li>如果 Home Assistant 还显示修复项 <strong>Unhealthy system - Operating System error: Bad message</strong>，请参阅 <a href="/home-assistant/more-info/unhealthy/oserror_bad_message/" class="rp-link">Operating System error: Bad message</a>。</li>
+</ul>
+</li>
+</ol>
+</details>
+<details>
+<summary>备份因数据库无法锁定而失败</summary>
+<h3 class="rp-toc-include" id="症状could-not-lock-database-within-30-seconds"><a href="#症状could-not-lock-database-within-30-seconds" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“Could not lock database within 30 seconds”</h3>
+<p>备份失败，日志中显示 <code>Error during pre-backup: Could not lock database within 30 seconds</code>。</p>
+<h4 class="rp-toc-include" id="描述-2"><a href="#描述-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>在 Home Assistant 创建备份之前，<a href="/home-assistant/integrations/recorder/" class="rp-link">Recorder</a> 会停止向其数据库写入，以确保备份中的数据库是完整的。Recorder 会先完成它正在处理的工作。如果这花费的时间超过 30 秒，备份就会失败。</p>
+<p>例如，这可能由以下情况之一引起：</p>
+<ul>
+<li>Recorder 正在执行维护。默认情况下，它每晚 04:12 清理旧数据，并在每月的第二个星期日重新打包数据库。</li>
+<li>数据库很大，或者 Home Assistant 向其中写入大量数据。</li>
+<li>存储速度慢。例如，您使用 U 盘作为<a href="/home-assistant/common-tasks/os/#using-external-data-disk" class="rp-link">数据盘</a>。SSD 要快得多。</li>
+</ul>
+<p>这只在使用默认的 SQLite 数据库时发生。如果您使用 MariaDB 或 PostgreSQL，Home Assistant 不会锁定数据库，因此不会出现此错误。</p>
+<h4 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>等待几分钟，然后再次创建备份。</li>
+<li>如果自动备份失败，请更改其运行时间。默认的 <strong>System optimal</strong> 在 04:45 到 05:45 之间启动。这在 04:12 的 Recorder 维护之后不久，而较长的重新打包可能仍在进行中。
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open Settings &gt; System &gt; Backups in your Home Assistant instance."/></a>。在 <strong>Automatic backup</strong> 卡片上，选择 <strong>Configure backup settings</strong>。</li>
+<li>在 <strong>Backup cycle</strong> 下，将 <strong>Time</strong> 设置为 <strong>Custom</strong>，并选择一天中较晚的时间。
+<ul>
+<li>仅当 <strong>Schedule</strong> 设置为 <strong>Daily</strong> 或 <strong>Custom days</strong> 时才显示 <strong>Time</strong>。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>如果备份持续失败，请缩小数据库。例如，保留更少天数的历史记录，或排除经常变化的实体。详情请参阅<a href="#preparing-for-a-backup" class="rp-link">为备份做准备</a>。</li>
+</ol>
+</details>
+<details>
+<summary>备份位置不可用</summary>
+<h3 class="rp-toc-include" id="症状备份位置不可用"><a href="#症状备份位置不可用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“备份位置……不可用”</h3>
+<p>在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 下，Home Assistant 显示 <strong>The backup location … is unavailable</strong>。标题显示的是该位置的内部 ID，而不是其名称。</p>
+<h4 class="rp-toc-include" id="描述-3"><a href="#描述-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>该位置仍被选为自动备份的位置，但 Home Assistant 无法使用它。这发生在提供该位置的集成（integration）未加载时。例如，您移除或禁用了该集成，或者它启动失败。在该位置再次可用之前，自动备份会跳过它。</p>
+<p>当该位置再次可用，或您从自动备份设置中移除它时，该修复项就会消失。</p>
+<h4 class="rp-toc-include" id="解决方法-3"><a href="#解决方法-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>如果您仍想使用该位置，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，检查提供它的集成。
+<ul>
+<li>如果集成显示错误，请修复它。具体步骤请参阅该集成的文档。</li>
+</ul>
+</li>
+<li>如果您不再使用该位置，请从自动备份设置中移除它：
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/supervisor_backups/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor_backups.svg" alt="Open Settings &gt; System &gt; Backups in your Home Assistant instance."/></a>。在 <strong>Automatic backup</strong> 卡片上，选择 <strong>Configure backup settings</strong>。</li>
+<li>在 <strong>Locations</strong> &gt; <strong>Unavailable locations</strong> 下，在该位置旁边选择删除 [mdi:delete] 图标。</li>
+</ol>
+</li>
+</ol>
+</details>
+<details>
+<summary>自动备份未上传到所有位置</summary>
+<h3 class="rp-toc-include" id="症状自动备份无法上传到已配置的位置"><a href="#症状自动备份无法上传到已配置的位置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“自动备份无法上传到已配置的位置”</h3>
+<p>在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 下，Home Assistant 显示 <strong>Automatic backup could not be uploaded to the configured locations</strong>。该修复项列出了失败的位置。</p>
+<h4 class="rp-toc-include" id="描述-4"><a href="#描述-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 已创建备份，但无法将其存储到一个或多个所选位置。例如，该位置处于离线状态或已满。备份仍存储在其他位置上。</p>
+<p>Home Assistant 只为自动备份显示此修复项。在下一次无错误完成的自动备份之后，该修复项就会消失。</p>
+<h4 class="rp-toc-include" id="解决方法-4"><a href="#解决方法-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>在日志中查找原因。具体步骤请参阅<a href="#symptom-last-automatic-backup-failed-or-failed-to-create-backup" class="rp-link">“上次自动备份失败”或“创建备份失败”</a>。</li>
+<li>修复该位置的问题。例如，释放其上的空间。</li>
+<li>要立即验证修复效果，请在该位置上<a href="#creating-a-manual-backup" class="rp-link">创建手动备份</a>。</li>
+</ol>
+</details>
+<details>
+<summary>自动备份未包含所有应用</summary>
+<h3 class="rp-toc-include" id="症状并非所有应用都能包含在自动备份中"><a href="#症状并非所有应用都能包含在自动备份中" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“并非所有应用都能包含在自动备份中”</h3>
+<p>在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 下，Home Assistant 显示 <strong>Not all apps could be included in automatic backup</strong>。该修复项列出了失败的应用。</p>
+<h4 class="rp-toc-include" id="描述-5"><a href="#描述-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 已创建备份，但无法备份一个或多个应用。备份中不包含这些应用。备份的详情页面也会在 <strong>Failed apps</strong> 下显示它们。</p>
+<p>Home Assistant 只为自动备份显示此修复项。在下一次无错误完成的自动备份之后，该修复项就会消失。</p>
+<h4 class="rp-toc-include" id="解决方法-5"><a href="#解决方法-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>，在右上角选择 <strong>Home Assistant Core</strong> &gt; <strong>Supervisor</strong>。
+<ul>
+<li>日志中显示了该应用无法备份的原因。</li>
+</ul>
+</li>
+<li>根据日志中的错误，执行以下操作：
+<ul>
+<li><code>Failed running pre-/post backup command</code>：应用自身的备份准备工作失败。要查看原因，请前往 <a href="https://my.home-assistant.io/redirect/supervisor/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor.svg" alt="Open Settings &gt; Apps in your Home Assistant instance."/></a>，选择该应用，并打开 <strong>Log</strong> 标签页。重启该应用，然后重试。</li>
+<li><code>Can&#x27;t write backup tarfile for app</code>：Home Assistant 无法将应用的一个文件添加到备份中。错误末尾指出了文件和原因：
+<ul>
+<li><code>I/O error</code>：存储无法读取该文件。请参阅<a href="#symptom-errno-5-io-error-or-errno-30-read-only-file-system" class="rp-link">备份因 I/O 错误或只读文件系统而失败</a>。</li>
+<li><code>No such file or directory</code>：文件在备份运行期间被移除。请重新创建备份。</li>
+<li><code>Permission denied</code>：Home Assistant 无权读取该文件。这可能发生在由其他应用或工具创建的文件上。请使用创建该文件的工具更改其权限。只有在确定不再需要该文件时才删除它。</li>
+</ul>
+</li>
+<li>对于其他错误，请更新或重启该应用，然后重试。</li>
+</ul>
+</li>
+<li>要立即验证修复效果，请<a href="#creating-a-manual-backup" class="rp-link">创建手动备份</a>。</li>
+</ol>
+</details>
+<details>
+<summary>自动备份未包含所有文件夹</summary>
+<h3 class="rp-toc-include" id="症状并非所有文件夹都能包含在自动备份中"><a href="#症状并非所有文件夹都能包含在自动备份中" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“并非所有文件夹都能包含在自动备份中”</h3>
+<p>在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 下，Home Assistant 显示 <strong>Not all folders could be included in automatic backup</strong>。该修复项列出了失败的文件夹，例如 <code>media</code> 或 <code>share</code>。</p>
+<h4 class="rp-toc-include" id="描述-6"><a href="#描述-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 已创建备份，但无法备份一个或多个文件夹。备份中不包含这些文件夹。备份的详情页面也会在 <strong>Failed folders</strong> 下显示它们。</p>
+<p>Home Assistant 只为自动备份显示此修复项。在下一次无错误完成的自动备份之后，该修复项就会消失。</p>
+<h4 class="rp-toc-include" id="解决方法-6"><a href="#解决方法-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>，在右上角选择 <strong>Home Assistant Core</strong> &gt; <strong>Supervisor</strong>。
+<ul>
+<li>日志中显示了该文件夹无法备份的原因。</li>
+</ul>
+</li>
+<li>找到以 <code>Can&#x27;t backup folder</code> 开头的错误。错误末尾指出了无法添加的文件和原因：
+<ul>
+<li><code>I/O error</code>：存储无法读取该文件。请参阅<a href="#symptom-errno-5-io-error-or-errno-30-read-only-file-system" class="rp-link">备份因 I/O 错误或只读文件系统而失败</a>。</li>
+<li><code>No such file or directory</code>：文件在备份运行期间被移除。请重新创建备份。</li>
+<li><code>Permission denied</code>：Home Assistant 无权读取该文件。这可能发生在由其他应用或工具创建的文件上。请使用创建该文件的工具更改其权限。只有在确定不再需要该文件时才删除它。</li>
+</ul>
+</li>
+<li>要立即验证修复效果，请<a href="#creating-a-manual-backup" class="rp-link">创建手动备份</a>。</li>
+</ol>
+</details>
+<details>
+<summary>自动备份创建时出现错误</summary>
+<h3 class="rp-toc-include" id="症状自动备份创建时出现错误"><a href="#症状自动备份创建时出现错误" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“自动备份创建时出现错误”</h3>
+<p>在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 中，Home Assistant 显示 <strong>Automatic backup was created with errors</strong>。该修复项列出了以下内容：</p>
+<ul>
+<li>备份无法上传到的位置</li>
+<li>无法备份的应用</li>
+<li>无法备份的文件夹</li>
+</ul>
+<h4 class="rp-toc-include" id="描述-7"><a href="#描述-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 创建了备份，但发生了不止一种问题。例如，某个应用无法备份，并且上传到某个位置失败。列表中的短横线（<code>-</code>）表示没有该类问题。</p>
+<p>Home Assistant 只针对自动备份显示此修复项。在下一次没有错误的自动备份完成后，该修复项会消失。</p>
+<h4 class="rp-toc-include" id="解决方法-7"><a href="#解决方法-7" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>修复列表中的每个问题：</p>
+<ul>
+<li>对于位置，请参考 <a href="#symptom-automatic-backup-could-not-be-uploaded-to-the-configured-locations" class="rp-link">自动备份未上传到所有位置</a>。</li>
+<li>对于应用，请参考 <a href="#symptom-not-all-apps-could-be-included-in-automatic-backup" class="rp-link">自动备份未包含所有应用</a>。</li>
+<li>对于文件夹，请参考 <a href="#symptom-not-all-folders-could-be-included-in-automatic-backup" class="rp-link">自动备份未包含所有文件夹</a>。</li>
+</ul>
+</details>
+<details>
+<summary>备份提示部分数据缺失</summary>
+<h3 class="rp-toc-include" id="症状this-backup-was-not-created-successfully-some-data-is-missing"><a href="#症状this-backup-was-not-created-successfully-some-data-is-missing" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;This backup was not created successfully. Some data is missing.&quot;</h3>
+<p>当你打开一个备份时，其详情页面显示 <strong>This backup was not created successfully. Some data is missing.</strong>。在它下方，页面列出了 <strong>Failed apps</strong>、<strong>Failed folders</strong>，或两者都有。</p>
+<h4 class="rp-toc-include" id="描述-8"><a href="#描述-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>备份已创建，但某些应用或文件夹无法备份。备份中不包含它们。备份的其余部分照常存储。</p>
+<p>这适用于自动备份和手动备份。</p>
+<h4 class="rp-toc-include" id="解决方法-8"><a href="#解决方法-8" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>，在右上角选择 <strong>Home Assistant Core</strong> &gt; <strong>Supervisor</strong>。
+<ul>
+<li>日志中显示了应用或文件夹无法备份的原因。</li>
+</ul>
+</li>
+<li>要了解错误的含义以及如何修复，请参考以下条目之一：
+<ul>
+<li><a href="#symptom-not-all-apps-could-be-included-in-automatic-backup" class="rp-link">自动备份未包含所有应用</a></li>
+<li><a href="#symptom-not-all-folders-could-be-included-in-automatic-backup" class="rp-link">自动备份未包含所有文件夹</a></li>
+</ul>
+</li>
+<li><a href="#creating-a-manual-backup" class="rp-link">创建一个新备份</a>。</li>
+<li>在你拥有完整备份之前，请保留这个有缺失数据的备份。</li>
+</ol>
+</details>
+<details>
+<summary>恢复无法启动</summary>
+<h3 class="rp-toc-include" id="症状恢复被阻止执行"><a href="#症状恢复被阻止执行" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：恢复被阻止执行</h3>
+<p>你启动了一次恢复，但它没有开始。Home Assistant 显示一个包含 <code>blocked from execution</code> 的错误。该错误以以下原因之一结尾：</p>
+<ul>
+<li><code>no supervisor internet connection</code> 或 <code>no host internet connection</code></li>
+<li><code>not enough free space (…GB) left on the device</code></li>
+<li><code>system is not healthy</code>，后面跟着发现的问题</li>
+</ul>
+<h4 class="rp-toc-include" id="描述-9"><a href="#描述-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>在 Home Assistant Operating System 上，只有当系统满足以下所有条件时，恢复才会开始：</p>
+<ul>
+<li>已连接到互联网。Home Assistant 通过联系 <code>checkonline.home-assistant.io</code> 来检查这一点。</li>
+<li>至少有 2 GB 的可用存储空间。</li>
+<li>系统状态健康。</li>
+</ul>
+<p>这也适用于入门引导期间的恢复。没有互联网访问的系统（例如离线安装）无法启动恢复。</p>
+<h4 class="rp-toc-include" id="解决方法-9"><a href="#解决方法-9" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>如果错误与互联网连接有关，请将系统连接到互联网。然后，再次启动恢复。
+<ul>
+<li>如果防火墙或 DNS 过滤器阻止了 <code>checkonline.home-assistant.io</code>，请为恢复允许它。</li>
+</ul>
+</li>
+<li>如果错误与可用空间有关，请释放存储空间。然后，再次启动恢复。
+<ul>
+<li>错误会显示有多少可用存储空间，例如 <code>not enough free space (1.2GB) left on the device</code>。</li>
+<li>要查看有多少可用存储空间以及是什么占用了它，请参考 <a href="/home-assistant/more-info/free-space/#viewing-the-available-disk-space" class="rp-link">查看可用磁盘空间</a>。</li>
+<li>有关释放存储空间的方法（例如删除过时的备份），请参考 <a href="/home-assistant/more-info/free-space/" class="rp-link">清理存储空间</a>。</li>
+<li>已上传的备份也会占用存储空间。在小型存储设备上，一个大型备份可能导致剩余空间不足 2 GB。在这种情况下，请使用更大的存储设备。</li>
+</ul>
+</li>
+<li>如果错误提示系统不健康，请修复错误中列出的每个问题。然后，再次启动恢复。
+<ul>
+<li>问题列在短横线之后。例如，<code>system is not healthy - docker</code> 列出了问题 <code>docker</code>。</li>
+<li>每个问题都有自己的页面，其中包含修复步骤。要打开该页面，请在以下位置之一选择该问题：
+<ul>
+<li>如果你已登录：在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 中，它被列为 <strong>Unhealthy system - …</strong>。</li>
+<li>在入门引导期间：在 Observer 的 <strong>Health</strong> 下。要打开 Observer，请在浏览器中访问 <code>http://homeassistant.local:4357</code>。如果此地址不起作用，请使用你系统的 IP 地址，例如 <code>http://192.168.0.10:4357</code>。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</details>
+<details>
+<summary>恢复似乎卡住了</summary>
+<h3 class="rp-toc-include" id="症状恢复似乎卡住了或显示-not-found"><a href="#症状恢复似乎卡住了或显示-not-found" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：恢复似乎卡住了或显示 &quot;Not found&quot;</h3>
+<p>恢复运行的时间比你预期的长，并且页面没有变化。当你重新加载页面时，它显示 <code>Not found</code>，或者页面根本无法加载。</p>
+<h4 class="rp-toc-include" id="描述-10"><a href="#描述-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>在恢复期间，Home Assistant 会关闭，系统在后台恢复备份。在完成之前，Home Assistant 的用户界面无法访问。这就是页面显示 <code>Not found</code> 的原因。恢复仍在运行。当恢复完成后，Home Assistant 会重新启动，你会看到登录界面。</p>
+<p>恢复需要多长时间取决于备份的大小和你的硬件。</p>
+<h4 class="rp-toc-include" id="解决方法-10"><a href="#解决方法-10" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>不要关闭或拔掉系统电源。让恢复继续运行。</li>
+<li>要检查恢复是否仍在运行，在 Home Assistant Operating System 上，打开 Observer。在浏览器中访问 <code>http://homeassistant.local:4357</code>。
+<ul>
+<li>如果此地址不起作用，请使用你系统的 IP 地址，例如 <code>http://192.168.0.10:4357</code>。</li>
+<li>结果：Observer 显示 Supervisor 的状态，以及在恢复期间它的日志。</li>
+<li>Observer 不会自动更新。要查看日志中的新行，请重新加载 Observer 页面。不要重新加载恢复页面。</li>
+<li>日志中的新行表明恢复正在取得进展。某些步骤（例如恢复一个大型应用）可能需要一段时间而没有新行出现。</li>
+</ul>
+</li>
+<li>如果日志显示错误，恢复可能已失败。如果错误与读取备份文件有关，例如 <code>unexpected end of data</code>，请参考 <a href="#symptom-a-backup-cant-be-read" class="rp-link">备份无法读取</a>。</li>
+<li>对于其他错误，使用该错误在 <a href="https://community.home-assistant.io" target="_blank" rel="noopener noreferrer" class="rp-link">社区论坛</a> 中搜索。如果你没有找到答案，可以在那里提问。</li>
+</ol>
+</details>
+<details>
+<summary>备份已损坏或不完整</summary>
+<h3 class="rp-toc-include" id="症状备份无法读取"><a href="#症状备份无法读取" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：备份无法读取</h3>
+<p>上传失败，或者备份在上传后没有显示。或者，恢复或下载失败。日志显示以下错误之一：</p>
+<ul>
+<li><code>unexpected end of data</code></li>
+<li><code>filename &#x27;./backup.json&#x27; not found</code></li>
+<li><code>Invalid password or corrupted backup.</code></li>
+</ul>
+<p>要查看日志，请前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>。在 Home Assistant Operating System 上，还要检查 Supervisor 日志：在右上角，选择 <strong>Home Assistant Core</strong> &gt; <strong>Supervisor</strong>。</p>
+<p>恢复也可能失败并显示 <strong>The provided encryption key was incorrect, please try again.</strong>，即使密钥是正确的。</p>
+<h4 class="rp-toc-include" id="描述-11"><a href="#描述-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>这些错误的含义如下：</p>
+<ul>
+<li><code>unexpected end of data</code>：备份文件不完整。例如，下载、上传或复制在完成之前停止了。</li>
+<li><code>filename &#x27;./backup.json&#x27; not found</code>：该文件不是 Home Assistant 备份，或者其内容被更改了。例如，该文件被解压后又重新打包。每个备份都包含一个描述该备份的 <code>backup.json</code> 文件。</li>
+<li><code>Invalid password or corrupted backup.</code>：Home Assistant 无法解密该备份。要么是加密密钥错误，要么是文件已损坏。Home Assistant 无法区分这两种情况。这就是为什么损坏的备份也可能显示关于加密密钥不正确的消息。</li>
+</ul>
+<h4 class="rp-toc-include" id="解决方法-11"><a href="#解决方法-11" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>检查加密密钥。使用创建该备份的系统的 <a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a> 中的密钥。
+<ul>
+<li>如果你在创建备份之后更改了加密密钥，请使用旧密钥。</li>
+</ul>
+</li>
+<li>使用备份的另一个副本。例如，<a href="#downloading-a-backup-from-home-assistant-link" class="rp-link">从 Home Assistant Link 重新下载它</a>，或者使用来自你的网络存储或其他备份位置的副本。
+<ul>
+<li>如果你自己复制了该文件，请重新复制一次。然后，检查副本与原始文件大小是否相同。</li>
+</ul>
+</li>
+<li>按原样上传 <code>.tar</code> 文件。不要解压后再重新打包。</li>
+<li>如果备份的所有副本都无法使用，则该备份无法使用。请使用较旧的备份。</li>
+</ol>
+</details>
+<details>
+<summary>加密密钥不被接受</summary>
+<h3 class="rp-toc-include" id="症状the-provided-encryption-key-was-incorrect"><a href="#症状the-provided-encryption-key-was-incorrect" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;The provided encryption key was incorrect&quot;</h3>
+<p>当你恢复备份时，Home Assistant 显示 <strong>The provided encryption key was incorrect, please try again.</strong></p>
+<h4 class="rp-toc-include" id="描述-12"><a href="#描述-12" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>备份只能使用创建备份时所用的密钥来解密。每个 Home Assistant 系统都有自己的密钥。在以下情况之一中，密钥不会被接受：</p>
+<ul>
+<li>你输入的是你要恢复到的系统的密钥，而不是创建备份的系统的密钥。例如，新安装的系统有自己的密钥。</li>
+<li>你在创建备份之后更改了加密密钥。备份仍然使用旧密钥。</li>
+<li>你在下载应急工具包之后，从另一个备份恢复了 Home Assistant 设置。这也恢复了保存在那些设置中的加密密钥，因此恢复之后创建的备份会使用该密钥。</li>
+<li>备份是通过 <a href="/home-assistant/actions/hassio.backup_full/" class="rp-link"><strong>Create a full backup</strong></a> 或 <a href="/home-assistant/actions/hassio.backup_partial/" class="rp-link"><strong>Create a partial backup</strong></a> 动作创建的，并且该动作设置了自己的 <strong>Password</strong>。备份随后会使用该密码，而不是应急工具包中的密钥。</li>
+<li>备份已损坏。Home Assistant 无法区分损坏的备份和错误的密钥。</li>
+</ul>
+<h4 class="rp-toc-include" id="解决方法-12"><a href="#解决方法-12" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>找到创建该备份的系统的 <a href="/home-assistant/more-info/backup-emergency-kit/" class="rp-link">备份应急工具包</a>。
+<ul>
+<li>应急工具包是一个文本文件，文件名类似于 <code>home_assistant_backup_emergency_kit_&lt;date&gt;.txt</code>。在 <code>Instance:</code> 下方显示系统的名称，在 <code>Date:</code> 下方显示你下载它的时间。</li>
+</ul>
+</li>
+<li>如果你在创建备份之后更改了加密密钥，请使用更改之前的应急工具包。当你更改密钥时，Home Assistant 会将其作为 <strong>Download old emergency kit</strong> 提供。</li>
+<li>从应急工具包中复制密钥并粘贴。密钥由七组四个字符组成，用连字符分隔。请包含连字符。
+<ul>
+<li>如果备份是由某个动作使用其自己的 <strong>Password</strong> 创建的，请改为输入该密码。它不具有应急工具包密钥的格式。</li>
+</ul>
+</li>
+<li>如果密钥仍然不被接受，备份可能已损坏。请参考 <a href="#symptom-a-backup-cant-be-read" class="rp-link">备份无法读取</a>。</li>
+<li>如果你不再拥有密钥，请参考 <a href="/home-assistant/more-info/backup-emergency-kit/#i-lost-my-backup-encryption-key-how-can-i-get-it-back" class="rp-link">我丢失了备份加密密钥</a>。</li>
+</ol>
+</details><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#备份包含的内容及其存储位置" class="rp-toc-item rp-link" title="备份包含的内容及其存储位置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">备份包含的内容及其存储位置</span></a><a href="#备份中不包含的内容" class="rp-toc-item rp-link" title="备份中不包含的内容" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">备份中不包含的内容</span></a><a href="#准备备份" class="rp-toc-item rp-link" title="准备备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">准备备份</span></a><a href="#设置自动备份流程" class="rp-toc-item rp-link" title="设置自动备份流程" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设置自动备份流程</span></a><a href="#定义备份位置" class="rp-toc-item rp-link" title="定义备份位置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">定义备份位置</span></a><a href="#关于-home-assistant-link-上的备份存储" class="rp-toc-item rp-link" title="关于 Home Assistant Link 上的备份存储" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">关于 Home Assistant Link 上的备份存储</span></a><a href="#定义自动备份的备份位置" class="rp-toc-item rp-link" title="定义自动备份的备份位置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">定义自动备份的备份位置</span></a><a href="#使用备份动作创建备份自动化" class="rp-toc-item rp-link" title="使用备份动作创建备份自动化" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用备份动作创建备份自动化</span></a><a href="#创建手动备份" class="rp-toc-item rp-link" title="创建手动备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">创建手动备份</span></a><a href="#下载您的本地备份" class="rp-toc-item rp-link" title="下载您的本地备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">下载您的本地备份</span></a><a href="#从备份页面下载备份" class="rp-toc-item rp-link" title="从备份页面下载备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从备份页面下载备份</span></a><a href="#从备份文件夹复制备份" class="rp-toc-item rp-link" title="从备份文件夹复制备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从备份文件夹复制备份</span></a><a href="#从-home-assistant-link-下载备份" class="rp-toc-item rp-link" title="从 Home Assistant Link 下载备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">从 Home Assistant Link 下载备份</span></a><a href="#从备份页面下载-home-assistant-link-备份" class="rp-toc-item rp-link" title="从备份页面下载 Home Assistant Link 备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从备份页面下载 Home Assistant Link 备份</span></a><a href="#从您的-home-assistant-link-账户下载备份" class="rp-toc-item rp-link" title="从您的 Home Assistant Link 账户下载备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从您的 Home Assistant Link 账户下载备份</span></a><a href="#应用更新备份" class="rp-toc-item rp-link" title="应用更新备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">应用更新备份</span></a><a href="#更改应用更新备份设置" class="rp-toc-item rp-link" title="更改应用更新备份设置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">更改应用更新备份设置</span></a><a href="#删除过时的备份" class="rp-toc-item rp-link" title="删除过时的备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">删除过时的备份</span></a><a href="#在-home-assistant-中删除备份" class="rp-toc-item rp-link" title="在 Home Assistant 中删除备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在 Home Assistant 中删除备份</span></a><a href="#从您的-home-assistant-link-账户删除备份" class="rp-toc-item rp-link" title="从您的 Home Assistant Link 账户删除备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从您的 Home Assistant Link 账户删除备份</span></a><a href="#恢复备份" class="rp-toc-item rp-link" title="恢复备份" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">恢复备份</span></a><a href="#预计耗时" class="rp-toc-item rp-link" title="预计耗时" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">预计耗时</span></a><a href="#在引导设置过程中恢复备份" class="rp-toc-item rp-link" title="在引导设置过程中恢复备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在引导设置过程中恢复备份</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#在引导设置过程中恢复备份-1" class="rp-toc-item rp-link" title="在引导设置过程中恢复备份" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">在引导设置过程中恢复备份</span></a><a href="#在您当前的系统上恢复备份" class="rp-toc-item rp-link" title="在您当前的系统上恢复备份" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在您当前的系统上恢复备份</span></a><a href="#备份故障排除" class="rp-toc-item rp-link" title="备份故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">备份故障排除</span></a><a href="#症状上次自动备份失败或创建备份失败" class="rp-toc-item rp-link" title="症状：“上次自动备份失败”或“创建备份失败”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“上次自动备份失败”或“创建备份失败”</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状errno-5-io-error或errno-30-read-only-file-system" class="rp-toc-item rp-link" title="症状：“[Errno 5] I/O error”或“[Errno 30] Read-only file system”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“[Errno 5] I/O error”或“[Errno 30] Read-only file system”</span></a><a href="#描述-1" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-1" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状could-not-lock-database-within-30-seconds" class="rp-toc-item rp-link" title="症状：“Could not lock database within 30 seconds”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“Could not lock database within 30 seconds”</span></a><a href="#描述-2" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-2" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状备份位置不可用" class="rp-toc-item rp-link" title="症状：“备份位置……不可用”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“备份位置……不可用”</span></a><a href="#描述-3" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-3" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状自动备份无法上传到已配置的位置" class="rp-toc-item rp-link" title="症状：“自动备份无法上传到已配置的位置”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“自动备份无法上传到已配置的位置”</span></a><a href="#描述-4" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-4" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状并非所有应用都能包含在自动备份中" class="rp-toc-item rp-link" title="症状：“并非所有应用都能包含在自动备份中”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“并非所有应用都能包含在自动备份中”</span></a><a href="#描述-5" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-5" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状并非所有文件夹都能包含在自动备份中" class="rp-toc-item rp-link" title="症状：“并非所有文件夹都能包含在自动备份中”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“并非所有文件夹都能包含在自动备份中”</span></a><a href="#描述-6" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-6" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状自动备份创建时出现错误" class="rp-toc-item rp-link" title="症状：“自动备份创建时出现错误”" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：“自动备份创建时出现错误”</span></a><a href="#描述-7" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-7" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状this-backup-was-not-created-successfully-some-data-is-missing" class="rp-toc-item rp-link" title="症状：&quot;This backup was not created successfully. Some data is missing.&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状："This backup was not created successfully. Some data is missing."</span></a><a href="#描述-8" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-8" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状恢复被阻止执行" class="rp-toc-item rp-link" title="症状：恢复被阻止执行" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：恢复被阻止执行</span></a><a href="#描述-9" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-9" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状恢复似乎卡住了或显示-not-found" class="rp-toc-item rp-link" title="症状：恢复似乎卡住了或显示 &quot;Not found&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：恢复似乎卡住了或显示 "Not found"</span></a><a href="#描述-10" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-10" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状备份无法读取" class="rp-toc-item rp-link" title="症状：备份无法读取" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：备份无法读取</span></a><a href="#描述-11" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-11" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状the-provided-encryption-key-was-incorrect" class="rp-toc-item rp-link" title="症状：&quot;The provided encryption key was incorrect&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状："The provided encryption key was incorrect"</span></a><a href="#描述-12" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-12" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

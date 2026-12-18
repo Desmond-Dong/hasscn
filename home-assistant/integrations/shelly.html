@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelly - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-251a9550b74a.d3cba15163.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Shelly - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="集成 Shelly 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/shelly.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/shelly.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="集成 Shelly 设备 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/shelly.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="/home-assistant/images/screenshots/device-options.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/media_browser.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/repairs.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/shelly.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><h1 class="rp-toc-include" id="shelly"><span>Shelly</span><a href="#shelly" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a></h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div><!--$--><p>将 <a href="https://shelly.com" target="_blank" rel="noopener noreferrer" class="rp-link">Shelly 设备</a>集成到 Home Assistant 中。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Shelly device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=shelly" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Shelly</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Host</code></strong>：Shelly 设备的主机名或 IP 地址。您可以在路由器中找到它。</li>
+<li><strong><code>Port</code></strong>：设备的自定义 TCP 端口。仅当设备通过 Shelly Range Extender 连接时才需要更改。</li>
+<li><strong><code>Verify SSL</code></strong>：通过 HTTPS（端口 443，Gen2+）连接时验证 SSL/TLS 证书。仅当设备使用的证书由您的 Home Assistant 实例信任的证书颁发机构签名时才启用此选项。</li>
+</ul>
+<h2 class="rp-toc-include" id="选项"><a href="#选项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选项</h2>
+<p>要为 Shelly 定义选项，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>如果配置了多个 Shelly 实例，请选择要配置的实例。</p>
+</li>
+<li>
+<p>在卡片上，选择齿轮图标 [mdi:cog-outline]。</p>
+<ul>
+<li>如果卡片上没有齿轮图标，则该集成不支持此设备的选项。</li>
+</ul>
+<p><img src="/home-assistant/images/screenshots/device-options.png" alt="屏幕截图：显示&quot;设置 &gt; 设备与服务&quot;页面中集成卡片上的齿轮图标"/></p>
+</li>
+<li>
+<p>编辑选项，然后选择 <strong>提交</strong> 以保存更改。</p>
+</li>
+</ol>
+<ul>
+<li><strong><code>Bluetooth scanner mode</code></strong>：选择 Shelly 扫描蓝牙设备的方式。<br/> 大多数情况下推荐使用 <strong>Auto</strong>。Shelly 被动监听，仅在需要时短暂切换到主动扫描，可为您蓝牙设备节省约 95% 的扫描相关电量消耗，同时仍能快速发现设备和更新。<br/> <strong>Active</strong> 持续向设备请求完整信息。更新最快，但会消耗您周围设备更多的电量。<br/> <strong>Passive</strong> 仅监听，从不向设备请求额外信息。对您的设备电量消耗最少，但某些细节可能缺失，因为部分集成需要主动扫描才能工作。<br/> <strong>Disabled</strong> 关闭 Shelly 蓝牙扫描器。</li>
+</ul>
+<h2 class="rp-toc-include" id="shelly-设备世代"><a href="#shelly-设备世代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 设备世代</h2>
+<p>共有四个世代的设备，本集成支持所有世代。不同世代之间在设备配置方式以及实体和设备的命名上存在一些差异。</p>
+<p>Shelly BLU 系列设备（例如 Shelly BLU H&amp;T）不受支持；请使用 BTHome 集成将此类设备配置到 Home Assistant。例外情况是 Shelly BLU TRV，它可通过 Shelly BLU Gateway Gen3 或 Shelly IR Controller Gen4 由本集成支持。</p>
+<h2 class="rp-toc-include" id="shelly-增强安全性enhanced-security"><a href="#shelly-增强安全性enhanced-security" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 增强安全性（Enhanced Security）</h2>
+<p>增强安全性是 Gen2+ 设备的 2.0.0 版固件功能，可启用符合欧盟无线电设备指令（RED）合规要求所需的额外安全措施。启用后，设备将使用 HTTPS 并强制安全通信。出厂预装 2.0.0+ 固件的设备已默认启用 HTTPS，使用由 Shelly 内部 PKI 签发的证书。升级到 2.0.0+ 固件的设备（出厂时并非预装该固件）没有出厂预置的证书，默认仅提供纯 HTTP 服务，因此您必须手动启用增强安全性并上传自己的证书才能启用 HTTPS。有关创建和安装证书的说明，请参阅<a href="https://shelly-api-docs.shelly.cloud/gen2/General/CustomHTTPSCertificates/" target="_blank" rel="noopener noreferrer" class="rp-link">官方指南</a>。增强安全性也可以在不上传 HTTPS 证书的情况下启用，从而保持与仅支持 HTTP 的第三方集成的兼容性。</p>
+<p>Shelly 集成会自动检测设备上是否配置了 HTTPS，并始终通过端口 443 使用 HTTPS 与该设备通信。如果您上传了由您的 Home Assistant 实例信任的证书颁发机构签名的证书，请启用 <strong>Verify SSL</strong>；否则请保持禁用。</p>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>Shelly 设备会在设备所有主要功能发生变化时向 Home Assistant 推送更新。为了使推送更新正常工作，某些设备需要额外配置：</p>
+<h3 class="rp-toc-include" id="shelly-设备配置第-1-代"><a href="#shelly-设备配置第-1-代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 设备配置（第 1 代）</h3>
+<p>第 1 代设备使用 <code>CoIoT</code> 协议与集成通信。必须在设备设置中启用 <code>CoIoT</code>。导航到 Shelly 设备的本地 IP 地址，进入 <strong>Internet &amp; Security</strong> &gt; <strong>ADVANCED - DEVELOPER SETTINGS</strong>，并勾选 <strong>Enable CoIoT</strong>。</p>
+<p>我们建议使用 <code>unicast</code> 进行通信。要启用此功能，请在 <strong>CoIoT peer</strong> 字段中输入 Home Assistant 服务器的本地 IP 地址和端口 <code>5683</code>，然后点击 <strong>SAVE</strong> 按钮。<strong>对于电池供电的设备这是必须的</strong>（即使通过 USB 供电）。更改 <strong>CoIoT peer</strong> 后，需要手动重启 Shelly 设备。</p>
+<p>如果来自该设备的推送更新未到达 Home Assistant 服务器，Home Assistant 将为该 Shelly 设备显示修复问题。</p>
+<p>以下列表可帮助您诊断和解决问题：</p>
+<ul>
+<li>检查您的 Shelly 设备是否正确配置了 <code>CoIoT peer</code>。</li>
+<li>如果在设备的网页面板中找不到 <code>CoIoT peer</code> 设置，则设备可能使用的是非常旧的固件版本，您应将其更新到当前版本。</li>
+<li>如果 Shelly 设备与 Home Assistant 服务器位于不同的子网中，您应确保这些子网之间在 <code>UDP</code> 端口 <code>5683</code> 上可以通信。</li>
+<li>如果 Home Assistant 作为虚拟机或服务运行在 Home Assistant OS 以外的操作系统上，您应在设备的防火墙上打开 <code>UDP</code> 端口 <code>5683</code>，并/或确保来自该端口的通信被重定向到 Home Assistant 服务。</li>
+<li>推送更新缺失可能与 WiFi 网络覆盖范围有关。如果使用具有多个接入点的 WiFi 网络，请启用 <strong>Internet &amp; Security</strong> &gt;&gt; <strong>WiFi Client AP Roaming</strong> 选项。考虑将 Shelly 设备移近 WiFi 接入点。考虑添加另一个 WiFi 接入点，以改善与设备的连接质量。</li>
+<li>如果您认为您的 Shelly 设备工作正常，且不想更改网络/配置，可以忽略该修复问题。但您必须知道，这意味着您放弃了在 Home Assistant 中使用第一代 Shelly 设备的最佳体验。</li>
+</ul>
+<h3 class="rp-toc-include" id="shelly-设备配置第-2-代及以后"><a href="#shelly-设备配置第-2-代及以后" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 设备配置（第 2 代及以后）</h3>
+<p>第 2 代及以后的设备使用 <code>RPC</code> 协议与 Home Assistant 通信。默认情况下无需额外配置。</p>
+<p><strong>仅电池供电的设备</strong>（即使通过 USB 供电）可能需要手动配置出站 WebSocket，如果 Home Assistant 无法正确确定您实例的内部 URL，或者出站 WebSocket 之前是为另一个 Home Assistant 实例配置的。在这种情况下，导航到 Shelly 设备的本地 IP 地址，进入 <strong>Settings</strong> &gt; <strong>Connectivity</strong> &gt; <strong>Outbound WebSocket</strong>，并选择 <strong>Enable Outbound WebSocket</strong>。在 <strong>Server</strong> 下输入以下地址：</p>
+<p><code>ws://</code> + <code>Home_Assistant_local_ip_address:Port</code> + <code>/api/shelly/ws</code>（例如：<code>ws://192.168.1.100:8123/api/shelly/ws</code>），点击 <strong>Apply</strong> 保存设置。
+如果您的安装配置为使用 SSL 加密（带证书的 HTTP<strong>S</strong>），则还需要在 WebSocket 协议中添加一个 <code>s</code>，使其变为 <code>wss://</code>（例如：<code>wss://192.168.1.100:8123/api/shelly/ws</code>）。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+集成直接与设备通信；无需云连接。</p></div></div>
+<h3 class="rp-toc-include" id="从设备轮询数据的-shelly-实体第-1-代"><a href="#从设备轮询数据的-shelly-实体第-1-代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从设备轮询数据的 Shelly 实体（第 1 代）</h3>
+<p>以下默认禁用的实体每 60 秒轮询一次设备数据：</p>
+<ul>
+<li>云连接传感器</li>
+<li>RSSI 传感器</li>
+<li>运行时间传感器</li>
+<li>固件更新</li>
+</ul>
+<h3 class="rp-toc-include" id="从设备轮询数据的-shelly-实体第-2-代及以后"><a href="#从设备轮询数据的-shelly-实体第-2-代及以后" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从设备轮询数据的 Shelly 实体（第 2 代及以后）</h3>
+<p>以下默认禁用的实体每 60 秒轮询一次设备数据：</p>
+<ul>
+<li>设备温度传感器</li>
+<li>RSSI 传感器</li>
+<li>运行时间传感器</li>
+</ul>
+<h2 class="rp-toc-include" id="蓝牙支持"><a href="#蓝牙支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝牙支持</h2>
+<p>Shelly Gen 2 及更新设备（电池供电型号除外）可以充当蓝牙代理，转发广播数据。您可以通过设备的选项流程启用主动或被动监听。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+Shelly 设备<strong>不</strong>支持代理主动（GATT）连接。</p></div></div>
+<p>更多详情，请参阅<a href="/home-assistant/integrations/bluetooth" class="rp-link">蓝牙集成</a>中的<a href="/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" class="rp-link">远程适配器</a>。</p>
+<h2 class="rp-toc-include" id="range-extender-支持"><a href="#range-extender-支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Range Extender 支持</h2>
+<p>非电池供电的 Shelly 第 2 代及以后设备可以充当 Range Extender。
+相同世代的设备可以通过这些 Range Extender 进行配置，在配置流程中指定自定义 TCP 端口。
+目前，主设备仅支持静态 IP 或 DHCP 保留 IP。</p>
+<h2 class="rp-toc-include" id="实体命名第-1-代"><a href="#实体命名第-1-代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体命名（第 1 代）</h2>
+<p>如果设备只有一个继电器（通道）或没有继电器，集成将使用以下策略为其设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成设备名称和实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成设备名称和实体名称。</li>
+</ul>
+<p>如果设备有多个继电器，集成会为每个继电器（通道）创建一个子设备。多通道灯具（如白色模式下的 Shelly RGBW2）以及电能表通道也是如此。子设备是父设备的一部分，例如多继电器开关中的一个继电器。子设备共享父设备的型号和固件，并跟随其所在区域，除非您为它们分配自己的区域。如果设备不在区域中，子设备的实体 ID 将以父设备名称开头。集成使用以下策略为设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果设备中设置了 <code>Channel Name</code>，集成将使用它生成子设备名称和分配给该子设备（通道/继电器）的实体名称。</li>
+<li>如果设备中未设置 <code>Channel Name</code>，集成将使用通道/继电器编号（例如 <code>Channel 1</code>）生成子设备名称和分配给该子设备（通道/继电器）的实体名称。在 Shelly 3EM 上，子设备以相位命名，例如 <code>Phase A</code>。</li>
+</ul>
+<p>示例：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Device Name</th><th>Channel Name</th><th>Parent Device Name</th><th>Child Device Name</th><th>Entity Name</th><th>Entity ID</th></tr></thead><tbody><tr><td><code>Not set</code></td><td><code>Not Set</code></td><td>shellyswitch25-ABC123</td><td>Channel 1</td><td>Channel 1</td><td><code>switch.shellyswitch25_abc123_channel_1</code></td></tr><tr><td><code>Not set</code></td><td>Kids Room Bulb</td><td>shellyswitch25-ABC123</td><td>Kids Room Bulb</td><td>Kids Room Bulb</td><td><code>switch.shellyswitch25_abc123_kids_room_bulb</code></td></tr><tr><td>Kitchen</td><td><code>Not Set</code></td><td>Kitchen</td><td>Channel 1</td><td>Channel 1</td><td><code>switch.kitchen_channel_1</code></td></tr><tr><td>Bedroom</td><td>Round Bulb</td><td>Bedroom</td><td>Round Bulb</td><td>Round Bulb</td><td><code>switch.bedroom_round_bulb</code></td></tr></tbody></table></div>
+<p>名称可在设备网页上设置：</p>
+<ul>
+<li>设备名称可在 <strong>Settings</strong> &gt;&gt; <strong>DEVICE NAME</strong> 中设置</li>
+<li>单通道设备的通道名称可在 <strong>Settings</strong> &gt;&gt; <strong>CHANNEL NAME</strong> 中设置</li>
+<li>多通道设备的通道名称可在选择通道后，点击通道名称，在 <strong>Settings</strong> &gt;&gt; <strong>CHANNEL NAME</strong> 中设置</li>
+</ul>
+<h2 class="rp-toc-include" id="实体命名第-2-代及以后"><a href="#实体命名第-2-代及以后" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体命名（第 2 代及以后）</h2>
+<p>如果设备只有一个继电器（通道）或没有继电器，集成将使用以下策略为其设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成设备名称和实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成设备名称和实体名称。</li>
+<li>如果设备中设置了 <code>Channel Name</code>，集成会将其作为后缀添加到实体名称中。</li>
+</ul>
+<p>示例：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Device Name</th><th>Channel Name</th><th>Integration Device Name</th><th>Entity Name</th></tr></thead><tbody><tr><td><code>Not set</code></td><td><code>Not Set</code></td><td>shelly1g3-aabbccddeeff</td><td>shelly1g3-aabbccddeeff</td></tr><tr><td><code>Not set</code></td><td>Kids Room Bulb</td><td>shelly1g3-aabbccddeeff</td><td>shelly1g3-aabbccddeeff Kids Room Bulb</td></tr><tr><td>Kitchen</td><td><code>Not Set</code></td><td>Kitchen</td><td>Kitchen</td></tr><tr><td>Bedroom</td><td>Round Bulb</td><td>Bedroom</td><td>Bedroom Round Bulb</td></tr></tbody></table></div>
+<p>如果设备有多个继电器，集成会为每个继电器（通道）创建一个子设备。其他多通道组件也是如此，例如卷帘、灯具、电能表、电能表相位和灌溉区域。子设备是父设备的一部分，例如插线板上的一个输出。子设备共享父设备的型号和固件，并跟随其所在区域，除非您为它们分配自己的区域。如果设备不在区域中，子设备的实体 ID 将以父设备名称开头。集成使用以下策略为设备和实体命名：</p>
+<ul>
+<li>如果设备中设置了 <code>Device Name</code>，集成将使用它生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果未设置 <code>Device Name</code>，集成将使用 <code>Device ID</code> 生成父设备名称和分配给父设备的实体名称。</li>
+<li>如果设备中设置了 <code>Channel Name</code>，集成将使用它生成子设备名称和分配给该子设备（通道/继电器）的实体名称。</li>
+<li>如果设备中未设置 <code>Channel Name</code>，集成将使用组件类型和通道编号（例如 <code>Output 0</code>）生成子设备名称和分配给该子设备（通道/继电器）的实体名称。</li>
+<li>电能表相位始终以相位命名，例如 <code>Phase A</code>，即使在设备中为电能表设置了名称。</li>
+</ul>
+<p>示例：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Device Name</th><th>Channel Name</th><th>Parent Device Name</th><th>Child Device Name</th><th>Entity Name</th><th>Entity ID</th></tr></thead><tbody><tr><td><code>Not set</code></td><td><code>Not Set</code></td><td>shelly2pmg3-aabbccddeeff</td><td>Output 0</td><td>Output 0</td><td><code>switch.shelly2pmg3_aabbccddeeff_output_0</code></td></tr><tr><td><code>Not set</code></td><td>Kids Room Bulb</td><td>shelly2pmg3-aabbccddeeff</td><td>Kids Room Bulb</td><td>Kids Room Bulb</td><td><code>switch.shelly2pmg3_aabbccddeeff_kids_room_bulb</code></td></tr><tr><td>Kitchen</td><td><code>Not Set</code></td><td>Kitchen</td><td>Output 0</td><td>Output 0</td><td><code>switch.kitchen_output_0</code></td></tr><tr><td>Bedroom</td><td>Round Bulb</td><td>Bedroom</td><td>Round Bulb</td><td>Round Bulb</td><td><code>switch.bedroom_round_bulb</code></td></tr></tbody></table></div>
+<p>集成还会为每个 IR 设备创建一个子设备，即使只有一个。子设备以 IR 设备命名，如果 IR 设备没有名称，则命名为 <code>IR Device</code> 加上其 ID。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+Shelly BLU TRV 设备不是子设备。BLU TRV 是一个独立的物理设备，Home Assistant 通过 Shelly BLU Gateway Gen3 或 Shelly IR Controller Gen4 访问它。集成将其创建为通过该 Shelly 设备连接的子设备。与子设备不同，BLU TRV 拥有自己的型号和固件，并且不会继承其所连接的 Shelly 设备的区域。</p></div></div>
+<h2 class="rp-toc-include" id="卷帘实体"><a href="#卷帘实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>卷帘实体</h2>
+<p>Shelly 2PM Gen3 支持 <code>cover</code> 实体的 <code>tilt</code>。要启用此功能，您需要配置设备：</p>
+<ul>
+<li>将设备配置文件更改为 <code>Cover</code>（<strong>Settings</strong> &gt; <strong>Device profile</strong>）</li>
+<li>校准卷帘（<strong>Home</strong> &gt; <strong>Cover</strong> &gt; <strong>Calibration</strong> &gt; <strong>Start</strong>）</li>
+<li>启用并配置 <strong>Slat control</strong>（<strong>Home</strong> &gt; <strong>Cover</strong> &gt; <strong>Slat control</strong>）</li>
+</ul>
+<p>要通过单条命令将卷帘及其倾斜角度移动到目标位置，请使用 <a href="/home-assistant/actions/shelly.set_cover_position_and_tilt/" class="rp-link"><strong>Set cover position and tilt</strong></a> 动作。</p>
+<h2 class="rp-toc-include" id="风扇实体"><a href="#风扇实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风扇实体</h2>
+<p>带有风扇组件的第二代及更新设备会创建一个 <code>fan</code> 实体。</p>
+<p>风扇实体允许您打开或关闭风扇，并以百分比设置其速度。它还有两种预设模式：</p>
+<ul>
+<li><strong>Manual</strong>：您自己控制风扇，通过打开或关闭风扇并设置速度。</li>
+<li><strong>Auto</strong>：设备自动控制风扇。</li>
+</ul>
+<p>从 Home Assistant 打开或关闭风扇，或设置速度，会将其切换到 <strong>Manual</strong> 模式。要让设备重新控制风扇，请选择 <strong>Auto</strong> 预设模式。当您从 <strong>Auto</strong> 切换到 <strong>Manual</strong> 时，风扇会保持当前的开关状态和速度，直到您进行更改。</p>
+<p>该集成还会为风扇创建以下实体：</p>
+<ul>
+<li><strong>Boost</strong>：一个 <code>switch</code> 实体，用于打开或关闭设备的增强功能。仅在风扇处于 <strong>Auto</strong> 模式时可用。</li>
+<li><strong>Illuminance level</strong>：一个 <code>sensor</code> 实体，具有 <strong>Dark</strong>、<strong>Twilight</strong> 和 <strong>Bright</strong> 状态。</li>
+<li><strong>Humidity level</strong>：一个 <code>sensor</code> 实体，具有 <strong>Low</strong>、<strong>Medium</strong>、<strong>High</strong> 和 <strong>Very high</strong> 状态。</li>
+<li><strong>Energy</strong>：一个 <code>sensor</code> 实体，显示风扇消耗的总能量，默认单位为 kWh。</li>
+</ul>
+<h2 class="rp-toc-include" id="二进制输入传感器"><a href="#二进制输入传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制输入传感器</h2>
+<h3 class="rp-toc-include" id="二进制输入传感器第一代"><a href="#二进制输入传感器第一代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制输入传感器（第一代）</h3>
+<p>根据设备按钮类型的配置方式，集成会创建与这些输入对应的二进制传感器。当按钮类型为 <code>momentary</code> 或 <code>momentary_on_release</code> 时，不会创建二进制传感器；对于这些类型，您需要在自动化中使用事件。</p>
+<h3 class="rp-toc-include" id="二进制输入传感器第二代及更新"><a href="#二进制输入传感器第二代及更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制输入传感器（第二代及更新）</h3>
+<p>对于第二代及更新的硬件，可以选择设备的输入连接的是按钮还是开关。仅当 <strong>Input Mode</strong> 设置为 <code>Switch</code> 时才会创建二进制传感器。当 <strong>Input Mode</strong> 设置为 <code>Button</code> 时，您需要在自动化中使用事件。</p>
+<h2 class="rp-toc-include" id="输入锁定"><a href="#输入锁定" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>输入锁定</h2>
+<p>带有物理输入的第二代及更新设备提供一个 <strong>Input lock</strong> 开关。当它开启时，设备会忽略对其物理输入的所有更改。输出仍然可以从 Home Assistant、Shelly 应用和自动化中进行控制。</p>
+<p>该开关会为每个支持此功能的开关或卷帘通道创建。此实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>。在 Shelly 应用或网页界面中所做的更改也会反映到 Home Assistant 中。</p>
+<h2 class="rp-toc-include" id="开关使用计数器"><a href="#开关使用计数器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关使用计数器</h2>
+<p>报告使用计数器的第二代及更新开关通道会获得以下诊断传感器：</p>
+<ul>
+<li><strong>Total runtime</strong>：输出已开启的时长。</li>
+<li><strong>Switching cycles</strong>：输出被开启的次数。</li>
+<li><strong>Runtime above power threshold</strong>：输出在功率高于设备上设置的阈值时保持开启的时长。</li>
+</ul>
+<p>运行时长传感器默认以小时显示。集成只会创建设备固件报告的传感器。这些实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>。</p>
+<h2 class="rp-toc-include" id="插座和插排的-led-模式"><a href="#插座和插排的-led-模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>插座和插排的 LED 模式</h2>
+<p>带有 LED 设置的第二代及更新插座和插排提供一个 <strong>LED mode</strong> 选择实体。使用它来选择 LED 显示的内容：</p>
+<ul>
+<li><strong>Power consumption</strong>：LED 显示功耗。</li>
+<li><strong>Switch state</strong>：LED 显示输出是开启还是关闭。</li>
+<li><strong>Off</strong>：LED 关闭。</li>
+</ul>
+<p>在 Shelly 应用或网页界面中所做的更改会反映到 Home Assistant 中，无需重新加载设备。</p>
+<h2 class="rp-toc-include" id="媒体播放器实体"><a href="#媒体播放器实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体播放器实体</h2>
+<p>固件版本为 2.2 或更新版本的 Wall Display 设备可以用作媒体播放器。集成会为它们创建媒体播放器实体。</p>
+<p>Wall Display 媒体播放器可以播放以下音频格式：</p>
+<ul>
+<li>上传到 Wall Display 媒体库的本地音频文件</li>
+<li>添加到您收藏夹的网络电台</li>
+</ul>
+<p>这些音频文件和您收藏的电台在 Home Assistant 媒体浏览器中可见。</p>
+<h3 class="rp-toc-include" id="使用-media_playerplay_media-动作播放媒体"><a href="#使用-media_playerplay_media-动作播放媒体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 <code>media_player.play_media</code> 动作播放媒体</h3>
+<p>此动作将开始播放 ID 为 <code>2</code> 的您收藏的电台：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> media_player.play_media</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  media</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    media_content_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    media_content_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> radio</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> media_player.shelly_wall_display</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>此动作将开始播放 ID 为 <code>15</code> 的您的音频文件：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> media_player.play_media</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  media</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    media_content_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 15</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    media_content_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> audio</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> media_player.shelly_wall_display</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="wall-display-亮度"><a href="#wall-display-亮度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Wall Display 亮度</h2>
+<p>固件版本为 2.6.2 或更新版本的 Wall Display 设备提供用于控制屏幕亮度的实体：</p>
+<ul>
+<li><strong>Auto display brightness</strong> 开关：开启时，设备会根据环境光线自动调节亮度。</li>
+<li><strong>Display brightness</strong>（0–100%）：自动亮度关闭时的屏幕亮度。当自动亮度开启时，此实体不可用，因为设备会自行设置亮度。</li>
+<li><strong>Minimum auto display brightness</strong>（1–50%）：自动亮度使用的最低亮度。此实体仅在设备报告支持该功能时可用。</li>
+</ul>
+<h2 class="rp-toc-include" id="事件实体"><a href="#事件实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件实体</h2>
+<h3 class="rp-toc-include" id="事件实体第一代"><a href="#事件实体第一代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件实体（第一代）</h3>
+<p>如果连接到设备的开关的 <strong>BUTTON TYPE</strong> 设置为 <code>Momentary</code> 或 <code>Detached Switch</code>，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。</p>
+<h3 class="rp-toc-include" id="事件实体第二代及更新"><a href="#事件实体第二代及更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件实体（第二代及更新）</h3>
+<p>如果连接到设备的开关的 <strong>Input Mode</strong> 设置为 <code>Button</code>，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。</p>
+<p>每个使用 <a href="https://shelly-api-docs.shelly.cloud/gen2/Scripts/ShellyScriptLanguageFeatures#shellyemitevent" target="_blank" rel="noopener noreferrer" class="rp-link">Shelly.emitEvent()</a> 生成事件的脚本也会获得一个对应的事件实体。此实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>。更改脚本后，需要手动重新加载设备，新的事件类型才会显示。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+为避免启动时间增加，脚本仅下载并分析前 5 KB。如果您的脚本超过 5 KB，请将事件发送函数放在开头，以确保它被处理。</p></div></div>
+<p>例如，以下脚本会在设备上的输入（按钮或开关）每次发生变化时发送一个事件。</p>
+<div class="rp-codeblock language-javascript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="javascript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// Example shelly script</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">function</span><span style="color:var(--shiki-token-function)"> eventHandler</span><span style="color:var(--shiki-foreground)">(event</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> userdata) {</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  if</span><span style="color:var(--shiki-foreground)"> (</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    typeof</span><span style="color:var(--shiki-token-constant)"> event</span><span style="color:var(--shiki-foreground)">.component </span><span style="color:var(--shiki-token-keyword)">===</span><span style="color:var(--shiki-token-string-expression)"> &quot;string&quot;</span><span style="color:var(--shiki-token-keyword)"> &amp;&amp;</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">    event</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">component</span><span style="color:var(--shiki-token-function)">.substring</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-constant)">0</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-token-constant)"> 5</span><span style="color:var(--shiki-foreground)">) </span><span style="color:var(--shiki-token-keyword)">===</span><span style="color:var(--shiki-token-string-expression)"> &quot;input&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  ) {</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    let</span><span style="color:var(--shiki-foreground)"> id </span><span style="color:var(--shiki-token-keyword)">=</span><span style="color:var(--shiki-token-function)"> Number</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-constant)">event</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">component</span><span style="color:var(--shiki-token-function)">.substring</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-constant)">6</span><span style="color:var(--shiki-foreground)">));</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">    Shelly</span><span style="color:var(--shiki-token-function)">.emitEvent</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;input_event&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> { id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> id });</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  }</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">}</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">Shelly</span><span style="color:var(--shiki-token-function)">.addEventHandler</span><span style="color:var(--shiki-foreground)">(eventHandler);</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="事件"><a href="#事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件</h2>
+<p>当开关被使用时，如果满足以下条件，集成会以 <code>shelly.click</code> 类型触发事件：</p>
+<ul>
+<li>连接到设备的开关的 <strong>BUTTON TYPE</strong> 设置为 <code>Momentary</code> 或 <code>Detached Switch</code> —— 适用于第一代设备。</li>
+<li>连接到设备的开关的 <strong>Input Mode</strong> 设置为 <code>Button</code> —— 适用于第二代及更新设备。</li>
+</ul>
+<p>您可以在自动化中使用这些事件。</p>
+<p>此外，有些设备不会为按钮/开关添加实体。例如，Shelly Button1 只有一个电池电量实体，没有按钮本身的实体。要基于按钮按压触发自动化，请使用 <code>shelly.click</code> 事件。</p>
+<h3 class="rp-toc-include" id="监听事件"><a href="#监听事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>监听事件</h3>
+<p>您可以在<a href="/home-assistant/docs/tools/dev-tools/" class="rp-link">工具</a>的 <strong>Events</strong> 标签页中订阅 <code>shelly.click</code> 事件类型，以查看事件数据 JSON，从而找到在自动化中使用的正确参数。例如，当您按下 Shelly Button1 时，<code>shelly.click</code> 返回的事件数据 JSON 类似于以下内容。</p>
+<div class="rp-codeblock language-json"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="json"><code><span class="line"><span style="color:var(--shiki-foreground)">Event </span><span style="color:var(--shiki-token-constant)">0</span><span style="color:var(--shiki-foreground)"> fired </span><span style="color:var(--shiki-token-constant)">9</span><span style="color:var(--shiki-foreground)">:</span><span style="color:var(--shiki-token-constant)">53</span><span style="color:var(--shiki-foreground)"> AM:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">{</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;event_type&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;shelly.click&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;data&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;device_id&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;e09c64a22553484d804353ef97f6fcd6&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;device&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;shellybutton1-A4C12A45174&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;channel&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> 1</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;click_type&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;single&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;generation&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;origin&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;LOCAL&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;time_fired&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;2021-04-28T08:53:12.755729+00:00&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;context&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;id&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;e0f379706563aaa0c2c1fda5174b5a0e&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;parent_id&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> null</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        &quot;user_id&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> null</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    }</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>generation</code> 值表示作为事件来源的设备的代数。</p>
+<h3 class="rp-toc-include" id="自动化"><a href="#自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化</h3>
+<p>创建自动化最简单的方法是使用 Home Assistant 自动化编辑器。例如，要设置一个由特定 Shelly Button1 双击触发的自动化：</p>
+<ol>
+<li>在自动化的触发器部分，将触发器类型设置为 <code>Device</code>。</li>
+<li>在设备下拉菜单中，找到 Shelly Button1。</li>
+<li>在触发器下拉菜单中，选择 <code>Button double clicked</code>。</li>
+<li>设置任意条件和动作以完成您的自动化。</li>
+</ol>
+<p>您也可以使用 YAML 创建自动化，例如：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Toggle living room light&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> shelly.click</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        device</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> shellyswitch25-AABBCC</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        channel</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        click_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> single</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.toggle</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.living_room</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Toggle living room lamp&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> shelly.click</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      event_data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        device</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> shellyswitch25-AABBCC</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        channel</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        click_type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> long</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.toggle</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> light.lamp_living_room</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="click_type-的可能值"><a href="#click_type-的可能值" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a><code>click_type</code> 的可能值</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Shelly 输入事件</th><th>Click Type</th></tr></thead><tbody><tr><td><code>S</code></td><td><code>single</code></td></tr><tr><td><code>SS</code></td><td><code>double</code></td></tr><tr><td><code>SSS</code></td><td><code>triple</code></td></tr><tr><td><code>L</code></td><td><code>long</code></td></tr><tr><td><code>SL</code></td><td><code>single_long</code></td></tr><tr><td><code>LS</code></td><td><code>long_single</code></td></tr></tbody></table></div>
+<p>第二代和第三代设备使用 <code>btn_down</code>、<code>btn_up</code>、<code>single_push</code>、<code>double_push</code>、<code>triple_push</code> 和 <code>long_push</code> 作为 <code>click_type</code>。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+并非所有设备都支持所有输入事件。您可以在 <a href="https://shelly-api-docs.shelly.cloud/" target="_blank" rel="noopener noreferrer" class="rp-link">Shelly API Reference</a> 网站上查看您的设备支持哪些类型的 Shelly 输入事件。</p></div></div>
+<h2 class="rp-toc-include" id="电器类型第一代"><a href="#电器类型第一代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>电器类型（第一代）</h2>
+<p>Shelly 设备继电器默认作为 <code>switch</code> 实体添加到 Home Assistant。如果设备 WebUI 中 <strong>Settings</strong> &gt;&gt; <strong>APPLIANCE TYPE</strong> 的值设置为 <code>light</code>，继电器可以作为 <code>light</code> 实体添加。</p>
+<h2 class="rp-toc-include" id="用电类型第二代及更新"><a href="#用电类型第二代及更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>用电类型（第二代及更新）</h2>
+<p>Shelly 设备继电器默认作为 <code>switch</code> 实体添加到 Home Assistant。如果设备 WebUI 中 <strong>EXTERNAL CONSUMPTION TYPE</strong> 的值设置为 <code>light</code>，继电器可以作为 <code>light</code> 实体添加。</p>
+<h2 class="rp-toc-include" id="灯光过渡"><a href="#灯光过渡" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯光过渡</h2>
+<p>支持灯光过渡的 Shelly 灯具：</p>
+<ul>
+<li>Shelly Bulb RGBW</li>
+<li>Shelly DUO</li>
+<li>Shelly Dimmer</li>
+<li>Shelly Dimmer 2</li>
+<li>Shelly RGBW2</li>
+<li>Shelly Vintage</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+固件将过渡时间限制为 5 秒。</p></div></div>
+<h2 class="rp-toc-include" id="设备动作"><a href="#设备动作" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备动作</h2>
+<p>该集成提供可通过配置按钮触发的设备动作。</p>
+<h3 class="rp-toc-include" id="ota-固件更新"><a href="#ota-固件更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>OTA 固件更新</h3>
+<p>触发设备 OTA 固件更新。</p>
+<h4 class="rp-toc-include" id="更新实体"><a href="#更新实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更新实体</h4>
+<ul>
+<li>固件更新
+<ul>
+<li>触发 OTA 固件更新过程，更新到最新稳定版本</li>
+</ul>
+</li>
+<li>Beta 固件更新（<em>默认禁用</em>）
+<ul>
+<li>触发 OTA 固件更新过程，更新到最新 beta 版本</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="重启"><a href="#重启" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重启</h3>
+<p>触发设备重启。</p>
+<h4 class="rp-toc-include" id="按钮"><a href="#按钮" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h4>
+<ul>
+<li>Reboot
+<ul>
+<li>触发重启</li>
+</ul>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="shelly-摄像头"><a href="#shelly-摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 摄像头</h2>
+<p>该集成为每个可用的流创建一个摄像头实体。流 1 默认禁用。</p>
+<p>该集成使用 <abbr title="real-time streaming protocol">RTSP</abbr> 流。要使用它们，请在设备网页面板的 <strong>Camera</strong> &gt; <strong>Settings</strong> 下启用 <strong>RTSP Streaming</strong>。</p>
+<h3 class="rp-toc-include" id="浏览录像和快照"><a href="#浏览录像和快照" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>浏览录像和快照</h3>
+<p>您可以在 Home Assistant 媒体浏览器中浏览保存在摄像头存储上的录像和快照，并从那里播放或查看它们。</p>
+<ol>
+<li>在侧边栏中，转到 <a href="https://my.home-assistant.io/redirect/media_browser/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/media_browser.svg" alt="Open Media in your Home Assistant instance."/></a>。</li>
+<li>选择 <strong>Shelly</strong>，然后选择您的摄像头。</li>
+<li>选择一个视频或图像进行播放或查看。要在浏览器中查看，请选择 <strong>Web browser</strong> 作为播放器。更多详情，请参阅<a href="/home-assistant/integrations/media_source/#browsing-your-media" class="rp-link">浏览您的媒体</a>。</li>
+</ol>
+<p>每个摄像头显示为一个以设备命名的文件夹。只有当设备报告其存储（例如 microSD 卡）已挂载并就绪时，才会列出该摄像头。</p>
+<p>文件夹中列出视频（录像）和图像（快照），最新的排在最前面。它最多显示最近的 500 个项目，如果设备提供缩略图则会显示缩略图。</p>
+<p>每个项目的标题显示 Home Assistant 时区的日期和时间、设备报告的触发事件，以及设备报告时的持续时间（以秒为单位）。例如，<code>2025-06-15 15:13:40 - motion_detected - 5s</code>。没有触发事件的项目显示 <code>manual</code>。</p>
+<p>如果 Home Assistant 无法读取存储，媒体浏览器会显示错误 &quot;Storage unavailable for&quot;，后跟设备名称。</p>
+<h2 class="rp-toc-include" id="shelly-断路器"><a href="#shelly-断路器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 断路器</h2>
+<p>Shelly 断路器会创建一个 <code>switch</code> 实体，让您可以控制断路器。当设备的安全开关被锁定时，此实体显示为 <code>unavailable</code>。</p>
+<p>该集成还会创建两个二进制传感器：</p>
+<ul>
+<li>安全开关锁定状态。锁定时，设备无法被远程控制。</li>
+<li>输出状态。</li>
+</ul>
+<h2 class="rp-toc-include" id="shelly-ir-controller-gen4"><a href="#shelly-ir-controller-gen4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly IR Controller Gen4</h2>
+<p><a href="https://kb.shelly.cloud/knowledge-base/shelly-ir-controller-gen4" target="_blank" rel="noopener noreferrer" class="rp-link">Shelly IR Controller Gen4</a> 发送红外（IR）信号以控制电视、空调和音响系统等电器。
+它还可以从您现有的手持遥控器学习红外代码。</p>
+<h3 class="rp-toc-include" id="ir-设备和-ir-代码"><a href="#ir-设备和-ir-代码" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>IR 设备和 IR 代码</h3>
+<p>在 Shelly 应用或设备的网页界面中，您可以添加 IR 设备（例如电视），并为每个设备存储 IR 代码。
+集成会为每个 IR 设备创建一个子设备，并为该 IR 设备存储的每个 IR 代码创建一个 <code>button</code> 实体。
+按下按钮会将 IR 代码发送到您的电器。</p>
+<p>当您在 Shelly 设备上添加、重命名或删除 IR 设备或 IR 代码时，Home Assistant 会自动更新子设备和按钮。</p>
+<h3 class="rp-toc-include" id="红外实体"><a href="#红外实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>红外实体</h3>
+<p>该集成还会为 Shelly IR Controller Gen4 创建红外实体：</p>
+<ul>
+<li><strong>Infrared emitter</strong>：允许其他集成通过 Shelly 设备发送 IR 命令。</li>
+<li><strong>Infrared receiver</strong>：允许其他集成接收 Shelly 设备拾取的 IR 信号，例如来自手持遥控器的信号。</li>
+</ul>
+<p>借助这些实体，您可以将 Shelly IR Controller Gen4 用作<a href="/home-assistant/connectivity/infrared/#infrared-remote-adapters" class="rp-link">红外遥控适配器</a>，供控制红外设备的集成使用，例如 <a href="/home-assistant/integrations/lg_infrared/" class="rp-link">LG Infrared</a> 或 <a href="/home-assistant/integrations/samsung_infrared/" class="rp-link">Samsung Infrared</a>。
+更多详情，请参阅 <a href="/home-assistant/integrations/infrared/" class="rp-link">Infrared</a> 集成。</p>
+<p><strong>Infrared receiver</strong> 实体仅在 Shelly 设备上启用 RAW 接收时才会创建。
+如果 RAW 接收被禁用且设备运行最新固件，Home Assistant 会为该设备显示一个修复问题。
+要从 Home Assistant 启用 RAW 接收，请打开修复问题并选择 <strong>Enable RAW receive</strong>。</p>
+<h2 class="rp-toc-include" id="shelly-温控阀trv"><a href="#shelly-温控阀trv" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Shelly 温控阀（TRV）</h2>
+<p>Shelly TRV 生成 2 个可用于控制设备行为的实体：<code>climate</code> 和 <code>number</code>。
+前者允许指定温度，后者用于指定阀门位置的百分比。</p>
+<p><strong>注意</strong>：如果您更改了阀门位置，自动温度控制将被禁用。
+一旦您更改温度，它将重新启用。</p>
+<h2 class="rp-toc-include" id="带阀门附加组件的-shelly-gas"><a href="#带阀门附加组件的-shelly-gas" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>带阀门附加组件的 Shelly Gas</h2>
+<p>如果您将阀门加载项连接到 Shelly Gas，该集成将为阀门创建两个实体。<code>valve</code> 实体允许您控制阀门，<code>sensor</code> 实体显示阀门的精确状态。</p>
+<h2 class="rp-toc-include" id="coap-端口第-1-代"><a href="#coap-端口第-1-代" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>CoAP 端口（第 1 代）</h2>
+<p>在某些情况下，可能需要自定义 Home Assistant 实例监听的 CoAP UDP 端口（默认：<code>5683</code>）。</p>
+<p>要更改它，请将以下键添加到您的 <code>configuration.yaml</code>：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example configuration.yaml entry</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">shelly</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  coap_port</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 12345</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="虚拟组件"><a href="#虚拟组件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>虚拟组件</h2>
+<p>Shelly 第 2 代设备（固件为 1.4.0 或更高版本的 Pro 型号）和第 3 代设备（固件为 1.2.0 或更高版本）允许创建虚拟组件。虚拟组件是一组特殊的组件，它们最初并不存在于设备上，而是由用户动态创建以与 Shelly 脚本交互。您可以在设备 Web 面板的 <strong>Components</strong> 部分将虚拟组件添加到设备配置中。</p>
+<p>该集成支持以下虚拟组件：</p>
+<ul>
+<li><code>toggle</code> 模式的 <code>boolean</code>，会为其创建一个 <code>switch</code> 平台实体</li>
+<li><code>label</code> 模式的 <code>boolean</code>，会为其创建一个 <code>binary_sensor</code> 平台实体</li>
+<li><code>button</code> 模式的 <code>button</code>，会为其创建一个 <code>button</code> 平台实体</li>
+<li><code>dropdown</code> 模式的 <code>enum</code>，会为其创建一个 <code>select</code> 平台实体</li>
+<li><code>label</code> 模式的 <code>enum</code>，会为其创建一个 <code>sensor</code> 平台实体</li>
+<li><code>field</code> 模式的 <code>number</code>，会为其创建一个 <code>box</code> 模式的 <code>number</code> 平台实体</li>
+<li><code>slider</code> 模式的 <code>number</code>，会为其创建一个 <code>slider</code> 模式的 <code>number</code> 平台实体</li>
+<li><code>label</code> 模式的 <code>number</code>，会为其创建一个 <code>sensor</code> 平台实体</li>
+<li><code>field</code> 模式的 <code>text</code>，会为其创建一个 <code>text</code> 平台实体</li>
+<li><code>label</code> 模式的 <code>text</code>，会为其创建一个 <code>sensor</code> 平台实体</li>
+</ul>
+<h2 class="rp-toc-include" id="脚本第-2-代及更高版本"><a href="#脚本第-2-代及更高版本" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>脚本（第 2 代及更高版本）</h2>
+<p>对于每个设备脚本，该集成都会创建一个 <code>switch</code> 实体，允许您控制该脚本。这些实体默认处于禁用状态。</p>
+<h2 class="rp-toc-include" id="附加信息"><a href="#附加信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>附加信息</h2>
+<p>Shelly 设备依赖 <a href="https://en.wikipedia.org/wiki/Network_Time_Protocol#SNTP" target="_blank" rel="noopener noreferrer" class="rp-link">SNTP</a> 来实现功率测量等功能。
+请从设备 Web UI 检查所配置的服务器是否可访问。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="收集调试日志"><a href="#收集调试日志" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>收集调试日志</h3>
+<ol>
+<li><a href="/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging" class="rp-link">启用调试日志记录</a>。</li>
+<li>采取必要的步骤/操作来重现该问题。</li>
+<li><a href="/home-assistant/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs" class="rp-link">禁用调试日志记录并下载日志</a>。</li>
+</ol>
+<details>
+<summary>Unsupported firmware</summary>
+<h3 class="rp-toc-include" id="症状unsupported-firmware-for-device"><a href="#症状unsupported-firmware-for-device" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;Unsupported firmware for device&quot;</h3>
+<p>Home Assistant 显示一个名为 <strong>Unsupported firmware for device</strong> 的修复问题，后跟设备名称。您可以在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open Settings &gt; System &gt; Repairs in your Home Assistant instance."/></a> 中找到它。</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>每个 Shelly 型号都需要最低固件版本才能与 Home Assistant 配合使用，而您的设备运行的是较旧的固件。</p>
+<ul>
+<li>对于始终在线的设备，该集成仅创建固件更新实体。</li>
+<li>对于电池供电的设备，在固件更新之前，实体不会接收新数据。</li>
+</ul>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ul>
+<li>对于始终在线的设备，打开该修复问题并选择 <strong>Submit</strong>。设备将更新到最新的稳定固件。如果设备未提供更新，请检查它是否可以访问互联网，包括其网关、DNS 服务器和时间设置，然后重启设备。</li>
+<li>电池供电的设备大部分时间处于休眠状态，因此 Home Assistant 无法为它们启动更新。请从 Shelly 应用或设备的 Web 界面更新固件。</li>
+</ul>
+<p>在设备运行受支持的固件后，该集成会自动完成设备设置并创建所有实体。您无需执行任何其他操作。</p>
+</details>
+<h2 class="rp-toc-include" id="已知问题和限制"><a href="#已知问题和限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知问题和限制</h2>
+<ul>
+<li>第 1 代设备仅支持固件 1.9 及更高版本</li>
+<li>第 2 代设备仅支持固件 1.0 及更高版本</li>
+<li>以下第 1 代设备仅支持固件 1.11 及更高版本（由于 API 不兼容）：
+<ul>
+<li>Shelly DUO</li>
+<li>Shelly Bulb RGBW</li>
+<li>Shelly Dimmer</li>
+<li>Shelly Dimmer 2</li>
+<li>Shelly RGBW2</li>
+<li>Shelly Vintage</li>
+</ul>
+</li>
+<li>不支持第 1 代的 Shelly 4Pro 和 Shelly Sense（基于旧 CoAP v1 协议的设备）。</li>
+<li>不支持 Shelly AZ H&amp;T（该设备不支持 Outbound WebSocket，而这是与集成进行实时通信所必需的）。</li>
+<li>在设置之前，必须通过按下设备上的按钮来唤醒电池供电的设备。</li>
+<li>对于电池供电的设备，<code>update</code> 平台实体仅告知固件更新的可用性，但无法触发更新过程。</li>
+<li>无法对属于电池供电设备的实体使用 <code>homeassistant.update_entity</code> 动作，因为这些设备大部分时间处于休眠状态（离线）。</li>
+</ul>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#选项" class="rp-toc-item rp-link" title="选项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">选项</span></a><a href="#shelly-设备世代" class="rp-toc-item rp-link" title="Shelly 设备世代" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Shelly 设备世代</span></a><a href="#shelly-增强安全性enhanced-security" class="rp-toc-item rp-link" title="Shelly 增强安全性（Enhanced Security）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Shelly 增强安全性（Enhanced Security）</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#shelly-设备配置第-1-代" class="rp-toc-item rp-link" title="Shelly 设备配置（第 1 代）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Shelly 设备配置（第 1 代）</span></a><a href="#shelly-设备配置第-2-代及以后" class="rp-toc-item rp-link" title="Shelly 设备配置（第 2 代及以后）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Shelly 设备配置（第 2 代及以后）</span></a><a href="#从设备轮询数据的-shelly-实体第-1-代" class="rp-toc-item rp-link" title="从设备轮询数据的 Shelly 实体（第 1 代）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从设备轮询数据的 Shelly 实体（第 1 代）</span></a><a href="#从设备轮询数据的-shelly-实体第-2-代及以后" class="rp-toc-item rp-link" title="从设备轮询数据的 Shelly 实体（第 2 代及以后）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从设备轮询数据的 Shelly 实体（第 2 代及以后）</span></a><a href="#蓝牙支持" class="rp-toc-item rp-link" title="蓝牙支持" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">蓝牙支持</span></a><a href="#range-extender-支持" class="rp-toc-item rp-link" title="Range Extender 支持" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Range Extender 支持</span></a><a href="#实体命名第-1-代" class="rp-toc-item rp-link" title="实体命名（第 1 代）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">实体命名（第 1 代）</span></a><a href="#实体命名第-2-代及以后" class="rp-toc-item rp-link" title="实体命名（第 2 代及以后）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">实体命名（第 2 代及以后）</span></a><a href="#卷帘实体" class="rp-toc-item rp-link" title="卷帘实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">卷帘实体</span></a><a href="#风扇实体" class="rp-toc-item rp-link" title="风扇实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">风扇实体</span></a><a href="#二进制输入传感器" class="rp-toc-item rp-link" title="二进制输入传感器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">二进制输入传感器</span></a><a href="#二进制输入传感器第一代" class="rp-toc-item rp-link" title="二进制输入传感器（第一代）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">二进制输入传感器（第一代）</span></a><a href="#二进制输入传感器第二代及更新" class="rp-toc-item rp-link" title="二进制输入传感器（第二代及更新）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">二进制输入传感器（第二代及更新）</span></a><a href="#输入锁定" class="rp-toc-item rp-link" title="输入锁定" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">输入锁定</span></a><a href="#开关使用计数器" class="rp-toc-item rp-link" title="开关使用计数器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">开关使用计数器</span></a><a href="#插座和插排的-led-模式" class="rp-toc-item rp-link" title="插座和插排的 LED 模式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">插座和插排的 LED 模式</span></a><a href="#媒体播放器实体" class="rp-toc-item rp-link" title="媒体播放器实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">媒体播放器实体</span></a><a href="#使用-media_playerplay_media-动作播放媒体" class="rp-toc-item rp-link" title="使用 media_player.play_media 动作播放媒体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">使用 <code>media_player.play_media</code> 动作播放媒体</span></a><a href="#wall-display-亮度" class="rp-toc-item rp-link" title="Wall Display 亮度" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Wall Display 亮度</span></a><a href="#事件实体" class="rp-toc-item rp-link" title="事件实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">事件实体</span></a><a href="#事件实体第一代" class="rp-toc-item rp-link" title="事件实体（第一代）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">事件实体（第一代）</span></a><a href="#事件实体第二代及更新" class="rp-toc-item rp-link" title="事件实体（第二代及更新）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">事件实体（第二代及更新）</span></a><a href="#事件" class="rp-toc-item rp-link" title="事件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">事件</span></a><a href="#监听事件" class="rp-toc-item rp-link" title="监听事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">监听事件</span></a><a href="#自动化" class="rp-toc-item rp-link" title="自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化</span></a><a href="#click_type-的可能值" class="rp-toc-item rp-link" title="click_type 的可能值" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>click_type</code> 的可能值</span></a><a href="#电器类型第一代" class="rp-toc-item rp-link" title="电器类型（第一代）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">电器类型（第一代）</span></a><a href="#用电类型第二代及更新" class="rp-toc-item rp-link" title="用电类型（第二代及更新）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">用电类型（第二代及更新）</span></a><a href="#灯光过渡" class="rp-toc-item rp-link" title="灯光过渡" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">灯光过渡</span></a><a href="#设备动作" class="rp-toc-item rp-link" title="设备动作" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设备动作</span></a><a href="#ota-固件更新" class="rp-toc-item rp-link" title="OTA 固件更新" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">OTA 固件更新</span></a><a href="#更新实体" class="rp-toc-item rp-link" title="更新实体" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">更新实体</span></a><a href="#重启" class="rp-toc-item rp-link" title="重启" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">重启</span></a><a href="#按钮" class="rp-toc-item rp-link" title="按钮" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#shelly-摄像头" class="rp-toc-item rp-link" title="Shelly 摄像头" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Shelly 摄像头</span></a><a href="#浏览录像和快照" class="rp-toc-item rp-link" title="浏览录像和快照" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">浏览录像和快照</span></a><a href="#shelly-断路器" class="rp-toc-item rp-link" title="Shelly 断路器" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Shelly 断路器</span></a><a href="#shelly-ir-controller-gen4" class="rp-toc-item rp-link" title="Shelly IR Controller Gen4" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Shelly IR Controller Gen4</span></a><a href="#ir-设备和-ir-代码" class="rp-toc-item rp-link" title="IR 设备和 IR 代码" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">IR 设备和 IR 代码</span></a><a href="#红外实体" class="rp-toc-item rp-link" title="红外实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">红外实体</span></a><a href="#shelly-温控阀trv" class="rp-toc-item rp-link" title="Shelly 温控阀（TRV）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Shelly 温控阀（TRV）</span></a><a href="#带阀门附加组件的-shelly-gas" class="rp-toc-item rp-link" title="带阀门附加组件的 Shelly Gas" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">带阀门附加组件的 Shelly Gas</span></a><a href="#coap-端口第-1-代" class="rp-toc-item rp-link" title="CoAP 端口（第 1 代）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">CoAP 端口（第 1 代）</span></a><a href="#虚拟组件" class="rp-toc-item rp-link" title="虚拟组件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">虚拟组件</span></a><a href="#脚本第-2-代及更高版本" class="rp-toc-item rp-link" title="脚本（第 2 代及更高版本）" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">脚本（第 2 代及更高版本）</span></a><a href="#附加信息" class="rp-toc-item rp-link" title="附加信息" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">附加信息</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#收集调试日志" class="rp-toc-item rp-link" title="收集调试日志" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">收集调试日志</span></a><a href="#症状unsupported-firmware-for-device" class="rp-toc-item rp-link" title="症状：&quot;Unsupported firmware for device&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状："Unsupported firmware for device"</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#已知问题和限制" class="rp-toc-item rp-link" title="已知问题和限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知问题和限制</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Picnic
+
+**Picnic** 集成 允许用户从 [Picnic](https://picnic.app) 获取有关订单、配送和购物车内容的信息。
+
+## 配置
+
+要将 Picnic service 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=picnic)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=picnic) 按钮。
+
+- 搜索 **Picnic** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 传感器
+
+此集成提供以下传感器。添加集成时，部分传感器默认处于[禁用状态](/home-assistant/docs/configuration/customizing-entities/index.md#disabling-or-enabling-an-entity)。
+
+| 名称 | 描述 |
+| - | - |
+| 购物车商品数量 | 当前购物车中不同产品的数量。 |
+| 购物车总价 | 当前购物车中产品的总价。 |
+| 所选时段开始 | 所选配送时段的开始时间；如果未选择任何时段，则为 `unknown`。 |
+| 所选时段结束 | 所选配送时段的结束时间；如果未选择任何时段，则为 `unknown`。 |
+| 所选时段最晚下单时间 | 仍可为所选配送时段下单的最晚时间；如果未选择任何时段，则为 `unknown`。 |
+| 所选时段最低订单金额 | 要为所选配送时段下单所需的最低订单金额；如果未选择任何时段，则为 `unknown`。 |
+| 上次订单时段开始 | 上次已下订单的配送时段开始时间 |
+| 上次订单时段结束 | 上次已下订单的配送时段结束时间 |
+| 上次订单状态 | 上次订单的状态，为 `CURRENT`、`CANCELLED` 或 `COMPLETED`。只有在发票邮件发送后才会变为 `COMPLETED`。 |
+| 上次订单最晚下单时间 | 仍可/曾可为上次订单添加产品的最晚时间。 |
+| 上次订单配送时间 | 上次订单的配送时间；如果尚未配送，则为 `unavailable`。 |
+| 上次订单总价 | 上次订单的总价。 |
+| 下次配送预计到达开始 | 下次配送预计到达时间窗口的开始；如果司机已在途中，会变得更精确。 |
+| 下次配送预计到达结束 | 下次配送预计到达时间窗口的结束。 |
+| 下次配送预计到达时间 | 根据配送车辆的实时位置得出的下次配送精确预计到达时间。仅在配送前不久可用，否则为 `unknown`。 |
+| 下次配送时段开始 | 下次配送的配送时段开始时间。 |
+| 下次配送时段结束 | 下次配送的配送时段结束时间。 |
+
+## 购物车
+
+此集成提供一个包含购物车内容的列表。该列表以[待办事项列表](/home-assistant/integrations/todo/index.md)的形式提供，也可在 Home Assistant 实例主侧边栏的待办事项列表仪表盘中找到。
+
+你可以通过在 **添加项目** 字段中输入名称来将产品添加到购物车。与[将产品添加到购物车](/home-assistant/actions/picnic.add_product/index.md)动作一样，Picnic 会搜索该产品并将第一个结果添加到你的购物车。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/index.md)。

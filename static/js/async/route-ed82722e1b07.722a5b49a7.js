@@ -1,0 +1,16 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["qt"],{xP(e,s,n){n.N(s);var t=n.r("X1"),r=n.r("l");function o(e){let s={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...r.R(),...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(s.h1,{id:"home-assistant-是免费的吗",children:[(0,t.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-是免费的吗",children:"#"}),"Home Assistant 是免费的吗？"]}),`
+`,(0,t.jsx)(s.p,{children:"是的。Home Assistant 免费且开源。使用它无需订阅，也没有任何功能被付费墙锁定。您可以安装它，连接任意数量的设备，并随心所欲地创建任意数量的自动化和仪表盘，而无需为软件本身付费。"}),`
+`,(0,t.jsxs)(s.p,{children:["Home Assistant 项目由 ",(0,t.jsx)(s.a,{href:"https://www.openhomefoundation.org",rel:"noopener noreferrer",target:"_blank",children:"Open Home Foundation"})," 运营，这是一个致力于让智能家居技术保持私密、安全和开放的非营利组织。"]}),`
+`,(0,t.jsx)(s.p,{children:"少数内容是付费的，但始终是可选的："}),`
+`,(0,t.jsxs)(s.ul,{children:[`
+`,(0,t.jsxs)(s.li,{children:["运行 Home Assistant 的硬件。",(0,t.jsx)(s.a,{href:"https://www.home-assistant.io/green/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Green"})," 是推荐的即插即用选项，但您也可以使用自己的 Raspberry Pi、迷你电脑或虚拟机。"]}),`
+`,(0,t.jsxs)(s.li,{children:[(0,t.jsx)(s.a,{href:"https://www.nabucasa.com",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Link"}),"，一项可选的订阅服务，用于支付托管服务的费用，例如便捷的远程访问以及与 Apple Home、Google Home 和 Amazon Alexa 的集成。Home Assistant Link 的收入直接用于资助 Home Assistant 本身的开发。"]}),`
+`,(0,t.jsxs)(s.li,{children:["可选配件，例如支持 Zigbee、Thread 和 Matter 的 ",(0,t.jsx)(s.a,{href:"https://www.home-assistant.io/connect/zbt-2/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Connect ZBT-2"}),"，或用于本地语音控制的 ",(0,t.jsx)(s.a,{href:"https://www.home-assistant.io/voice-pe/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Voice Preview Edition"}),"。"]}),`
+`]}),`
+`,(0,t.jsx)(s.p,{children:"使用 Home Assistant 从不需要这些中的任何一项。完整的软件永远免费。"}),`
+`,(0,t.jsx)(s.p,{children:"了解更多："}),`
+`,(0,t.jsxs)(s.ul,{children:[`
+`,(0,t.jsx)(s.li,{children:(0,t.jsx)(s.a,{href:"https://www.home-assistant.io/green/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Green"})}),`
+`,(0,t.jsx)(s.li,{children:(0,t.jsx)(s.a,{href:"https://www.nabucasa.com",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Link"})}),`
+`,(0,t.jsx)(s.li,{children:(0,t.jsx)(s.a,{href:"https://www.openhomefoundation.org",rel:"noopener noreferrer",target:"_blank",children:"Open Home Foundation"})}),`
+`]})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...r.R(),...e.components};return s?(0,t.jsx)(s,{...e,children:(0,t.jsx)(o,{...e})}):o(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Ffaq%2Fis-it-free.md"]={toc:[],title:"Home Assistant 是免费的吗？",headingTitle:"Home Assistant 是免费的吗？",frontmatter:{title:"Home Assistant 是免费的吗？",description:"是的。Home Assistant 免费且开源。使用它无需订阅，也没有任何功能被付费墙锁定。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"是的。Home Assistant 免费且开源。使用它无需订阅，也没有任何功能被付费墙锁定。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},n.d(s,{},{default:a})}}]);

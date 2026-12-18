@@ -1,0 +1,8 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["15z"],{H71(s,e,t){t.N(e);var n=t.r("X1"),i=t.r("l");function a(s){let e={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...i.R(),...s.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(e.h1,{id:"发现无法作为任何标记开头的字符-t",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#发现无法作为任何标记开头的字符-t",children:"#"}),"发现无法作为任何标记开头的字符 '\\t'"]}),`
+`,(0,n.jsx)(e.p,{children:"这个错误意味着在你的某个 YAML 配置文件中使用了制表符而不是两个空格。将制表符替换为两个空格，错误就会消失。"}),`
+`,(0,n.jsx)(e.p,{children:"只有当你手动编辑 YAML 时才需要考虑这个问题。大多数用户从不这样做，因为 集成、仪表盘和 自动化都是通过用户界面配置的。如果你自己没有打开过 YAML 文件，那么这个错误很可能来自某个自定义集成或你从别处复制过来的代码片段。"}),`
+`,(0,n.jsx)(e.p,{children:"了解更多："}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/home-assistant/docs/configuration/yaml/index.html",children:"YAML 语法"})}),`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/home-assistant/faq/index.html#do-i-need-to-learn-yaml-to-use-home-assistant",children:"使用 Home Assistant 需要学习 YAML 吗？"})}),`
+`]})]})}function r(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,n.jsx)(e,{...s,children:(0,n.jsx)(a,{...s})}):a(s)}r.__RSPRESS_PAGE_META={},r.__RSPRESS_PAGE_META["home-assistant%2Ffaq%2Fcharacter_t.md"]={toc:[],title:"发现无法作为任何标记开头的字符 '\\t'",headingTitle:"发现无法作为任何标记开头的字符 '\\t'",frontmatter:{title:"发现无法作为任何标记开头的字符 '\\t'",description:"这个 YAML 错误意味着制表符混入了你的某个配置文件中。请将其替换为两个空格。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"这个 YAML 错误意味着制表符混入了你的某个配置文件中。请将其替换为两个空格。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(e,{},{default:r})}}]);

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可用条件列表 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-e6ce905f2d3b.542278fcbe.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="可用条件列表 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="Home Assistant 中所有可用条件的参考，按集成分组。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/conditions/"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/conditions/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="Home Assistant 中所有可用条件的参考，按集成分组。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/conditions/" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/conditions/index.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="可用条件列表"><a href="#可用条件列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>可用条件列表</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>条件用于控制自动化是否继续运行。触发器响应后，Home Assistant 会检查每一个条件，只有全部条件都通过时才会运行动作。条件可以确保自动化只在应当运行时运行，例如仅在日落后调暗灯光，或仅在你在家时才发送通知。</p>
+<p>请按集成浏览下方清单，或使用站内搜索查找特定条件。每种条件都有独立页面，包含界面操作步骤、示例与完整字段参考。</p>
+<p>刚接触条件？请阅读<a href="/home-assistant/docs/automation/condition/" class="rp-link">自动化中的条件</a>，了解它与触发器和动作如何配合。</p>
+<h2 class="rp-toc-include" id="完整清单"><a href="#完整清单" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>完整清单</h2>
+<h3 class="rp-toc-include" id="通用homeassistant"><a href="#通用homeassistant" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通用（<code>homeassistant</code>）</h3>
+<p>适用于任何实体、时间或触发器的条件，而非仅适用于某一类型的设备。</p>
+<ul>
+<li><a href="/home-assistant/conditions/and/" class="rp-link">与</a>：测试其所有条件是否都通过。</li>
+<li><a href="/home-assistant/conditions/homeassistant.host_reboot_required/" class="rp-link">主机需要重启</a>：测试主机是否需要重启才能应用已安装的更新或已更改的设置。</li>
+<li><a href="/home-assistant/conditions/homeassistant.restart_required/" class="rp-link">需要重启</a>：测试 Home Assistant 是否需要重启才能应用已安装的更新或已更改的设置。</li>
+<li><a href="/home-assistant/conditions/not/" class="rp-link">Not</a>：测试其所有条件是否均不通过。</li>
+<li><a href="/home-assistant/conditions/numeric_state/" class="rp-link">数值状态</a>：测试实体状态中的数字，或其某个属性中的数字，是否高于或低于某个限值。</li>
+<li><a href="/home-assistant/conditions/or/" class="rp-link">Or（或）</a>：测试其条件中是否至少有一个通过。</li>
+<li><a href="/home-assistant/conditions/state/" class="rp-link">状态</a>：测试实体或其某个属性是否具有特定状态。</li>
+<li><a href="/home-assistant/conditions/template/" class="rp-link">模板</a>：测试模板是否渲染为 true。</li>
+<li><a href="/home-assistant/conditions/time/" class="rp-link">时间</a>：测试当前时间是在某个时间之后还是之前，或者今天是否为所选的星期几之一。</li>
+<li><a href="/home-assistant/conditions/trigger/" class="rp-link">由触发器触发</a>：测试是否由特定触发器启动了自动化。</li>
+</ul>
+<h3 class="rp-toc-include" id="air_qualityair_quality"><a href="#air_qualityair_quality" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>air_quality（<code>air_quality</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/air_quality.is_co_cleared/" class="rp-link">一氧化碳已解除</a>：测试一个或多个一氧化碳传感器是否已解除警报。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_co_detected/" class="rp-link">检测到一氧化碳</a>：测试是否有一个或多个一氧化碳传感器正在检测到一氧化碳。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_co_value/" class="rp-link">一氧化碳数值</a>：测试一个或多个实体的一氧化碳浓度。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_co2_value/" class="rp-link">二氧化碳数值</a>：测试一个或多个实体的二氧化碳水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_gas_cleared/" class="rp-link">燃气已解除</a>：测试一个或多个燃气传感器是否已解除警报。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_gas_detected/" class="rp-link">检测到气体</a>：测试一个或多个气体传感器是否正在检测到气体。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_n2o_value/" class="rp-link">一氧化二氮数值</a>：测试一个或多个实体的一氧化二氮水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_no_value/" class="rp-link">一氧化氮数值</a>：测试一个或多个实体的一氧化氮水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_no2_value/" class="rp-link">二氧化氮数值</a>：测试一个或多个实体的二氧化氮水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_ozone_value/" class="rp-link">臭氧值</a>：测试一个或多个实体的臭氧水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_pm1_value/" class="rp-link">PM1 数值</a>：测试一个或多个实体的 PM1 水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_pm10_value/" class="rp-link">PM10 数值</a>：测试一个或多个实体的 PM10 水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_pm25_value/" class="rp-link">PM2.5 值</a>：测试一个或多个实体的 PM2.5 水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_pm4_value/" class="rp-link">PM4 值</a>：测试一个或多个实体的 PM4 水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_radon_value/" class="rp-link">氡浓度值</a>：测试一个或多个实体的氡浓度水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_smoke_cleared/" class="rp-link">烟雾已清除</a>：测试一个或多个烟雾传感器是否已清除。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_smoke_detected/" class="rp-link">检测到烟雾</a>：测试一个或多个烟雾传感器是否检测到烟雾。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_so2_value/" class="rp-link">二氧化硫数值</a>：测试一个或多个实体的二氧化硫水平。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_voc_ratio_value/" class="rp-link">挥发性有机化合物比率值</a>：测试一个或多个实体的挥发性有机化合物比率。</li>
+<li><a href="/home-assistant/conditions/air_quality.is_voc_value/" class="rp-link">挥发性有机化合物值</a>：测试一个或多个实体的挥发性有机化合物水平。</li>
+</ul>
+<h3 class="rp-toc-include" id="alarm_control_panelalarm_control_panel"><a href="#alarm_control_panelalarm_control_panel" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>alarm_control_panel（<code>alarm_control_panel</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_armed/" class="rp-link">警报已布防</a>：测试一个或多个警报是否已布防。</li>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_armed_away/" class="rp-link">警报已设为离家布防</a>：检查一个或多个警报是否处于离家模式布防状态。</li>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_armed_home/" class="rp-link">警报已在家布防</a>：检查一个或多个警报是否处于在家模式布防状态。</li>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_armed_night/" class="rp-link">警报已夜间布防</a>：测试一个或多个警报是否处于夜间模式布防状态。</li>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_armed_vacation/" class="rp-link">警报处于度假布防状态</a>：测试一个或多个警报是否处于度假模式布防状态。</li>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_disarmed/" class="rp-link">Alarm is disarmed</a>：测试一个或多个警报是否已撤防。</li>
+<li><a href="/home-assistant/conditions/alarm_control_panel.is_triggered/" class="rp-link">警报已触发</a>：测试一个或多个警报是否已触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="assist_satelliteassist_satellite"><a href="#assist_satelliteassist_satellite" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>assist_satellite（<code>assist_satellite</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/assist_satellite.is_idle/" class="rp-link">卫星空闲</a>：测试一个或多个 Assist 卫星是否空闲。</li>
+<li><a href="/home-assistant/conditions/assist_satellite.is_listening/" class="rp-link">卫星正在监听</a>：测试一个或多个 Assist 卫星是否正在监听语音命令。</li>
+<li><a href="/home-assistant/conditions/assist_satellite.is_processing/" class="rp-link">卫星正在处理</a>：检查一个或多个 Assist 卫星是否正在处理语音命令。</li>
+<li><a href="/home-assistant/conditions/assist_satellite.is_responding/" class="rp-link">卫星正在响应</a>：测试一个或多个 Assist 卫星是否正在播放响应。</li>
+</ul>
+<h3 class="rp-toc-include" id="batterybattery"><a href="#batterybattery" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>battery（<code>battery</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/battery.is_charging/" class="rp-link">电池正在充电</a>：测试一个或多个电池供电设备是否正在充电。</li>
+<li><a href="/home-assistant/conditions/battery.is_level/" class="rp-link">电池电量</a>：测试电池电量是否高于阈值、低于阈值或处于某个数值范围内。</li>
+<li><a href="/home-assistant/conditions/battery.is_low/" class="rp-link">电池电量低</a>：测试一个或多个电池是否报告电量不足。</li>
+<li><a href="/home-assistant/conditions/battery.is_not_charging/" class="rp-link">电池未在充电</a>：检查一个或多个电池供电设备是否未在充电。</li>
+<li><a href="/home-assistant/conditions/battery.is_not_low/" class="rp-link">电池电量不低</a>：测试一个或多个电池是否未报告电量过低。</li>
+</ul>
+<h3 class="rp-toc-include" id="buttonbutton"><a href="#buttonbutton" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>button（<code>button</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/button.is_being_held/" class="rp-link">按钮正被按住</a>：测试一个或多个按钮是否正被按住。</li>
+</ul>
+<h3 class="rp-toc-include" id="calendarcalendar"><a href="#calendarcalendar" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>calendar（<code>calendar</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/calendar.is_event_active/" class="rp-link">日历事件进行中</a>：测试一个或多个日历是否有正在进行的事件。</li>
+</ul>
+<h3 class="rp-toc-include" id="climateclimate"><a href="#climateclimate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>climate（<code>climate</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/climate.is_cooling/" class="rp-link">恒温器正在制冷</a>：测试一个或多个恒温器是否正在制冷。</li>
+<li><a href="/home-assistant/conditions/climate.is_drying/" class="rp-link">温控器正在除湿</a>：测试一个或多个温控器是否正在除湿。</li>
+<li><a href="/home-assistant/conditions/climate.is_heating/" class="rp-link">温控器正在加热</a>：测试一个或多个温控器是否正在加热。</li>
+<li><a href="/home-assistant/conditions/climate.is_hvac_mode/" class="rp-link">恒温器 HVAC 模式</a>：测试一个或多个恒温器是否设置为特定的 HVAC 模式。</li>
+<li><a href="/home-assistant/conditions/climate.is_off/" class="rp-link">温控器已关闭</a>：测试一个或多个温控器是否处于关闭状态。</li>
+<li><a href="/home-assistant/conditions/climate.is_on/" class="rp-link">恒温器已开启</a>：测试一个或多个恒温器是否已开启。</li>
+<li><a href="/home-assistant/conditions/climate.is_target_humidity/" class="rp-link">恒温器目标湿度</a>：测试一个或多个恒温器的目标湿度。</li>
+<li><a href="/home-assistant/conditions/climate.is_target_temperature/" class="rp-link">恒温器目标温度</a>：测试一个或多个恒温器的目标温度。</li>
+</ul>
+<h3 class="rp-toc-include" id="countercounter"><a href="#countercounter" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>counter（<code>counter</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/counter.is_value/" class="rp-link">计数器值</a>：测试一个或多个计数器的值。</li>
+</ul>
+<h3 class="rp-toc-include" id="covercover"><a href="#covercover" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>cover（<code>cover</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/cover.awning_is_closed/" class="rp-link">遮阳篷已关闭</a>：检查一个或多个遮阳篷是否已关闭。</li>
+<li><a href="/home-assistant/conditions/cover.awning_is_open/" class="rp-link">遮阳篷已打开</a>：测试一个或多个遮阳篷是否已打开。</li>
+<li><a href="/home-assistant/conditions/cover.blind_is_closed/" class="rp-link">百叶窗已关闭</a>：测试一个或多个百叶窗是否已关闭。</li>
+<li><a href="/home-assistant/conditions/cover.blind_is_open/" class="rp-link">百叶窗已打开</a>：测试一个或多个百叶窗是否已打开。</li>
+<li><a href="/home-assistant/conditions/cover.curtain_is_closed/" class="rp-link">窗帘已关闭</a>：测试一个或多个窗帘是否已关闭。</li>
+<li><a href="/home-assistant/conditions/cover.curtain_is_open/" class="rp-link">窗帘已打开</a>：测试一个或多个窗帘是否已打开。</li>
+<li><a href="/home-assistant/conditions/cover.shade_is_closed/" class="rp-link">窗帘已关闭</a>：测试一个或多个窗帘是否已关闭。</li>
+<li><a href="/home-assistant/conditions/cover.shade_is_open/" class="rp-link">遮阳帘已打开</a>：测试一个或多个遮阳帘是否处于打开状态。</li>
+<li><a href="/home-assistant/conditions/cover.shutter_is_closed/" class="rp-link">窗帘已关闭</a>：测试一个或多个窗帘是否已关闭。</li>
+<li><a href="/home-assistant/conditions/cover.shutter_is_open/" class="rp-link">百叶窗已打开</a>：测试一个或多个百叶窗是否已打开。</li>
+</ul>
+<h3 class="rp-toc-include" id="device_automationdevice_automation"><a href="#device_automationdevice_automation" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>device_automation（<code>device_automation</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/device/" class="rp-link">设备</a>：检查设备所提供的某个条件，例如某个灯是否亮着。</li>
+</ul>
+<h3 class="rp-toc-include" id="doordoor"><a href="#doordoor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>door（<code>door</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/door.is_closed/" class="rp-link">门已关闭</a>：测试一个或多个门是否已关闭。</li>
+<li><a href="/home-assistant/conditions/door.is_open/" class="rp-link">门处于打开状态</a>：测试一扇或多扇门是否处于打开状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="fanfan"><a href="#fanfan" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>fan（<code>fan</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/fan.is_off/" class="rp-link">风扇已关闭</a>：测试一个或多个风扇是否已关闭。</li>
+<li><a href="/home-assistant/conditions/fan.is_on/" class="rp-link">风扇已开启</a>：测试一个或多个风扇是否处于开启状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="garage_doorgarage_door"><a href="#garage_doorgarage_door" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>garage_door（<code>garage_door</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/garage_door.is_closed/" class="rp-link">车库门已关闭</a>：测试一扇或多扇车库门是否已关闭。</li>
+<li><a href="/home-assistant/conditions/garage_door.is_open/" class="rp-link">车库门处于打开状态</a>：测试一个或多个车库门是否处于打开状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="gategate"><a href="#gategate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>gate（<code>gate</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/gate.is_closed/" class="rp-link">门已关闭</a>：测试一扇或多扇门是否已关闭。</li>
+<li><a href="/home-assistant/conditions/gate.is_open/" class="rp-link">门处于打开状态</a>：测试一个或多个门是否处于打开状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="humidifierhumidifier"><a href="#humidifierhumidifier" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>humidifier（<code>humidifier</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/humidifier.is_drying/" class="rp-link">加湿器正在干燥</a>：测试一个或多个加湿器是否正在干燥。</li>
+<li><a href="/home-assistant/conditions/humidifier.is_humidifying/" class="rp-link">加湿器正在加湿</a>：测试一个或多个加湿器是否正在加湿。</li>
+<li><a href="/home-assistant/conditions/humidifier.is_mode/" class="rp-link">加湿器处于某模式</a>：检查一个或多个加湿器是否设置为特定模式。</li>
+<li><a href="/home-assistant/conditions/humidifier.is_off/" class="rp-link">加湿器已关闭</a>：测试一个或多个加湿器是否已关闭。</li>
+<li><a href="/home-assistant/conditions/humidifier.is_on/" class="rp-link">加湿器已开启</a>：测试一个或多个加湿器是否已开启。</li>
+<li><a href="/home-assistant/conditions/humidifier.is_target_humidity/" class="rp-link">加湿器目标湿度</a>：测试一个或多个加湿器的目标湿度。</li>
+</ul>
+<h3 class="rp-toc-include" id="humidityhumidity"><a href="#humidityhumidity" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>humidity（<code>humidity</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/humidity.is_value/" class="rp-link">相对湿度</a>：测试一个或多个实体的相对湿度。</li>
+</ul>
+<h3 class="rp-toc-include" id="illuminanceilluminance"><a href="#illuminanceilluminance" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>illuminance（<code>illuminance</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/illuminance.is_detected/" class="rp-link">检测到光照水平</a>：测试一个或多个光照传感器是否检测到光照。</li>
+<li><a href="/home-assistant/conditions/illuminance.is_not_detected/" class="rp-link">未检测到光照</a>：测试一个或多个光照传感器是否未检测到光照。</li>
+<li><a href="/home-assistant/conditions/illuminance.is_value/" class="rp-link">照度</a>：测试一个或多个实体的照度。</li>
+</ul>
+<h3 class="rp-toc-include" id="lawn_mowerlawn_mower"><a href="#lawn_mowerlawn_mower" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>lawn_mower（<code>lawn_mower</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/lawn_mower.is_docked/" class="rp-link">割草机已停靠</a>：测试一台或多台割草机是否已停靠。</li>
+<li><a href="/home-assistant/conditions/lawn_mower.is_encountering_an_error/" class="rp-link">割草机遇到错误</a>：测试一个或多个割草机是否遇到错误。</li>
+<li><a href="/home-assistant/conditions/lawn_mower.is_idle/" class="rp-link">割草机处于空闲状态</a>：测试一台或多台割草机是否处于空闲状态。</li>
+<li><a href="/home-assistant/conditions/lawn_mower.is_mowing/" class="rp-link">割草机正在割草</a>：测试一台或多台割草机是否正在割草。</li>
+<li><a href="/home-assistant/conditions/lawn_mower.is_paused/" class="rp-link">割草机已暂停</a>：测试一台或多台割草机是否已暂停。</li>
+<li><a href="/home-assistant/conditions/lawn_mower.is_returning/" class="rp-link">割草机正在返回</a>：测试一台或多台割草机是否正在返回充电座。</li>
+</ul>
+<h3 class="rp-toc-include" id="lightlight"><a href="#lightlight" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>light（<code>light</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/light.is_brightness/" class="rp-link">灯光亮度</a>：测试一个或多个灯的亮度。</li>
+<li><a href="/home-assistant/conditions/light.is_off/" class="rp-link">灯已关闭</a>：测试一个或多个灯是否处于关闭状态。</li>
+<li><a href="/home-assistant/conditions/light.is_on/" class="rp-link">灯已打开</a>：测试一个或多个灯当前是否已打开。</li>
+</ul>
+<h3 class="rp-toc-include" id="locklock"><a href="#locklock" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>lock（<code>lock</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/lock.is_jammed/" class="rp-link">锁被卡住</a>：测试一个或多个锁是否被卡住。</li>
+<li><a href="/home-assistant/conditions/lock.is_locked/" class="rp-link">锁已上锁</a>：测试一个或多个锁是否已上锁。</li>
+<li><a href="/home-assistant/conditions/lock.is_open/" class="rp-link">锁已打开</a>：测试一个或多个锁是否处于打开状态。</li>
+<li><a href="/home-assistant/conditions/lock.is_unlocked/" class="rp-link">锁处于未锁定状态</a>：测试一个或多个锁是否处于未锁定状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="media_playermedia_player"><a href="#media_playermedia_player" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>media_player（<code>media_player</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/media_player.is_current_source/" class="rp-link">媒体播放器当前信号源</a>：测试一个或多个媒体播放器是否设置为特定信号源。</li>
+<li><a href="/home-assistant/conditions/media_player.is_muted/" class="rp-link">媒体播放器已静音</a>：测试一个或多个媒体播放器是否已静音。</li>
+<li><a href="/home-assistant/conditions/media_player.is_not_playing/" class="rp-link">媒体播放器未在播放</a>：测试一个或多个媒体播放器是否未在播放。</li>
+<li><a href="/home-assistant/conditions/media_player.is_off/" class="rp-link">媒体播放器已关闭</a>：测试一个或多个媒体播放器是否已关闭。</li>
+<li><a href="/home-assistant/conditions/media_player.is_on/" class="rp-link">媒体播放器已开启</a>：测试一个或多个媒体播放器是否已开启。</li>
+<li><a href="/home-assistant/conditions/media_player.is_paused/" class="rp-link">媒体播放器已暂停</a>：测试一个或多个媒体播放器是否处于暂停状态。</li>
+<li><a href="/home-assistant/conditions/media_player.is_playing/" class="rp-link">媒体播放器正在播放</a>：测试一个或多个媒体播放器是否正在播放。</li>
+<li><a href="/home-assistant/conditions/media_player.is_unmuted/" class="rp-link">媒体播放器未静音</a>：测试一个或多个媒体播放器是否未静音。</li>
+<li><a href="/home-assistant/conditions/media_player.is_volume/" class="rp-link">媒体播放器音量</a>：测试一个或多个媒体播放器的音量。</li>
+</ul>
+<h3 class="rp-toc-include" id="moisturemoisture"><a href="#moisturemoisture" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>moisture（<code>moisture</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/moisture.is_detected/" class="rp-link">检测到水分</a>：测试一个或多个水分传感器是否正在检测到水分。</li>
+<li><a href="/home-assistant/conditions/moisture.is_not_detected/" class="rp-link">未检测到水汽</a>：测试一个或多个水汽传感器是否未检测到水汽。</li>
+<li><a href="/home-assistant/conditions/moisture.is_value/" class="rp-link">湿度水平</a>：测试湿度值是高于阈值、低于阈值，还是在某个数值范围内。</li>
+</ul>
+<h3 class="rp-toc-include" id="moonmoon"><a href="#moonmoon" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>moon（<code>moon</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/moon.is_phase/" class="rp-link">月相</a>：测试月亮当前是否处于特定月相。</li>
+<li><a href="/home-assistant/conditions/moon.is_waning/" class="rp-link">月亮正在亏缺</a>：测试月亮是否正在亏缺。</li>
+<li><a href="/home-assistant/conditions/moon.is_waxing/" class="rp-link">月亮渐盈</a>：测试月亮是否处于渐盈阶段。</li>
+</ul>
+<h3 class="rp-toc-include" id="motionmotion"><a href="#motionmotion" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>motion（<code>motion</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/motion.is_detected/" class="rp-link">检测到移动</a>：测试一个或多个移动传感器是否正在检测到移动。</li>
+<li><a href="/home-assistant/conditions/motion.is_not_detected/" class="rp-link">未检测到移动</a>：测试一个或多个移动传感器是否未检测到移动。</li>
+</ul>
+<h3 class="rp-toc-include" id="occupancyoccupancy"><a href="#occupancyoccupancy" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>occupancy（<code>occupancy</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/occupancy.is_detected/" class="rp-link">检测到有人占用</a>：测试一个或多个占用传感器是否报告某个空间正被占用。</li>
+<li><a href="/home-assistant/conditions/occupancy.is_not_detected/" class="rp-link">未检测到占用</a>：测试一个或多个占用传感器是否报告空间未被占用。</li>
+</ul>
+<h3 class="rp-toc-include" id="powerpower"><a href="#powerpower" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>power（<code>power</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/power.is_value/" class="rp-link">功率值</a>：测试一个或多个实体的功率值。</li>
+</ul>
+<h3 class="rp-toc-include" id="remoteremote"><a href="#remoteremote" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>remote（<code>remote</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/remote.is_off/" class="rp-link">遥控器已关闭</a>：测试一个或多个遥控器是否处于关闭状态。</li>
+<li><a href="/home-assistant/conditions/remote.is_on/" class="rp-link">遥控器已开启</a>：测试一个或多个遥控器是否已开启。</li>
+</ul>
+<h3 class="rp-toc-include" id="scheduleschedule"><a href="#scheduleschedule" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>schedule（<code>schedule</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/schedule.is_off/" class="rp-link">日程已关闭</a>：测试一个或多个日程块当前是否未处于活动状态。</li>
+<li><a href="/home-assistant/conditions/schedule.is_on/" class="rp-link">日程处于开启状态</a>：测试一个或多个日程块当前是否处于活动状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="selectselect"><a href="#selectselect" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>select（<code>select</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/select.is_option_selected/" class="rp-link">下拉菜单选项被选中</a>：测试一个或多个下拉菜单是否选中了特定选项。</li>
+</ul>
+<h3 class="rp-toc-include" id="sirensiren"><a href="#sirensiren" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>siren（<code>siren</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/siren.is_off/" class="rp-link">警报器已关闭</a>：测试一个或多个警报器是否处于关闭状态。</li>
+<li><a href="/home-assistant/conditions/siren.is_on/" class="rp-link">警报器已开启</a>：测试一个或多个警报器是否已开启。</li>
+</ul>
+<h3 class="rp-toc-include" id="sunsun"><a href="#sunsun" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>sun（<code>sun</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/sun/" class="rp-link">太阳</a>：较早的条件，用于测试当前时间是在日出或日落之前还是之后。</li>
+<li><a href="/home-assistant/conditions/sun.elevation/" class="rp-link">太阳高度角</a>：将太阳的高度角与您设置的阈值进行比较。</li>
+<li><a href="/home-assistant/conditions/sun.is_ascending/" class="rp-link">太阳正在上升</a>：测试太阳是否正在上升。</li>
+<li><a href="/home-assistant/conditions/sun.is_blue_hour/" class="rp-link">处于蓝调时刻</a>：测试当前是否处于蓝调时刻，可选指定特定时段。</li>
+<li><a href="/home-assistant/conditions/sun.is_descending/" class="rp-link">太阳正在下沉</a>：测试太阳是否正在下沉。</li>
+<li><a href="/home-assistant/conditions/sun.is_evening_twilight/" class="rp-link">处于傍晚暮色</a>：测试当前是否处于傍晚暮色，可选指定暮色类型。</li>
+<li><a href="/home-assistant/conditions/sun.is_golden_hour/" class="rp-link">黄金时刻</a>：测试当前是否处于黄金时刻，可选指定时段。</li>
+<li><a href="/home-assistant/conditions/sun.is_midnight_sun/" class="rp-link">现在是极昼</a>：测试当前是否为极昼。</li>
+<li><a href="/home-assistant/conditions/sun.is_morning_twilight/" class="rp-link">处于晨曦时段</a>：测试当前是否处于晨曦时段，可选指定具体类型。</li>
+<li><a href="/home-assistant/conditions/sun.is_night/" class="rp-link">夜晚</a>：测试当前是否为夜晚。</li>
+<li><a href="/home-assistant/conditions/sun.is_polar_night/" class="rp-link">极夜</a>：测试当前是否为极夜。</li>
+<li><a href="/home-assistant/conditions/sun.is_set/" class="rp-link">太阳已落山</a>：测试太阳是否已落山。</li>
+<li><a href="/home-assistant/conditions/sun.is_up/" class="rp-link">太阳已升起</a>：测试太阳是否已升起。</li>
+</ul>
+<h3 class="rp-toc-include" id="switchswitch"><a href="#switchswitch" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switch（<code>switch</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/switch.is_off/" class="rp-link">开关处于关闭状态</a>：测试一个或多个开关是否处于关闭状态。</li>
+<li><a href="/home-assistant/conditions/switch.is_on/" class="rp-link">开关处于开启状态</a>：测试一个或多个开关是否处于开启状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="temperaturetemperature"><a href="#temperaturetemperature" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>temperature（<code>temperature</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/temperature.is_value/" class="rp-link">温度值</a>：测试温度值是否高于阈值、低于阈值，或在某个数值范围内。</li>
+</ul>
+<h3 class="rp-toc-include" id="texttext"><a href="#texttext" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>text（<code>text</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/text.is_equal_to/" class="rp-link">文本等于</a>：测试一个或多个文本实体是否等于指定值。</li>
+</ul>
+<h3 class="rp-toc-include" id="timertimer"><a href="#timertimer" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>timer（<code>timer</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/timer.is_active/" class="rp-link">计时器处于活动状态</a>：测试一个或多个计时器是否处于活动状态。</li>
+<li><a href="/home-assistant/conditions/timer.is_idle/" class="rp-link">计时器处于空闲状态</a>：测试一个或多个计时器是否处于空闲状态。</li>
+<li><a href="/home-assistant/conditions/timer.is_paused/" class="rp-link">计时器已暂停</a>：测试一个或多个计时器是否处于暂停状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="todotodo"><a href="#todotodo" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>todo（<code>todo</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/todo.all_completed/" class="rp-link">所有待办事项已完成</a>：测试一个或多个待办列表中的所有待办事项是否都已完成。</li>
+<li><a href="/home-assistant/conditions/todo.incomplete/" class="rp-link">未完成的待办事项</a>：测试一个或多个待办列表中未完成待办事项的数量。</li>
+</ul>
+<h3 class="rp-toc-include" id="updateupdate"><a href="#updateupdate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>update（<code>update</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/update.is_available/" class="rp-link">有可用更新</a>：测试是否有一个或多个更新可用。</li>
+<li><a href="/home-assistant/conditions/update.is_not_available/" class="rp-link">更新不可用</a>：测试一个或多个更新是否不可用。</li>
+</ul>
+<h3 class="rp-toc-include" id="vacuumvacuum"><a href="#vacuumvacuum" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>vacuum（<code>vacuum</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/vacuum.is_cleaning/" class="rp-link">吸尘器正在清扫</a>：当吸尘器正在清扫时通过。</li>
+<li><a href="/home-assistant/conditions/vacuum.is_docked/" class="rp-link">吸尘器已停靠</a>：当吸尘器已停靠时通过。</li>
+<li><a href="/home-assistant/conditions/vacuum.is_encountering_an_error/" class="rp-link">吸尘器遇到错误</a>：当吸尘器处于错误状态时通过。</li>
+<li><a href="/home-assistant/conditions/vacuum.is_paused/" class="rp-link">吸尘器已暂停</a>：当吸尘器处于暂停状态时通过。</li>
+<li><a href="/home-assistant/conditions/vacuum.is_returning/" class="rp-link">吸尘器正在返回</a>：当吸尘器正在返回充电座时通过。</li>
+</ul>
+<h3 class="rp-toc-include" id="valvevalve"><a href="#valvevalve" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>valve（<code>valve</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/valve.is_closed/" class="rp-link">阀门已关闭</a>：测试一个或多个阀门是否已关闭。</li>
+<li><a href="/home-assistant/conditions/valve.is_open/" class="rp-link">阀门已打开</a>：测试一个或多个阀门是否处于打开状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="vibrationvibration"><a href="#vibrationvibration" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>vibration（<code>vibration</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/vibration.is_detected/" class="rp-link">检测到振动</a>：测试一个或多个振动传感器是否正在检测到振动。</li>
+<li><a href="/home-assistant/conditions/vibration.is_not_detected/" class="rp-link">未检测到振动</a>：测试一个或多个振动传感器是否未检测到振动。</li>
+</ul>
+<h3 class="rp-toc-include" id="water_heaterwater_heater"><a href="#water_heaterwater_heater" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>water_heater（<code>water_heater</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/water_heater.is_off/" class="rp-link">热水器已关闭</a>：测试一个或多个热水器是否处于关闭状态。</li>
+<li><a href="/home-assistant/conditions/water_heater.is_on/" class="rp-link">热水器已开启</a>：测试一个或多个热水器是否已开启。</li>
+<li><a href="/home-assistant/conditions/water_heater.is_operation_mode/" class="rp-link">热水器运行模式</a>：测试一个或多个热水器是否被设置为特定运行模式。</li>
+<li><a href="/home-assistant/conditions/water_heater.is_target_temperature/" class="rp-link">热水器目标温度</a>：测试一个或多个热水器的温度设定值。</li>
+</ul>
+<h3 class="rp-toc-include" id="windowwindow"><a href="#windowwindow" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>window（<code>window</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/window.is_closed/" class="rp-link">窗户已关闭</a>：测试一个或多个窗户是否已关闭。</li>
+<li><a href="/home-assistant/conditions/window.is_open/" class="rp-link">窗户处于打开状态</a>：测试一个或多个窗户是否处于打开状态。</li>
+</ul>
+<h3 class="rp-toc-include" id="zonezone"><a href="#zonezone" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>zone（<code>zone</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/zone/" class="rp-link">地理位置区域</a>：较旧的条件，用于测试人员、设备跟踪器或其他具有位置信息的实体是否位于某个地理位置区域（zone）中。</li>
+<li><a href="/home-assistant/conditions/zone.in_zone/" class="rp-link">位于地理位置区域中</a>：测试一个或多个人或设备追踪器是否位于某个地理位置区域中。</li>
+<li><a href="/home-assistant/conditions/zone.not_in_zone/" class="rp-link">不在地理位置区域中</a>：测试一个或多个人员或设备跟踪器是否不在某个地理位置区域中。</li>
+<li><a href="/home-assistant/conditions/zone.occupancy_is_detected/" class="rp-link">检测到地理区域有人</a>：测试一个或多个地理区域是否有人。</li>
+<li><a href="/home-assistant/conditions/zone.occupancy_is_not_detected/" class="rp-link">地理区域（zone）未检测到有人占用</a>：测试一个或多个地理区域是否无人。</li>
+</ul>
+<h3 class="rp-toc-include" id="zwave_jszwave_js"><a href="#zwave_jszwave_js" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>zwave_js（<code>zwave_js</code>）</h3>
+<ul>
+<li><a href="/home-assistant/conditions/zwave_js.config_parameter/" class="rp-link">Z-Wave JS 配置参数</a>：测试一个或多个 Z-Wave JS 节点上的配置参数是否具有给定值。</li>
+<li><a href="/home-assistant/conditions/zwave_js.node_status/" class="rp-link">Z-Wave JS 节点状态</a>：测试一个或多个 Z-Wave JS 节点是否具有给定状态。</li>
+<li><a href="/home-assistant/conditions/zwave_js.value/" class="rp-link">Z-Wave JS value</a>：测试一个或多个节点上的 Z-Wave 值是否等于给定值。</li>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/home-assistant/common-tasks/" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>常见任务</span></span></a><a href="/home-assistant/connectivity/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>连接方式</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#完整清单" class="rp-toc-item rp-link" title="完整清单" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">完整清单</span></a><a href="#通用homeassistant" class="rp-toc-item rp-link" title="通用（homeassistant）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通用（<code>homeassistant</code>）</span></a><a href="#air_qualityair_quality" class="rp-toc-item rp-link" title="air_quality（air_quality）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">air_quality（<code>air_quality</code>）</span></a><a href="#alarm_control_panelalarm_control_panel" class="rp-toc-item rp-link" title="alarm_control_panel（alarm_control_panel）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">alarm_control_panel（<code>alarm_control_panel</code>）</span></a><a href="#assist_satelliteassist_satellite" class="rp-toc-item rp-link" title="assist_satellite（assist_satellite）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">assist_satellite（<code>assist_satellite</code>）</span></a><a href="#batterybattery" class="rp-toc-item rp-link" title="battery（battery）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">battery（<code>battery</code>）</span></a><a href="#buttonbutton" class="rp-toc-item rp-link" title="button（button）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">button（<code>button</code>）</span></a><a href="#calendarcalendar" class="rp-toc-item rp-link" title="calendar（calendar）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">calendar（<code>calendar</code>）</span></a><a href="#climateclimate" class="rp-toc-item rp-link" title="climate（climate）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">climate（<code>climate</code>）</span></a><a href="#countercounter" class="rp-toc-item rp-link" title="counter（counter）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">counter（<code>counter</code>）</span></a><a href="#covercover" class="rp-toc-item rp-link" title="cover（cover）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">cover（<code>cover</code>）</span></a><a href="#device_automationdevice_automation" class="rp-toc-item rp-link" title="device_automation（device_automation）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">device_automation（<code>device_automation</code>）</span></a><a href="#doordoor" class="rp-toc-item rp-link" title="door（door）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">door（<code>door</code>）</span></a><a href="#fanfan" class="rp-toc-item rp-link" title="fan（fan）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">fan（<code>fan</code>）</span></a><a href="#garage_doorgarage_door" class="rp-toc-item rp-link" title="garage_door（garage_door）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">garage_door（<code>garage_door</code>）</span></a><a href="#gategate" class="rp-toc-item rp-link" title="gate（gate）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">gate（<code>gate</code>）</span></a><a href="#humidifierhumidifier" class="rp-toc-item rp-link" title="humidifier（humidifier）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">humidifier（<code>humidifier</code>）</span></a><a href="#humidityhumidity" class="rp-toc-item rp-link" title="humidity（humidity）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">humidity（<code>humidity</code>）</span></a><a href="#illuminanceilluminance" class="rp-toc-item rp-link" title="illuminance（illuminance）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">illuminance（<code>illuminance</code>）</span></a><a href="#lawn_mowerlawn_mower" class="rp-toc-item rp-link" title="lawn_mower（lawn_mower）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">lawn_mower（<code>lawn_mower</code>）</span></a><a href="#lightlight" class="rp-toc-item rp-link" title="light（light）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">light（<code>light</code>）</span></a><a href="#locklock" class="rp-toc-item rp-link" title="lock（lock）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">lock（<code>lock</code>）</span></a><a href="#media_playermedia_player" class="rp-toc-item rp-link" title="media_player（media_player）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">media_player（<code>media_player</code>）</span></a><a href="#moisturemoisture" class="rp-toc-item rp-link" title="moisture（moisture）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">moisture（<code>moisture</code>）</span></a><a href="#moonmoon" class="rp-toc-item rp-link" title="moon（moon）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">moon（<code>moon</code>）</span></a><a href="#motionmotion" class="rp-toc-item rp-link" title="motion（motion）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">motion（<code>motion</code>）</span></a><a href="#occupancyoccupancy" class="rp-toc-item rp-link" title="occupancy（occupancy）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">occupancy（<code>occupancy</code>）</span></a><a href="#powerpower" class="rp-toc-item rp-link" title="power（power）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">power（<code>power</code>）</span></a><a href="#remoteremote" class="rp-toc-item rp-link" title="remote（remote）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">remote（<code>remote</code>）</span></a><a href="#scheduleschedule" class="rp-toc-item rp-link" title="schedule（schedule）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">schedule（<code>schedule</code>）</span></a><a href="#selectselect" class="rp-toc-item rp-link" title="select（select）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">select（<code>select</code>）</span></a><a href="#sirensiren" class="rp-toc-item rp-link" title="siren（siren）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">siren（<code>siren</code>）</span></a><a href="#sunsun" class="rp-toc-item rp-link" title="sun（sun）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">sun（<code>sun</code>）</span></a><a href="#switchswitch" class="rp-toc-item rp-link" title="switch（switch）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switch（<code>switch</code>）</span></a><a href="#temperaturetemperature" class="rp-toc-item rp-link" title="temperature（temperature）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">temperature（<code>temperature</code>）</span></a><a href="#texttext" class="rp-toc-item rp-link" title="text（text）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">text（<code>text</code>）</span></a><a href="#timertimer" class="rp-toc-item rp-link" title="timer（timer）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">timer（<code>timer</code>）</span></a><a href="#todotodo" class="rp-toc-item rp-link" title="todo（todo）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">todo（<code>todo</code>）</span></a><a href="#updateupdate" class="rp-toc-item rp-link" title="update（update）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">update（<code>update</code>）</span></a><a href="#vacuumvacuum" class="rp-toc-item rp-link" title="vacuum（vacuum）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">vacuum（<code>vacuum</code>）</span></a><a href="#valvevalve" class="rp-toc-item rp-link" title="valve（valve）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">valve（<code>valve</code>）</span></a><a href="#vibrationvibration" class="rp-toc-item rp-link" title="vibration（vibration）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">vibration（<code>vibration</code>）</span></a><a href="#water_heaterwater_heater" class="rp-toc-item rp-link" title="water_heater（water_heater）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">water_heater（<code>water_heater</code>）</span></a><a href="#windowwindow" class="rp-toc-item rp-link" title="window（window）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">window（<code>window</code>）</span></a><a href="#zonezone" class="rp-toc-item rp-link" title="zone（zone）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">zone（<code>zone</code>）</span></a><a href="#zwave_jszwave_js" class="rp-toc-item rp-link" title="zwave_js（zwave_js）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">zwave_js（<code>zwave_js</code>）</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

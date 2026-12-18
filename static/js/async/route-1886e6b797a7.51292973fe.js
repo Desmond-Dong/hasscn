@@ -1,0 +1,15 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["4y6"],{V3Q(s,e,r){r.N(e);var t=r.r("X1"),n=r.r("l");function i(s){let e={a:"a",h1:"h1",h2:"h2",img:"img",li:"li",ol:"ol",p:"p",strong:"strong",...n.R(),...s.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(e.h1,{id:"os-分区上的文件系统检查失败",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#os-分区上的文件系统检查失败",children:"#"}),"OS 分区上的文件系统检查失败"]}),`
+`,(0,t.jsxs)(e.h2,{id:"问题所在",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#问题所在",children:"#"}),"问题所在"]}),`
+`,(0,t.jsx)(e.p,{children:"每次启动时，Home Assistant 都会检查其存储分区的完整性。此次检查在其中一个 OS 分区上未能成功完成。这可能意味着文件系统已损坏，在这种情况下，文件可能会丢失、无法读取或处于不一致的状态。在意外断电后，检查也可能在启动过程中被中断，而没有任何内容受损。"}),`
+`,(0,t.jsx)(e.p,{children:"这最常见的原因是意外断电或存储设备（SD 卡、USB 驱动器或 eMMC）出现故障。"}),`
+`,(0,t.jsx)(e.p,{children:"您的数据分区（存储您的配置、自动化和附加组件）位于单独的分区上，不受此问题影响。"}),`
+`,(0,t.jsxs)(e.h2,{id:"解决方法",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#解决方法",children:"#"}),"解决方法"]}),`
+`,(0,t.jsxs)(e.p,{children:["请先尝试重启您的系统。Home Assistant OS 使用两个 OS 槽位，因此系统可能会自动切换到健康的槽位，下次启动时检查可能会通过。您可以前往 ",(0,t.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/hardware/",rel:"noopener noreferrer",target:"_blank",children:(0,t.jsx)(e.img,{src:"https://my.home-assistant.io/badges/hardware.svg",alt:"Open Settings > System > Hardware in your Home Assistant instance."})})," 重启系统。然后，选择右上角的电源 [mdi:power] 图标，选择 ",(0,t.jsx)(e.strong,{children:"More options"}),"，然后选择 ",(0,t.jsx)(e.strong,{children:"Reboot system"}),"。"]}),`
+`,(0,t.jsx)(e.p,{children:"如果问题仍然存在，并且存放 OS 的存储设备正在出现故障，您可以在不丢失数据的情况下更换它："}),`
+`,(0,t.jsxs)(e.ol,{children:[`
+`,(0,t.jsx)(e.li,{children:"在新设备上安装 Home Assistant OS。"}),`
+`,(0,t.jsx)(e.li,{children:"将存放您数据分区的设备连接到新安装的系统。"}),`
+`,(0,t.jsx)(e.li,{children:"Home Assistant OS 将检测到现有数据并提示您采用它，让您从上次中断的地方继续。"}),`
+`]}),`
+`,(0,t.jsx)(e.p,{children:"如果您的数据分区与 OS 位于同一物理设备上，请在更换存储设备之前，确保您已将最近的备份下载到另一台设备上。"}),`
+`,(0,t.jsx)(e.p,{children:(0,t.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/supervisor_backups/",rel:"noopener noreferrer",target:"_blank",children:(0,t.jsx)(e.img,{src:"https://my.home-assistant.io/badges/supervisor_backups.svg",alt:"Open Backups in your Home Assistant instance."})})})]})}function a(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...n.R(),...s.components};return e?(0,t.jsx)(e,{...s,children:(0,t.jsx)(i,{...s})}):i(s)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fmore-info%2Funhealthy%2Fos_filesystem_check_error.md"]={toc:[{id:"问题所在",text:"问题所在",depth:2},{id:"解决方法",text:"解决方法",depth:2}],title:"OS 分区上的文件系统检查失败",headingTitle:"OS 分区上的文件系统检查失败",frontmatter:{title:"OS 分区上的文件系统检查失败",description:"有关 Home Assistant OS 分区上的文件系统检查失败时该如何处理的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"有关 Home Assistant OS 分区上的文件系统检查失败时该如何处理的更多信息。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},r.d(e,{},{default:a})}}]);

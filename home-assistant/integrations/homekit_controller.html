@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeKit Device - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-a1bbf372177d.b99b7c1ff8.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="HomeKit Device - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="关于如何在 Home Assistant 中集成您的 HomeKit 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/homekit_controller.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/homekit_controller.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="关于如何在 Home Assistant 中集成您的 HomeKit 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/homekit_controller.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/homekit_controller/device_automation_start.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/homekit_controller/device_automation_triggers.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/homekit_controller/device_automation_new.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/homekit_controller/device_automation_finish.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_events.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/homekit_controller.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><p><a href="https://developer.apple.com/apple-home/" target="_blank" rel="noopener noreferrer" class="rp-link">HomeKit</a> 设备集成允许您将带有“Works with HomeKit”标志的配件连接到 Home Assistant。请勿将此集成与 <a href="/home-assistant/integrations/homekit/" class="rp-link">HomeKit Bridge</a> 集成混淆，后者允许您通过 HomeKit 控制 Home Assistant 设备。</p>
+<h1 class="rp-toc-include" id="添加-homekit-设备"><a href="#添加-homekit-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>添加 HomeKit 设备</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>将 HomeKit 设备添加到 Home Assistant 有不同的方法：</p>
+<ul>
+<li><a href="#adding-a-homekit-device-via-ethernet-or-wi-fi" class="rp-link">通过以太网或 Wi-Fi</a></li>
+<li><a href="#adding-a-homekit-device-through-bluetooth" class="rp-link">通过蓝牙</a></li>
+<li><a href="#adding-a-homekit-device-through-thread" class="rp-link">通过 Thread</a>
+<ul>
+<li><a href="#adding-a-homekit-device-to-a-thread-network-via-home-assistant" class="rp-link">使用 Home Assistant 首选的 Thread 网络</a></li>
+<li><a href="#adding-a-homekit-device-via-apple-thread-border-router" class="rp-link">使用 Apple Thread 边界路由器</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="通过以太网或-wi-fi-添加-homekit-设备"><a href="#通过以太网或-wi-fi-添加-homekit-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过以太网或 Wi-Fi 添加 HomeKit 设备</h2>
+<p>当 HomeKit <a href="#supported-devices" class="rp-link">兼容设备</a>准备好配对时，HomeKit 设备集成会自动检测您网络上的这些设备。</p>
+<h3 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h3>
+<ul>
+<li>如果您没有 <a href="/home-assistant/integrations/default_config/" class="rp-link"><code>default_config</code></a> 集成，请在您的 <code>configuration.yaml</code> 文件中添加 <a href="/home-assistant/integrations/zeroconf/" class="rp-link"><code>zeroconf</code></a>。</li>
+<li>找到您的 HomeKit 配对码。配对码位于设备本身或包装上。如果您的设备有屏幕，配对码可能会显示在屏幕上。
+<ul>
+<li>如果您没有配对码，则无法找回。在这种情况下，您需要联系制造商以了解可用的选项。</li>
+</ul>
+</li>
+<li>确保您的设备已通电。</li>
+<li>确保设备在您的网络上，但未与其他 HomeKit 控制器配对。根据设备的不同，您需要执行不同的步骤：
+<ul>
+<li>如果您的设备尚未加入网络：将设备加入您的网络：
+<ul>
+<li>按照制造商的说明将设备加入网络</li>
+<li>如果设备仅支持 HomeKit（例如 Koogeek LS1 灯带），请先与 Apple 家庭（Home）应用配对，然后执行下一步。</li>
+</ul>
+</li>
+<li>如果您的设备已在网络中，但已通过 HomeKit 与 Apple 设备配对：请在 Apple 家庭（Home）应用中<strong>移除</strong>该设备。
+<ul>
+<li>否则您将无法将其与 Home Assistant 配对。</li>
+</ul>
+</li>
+<li><strong>说明：</strong> 将设备添加到家庭（Home）应用然后再移除它有两个作用：
+<ul>
+<li>它会将设备添加到您的网络中。即使您从应用中移除了设备，它仍会保留在网络中。</li>
+<li>从应用中移除设备后，设备便可以直接与 Home Assistant 的 HomeKit 设备集成配对。HomeKit 设备一次只能与一个控制器配对。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="通过以太网或-wi-fi-添加-homekit-设备-1"><a href="#通过以太网或-wi-fi-添加-homekit-设备-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过以太网或 Wi-Fi 添加 HomeKit 设备</h3>
+<ol>
+<li>
+<p>设备应该已在<strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>下被发现。</p>
+</li>
+<li>
+<p>在 HomeKit 设备集成上，选择<strong>配置</strong>。</p>
+<p><img src="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png" alt="HomeKit integration"/></p>
+</li>
+<li>
+<p>输入您的 HomeKit 配对码。</p>
+<ul>
+<li>将设备添加到一个房间并选择<strong>完成</strong>。</li>
+<li>设备现在应该已添加到您的 Home Assistant 实例中。</li>
+</ul>
+</li>
+<li>
+<p>一旦 Home Assistant 配置为与该设备配合使用，您可以通过 <a href="/home-assistant/integrations/homekit/" class="rp-link"><code>HomeKit Bridge</code></a> 集成将其导出回 Siri 和 Apple 家庭（Home）。</p>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="通过蓝牙添加-homekit-设备"><a href="#通过蓝牙添加-homekit-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过蓝牙添加 HomeKit 设备</h2>
+<p>您可以通过<a href="/home-assistant/integrations/bluetooth" class="rp-link">蓝牙</a>将 HomeKit <a href="#supported-devices" class="rp-link">兼容设备</a>添加到 Home Assistant。</p>
+<h3 class="rp-toc-include" id="前提条件-1"><a href="#前提条件-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h3>
+<ul>
+<li>找到您的 HomeKit 配对码。配对码位于设备本身或包装上。如果您的设备有屏幕，配对码可能会显示在屏幕上。
+<ul>
+<li>如果您没有配对码，则无法找回。在这种情况下，您需要联系制造商以了解可用的选项。</li>
+</ul>
+</li>
+<li>如果您的 Home Assistant 实例本身不支持蓝牙，请使用 ESPHome 蓝牙代理。
+<ul>
+<li>如果您的 Home Assistant 设备距离您要配对的设备太远，代理也会很有帮助。</li>
+</ul>
+</li>
+<li>如果您的 HomeKit 设备之前使用过 Thread，或者仍与 iOS 配对，请重置该设备。
+<ul>
+<li>HomeKit 设备一次只能与一个控制器配对。</li>
+<li>如果它之前曾处于 Thread 网络中，设备可能会记住其他网络的 Thread 凭据。重置可确保设备未连接到任何 Thread 网络。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="通过蓝牙添加-homekit-设备-1"><a href="#通过蓝牙添加-homekit-设备-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过蓝牙添加 HomeKit 设备</h3>
+<ol>
+<li>
+<p>为您的 HomeKit 设备通电。</p>
+<ul>
+<li>如果您已启用蓝牙，设备应该会在<strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>下被发现。</li>
+</ul>
+</li>
+<li>
+<p>在 HomeKit Bridge 集成上，选择<strong>配置</strong>。</p>
+<p><img src="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png" alt="HomeKit integration"/></p>
+</li>
+<li>
+<p>要配对设备，请输入 HomeKit 配对码。</p>
+<ul>
+<li>要配对电池供电的设备，您可能需要按下设备上的按钮将其唤醒。</li>
+<li>蓝牙设备的配对时间可能明显长于 IP 设备。</li>
+<li>将设备添加到一个房间并<strong>完成</strong>。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="通过-thread-添加-homekit-设备"><a href="#通过-thread-添加-homekit-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 Thread 添加 HomeKit 设备</h2>
+<p>本节介绍了将 HomeKit 设备加入 Thread 网络的方法：</p>
+<ol>
+<li>通过 Home Assistant</li>
+<li>通过 Apple Thread 边界路由器</li>
+</ol>
+<h3 class="rp-toc-include" id="通过-home-assistant-将-homekit-设备添加到-thread-网络"><a href="#通过-home-assistant-将-homekit-设备添加到-thread-网络" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络</h3>
+<p>将 HomeKit <a href="#supported-devices" class="rp-link">兼容设备</a>添加到 Thread 网络有两种方法：</p>
+<ul>
+<li>通过 Home Assistant 首选的 Thread 网络</li>
+<li>通过 <a href="#adding-a-homekit-device-via-apple-thread-border-router" class="rp-link">Apple Thread 边界路由器</a></li>
+</ul>
+<p>本节介绍如何通过 Home Assistant 首选的 Thread 网络添加设备。</p>
+<h4 class="rp-toc-include" id="前提条件-2"><a href="#前提条件-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h4>
+<ul>
+<li>一台支持 Thread 的 HomeKit 设备。包装上的 Thread 标签即表示支持。</li>
+<li>确保 HomeKit 设备已<a href="#adding-a-homekit-device-through-bluetooth" class="rp-link">通过蓝牙加入</a>。</li>
+<li><strong>Thread 网络</strong>：要通过 Thread 使用 HomeKit，您需要一个可正常工作的边界路由器。
+<ul>
+<li>确保您的 Home Assistant 设备与边界路由器位于同一网络（LAN）中。</li>
+<li>确保您想使用的 Thread 网络已被 Home Assistant 识别，并在 Thread 配置中标记为<strong>首选网络</strong>。</li>
+<li>如果您有 Home Assistant Yellow、Connect ZBT-1 或 Connect ZBT-2，您可以启用 Thread 来设置 Open Thread 边界路由器，从而建立 Thread 网络。
+<ul>
+<li>关于<a href="https://support.nabucasa.com/hc/articles/25742476767517" target="_blank" rel="noopener noreferrer" class="rp-link">在 Yellow 上启用 Thread</a> 的文档</li>
+<li>关于<a href="https://support.nabucasa.com/hc/sections/26122472719517" target="_blank" rel="noopener noreferrer" class="rp-link">在 Connect ZBT-1 上启用 Thread</a> 的文档</li>
+<li>关于<a href="https://support.nabucasa.com/hc/sections/31260019451421" target="_blank" rel="noopener noreferrer" class="rp-link">在 Connect ZBT-2 上启用 Thread</a> 的文档</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="通过-home-assistant-将-homekit-设备添加到-thread-网络-1"><a href="#通过-home-assistant-将-homekit-设备添加到-thread-网络-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络</h4>
+<ol>
+<li>要打开设备配置页面，请在 <strong>HomeKit</strong> 集成上选择该<strong>设备</strong>。</li>
+<li>在<strong>诊断</strong>下，您可以看到<strong>Thread 状态</strong>为<strong>已禁用</strong>。
+<img src="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png" alt="Device configuration page"/></li>
+<li>要启用 Thread，请在<strong>配置</strong>下选择<strong>按下</strong>。这将配置首选的 Thread 凭据。
+<ul>
+<li>状态现在已更改：
+<ul>
+<li>根据设备类型、网格大小和健康状况，Thread 状态可以是<strong>Child</strong>、<strong>Router</strong>或<strong>Leader</strong>。
+<img src="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png" alt="Thread status"/></li>
+</ul>
+</li>
+<li>就是这样。您的 HomeKit 设备现在通过 Thread 进行通信。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="通过-apple-thread-边界路由器添加-homekit-设备"><a href="#通过-apple-thread-边界路由器添加-homekit-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 Apple Thread 边界路由器添加 HomeKit 设备</h3>
+<p>将 HomeKit <a href="#supported-devices" class="rp-link">兼容设备</a>添加到 Thread 网络有两种方法：</p>
+<ul>
+<li>通过 <a href="#adding-a-homekit-device-to-a-thread-network-via-home-assistant" class="rp-link">Home Assistant 首选的 Thread 网络</a></li>
+<li>通过 Apple Thread 边界路由器</li>
+</ul>
+<p>本节介绍如何使用 Apple Thread 边界路由器设备（例如 HomePod mini）添加 HomeKit <a href="#supported-devices" class="rp-link">兼容设备</a>。</p>
+<h4 class="rp-toc-include" id="前提条件-3"><a href="#前提条件-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h4>
+<ul>
+<li>一台可以充当 Thread 边界路由器的 Apple 设备，例如 HomePod mini。</li>
+<li>一台支持 Thread 的 HomeKit 设备。包装上的 Thread 标签即表示支持。</li>
+<li>确保您的 Home Assistant 实例与边界路由器位于同一网络（LAN）中。</li>
+<li>确保 HomeKit 设备已在 Apple 家庭（Home）应用中配对（使用 iOS 家庭应用）。</li>
+</ul>
+<h4 class="rp-toc-include" id="通过-apple-thread-边界路由器添加-homekit-设备-1"><a href="#通过-apple-thread-边界路由器添加-homekit-设备-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 Apple Thread 边界路由器添加 HomeKit 设备</h4>
+<ol>
+<li>
+<p>从 Apple 家庭（Home）应用中移除 HomeKit 设备。不要重置设备。</p>
+<ul>
+<li>这会将 Thread 网络详细信息保留在 HomeKit 设备上。</li>
+<li>该设备将被 Home Assistant 中的 HomeKit 控制器集成自动发现。</li>
+<li>它将通过 Thread 显示为已发现的设备。</li>
+</ul>
+</li>
+<li>
+<p>在<strong><a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a></strong>下，在 HomeKit 集成上选择<strong>配置</strong>。</p>
+<p><img src="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png" alt="HomeKit integration"/></p>
+</li>
+<li>
+<p>要配对设备，请输入 HomeKit 配对码。配对码位于设备本身或包装上。</p>
+<ul>
+<li>要配对电池供电的设备，您可能需要按下设备上的按钮将其唤醒。</li>
+<li>蓝牙设备的配对时间可能明显长于 IP 设备。</li>
+<li>将设备添加到一个房间并<strong>完成</strong>。</li>
+</ul>
+</li>
+<li>
+<p>要打开设备配置页面，请在 <strong>HomeKit</strong> 集成上选择该<strong>设备</strong>。</p>
+</li>
+<li>
+<p>在<strong>诊断</strong>下，检查状态：</p>
+<ul>
+<li>根据设备类型、网格大小和健康状况，Thread 状态可以是<strong>Child</strong>、<strong>Router</strong>或<strong>Leader</strong>。
+<img src="/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png" alt="Thread status"/></li>
+<li>就是这样。您的 HomeKit 设备现在通过 Thread 进行通信。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>Home Assistant 目前支持以下设备类型（也称为<em>域</em>）。它们按其默认类型列出。</p>
+<ul>
+<li>报警控制面板（HomeKit 安防系统）</li>
+<li>气候（HomeKit 恒温器和空调）</li>
+<li>遮罩（HomeKit 车库门开启器、窗户或窗帘）</li>
+<li>灯（HomeKit 灯具）</li>
+<li>锁（HomeKit 门锁）</li>
+<li>开关（HomeKit 开关、插座和阀门）</li>
+<li>数字（HomeKit 阀门时长控制）</li>
+<li>二进制传感器（HomeKit 运动、门窗、占用、一氧化碳、烟雾、低电量和故障传感器）</li>
+<li>传感器（HomeKit 湿度、温度、二氧化碳和光照水平传感器）</li>
+<li>风扇</li>
+<li>空气质量</li>
+<li>加湿器（HomeKit 加湿器和除湿器）</li>
+<li>自动化触发器（HomeKit “无状态”配件，如按钮、遥控器和门铃）</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+如果您的设备不在此列表中，您仍然可以将其配对，它将显示在设备注册表中。但 Home Assistant 可能不会为它创建实体。</p></div></div>
+<p>该集成将启用推送更新。通过 Wi-Fi 或以太网连接的设备在连接不稳定时可能会退回到仅轮询模式。</p>
+<h3 class="rp-toc-include" id="accessories-with-several-outlets-or-lights"><a href="#accessories-with-several-outlets-or-lights" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Accessories with several outlets or lights</h3>
+<p>Home Assistant adds a separate <a href="/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices" class="rp-link">child device</a> for each outlet on a HomeKit accessory with two or more independently controlled outlets, such as a power strip.
+The same applies to an accessory with two or more independently controlled lights, such as a light fixture with several lights.
+You can give each child device its own name and area.</p>
+<p>By default, the full entity name starts with the parent device&#x27;s name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device&#x27;s name.</p>
+<h2 class="rp-toc-include" id="stateless-switches-and-sensors"><a href="#stateless-switches-and-sensors" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>&#x27;Stateless&#x27; switches and sensors</h2>
+<p>某些 HomeKit 设备（如按钮、遥控器和门铃）没有可以像普通 HomeKit 设备那样读取的传感器——它们只在发生某些事情时通知 Home Assistant。这意味着 Home Assistant 无法为它们显示实体，因为它们没有状态。但它们可以用作<a href="/home-assistant/integrations/device_automation/" class="rp-link">设备自动化</a>。</p>
+<p>例如，要添加一个由这些设备之一触发的新自动化，请转到设备注册表 UI 并找到您想用作触发器的设备。点击它以显示其设备注册表条目。您将能够看到设备的型号、制造商和固件版本。您可能会看到相关实体——例如电池传感器。</p>
+<p class="img">
+<img src="/home-assistant/images/integrations/homekit_controller/device_automation_start.png"/>
+</p>
+<p>点击按钮以添加自动化。一个弹出窗口将显示可用触发器的列表。</p>
+<p class="img">
+<img src="/home-assistant/images/integrations/homekit_controller/device_automation_triggers.png"/>
+</p>
+<p>点击其中一个将带您进入自动化编辑器，并预填一个触发器。如果您的设备支持，您将能够在事件类型之间进行选择——例如短按或长按。</p>
+<p class="img">
+<img src="/home-assistant/images/integrations/homekit_controller/device_automation_new.png"/>
+</p>
+<p>当您填写完表单的其余部分以创建自动化后，它将显示在设备注册表中该设备的条目下。</p>
+<p class="img">
+<img src="/home-assistant/images/integrations/homekit_controller/device_automation_finish.png"/>
+</p>
+<h2 class="rp-toc-include" id="使用不安全的设置码配对"><a href="#使用不安全的设置码配对" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用不安全的设置码配对</h2>
+<p>一些设备制造商不遵循 HomeKit 规范，会使用固定代码或容易猜到的代码（如 <code>123-45-678</code>）进行配对。该集成在配对时会警告此配置的不安全性，并在与配件配对前要求额外确认。请考虑更换一台实现了代码随机化的设备。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="我没有-homekit-pin-码"><a href="#我没有-homekit-pin-码" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我没有 HomeKit PIN 码</h3>
+<p>当您购买经过认证的支持 HomeKit 的设备时，PIN 码可能在说明书中或配件本身的贴纸上。</p>
+<p>像恒温器这样带屏幕的设备可能在包装中根本没有 PIN 码。每次您在 Home Assistant 前端点击“配置”时，您的配件都会生成一个新的配对码并显示在屏幕上。</p>
+<p>如果您的设备没有显示屏，并且是在发布后才获得 HomeKit 支持的，您可能没有配对码。处理方式因制造商而异。一些制造商允许您在其 iOS 应用中查看配对码。另一些则强制您使用其应用来配置 HomeKit，并且不让您获得配对 PIN——目前您将无法在这些设备上使用该集成。</p>
+<p>如果您丢失了 PIN 码，您可能无法配对您的配件。您应该联系制造商，看看是否有解决办法。</p>
+<h3 class="rp-toc-include" id="home-assistant-无法发现我的设备"><a href="#home-assistant-无法发现我的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home Assistant 无法发现我的设备</h3>
+<p>对于 IP 配件，Home Assistant 只能找到已与您的设备位于同一网络上的设备。如果配件基于 Wi-Fi 且没有用于将其加入 Wi-Fi 网络的用户界面，您将需要一台 Apple HomeKit 控制器设备（iPhone 或 iPad）。您应该先将其与控制器配对，然后在 UI 中移除配对（但不要重置配件本身）。这会使配件保留在您的 Wi-Fi 网络上但处于未配对状态，然后 Home Assistant 就能找到它。</p>
+<p>Home Assistant 只能找到尚未配对的配件。即使您重置了 Home Assistant 配置，配件仍会认为自己已配对，您将无法在 Home Assistant 中使用它。您应该按照制造商的说明重置配件。有些设备有“重置 HomeKit”选项，有些可能需要完全重置。</p>
+<p>如果您的设备与 Home Assistant 位于不同的 VLAN，您必须有一个 mDNS 反射器才能使发现和配对正常工作。</p>
+<p>检查您的设备是否可以通过 mDNS 工具看到。如果您熟悉命令行，可以从您的 Home Assistant 安装中运行 <code>netdisco</code>：</p>
+<div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">python3</span><span style="color:var(--shiki-token-string)"> -m</span><span style="color:var(--shiki-token-string)"> netdisco</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">Discovered</span><span style="color:var(--shiki-token-string)"> devices:</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">homekit:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">[ {</span><span style="color:var(--shiki-token-string-expression)">&#x27;host&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;192.168.17.5&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">  &#x27;hostname&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;Philips-hue.local.&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">  &#x27;name&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;Philips hue - xxxx&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">  &#x27;port&#x27;</span><span style="color:var(--shiki-foreground)">: 8080,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">  &#x27;properties&#x27;</span><span style="color:var(--shiki-foreground)">: {</span><span style="color:var(--shiki-token-string-expression)">&#x27;c#&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;21&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;ci&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;2&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;ff&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;1&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;id&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;AA:BB:CC:DD:EE:FF&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;md&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;BSB002&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;pv&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;1.1&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;s#&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;1&#x27;</span><span style="color:var(--shiki-foreground)">,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string-expression)">                 &#x27;sf&#x27;</span><span style="color:var(--shiki-foreground)">: </span><span style="color:var(--shiki-token-string-expression)">&#x27;0&#x27;</span><span style="color:var(--shiki-foreground)">}},</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>Home Assistant 不使用 <code>netdisco</code> 来发现 HomeKit 设备，因此如果它看不到您的设备，问题更可能出在环境而不是 Home Assistant 本身。</p>
+<p>或者，如果您不太熟悉命令行，可以使用适用于 <a href="https://apps.apple.com/app/id1381004916" target="_blank" rel="noopener noreferrer" class="rp-link">Mac</a> 或 <a href="https://apps.apple.com/app/id305441017" target="_blank" rel="noopener noreferrer" class="rp-link">iOS</a> 的 Discovery、Android 的 <a href="https://play.google.com/store/apps/details?id=com.druk.servicebrowser" target="_blank" rel="noopener noreferrer" class="rp-link">Service Browser</a> 或 <a href="https://apps.microsoft.com/store/detail/all-my-lan/9WZDNCRDN19V" target="_blank" rel="noopener noreferrer" class="rp-link">All My Lan</a>。这些工具的诊断价值较低，因为它们不是从网络上与 Home Assistant 相同的位置运行的。即使在此工具中可见，仍可能是网络问题。它们有时可以提供线索。</p>
+<p>当发现工具给出 IP 时，请检查它是否符合您的预期（例如与路由器中的 DHCP 租约进行比较）。您能 ping 通它吗？如果不能，则说明您有网络问题。</p>
+<p>一些用户报告说他们的网络配置干扰了在 Home Assistant 中使用 HomeKit 设备。症状各不相同，包括发现功能完全不起作用或不稳定（有时有效，有时无效）。这不仅与所使用的硬件非常相关，还与其配置方式有关，遗憾的是我们无法建议合适的设置。例如，我们看到 IGMP Snooping 既被指责为问题的原因，也被建议作为解决方法。</p>
+<h3 class="rp-toc-include" id="即使我没有-apple-设备集成也在我的网络上发现设备"><a href="#即使我没有-apple-设备集成也在我的网络上发现设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>即使我没有 Apple 设备，集成也在我的网络上发现设备</h3>
+<p>这完全正常。与许多其他商业 IoT 产品不同，HomeKit 协议是一种本地离线协议，不依赖 Apple 生态系统即可运行。您不需要 Apple 在线账户即可使用“Works with HomeKit”设备。某些 Wi-Fi 设备可能需要短暂使用 iOS 设备才能将其接入您的 WiFi，但除此之外，您的网络上不需要任何 Apple 硬件。</p>
+<p>许多 IoT 设备在发布后会获得 HomeKit 升级。这可能意味着您的设备开始在 Home Assistant 中显示为 <code>homekit_controller</code> 设备，即使您购买时它并不支持 HomeKit。对于您来说，这可能比原生集成是更好的选择。例如，许多气候设备只有在线 API 和 HomeKit API。HomeKit API 可能不会公开您习惯使用的所有设置和控制，但如果您的互联网连接中断或云服务消失，它也不会失效。</p>
+<h3 class="rp-toc-include" id="我的日志中有一条关于集成跳过更新的警告"><a href="#我的日志中有一条关于集成跳过更新的警告" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我的日志中有一条关于集成跳过更新的警告</h3>
+<p>您可能会看到如下所示的日志条目：</p>
+<div class="rp-codeblock language-log"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="log"><code><span class="line"><span style="color:var(--shiki-foreground)">HomeKit device update skipped as previous poll still in flight</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>在这些情况下，集成本身不太可能是直接原因。这是一项安全功能，用于避免使您的 Home Assistant 实例过载。这意味着 Home Assistant 尝试轮询您的配件，但上一次轮询仍在进行中。这意味着轮询您的配件耗时超过 1 分钟。这可能由以下几种原因造成：</p>
+<ul>
+<li>您的 Home Assistant 实例有太多阻塞的同步集成。所有同步集成共享一个线程池，如果有很多任务要在其上运行，它们将被排队，从而导致延迟。在最坏的情况下，这个队列的积压速度可能快于清空速度。更快的硬件可能有帮助，但您可能需要禁用一些集成。</li>
+<li>您与配件的网络连接不佳，集成无法可靠地访问配件。这可能需要更改您的网络设置以改善 Wi-Fi 覆盖或更换损坏的线缆。</li>
+<li>配件本身存在问题，导致间歇性的网络问题。</li>
+</ul>
+<p>在这些情况下，集成将跳过轮询，以避免在您的实例中积压反向压力。</p>
+<h3 class="rp-toc-include" id="我看不到为无状态配件生成的任何事件"><a href="#我看不到为无状态配件生成的任何事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我看不到为“无状态”配件生成的任何事件</h3>
+<p>这是预期行为。在 Home Assistant 中使用无状态配件（如某些门铃、按钮或遥控器）的唯一方式是通过设备自动化。Home Assistant 不会为设备自动化触发器创建重复事件，因此例如您将无法在 <a href="https://my.home-assistant.io/redirect/tools_events/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_events.svg" alt="Open Settings &gt; Tools &gt; Events in your Home Assistant instance."/></a> 中查看它们。</p>
+<h3 class="rp-toc-include" id="home-assistant-看不到我的-homebridge-设备"><a href="#home-assistant-看不到我的-homebridge-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home Assistant 看不到我的 Homebridge 设备</h3>
+<p>在您的 Homebridge 设置/配置中，请确保使用的是 <code>ciao</code> 而不是 <code>Bonjour-HAP</code>。<code>Bonjour-HAP</code> 已不再被 <code>homebridge</code> 推荐，被视为损坏/不受支持。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#通过以太网或-wi-fi-添加-homekit-设备" class="rp-toc-item rp-link" title="通过以太网或 Wi-Fi 添加 HomeKit 设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">通过以太网或 Wi-Fi 添加 HomeKit 设备</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#通过以太网或-wi-fi-添加-homekit-设备-1" class="rp-toc-item rp-link" title="通过以太网或 Wi-Fi 添加 HomeKit 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过以太网或 Wi-Fi 添加 HomeKit 设备</span></a><a href="#通过蓝牙添加-homekit-设备" class="rp-toc-item rp-link" title="通过蓝牙添加 HomeKit 设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">通过蓝牙添加 HomeKit 设备</span></a><a href="#前提条件-1" class="rp-toc-item rp-link" title="前提条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#通过蓝牙添加-homekit-设备-1" class="rp-toc-item rp-link" title="通过蓝牙添加 HomeKit 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过蓝牙添加 HomeKit 设备</span></a><a href="#通过-thread-添加-homekit-设备" class="rp-toc-item rp-link" title="通过 Thread 添加 HomeKit 设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">通过 Thread 添加 HomeKit 设备</span></a><a href="#通过-home-assistant-将-homekit-设备添加到-thread-网络" class="rp-toc-item rp-link" title="通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络</span></a><a href="#前提条件-2" class="rp-toc-item rp-link" title="前提条件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#通过-home-assistant-将-homekit-设备添加到-thread-网络-1" class="rp-toc-item rp-link" title="通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络</span></a><a href="#通过-apple-thread-边界路由器添加-homekit-设备" class="rp-toc-item rp-link" title="通过 Apple Thread 边界路由器添加 HomeKit 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过 Apple Thread 边界路由器添加 HomeKit 设备</span></a><a href="#前提条件-3" class="rp-toc-item rp-link" title="前提条件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#通过-apple-thread-边界路由器添加-homekit-设备-1" class="rp-toc-item rp-link" title="通过 Apple Thread 边界路由器添加 HomeKit 设备" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通过 Apple Thread 边界路由器添加 HomeKit 设备</span></a><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#accessories-with-several-outlets-or-lights" class="rp-toc-item rp-link" title="Accessories with several outlets or lights" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Accessories with several outlets or lights</span></a><a href="#stateless-switches-and-sensors" class="rp-toc-item rp-link" title="&#x27;Stateless&#x27; switches and sensors" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">'Stateless' switches and sensors</span></a><a href="#使用不安全的设置码配对" class="rp-toc-item rp-link" title="使用不安全的设置码配对" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用不安全的设置码配对</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#我没有-homekit-pin-码" class="rp-toc-item rp-link" title="我没有 HomeKit PIN 码" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我没有 HomeKit PIN 码</span></a><a href="#home-assistant-无法发现我的设备" class="rp-toc-item rp-link" title="Home Assistant 无法发现我的设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Home Assistant 无法发现我的设备</span></a><a href="#即使我没有-apple-设备集成也在我的网络上发现设备" class="rp-toc-item rp-link" title="即使我没有 Apple 设备，集成也在我的网络上发现设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">即使我没有 Apple 设备，集成也在我的网络上发现设备</span></a><a href="#我的日志中有一条关于集成跳过更新的警告" class="rp-toc-item rp-link" title="我的日志中有一条关于集成跳过更新的警告" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我的日志中有一条关于集成跳过更新的警告</span></a><a href="#我看不到为无状态配件生成的任何事件" class="rp-toc-item rp-link" title="我看不到为“无状态”配件生成的任何事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我看不到为“无状态”配件生成的任何事件</span></a><a href="#home-assistant-看不到我的-homebridge-设备" class="rp-toc-item rp-link" title="Home Assistant 看不到我的 Homebridge 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Home Assistant 看不到我的 Homebridge 设备</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

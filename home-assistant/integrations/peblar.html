@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peblar - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-bcf7784cb34e.bd3df76b1f.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Peblar - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 Peblar Rocksolid EV 充电桩与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/peblar.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/peblar.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 Peblar Rocksolid EV 充电桩与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/peblar.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/peblar.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="peblar"><a href="#peblar" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Peblar</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Peblar</strong> 集成 集成可将 <a href="https://peblar.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Peblar Rocksolid EV Charger</a> 接入您的智能家居生态系统。它支持实时监控充电状态、跟踪能耗、控制充电行为，并将 EV 充电数据整合到 Home Assistant 能源仪表盘中。</p>
+<h2 class="rp-toc-include" id="使用场景"><a href="#使用场景" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用场景</h2>
+<p>Peblar 集成将您的 EV 充电桩连接到 Home Assistant，提供全面的数据和控制能力。以下是您在智能家居中可以从该集成中获益的方式：</p>
+<ul>
+<li><strong>实时监控 EV 充电</strong> - 直接从仪表盘跟踪充电状态、当前功率和本次充电的能耗。</li>
+<li><strong>优化家庭能源管理</strong> - 将充电桩添加到 Home Assistant 能源仪表盘，把 EV 充电纳入您的整体能源监控系统。</li>
+<li><strong>创建智能充电自动化</strong>，例如：
+<ul>
+<li>车辆充电完成时接收通知</li>
+<li>根据太阳能发电预测自动调整充电模式</li>
+<li>充电桩检测到错误或问题时收到警报</li>
+<li>在用电低谷时段安排充电</li>
+<li>根据电价和您的出行计划优化充电</li>
+</ul>
+</li>
+<li><strong>及时更新软件</strong> - 当您的 Peblar 充电桩有固件或自定义更新可用时接收通知。</li>
+<li><strong>远程控制充电</strong> - 使用 Home Assistant 应用随时随地启动、停止或调整充电参数。</li>
+</ul>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>以下 Peblar Rocksolid EV 充电桩受此集成支持：</p>
+<ul>
+<li>Peblar Home</li>
+<li>Peblar Home Plus</li>
+<li>Peblar Business</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>在设置 Peblar 集成之前，请确保：</p>
+<ul>
+<li>您的 Peblar 充电桩已连接到家庭网络</li>
+<li>您知道充电桩在网络中的主机名或 IP 地址</li>
+<li>您拥有访问充电桩本地网页界面所用的密码</li>
+</ul>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Peblar device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=peblar" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=peblar" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Peblar</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h3 class="rp-toc-include" id="配置参数"><a href="#配置参数" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置参数</h3>
+<ul>
+<li><strong><code>Host</code></strong>：您的 Peblar 充电桩在家庭网络中的主机名或 IP 地址。</li>
+<li><strong><code>Password</code></strong>：用于登录 Peblar 设备本地网页界面的密码。</li>
+</ul>
+<p>上述配置之后也可以通过 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 进行调整，点击 [mdi:dots-vertical] 并选择 <strong>Reconfigure</strong>。</p>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p>以下是该集成提供的实体的完整概览。</p>
+<h3 class="rp-toc-include" id="二进制传感器"><a href="#二进制传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>二进制传感器</h3>
+<p>以下二进制传感器可用：</p>
+<ul>
+<li><strong>Active error</strong>：指示充电桩是否检测到错误。如果该传感器开启（状态：<code>on</code>），则表示检测到错误，否则为关闭（状态：<code>off</code>）。默认禁用。</li>
+<li><strong>Active warning</strong>：指示充电桩是否发出了警告。如果该传感器开启（状态：<code>on</code>），则表示发出了警告，否则为关闭（状态：<code>off</code>）。默认禁用。</li>
+<li><strong>Socket lock</strong>：指示电缆当前是否被锁定在充电桩中。当该传感器开启（状态：<code>on</code>）时，电缆未锁定；当其关闭（状态：<code>off</code>）时，电缆已锁定。这遵循 Home Assistant 锁传感器的约定，即 on 表示打开。</li>
+</ul>
+<p>如果 <strong>Active error</strong> 或 <strong>Active warning</strong> 二进制传感器开启，您应查看充电桩的本地网页界面以获取有关错误或警告的更多信息。</p>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+其中一些二进制传感器默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">启用或禁用实体</a>文档。</p></div></div>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>Socket lock</strong> 二进制传感器仅在配备插座的 Peblar 充电桩上可用。</p></div></div>
+<h3 class="rp-toc-include" id="按钮"><a href="#按钮" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h3>
+<p>该集成提供的按钮可用于在充电桩上触发操作。以下按钮可用：</p>
+<ul>
+<li><strong>Identify</strong>：此按钮可用于识别充电桩。如果您有多个充电桩并想区分哪个是哪个，这会很有用。按下后，充电桩上的 LED 将闪烁几秒钟。默认禁用。</li>
+<li><strong>Restart</strong>：此按钮可用于重启充电桩。如果充电桩未按预期响应，这会很有用。默认禁用。</li>
+<li><strong>Unlock socket</strong>：此按钮将电缆从充电桩中释放，以便您可以手动拔出。当 <strong>Keep socket locked</strong> 开启且您想带走电缆时非常有用。仅在配备插座的 Peblar 充电桩上可用。</li>
+</ul>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+其中一些按钮默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">启用或禁用实体</a>文档。</p></div></div>
+<h3 class="rp-toc-include" id="事件"><a href="#事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件</h3>
+<p>该集成提供一个事件实体：<strong>Session authorization</strong>。</p>
+<p>每当使用 RFID 卡开始充电会话时它都会触发，并携带以下属性：</p>
+<ul>
+<li><code>token</code>：该卡在充电桩上被赋予的名称，以便区分不同的人。</li>
+<li><code>session_number</code>：充电桩为该会话分配的编号，随每次会话递增。</li>
+<li><code>started_at</code>：充电桩根据自身时钟记录的会话开始时间。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>Session authorization</strong> 实体仅在配备 RFID 读卡器的 Peblar 充电桩上可用。当充电桩设置为无需身份验证即可充电时，它不会报告新的会话授权事件，因为没有出示卡片。</p><p>Home Assistant 不会报告在它启动时已经在进行的会话。该会话在 Home Assistant 开始监视之前就已获得授权，此时报告它会给出错误的时间。</p></div></div>
+<h3 class="rp-toc-include" id="数字"><a href="#数字" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数字</h3>
+<p>该集成提供以下数字（number）实体。</p>
+<ul>
+<li><strong>Charge limit</strong>：使用此实体，您可以设置充电桩提供给电动汽车的最大电流。该实体的值以安培（A）为单位。该实体的最小值为 6 A，最大值取决于充电桩的配置。该值可以 1 A 为步进设置。</li>
+</ul>
+<p>另外两个数字实体用于配置 <strong>Custom solar</strong> 充电模式。两者都是您电网连接上的功率，以瓦特（W）为单位，负值表示功率输出到电网：</p>
+<ul>
+<li><strong>Custom solar start threshold</strong>：开始充电时的净功率。充电桩默认值为 -1300 W，即当您的房屋向外输出 1300 W 时开始充电，输出低于该值时停止。更接近零的值会更早开始充电，并从电网获取一些电力。正值允许在您的房屋仍从电网取电时开始充电，只要取电量低于您设置的值。</li>
+<li><strong>Custom solar grid target</strong>：充电桩在充电时对您电网连接的目标。目标为 0 W 基本上就是仅用您的富余电力充电，负值会保持一定功率输出到电网，正值则会从电网额外取电以加快充电。这是一个目标而非保证：充电桩在充电时输出电流不会低于 6 A，因此在富余电力很少或没有富余时，无论您在此设置什么值，它都会从电网取电。</li>
+</ul>
+<h3 class="rp-toc-include" id="选择"><a href="#选择" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择</h3>
+<p>该集成提供以下选择（select）实体。</p>
+<h4 class="rp-toc-include" id="蜂鸣器音量"><a href="#蜂鸣器音量" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蜂鸣器音量</h4>
+<p><strong>Buzzer volume</strong> 选择实体控制充电桩内置蜂鸣器的音量级别。以下选项可用：</p>
+<ul>
+<li><strong>Off</strong>（状态：<code>off</code>）：蜂鸣器已禁用。</li>
+<li><strong>Low</strong>（状态：<code>low</code>）：蜂鸣器以低音量播放。</li>
+<li><strong>Low medium</strong>（状态：<code>low_medium</code>）：蜂鸣器以介于低和中等之间的音量播放。充电桩自身的网页界面不提供此级别。</li>
+<li><strong>Medium</strong>（状态：<code>medium</code>）：蜂鸣器以中等音量播放。</li>
+<li><strong>High</strong>（状态：<code>high</code>）：蜂鸣器以高音量播放。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>Buzzer volume</strong> 选择实体仅在配备蜂鸣器的 Peblar 充电桩上可用。</p></div></div>
+<h4 class="rp-toc-include" id="led-亮度"><a href="#led-亮度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LED 亮度</h4>
+<p><strong>LED brightness</strong> 选择实体控制充电桩上状态 LED 的亮度。以下选项可用：</p>
+<ul>
+<li><strong>Automatic</strong>（状态：<code>automatic</code>）：充电桩根据环境光线条件自动调整 LED 亮度。</li>
+<li><strong>Bright</strong>（状态：<code>bright</code>）：LED 设置为最大亮度。</li>
+<li><strong>Medium</strong>（状态：<code>medium</code>）：LED 设置为中等亮度。</li>
+<li><strong>Dim</strong>（状态：<code>dim</code>）：LED 设置为低亮度。</li>
+<li><strong>Off</strong>（状态：<code>off</code>）：LED 关闭。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>LED brightness</strong> 选择实体仅在支持 LED 亮度控制的 Peblar 充电桩上可用。</p></div></div>
+<h4 class="rp-toc-include" id="智能充电"><a href="#智能充电" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>智能充电</h4>
+<p><strong>Smart charging</strong> 选择实体反映与充电桩本地网页界面上显示的相同的智能充电状态，并允许您控制充电桩的充电行为。</p>
+<p>以下选项可用：</p>
+<ul>
+<li><strong>Default</strong>（状态：<code>default</code>）：电动汽车一连接，充电桩就会立即充电。</li>
+<li><strong>Fast solar</strong>（状态：<code>fast_solar</code>）：充电桩将使用太阳能富余电力对电动汽车快速充电，但如果太阳能发电不足，也会使用电网电力。</li>
+<li><strong>Smart solar</strong>（状态：<code>smart_solar</code>）：充电桩将使用太阳能富余电力对电动汽车充电，但如果太阳能发电不足，也会使用电网电力。</li>
+<li><strong>Pure solar</strong>（状态：<code>pure_solar</code>）：充电桩仅使用太阳能富余电力对电动汽车充电。</li>
+<li><strong>Custom solar</strong>（状态：<code>custom_solar</code>）：充电桩将使用太阳能对电动汽车充电，遵循您在 <strong>Custom solar start threshold</strong> 和 <strong>Custom solar grid target</strong> 中自行设置的启动阈值和电网功率目标。</li>
+<li><strong>Scheduled</strong>（状态：<code>scheduled</code>）：充电桩将按照在充电桩上配置的时间表对电动汽车充电。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>Custom solar</strong> 仅由运行 1.10 或更高版本固件的充电桩提供，且仅在充电桩配置了电表时可用。其运行所依据的设置是<a href="#numbers" class="rp-link">数字</a>和<a href="#switches" class="rp-link">开关</a>部分所述的 <strong>Custom solar</strong> 实体。</p></div></div>
+<h3 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h3>
+<p>Peblar 集成为 Home Assistant 提供大量传感器。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+将您的充电桩添加到 Home Assistant 能源仪表盘可以说是该集成最有用的功能。因此，建议通过将 <strong>Lifetime energy</strong> 传感器作为设备添加到能源仪表盘配置中，将您的 Peblar 充电桩添加到 Home Assistant 能源仪表盘。</p></div></div>
+<ul>
+<li><strong>Current</strong>：充电桩当前为电动汽车充电所消耗的电流（以安培为单位）。这是所有相位的合计值。此外，如果您的充电使用多个相位，还有三个针对相位的传感器可用：
+<ul>
+<li><strong>Current Phase 1</strong>**：充电桩在第 1 相上消耗的电流（以安培为单位）。</li>
+<li><strong>Current Phase 2</strong>**：充电桩在第 2 相上消耗的电流（以安培为单位）。</li>
+<li><strong>Current Phase 3</strong>**：充电桩在第 3 相上消耗的电流（以安培为单位）。</li>
+</ul>
+</li>
+<li><strong>Lifetime energy</strong>：充电桩自安装以来消耗的总能量（以千瓦时为单位）。<strong>这是推荐在 Home Assistant 能源仪表盘中使用的传感器。</strong></li>
+<li><strong>Limit source</strong>：当前生效的充电限制的来源/起因。来源可以是以下之一：
+<ul>
+<li><em>Charging cable</em>（状态：<code>charging_cable</code>）：电流限制是充电电缆所能承受的最大电流。</li>
+<li><em>Current limiter</em>（状态：<code>current_limiter</code>）：电流限制由限流器设置。</li>
+<li><em>Dynamic load balancing</em>（状态：<code>dynamic_load_balancing</code>）：电流限制由动态负载均衡功能设置。</li>
+<li><em>External power limit</em>（状态：<code>external_power_limit</code>）：电流限制由外部功率限制器设置。</li>
+<li><em>Group load balancing</em>（状态：<code>group_load_balancing</code>）：电流限制由组负载均衡功能设置，该功能允许多个充电桩共享可用功率。</li>
+<li><em>Hardware limitation</em>（状态：<code>hardware_limitation</code>）：电流限制受充电桩硬件限制，无法提供更大电流。</li>
+<li><em>High temperature</em>（状态：<code>high_temperature</code>）：由于高温，电流受到限制。</li>
+<li><em>Household power limit</em>（状态：<code>household_power_limit</code>）：电流限制由家庭功率限制功能设置，该功能允许充电桩限制电流以防止家庭电力过载。</li>
+<li><em>Installer limitation</em>（状态：<code>installer_limitation</code>）：电流限制由安装人员设置，例如为了防止房屋保险丝过载。</li>
+<li><em>Local Modbus API</em>（状态：<code>local_modbus_api</code>）：电流限制由使用本地 Modbus API 的软件设置。</li>
+<li><em>Local REST API</em>（状态：<code>local_rest_api</code>）：电流限制由使用本地 REST API 的软件设置。Home Assistant 使用此 API 设置电流限制，因此如果您看到此状态，则表示电流限制很可能是通过 Home Assistant 设置的。</li>
+<li><em>OCPP smart charging</em>（状态：<code>ocpp_smart_charging</code>）：电流限制由 OCPP 智能充电功能设置。</li>
+<li><em>Overcurrent protection</em>（状态：<code>overcurrent_protection</code>）：由于过流保护，电流受到限制。</li>
+<li><em>Phase imbalance</em>（状态：<code>phase_imbalance</code>）：由于电气安装中的相位不平衡，电流受到限制。</li>
+<li><em>Power factor</em>（状态：<code>power_factor</code>）：由于电气安装中的低功率因数，电流受到限制。</li>
+<li><em>Solar charging</em>（状态：<code>solar_charging</code>）：电流限制由充电桩的太阳能充电功能设置。这意味着充电桩正在等待太阳能富余电力以开始充电。</li>
+</ul>
+</li>
+<li><strong>Power</strong>：充电桩为电动汽车充电所消耗的功率（以瓦特为单位）。这是所有相位的合计值。此外，如果您的充电使用多个相位，还有三个针对相位的传感器可用：
+<ul>
+<li><strong>Power Phase 1</strong>**：第 1 相上的功率消耗（以瓦特为单位）。</li>
+<li><strong>Power Phase 2</strong>**：第 2 相上的功率消耗（以瓦特为单位）。</li>
+<li><strong>Power Phase 3</strong>**：第 3 相上的功率消耗（以瓦特为单位）。</li>
+</ul>
+</li>
+<li><strong>Session energy</strong>：充电桩在当前充电会话期间消耗的总能量（以千瓦时为单位）。当新的充电会话开始时，该传感器会重置。虽然可以做到，但<strong>不</strong>建议在 Home Assistant 能源仪表盘中使用此传感器。请改用 <strong>Lifetime energy</strong> 传感器。</li>
+<li><strong>State</strong>：充电桩的当前状态。状态可以是以下之一：
+<ul>
+<li><em>Charging</em>（状态：<code>charging</code>）：充电桩当前正在为电动汽车充电。</li>
+<li><em>Error</em>（状态：<code>error</code>）：充电桩检测到错误，当前未在为电动汽车充电。</li>
+<li><em>Fault</em>（状态：<code>fault</code>）：充电桩检测到故障，当前未在为电动汽车充电。</li>
+<li><em>No EV connected</em>（状态：<code>no_ev_connected</code>）：充电桩当前未连接到电动汽车。</li>
+<li><em>Suspended</em>（状态：<code>suspended</code>）：充电桩当前未在为电动汽车充电，但已准备好在需要时开始充电。</li>
+<li><em>Invalid</em>（状态：<code>invalid</code>）：充电桩处于无效状态。</li>
+</ul>
+</li>
+<li><strong>Uptime</strong>**：充电桩自上次重启以来运行的总时间。当充电桩重启时，该传感器会重置。</li>
+<li><strong>Voltage</strong>：充电桩充电所使用的电压。仅在您的充电桩连接到单相电源时可用。</li>
+<li><strong>Voltage Phase 1</strong>**：第 1 相上的电压。仅在您的充电桩连接到至少两相电源时可用。</li>
+<li><strong>Voltage Phase 2</strong>**：第 2 相上的电压。仅在您的充电桩连接到至少两相电源时可用。</li>
+<li><strong>Voltage Phase 3</strong>**：第 3 相上的电压。仅在您的充电桩连接到三相电源时可用。</li>
+</ul>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+标有 ** 的传感器默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">启用或禁用实体</a>文档。</p></div></div>
+<h3 class="rp-toc-include" id="开关"><a href="#开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关</h3>
+<p>该集成提供以下开关实体：</p>
+<ul>
+<li><strong>充电（Charge）</strong>：此开关允许您启动或停止/暂停电动汽车的充电。如果您想暂时停止为电动汽车充电，例如避免在昂贵的用电高峰时段充电，这会很有帮助。</li>
+<li><strong>强制单相（Force single phase）</strong>：此开关可用于强制充电桩使用单相为电动汽车充电。如果您想将充电桩的电流限制在单相，例如防止电气装置过载，这会很有用。</li>
+<li><strong>保持插座锁定（Keep socket locked）</strong>：启用后，充电线将保持锁定在充电桩中。禁用后，一旦您的车辆断开连接，充电桩就会释放充电线，任何人都可以将其拔下并带走。在未插入任何充电线时开启此开关不会立即生效：充电桩会在下次插入充电线时将其锁定。</li>
+<li><strong>自定义太阳能始终充电（Custom solar always charge）</strong>：启用后，<strong>自定义太阳能（Custom solar）</strong>模式将忽略其启动阈值。只要插入充电线就会立即开始充电，并从第一秒起遵循电网功率目标，最低为 6 A。</li>
+</ul>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><ul>
+<li>仅当您的充电桩连接到多个相位时，<strong>强制单相（Force single phase）</strong>开关才可用。如果您的充电桩连接到单相电源，则不会创建此开关。</li>
+<li><strong>保持插座锁定（Keep socket locked）</strong>开关仅在配备插座的 Peblar 充电桩上可用。</li>
+<li><strong>自定义太阳能始终充电（Custom solar always charge）</strong>开关实体仅在支持<strong>自定义太阳能（Custom solar）</strong>模式的充电桩上可用，该模式需要 1.10 或更高版本的固件以及已配置的电表。它可以随时设置，并在选择该模式时生效。
+:::</li>
+</ul><h3 class="rp-toc-include" id="更新"><a href="#更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更新</h3><p>Peblar 集成为 Peblar 充电桩提供两个更新实体：</p><ul>
+<li><strong>固件（Firmware）</strong>：指示充电桩是否有可用的固件更新，并进行安装。固件可以看作是充电桩的操作系统。</li>
+<li><strong>定制（Customization）</strong>：指示充电桩是否有可用的定制更新，并进行安装。定制可以看作是您登录充电桩本地网页界面时看到的用户界面。</li>
+</ul><p>:::important
+如果两个更新都可用，请先安装定制更新。在定制更新仍然可用时，Home Assistant 不会安装固件更新。充电桩自身的网页界面也按相同的顺序安装它们。</p></div></div>
+<p>安装更新需要几分钟时间。充电桩首先下载软件包，然后自行重启。在重启期间，充电桩在 Home Assistant 中不可用。</p>
+<p>Home Assistant 在更新安装期间不会显示进度百分比，因为充电桩不会报告进度。一旦充电桩重新上线，版本号就会更新。</p>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>该集成使用本地轮询，即通过定期与家庭网络中的 Peblar 充电桩通信来检查所有实体的变化。</p>
+<p>该集成使用三种不同的轮询频率：</p>
+<ul>
+<li><strong>每 10 秒</strong>：更新所有传感器和二进制传感器，为您提供电动汽车充电状态的最新信息。</li>
+<li><strong>每 5 分钟</strong>：检查充电桩的配置变化，影响所有配置实体，例如智能充电模式和电流限制。</li>
+<li><strong>每 2 小时</strong>：检查充电桩本身的更新，确保您了解 Peblar 充电桩的任何可用更新。</li>
+</ul>
+<p>尽管该集成使用本地轮询，但您从 Home Assistant 对 Peblar 充电桩所做的任何配置更改几乎会立即显示在充电桩上。</p>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<p>以下示例展示了如何在 Home Assistant 自动化中使用 Peblar 集成。这些示例只是一个起点，您可以将其作为灵感来创建自己的自动化。</p>
+<p>欢迎为本文档贡献更多示例 ❤️。您是否使用 Peblar 充电桩创建了一个有用的自动化？考虑贡献出来，帮助其他用户充分利用他们的集成！</p>
+<h3 class="rp-toc-include" id="软件更新可用时通知"><a href="#软件更新可用时通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>软件更新可用时通知</h3>
+<p>以下示例在您的 Peblar 充电桩有软件更新可用时，向您的移动设备发送通知。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Peblar software update available&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> update.peblar_firmware</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        from</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;off&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;on&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.my_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Peblar charger update available!&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            There is a software update available for your Peblar charger.</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            Please log in to the charger&#x27;s local web interface to install</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            the update.</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="自动化通知谁开始了充电"><a href="#自动化通知谁开始了充电" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：通知谁开始了充电</h3>
+<p>以下示例发送一条通知，指明其卡片启动了充电会话的人员。卡片名称来自充电桩自身的授权列表。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Peblar charging session started&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> event.peblar_ev_charger_session_authorization</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          event_type</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-string-expression)">session_authorized</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.my_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Charging started&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            {{ state_attr(&#x27;event.peblar_ev_charger_session_authorization&#x27;, &#x27;token&#x27;) }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            started charging.</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="检测到问题时通知"><a href="#检测到问题时通知" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检测到问题时通知</h3>
+<p>以下示例自动化将在充电桩检测到错误或发出警告时发送通知。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Peblar issue detected&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-string-expression)">binary_sensor.peblar_active_error</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-string-expression)">binary_sensor.peblar_active_warning</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        from</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;off&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor.peblar_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        to</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-string-expression)">&quot;error&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-string-expression)">&quot;fault&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> notify.my_device</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          title</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Peblar charger issue detected!&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            An issue with your Peblar charger has been detected.</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            Please check the charger&#x27;s local web interface for more information.</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="该集成如何与您的充电桩通信"><a href="#该集成如何与您的充电桩通信" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>该集成如何与您的充电桩通信</h2>
+<p>充电桩提供了不止一种接入方式，而该集成使用了其中的大部分。</p>
+<p>该集成使用本地 REST API 来轮询电表、系统状态和 EV 接口，并授权充电会话。它使用充电桩的内部网页界面进行配置、固件版本和更新、RFID 和车辆列表以及电表历史记录。WebSocket 连接会报告充电会话的状态变化，从而促使集成刷新相关的轮询数据。</p>
+<p>唯一不使用的是 Modbus API，它完全留给您自行使用。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<p>Peblar 充电桩并非所有功能都可以通过该集成使用。以下是已知的限制：</p>
+<ul>
+<li>Peblar API 目前在充电桩等待身份验证（例如使用 RFID 卡）才能开始充电时不会进行通信。因此，当充电桩实际上正在等待身份验证时，您会在 Home Assistant 中看到已暂停的充电状态。</li>
+<li>Home Assistant 会为您管理充电桩的本地 REST API。如果它被关闭，设置该集成会将其开启，之后它会保持开启。您可以在使用该集成的同时继续自行使用该 API。</li>
+<li>Peblar 也以白标产品的形式销售，例如 <a href="https://www.coolblue.nl/en/charging-stations/our-charging-stations" target="_blank" rel="noopener noreferrer" class="rp-link">CoolBlue BlueBuilt</a>、<a href="https://www.eneco.nl/campagnes/laadpalen/" target="_blank" rel="noopener noreferrer" class="rp-link">Eneco Connectric®</a> 和 <a href="https://www.shell.nl/bedrijven/shell-fleet-solutions/elektrisch-laden/charging-at-home-and-office.html#laadoplossingen-voor-thuis" target="_blank" rel="noopener noreferrer" class="rp-link">Shell Recharge</a>。其中一些运行由经销商锁定的固件：它们拒绝通用的 Peblar 固件，并可能停留在较旧的版本。在 CoolBlue BlueBuilt 充电桩上，该集成可以工作，但有以下例外：
+<ul>
+<li>在固件 1.6.1+1+COOLBLUE-1 上：
+<ul>
+<li>不会创建<strong>固件（Firmware）</strong>和<strong>定制（Customization）</strong>更新实体，因为充电桩不报告任何可用更新。</li>
+<li><strong>插座锁（Socket lock）</strong>二进制传感器始终显示插座为未锁定，因为该固件即使在线缆已锁定的情况下也将插座报告为未锁定。<strong>保持插座锁定（Keep socket locked）</strong>开关确实会锁定线缆。</li>
+<li><strong>列出自动充电车辆（List autocharge vehicles）</strong>、<strong>添加自动充电车辆（Add autocharge vehicle）</strong>和<strong>删除自动充电车辆（Delete autocharge vehicle）</strong>动作不起作用，因为该固件不提供自动充电车辆列表。</li>
+<li>不提供<strong>自定义太阳能（Custom solar）</strong>智能充电模式，因为它需要 1.10 或更高版本的固件。</li>
+</ul>
+</li>
+<li>在固件 1.9.2+1+COOLBLUE-1 上：
+<ul>
+<li><strong>插座锁（Socket lock）</strong>二进制传感器显示线缆是否已锁定，<strong>解锁插座（Unlock socket）</strong>按钮会释放线缆。</li>
+<li><strong>列出自动充电车辆（List autocharge vehicles）</strong>动作可以工作，但<strong>添加自动充电车辆（Add autocharge vehicle）</strong>和<strong>删除自动充电车辆（Delete autocharge vehicle）</strong>会失败，并出现充电桩错误 &quot;This endpoint is not available when PLC hardware is not present or enabled&quot;。</li>
+<li>固件 1.6.1+1+COOLBLUE-1 的其他例外情况仍然适用。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<p>如果您在使用 Peblar 充电桩集成时遇到问题，请尝试以下常规故障排除步骤：</p>
+<ol>
+<li>确保您的 Peblar 充电桩已通电并正确连接到家庭网络。</li>
+<li>确认您可以使用在 Home Assistant 中配置的相同主机名或 IP 地址直接访问充电桩的本地网页界面。</li>
+<li>如果集成显示为不可用，请尝试同时重启您的 Peblar 充电桩和 Home Assistant。</li>
+</ol>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>该集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#使用场景" class="rp-toc-item rp-link" title="使用场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用场景</span></a><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#配置参数" class="rp-toc-item rp-link" title="配置参数" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配置参数</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#二进制传感器" class="rp-toc-item rp-link" title="二进制传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">二进制传感器</span></a><a href="#按钮" class="rp-toc-item rp-link" title="按钮" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#事件" class="rp-toc-item rp-link" title="事件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">事件</span></a><a href="#数字" class="rp-toc-item rp-link" title="数字" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数字</span></a><a href="#选择" class="rp-toc-item rp-link" title="选择" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">选择</span></a><a href="#蜂鸣器音量" class="rp-toc-item rp-link" title="蜂鸣器音量" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">蜂鸣器音量</span></a><a href="#led-亮度" class="rp-toc-item rp-link" title="LED 亮度" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">LED 亮度</span></a><a href="#智能充电" class="rp-toc-item rp-link" title="智能充电" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">智能充电</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#开关" class="rp-toc-item rp-link" title="开关" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">开关</span></a><a href="#更新" class="rp-toc-item rp-link" title="更新" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">更新</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#软件更新可用时通知" class="rp-toc-item rp-link" title="软件更新可用时通知" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">软件更新可用时通知</span></a><a href="#自动化通知谁开始了充电" class="rp-toc-item rp-link" title="自动化：通知谁开始了充电" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：通知谁开始了充电</span></a><a href="#检测到问题时通知" class="rp-toc-item rp-link" title="检测到问题时通知" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">检测到问题时通知</span></a><a href="#该集成如何与您的充电桩通信" class="rp-toc-item rp-link" title="该集成如何与您的充电桩通信" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">该集成如何与您的充电桩通信</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

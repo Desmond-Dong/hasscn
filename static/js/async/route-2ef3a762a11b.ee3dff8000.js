@@ -1,0 +1,6 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["2l4"],{Q9U(s,e,t){t.N(e);var n=t.r("X1"),r=t.r("l");function a(s){let e={a:"a",h1:"h1",p:"p",script:"script",...r.R(),...s.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(e.h1,{id:"更新日志",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#更新日志",children:"#"}),"更新日志"]}),`
+`,(0,n.jsx)(e.p,{children:"正在跳转到最新版本的更新日志……"}),`
+`,(0,n.jsx)(e.script,{children:`
+  document.location = '/home-assistant/changelogs/core-2026.12';
+`}),`
+`,(0,n.jsxs)(e.p,{children:["如未自动跳转，请前往 ",(0,n.jsx)(e.a,{href:"/home-assistant/changelogs/core-2026.12.html",children:"Home Assistant 2026.12 更新日志"}),"。"]})]})}function i(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...r.R(),...s.components};return e?(0,n.jsx)(e,{...s,children:(0,n.jsx)(a,{...s})}):a(s)}i.__RSPRESS_PAGE_META={},i.__RSPRESS_PAGE_META["home-assistant%2Fchangelogs%2Findex.md"]={toc:[],title:"更新日志",headingTitle:"更新日志",frontmatter:{title:"更新日志",description:"跳转到最新版本的 Home Assistant 更新日志。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"跳转到最新版本的 Home Assistant 更新日志。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(e,{},{default:i})}}]);

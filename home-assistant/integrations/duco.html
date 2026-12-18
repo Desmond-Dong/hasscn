@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duco - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-36a28d95a806.c5a0caae0b.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Duco - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="关于如何将 Duco 通风系统集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/duco.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/duco.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="关于如何将 Duco 通风系统集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/duco.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/duco.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="duco"><a href="#duco" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Duco</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Duco</strong> 集成 可让您从 Home Assistant 监控和控制 <a href="https://www.duco.eu/" target="_blank" rel="noopener noreferrer" class="rp-link">Duco</a> 按需控制通风（DCV）系统。Duco 生产用于住宅建筑的通风箱，可根据 CO₂ 和湿度传感器调节空气质量。此集成通过您的家庭网络与 Duco 箱进行本地通信，无需云连接。</p>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>此集成通过 Wi-Fi 或以太网，使用 <strong>DUCO Connectivity Board</strong>（货号 0000-4810）的本地 REST API 与其通信。</p>
+<p>要设置此集成，您的 Duco 系统必须提供公共 API 版本 2.1 或更高版本的 DUCO Connectivity Board API。</p>
+<p>硬件版本：</p>
+<ul>
+<li><strong>DUCO Connectivity Board 1.0</strong>：支持</li>
+<li><strong>DUCO Connectivity Board 2.0</strong>：支持</li>
+</ul>
+<p>已验证的 DucoBox 型号：</p>
+<ul>
+<li>DucoBox Silent</li>
+<li>DucoBox Focus</li>
+<li>DucoBox Energy</li>
+</ul>
+<p>使用 Communication Board V1 的旧版 Duco 系统不受支持，因为它们不提供所需的 API 接口。</p>
+<p>其他提供公共 API 版本 2.1 或更高版本的 Duco 系统也可以设置。当前集成已在上述型号上验证了基本功能，但某些特定于型号的传感器仍未在 Home Assistant 中提供，尤其是在 DucoBox Energy 系统上。</p>
+<h3 class="rp-toc-include" id="支持的节点类型"><a href="#支持的节点类型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的节点类型</h3>
+<p>支持以下节点类型：</p>
+<ul>
+<li><strong>BOX</strong>：主通风箱；提供风扇控制、通风状态选择、通风状态、目标风量水平、状态结束时间、空气温度和 Wi-Fi 信号强度。具有滤网计时器的型号还提供滤网剩余时间传感器。具有旁通供气目标的型号会为系统报告的每个区域提供温度控制。</li>
+<li><strong>BSCO2</strong>：直接连接到 DucoBox 电路板的 CO₂ 传感器模块；提供 CO₂ 浓度和 CO₂ 空气质量指数。</li>
+<li><strong>UCCO2</strong>：壁挂式 CO₂ 传感器单元；提供 CO₂ 浓度和 CO₂ 空气质量指数。</li>
+<li><strong>BSRH</strong>：安装在 DucoBox 管道入口处、通过线缆直接连接到电路板的湿度传感器模块；提供相对湿度和湿度空气质量指数。</li>
+<li><strong>UCRH</strong>：无线湿度传感器模块；提供相对湿度和湿度空气质量指数。</li>
+<li><strong>VLV</strong>、<strong>VLVRH</strong>、<strong>VLVVOC</strong>、<strong>VLVCO2</strong> 和 <strong>VLVCO2RH</strong>：阀门执行器系列。这些节点提供通风状态、目标风量水平、状态结束时间，并且在固件为该节点声明支持时，还提供通风状态选择。RH 和 CO₂ 变体还会提供其支持的传感器实体。</li>
+<li><strong>EAV</strong>、<strong>EAVRH</strong>、<strong>EAVVOC</strong> 和 <strong>EAVCO2</strong>：排风阀系列。这些节点提供与受支持的阀门执行器系列相同的通风相关实体。RH 和 CO₂ 变体还会提供其支持的传感器实体。</li>
+</ul>
+<h3 class="rp-toc-include" id="不支持的节点类型"><a href="#不支持的节点类型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>不支持的节点类型</h3>
+<p>以下节点类型可以被发现，但目前不会作为实体呈现：</p>
+<ul>
+<li><strong>UC</strong>：通用控制单元（不提供传感器数据）</li>
+<li><strong>UCBAT</strong>：电池供电的传感器模块</li>
+</ul>
+<p>Home Assistant 会忽略不支持的节点类型，直到添加支持为止。所有受支持的节点都会继续正常工作。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<ul>
+<li>一台配备 DUCO Connectivity Board 并连接到本地网络的 Duco 通风箱。</li>
+</ul>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Duco hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=duco" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=duco" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Duco</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Host</code></strong>：您本地网络上 DUCO Connectivity Board 的 IP 地址或主机名，例如 <code>192.168.1.10</code>。仅在手动设置集成时需要。</li>
+</ul>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p>每个受支持的节点在 Home Assistant 中都会显示为连接到主通风箱的独立设备。以下各节介绍 Home Assistant 为这些受支持的节点类型创建哪些实体。</p>
+<h3 class="rp-toc-include" id="风扇"><a href="#风扇" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风扇</h3>
+<p>主通风箱上的风扇实体可让您控制通风速度。您可以将速度设置为百分比，或切换回自动模式。</p>
+<p>当您希望使用 Home Assistant 基于百分比的风扇控制时，请使用风扇。如果您想改为选择特定的 Duco 通风状态代码，请使用提供该功能的节点上的通风状态选择。</p>
+<p>风扇始终开启。不支持关闭风扇。</p>
+<p>将速度百分比设置为 33%、66% 或 100% 会激活无时间限制的持续覆盖。将其设置为 0% 会清除覆盖并将控制权交还给 Duco：</p>
+<ul>
+<li><strong>速度 0%</strong>：清除覆盖并返回自动模式。</li>
+<li><strong>速度 33%</strong>：持续低速覆盖。</li>
+<li><strong>速度 66%</strong>：持续中速覆盖。</li>
+<li><strong>速度 100%</strong>：持续高速覆盖。</li>
+<li><strong>自动预设</strong>：与速度 0% 相同。清除覆盖并返回自动模式。</li>
+</ul>
+<p>当连接的壁挂单元（例如 UCCO2）在 Duco 箱上触发定时速度覆盖时，Home Assistant 会将当前通风水平反映为百分比。这些定时状态无法从 Home Assistant 设置；写入速度始终使用永久手动模式（无时间限制的持续覆盖）。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+百分比 33%、66% 和 100% 是 Home Assistant 风扇界面中使用的抽象速度级别，并不匹配 Duco 固件中配置的实际风量百分比。要查看实际风量目标，请使用 <strong>Target flow level</strong> 传感器。</p></div></div>
+<h3 class="rp-toc-include" id="选择"><a href="#选择" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择</h3>
+<p>通风状态选择可用于主通风箱（BOX）以及受支持的阀门或排风节点（当该节点声明支持可选择的通风状态时）。它可让您选择系统提供的 Duco 通风状态代码，例如 <code>AUTO</code>、<code>CNT1</code>、<code>CNT2</code>、<code>CNT3</code>、<code>MAN1</code>、<code>MAN2</code>、<code>MAN3</code> 或 <code>EMPT</code>。</p>
+<p>Home Assistant 仅显示您的 Duco 系统针对该特定节点提供的选项，因此可用选项可能因型号、节点类型或固件而异。更改选项后，Home Assistant 会从箱刷新状态，并显示箱报告的状态。</p>
+<h3 class="rp-toc-include" id="数字"><a href="#数字" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数字</h3>
+<h4 class="rp-toc-include" id="旁通供气目标温度"><a href="#旁通供气目标温度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>旁通供气目标温度</h4>
+<p>某些 Duco 系统提供旁通供气目标温度。当可用时，Home Assistant 会为您的 Duco 系统报告的每个区域创建一个数字实体。您可以使用这些实体，以您配置的温度单位查看和设置目标温度。可用范围和增量来自您的 Duco 系统。</p>
+<p>如果您的 Duco 系统未提供某个区域的目标值，Home Assistant 不会创建相关的数字实体。</p>
+<h3 class="rp-toc-include" id="开关"><a href="#开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关</h3>
+<p><strong>Identify</strong> 开关可让您为特定 Duco 节点激活或停用识别功能。Home Assistant 仅对通过 Duco API 声明支持开/关识别操作的节点创建此开关。</p>
+<h3 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h3>
+<p>根据节点类型，会为每个节点创建以下传感器实体：</p>
+<h4 class="rp-toc-include" id="空气温度"><a href="#空气温度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>空气温度</h4>
+<p>当 Duco 系统提供这些值时，可用于主通风箱（BOX）。这些传感器以摄氏度显示以下温度：</p>
+<ul>
+<li><strong>室外空气温度</strong>：从室外进入通风箱的空气。</li>
+<li><strong>送风温度</strong>：从通风箱送入您家中的空气。</li>
+<li><strong>排风温度</strong>：从您家中抽入通风箱的空气。</li>
+<li><strong>废气温度</strong>：从通风箱排到室外的空气。</li>
+</ul>
+<h4 class="rp-toc-include" id="目标风量水平"><a href="#目标风量水平" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>目标风量水平</h4>
+<p>可用于主通风箱（BOX）以及具有通风数据的受支持阀门或排风节点系列。以百分比（0–100%）显示 Duco 箱报告的实际风量目标。此值反映 Duco 固件中配置的实际风量。在主通风箱上，它可能与风扇实体中显示的抽象速度级别（33%、66% 或 100%）不同。例如，如果您的 Duco 系统配置的手动速度级别为 15%、30% 和 100%，此传感器会显示这些值。</p>
+<h4 class="rp-toc-include" id="通风状态"><a href="#通风状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通风状态</h4>
+<p>可用于主通风箱（BOX）以及具有通风数据的受支持阀门或排风节点系列。使用设备和应用显示的 Duco 状态代码显示通风状态，而不是具有固定含义的友好标签。</p>
+<p>此传感器为只读。要从 Home Assistant 选择特定的 Duco 状态代码，请使用通风状态选择。</p>
+<p>常见值包括：</p>
+<ul>
+<li><code>AUTO</code>：自动模式。</li>
+<li><code>AUT1</code>、<code>AUT2</code>、<code>AUT3</code>：自动模式下当前正以低、中或高风量运行。</li>
+<li><code>CNT1</code>、<code>CNT2</code>、<code>CNT3</code>：持续低、中或高速覆盖。</li>
+<li><code>MAN1</code>、<code>MAN2</code>、<code>MAN3</code>：定时手动低、中或高速覆盖。</li>
+<li><code>EMPT</code>：空房模式。</li>
+</ul>
+<p><code>CNT</code> 状态为持续覆盖。</p>
+<p><code>MAN</code> 状态为定时覆盖，但定时器时长在 Duco 系统上配置，并不编码在原始状态值本身中。某些系统还可能针对定时手动模式报告类似 <code>MAN1x2</code> 或 <code>MAN1x3</code> 的兼容性值。</p>
+<p>要查看定时状态何时结束，请使用 <a href="#state-end-time" class="rp-link">状态结束时间</a> 传感器。</p>
+<h4 class="rp-toc-include" id="状态结束时间"><a href="#状态结束时间" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>状态结束时间</h4>
+<p>可用于主通风箱（BOX）以及具有通风数据的受支持阀门或排风节点系列。显示当前定时通风状态结束的时间。没有活动定时器时，此传感器不可用。</p>
+<h4 class="rp-toc-include" id="滤网剩余时间"><a href="#滤网剩余时间" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>滤网剩余时间</h4>
+<p>可用于通过本地 API 提供滤网计时器的 Duco 箱型号。以天为单位显示滤网剩余寿命。</p>
+<p>在不提供滤网计时器的型号上，不会创建此传感器。</p>
+<h4 class="rp-toc-include" id="co-浓度"><a href="#co-浓度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>CO₂ 浓度</h4>
+<p>可用于 CO₂ 传感器模块和内置 CO₂ 传感器的阀门执行器。以百万分率（ppm）显示当前 CO₂ 浓度。</p>
+<h4 class="rp-toc-include" id="湿度"><a href="#湿度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>湿度</h4>
+<p>可用于 <a href="#supported-node-types" class="rp-link">支持的节点类型</a> 中列出的、内置湿度传感器的受支持节点类型。以百分比显示当前相对湿度。</p>
+<h4 class="rp-toc-include" id="co-空气质量指数"><a href="#co-空气质量指数" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>CO₂ 空气质量指数</h4>
+<p>可用于 CO₂ 传感器模块和内置 CO₂ 传感器的阀门执行器。以百分比（0–100%）显示 CO₂ 空气质量评分。此实体<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>。</p>
+<p>CO₂ 的室内空气质量范围：</p>
+<ul>
+<li>90–100%：非常好</li>
+<li>75–85%：良好</li>
+<li>50–70%：暂时可接受</li>
+<li>35–45%：差</li>
+</ul>
+<h4 class="rp-toc-include" id="湿度空气质量指数"><a href="#湿度空气质量指数" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>湿度空气质量指数</h4>
+<p>可用于 <a href="#supported-node-types" class="rp-link">支持的节点类型</a> 中列出的、内置湿度传感器的受支持节点类型。以百分比（0–100%）显示湿度空气质量评分。此实体默认禁用。</p>
+<p>湿度的室内空气质量范围：</p>
+<ul>
+<li>95–100%：非常好</li>
+<li>65–90%：良好</li>
+<li>35–50%：暂时可接受</li>
+<li>5–20%：差</li>
+</ul>
+<h4 class="rp-toc-include" id="诊断实体"><a href="#诊断实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>诊断实体</h4>
+<p>以下诊断实体可能可用于主通风箱（BOX），具体取决于您的型号和固件：</p>
+<ul>
+<li><strong>Ventilation</strong>：指示通风子系统是否报告问题。</li>
+<li><strong>Filter</strong>：指示滤网子系统是否报告问题。</li>
+<li><strong>Ventilation cooling</strong>：指示通风冷却子系统是否报告问题。此实体默认禁用。</li>
+<li><strong>Sun control</strong>：指示阳光控制子系统是否报告问题。此实体默认禁用。</li>
+<li><strong>Wi-Fi signal strength</strong>：以 dBm 显示 Wi-Fi 信号强度。此实体默认禁用。</li>
+</ul>
+<p>当 Duco 报告 <code>Error</code> 或 <code>Disable</code> 时，子系统问题实体会开启；当 Duco 报告 <code>OK</code> 时，这些实体会保持关闭。</p>
+<h2 class="rp-toc-include" id="使用场景"><a href="#使用场景" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用场景</h2>
+<ul>
+<li>烹饪或淋浴时自动切换到高风量通风。</li>
+<li>使用基于存在状态的自动化，在所有人离家时返回自动模式。</li>
+<li>从自动化或脚本中选择特定的 Duco 通风状态。</li>
+<li>通过日志簿监控一段时间内的通风活动。</li>
+<li>根据连接的 Duco 模块报告的 CO₂ 水平或湿度触发自动化。</li>
+</ul>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<p>以下示例实体 ID 使用 Home Assistant 在全新安装时分配的默认命名。请将它们替换为您自己系统中的实体 ID。</p>
+<h3 class="rp-toc-include" id="烹饪时激活高风量通风"><a href="#烹饪时激活高风量通风" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>烹饪时激活高风量通风</h3>
+<p>此自动化在抽油烟机开启时将通风切换到高速，并在抽油烟机关闭五分钟后将其恢复为自动模式。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;High ventilation while cooking&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.kitchen_hood</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.set_percentage</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.node_1</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        percentage</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Return to auto after cooking&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.kitchen_hood</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;off&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      for</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;00:05:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.set_percentage</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.node_1</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        percentage</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="无人在家时减少通风"><a href="#无人在家时减少通风" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无人在家时减少通风</h3>
+<p>当最后一个人离家时，通风将控制权交还给 Duco（自动模式）。当有人返回时，切换到中速。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Ventilation auto mode on leave&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> zone.home</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      below</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.set_percentage</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.node_1</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        percentage</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Ventilation medium speed on arrive&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> zone.home</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      above</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">    - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.set_percentage</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> fan.node_1</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        percentage</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 66</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="基于-co-增强通风"><a href="#基于-co-增强通风" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于 CO₂ 增强通风</h3>
+<p>当 CO₂ 升至选定阈值以上时增强 Duco 风扇，并在 CO₂ 降至较低阈值以下时将其恢复为自动模式。</p>
+<h3 class="rp-toc-include" id="基于湿度增强通风"><a href="#基于湿度增强通风" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于湿度增强通风</h3>
+<p>当湿度升至选定阈值以上时增强 Duco 风扇，并在湿度降至较低阈值以下时将其恢复为自动模式。</p>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>此集成每 10 秒 轮询 Duco 箱一次。如果您在集成已设置完成后向 Duco 系统添加新的传感器模块（例如 CO₂ 或湿度传感器），它将在集成下次轮询数据时自动出现在 Home Assistant 中。无需重启或重新配置。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li>新设置需要提供公共 API 2.1 或更高版本的 DUCO Connectivity Board。使用 Communication Board V1 的旧版系统不受支持。此集成已在 DucoBox Silent、DucoBox Focus 和 DucoBox Energy 上验证。具有相同 API 接口的其他系统仍可设置，但在经过验证和实现之前，某些特定于型号的功能可能仍然受限。</li>
+<li>Duco 箱强制执行每天 200 次写入请求的速率限制。达到限制时，集成会显示通知并停止发送写入请求，直到配额在午夜前后自动重置。</li>
+<li>由连接的壁挂单元（例如 UCCO2）设置的定时速度覆盖无法从 Home Assistant 触发。它们是只读的：当前通风水平显示为百分比，但从 Home Assistant 设置速度始终使用永久手动模式（无时间限制的持续覆盖）。</li>
+<li>某些特定于型号的传感器尚未在 Home Assistant 中提供。目前这会影响 DucoBox Energy 的部分传感器功能，并且支持 VOC 的节点系列目前仅提供通风相关实体。</li>
+<li>当您通过 Duco 应用或固件注销传感器模块时，该节点会从 Duco API 中消失，Home Assistant 会在下次数据更新时自动移除它。但是，物理上从箱电路板断开（而非通过软件注销）的 BSRH 湿度传感器不会被固件视为已注销。其节点会无限期保留在 API 中，因此其实体会一直留在 Home Assistant 中，直到您通过 Duco 应用注销它。</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="设备未被自动发现"><a href="#设备未被自动发现" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备未被自动发现</h3>
+<p>如果您的 Duco 通风箱未被自动发现：</p>
+<ul>
+<li>确保设备已通电并连接到与 Home Assistant 相同的网络。</li>
+<li>检查 mDNS/Bonjour 流量是否被您的路由器或防火墙阻止。如果被阻止，集成仍可在设备下次续订 IP 地址租约时通过 DHCP 自动发现设备。</li>
+<li>验证设备名称在路由器的设备列表或网络扫描器中显示为 &quot;DUCO [MAC 地址]&quot;。</li>
+<li>如果发现持续失败，请使用设备的 IP 地址手动添加集成。</li>
+</ul>
+<h3 class="rp-toc-include" id="无法连接到-duco-箱"><a href="#无法连接到-duco-箱" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法连接到 Duco 箱</h3>
+<h4 class="rp-toc-include" id="症状"><a href="#症状" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>集成设置失败并出现 &quot;Cannot connect&quot; 错误，或者在集成之前正常工作后所有实体都显示为不可用。</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 无法在配置的地址访问 Duco 箱。这可能发生在初始设置期间，或在稍后运行期间，如果箱被重启、断电或其 IP 地址发生变化。</p>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>检查 Duco 箱已通电并连接到您的本地网络。</li>
+<li>通过在本地网络的浏览器中打开 <code>http://&lt;host&gt;</code>，确认 IP 地址或主机名正确。</li>
+<li>如果箱可访问但实体仍不可用，请通过 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> &gt; <strong>Duco</strong> &gt; <strong>Reload</strong> 重新加载集成。</li>
+<li>如果 Duco 箱从路由器获得了新的 IP 地址，Home Assistant 会在下次通过 mDNS/Bonjour（zeroconf）发现该箱时自动更新地址。如果未发生这种情况，请参阅<a href="#reconfiguring-the-integration" class="rp-link">重新配置集成</a>。</li>
+</ol>
+<h3 class="rp-toc-include" id="设置提示此-duco-系统不受支持"><a href="#设置提示此-duco-系统不受支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设置提示此 Duco 系统不受支持</h3>
+<h4 class="rp-toc-include" id="症状-1"><a href="#症状-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>手动设置停止并显示以下消息：</p>
+<blockquote>
+<p>This Duco system is not supported by this integration. The integration requires a Duco Connectivity Board running public API 2.1 or newer.</p>
+</blockquote>
+<h4 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 可以访问 Duco 设备，但检测到的系统未提供设置所需的 API 接口。此集成需要公共 API 版本 2.1 或更高版本的 DUCO Connectivity Board。</p>
+<p>当您的系统使用较旧的 Communication Board V1，或电路板固件未提供公共 API 2.1 或更高版本时，可能会发生这种情况。</p>
+<h4 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>确认您的系统使用 DUCO Connectivity Board。</li>
+<li>检查电路板固件是否提供公共 API 2.1 或更高版本。</li>
+<li>如果您的系统使用较旧的 Communication Board V1，Home Assistant 无法为该系统设置此集成。</li>
+<li>如果您的系统不满足这些要求，Home Assistant 无法为该系统设置新集成。</li>
+<li>如果您的系统应受支持，请收集诊断信息，并在 Home Assistant Core 中提交 issue，附上您的 Duco 型号、电路板详细信息和固件信息。</li>
+</ol>
+<h3 class="rp-toc-include" id="控制-duco-设备失败速率限制"><a href="#控制-duco-设备失败速率限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>控制 Duco 设备失败（速率限制）</h3>
+<h4 class="rp-toc-include" id="症状-2"><a href="#症状-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>更改 Duco 控制项（例如风扇速度或 <strong>Identify</strong> 开关）失败，并在 Home Assistant 界面中显示通知：</p>
+<blockquote>
+<p>The Duco device has reached its daily write limit. Try again tomorrow.</p>
+</blockquote>
+<h4 class="rp-toc-include" id="描述-2"><a href="#描述-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Duco 箱强制执行每天 200 次写入请求的 API 写入限制。达到限制时，箱会拒绝进一步的写入请求，直到配额在午夜后不久重置。</p>
+<h4 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>检查是否已达到每日写入限制。
+<ul>
+<li>在 <strong>Settings</strong> &gt; <strong>System</strong> &gt; <strong>Repairs</strong> 下，打开右上角的 [mdi:dots-vertical] 菜单。</li>
+<li>选择 <strong>System information</strong>。</li>
+<li>在 Duco 部分中，您应能看到是否已达到每日写入限制。</li>
+</ul>
+</li>
+<li>如果已达到限制，请等到午夜后不久配额重置。</li>
+<li>为避免再次触达限制，请降低向 Duco 系统发送命令的自动化频率。</li>
+</ol>
+<h2 class="rp-toc-include" id="重新配置集成"><a href="#重新配置集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重新配置集成</h2>
+<p>如果您的 Duco 通风箱获得新的 IP 地址，您可以在不移除并重新添加集成的情况下更新它。</p>
+<p>当 zeroconf 发现可用时，Home Assistant 会自动更新地址。如果未发生这种情况，您可以手动更新：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>找到 <strong>Duco</strong> 集成并选择它。</li>
+<li>选择集成旁边的三点菜单 [mdi:dots-vertical]，然后选择 <strong>Reconfigure</strong>。</li>
+<li>输入新的 IP 地址或主机名，然后选择 <strong>Submit</strong>。</li>
+</ol>
+<p>Home Assistant 会验证新地址属于同一个 Duco 箱。如果您输入其他设备的地址，重新配置将被中止。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#支持的节点类型" class="rp-toc-item rp-link" title="支持的节点类型" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">支持的节点类型</span></a><a href="#不支持的节点类型" class="rp-toc-item rp-link" title="不支持的节点类型" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">不支持的节点类型</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#风扇" class="rp-toc-item rp-link" title="风扇" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">风扇</span></a><a href="#选择" class="rp-toc-item rp-link" title="选择" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">选择</span></a><a href="#数字" class="rp-toc-item rp-link" title="数字" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">数字</span></a><a href="#旁通供气目标温度" class="rp-toc-item rp-link" title="旁通供气目标温度" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">旁通供气目标温度</span></a><a href="#开关" class="rp-toc-item rp-link" title="开关" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">开关</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#空气温度" class="rp-toc-item rp-link" title="空气温度" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">空气温度</span></a><a href="#目标风量水平" class="rp-toc-item rp-link" title="目标风量水平" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">目标风量水平</span></a><a href="#通风状态" class="rp-toc-item rp-link" title="通风状态" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通风状态</span></a><a href="#状态结束时间" class="rp-toc-item rp-link" title="状态结束时间" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">状态结束时间</span></a><a href="#滤网剩余时间" class="rp-toc-item rp-link" title="滤网剩余时间" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">滤网剩余时间</span></a><a href="#co-浓度" class="rp-toc-item rp-link" title="CO₂ 浓度" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">CO₂ 浓度</span></a><a href="#湿度" class="rp-toc-item rp-link" title="湿度" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">湿度</span></a><a href="#co-空气质量指数" class="rp-toc-item rp-link" title="CO₂ 空气质量指数" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">CO₂ 空气质量指数</span></a><a href="#湿度空气质量指数" class="rp-toc-item rp-link" title="湿度空气质量指数" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">湿度空气质量指数</span></a><a href="#诊断实体" class="rp-toc-item rp-link" title="诊断实体" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">诊断实体</span></a><a href="#使用场景" class="rp-toc-item rp-link" title="使用场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用场景</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#烹饪时激活高风量通风" class="rp-toc-item rp-link" title="烹饪时激活高风量通风" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">烹饪时激活高风量通风</span></a><a href="#无人在家时减少通风" class="rp-toc-item rp-link" title="无人在家时减少通风" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无人在家时减少通风</span></a><a href="#基于-co-增强通风" class="rp-toc-item rp-link" title="基于 CO₂ 增强通风" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">基于 CO₂ 增强通风</span></a><a href="#基于湿度增强通风" class="rp-toc-item rp-link" title="基于湿度增强通风" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">基于湿度增强通风</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#设备未被自动发现" class="rp-toc-item rp-link" title="设备未被自动发现" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备未被自动发现</span></a><a href="#无法连接到-duco-箱" class="rp-toc-item rp-link" title="无法连接到 Duco 箱" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无法连接到 Duco 箱</span></a><a href="#症状" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#设置提示此-duco-系统不受支持" class="rp-toc-item rp-link" title="设置提示此 Duco 系统不受支持" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设置提示此 Duco 系统不受支持</span></a><a href="#症状-1" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#描述-1" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-1" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#控制-duco-设备失败速率限制" class="rp-toc-item rp-link" title="控制 Duco 设备失败（速率限制）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">控制 Duco 设备失败（速率限制）</span></a><a href="#症状-2" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#描述-2" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-2" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#重新配置集成" class="rp-toc-item rp-link" title="重新配置集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重新配置集成</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

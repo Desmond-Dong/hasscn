@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-c0fc2d4afeff.424a4434c3.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Matter - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="有关如何将 Matter 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/matter.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/matter.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="有关如何将 Matter 与 Home Assistant 集成的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/matter.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/matter/matter-add-device-overview.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_matter.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/matter/matter_share-device-with-other-platform.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/matter/matter-remove-from-network.png"/><link rel="preload" as="image" href="/home-assistant/images/integrations/matter/matter_device-info.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/labs.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/matter/matter_ota_message.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/network.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/matter.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="matter"><a href="#matter" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Matter</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Matter</strong> 集成允许您控制本地 Wi-Fi 或 Thread 网络上的 Matter 设备。</p>
+<p>本页面介绍 <strong>Matter</strong> 集成。要了解更多关于 Matter 的信息，请参阅 <a href="/home-assistant/connectivity/matter/" class="rp-link">Matter</a>。</p>
+<p>为了与 Matter 设备通信，Home Assistant 集成会以应用（app，以前称为加载项/add-on）的形式运行自己的“Matter 控制器”。这个 Matter Server 应用将控制器软件作为独立进程运行，并连接您的 Matter 网络（技术上称为 Fabric）和 Home Assistant。Home Assistant Matter 集成通过 WebSocket 连接连接到该服务器。</p>
+<h2 class="rp-toc-include" id="支持的安装类型"><a href="#支持的安装类型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的安装类型</h2>
+<p>建议在 Home Assistant OS 上运行 Matter 应用（以前称为 Matter 加载项）。这是目前唯一受支持的选项。其他安装类型不受支持，风险自负。</p>
+<p>如果您在容器中运行 Home Assistant，可以运行 <a href="https://github.com/matter-js/matterjs-server" target="_blank" rel="noopener noreferrer" class="rp-link">Matter 服务器</a> 的 Docker 镜像。您的主机设置所需的要求和说明在该 GitHub 页面上有描述。</p>
+<h2 class="rp-toc-include" id="matter-摄像头"><a href="#matter-摄像头" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Matter 摄像头</h2>
+<p>Home Assistant 支持使用 Matter 1.5 或更高版本的摄像头。摄像头支持需要 Matter Server 应用 9.3.0 或更新版本。如果您在容器中运行 Matter 服务器，请使用 <a href="https://github.com/matter-js/matterjs-server" target="_blank" rel="noopener noreferrer" class="rp-link">Matter Server</a> 1.5.0 或更新版本。</p>
+<p>添加 Matter 摄像头后，您可以观看其实时视频、拍摄快照，并在仪表盘和自动化中使用该摄像头，就像 Home Assistant 中的其他摄像头一样。实时视频通过 <abbr title="Web Real-Time Communication">WebRTC</abbr> 在您的浏览器和摄像头之间直接传输。当摄像头开启了隐私模式时，摄像头实体会显示为关闭状态。</p>
+<p>如果您的摄像头支持双向音频，您还可以通过它进行通话。具体步骤请参阅<a href="#talking-through-a-matter-camera" class="rp-link">通过 Matter 摄像头通话</a>。</p>
+<h2 class="rp-toc-include" id="将-matter-设备添加到-home-assistant"><a href="#将-matter-设备添加到-home-assistant" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>将 Matter 设备添加到 Home Assistant</h2>
+<p>每个 Matter 网络都称为一个 fabric。每个控制 Matter 设备的家庭自动化控制器都有自己的“fabric”。您可以将设备直接添加到 Home Assistant 实例的 fabric 中，也可以将它们从另一个 fabric（例如来自 Google 或 Apple）共享到 Home Assistant 的 fabric。下面我们将探讨所有这些选项。</p>
+<p>下图概述了添加 Matter 设备所涉及的步骤，具体取决于您的设备是新的还是已在其他平台上使用，以及它使用的是 Wi-Fi 还是 Thread。</p>
+<object type="image/svg+xml" data="/images/integrations/matter/matter-add-device-overview.svg" width="800" style="max-width:100%;height:auto" aria-label="Workflow for adding a Matter device">
+  <img src="/home-assistant/images/integrations/matter/matter-add-device-overview.png" alt="Workflow for adding a Matter device: prepare Home Assistant, then either share a device that is already in use, or check the logos on the device, prepare your phone, and add the device with the Android or iOS Companion app. Thread devices need a Thread border router."/>
+</object>
+<p>注意：下面的章节提到了第三方 Thread 边界路由器，例如 Nest Hub（第 2 代）或 HomePod Mini。这并不意味着您必须将设备添加到这些生态系统中。Home Assistant 仅使用它们来访问 Thread 无线电网络。Home Assistant Matter 控制器与您的 Matter 设备之间的通信是加密的。Thread 边界路由器只是传递数据，无法读取其内容。</p>
+<h3 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h3>
+<p>在尝试将 Matter 设备添加到 Home Assistant 之前，请确保已准备好所有这些组件。</p>
+<h4 class="rp-toc-include" id="准备-home-assistant"><a href="#准备-home-assistant" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>准备 Home Assistant</h4>
+<ul>
+<li>确保您已<a href="/home-assistant/installation/" class="rp-link">安装</a>最新版本的 Home Assistant。</li>
+<li>在 Home Assistant 中，已安装 Matter 集成。
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>添加 <strong>Matter</strong> 集成。</li>
+<li>当提示<strong>选择连接方式</strong>时：
+<ul>
+<li>如果您在常规设置中运行 Home Assistant OS：选择<strong>提交</strong>。
+<ul>
+<li>这将安装适用于 Home Assistant 的官方 Matter Server 应用。</li>
+<li>请注意，适用于 Home Assistant 的官方 Matter Server 应用不支持 32 位平台。</li>
+</ul>
+</li>
+<li>如果您已经在另一个 Home Assistant 应用或自定义容器中运行 Matter 服务器：
+<ul>
+<li>取消勾选复选框，然后选择<strong>提交</strong>。</li>
+<li>在下一步中，提供您的 Matter 服务器的 URL。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="检查设备上的标志"><a href="#检查设备上的标志" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检查设备上的标志</h4>
+<ul>
+<li>在设备包装上，检查是否有 Matter 标志以及 Wi-Fi 或 Thread 标志。</li>
+<li>检查设备上是否有二维码或数字设置码。
+<ul>
+<li>如果您重置了设备，则需要二维码<em>或</em>数字设置码才能再次 commission（调试入网）该设备！没有这些信息，将无法进行调试入网。</li>
+<li>如果二维码或数字设置码仅在随附的文档中，建议将二维码和/或数字设置码拍照作为备份，最好连同设备一起作为参考，并妥善保管。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="准备-android-或-iphone"><a href="#准备-android-或-iphone" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>准备 Android 或 iPhone</h4>
+<ul>
+<li>准备好 Android 或 iPhone 并启用蓝牙。有关为什么需要蓝牙的信息，请参阅<a href="/home-assistant/connectivity/matter/#bluetooth-used-during-commissioning" class="rp-link">调试入网期间使用的蓝牙</a>章节：
+<ul>
+<li><strong>Android</strong>：
+<ul>
+<li>至少需要 Android 8.1 版本。建议使用 12 或更高版本。</li>
+<li>安装从 Play Store 下载的最新版本的 Home Assistant Companion 应用（完整版本）。</li>
+<li>将 Home Assistant Companion 应用的<strong>位置</strong>权限设置为<strong>始终允许</strong>。在调试入网期间，Google Matter 界面会占据前台，Companion 应用在后台运行。当位置权限设置为“仅在使用该应用时允许”时，Android 会限制后台应用访问 Wi-Fi SSID，这可能导致调试入网失败。</li>
+<li>如果您使用 Thread：请确保您的家庭网络中存在 Thread 边界路由器设备（Nest Hub（第 2 代）或 Nest Wi-Fi Pro，或带有 Home Assistant OpenThread Border Router 应用的 Home Assistant）。
+<ul>
+<li>如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 <a href="/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router" class="rp-link">Thread 文档</a>中的步骤操作。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>iPhone</strong>
+<ul>
+<li>需要 iOS 16 或更高版本</li>
+<li>安装最新版本的 Home Assistant Companion 应用。</li>
+<li>如果您使用 Thread：请确保您的家庭网络中存在 Thread 边界路由器设备（HomePod Mini 或 V2、Apple TV 4K，或带有 Home Assistant OpenThread Border Router 应用的 Home Assistant）。
+<ul>
+<li>如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 <a href="/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router" class="rp-link">Thread 文档</a>中的步骤操作。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>确保手机靠近边界路由器和您的设备。</li>
+<li>如果您要添加基于 Wi-Fi 的 Matter 设备：Matter 设备通常使用 2.4 GHz 频率的 Wi-Fi。因此，请确保您的手机与您想要运行设备的网络处于同一个 2.4 GHz 网络中。</li>
+</ul>
+<h3 class="rp-toc-include" id="使用-ios-companion-应用添加新设备"><a href="#使用-ios-companion-应用添加新设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 iOS Companion 应用添加新设备</h3>
+<p>本指南介绍如何添加新设备。这将使用您手机的蓝牙连接来添加设备。</p>
+<ol>
+<li>在手机上打开 Home Assistant 应用。</li>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a>。</li>
+<li>选择<strong>添加设备</strong>按钮。</li>
+<li>在对话框中，选择<strong>不，它是新设备。</strong></li>
+<li>使用手机摄像头扫描 Matter 设备的二维码，或选择<strong>更多选项...</strong>手动输入调试入网码。</li>
+<li>选择<strong>添加到 Home Assistant</strong>。
+<ul>
+<li>这将启动调试入网过程，可能需要几分钟。</li>
+</ul>
+</li>
+<li>如果您要添加测试板或测试版设备，可能会收到关于<strong>未认证配件</strong>的提示。在此对话框中，选择<strong>仍然添加</strong>。</li>
+<li>如果有提示，请输入自定义的<strong>配件名称</strong>。
+<ul>
+<li>您可以在此处输入任何您喜欢的名称。</li>
+<li>这是 iOS 的内部参考名称，不会在 Home Assistant 中显示。</li>
+<li>输入名称后，选择<strong>继续</strong>。</li>
+</ul>
+</li>
+<li>过程完成后，选择<strong>完成</strong>。
+<ul>
+<li>在 Home Assistant 中，会打开<strong>设备已添加</strong>对话框。您可以选择输入名称并为设备选择一个区域。</li>
+<li>选择<strong>完成</strong>，或者如果您没有做任何更改，选择<strong>跳过并完成</strong>。</li>
+<li>您现在将被重定向到 Home Assistant 中的设备页面。设备已可使用。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="使用-android-companion-应用添加新设备"><a href="#使用-android-companion-应用添加新设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 Android Companion 应用添加新设备</h3>
+<p>本指南介绍如何添加新设备。这将使用您手机的蓝牙连接来添加设备。</p>
+<ol>
+<li>在手机上打开 Home Assistant 应用。</li>
+<li>通过插上电源或装入电池为设备供电。大多数设备此时会进入配对模式。
+<ul>
+<li>对于某些设备，您需要启用配对模式（就像使用 Z-Wave 或 Zigbee 设备那样）。</li>
+<li>关于如何将设备设置为配对模式的说明，通常可以在设备文档中找到。</li>
+</ul>
+</li>
+<li>对于某些设备，此时您的手机会显示一个弹窗，提示您<strong>扫描二维码</strong>。
+<ul>
+<li>扫描二维码。</li>
+<li>当提示<strong>选择一个应用</strong>时，请确保选择 Home Assistant。</li>
+<li>过程完成后，选择<strong>完成</strong>，然后选择<strong>添加设备</strong>。</li>
+</ul>
+</li>
+<li>如果您没有看到弹窗，请前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a>。
+<ul>
+<li>选择<strong>添加设备</strong>按钮。</li>
+<li>在对话框中，选择<strong>不，它是新设备。</strong></li>
+<li>使用手机摄像头扫描 Matter 设备的二维码，或选择<strong>不使用二维码进行设置</strong>手动输入调试入网码。
+<ul>
+<li>这将启动调试入网过程，可能需要几分钟。</li>
+</ul>
+</li>
+<li>如果您要添加测试板（例如运行示例应用的 ESP32）且调试入网失败，您可能需要在 Google Developer 控制台中执行一些操作，请查看您的测试设备的相关说明。</li>
+<li>过程完成后，选择<strong>完成</strong>。</li>
+</ul>
+</li>
+<li>在 Home Assistant 中，会打开<strong>设备已添加</strong>对话框。您可以选择输入名称并为设备选择一个区域。
+<ul>
+<li>选择<strong>完成</strong>，或者如果您没有做任何更改，选择<strong>跳过并完成</strong>。</li>
+<li>您现在将被重定向到 Home Assistant 中的设备页面。设备已可使用。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="安装问题排查"><a href="#安装问题排查" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>安装问题排查</h3>
+<p>如果您在 Android 手机上使用 Home Assistant Companion 应用添加 Matter 设备时遇到问题，请检查以下步骤。</p>
+<h4 class="rp-toc-include" id="症状"><a href="#症状" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>尝试添加 Matter 设备时，我收到一条错误，提示 <em>Matter is currently unavailable</em>（Matter 当前不可用）。</p>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>这可能意味着 Home Assistant Companion 应用所需的 Matter 模块尚未全部下载。请尝试以下步骤：</p>
+<ol>
+<li>等待最多 24 小时，让 Google Play Services 下载必要的 Matter 模块。</li>
+<li>确保满足<a href="#prerequisites" class="rp-link">前提条件</a>中列出的要求。这包括满足最低系统要求：
+<ul>
+<li><strong>Android</strong>：
+<ul>
+<li>最低版本为 8.1。建议使用 12 或更高版本。
+<ul>
+<li>使用较旧 Android 版本的用户报告了更多问题。</li>
+</ul>
+</li>
+<li>使用常规的 Google 账户 Android 设置。不要使用其他 Android 版本。</li>
+<li>确保 Google Play Services 全部为最新版本。</li>
+</ul>
+</li>
+<li><strong>iPhone</strong>：
+<ul>
+<li>需要 iOS 16 或更高版本</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Home Assistant Companion 应用：
+<ul>
+<li>确保您安装的是从 Play Store 下载的（完整）版本。</li>
+<li>确保它是最新版本。</li>
+<li>如果您刚刚安装或更新了 Home Assistant Companion 应用：
+<ul>
+<li>请等待。</li>
+<li>所需组件在后台安装可能需要一段时间。</li>
+<li>1 小时后重试，以确保安装完成。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>验证您的设备满足支持 Matter 的所有要求：
+<ul>
+<li>在您的 Android 设备上，前往<strong>设置</strong> &gt; <strong>Google</strong> &gt; <strong>设备和共享</strong>。
+<ul>
+<li>那里应该有一个<strong>Matter 设备</strong>条目。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>重新安装 Home Assistant Companion 应用。</li>
+<li>尝试（重新）安装 Google Home 应用。从技术上讲，这不是必需的，但它可能会触发 Matter 模块的另一次安装尝试。</li>
+<li>请参阅这份 <a href="https://developers.home.google.com/matter/verify-services" target="_blank" rel="noopener noreferrer" class="rp-link">Google 故障排查指南</a>。</li>
+</ol>
+<h2 class="rp-toc-include" id="将其他平台上的设备共享给-home-assistant"><a href="#将其他平台上的设备共享给-home-assistant" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>将其他平台上的设备共享给 Home Assistant</h2>
+<p>如果您的 Matter 设备已添加到 Apple Home 或 Google Home，并且您希望同时从 Apple 或 Google Home 和 Home Assistant 控制它，请使用以下方法之一。</p>
+<h3 class="rp-toc-include" id="前提条件-1"><a href="#前提条件-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h3>
+<ul>
+<li>已安装最新版本的 Home Assistant Companion 应用。</li>
+<li>已将 Matter 设备分别集成到 Apple Home 或 Google Home</li>
+<li>在 Home Assistant 中，已安装 Matter 集成。
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>添加 <strong>Matter</strong> 集成。</li>
+<li>当提示<strong>选择连接方式</strong>时：
+<ul>
+<li>如果您在常规设置中运行 Home Assistant OS：选择<strong>提交</strong>。
+<ul>
+<li>这将安装官方的 Matter 服务器应用。</li>
+</ul>
+</li>
+<li>如果您在自定义容器中运行 Matter 服务器（不推荐）：
+<ul>
+<li>取消勾选复选框，然后选择<strong>提交</strong>。</li>
+<li>在下一步中，提供您的 Matter 服务器的 URL。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="从其他-matter-控制器如-apple-或-google-home共享设备"><a href="#从其他-matter-控制器如-apple-或-google-home共享设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从其他 Matter 控制器（如 Apple 或 Google Home）共享设备</h3>
+<p>要让 Home Assistant 控制已添加到其他 Matter 控制器（如 Google Home）的 Matter 设备，请按照以下步骤操作：</p>
+<ol>
+<li>在手机上打开 Home Assistant 应用。</li>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a>。</li>
+<li>选择<strong>添加设备</strong>按钮。</li>
+<li>在对话框中，选择<strong>是，它已在使用中。</strong>，然后选择它已连接到哪个控制器。例如，<strong>Google Home</strong>。</li>
+<li>按照对话框中给出的说明操作。
+<ul>
+<li>故障排查：如果 Home Assistant 未能添加设备，请检查您是否已安装 Matter 集成以及最新版本的 Companion 应用。</li>
+</ul>
+</li>
+<li>设备添加完成后，会打开<strong>设备已添加</strong>对话框。您可以选择输入名称并为设备选择一个区域。
+<ul>
+<li>选择<strong>完成</strong>，或者如果您没有做任何更改，选择<strong>跳过并完成</strong>。</li>
+<li>您现在将被重定向到 Home Assistant 中的设备页面。</li>
+<li>您现在可以在 Home Assistant 以及 Google Home 中控制您的设备。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="使用-matter-网桥"><a href="#使用-matter-网桥" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 Matter 网桥</h3>
+<p>对于某些生态系统，您可以通过 <em>Matter 桥接器</em> 将其部分非 Matter 设备添加到 Home Assistant 中。Matter 桥接器的例子有 SwitchBot Hub 2、Aqara Hub M2、Ikea Dirigera 或 Philips Hue Bridge。使用桥接器可以让您继续通过其原生 App 控制这些设备，同时让它们在 Home Assistant 中可用。例如，Aqara Hub 使用基于云端的集成。通过 Matter 将其桥接到 Home Assistant（而不是使用其基于云端的集成），您可以使其使用本地通信。</p>
+<p>Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的<strong>控制</strong>。Home Assistant 本身不是桥接器，也无法将 Home Assistant 中的现有设备转换为兼容 Matter 的设备。</p>
+<h4 class="rp-toc-include" id="如何将-matter-桥接器添加到-home-assistant"><a href="#如何将-matter-桥接器添加到-home-assistant" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如何将 Matter 桥接器添加到 Home Assistant</h4>
+<p>如何将桥接器添加到 Home Assistant 取决于设备本身。请查阅该设备的文档以了解具体步骤。例如，对于 SwitchBot Hub 2，您需要在应用中启用 Matter 配对模式。然后它会给您一个配对码，并指示您将实际设备设置为配对模式。之后，您就可以将该桥接器设备作为 Matter 设备添加到 Home Assistant 中。无法保证该生态系统中的所有设备都能在 Home Assistant 中使用。例如，SwitchBot Hub 2 V1.5 允许通过 Matter 使用窗帘、锁和百叶窗，但不支持灯。</p>
+<h4 class="rp-toc-include" id="桥接设备的建议区域"><a href="#桥接设备的建议区域" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>桥接设备的建议区域</h4>
+<p>如果您的桥接器将其设备分组到房间中（例如，在 Philips Hue 应用中），Home Assistant 会在每个桥接设备首次添加时使用该分组来为其建议一个区域。这仅在设备首次在 Home Assistant 中创建时发生，因此：</p>
+<ul>
+<li>您已有的设备不会自动移动到某个区域。</li>
+<li>之后在桥接器的应用中将设备移动到另一个房间，不会将其移动到 Home Assistant 中的其他区域。</li>
+<li>桥接器稍后添加的设备只有在 Home Assistant 创建它时已经放置在桥接器的某个房间中，才会获得区域。</li>
+</ul>
+<p>您之后始终可以更改或移除建议的区域；Home Assistant 绝不会覆盖您自己已分配的区域。</p>
+<h4 class="rp-toc-include" id="何时不使用桥接器"><a href="#何时不使用桥接器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>何时不使用桥接器</h4>
+<p>在某些情况下，通过 Matter 将设备桥接到 Home Assistant 可能不会带来好处。例如，Philips Hue Bridge 目前支持 Matter，但 Matter 仅支持有限的功能集。Philips Hue 的 Home Assistant 原生集成具有丰富多样的功能，并且也是本地运行的。通过 Matter 桥接将您的 Philips Hue 设备添加到 Home Assistant 不会带来任何好处。相反，您还会失去一些功能。</p>
+<p><lite-youtube videoid="rEugjMk-4II" videostartat="4192" videotitle="Bridge a Matter device to Home Assistant"></lite-youtube></p>
+<h2 class="rp-toc-include" id="跨平台共享设备"><a href="#跨平台共享设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>跨平台共享设备</h2>
+<p>如果您已将 Matter 设备添加到 Home Assistant，并希望使其在其他平台（如 Google Home 或 Apple Home）上可用，请按照以下步骤操作。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a> 并选择 <strong>Devices</strong>。</li>
+<li>从设备列表中，选择您想要共享的设备。</li>
+<li>选择 <strong>Share device</strong>，然后在对话框中再次选择 <strong>Share device</strong>。
+<ul>
+<li>无需按下设备上的硬件按钮将其设置为调试模式。</li>
+</ul>
+</li>
+<li>要将设备加入其他平台，请在其应用中扫描二维码或输入共享码。
+<ul>
+<li>在 Home Assistant Companion 应用中，如果显示相应选项，您可以改为选择 <strong>Add to Apple Home</strong>（iOS）或 <strong>Share with app</strong>（Android，仅 <code>full</code> 版本）。这会直接添加该设备，并使用其 Home Assistant 名称。</li>
+</ul>
+</li>
+<li>按照其应用中的说明操作。完成后，您可以在 Home Assistant 中看到该设备已被共享：
+<ul>
+<li>在 <strong>Share device</strong> 按钮旁边，选择三个点 [mdi:dots-vertical] 菜单，然后选择 <strong>Manage fabrics</strong>。</li>
+<li>在列表中，应该会列出新平台。</li>
+<li>例如，如果您将其共享给了 Google Home，它会列出 <strong>Google LLC</strong>。
+<img src="/home-assistant/images/integrations/matter/matter_share-device-with-other-platform.png" alt="image"/></li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="从-matter-控制器中移除设备"><a href="#从-matter-控制器中移除设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Matter 控制器中移除设备</h2>
+<p>如果您想从特定的 Matter 控制器中移除设备，请按照以下步骤操作。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a> 并选择 <strong>Devices</strong>。</li>
+<li>从设备列表中，选择您想从控制器中移除的设备。</li>
+<li>在 <strong>Device info</strong> 部分，<strong>Share device</strong> 旁边，选择三个点 [mdi:dots-vertical] 菜单。然后选择 <strong>Manage fabrics</strong>。</li>
+<li>从列表中，移除目标控制器。
+<ul>
+<li>如果您想移除 Apple Home，还需要移除 Apple Keychain 条目。
+<img src="/home-assistant/images/integrations/matter/matter-remove-from-network.png" alt="image"/></li>
+</ul>
+</li>
+<li>如果您想从 Home Assistant 本身移除该设备，请选择三个点 [mdi:dots-vertical] 菜单并选择 <strong>Delete</strong>。</li>
+</ol>
+<h2 class="rp-toc-include" id="关于-matter-设备信息"><a href="#关于-matter-设备信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于 Matter 设备信息</h2>
+<p>设备信息部分提供了设备的一些诊断信息。</p>
+<ol>
+<li>要查看设备详情，请前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a> 并选择 <strong>Devices</strong>。</li>
+<li>从设备列表中，选择您想查看的设备。</li>
+</ol>
+<p class="img">
+<img src="/home-assistant/images/integrations/matter/matter_device-info.png" alt="Matter device information"/>
+</p>
+<p>本节对其中一些类别提供了更多信息：</p>
+<p><strong>网络类型</strong>：显示设备所属的网络类型。例如 Thread 或 Wi-Fi。</p>
+<p><strong>设备类型</strong>：共有 4 种设备类型：</p>
+<ul>
+<li><strong>终端设备（End device）</strong>：无线电始终保持开启的终端设备。通常这些设备不由电池供电。</li>
+<li><strong>休眠终端设备（Sleepy end device）</strong>：非路由终端设备。通常处于休眠状态，偶尔唤醒以检查消息。通常由电池供电。</li>
+<li><strong>路由终端设备（Routing end device）</strong>：无线电始终保持开启，并且可以为其他路由和非路由终端设备转发流量的终端设备。</li>
+<li><strong>桥接器（Bridge）</strong></li>
+</ul>
+<p><strong>网络名称</strong>：设备在调试时加入的网络名称。</p>
+<p><strong>IP 地址</strong>：通常会显示多个 IPv6 地址：链路本地地址、唯一本地地址和全局单播地址。在某些情况下，设备还支持 IPv4。在这种情况下，这里还会列出一个 IPv4 地址。</p>
+<h2 class="rp-toc-include" id="devices-with-several-outlets"><a href="#devices-with-several-outlets" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Devices with several outlets</h2>
+<p>Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate <a href="/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices" class="rp-link">child device</a> when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.</p>
+<p>When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet&#x27;s child device.
+Sensors that measure the whole device or several outlets together stay on the main device.</p>
+<p>You can rename each child device and assign it to its own area.
+By default, the full entity name starts with the parent device&#x27;s name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device&#x27;s name.</p>
+<h2 class="rp-toc-include" id="talking-through-a-matter-camera"><a href="#talking-through-a-matter-camera" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Talking through a Matter camera</h2>
+<p>前提条件：</p>
+<ul>
+<li>一个支持双向音频的 <a href="#matter-cameras" class="rp-link">Matter 摄像头</a>。</li>
+<li>Home Assistant 通过 HTTPS 打开。浏览器仅允许通过安全连接访问麦克风。</li>
+</ul>
+<p>要通过摄像头通话：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/labs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/labs.svg" alt="Open Settings &gt; System &gt; Labs in your Home Assistant instance."/></a> 并开启 <strong>Two-way audio</strong> 预览功能。</li>
+<li>打开摄像头的实时画面并选择 <strong>Start talking</strong>。</li>
+<li>如果您的浏览器请求麦克风访问权限，请允许。</li>
+<li>要停止，请选择 <strong>Stop talking</strong>。</li>
+</ol>
+<h2 class="rp-toc-include" id="查看-matter-网络拓扑图"><a href="#查看-matter-网络拓扑图" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看 Matter 网络拓扑图</h2>
+<p>网络拓扑图是所有 Matter 设备及其如何连接到 Home Assistant 的交互式可视化。它可以帮助您找到连接较弱的设备或离线的设备。</p>
+<h3 class="rp-toc-include" id="前提条件-2"><a href="#前提条件-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h3>
+<ul>
+<li>Home Assistant 中的管理员权限。</li>
+<li>Matter Server 应用 9.2.0 或更新版本。如果您自己运行 Matter 服务器，则需要 1.4.0 或更新版本。</li>
+</ul>
+<h3 class="rp-toc-include" id="查看-matter-网络拓扑图-1"><a href="#查看-matter-网络拓扑图-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看 Matter 网络拓扑图</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_matter/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_matter.svg" alt="Open Settings &gt; Connectivity &gt; Matter in your Home Assistant instance."/></a>。</li>
+<li>在 <strong>My network</strong> 下，选择 <strong>Show map</strong>。
+<ul>
+<li>拓扑图将 Home Assistant 显示在中间，您的 Matter 设备围绕其周围。有关形状和线条的含义，请参阅<a href="#about-the-matter-network-map" class="rp-link">关于 Matter 网络拓扑图</a>。</li>
+<li>当您的网络发生变化时，拓扑图会自动更新。</li>
+<li>如果拓扑图显示 <strong>No network topology data is available yet.</strong>，则表示 Home Assistant 尚未从您的设备接收到网络详情。</li>
+<li>如果拓扑图显示 <strong>The connected Matter server does not support network topology.</strong>，请将 Matter Server 应用更新到 9.2.0 或更新版本。如果您自己运行 Matter 服务器，请将其更新到 1.4.0 或更新版本。</li>
+</ul>
+</li>
+<li>要查看设备或连接的详情，请将鼠标悬停在其上或选择它。
+<ul>
+<li>对于设备，您可以看到其角色、网络、是否在线、所在区域以及最后可见时间等详情。</li>
+<li>对于连接，您可以看到网络类型和信号强度（在每个方向可用时分别显示）。对于仅从 Thread 设备的路由表中获知的连接，您会看到其整体信号强度和 <strong>Learned from routing table</strong>。</li>
+</ul>
+</li>
+<li>要打开已添加到 Home Assistant 的 Matter 设备的页面，请在拓扑图上选择它。边界路由器、Wi-Fi 接入点和未知设备没有设备页面。</li>
+<li>要查找设备，请在搜索框中输入其名称、制造商、型号或节点 ID。</li>
+<li>如果拓扑图看起来过时了，请选择 <strong>Refresh topology</strong> [mdi:refresh]。
+<ul>
+<li>然后 Home Assistant 会从每个在线的 Matter 设备读取网络详情。这可能需要几秒钟。</li>
+<li>仅在需要时使用，因为它会向您的每台设备发送请求。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="关于-matter-网络拓扑图"><a href="#关于-matter-网络拓扑图" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于 Matter 网络拓扑图</h3>
+<p>Home Assistant 如何连接到您的 Matter 设备取决于它们使用的网络：</p>
+<ul>
+<li><strong>Thread 设备</strong>通过 Thread 边界路由器连接。Thread 设备组成一个网状网络，其中路由器为其他设备转发消息。</li>
+<li><strong>Wi-Fi 设备</strong>通过 Wi-Fi 接入点连接。</li>
+<li><strong>以太网设备</strong>通过您的有线网络连接。拓扑图显示这些设备时没有连接线。</li>
+</ul>
+<p>拓扑图上的图例显示了每种形状的含义。以下颜色是默认主题的颜色：</p>
+<ul>
+<li><iconify-icon inline="" icon="mdi:square-rounded" style="color:#009ac7" title="Blue square"></iconify-icon>（蓝色方块）<strong>Home Assistant</strong>：拓扑图的中心。</li>
+<li><iconify-icon inline="" icon="mdi:square-rounded" style="color:#926bc7" title="Purple square"></iconify-icon>（紫色方块）<strong>边界路由器（Border router）</strong>：将您的 Thread 网络连接到家庭网络的 Thread 边界路由器。</li>
+<li><iconify-icon inline="" icon="mdi:square-rounded" style="color:#ff9800" title="Orange square"></iconify-icon>（橙色方块）<strong>Wi-Fi 接入点</strong>：您的 Wi-Fi 设备连接的接入点。</li>
+<li><iconify-icon inline="" icon="mdi:circle" style="color:#00bcd4" title="Cyan circle"></iconify-icon>（青色圆形）<strong>路由器（Router）</strong>：可以为其他设备转发消息的 Thread 设备。领导 Thread 网络的路由器有一个额外的轮廓。</li>
+<li><iconify-icon inline="" icon="mdi:circle" style="color:#009688" title="Teal circle"></iconify-icon>（蓝绿色圆形）<strong>终端设备（End device）</strong>：不为其他设备转发消息的设备。</li>
+<li><iconify-icon inline="" icon="mdi:circle" style="color:#db4437" title="Red circle"></iconify-icon>（红色圆形）<strong>离线</strong>：当前无法访问的设备。</li>
+<li><iconify-icon inline="" icon="mdi:circle" style="color:#bdbdbd" title="Gray circle"></iconify-icon>（灰色圆形）<strong>未知设备</strong>：您的 Matter 设备将其视为邻居、但未添加到 Home Assistant 的 Thread 设备。例如，同一 Thread 网络上其他平台的设备。某些边界路由器可能同时显示为边界路由器和未知设备。</li>
+</ul>
+<p>设备之间的线条显示了它们如何连接，以及它们相互之间的可达程度：</p>
+<ul>
+<li><iconify-icon inline="" icon="mdi:minus" style="color:#926bc7" title="Purple line"></iconify-icon>（紫色线条）：Thread 连接。</li>
+<li><iconify-icon inline="" icon="mdi:minus" style="color:#ff9800" title="Orange line"></iconify-icon>（橙色线条）：Wi-Fi 连接。</li>
+<li><iconify-icon inline="" icon="mdi:minus-thick" style="color:#9b9b9b" title="Thick line"></iconify-icon>（粗线条）：较粗的线条表示较强的信号。连接的详情将信号显示为 <strong>Strong</strong>、<strong>Medium</strong>、<strong>Weak</strong>，或在无测量数据显示为 <strong>Unknown</strong>，并在可用时显示 <abbr title="Link Quality Indicator">LQI</abbr> 或 <abbr title="Received Signal Strength Indicator">RSSI</abbr> 值。</li>
+<li><iconify-icon inline="" icon="tabler:line-dashed" style="color:#9b9b9b" title="Dashed line"></iconify-icon>（虚线）：信号仅在一个方向上被观测到、两个方向之间存在差异，或者其中一台设备离线或未知。</li>
+<li><iconify-icon inline="" icon="tabler:line-dotted" style="color:#9b9b9b" title="Dotted line"></iconify-icon>（点线）：该连接仅从 Thread 设备的路由表中获知。其详情显示 <strong>Learned from routing table</strong>。</li>
+</ul>
+<p>没有任何近期信号的连接不会被绘制。没有已知路由可到达 Home Assistant 的设备将显示为没有连接线。</p>
+<h2 class="rp-toc-include" id="matter-ota-设备更新"><a href="#matter-ota-设备更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Matter OTA 设备更新</h2>
+<p>Matter 协议支持 OTA（Over-the-Air，空中下载）软件更新。但 OTA 软件更新是 Matter 设备的可选功能，因此并非所有 Matter 设备都实现了该功能。Home Assistant 会为每个支持 Matter 更新的 Matter 设备创建一个更新实体。</p>
+<p>CSA 运营着一个分布式合规账本（Distributed Compliance Ledger，DCL），为固件更新提供元数据。默认情况下，Matter 更新实体每 12 小时检查一次 DCL 以获取更新。如果您想强制进行更新检查，请使用 <code>homeassistant.update_entity</code> <a href="/home-assistant/integrations/homeassistant/" class="rp-link">动作</a>，并以更新实体作为目标。例如，Eve、Heiman、IKEA、insta 和 Nanoleaf 正在使用 DCL 提供更新。预计未来会有越来越多的固件更新通过 DCL 提供。</p>
+<p class="img">
+<img src="/home-assistant/images/integrations/matter/matter_ota_message.png" alt="Matter device OTA update message"/>
+Matter 设备 OTA 更新的通知
+</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+Home Assistant 的 Matter 更新目前不适用于位于带有（任何）Apple 边界路由器的 Thread 网络上的 Thread 设备。相反，您通常会看到 &quot;Target node did not process the update file&quot; 错误。Apple 边界路由器不会转发在 Home Assistant 端发现更新提供方所需的 mDNS 数据包。作为替代，Apple Home 生态系统可能会从其端提供更新（例如，对于 Eve 设备）。</p></div></div>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="基于按钮按下进行自动化"><a href="#基于按钮按下进行自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>基于按钮按下进行自动化</h2>
+<p>您有一个接受按钮按下作为输入的设备（例如 Tuo Smart Button、Inovelli 的 VTM31SN 调光器，或 Innovation Matters 的 Matter Pushbutton Module），现在希望基于该按钮按下触发自动化。要了解如何创建由按钮按下触发的自动化，请参阅此<a href="/home-assistant/integrations/event/#automating-on-a-button-press" class="rp-link">教程</a>。</p>
+<h2 class="rp-toc-include" id="使用-esp32-开发板体验-matter"><a href="#使用-esp32-开发板体验-matter" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 ESP32 开发板体验 Matter</h2>
+<p>您还没有任何兼容 Matter 的硬件，但想尝试一下，或者想创建自己的 DIY Matter 设备？我们<a href="https://nabucasa.github.io/matter-example-apps/" target="_blank" rel="noopener noreferrer" class="rp-link">为您准备了一个页面</a>，您可以在其中轻松地将 Matter 固件刷写到受支持的 ESP32 开发板上。我们推荐使用运行 Lighting 应用的 M5 Stamp C3 设备。</p>
+<p>Android 用户注意：您需要按照页面底部的说明将测试设备添加到 Google 开发者控制台，否则 commissioning 将会失败。iOS 用户不会遇到此问题，但在 commissioning 过程中会收到提示，询问您是否信任该开发设备。</p>
+<ol>
+<li>确保您使用的是 Google Chrome 或 Microsoft Edge 浏览器。</li>
+<li>打开 <a href="https://nabucasa.github.io/matter-example-apps/" target="_blank" rel="noopener noreferrer" class="rp-link">https://nabucasa.github.io/matter-example-apps/</a></li>
+<li>使用 USB 数据线连接 ESP32 设备。</li>
+<li>选择您想要设置的示例旁边的单选按钮，如果是 M5 Stamp，请点击 <strong>Lighting app for M5STAMP C3</strong>。</li>
+<li>选择 <strong>Connect</strong>。</li>
+<li>在弹出的对话框中，选择正确的串行设备。这通常是类似 &quot;cu-usbserial&quot; 之类的名称。</li>
+<li>点击 <strong>Install Matter Lighting app example</strong>，让它将固件安装到设备上。这需要几分钟时间。</li>
+<li>设备刷入 Matter 固件后，再次连接设备，但这次选择 <strong>Logs &amp; console</strong>。</li>
+<li>您将看到一个控制台界面，其中显示事件的实时日志。这是一个交互式 shell，您可以在其中输入命令。要查看所有命令的列表，请输入 <strong>matter help</strong> 并按回车键。</li>
+<li>要添加设备，我们需要二维码。在控制台中输入 <code>matter onboardingcodes ble</code>，然后将 URL 复制/粘贴到您的浏览器中。</li>
+<li>使用二维码，按照上述说明之一在手机上添加设备，例如使用 Home Assistant Companion 应用。</li>
+</ol>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="下载诊断信息"><a href="#下载诊断信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>下载诊断信息</h3>
+<p>当您报告 Matter 设备的问题时，通常会被要求提供诊断文件。Matter 集成在集成级别和设备级别都支持诊断。</p>
+<p>要下载集成级别的诊断信息：</p>
+<ol>
+<li>转到<a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在 <strong>Matter</strong> 集成卡片上，选择三个点[mdi:dots-vertical]菜单，然后选择 <strong>Download diagnostics</strong>。</li>
+</ol>
+<p>要下载设备级别的诊断信息：</p>
+<ol>
+<li>转到<a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>并选择 <strong>Matter</strong> 集成。</li>
+<li>选择您想要获取诊断信息的设备。</li>
+<li>选择三个点[mdi:dots-vertical]菜单，然后选择 <strong>Download diagnostics</strong>。</li>
+</ol>
+<p>诊断文件包含设备属性、集群数据和网络信息，其中敏感数据已被隐去。有关更一般的信息，请参阅<a href="/home-assistant/docs/configuration/troubleshooting/#download-diagnostics" class="rp-link">下载诊断信息</a>。</p>
+<h3 class="rp-toc-include" id="一般建议"><a href="#一般建议" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>一般建议</h3>
+<ul>
+<li>
+<p>在 Home Assistant 中使用基于 Thread 的 Matter 设备需要 Home Assistant OS 版本 10 及以上。带有 Home Assistant Matter Server 应用的 Home Assistant OS 是在 Home Assistant 中使用 Matter 的受支持方式。将 Matter Server 作为独立的 Docker 容器运行不受支持，但我们提供了<a href="https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md" target="_blank" rel="noopener noreferrer" class="rp-link">文档</a>，其中包括对主机和网络要求的说明。</p>
+</li>
+<li>
+<p>要使用 Thread 设备，您需要一个 Thread 网络，并且在 Thread 设备附近至少有一个 Thread 边界路由器。例如，Apple 用户需要 Apple TV 4K 或 HomePod Mini，而 Google 用户需要 Nest Hub（第 2 代）。使用 Home Assistant 中的 Thread 集成来诊断您的 Thread 网络。</p>
+</li>
+<li>
+<p>从简单开始，逐步深入，保持网络简单，例如添加一个 ESP32 测试设备。一旦成功，再进行下一步或添加更多设备。</p>
+</li>
+<li>
+<p>请意识到您是早期采用者，无论是硬件方面还是软件（控制器）方面，因此您可能会遇到兼容性问题或仍然缺失的功能。报告您发现的任何问题，并在找到解决方法或测试了设备时帮助他人。</p>
+</li>
+<li>
+<p>确保 IPv6（多播）流量可以在您的网络与 Home Assistant 主机之间自由传输。不要求拥有启用 IPv6 的互联网连接或 DHCPv6 服务器。但是，必须在 Home Assistant 上启用 IPv6 支持。转到 <strong><a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open Settings &gt; System &gt; Network in your Home Assistant instance."/></a></strong>，并确保 <strong>IPv6</strong> 根据您的网络设置设置为 <strong>Automatic</strong> 或 <strong>static</strong>。如果不确定，请使用 <strong>Automatic</strong>。</p>
+</li>
+<li>
+<p>有关网络配置的更多详细信息，请参阅 <a href="https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md" target="_blank" rel="noopener noreferrer" class="rp-link">Matter server Docker 文档</a>。</p>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="我收到消息-you-need-to-use-the-home-assistant-companion-app"><a href="#我收到消息-you-need-to-use-the-home-assistant-companion-app" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我收到消息 <em>You need to use the Home Assistant Companion app</em></h3>
+<h4 class="rp-toc-include" id="症状-1"><a href="#症状-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>当您添加新设备时，您选择 <strong>Add device</strong>，然后选择 <strong>No. It’s new.</strong>。设置没有开始，而是对话框显示 <strong>You need to use the Home Assistant Companion app on your mobile phone to add Matter devices.</strong></p>
+<h4 class="rp-toc-include" id="原因home-assistant-在浏览器中打开"><a href="#原因home-assistant-在浏览器中打开" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>原因：Home Assistant 在浏览器中打开</h4>
+<p>添加新的 Matter 设备只能在 Home Assistant Companion 应用中进行。在浏览器中不可用。</p>
+<h4 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>在您的手机或平板电脑上打开 Home Assistant Companion 应用，并从那里添加设备。</p>
+<h4 class="rp-toc-include" id="原因应用无法在您的手机或平板电脑上添加-matter-设备"><a href="#原因应用无法在您的手机或平板电脑上添加-matter-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>原因：应用无法在您的手机或平板电脑上添加 Matter 设备</h4>
+<p>您在 Companion 应用中看到此消息，但您的手机、平板电脑或应用版本不满足添加 Matter 设备的要求。</p>
+<h4 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>确保满足<a href="#prerequisites" class="rp-link">前提条件</a>中列出的要求。这包括满足最低系统要求：</p>
+<ul>
+<li><strong>Android</strong>：
+<ul>
+<li>最低版本为 8.1。推荐版本 12 或更高。
+<ul>
+<li>使用较旧 Android 版本的用户报告了更多问题。</li>
+</ul>
+</li>
+<li>不支持 Android Automotive。</li>
+<li>从 Google Play 商店安装应用。没有 Google Play 服务的应用版本（例如来自 F-Droid 的版本）无法添加 Matter 设备。</li>
+<li>确保 Google Play Services 全部为最新版本。</li>
+</ul>
+</li>
+<li><strong>iPhone 或 iPad</strong>：
+<ul>
+<li>最低版本为 iOS 或 iPadOS 16.4。</li>
+<li>Mac 应用无法添加 Matter 设备。请改用 iPhone 或 iPad。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="使用-android-尝试调试commission时我收到错误-matter-is-unavailable"><a href="#使用-android-尝试调试commission时我收到错误-matter-is-unavailable" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 Android 尝试调试（commission）时，我收到错误 &quot;Matter is unavailable&quot;</h3>
+<p>请参阅<a href="#troubleshooting-the-installation" class="rp-link">安装故障排除</a>下的步骤。</p>
+<h3 class="rp-toc-include" id="android卡在-checking-network-connectivity"><a href="#android卡在-checking-network-connectivity" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Android：卡在 &quot;Checking network connectivity&quot;</h3>
+<h4 class="rp-toc-include" id="症状-2"><a href="#症状-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>您正在尝试使用 Android 手机 commission Matter 设备。在此过程中，您看到 &quot;Checking network connectivity&quot; 消息，并且始终无法通过该步骤。</p>
+<h4 class="rp-toc-include" id="解决方法-3"><a href="#解决方法-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>
+<p>确保满足<a href="#prerequisites" class="rp-link">前提条件</a>中列出的要求。</p>
+</li>
+<li>
+<p>这包括满足 <strong>Android</strong> 的最低系统要求：</p>
+<ul>
+<li>最低版本为 8.1。推荐版本 12 或更高。
+<ul>
+<li>使用较旧 Android 版本的用户报告了更多问题。</li>
+<li>使用常规的 Google 账户 Android 设置。不要使用其他 Android 版本。</li>
+<li>确保 Google Play Services 全部为最新版本。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>如果您要添加基于 Thread 的 Matter 设备，请确保手机靠近边界路由器和您的设备。</p>
+</li>
+<li>
+<p>如果您要添加基于 Wi-Fi 的 Matter 设备：</p>
+<ul>
+<li>Matter 设备通常使用 2.4 GHz 频率进行 Wi-Fi 通信。</li>
+<li>确保您的手机与您想要运行设备的网络处于同一个 2.4 GHz 网络。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="错误-this-device-requires-a-border-router"><a href="#错误-this-device-requires-a-border-router" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>错误 &quot;this device requires a border router&quot;</h3>
+<h4 class="rp-toc-include" id="症状-3"><a href="#症状-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>在尝试使用 Home Assistant Companion 应用添加 Matter 设备时，您收到错误 &quot;this device requires a border router&quot;。</p>
+<h4 class="rp-toc-include" id="原因"><a href="#原因" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>原因</h4>
+<p>要添加基于 Thread 无线电协议的 Matter 设备，您需要在设备附近有一个 Thread border router，并且您的手机需要知道您（新创建的）Thread 网络的凭据。</p>
+<h4 class="rp-toc-include" id="解决方法-4"><a href="#解决方法-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>设置一个 Thread border router，并将凭据从 Home Assistant 同步到您的 Android 设备：</p>
+<ol>
+<li>按照<a href="/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router" class="rp-link">将 Home Assistant 变成 Thread 边界路由器</a>中的步骤操作。</li>
+<li>确保按照步骤 3 中所述同步 Thread 凭据。</li>
+</ol>
+<h3 class="rp-toc-include" id="错误-target-node-did-not-process-the-update-file"><a href="#错误-target-node-did-not-process-the-update-file" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>错误 &quot;Target node did not process the update file&quot;</h3>
+<h4 class="rp-toc-include" id="症状-4"><a href="#症状-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>您正在尝试通过 Home Assistant 更新 Matter over Thread 设备，并看到错误 &quot;Target node did not process the update file&quot;。</p>
+<h4 class="rp-toc-include" id="原因-1"><a href="#原因-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>原因</h4>
+<p>使用 Apple 的 Thread border router 时，不支持从 Home Assistant 对 Matter 设备进行空中（OTA）更新。</p>
+<h4 class="rp-toc-include" id="解决方法-5"><a href="#解决方法-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ul>
+<li>
+<p>如果您只有 Apple 的 Thread border router，则无法从 Home Assistant 更新设备。</p>
+<ul>
+<li>如果您希望能够在这些设备上使用 OTA 更新，您可以添加另一个边界路由器，例如通过<a href="/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router" class="rp-link">将 Home Assistant 变成 Thread 边界路由器</a>。</li>
+</ul>
+</li>
+<li>
+<p>如果您混合使用 Apple 和其他 Thread border routers（例如 Home Assistant 的 <a href="/home-assistant/connectivity/thread/#openthread-border-routers" class="rp-link">OpenThread 边界路由器</a>），请按照以下步骤操作：</p>
+<ol>
+<li>关闭所有 Apple 的 Thread border routers 的电源。</li>
+<li>等待至少 30 分钟。</li>
+<li>再次尝试从 Home Assistant 更新设备。</li>
+</ol>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="无法调试commission设备不断报错或随机停止工作"><a href="#无法调试commission设备不断报错或随机停止工作" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法调试（commission）设备，不断报错或随机停止工作</h3>
+<h4 class="rp-toc-include" id="症状-5"><a href="#症状-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>初始 commissioning 不断失败，您在发现设备时遇到问题，或者设备随机变为不可用。</p>
+<h4 class="rp-toc-include" id="原因-2"><a href="#原因-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>原因</h4>
+<ul>
+<li>Matter 协议依赖于（本地）IPv6 和 <abbr title="multicast Domain Name System">mDNS</abbr>（多播流量）在您的网络中自由传输。</li>
+<li>Matter 是为常规家庭网络设置设计的，可能无法很好地与企业网络解决方案集成，例如 <abbr title="virtual local area networks">VLANs</abbr>、多播过滤和（发生故障的）<abbr title="Internet Group Management Protocol i">IGMP</abbr> snooping。</li>
+</ul>
+<h4 class="rp-toc-include" id="解决方法-6"><a href="#解决方法-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ol>
+<li>确保使用 Wi-Fi 的 Matter 设备（包括 Thread border router）与 Home Assistant 位于同一个 <abbr title="local area networks">VLANs</abbr>/<abbr title="virtual local area networks">VLAN</abbr> 中。</li>
+<li>确保仅使用 Thread 的 Matter 设备已加入至少有一个 Thread border router 连接到 Home Assistant 局域网的 Thread 网络。</li>
+<li>检查您的网络拓扑。
+<ul>
+<li>例如，路由器或 Wi-Fi 接入点上用于“优化”多播流量的设置可能会损害来自 Matter 设备的（发现）流量。当您在添加或控制 Matter 设备时遇到问题时，请记住这一点。</li>
+<li>为避免问题，请尽量保持您的网络拓扑尽可能简单和扁平。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#支持的安装类型" class="rp-toc-item rp-link" title="支持的安装类型" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的安装类型</span></a><a href="#matter-摄像头" class="rp-toc-item rp-link" title="Matter 摄像头" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Matter 摄像头</span></a><a href="#将-matter-设备添加到-home-assistant" class="rp-toc-item rp-link" title="将 Matter 设备添加到 Home Assistant" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">将 Matter 设备添加到 Home Assistant</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#准备-home-assistant" class="rp-toc-item rp-link" title="准备 Home Assistant" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">准备 Home Assistant</span></a><a href="#检查设备上的标志" class="rp-toc-item rp-link" title="检查设备上的标志" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">检查设备上的标志</span></a><a href="#准备-android-或-iphone" class="rp-toc-item rp-link" title="准备 Android 或 iPhone" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">准备 Android 或 iPhone</span></a><a href="#使用-ios-companion-应用添加新设备" class="rp-toc-item rp-link" title="使用 iOS Companion 应用添加新设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">使用 iOS Companion 应用添加新设备</span></a><a href="#使用-android-companion-应用添加新设备" class="rp-toc-item rp-link" title="使用 Android Companion 应用添加新设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">使用 Android Companion 应用添加新设备</span></a><a href="#安装问题排查" class="rp-toc-item rp-link" title="安装问题排查" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">安装问题排查</span></a><a href="#症状" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#将其他平台上的设备共享给-home-assistant" class="rp-toc-item rp-link" title="将其他平台上的设备共享给 Home Assistant" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">将其他平台上的设备共享给 Home Assistant</span></a><a href="#前提条件-1" class="rp-toc-item rp-link" title="前提条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#从其他-matter-控制器如-apple-或-google-home共享设备" class="rp-toc-item rp-link" title="从其他 Matter 控制器（如 Apple 或 Google Home）共享设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从其他 Matter 控制器（如 Apple 或 Google Home）共享设备</span></a><a href="#使用-matter-网桥" class="rp-toc-item rp-link" title="使用 Matter 网桥" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">使用 Matter 网桥</span></a><a href="#如何将-matter-桥接器添加到-home-assistant" class="rp-toc-item rp-link" title="如何将 Matter 桥接器添加到 Home Assistant" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">如何将 Matter 桥接器添加到 Home Assistant</span></a><a href="#桥接设备的建议区域" class="rp-toc-item rp-link" title="桥接设备的建议区域" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">桥接设备的建议区域</span></a><a href="#何时不使用桥接器" class="rp-toc-item rp-link" title="何时不使用桥接器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">何时不使用桥接器</span></a><a href="#跨平台共享设备" class="rp-toc-item rp-link" title="跨平台共享设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">跨平台共享设备</span></a><a href="#从-matter-控制器中移除设备" class="rp-toc-item rp-link" title="从 Matter 控制器中移除设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">从 Matter 控制器中移除设备</span></a><a href="#关于-matter-设备信息" class="rp-toc-item rp-link" title="关于 Matter 设备信息" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">关于 Matter 设备信息</span></a><a href="#devices-with-several-outlets" class="rp-toc-item rp-link" title="Devices with several outlets" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Devices with several outlets</span></a><a href="#talking-through-a-matter-camera" class="rp-toc-item rp-link" title="Talking through a Matter camera" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Talking through a Matter camera</span></a><a href="#查看-matter-网络拓扑图" class="rp-toc-item rp-link" title="查看 Matter 网络拓扑图" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">查看 Matter 网络拓扑图</span></a><a href="#前提条件-2" class="rp-toc-item rp-link" title="前提条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#查看-matter-网络拓扑图-1" class="rp-toc-item rp-link" title="查看 Matter 网络拓扑图" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">查看 Matter 网络拓扑图</span></a><a href="#关于-matter-网络拓扑图" class="rp-toc-item rp-link" title="关于 Matter 网络拓扑图" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">关于 Matter 网络拓扑图</span></a><a href="#matter-ota-设备更新" class="rp-toc-item rp-link" title="Matter OTA 设备更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Matter OTA 设备更新</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#基于按钮按下进行自动化" class="rp-toc-item rp-link" title="基于按钮按下进行自动化" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">基于按钮按下进行自动化</span></a><a href="#使用-esp32-开发板体验-matter" class="rp-toc-item rp-link" title="使用 ESP32 开发板体验 Matter" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用 ESP32 开发板体验 Matter</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#下载诊断信息" class="rp-toc-item rp-link" title="下载诊断信息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">下载诊断信息</span></a><a href="#一般建议" class="rp-toc-item rp-link" title="一般建议" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">一般建议</span></a><a href="#我收到消息-you-need-to-use-the-home-assistant-companion-app" class="rp-toc-item rp-link" title="我收到消息 You need to use the Home Assistant Companion app" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我收到消息 <em>You need to use the Home Assistant Companion app</em></span></a><a href="#症状-1" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#原因home-assistant-在浏览器中打开" class="rp-toc-item rp-link" title="原因：Home Assistant 在浏览器中打开" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">原因：Home Assistant 在浏览器中打开</span></a><a href="#解决方法-1" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#原因应用无法在您的手机或平板电脑上添加-matter-设备" class="rp-toc-item rp-link" title="原因：应用无法在您的手机或平板电脑上添加 Matter 设备" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">原因：应用无法在您的手机或平板电脑上添加 Matter 设备</span></a><a href="#解决方法-2" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#使用-android-尝试调试commission时我收到错误-matter-is-unavailable" class="rp-toc-item rp-link" title="使用 Android 尝试调试（commission）时，我收到错误 &quot;Matter is unavailable&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">使用 Android 尝试调试（commission）时，我收到错误 "Matter is unavailable"</span></a><a href="#android卡在-checking-network-connectivity" class="rp-toc-item rp-link" title="Android：卡在 &quot;Checking network connectivity&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Android：卡在 "Checking network connectivity"</span></a><a href="#症状-2" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#解决方法-3" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#错误-this-device-requires-a-border-router" class="rp-toc-item rp-link" title="错误 &quot;this device requires a border router&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">错误 "this device requires a border router"</span></a><a href="#症状-3" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#原因" class="rp-toc-item rp-link" title="原因" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">原因</span></a><a href="#解决方法-4" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#错误-target-node-did-not-process-the-update-file" class="rp-toc-item rp-link" title="错误 &quot;Target node did not process the update file&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">错误 "Target node did not process the update file"</span></a><a href="#症状-4" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#原因-1" class="rp-toc-item rp-link" title="原因" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">原因</span></a><a href="#解决方法-5" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#无法调试commission设备不断报错或随机停止工作" class="rp-toc-item rp-link" title="无法调试（commission）设备，不断报错或随机停止工作" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无法调试（commission）设备，不断报错或随机停止工作</span></a><a href="#症状-5" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#原因-2" class="rp-toc-item rp-link" title="原因" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">原因</span></a><a href="#解决方法-6" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

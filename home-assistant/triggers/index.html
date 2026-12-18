@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可用触发器列表 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-49f663ea72a4.10586ab34c.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="可用触发器列表 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="Home Assistant 中所有可用触发器的参考，按集成分组。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/triggers/"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/triggers/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="Home Assistant 中所有可用触发器的参考，按集成分组。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/triggers/" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/triggers/index.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="可用触发器列表"><a href="#可用触发器列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>可用触发器列表</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>触发器是启动自动化的起点。它们会监视家中发生的事情，例如有人到家、温度变化或时间到达某个点，并在事件发生时触发自动化。</p>
+<p>请按集成浏览下方清单，或使用站内搜索查找特定触发器。每种触发器都有独立页面，包含界面操作步骤、示例与完整字段参考。</p>
+<p>刚接触触发器？请阅读<a href="/home-assistant/docs/automation/trigger/" class="rp-link">自动化中的触发器</a>，了解它们如何与条件和动作配合。</p>
+<h2 class="rp-toc-include" id="完整清单"><a href="#完整清单" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>完整清单</h2>
+<h3 class="rp-toc-include" id="通用homeassistant"><a href="#通用homeassistant" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通用（<code>homeassistant</code>）</h3>
+<p>可与任何实体、事件或时间配合使用的触发器，而非仅适用于某一类型的设备。</p>
+<ul>
+<li><a href="/home-assistant/triggers/event/" class="rp-link">收到手动事件</a>：当 Home Assistant 事件总线上触发某个事件时触发。</li>
+<li><a href="/home-assistant/triggers/homeassistant/" class="rp-link">Home Assistant</a>：在 Home Assistant 启动或关闭时触发。</li>
+<li><a href="/home-assistant/triggers/homeassistant.host_reboot_required/" class="rp-link">需要重启主机</a>：当主机需要重启以应用已安装的更新或更改的设置时触发。</li>
+<li><a href="/home-assistant/triggers/homeassistant.restart_required/" class="rp-link">需要重启</a>：当 Home Assistant 需要重启以应用已安装的更新或更改的设置时触发。</li>
+<li><a href="/home-assistant/triggers/homeassistant.updated/" class="rp-link">Home Assistant 已更新</a>：在 Home Assistant 以与之前不同的版本启动后触发一次。</li>
+<li><a href="/home-assistant/triggers/numeric_state/" class="rp-link">数值状态越过阈值</a>：当数值越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/state/" class="rp-link">状态已更改</a>：当状态或某个属性发生更改时触发。</li>
+<li><a href="/home-assistant/triggers/template/" class="rp-link">模板</a>：当模板从 false 变为 true 时触发。</li>
+<li><a href="/home-assistant/triggers/time/" class="rp-link">时间</a>：在特定时间，或根据日期/时间辅助元素或时间戳样式的传感器触发。</li>
+<li><a href="/home-assistant/triggers/time_pattern/" class="rp-link">时间模式</a>：按定义的时间间隔周期性触发。</li>
+<li><a href="/home-assistant/triggers/webhook/" class="rp-link">Webhook</a>：当 Home Assistant 收到发送到 webhook 地址的网络请求时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="air_qualityair_quality"><a href="#air_qualityair_quality" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>air_quality（<code>air_quality</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/air_quality.co_changed/" class="rp-link">一氧化碳浓度变化</a>：当一个或多个一氧化碳浓度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.co_cleared/" class="rp-link">一氧化碳警报解除</a>：当一个或多个一氧化碳传感器停止检测到一氧化碳时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.co_crossed_threshold/" class="rp-link">一氧化碳浓度超过阈值</a>：当一个或多个一氧化碳浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.co_detected/" class="rp-link">检测到一氧化碳</a>：当一个或多个一氧化碳传感器开始检测到一氧化碳时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.co2_changed/" class="rp-link">二氧化碳浓度变化</a>：当一个或多个二氧化碳浓度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.co2_crossed_threshold/" class="rp-link">二氧化碳浓度超过阈值</a>：当一个或多个二氧化碳浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.gas_cleared/" class="rp-link">燃气解除</a>：当一个或多个燃气传感器停止检测到燃气时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.gas_detected/" class="rp-link">检测到燃气</a>：当一个或多个燃气传感器开始检测到燃气时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.n2o_changed/" class="rp-link">一氧化二氮水平变化</a>：当一个或多个一氧化二氮水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.n2o_crossed_threshold/" class="rp-link">一氧化二氮水平超过阈值</a>：当一个或多个一氧化二氮水平超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.no_changed/" class="rp-link">一氧化氮水平变化</a>：当一个或多个一氧化氮水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.no_crossed_threshold/" class="rp-link">一氧化氮浓度超过阈值</a>：当一个或多个一氧化氮浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.no2_changed/" class="rp-link">二氧化氮水平变化</a>：当一个或多个二氧化氮水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.no2_crossed_threshold/" class="rp-link">二氧化氮水平越过阈值</a>：当一个或多个二氧化氮水平越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.ozone_changed/" class="rp-link">臭氧浓度变化</a>：当一个或多个臭氧浓度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.ozone_crossed_threshold/" class="rp-link">臭氧浓度超过阈值</a>：当一个或多个臭氧浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm1_changed/" class="rp-link">PM1 水平变化</a>：当一个或多个 PM1 水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm1_crossed_threshold/" class="rp-link">PM1 浓度超过阈值</a>：当一个或多个 PM1 浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm10_changed/" class="rp-link">PM10 水平变化</a>：当一个或多个 PM10 水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm10_crossed_threshold/" class="rp-link">PM10 浓度超过阈值</a>：当一个或多个 PM10 浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm25_changed/" class="rp-link">PM2.5 浓度变化</a>：当一个或多个 PM2.5 浓度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm25_crossed_threshold/" class="rp-link">PM2.5 浓度越过阈值</a>：当一个或多个 PM2.5 浓度越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm4_changed/" class="rp-link">PM4 水平变化</a>：当一个或多个 PM4 水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.pm4_crossed_threshold/" class="rp-link">PM4 浓度越过阈值</a>：当一个或多个 PM4 浓度越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.radon_changed/" class="rp-link">氡浓度变化</a>：当一个或多个氡浓度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.radon_crossed_threshold/" class="rp-link">氡浓度超过阈值</a>：当一个或多个氡浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.smoke_cleared/" class="rp-link">烟雾已消散</a>：当一个或多个烟雾传感器停止检测到烟雾时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.smoke_detected/" class="rp-link">检测到烟雾</a>：当一个或多个烟雾传感器开始检测到烟雾时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.so2_changed/" class="rp-link">二氧化硫水平变化</a>：当一个或多个二氧化硫水平发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.so2_crossed_threshold/" class="rp-link">二氧化硫水平越过阈值</a>：当一个或多个二氧化硫水平越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.voc_changed/" class="rp-link">挥发性有机化合物浓度变化</a>：当一个或多个挥发性有机化合物浓度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.voc_crossed_threshold/" class="rp-link">挥发性有机化合物浓度超过阈值</a>：当一个或多个挥发性有机化合物浓度超过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.voc_ratio_changed/" class="rp-link">挥发性有机化合物比率变化</a>：当一个或多个挥发性有机化合物比率发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/air_quality.voc_ratio_crossed_threshold/" class="rp-link">挥发性有机化合物比率越过阈值</a>：当一个或多个挥发性有机化合物比率越过阈值时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="alarm_control_panelalarm_control_panel"><a href="#alarm_control_panelalarm_control_panel" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>alarm_control_panel（<code>alarm_control_panel</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/alarm_control_panel.armed/" class="rp-link">警报已布防</a>：当一个或多个警报布防时触发，无论布防模式如何。</li>
+<li><a href="/home-assistant/triggers/alarm_control_panel.armed_away/" class="rp-link">警报离家布防</a>：当一个或多个警报切换为离家布防模式时触发。</li>
+<li><a href="/home-assistant/triggers/alarm_control_panel.armed_home/" class="rp-link">警报在家布防</a>：当一个或多个警报进入在家布防模式时触发。</li>
+<li><a href="/home-assistant/triggers/alarm_control_panel.armed_night/" class="rp-link">报警控制器夜间布防</a>：当一个或多个报警控制器进入夜间布防状态时触发。</li>
+<li><a href="/home-assistant/triggers/alarm_control_panel.armed_vacation/" class="rp-link">警报布防度假模式</a>：当一个或多个警报切换到度假模式布防状态时触发。</li>
+<li><a href="/home-assistant/triggers/alarm_control_panel.disarmed/" class="rp-link">警报已撤防</a>：当一个或多个警报被撤防时触发。</li>
+<li><a href="/home-assistant/triggers/alarm_control_panel.triggered/" class="rp-link">警报已触发</a>：当一个或多个警报被触发时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="assist_satelliteassist_satellite"><a href="#assist_satelliteassist_satellite" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>assist_satellite（<code>assist_satellite</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/assist_satellite.idle/" class="rp-link">卫星变为空闲</a>：当一个或多个 Assist 卫星在处理完命令后变为空闲时触发。</li>
+<li><a href="/home-assistant/triggers/assist_satellite.listening/" class="rp-link">卫星开始聆听</a>：在一个或多个 Assist 卫星开始聆听语音命令后触发。</li>
+<li><a href="/home-assistant/triggers/assist_satellite.processing/" class="rp-link">卫星开始处理</a>：在一个或多个 Assist 卫星开始处理语音命令后触发。</li>
+<li><a href="/home-assistant/triggers/assist_satellite.responding/" class="rp-link">卫星开始响应</a>：在一个或多个 Assist 卫星开始播放响应后触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="batterybattery"><a href="#batterybattery" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>battery（<code>battery</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/battery.became_low/" class="rp-link">电池电量变低</a>：在一个或多个电池传感器报告电池电量低后触发。</li>
+<li><a href="/home-assistant/triggers/battery.level_changed/" class="rp-link">电池电量变化</a>：当一个或多个电池的电量发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/battery.level_crossed_threshold/" class="rp-link">电池电量越过阈值</a>：在一个或多个电池电量读数越过阈值后触发。</li>
+<li><a href="/home-assistant/triggers/battery.no_longer_low/" class="rp-link">电池电量不再低</a>：在一个或多个电池传感器停止报告电池电量低之后触发。</li>
+<li><a href="/home-assistant/triggers/battery.started_charging/" class="rp-link">电池开始充电</a>：当一个或多个电池开始充电时触发。</li>
+<li><a href="/home-assistant/triggers/battery.stopped_charging/" class="rp-link">电池停止充电</a>：当一个或多个电池供电的设备停止充电时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="buttonbutton"><a href="#buttonbutton" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>button（<code>button</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/button.held/" class="rp-link">按钮长按</a>：当一个或多个按钮被长按时触发，并可在按钮保持按住期间按设定的间隔重复触发。</li>
+<li><a href="/home-assistant/triggers/button.hold_ended/" class="rp-link">按钮长按结束</a>：当一个或多个按钮在长按后被释放时触发。</li>
+<li><a href="/home-assistant/triggers/button.pressed/" class="rp-link">按钮按下</a>：当一个或多个按钮被按下时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="calendarcalendar"><a href="#calendarcalendar" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>calendar（<code>calendar</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/calendar.event_ended/" class="rp-link">日历事件结束</a>：在一个或多个日历事件结束时触发。</li>
+<li><a href="/home-assistant/triggers/calendar.event_started/" class="rp-link">日历事件开始</a>：在一个或多个日历事件开始时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="climateclimate"><a href="#climateclimate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>climate（<code>climate</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/climate.hvac_mode_changed/" class="rp-link">恒温器模式改变</a>：当一个或多个恒温器的模式发生改变时触发。</li>
+<li><a href="/home-assistant/triggers/climate.started_cooling/" class="rp-link">恒温器开始制冷</a>：当一个或多个恒温器开始制冷时触发。</li>
+<li><a href="/home-assistant/triggers/climate.started_drying/" class="rp-link">恒温器开始除湿</a>：当一个或多个恒温器开始除湿时触发。</li>
+<li><a href="/home-assistant/triggers/climate.started_heating/" class="rp-link">恒温器开始制热</a>：当一个或多个恒温器开始制热时触发。</li>
+<li><a href="/home-assistant/triggers/climate.target_humidity_changed/" class="rp-link">恒温器目标湿度变化</a>：当一个或多个恒温器的湿度设定点发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/climate.target_humidity_crossed_threshold/" class="rp-link">恒温器目标湿度越过阈值</a>：当一个或多个恒温器的湿度设定值越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/climate.target_temperature_changed/" class="rp-link">恒温器目标温度已更改</a>：当一个或多个恒温器的温度设定点发生更改时触发。</li>
+<li><a href="/home-assistant/triggers/climate.target_temperature_crossed_threshold/" class="rp-link">恒温器目标温度越过阈值</a>：当一个或多个恒温器的温度设定值越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/climate.turned_off/" class="rp-link">温控器已关闭</a>：当一个或多个温控器关闭时触发。</li>
+<li><a href="/home-assistant/triggers/climate.turned_on/" class="rp-link">恒温器已开启</a>：当一个或多个恒温器开启时触发，无论其模式如何。</li>
+</ul>
+<h3 class="rp-toc-include" id="conversationconversation"><a href="#conversationconversation" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>conversation（<code>conversation</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/conversation/" class="rp-link">句子</a>：当 Assist 匹配到您说出或输入的句子时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="countercounter"><a href="#countercounter" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>counter（<code>counter</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/counter.decremented/" class="rp-link">计数器递减</a>：当一个或多个计数器递减时触发。</li>
+<li><a href="/home-assistant/triggers/counter.incremented/" class="rp-link">计数器递增</a>：当一个或多个计数器递增时触发。</li>
+<li><a href="/home-assistant/triggers/counter.maximum_reached/" class="rp-link">计数器达到最大值</a>：当一个或多个计数器达到其最大值时触发。</li>
+<li><a href="/home-assistant/triggers/counter.minimum_reached/" class="rp-link">计数器达到最小值</a>：当一个或多个计数器达到其最小值时触发。</li>
+<li><a href="/home-assistant/triggers/counter.reset/" class="rp-link">计数器重置</a>：当一个或多个计数器被重置时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="covercover"><a href="#covercover" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>cover（<code>cover</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/cover.awning_closed/" class="rp-link">遮阳篷已关闭</a>：在一个或多个遮阳篷关闭时触发。</li>
+<li><a href="/home-assistant/triggers/cover.awning_opened/" class="rp-link">遮阳篷已打开</a>：当一个或多个遮阳篷打开时触发。</li>
+<li><a href="/home-assistant/triggers/cover.blind_closed/" class="rp-link">百叶窗已关闭</a>：当一个或多个百叶窗关闭时触发。</li>
+<li><a href="/home-assistant/triggers/cover.blind_opened/" class="rp-link">百叶窗已打开</a>：当一个或多个百叶窗打开时触发。</li>
+<li><a href="/home-assistant/triggers/cover.curtain_closed/" class="rp-link">窗帘已关闭</a>：在一个或多个窗帘关闭时触发。</li>
+<li><a href="/home-assistant/triggers/cover.curtain_opened/" class="rp-link">窗帘已打开</a>：当一扇或多扇窗帘打开时触发。</li>
+<li><a href="/home-assistant/triggers/cover.shade_closed/" class="rp-link">窗帘已关闭</a>：在一个或多个窗帘关闭时触发。</li>
+<li><a href="/home-assistant/triggers/cover.shade_opened/" class="rp-link">窗帘打开</a>：当一个或多个窗帘打开时触发。</li>
+<li><a href="/home-assistant/triggers/cover.shutter_closed/" class="rp-link">百叶窗已关闭</a>：在一个或多个百叶窗关闭时触发。</li>
+<li><a href="/home-assistant/triggers/cover.shutter_opened/" class="rp-link">百叶窗已打开</a>：当一个或多个百叶窗打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="device_automationdevice_automation"><a href="#device_automationdevice_automation" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>device_automation（<code>device_automation</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/device/" class="rp-link">设备</a>：当设备上发生某些事情时触发，例如遥控器上的按钮被按下。</li>
+</ul>
+<h3 class="rp-toc-include" id="doordoor"><a href="#doordoor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>door（<code>door</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/door.closed/" class="rp-link">门已关闭</a>：在一扇或多扇门关闭时触发。</li>
+<li><a href="/home-assistant/triggers/door.opened/" class="rp-link">门已打开</a>：当一个或多个门打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="doorbelldoorbell"><a href="#doorbelldoorbell" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>doorbell（<code>doorbell</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/doorbell.rang/" class="rp-link">门铃响铃</a>：当一个或多个门铃响铃时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="eventevent"><a href="#eventevent" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>event（<code>event</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/event.received/" class="rp-link">事件接收</a>：当一个或多个事件实体接收到匹配的事件类型时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="fanfan"><a href="#fanfan" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>fan（<code>fan</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/fan.turned_off/" class="rp-link">风扇已关闭</a>：当一个或多个风扇关闭时触发。</li>
+<li><a href="/home-assistant/triggers/fan.turned_on/" class="rp-link">风扇已开启</a>：当一个或多个风扇开启时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="fumisfumis"><a href="#fumisfumis" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>fumis（<code>fumis</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/fumis.fuel_became_low/" class="rp-link">燃料不足</a>：当一台或多台 Fumis 木质颗粒炉报告燃料即将耗尽时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="garage_doorgarage_door"><a href="#garage_doorgarage_door" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>garage_door（<code>garage_door</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/garage_door.closed/" class="rp-link">车库门已关闭</a>：当一个或多个车库门关闭时触发。</li>
+<li><a href="/home-assistant/triggers/garage_door.opened/" class="rp-link">车库门已打开</a>：当一个或多个车库门打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="gategate"><a href="#gategate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>gate（<code>gate</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/gate.closed/" class="rp-link">大门已关闭</a>：当一扇或多扇大门关闭时触发。</li>
+<li><a href="/home-assistant/triggers/gate.opened/" class="rp-link">大门已打开</a>：当一扇或多扇大门打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="geo_locationgeo_location"><a href="#geo_locationgeo_location" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>geo_location（<code>geo_location</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/geo_location/" class="rp-link">地理位置</a>：当地理位置事件（如天气警报或地震）进入或离开某个区域时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="humidifierhumidifier"><a href="#humidifierhumidifier" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>humidifier（<code>humidifier</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/humidifier.mode_changed/" class="rp-link">加湿器模式已更改</a>：当一个或多个加湿器的模式发生更改时触发。</li>
+<li><a href="/home-assistant/triggers/humidifier.started_drying/" class="rp-link">加湿器开始除湿</a>：当一个或多个加湿器开始除湿时触发。</li>
+<li><a href="/home-assistant/triggers/humidifier.started_humidifying/" class="rp-link">加湿器开始加湿</a>：当一个或多个加湿器开始加湿时触发。</li>
+<li><a href="/home-assistant/triggers/humidifier.turned_off/" class="rp-link">加湿器已关闭</a>：在一个或多个加湿器关闭时触发。</li>
+<li><a href="/home-assistant/triggers/humidifier.turned_on/" class="rp-link">加湿器已开启</a>：当一个或多个加湿器开启时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="humidityhumidity"><a href="#humidityhumidity" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>humidity（<code>humidity</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/humidity.changed/" class="rp-link">相对湿度变化</a>：当一个或多个相对湿度值发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/humidity.crossed_threshold/" class="rp-link">相对湿度越过阈值</a>：当一个或多个相对湿度值越过阈值时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="illuminanceilluminance"><a href="#illuminanceilluminance" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>illuminance（<code>illuminance</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/illuminance.changed/" class="rp-link">照度变化</a>：当一个或多个照度值发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/illuminance.cleared/" class="rp-link">光照解除</a>：当一个或多个光照传感器停止检测到光照时触发。</li>
+<li><a href="/home-assistant/triggers/illuminance.crossed_threshold/" class="rp-link">照度越过阈值</a>：当一个或多个照度值越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/illuminance.detected/" class="rp-link">检测到光照</a>：当一个或多个光照传感器开始检测到光照时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="lawn_mowerlawn_mower"><a href="#lawn_mowerlawn_mower" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>lawn_mower（<code>lawn_mower</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/lawn_mower.became_idle/" class="rp-link">割草机进入空闲状态</a>：当一台或多台割草机进入空闲状态时触发。</li>
+<li><a href="/home-assistant/triggers/lawn_mower.errored/" class="rp-link">割草机遇到错误</a>：当一台或多台割草机遇到错误时触发。</li>
+<li><a href="/home-assistant/triggers/lawn_mower.paused_mowing/" class="rp-link">割草机暂停割草</a>：当一台或多台割草机暂停割草时触发。</li>
+<li><a href="/home-assistant/triggers/lawn_mower.returned_to_dock/" class="rp-link">割草机返回充电座</a>：在一台或多台割草机返回充电座后触发。</li>
+<li><a href="/home-assistant/triggers/lawn_mower.started_mowing/" class="rp-link">割草机开始割草</a>：当一台或多台割草机开始割草时触发。</li>
+<li><a href="/home-assistant/triggers/lawn_mower.started_returning/" class="rp-link">割草机开始返回充电座</a>：当一台或多台割草机开始返回充电座时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="lg_netcastlg_netcast"><a href="#lg_netcastlg_netcast" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>lg_netcast（<code>lg_netcast</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/lg_netcast.turn_on/" class="rp-link">设备被请求打开</a>：当有请求要求 LG Netcast 电视打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="lightlight"><a href="#lightlight" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>light（<code>light</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/light.brightness_changed/" class="rp-link">灯光亮度变化</a>：当一个或多个灯的亮度发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/light.brightness_crossed_threshold/" class="rp-link">灯光亮度越过阈值</a>：当一个或多个灯的亮度越过某个阈值时触发。</li>
+<li><a href="/home-assistant/triggers/light.turned_off/" class="rp-link">灯已关闭</a>：在一个或多个灯关闭时触发。</li>
+<li><a href="/home-assistant/triggers/light.turned_on/" class="rp-link">灯已打开</a>：在一个或多个灯打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="locklock"><a href="#locklock" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>lock（<code>lock</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/lock.jammed/" class="rp-link">锁卡住</a>：当一个或多个锁卡住时触发。</li>
+<li><a href="/home-assistant/triggers/lock.locked/" class="rp-link">锁已上锁</a>：当一个或多个锁上锁时触发。</li>
+<li><a href="/home-assistant/triggers/lock.opened/" class="rp-link">锁已打开</a>：当一个或多个锁打开时触发。</li>
+<li><a href="/home-assistant/triggers/lock.unlocked/" class="rp-link">锁已解锁</a>：当一个或多个锁解锁时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="media_playermedia_player"><a href="#media_playermedia_player" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>media_player（<code>media_player</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/media_player.muted/" class="rp-link">媒体播放器静音</a>：当一个或多个媒体播放器被静音时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.paused_playing/" class="rp-link">媒体播放器暂停播放</a>：当一个或多个媒体播放器暂停播放时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.started_playing/" class="rp-link">媒体播放器开始播放</a>：当一个或多个媒体播放器开始播放时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.stopped_playing/" class="rp-link">媒体播放器停止播放</a>：当一个或多个媒体播放器停止播放时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.turned_off/" class="rp-link">媒体播放器已关闭</a>：当一个或多个媒体播放器关闭时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.turned_on/" class="rp-link">媒体播放器已开启</a>：当一个或多个媒体播放器开启时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.unmuted/" class="rp-link">媒体播放器取消静音</a>：当一个或多个媒体播放器取消静音时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.volume_changed/" class="rp-link">媒体播放器音量变化</a>：当一个或多个媒体播放器的音量发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/media_player.volume_crossed_threshold/" class="rp-link">媒体播放器音量越过阈值</a>：当一个或多个媒体播放器的音量越过某个阈值时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="moisturemoisture"><a href="#moisturemoisture" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>moisture（<code>moisture</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/moisture.changed/" class="rp-link">湿度含量变化</a>：当一个或多个湿度含量值发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/moisture.cleared/" class="rp-link">水浸解除</a>：当一个或多个水浸传感器停止检测到水浸时触发。</li>
+<li><a href="/home-assistant/triggers/moisture.crossed_threshold/" class="rp-link">湿度含量越过阈值</a>：当一个或多个湿度含量值越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/moisture.detected/" class="rp-link">检测到水汽</a>：当一个或多个水汽传感器开始检测到水汽时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="moonmoon"><a href="#moonmoon" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>moon（<code>moon</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/moon.phase_changed/" class="rp-link">月相变化</a>：当月亮进入新月相时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="motionmotion"><a href="#motionmotion" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>motion（<code>motion</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/motion.cleared/" class="rp-link">运动解除</a>：当一个或多个运动传感器停止检测到运动时触发。</li>
+<li><a href="/home-assistant/triggers/motion.detected/" class="rp-link">检测到移动</a>：当一个或多个移动传感器开始检测到移动时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="mqttmqtt"><a href="#mqttmqtt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>mqtt（<code>mqtt</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/mqtt/" class="rp-link">收到 MQTT 消息</a>：当在某个 MQTT 主题上收到消息时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="occupancyoccupancy"><a href="#occupancyoccupancy" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>occupancy（<code>occupancy</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/occupancy.cleared/" class="rp-link">占用检测已清除</a>：当一个或多个占用传感器停止检测到占用时触发。</li>
+<li><a href="/home-assistant/triggers/occupancy.detected/" class="rp-link">检测到有人占用</a>：当一个或多个占用传感器开始检测到占用时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="persistent_notificationpersistent_notification"><a href="#persistent_notificationpersistent_notification" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>persistent_notification（<code>persistent_notification</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/persistent_notification/" class="rp-link">持久通知</a>：当添加、更新或移除持久通知时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="powerpower"><a href="#powerpower" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>power（<code>power</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/power.changed/" class="rp-link">功率变化</a>：当一个或多个功率值发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/power.crossed_threshold/" class="rp-link">功率越过阈值</a>：当一个或多个功率值越过阈值时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="remoteremote"><a href="#remoteremote" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>remote（<code>remote</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/remote.turned_off/" class="rp-link">遥控器已关闭</a>：在一个或多个遥控器关闭后触发。</li>
+<li><a href="/home-assistant/triggers/remote.turned_on/" class="rp-link">遥控器已打开</a>：在一个或多个遥控器打开后触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="samsungtvsamsungtv"><a href="#samsungtvsamsungtv" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>samsungtv（<code>samsungtv</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/samsungtv.turn_on/" class="rp-link">设备被请求打开</a>：当 Samsung TV 设备被请求打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="scenescene"><a href="#scenescene" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>scene（<code>scene</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/scene.activated/" class="rp-link">场景已激活</a>：在一个或多个场景被激活时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="scheduleschedule"><a href="#scheduleschedule" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>schedule（<code>schedule</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/schedule.block_ended/" class="rp-link">日程块结束</a>：在日程块结束时触发。</li>
+<li><a href="/home-assistant/triggers/schedule.block_started/" class="rp-link">日程块开始</a>：在日程块开始时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="selectselect"><a href="#selectselect" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>select（<code>select</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/select.selection_changed/" class="rp-link">下拉选择已更改</a>：当一个或多个下拉菜单的所选选项发生更改时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="sirensiren"><a href="#sirensiren" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>siren（<code>siren</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/siren.turned_off/" class="rp-link">警报器已关闭</a>：当一个或多个警报器关闭时触发。</li>
+<li><a href="/home-assistant/triggers/siren.turned_on/" class="rp-link">警报器已开启</a>：当一个或多个警报器开启时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="sunsun"><a href="#sunsun" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>sun（<code>sun</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/sun.blue_hour_ended/" class="rp-link">蓝调时刻结束</a>：在蓝调时刻结束时触发，可以是早晨、傍晚，或两者中的任一时刻。</li>
+<li><a href="/home-assistant/triggers/sun.blue_hour_started/" class="rp-link">蓝光时刻开始</a>：在早晨、傍晚或两者之一的蓝光时刻开始时触发。</li>
+<li><a href="/home-assistant/triggers/sun.dawn/" class="rp-link">黎明</a>：在黎明时触发，即民用、航海或天文晨光始开始之时。</li>
+<li><a href="/home-assistant/triggers/sun.dusk/" class="rp-link">黄昏</a>：在黄昏时触发，即民用、航海或天文暮色结束的时刻。</li>
+<li><a href="/home-assistant/triggers/sun.elevation_changed/" class="rp-link">太阳高度角变化</a>：每当太阳高度角变化时触发，可选择限制在你设置的阈值或范围内。</li>
+<li><a href="/home-assistant/triggers/sun.elevation_crossed_threshold/" class="rp-link">太阳高度角越过阈值</a>：当太阳高度角越过你设定的阈值时触发。</li>
+<li><a href="/home-assistant/triggers/sun.golden_hour_ended/" class="rp-link">黄金时刻结束</a>：在早晨、傍晚或两者之一的黄金时刻结束时触发。</li>
+<li><a href="/home-assistant/triggers/sun.golden_hour_started/" class="rp-link">黄金时刻开始</a>：在黄金时刻开始时触发，可以是早晨、傍晚，或两者任一。</li>
+<li><a href="/home-assistant/triggers/sun.midnight_sun_ended/" class="rp-link">极昼结束</a>：在极昼期结束、太阳再次落下时触发。</li>
+<li><a href="/home-assistant/triggers/sun.midnight_sun_started/" class="rp-link">极昼开始</a>：在极昼期开始、太阳不再落下时触发。</li>
+<li><a href="/home-assistant/triggers/sun.polar_night_ended/" class="rp-link">极夜结束</a>：在极夜期结束、太阳重新升起时触发。</li>
+<li><a href="/home-assistant/triggers/sun.polar_night_started/" class="rp-link">极夜开始</a>：在极夜期开始、太阳不再升起时触发。</li>
+<li><a href="/home-assistant/triggers/sun.solar_midnight/" class="rp-link">太阳午夜</a>：当太阳到达其最低点时触发。</li>
+<li><a href="/home-assistant/triggers/sun.solar_noon/" class="rp-link">太阳正午</a>：当太阳到达最高点时触发。</li>
+<li><a href="/home-assistant/triggers/sun.sunrise/" class="rp-link">日出</a>：在太阳升起时触发。</li>
+<li><a href="/home-assistant/triggers/sun.sunset/" class="rp-link">日落</a>：在太阳落下时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="switchswitch"><a href="#switchswitch" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>switch（<code>switch</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/switch.turned_off/" class="rp-link">开关已关闭</a>：当一个或多个开关关闭时触发。</li>
+<li><a href="/home-assistant/triggers/switch.turned_on/" class="rp-link">开关已打开</a>：当一个或多个开关打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="tagtag"><a href="#tagtag" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>tag（<code>tag</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/tag/" class="rp-link">标签（Tag）</a>：当标签被扫描时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="temperaturetemperature"><a href="#temperaturetemperature" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>temperature（<code>temperature</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/temperature.changed/" class="rp-link">温度变化</a>：当一个或多个温度读数发生变化时触发。</li>
+<li><a href="/home-assistant/triggers/temperature.crossed_threshold/" class="rp-link">温度越过阈值</a>：当一个或多个温度读数越过阈值时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="texttext"><a href="#texttext" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>text（<code>text</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/text.changed/" class="rp-link">文本已更改</a>：当一个或多个文本实体的值发生变化时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="timertimer"><a href="#timertimer" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>timer（<code>timer</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/timer.cancelled/" class="rp-link">计时器已取消</a>：在一个或多个计时器被取消时触发。</li>
+<li><a href="/home-assistant/triggers/timer.finished/" class="rp-link">计时器结束</a>：在一个或多个计时器结束时触发。</li>
+<li><a href="/home-assistant/triggers/timer.paused/" class="rp-link">计时器已暂停</a>：当一个或多个计时器被暂停时触发。</li>
+<li><a href="/home-assistant/triggers/timer.remaining_time_reached/" class="rp-link">计时器剩余时间到达</a>：当一个或多个计时器的剩余时间到达指定值时触发。</li>
+<li><a href="/home-assistant/triggers/timer.restarted/" class="rp-link">计时器已重新启动</a>：当一个或多个计时器被重新启动时触发。</li>
+<li><a href="/home-assistant/triggers/timer.started/" class="rp-link">计时器已启动</a>：当一个或多个计时器启动时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="timer_listtimer_list"><a href="#timer_listtimer_list" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>timer_list（<code>timer_list</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/timer_list.timer_cancelled/" class="rp-link">计时器已取消</a>：在计时器被取消时触发。</li>
+<li><a href="/home-assistant/triggers/timer_list.timer_created/" class="rp-link">计时器已创建</a>：在创建计时器时触发。</li>
+<li><a href="/home-assistant/triggers/timer_list.timer_finished/" class="rp-link">计时器已结束</a>：当计时器结束时触发。</li>
+<li><a href="/home-assistant/triggers/timer_list.timer_paused/" class="rp-link">计时器已暂停</a>：在计时器被暂停时触发。</li>
+<li><a href="/home-assistant/triggers/timer_list.timer_time_changed/" class="rp-link">计时器时间已更改</a>：当计时器的时间被增加或减少时触发。</li>
+<li><a href="/home-assistant/triggers/timer_list.timer_unpaused/" class="rp-link">计时器恢复</a>：当暂停的计时器恢复时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="todotodo"><a href="#todotodo" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>todo（<code>todo</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/todo.item_added/" class="rp-link">待办事项已添加</a>：当一个或多个待办事项被添加到列表时触发。</li>
+<li><a href="/home-assistant/triggers/todo.item_completed/" class="rp-link">待办事项已完成</a>：当一个或多个待办事项被标记为完成时触发。</li>
+<li><a href="/home-assistant/triggers/todo.item_removed/" class="rp-link">待办事项已移除</a>：当一个或多个待办事项从列表中移除时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="updateupdate"><a href="#updateupdate" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>update（<code>update</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/update.became_available/" class="rp-link">有可用更新</a>：在一个或多个更新可用后触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="vacuumvacuum"><a href="#vacuumvacuum" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>vacuum（<code>vacuum</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/vacuum.errored/" class="rp-link">吸尘器遇到错误</a>：当一个或多个吸尘器遇到错误时触发。</li>
+<li><a href="/home-assistant/triggers/vacuum.paused_cleaning/" class="rp-link">吸尘器暂停清扫</a>：当一个或多个吸尘器暂停清扫时触发。</li>
+<li><a href="/home-assistant/triggers/vacuum.returned_to_dock/" class="rp-link">吸尘器返回充电座</a>：当吸尘器返回充电座时触发。</li>
+<li><a href="/home-assistant/triggers/vacuum.started_cleaning/" class="rp-link">吸尘器开始清扫</a>：当一个或多个吸尘器开始清扫时触发。</li>
+<li><a href="/home-assistant/triggers/vacuum.started_returning/" class="rp-link">吸尘器开始返回充电座</a>：当一个或多个吸尘器开始返回充电座时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="valvevalve"><a href="#valvevalve" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>valve（<code>valve</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/valve.closed/" class="rp-link">阀门已关闭</a>：当一个或多个阀门关闭时触发。</li>
+<li><a href="/home-assistant/triggers/valve.opened/" class="rp-link">阀门已打开</a>：当一个或多个阀门打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="vibrationvibration"><a href="#vibrationvibration" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>vibration（<code>vibration</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/vibration.cleared/" class="rp-link">振动清除</a>：当一个或多个振动传感器停止检测到振动时触发。</li>
+<li><a href="/home-assistant/triggers/vibration.detected/" class="rp-link">检测到振动</a>：当一个或多个振动传感器开始检测到振动时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="water_heaterwater_heater"><a href="#water_heaterwater_heater" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>water_heater（<code>water_heater</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/water_heater.operation_mode_changed/" class="rp-link">热水器运行模式改变</a>：当一个或多个热水器的运行模式改变为特定模式时触发。</li>
+<li><a href="/home-assistant/triggers/water_heater.target_temperature_changed/" class="rp-link">热水器目标温度已更改</a>：当一个或多个热水器的温度设定点发生更改时触发。</li>
+<li><a href="/home-assistant/triggers/water_heater.target_temperature_crossed_threshold/" class="rp-link">热水器目标温度越过阈值</a>：当一个或多个热水器的温度设定值越过阈值时触发。</li>
+<li><a href="/home-assistant/triggers/water_heater.turned_off/" class="rp-link">热水器已关闭</a>：当一个或多个热水器关闭时触发。</li>
+<li><a href="/home-assistant/triggers/water_heater.turned_on/" class="rp-link">热水器已开启</a>：当一个或多个热水器开启时触发，无论其运行模式如何。</li>
+</ul>
+<h3 class="rp-toc-include" id="webostvwebostv"><a href="#webostvwebostv" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>webostv（<code>webostv</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/webostv.turn_on/" class="rp-link">请求打开电视</a>：当一台或多台 LG webOS 电视被请求打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="windowwindow"><a href="#windowwindow" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>window（<code>window</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/window.closed/" class="rp-link">窗户已关闭</a>：当一个或多个窗户关闭时触发。</li>
+<li><a href="/home-assistant/triggers/window.opened/" class="rp-link">窗户打开</a>：当一个或多个窗户打开时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="zonezone"><a href="#zonezone" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>zone（<code>zone</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/zone.entered/" class="rp-link">进入地理位置区域</a>：当一个或多个人员或设备追踪器进入某个地理位置区域（zone）时触发。</li>
+<li><a href="/home-assistant/triggers/zone.left/" class="rp-link">离开地理位置区域</a>：当一个或多个人员或设备跟踪器离开某个地理位置区域（zone）时触发。</li>
+<li><a href="/home-assistant/triggers/zone.occupancy_cleared/" class="rp-link">地理位置区域无人占用</a>：当一个或多个地理位置区域（zone）从有人占用变为无人占用时触发。</li>
+<li><a href="/home-assistant/triggers/zone.occupancy_detected/" class="rp-link">地理位置区域有人被检测到</a>：当一个或多个地理位置区域变为有人时触发。</li>
+</ul>
+<h3 class="rp-toc-include" id="zwave_jszwave_js"><a href="#zwave_jszwave_js" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>zwave_js（<code>zwave_js</code>）</h3>
+<ul>
+<li><a href="/home-assistant/triggers/zwave_js.event/" class="rp-link">收到 Z-Wave JS 事件</a>：在 Z-Wave JS 控制器、驱动或节点事件上触发，包括 Home Assistant 不会自动处理的事件。</li>
+<li><a href="/home-assistant/triggers/zwave_js.value_updated/" class="rp-link">Z-Wave JS 值更新</a>：当 Z-Wave 值更新时触发，包括未作为 Home Assistant 实体暴露的值。</li>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/home-assistant/template-functions/" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>模板函数</span></span></a><a href="/home-assistant/voice_control/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>语音控制</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#完整清单" class="rp-toc-item rp-link" title="完整清单" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">完整清单</span></a><a href="#通用homeassistant" class="rp-toc-item rp-link" title="通用（homeassistant）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通用（<code>homeassistant</code>）</span></a><a href="#air_qualityair_quality" class="rp-toc-item rp-link" title="air_quality（air_quality）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">air_quality（<code>air_quality</code>）</span></a><a href="#alarm_control_panelalarm_control_panel" class="rp-toc-item rp-link" title="alarm_control_panel（alarm_control_panel）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">alarm_control_panel（<code>alarm_control_panel</code>）</span></a><a href="#assist_satelliteassist_satellite" class="rp-toc-item rp-link" title="assist_satellite（assist_satellite）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">assist_satellite（<code>assist_satellite</code>）</span></a><a href="#batterybattery" class="rp-toc-item rp-link" title="battery（battery）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">battery（<code>battery</code>）</span></a><a href="#buttonbutton" class="rp-toc-item rp-link" title="button（button）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">button（<code>button</code>）</span></a><a href="#calendarcalendar" class="rp-toc-item rp-link" title="calendar（calendar）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">calendar（<code>calendar</code>）</span></a><a href="#climateclimate" class="rp-toc-item rp-link" title="climate（climate）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">climate（<code>climate</code>）</span></a><a href="#conversationconversation" class="rp-toc-item rp-link" title="conversation（conversation）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">conversation（<code>conversation</code>）</span></a><a href="#countercounter" class="rp-toc-item rp-link" title="counter（counter）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">counter（<code>counter</code>）</span></a><a href="#covercover" class="rp-toc-item rp-link" title="cover（cover）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">cover（<code>cover</code>）</span></a><a href="#device_automationdevice_automation" class="rp-toc-item rp-link" title="device_automation（device_automation）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">device_automation（<code>device_automation</code>）</span></a><a href="#doordoor" class="rp-toc-item rp-link" title="door（door）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">door（<code>door</code>）</span></a><a href="#doorbelldoorbell" class="rp-toc-item rp-link" title="doorbell（doorbell）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">doorbell（<code>doorbell</code>）</span></a><a href="#eventevent" class="rp-toc-item rp-link" title="event（event）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">event（<code>event</code>）</span></a><a href="#fanfan" class="rp-toc-item rp-link" title="fan（fan）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">fan（<code>fan</code>）</span></a><a href="#fumisfumis" class="rp-toc-item rp-link" title="fumis（fumis）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">fumis（<code>fumis</code>）</span></a><a href="#garage_doorgarage_door" class="rp-toc-item rp-link" title="garage_door（garage_door）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">garage_door（<code>garage_door</code>）</span></a><a href="#gategate" class="rp-toc-item rp-link" title="gate（gate）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">gate（<code>gate</code>）</span></a><a href="#geo_locationgeo_location" class="rp-toc-item rp-link" title="geo_location（geo_location）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">geo_location（<code>geo_location</code>）</span></a><a href="#humidifierhumidifier" class="rp-toc-item rp-link" title="humidifier（humidifier）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">humidifier（<code>humidifier</code>）</span></a><a href="#humidityhumidity" class="rp-toc-item rp-link" title="humidity（humidity）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">humidity（<code>humidity</code>）</span></a><a href="#illuminanceilluminance" class="rp-toc-item rp-link" title="illuminance（illuminance）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">illuminance（<code>illuminance</code>）</span></a><a href="#lawn_mowerlawn_mower" class="rp-toc-item rp-link" title="lawn_mower（lawn_mower）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">lawn_mower（<code>lawn_mower</code>）</span></a><a href="#lg_netcastlg_netcast" class="rp-toc-item rp-link" title="lg_netcast（lg_netcast）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">lg_netcast（<code>lg_netcast</code>）</span></a><a href="#lightlight" class="rp-toc-item rp-link" title="light（light）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">light（<code>light</code>）</span></a><a href="#locklock" class="rp-toc-item rp-link" title="lock（lock）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">lock（<code>lock</code>）</span></a><a href="#media_playermedia_player" class="rp-toc-item rp-link" title="media_player（media_player）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">media_player（<code>media_player</code>）</span></a><a href="#moisturemoisture" class="rp-toc-item rp-link" title="moisture（moisture）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">moisture（<code>moisture</code>）</span></a><a href="#moonmoon" class="rp-toc-item rp-link" title="moon（moon）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">moon（<code>moon</code>）</span></a><a href="#motionmotion" class="rp-toc-item rp-link" title="motion（motion）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">motion（<code>motion</code>）</span></a><a href="#mqttmqtt" class="rp-toc-item rp-link" title="mqtt（mqtt）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">mqtt（<code>mqtt</code>）</span></a><a href="#occupancyoccupancy" class="rp-toc-item rp-link" title="occupancy（occupancy）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">occupancy（<code>occupancy</code>）</span></a><a href="#persistent_notificationpersistent_notification" class="rp-toc-item rp-link" title="persistent_notification（persistent_notification）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">persistent_notification（<code>persistent_notification</code>）</span></a><a href="#powerpower" class="rp-toc-item rp-link" title="power（power）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">power（<code>power</code>）</span></a><a href="#remoteremote" class="rp-toc-item rp-link" title="remote（remote）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">remote（<code>remote</code>）</span></a><a href="#samsungtvsamsungtv" class="rp-toc-item rp-link" title="samsungtv（samsungtv）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">samsungtv（<code>samsungtv</code>）</span></a><a href="#scenescene" class="rp-toc-item rp-link" title="scene（scene）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">scene（<code>scene</code>）</span></a><a href="#scheduleschedule" class="rp-toc-item rp-link" title="schedule（schedule）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">schedule（<code>schedule</code>）</span></a><a href="#selectselect" class="rp-toc-item rp-link" title="select（select）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">select（<code>select</code>）</span></a><a href="#sirensiren" class="rp-toc-item rp-link" title="siren（siren）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">siren（<code>siren</code>）</span></a><a href="#sunsun" class="rp-toc-item rp-link" title="sun（sun）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">sun（<code>sun</code>）</span></a><a href="#switchswitch" class="rp-toc-item rp-link" title="switch（switch）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">switch（<code>switch</code>）</span></a><a href="#tagtag" class="rp-toc-item rp-link" title="tag（tag）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">tag（<code>tag</code>）</span></a><a href="#temperaturetemperature" class="rp-toc-item rp-link" title="temperature（temperature）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">temperature（<code>temperature</code>）</span></a><a href="#texttext" class="rp-toc-item rp-link" title="text（text）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">text（<code>text</code>）</span></a><a href="#timertimer" class="rp-toc-item rp-link" title="timer（timer）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">timer（<code>timer</code>）</span></a><a href="#timer_listtimer_list" class="rp-toc-item rp-link" title="timer_list（timer_list）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">timer_list（<code>timer_list</code>）</span></a><a href="#todotodo" class="rp-toc-item rp-link" title="todo（todo）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">todo（<code>todo</code>）</span></a><a href="#updateupdate" class="rp-toc-item rp-link" title="update（update）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">update（<code>update</code>）</span></a><a href="#vacuumvacuum" class="rp-toc-item rp-link" title="vacuum（vacuum）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">vacuum（<code>vacuum</code>）</span></a><a href="#valvevalve" class="rp-toc-item rp-link" title="valve（valve）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">valve（<code>valve</code>）</span></a><a href="#vibrationvibration" class="rp-toc-item rp-link" title="vibration（vibration）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">vibration（<code>vibration</code>）</span></a><a href="#water_heaterwater_heater" class="rp-toc-item rp-link" title="water_heater（water_heater）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">water_heater（<code>water_heater</code>）</span></a><a href="#webostvwebostv" class="rp-toc-item rp-link" title="webostv（webostv）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">webostv（<code>webostv</code>）</span></a><a href="#windowwindow" class="rp-toc-item rp-link" title="window（window）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">window（<code>window</code>）</span></a><a href="#zonezone" class="rp-toc-item rp-link" title="zone（zone）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">zone（<code>zone</code>）</span></a><a href="#zwave_jszwave_js" class="rp-toc-item rp-link" title="zwave_js（zwave_js）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">zwave_js（<code>zwave_js</code>）</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

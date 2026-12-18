@@ -1,0 +1,10 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["k5f"],{WF(s,t,e){e.N(t);var n=e.r("X1"),i=e.r("l");function a(s){let t={a:"a",h1:"h1",p:"p",strong:"strong",...i.R(),...s.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(t.h1,{id:"更改-home-assistant-品牌",children:[(0,n.jsx)(t.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#更改-home-assistant-品牌",children:"#"}),"更改 Home Assistant 品牌"]}),`
+`,(0,n.jsx)(t.p,{children:"在过去几年里，我们的旗下积累了各种各样的项目。我们最初是一个 Python 应用程序（名为 Home Assistant），后来又为其添加了操作系统（HassOS）和管理系统（Hass.io Supervisor），让用户能够轻松管理自己的家，同时也提供了一个易于保持更新的系统。"}),`
+`,(0,n.jsx)(t.p,{children:"这些不同的项目都汇聚在 Hass.io 中。这是一个安全、易于保持更新、并运行着世界上最强大的家庭自动化平台的系统。但是，同时拥有 Hass.io 和 Home Assistant 让很多人感到困惑，尤其是对我们这个优秀社区的新成员来说。"}),`
+`,(0,n.jsx)(t.p,{children:"让 Home Assistant 更简单的下一步，就是让我们的命名更简单。我们的目标是让私人家庭自动化惠及每一个人。而作为其中的一部分，人们需要知道如何称呼它。"}),`
+`,(0,n.jsx)(t.p,{children:"Home Assistant 是一个面向你家庭的家庭自动化操作系统。为了让这一信息更加清晰，我们将把 Hass.io 更名为 Home Assistant，并把 Home Assistant 更名为 Home Assistant Core。"}),`
+`,(0,n.jsxs)(t.p,{children:[(0,n.jsx)(t.strong,{children:"注意："})," 这只是项目更名，不会影响任何项目的任何功能。"]}),`
+`,(0,n.jsx)(t.p,{children:'如果你今天在 Docker 容器中运行 Home Assistant，或在 Python 虚拟环境中运行它，那么你运行的是"Home Assistant Core"。Home Assistant Core 将永远像今天一样保持为独立的应用程序。我们保证。'}),`
+`,(0,n.jsx)(t.p,{children:"这次更名是一件大事！不仅是我们所有人都需要习惯的大事，对于所有需要重命名的东西来说更是如此！完成主要部分的重新品牌化肯定需要几周时间。"}),`
+`,(0,n.jsx)(t.p,{children:"所以在此期间请多多包涵。"}),`
+`,(0,n.jsx)(t.p,{children:"Paulus"})]})}function o(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:t}={...i.R(),...s.components};return t?(0,n.jsx)(t,{...s,children:(0,n.jsx)(a,{...s})}):a(s)}o.__RSPRESS_PAGE_META={},o.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2020-01-29-changing-the-home-assistant-brand.md"]={toc:[],title:"更改 Home Assistant 品牌",headingTitle:"更改 Home Assistant 品牌",frontmatter:{title:"更改 Home Assistant 品牌",description:"重塑 Home Assistant 品牌，使命名更加轻松！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"重塑 Home Assistant 品牌，使命名更加轻松！ 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},e.d(t,{},{default:o})}}]);

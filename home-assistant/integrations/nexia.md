@@ -1,0 +1,113 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Nexia/American Standard/Trane
+
+**Nexia/American Standard/Trane** 集成 允许您将 [Nexia](https://mynexia.com/)（Trane）温控器或 [American Standard](https://asairhome.com/) 温控器集成到 Home Assistant 中。
+
+目前支持以下 Home Assistant 设备类型：
+
+- [二进制传感器](#binary-sensor)
+- [气候](#climate)
+- [传感器](#sensor)
+- [场景](#scene)
+- [开关](#switch)
+
+## 配置
+
+要将 Nexia/American Standard/Trane hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nexia)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nexia) 按钮。
+
+- 搜索 **Nexia/American Standard/Trane** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+### 二进制传感器
+
+每个温控器会添加以下二进制传感器：
+
+- 风机运行中（Blower Active）
+
+### 传感器
+
+每个温控器会添加以下传感器：
+
+- 空气净化器模式（Air Cleaner Mode）
+- 当前压缩机转速（Current Compressor Speed）
+- 请求的压缩机转速（Requested Compressor Speed）
+- 室外温度（Outdoor Temperature）
+- 相对湿度（Relative Humidity）
+- 系统状态（System Status）
+
+每个温控器区域会添加以下传感器：
+
+- 区域温度（Zone Temperature）
+- 区域设定点状态（Zone Setpoint Status）
+- 区域状态（Zone Status）
+
+对于包含多个 RoomIQ 传感器的区域，每个 RoomIQ 传感器会添加以下传感器（如果您的设备支持 [RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)）。这些传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/index.md#disabling-or-enabling-an-entity)，因为启用它们还会在每次 Nexia 数据刷新时获取当前 RoomIQ 传感器状态，这可能会增加 5–40 秒的延迟和额外的网络流量。您可以[在实体设置中启用它们](/home-assistant/docs/configuration/customizing-entities/index.md)。
+
+- 温度（Temperature）
+- 湿度（Humidity）
+- 电池电量（如果 RoomIQ 传感器由电池供电）
+
+### 气候
+
+气候平台允许您控制温控器。
+
+支持以下 Trane 温控器：`XL1050`、`XL850`、`XL824`
+
+以下 American Standard 温控器已被报告可以使用：`AZONE1050`、`AZONE850`、`ACONT824`
+
+以下温控器不受支持：`XL624`、`XL950`、`AZONE950`、`AZEMT500`、`AZEMT400B`
+
+其他温控器可能可以使用，但尚未经过测试。
+
+### 数字
+
+数字平台允许您在支持变速风机的系统上调节风机速度。
+
+### 场景
+
+场景平台允许您激活 nexia 自动化。
+
+### 开关
+
+每个温控器会添加以下启用/禁用开关：
+
+- 紧急制热（如果设备支持）
+
+每个温控器区域会添加以下启用/禁用开关：
+
+- 保持模式（Hold mode）
+
+每个 RoomIQ 传感器会添加以下包含/排除 switch（如果设备支持
+[RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)）。
+
+- 包含 `YOUR_SENSOR_NAME`（使用您的传感器名称）
+
+这些开关允许您选择将哪些 RoomIQ 传感器包含在区域的平均温度计算中。
+要更改您选择的传感器，请将每个开关设置为您的选择。
+在最后一次此类更改的几秒钟后，该选择将被发送到制造商的 Web 服务。
+通常需要 10–15 秒才能完成，具体取决于 Web 服务。
+必须至少选择一个传感器。
+如果您排除了所有传感器，开关将恢复为显示该区域的设置。
+
+## 动作列表
+
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/index.md)。

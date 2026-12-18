@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assist - 通过 Home Assistant 与您的智能家居对话 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-8c208e344d13.f06b7683ba.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Assist - 通过 Home Assistant 与您的智能家居对话 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="Assist 是内置在 Home Assistant 中的语音助手。它可以完全在您自己的硬件上运行，因此您的语音指令保持私密。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/voice_control/"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/voice_control/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="Assist 是内置在 Home Assistant 中的语音助手。它可以完全在您自己的硬件上运行，因此您的语音指令保持私密。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/voice_control/" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="/home-assistant/images/assist/assist-icon.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/voice_assistants.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/voice_control/index.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="assist---通过-home-assistant-与您的智能家居对话"><a href="#assist---通过-home-assistant-与您的智能家居对话" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Assist - 通过 Home Assistant 与您的智能家居对话</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>Assist 是内置在 Home Assistant 中的语音助手。它让您可以用自然语言控制智能家居，并且可以完全在您自己的硬件上运行，因此您的语音指令保持私密。Assist 可在 Home Assistant Companion 应用中使用，也可在专用语音硬件（如 <a href="https://www.home-assistant.io/voice-pe/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Voice Preview Edition</a>）上使用，还可以在您使用 <a href="https://www.esphome.io/components/voice_assistant/" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome</a> 自行构建的设备上使用。</p>
+<p>在仪表盘右上角寻找 Assist 图标 <img src="/home-assistant/images/assist/assist-icon.svg" alt="Assist icon" style="height:32px" class="no-shadow"/>，即可立即试用。</p>
+<p>Assist 构建在开放的语音基础之上，并由我们社区贡献的知识提供支持。它可以在本地工作，或者如果您愿意，也可以使用最新的大型语言模型来处理更对话式的请求。</p>
+<p><lite-youtube videoid="XF53wUbeLxA" videotitle="Voice at Home Assistant"></lite-youtube></p>
+<h2 class="rp-toc-include" id="入门"><a href="#入门" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>入门</h2>
+<p>当您配置专为 Home Assistant 制作的语音助手硬件时，它会使用向导帮助您配置系统并开始使用语音。</p>
+<p>我们推荐的语音助手硬件是 <a href="https://www.home-assistant.io/voice-pe/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Voice Preview Edition</a>。</p>
+<p>如果您的硬件不支持我们的向导，请不要担心。以下是根据您计划处理语音的方式（本地处理，或使用 Home Assistant Link 语音服务）提供的两份详细指南：</p>
+<ul>
+<li><a href="/home-assistant/voice_control/voice_remote_local_assistant/" class="rp-link">我计划在本地处理我的语音</a></li>
+<li><a href="/home-assistant/voice_control/voice_remote_cloud_assistant/" class="rp-link">我计划使用 Home Assistant Link</a>（推荐，因为它最简单）</li>
+</ul>
+<h2 class="rp-toc-include" id="assist-的工作原理"><a href="#assist-的工作原理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Assist 的工作原理</h2>
+<p>当您对 Assist 说话或输入内容时，一个<a href="#assistants" class="rp-link">助手（assistant）</a>会处理您的请求。该助手使用<a href="#conversation-agents" class="rp-link">对话代理（conversation agent）</a>来理解请求并决定要做什么。</p>
+<h3 class="rp-toc-include" id="助手"><a href="#助手" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>助手</h3>
+<p>助手是 Assist 的一种配置，拥有自己的名称、语言和<a href="#conversation-agents" class="rp-link">对话代理</a>。助手还可以使用 speech-to-text 来理解口头请求，并使用 text-to-speech 来大声回复。例如，<a href="/home-assistant/voice_control/voice_remote_cloud_assistant/" class="rp-link">Home Assistant Link</a> 同时提供这两者。您也可以在您自己的硬件上<a href="/home-assistant/voice_control/voice_remote_local_assistant/" class="rp-link">在本地运行这两者</a>。您可以在 <a href="https://my.home-assistant.io/redirect/voice_assistants/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/voice_assistants.svg" alt="Open Settings &gt; Voice assistants in your Home Assistant instance."/></a> 下设置多个助手。例如，您可以有一个英语助手和一个德语助手。</p>
+<h3 class="rp-toc-include" id="对话代理"><a href="#对话代理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>对话代理</h3>
+<p>对话代理理解您的请求并决定要做什么。<a href="/home-assistant/integrations/conversation/" class="rp-link">内置对话代理</a>名为 <strong>Home Assistant</strong>。它在本地运行，能够理解<a href="/home-assistant/voice_control/builtin_sentences/" class="rp-link">内置句子</a>和您自己的<a href="/home-assistant/voice_control/custom_sentences/" class="rp-link">自定义句子</a>。例如，它能理解&quot;打开厨房的灯&quot;。</p>
+<p><a href="https://www.home-assistant.io/integrations/category/ai_voice/ai_models/" target="_blank" rel="noopener noreferrer" class="rp-link">AI 集成</a>添加了使用 AI 的对话代理。例如，<a href="/home-assistant/integrations/openai_conversation/" class="rp-link">OpenAI</a> 和 <a href="/home-assistant/integrations/ollama/" class="rp-link">Ollama</a> 会添加此类对话代理。这些对话代理能理解措辞更自由的请求，并且可以使用 AI 工具。例如，借助 AI 工具，对话代理可以告诉您客厅的温度。有关 Home Assistant 提供的 AI 工具，请参阅 <a href="/home-assistant/integrations/llm/" class="rp-link">LLM 集成</a>。</p>
+<p>如果您在助手中开启了 <strong>Prefer handling commands locally</strong>（优先在本地处理指令），内置对话代理会先尝试处理每条指令。只有它无法理解的指令才会发送给 AI 对话代理。如果内置对话代理找不到相关实体，关于您家中状态的问题也会发送给 AI 对话代理。例如，当厨房没有任何灯暴露给 Assist 时，询问&quot;厨房有灯开着吗？&quot;。</p>
+<h3 class="rp-toc-include" id="语音卫星设备"><a href="#语音卫星设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>语音卫星设备</h3>
+<p>语音卫星设备（voice satellite）是一种带有麦克风的设备，用于与 Assist 对话。例如，<a href="https://www.home-assistant.io/voice-pe/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Voice Preview Edition</a> 就是一个语音卫星设备。其他示例还有模拟电话以及您使用 ESPHome 自行构建的设备。有关更多选项，请参阅<a href="#expand-and-experiment" class="rp-link">扩展与实验</a>。许多语音卫星设备在您说出<a href="/home-assistant/voice_control/about_wake_word/" class="rp-link">唤醒词（wake word）</a>（例如&quot;Okay Nabu&quot;）时开始监听。</p>
+<p>与浏览器或 Home Assistant Companion app 不同，语音卫星设备不会登录到用户账户。因此它的<a href="#assistants" class="rp-link">助手</a>无法使用<a href="/home-assistant/integrations/llm/#sets-of-ai-tools" class="rp-link">仅对管理员有效</a>的 AI 工具。例如，它可以打开灯，但无法读取您的日志。如果该助手的对话代理也选择了 <strong>Home Assistant</strong> 这套 AI 工具，那么来自语音卫星设备的每个请求都会失败。在这种情况下，语音卫星设备也无法打开灯。</p>
+<h2 class="rp-toc-include" id="扩展与实验"><a href="#扩展与实验" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扩展与实验</h2>
+<p>一旦您的设置启动并运行，并遵循了<a href="/home-assistant/voice_control/best_practices" class="rp-link">最佳实践</a>，请查看我们为<a href="/home-assistant/voice_control/expanding_assist" class="rp-link">扩展您的 Assist 设置</a>找到的所有可能性，并进一步尝试不同的设置，例如<a href="/home-assistant/voice_control/about_wake_word/" class="rp-link">唤醒词</a>。您想与超级马里奥对话吗？或者其他角色？如果您想让 Assist 以有趣的方式回应，您可以创建一个具有 <a href="/home-assistant/voice_control/assist_create_open_ai_personality/" class="rp-link">AI 个性</a>的助手。</p>
+<p>要进一步改进您的设置，请尝试构建其他语音助手卫星设备，让您可以在所有房间中添加带唤醒词的 Assist：</p>
+<ul>
+<li>
+<p>在您的 Android 手机上启用<a href="/home-assistant/voice_control/android/#using-wake-word-detection-on-android" class="rp-link">唤醒词检测</a>，通过说&quot;Hey Jarvis&quot;或&quot;Hey Nabu&quot;来免提激活 Assist，即使手机处于锁定状态也可以。</p>
+</li>
+<li>
+<p>您可以使用 <a href="https://www.esphome.io/components/voice_assistant/" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome</a> 基于廉价的 ESP32 微控制器创建您自己出色的语音助手卫星设备，就像 <a href="https://github.com/piitaya" target="_blank" rel="noopener noreferrer" class="rp-link">@piitaya</a> 用他的 3D 打印 R5 机器人所做的那样。按照我们的教程，<a href="/home-assistant/voice_control/thirteen-usd-voice-remote/" class="rp-link">只需 13 美元即可创建您自己的设备</a>。</p>
+</li>
+<li>
+<p>另一个替代的语音卫星设备解决方案是实验性的 <a href="https://github.com/OHF-Voice/linux-voice-assistant" target="_blank" rel="noopener noreferrer" class="rp-link">Linux-Voice-Assistant</a> 项目，它使用 <a href="https://www.esphome.io/components/voice_assistant/" target="_blank" rel="noopener noreferrer" class="rp-link">ESPHome</a> 协议。它允许您构建一个基于 Linux 的语音助手智能音箱，可在任何能够处理本地设备端音频处理的 x64 或 ARM64 硬件上运行。这种方式为自定义提供了更大的灵活性。由于它运行在完整的 Linux 系统上，它还让您可以在同一卫星设备上使用多得多的本地计算资源来运行附加功能和其他集成。在 HAOS 上，如果您的 Home Assistant 机器连接了麦克风和扬声器，您可以使用 <a href="https://github.com/OHF-Voice/apps/tree/main/assist_satellite" target="_blank" rel="noopener noreferrer" class="rp-link">Assist Satellite</a> 应用运行它。</p>
+</li>
+<li>
+<p>如果您对不总是监听的语音助手感兴趣，可以考虑在模拟电话上使用 Assist。它只在您拿起听筒时才会监听，且回复只有您能听到。按照我们的教程创建您自己的<a href="/home-assistant/voice_control/worlds-most-private-voice-assistant/" class="rp-link">模拟电话语音助手</a>。</p>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="支持的语言和句子"><a href="#支持的语言和句子" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的语言和句子</h2>
+<p>Assist 旨在支持比其他语音助手更多的语言，但这仍是一项进行中的工作，我们需要您的帮助。</p>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bluzky/nice-select2@2.1.0/dist/css/nice-select2.css" integrity="sha384-LPh4ytLNuALl70+0CMnq0sP1tXQpGPWbSCH8/zknn1okTVRKHvyDGUg80R568fXO" crossorigin="anonymous"/>
+<script src="https://cdn.jsdelivr.net/gh/bluzky/nice-select2@2.1.0/dist/js/nice-select2.js" integrity="sha384-efeEfE1PkalgBRHHJ3qv56R1qnZhbbpil0g7lyf+5MOqiWYw579wZUNTTwjH5jjn" crossorigin="anonymous"></script>
+<div class="language-card">
+	<div class="form-title h3">在此查看支持的语言</div>
+	<div class="input-wrapper">
+		<select id="language-select">
+			<option data-display="Select">选择您的语言</option>
+			<option value="af-ZA">南非荷兰语</option>
+			<option value="sq-AL">阿尔巴尼亚语</option>
+			<option value="am-ET">阿姆哈拉语</option>
+			<option value="ar-JO">阿拉伯语</option>
+			<option value="hy-AM">亚美尼亚语</option>
+			<option value="az-AZ">阿塞拜疆语</option>
+			<option value="eu-ES">巴斯克语</option>
+			<option value="bn-IN">孟加拉语</option>
+			<option value="bs-BA">波斯尼亚语</option>
+			<option value="bg-BG">保加利亚语</option>
+			<option value="my-MM">缅甸语</option>
+			<option value="yue-CN">粤语</option>
+			<option value="ca-ES">加泰罗尼亚语</option>
+			<option value="zh-HK">中文（粤语）</option>
+			<option value="zh-CN">中文（普通话）</option>
+			<option value="hr-HR">克罗地亚语</option>
+			<option value="cs-CZ">捷克语</option>
+			<option value="da-DK">丹麦语</option>
+			<option value="nl-BE">荷兰语</option>
+			<option value="en-US">英语</option>
+			<option value="et-EE">爱沙尼亚语</option>
+			<option value="fil-PH">菲律宾语</option>
+			<option value="fi-FI">芬兰语</option>
+			<option value="fr-FR">法语</option>
+			<option value="gl-ES">加利西亚语</option>
+			<option value="ka-GE">格鲁吉亚语</option>
+			<option value="de-DE">德语</option>
+			<option value="el-GR">希腊语</option>
+			<option value="gu-IN">古吉拉特语</option>
+			<option value="he-IL">希伯来语</option>
+			<option value="hi-IN">印地语</option>
+			<option value="hu-HU">匈牙利语</option>
+			<option value="is-IS">冰岛语</option>
+			<option value="id-ID">印尼语</option>
+			<option value="ga-IE">爱尔兰语</option>
+			<option value="it-IT">意大利语</option>
+			<option value="ja-JP">日语</option>
+			<option value="jv-ID">爪哇语</option>
+			<option value="kn-IN">卡纳达语</option>
+			<option value="kk-KZ">哈萨克语</option>
+			<option value="km-KH">高棉语</option>
+			<option value="ko-KR">韩语</option>
+			<option value="lo-LA">老挝语</option>
+			<option value="lv-LV">拉脱维亚语</option>
+			<option value="lt-LT">立陶宛语</option>
+			<option value="lb-LU">卢森堡语</option>
+			<option value="mk-MK">马其顿语</option>
+			<option value="ms-MY">马来语</option>
+			<option value="ml-IN">马拉雅拉姆语</option>
+			<option value="mt-MT">马耳他语</option>
+			<option value="mr-IN">马拉地语</option>
+			<option value="mn-MN">蒙古语</option>
+			<option value="ne-NP">尼泊尔语</option>
+			<option value="nb-NO">挪威语（书面语）</option>
+			<option value="ps-AF">普什图语</option>
+			<option value="fa-IR">波斯语</option>
+			<option value="pl-PL">波兰语</option>
+			<option value="pt-BR">葡萄牙语</option>
+			<option value="ro-RO">罗马尼亚语</option>
+			<option value="ru-RU">俄语</option>
+			<option value="sr-RS">塞尔维亚语</option>
+			<option value="wuu-CN">上海话</option>
+			<option value="si-LK">僧伽罗语</option>
+			<option value="sk-SK">斯洛伐克语</option>
+			<option value="sl-SI">斯洛文尼亚语</option>
+			<option value="so-SO">索马里语</option>
+			<option value="es-ES">西班牙语</option>
+			<option value="su-ID">巽他语</option>
+			<option value="sw-KE">斯瓦希里语</option>
+			<option value="sw-TZ">斯瓦希里语</option>
+			<option value="sv-SE">瑞典语</option>
+			<option value="ta-IN">泰米尔语</option>
+			<option value="te-IN">泰卢固语</option>
+			<option value="th-TH">泰语</option>
+			<option value="tr-TR">土耳其语</option>
+			<option value="uk-UA">乌克兰语</option>
+			<option value="ur-IN">乌尔都语</option>
+			<option value="uz-UZ">乌兹别克语</option>
+			<option value="vi-VN">越南语</option>
+			<option value="cy-GB">威尔士语</option>
+			<option value="zu-ZA">祖鲁语</option>
+		</select>
+	</div>
+	<div class="supported-cards">
+		<div class="supported-card local warning" data-state="3">
+			<div class="heading">
+				<span>本地</span>
+			</div>
+			<div class="state-bar">
+				<span></span><span></span><span></span>
+			</div>
+			<div class="info state-0">不支持</div>
+			<div class="info state-1">需要更多工作</div>
+			<div class="info state-2">可用</div>
+			<div class="info state-3">完全支持</div>
+		</div>
+		<div class="supported-card cloud check" data-state="-1">
+			<div class="heading">
+				<span>Home Assistant Link</span>
+			</div>
+			<div class="state-bar">
+				<span></span><span></span><span></span>
+			</div>
+			<div class="info state-0">不支持</div>
+			<div class="info state-1">需要更多工作</div>
+			<div class="info state-2">可用</div>
+			<div class="info state-3">完全支持</div>
+		</div>
+	</div>
+</div>
+<style>
+.nice-select {
+	--grid-width: 6;
+	box-shadow: 0 4px 12px 0px rgba(0, 35, 50, 0.2);
+	border: unset;
+	border-radius: 40px;
+	line-height: 40px;
+	height: 40px;
+	width: 100%;
+	max-width: calc(var(--grid-width) * var(--grid-m));
+
+	.list {
+		margin: 0;
+	}
+}
+
+.language-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background-color: #ffffff;
+	border-radius: 20px;
+	padding: 30px 20px 40px 20px;
+	height: calc(var(--grid-m) * 16);
+	text-align: center;
+
+	.input-wrapper{
+		select{
+			visibility: hidden;
+			position: absolute;
+		}
+	}
+
+	.supported-cards {
+		display: flex;
+		gap: 20px 40px;
+		flex-wrap: wrap;
+		width: 100%;
+		margin-top: 40px;
+		justify-content: center;
+	}
+
+	.supported-card {
+		border-radius: 12px;
+		align-items: center;
+		color: #002332;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		height: 74px;
+		/* margin-top: 19px; */
+		max-width: 170px;
+		margin: 0 12px;
+		opacity: 1;
+		position: relative;
+		transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
+		width: 100%;
+		.heading {
+			align-items: center;
+			display: flex;
+			gap: 12px;
+			line-height: 1;
+		}
+
+		.heading span {
+			font-size: 1rem;
+			font-weight: 600;
+		}
+
+		.info {
+			display: none;
+			color: #4f606e;
+			font-size: 0.75rem;
+		}
+
+		.state-bar {
+			height: 4px;
+			position: relative;
+			display: flex;
+			max-width: 166px;
+			width: 100%;
+			gap: 4px;
+			margin: 10px 0;
+		}
+
+		.state-bar span {
+			flex-grow: 1;
+			flex-basis: 0;
+			height: 4px;
+			border-radius: 4px;
+			position: relative;
+			background-color: #e2e2e5;
+		}
+
+		.state-bar span:after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			opacity: 0;
+			transition: opacity 0.5s ease-out;
+		}
+
+		&[data-state="1"] .state-bar span:nth-child(1):after,
+		&[data-state="2"] .state-bar span:nth-child(1):after,
+		&[data-state="3"] .state-bar span:nth-child(1):after {
+			background: linear-gradient(90deg, #ba1b1b 0%, #ff6b02 100%);
+			opacity: 1;
+		}
+
+		&[data-state="2"] .state-bar span:nth-child(2):after,
+		&[data-state="3"] .state-bar span:nth-child(2):after {
+			background: linear-gradient(90deg, #ff6b02 0%, #fe0 100%);
+			opacity: 1;
+		}
+
+		&[data-state="3"] .state-bar span:nth-child(3):after {
+			background: linear-gradient(90deg, #fe0 0%, #16f3be 100%);
+			opacity: 1;
+		}
+
+		.state-bar:before {
+			content: "";
+			background-color: #ffffff;
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			position: absolute;
+			top: -12px;
+			left: -12px;
+			border: 1px solid #e2e2e5;
+			transition: left 0.5s ease-out, background-color 0.5s ease-out;
+			z-index: 1;
+		}
+
+		.state-bar:after {
+			content: "";
+			background-color: red;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			position: absolute;
+			top: -2px;
+			left: -2px;
+			transition: left 0.5s ease-out, background-color 0.5s ease-out;
+			z-index: 1;
+		}
+
+		&[data-state="0"] .info.state-0 {
+			display: block;
+		}
+
+		&[data-state="0"] .state-bar:before {
+			left: calc(-14px + ((100% / 3) * 0));
+		}
+
+		&[data-state="0"] .state-bar:after {
+			background-color: #ba1b1b;
+			left: calc(-4px + ((100% / 3) * 0));
+		}
+
+		&[data-state="1"] .info.state-1 {
+			display: block;
+		}
+
+		&[data-state="1"] .state-bar:before {
+			left: calc(-14px + ((100% / 3) * 1));
+		}
+
+		&[data-state="1"] .state-bar:after {
+			background-color: #ff6b02;
+			left: calc(-4px + ((100% / 3) * 1));
+		}
+
+		&[data-state="1"] .state-bar:after {
+		}
+
+		&[data-state="2"] .info.state-2 {
+			display: block;
+		}
+
+		&[data-state="2"] .state-bar:before {
+			left: calc(-14px + ((100% / 3) * 2));
+		}
+
+		&[data-state="2"] .state-bar:after {
+			background-color: #fe0;
+			left: calc(-4px + ((100% / 3) * 2));
+		}
+
+		&[data-state="3"] .info.state-3 {
+			display: block;
+		}
+
+		&[data-state="3"] .state-bar:before {
+			left: calc(-14px + ((100% / 3) * 3));
+		}
+
+		&[data-state="3"] .state-bar:after {
+			background-color: #16f3be;
+			left: calc(-4px + ((100% / 3) * 3));
+		}
+	}
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+	registerNiceSelect();
+	registerLanguageSelectChange();
+});
+
+let languageSelect = null;
+function registerNiceSelect() {
+	languageSelect = NiceSelect.bind(
+		document.querySelector("select#language-select"),
+		{ searchable: true }
+	);
+}
+
+function registerLanguageSelectChange() {
+	const browserLocale = navigator.language || navigator.userLanguage;
+
+	updateLanguageSupports(browserLocale);
+
+	document
+		.querySelector("#language-select")
+		.addEventListener("change", function (e) {
+			updateLanguageSupports(e.target.value);
+		});
+}
+
+function updateLanguageSupports(locale = null) {
+	let data = {
+		"af-ZA": [0, 0],
+		"am-ET": [0, 0],
+		"ar-JO": [0, 2],
+		"az-AZ": [0, 0],
+		"bg-BG": [0, 2],
+		"bn-IN": [0, 0],
+		"bs-BA": [0, 0],
+		"ca-ES": [0, 3],
+		"cs-CZ": [0, 1],
+		"cy-GB": [0, 0],
+		"da-DK": [0, 2],
+		"de-DE": [3, 3],
+		"el-GR": [0, 1],
+		"en-US": [3, 3],
+		"es-ES": [3, 3],
+		"et-EE": [0, 1],
+		"eu-ES": [0, 1],
+		"fa-IR": [0, 1],
+		"fi-FI": [0, 3],
+		"fil-PH": [0, 0],
+		"fr-FR": [0, 3],
+		"ga-IE": [0, 0],
+		"gl-ES": [0, 2],
+		"gu-IN": [0, 0],
+		"he-IL": [0, 2],
+		"hi-IN": [0, 0],
+		"hr-HR": [0, 3],
+		"hu-HU": [0, 3],
+		"hy-AM": [0, 0],
+		"id-ID": [0, 1],
+		"is-IS": [0, 1],
+		"it-IT": [2, 2],
+		"ja-JP": [0, 0],
+		"jv-ID": [0, 0],
+		"ka-GE": [0, 1],
+		"kk-KZ": [0, 0],
+		"km-KH": [0, 0],
+		"kn-IN": [0, 0],
+		"ko-KR": [0, 1],
+		"lb-LU": [0, 0],
+		"lo-LA": [0, 0],
+		"lt-LT": [0, 1],
+		"lv-LV": [0, 1],
+		"mk-MK": [0, 0],
+		"ml-IN": [0, 1],
+		"mn-MN": [0, 0],
+		"mr-IN": [0, 0],
+		"ms-MY": [0, 1],
+		"mt-MT": [0, 0],
+		"my-MM": [0, 0],
+		"nb-NO": [0, 3],
+		"ne-NP": [0, 0],
+		"nl-BE": [0, 3],
+		"pl-PL": [0, 3],
+		"ps-AF": [0, 0],
+		"pt-BR": [3, 3],
+		"ro-RO": [0, 3],
+		"ru-RU": [2, 2],
+		"si-LK": [0, 0],
+		"sk-SK": [0, 1],
+		"sl-SI": [0, 2],
+		"so-SO": [0, 0],
+		"sq-AL": [0, 0],
+		"sr-RS": [0, 1],
+		"su-ID": [0, 0],
+		"sv-SE": [0, 2],
+		"sw-KE": [0, 0],
+		"sw-TZ": [0, 0],
+		"ta-IN": [0, 0],
+		"te-IN": [0, 1],
+		"th-TH": [0, 1],
+		"tr-TR": [0, 1],
+		"uk-UA": [0, 2],
+		"ur-IN": [0, 0],
+		"uz-UZ": [0, 0],
+		"vi-VN": [0, 1],
+		"wuu-CN": [0, 0],
+		"yue-CN": [0, 0],
+		"zh-CN": [0, 1],
+		"zh-HK": [0, 2],
+		"zu-ZA": [0, 0]
+	};
+
+	let elems = document.querySelectorAll(".supported-cards .supported-card");
+	if (!elems) return;
+
+	let supports = data[locale];
+	let foundLocale = locale;
+	if (!supports) {
+		Object.keys(data).forEach((key) => {
+			if (key.split("-")[0] === locale.split("-")[0]) {
+				supports = data[key];
+				foundLocale = key;
+			}
+		});
+	}
+	if (!supports) return;
+
+	document.querySelector("#language-select").value = foundLocale;
+	languageSelect.update();
+
+	elems.forEach((elem) => elem.setAttribute("data-state", "-1"));
+
+	elems.forEach((elem, index) => {
+		// set data-state to the value of the value
+		elem.setAttribute("data-state", supports[index]);
+	});
+}
+</script>
+<p>Assist 已经支持广泛的<a href="https://contributors.home-assistant.io/translate/voice/languages/" target="_blank" rel="noopener noreferrer" class="rp-link">语言</a>。使用<a href="/home-assistant/voice_control/builtin_sentences" class="rp-link">内置句子</a>来控制实体和区域，或者<a href="/home-assistant/voice_control/custom_sentences/" class="rp-link">创建您自己的句子</a>。</p>
+<p>Assist 没有理解您的句子？<a href="/home-assistant/voice_control/contribute-voice" class="rp-link">为它做出贡献</a>。</p>
+<p><em>Assist 于 Home Assistant 2023.2 中推出。</em></p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/home-assistant/triggers/" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>触发器</span></span></a><div class="rp-prev-next-page__placeholder"></div></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#入门" class="rp-toc-item rp-link" title="入门" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">入门</span></a><a href="#assist-的工作原理" class="rp-toc-item rp-link" title="Assist 的工作原理" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Assist 的工作原理</span></a><a href="#助手" class="rp-toc-item rp-link" title="助手" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">助手</span></a><a href="#对话代理" class="rp-toc-item rp-link" title="对话代理" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">对话代理</span></a><a href="#语音卫星设备" class="rp-toc-item rp-link" title="语音卫星设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">语音卫星设备</span></a><a href="#扩展与实验" class="rp-toc-item rp-link" title="扩展与实验" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">扩展与实验</span></a><a href="#支持的语言和句子" class="rp-toc-item rp-link" title="支持的语言和句子" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的语言和句子</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwitchBot Bluetooth - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-b4b886f35761.114624a05e.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="SwitchBot Bluetooth - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="有关如何设置 SwitchBot 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/switchbot.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/switchbot.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="有关如何设置 SwitchBot 设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/switchbot.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/switchbot.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><h1 class="rp-toc-include" id="switchbot-bluetooth"><span>SwitchBot Bluetooth</span><a href="#switchbot-bluetooth" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a></h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div><!--$--><p><strong>SwitchBot Bluetooth</strong> 集成允许您控制 SwitchBot <a href="https://www.switch-bot.com/" target="_blank" rel="noopener noreferrer" class="rp-link">设备</a>，例如传感器、锁、窗帘、灯具、插头、扫地机器人和集线器。</p>
+<h2 class="rp-toc-include" id="您可以用这个集成做什么"><a href="#您可以用这个集成做什么" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>您可以用这个集成做什么</h2>
+<p>SwitchBot 集成让您可以做很多事情，例如开关设备、更改设备模式、在 Home Assistant 仪表盘中监控传感器数据和能耗，以及手动或通过自动化控制设备配置。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>要使用此集成，需要在运行 Home Assistant 的设备上设置好可用的 <a href="/home-assistant/integrations/bluetooth" class="rp-link">Bluetooth</a>。此集成不需要 <a href="https://switch-bot.com/pages/switchbot-hub-mini" target="_blank" rel="noopener noreferrer" class="rp-link">SwitchBot Hub</a>。</p>
+<p>如果您有多个相同类型的设备，则需要获取设备的 BTLE MAC 地址以区分它们。您可以通过以下步骤找到设备的地址：</p>
+<ol>
+<li>打开 SwitchBot 应用。</li>
+<li>打开设备设置。</li>
+<li>点击“设备信息”（Device Info）。</li>
+<li>记下设备的 BTLE MAC 地址。</li>
+</ol>
+<p>在 SwitchBot 应用中配置的设备名称不会传输到 Home Assistant。</p>
+<p>某些 SwitchBot 设备在被 Home Assistant 控制之前需要先在应用中进行配置，例如校准窗帘的开/合限位，或将两个窗帘配对以同步移动。</p>
+<h3 class="rp-toc-include" id="添加模式"><a href="#添加模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>添加模式</h3>
+<p>在通过 Bluetooth 添加 SwitchBot 设备之前，请在 Bluetooth 集成配置中确认您的 Bluetooth 适配器设置为<strong>主动（Active）</strong>还是<strong>被动（Passive）</strong>模式。</p>
+<ul>
+<li>
+<p>要打开 Bluetooth 集成设置，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择<strong>集成</strong>，然后找到并打开 <strong>Bluetooth</strong> 集成以查看适配器模式。</p>
+</li>
+<li>
+<p>主动模式</p>
+<ul>
+<li>设备通常会自动被发现。</li>
+<li>如果设备未被自动发现：
+<ul>
+<li>对于带有物理按钮的设备，长按按钮进入配对模式。</li>
+<li>对于没有按钮的设备，将设备断电重启以触发配对模式。</li>
+<li>如果仍然无法发现设备，请尝试从您的 SwitchBot 账户同步设备，方法是选择 <strong>SwitchBot</strong> 集成并登录。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>被动模式</p>
+<ul>
+<li>设备无法通过本地 Bluetooth 扫描发现，必须通过您的 SwitchBot 账户同步。</li>
+<li>要从您的账户同步设备，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，打开<strong>集成</strong>，选择 <strong>SwitchBot</strong>，选择该集成以打开登录窗口，然后登录。如果本地 Bluetooth 扫描检测到已链接到您的 SwitchBot 账户且在信号范围内的设备，您可以在登录后添加它们。</li>
+</ul>
+</li>
+</ul>
+<p>登录时，请选择<strong>使用 SwitchBot OAuth 登录（推荐）</strong>。Home Assistant 会打开 SwitchBot 授权页面。在您授权访问后，Home Assistant 会下载设备信息以帮助发现受支持的 Bluetooth 设备。OAuth 令牌仅在设置过程中使用，不会被保存。</p>
+<p>如果您仍然无法添加设备，请确保设备已通电、在 Bluetooth 信号范围内，且未连接到其他应用。如有必要，请按照制造商的重置说明操作，或咨询 SwitchBot 支持。</p>
+<h3 class="rp-toc-include" id="添加加密的-switchbot-设备"><a href="#添加加密的-switchbot-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>添加加密的 SwitchBot 设备</h3>
+<p>某些类型的 SwitchBot 设备为了提高安全性而进行了加密。未来将会有更多类型和型号作为加密设备加入。</p>
+<p>加密的 SwitchBot 设备可以通过三种不同方式在 Home Assistant 中设置。您可以通过 SwitchBot OAuth 授权 Home Assistant，输入您的 SwitchBot 用户名和密码，或手动输入密钥 ID 和加密密钥。</p>
+<h4 class="rp-toc-include" id="switchbot-oauth推荐"><a href="#switchbot-oauth推荐" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SwitchBot OAuth（推荐）</h4>
+<p>选择<strong>使用 SwitchBot OAuth 登录（推荐）</strong>以打开 SwitchBot 授权页面。在您授权访问后，Home Assistant 会导入设备的加密密钥。OAuth 令牌仅在设置过程中使用，不会被保存。</p>
+<h4 class="rp-toc-include" id="switchbot-用户名和密码"><a href="#switchbot-用户名和密码" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>SwitchBot 用户名和密码</h4>
+<p>使用此选项，您可以提供您的 SwitchBot 账户登录凭据，Home Assistant 会从您的账户导入相应的加密密钥。您的用户名和密码仅在设置过程中使用，不会被保存。</p>
+<ul>
+<li><strong><code>Username</code></strong>：SwitchBot 账户用户名</li>
+<li><strong><code>Password</code></strong>：SwitchBot 账户密码</li>
+</ul>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+使用用户名和密码登录不支持单点登录账户，例如<strong>使用 Google 登录</strong>。对于这些账户，请使用 SwitchBot OAuth。</p></div></div>
+<h4 class="rp-toc-include" id="手动输入锁的加密密钥"><a href="#手动输入锁的加密密钥" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>手动输入锁的加密密钥</h4>
+<p>此选项适用于那些宁愿自己获取加密密钥，和/或想确切了解其账户凭据在何处以及如何被使用的用户。</p>
+<ul>
+<li><strong><code>Key ID</code></strong>：锁的加密密钥 ID</li>
+<li><strong><code>Encryption key</code></strong>：锁的加密密钥</li>
+</ul>
+<p>有关如何获取加密密钥的说明，请参阅 <a href="https://github.com/Danielhiversen/pySwitchbot#obtaining-locks-encryption-key" target="_blank" rel="noopener noreferrer" class="rp-link">PySwitchbot</a> 项目中的 README。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 SwitchBot Bluetooth device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=switchbot" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=switchbot" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>SwitchBot Bluetooth</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h2 class="rp-toc-include" id="支持-home-assistant-认证设备"><a href="#支持-home-assistant-认证设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持 Home Assistant 认证设备</h2>
+<p>SwitchBot 致力于确保其产品保持最新状态并可在 Home Assistant 中直接使用。以下设备已通过 Bluetooth 认证。要查看 SwitchBot Matter 认证设备列表，请访问 <a href="/home-assistant/integrations/switchbot_matter/" class="rp-link">SwitchBot Matter</a> 页面。</p>
+<h2 class="rp-toc-include" id="其他受支持的设备"><a href="#其他受支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>其他受支持的设备</h2>
+<p>除认证设备外，以下设备也受支持：</p>
+<h3 class="rp-toc-include" id="插头和开关"><a href="#插头和开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>插头和开关</h3>
+<ul>
+<li><a href="https://switch-bot.com/pages/switchbot-bot" target="_blank" rel="noopener noreferrer" class="rp-link">Bot (WoHand)</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-plug-mini" target="_blank" rel="noopener noreferrer" class="rp-link">Plug Mini (WoPlug)</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-plug-mini-homekit-enabled" target="_blank" rel="noopener noreferrer" class="rp-link">Plug Mini（支持 HomeKit）</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-relay-switch-1" target="_blank" rel="noopener noreferrer" class="rp-link">Relay Switch 1</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-relay-switch-1pm" target="_blank" rel="noopener noreferrer" class="rp-link">Relay Switch 1PM</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-plug-mini-eu" target="_blank" rel="noopener noreferrer" class="rp-link">Plug Mini EU</a></li>
+<li>Plug Mini IT (W1197)</li>
+<li><a href="https://www.switch-bot.com/products/switchbot-relay-switch-2pm" target="_blank" rel="noopener noreferrer" class="rp-link">Relay Switch 2PM</a></li>
+</ul>
+<h3 class="rp-toc-include" id="窗帘"><a href="#窗帘" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>窗帘</h3>
+<ul>
+<li><a href="https://switch-bot.com/pages/switchbot-curtain" target="_blank" rel="noopener noreferrer" class="rp-link">Curtain (WoCurtain)</a>（版本 1 和 2）</li>
+<li><a href="https://switch-bot.com/pages/switchbot-blind-tilt" target="_blank" rel="noopener noreferrer" class="rp-link">Blind Tilt (WoBlindTilt)</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-garage-door-opener" target="_blank" rel="noopener noreferrer" class="rp-link">车库门开启器</a></li>
+</ul>
+<h3 class="rp-toc-include" id="灯具"><a href="#灯具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯具</h3>
+<ul>
+<li><a href="https://switch-bot.com/pages/switchbot-color-bulb" target="_blank" rel="noopener noreferrer" class="rp-link">Color Bulb (WoBulb)</a></li>
+<li><a href="https://www.switchbot.jp/products/switchbot-strip-light" target="_blank" rel="noopener noreferrer" class="rp-link">Light Strip (WoStrip)</a></li>
+<li><a href="https://www.switchbot.jp/products/switchbot-ceiling-light" target="_blank" rel="noopener noreferrer" class="rp-link">智能吸顶灯 (WoCeiling)</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-led-strip-light-3" target="_blank" rel="noopener noreferrer" class="rp-link">Strip Light 3</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-floor-lamp" target="_blank" rel="noopener noreferrer" class="rp-link">落地灯</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-rgbicww-strip-light" target="_blank" rel="noopener noreferrer" class="rp-link">RGBICWW 灯带</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-rgbicww-floor-lamp" target="_blank" rel="noopener noreferrer" class="rp-link">RGBICWW 落地灯</a></li>
+<li>RGBIC 霓虹灯带</li>
+<li>RGBIC 霓虹线状灯带</li>
+<li>RGBICWW 灯条</li>
+<li><a href="https://www.switch-bot.com/products/switchbot-permanent-outdoor-light" target="_blank" rel="noopener noreferrer" class="rp-link">永久户外灯</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-candle-warmer-lamp" target="_blank" rel="noopener noreferrer" class="rp-link">香薰加热灯</a></li>
+</ul>
+<h3 class="rp-toc-include" id="锁"><a href="#锁" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>锁</h3>
+<ul>
+<li><a href="https://switch-bot.com/pages/switchbot-lock" target="_blank" rel="noopener noreferrer" class="rp-link">Lock (WoLock)</a></li>
+<li><a href="https://www.switchbot.jp/products/switchbot-lock-lite" target="_blank" rel="noopener noreferrer" class="rp-link">Lock Lite (WoLockLite)</a></li>
+<li>Lock Vision</li>
+<li>Lock Vision Pro</li>
+<li>Lock Pro Wifi</li>
+</ul>
+<h3 class="rp-toc-include" id="加湿器"><a href="#加湿器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>加湿器</h3>
+<ul>
+<li><a href="https://www.switchbot.jp/products/switchbot-smart-humidifier" target="_blank" rel="noopener noreferrer" class="rp-link">加湿器 (WoHumi)</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-evaporative-humidifier-auto-refill" target="_blank" rel="noopener noreferrer" class="rp-link">蒸发式加湿器</a></li>
+</ul>
+<h3 class="rp-toc-include" id="传感器"><a href="#传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h3>
+<ul>
+<li><a href="https://switch-bot.com/pages/switchbot-meter-plus" target="_blank" rel="noopener noreferrer" class="rp-link">Meter Plus (WoSensorTH)</a></li>
+<li><a href="https://switch-bot.com/pages/switchbot-motion-sensor" target="_blank" rel="noopener noreferrer" class="rp-link">人体存在传感器 (WoPresence)</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-remote" target="_blank" rel="noopener noreferrer" class="rp-link">遥控器 (WoRemote)</a>（目前仅支持电池电量监控）</li>
+<li><a href="https://www.switch-bot.com/products/switchbot-home-climate-panel" target="_blank" rel="noopener noreferrer" class="rp-link">气候面板</a>（目前仅支持获取传感器数据，尚不支持设备控制）</li>
+<li><a href="https://www.switch-bot.com/products/switchbot-presence-sensor" target="_blank" rel="noopener noreferrer" class="rp-link">人体存在传感器</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-outdoor-weather-station" target="_blank" rel="noopener noreferrer" class="rp-link">气象站</a>（目前仅支持获取传感器数据）</li>
+</ul>
+<h3 class="rp-toc-include" id="集线器"><a href="#集线器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集线器</h3>
+<ul>
+<li><a href="https://switch-bot.com/pages/switchbot-hub-2" target="_blank" rel="noopener noreferrer" class="rp-link">Hub 2 (WoHub2)</a>（目前仅支持获取传感器数据，尚不支持设备控制）</li>
+<li><a href="https://www.switch-bot.com/products/switchbot-hub-mini-matter-enabled" target="_blank" rel="noopener noreferrer" class="rp-link">Hub Mini Matter Enabled</a>（目前仅支持获取传感器数据，尚不支持设备控制）</li>
+<li><a href="https://www.switch-bot.com/products/switchbot-hub-3" target="_blank" rel="noopener noreferrer" class="rp-link">Hub 3 (WoHub3)</a>（目前仅支持获取传感器数据，尚不支持设备控制）</li>
+<li>Hub 4 (W1213)，仅支持传感器数据</li>
+</ul>
+<h3 class="rp-toc-include" id="风扇"><a href="#风扇" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风扇</h3>
+<ul>
+<li><a href="https://www.switch-bot.com/products/switchbot-battery-circulator-fan" target="_blank" rel="noopener noreferrer" class="rp-link">循环风扇</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-battery-circulator-fan-2-pro" target="_blank" rel="noopener noreferrer" class="rp-link">循环风扇 Pro</a></li>
+<li>落地扇 (FAN2)</li>
+</ul>
+<h3 class="rp-toc-include" id="扫地机器人"><a href="#扫地机器人" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫地机器人</h3>
+<ul>
+<li><a href="https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10" target="_blank" rel="noopener noreferrer" class="rp-link">K10+</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10-pro" target="_blank" rel="noopener noreferrer" class="rp-link">K10+ Pro</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-k10-pro-combo" target="_blank" rel="noopener noreferrer" class="rp-link">K10+ Pro Combo</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-robot-vacuum-k11" target="_blank" rel="noopener noreferrer" class="rp-link">K11+</a></li>
+<li><a href="https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner-k20-pro" target="_blank" rel="noopener noreferrer" class="rp-link">K20</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-floor-cleaning-robot-s10" target="_blank" rel="noopener noreferrer" class="rp-link">S10</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-floor-cleaning-robot-s20" target="_blank" rel="noopener noreferrer" class="rp-link">S20</a></li>
+</ul>
+<h3 class="rp-toc-include" id="温控"><a href="#温控" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>温控</h3>
+<ul>
+<li><a href="https://www.switch-bot.com/products/switchbot-smart-radiator-thermostat" target="_blank" rel="noopener noreferrer" class="rp-link">智能暖气恒温阀</a></li>
+</ul>
+<h3 class="rp-toc-include" id="按钮"><a href="#按钮" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h3>
+<ul>
+<li><a href="https://www.switch-bot.com/products/switchbot-ai-art-frame" target="_blank" rel="noopener noreferrer" class="rp-link">艺术相框</a></li>
+</ul>
+<h3 class="rp-toc-include" id="keypad-vision-系列"><a href="#keypad-vision-系列" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Keypad Vision 系列</h3>
+<ul>
+<li><a href="https://www.switch-bot.com/products/switchbot-keypad-vision" target="_blank" rel="noopener noreferrer" class="rp-link">Keypad Vision</a></li>
+<li><a href="https://www.switch-bot.com/products/switchbot-keypad-vision-pro" target="_blank" rel="noopener noreferrer" class="rp-link">Keypad Vision Pro</a></li>
+</ul>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<h3 class="rp-toc-include" id="通用"><a href="#通用" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通用</h3>
+<h4 class="rp-toc-include" id="选项"><a href="#选项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选项</h4>
+<ul>
+<li><code>Retry count</code>：向 SwitchBot 设备发送命令的重试次数。</li>
+</ul>
+<h4 class="rp-toc-include" id="属性"><a href="#属性" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>属性</h4>
+<ul>
+<li><code>last_run_success</code>：如果发送到 SwitchBot 的最后一个操作成功，则返回 <code>true</code>。当 Bluetooth 连接不稳定时，此属性对于错误捕获很有用。如果为 <code>false</code>，请查看 <a href="/home-assistant/integrations/logger/#viewing-logs" class="rp-link">Home Assistant 日志</a>以获取具体的错误信息。</li>
+</ul>
+<h3 class="rp-toc-include" id="插头和开关-1"><a href="#插头和开关-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>插头和开关</h3>
+<p>会为 Bot、Plug Mini 和 Relay Switch 添加开关实体。</p>
+<h4 class="rp-toc-include" id="bot"><a href="#bot" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Bot</h4>
+<p>密码保护：您可以在 SwitchBot 应用中设置设备密码，以防止附近的人控制您的设备。设置密码后，您需要输入正确的密码才能将其添加到集成中。</p>
+<p>功能：</p>
+<ul>
+<li>开启或关闭</li>
+<li>按压</li>
+<li>获取电池电量</li>
+</ul>
+<p>属性：</p>
+<ul>
+<li><code>Switch mode</code>：指定设备的模式。如果为 <code>true</code>，则设备处于拨动开关的拉/收模式，否则设备处于瞬时开关模式。</li>
+</ul>
+<h4 class="rp-toc-include" id="plug-mini"><a href="#plug-mini" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Plug Mini</h4>
+<p>功能：</p>
+<ul>
+<li>开启或关闭</li>
+<li>获取功耗读数</li>
+</ul>
+<h4 class="rp-toc-include" id="plug-mini-eu-和-it"><a href="#plug-mini-eu-和-it" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Plug Mini EU 和 IT</h4>
+<p>这是一个加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>开启或关闭</li>
+<li>获取功率</li>
+<li>获取电压</li>
+<li>获取电流</li>
+<li>获取用电量</li>
+</ul>
+<h4 class="rp-toc-include" id="relay-switch-1"><a href="#relay-switch-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Relay Switch 1</h4>
+<p>这是一个加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>开启或关闭</li>
+</ul>
+<h4 class="rp-toc-include" id="relay-switch-1pm"><a href="#relay-switch-1pm" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Relay Switch 1PM</h4>
+<p>这是一个加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>开启或关闭</li>
+<li>获取功率</li>
+<li>获取电压</li>
+<li>获取电流</li>
+<li>获取用电量</li>
+</ul>
+<h4 class="rp-toc-include" id="relay-switch-2pm"><a href="#relay-switch-2pm" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Relay Switch 2PM</h4>
+<p>这是一个加密设备，它有两个开关通道，您可以独立设置它们。</p>
+<p>功能：</p>
+<ul>
+<li>开启或关闭</li>
+<li>获取功率</li>
+<li>获取电压</li>
+<li>获取电流</li>
+<li>获取用电量</li>
+</ul>
+<h3 class="rp-toc-include" id="窗帘-1"><a href="#窗帘-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>窗帘</h3>
+<p>会为 Curtain、Curtain 3、Blind Tilt、Roller Shade 和车库门开启器添加卷帘实体。</p>
+<h4 class="rp-toc-include" id="curtain"><a href="#curtain" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Curtain</h4>
+<p>功能：</p>
+<ul>
+<li>打开/关闭/暂停</li>
+<li>设置位置</li>
+<li>获取位置</li>
+<li>获取光照强度</li>
+<li>获取电池电量</li>
+<li>获取校准状态</li>
+</ul>
+<h4 class="rp-toc-include" id="curtain-3"><a href="#curtain-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Curtain 3</h4>
+<p>功能：</p>
+<ul>
+<li>打开/关闭/暂停</li>
+<li>设置位置</li>
+<li>获取位置</li>
+<li>获取光照强度</li>
+<li>获取电池电量</li>
+<li>获取校准状态</li>
+<li>设置窗帘移动速度</li>
+</ul>
+<p>窗帘移动速度通过设备选项进行配置。窗帘移动速度主要为 Curtain 3 型号设计。较旧的 Curtain 型号可能会忽略此设置。</p>
+<ol>
+<li>要设置<strong>窗帘移动速度</strong>，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>找到 SwitchBot 集成，并选择您要配置的窗帘设备。</li>
+<li>为该设备选择<strong>配置</strong>。</li>
+<li>在<strong>选项</strong>对话框中，将<strong>窗帘移动速度</strong>设置为 0-255 之间的数字。默认值为 255。</li>
+</ol>
+<h4 class="rp-toc-include" id="blind-tilt"><a href="#blind-tilt" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Blind Tilt</h4>
+<p>功能：</p>
+<ul>
+<li>向上关闭/向下关闭/暂停</li>
+<li>设置位置</li>
+<li>获取位置</li>
+<li>获取光照强度</li>
+<li>获取电池电量</li>
+<li>获取校准状态</li>
+</ul>
+<p>百叶窗倾斜以卷帘实体的形式呈现，仅可控制倾斜位置：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>倾斜位置</th><th>百叶窗状态</th></tr></thead><tbody><tr><td>100%</td><td>向上关闭</td></tr><tr><td>50%</td><td>完全打开</td></tr><tr><td>0%</td><td>向下关闭</td></tr></tbody></table></div>
+<p>关闭按钮会将百叶窗关闭到最近的关闭位置（0% 或 100%），如果百叶窗完全打开，则默认向下关闭。由于 Home Assistant 认为 100% 是打开状态，默认卡片会在倾斜位置为 100% 时禁用打开按钮，但该动作仍然有效，会将百叶窗打开到 50%。</p>
+<h5 class="rp-toc-include" id="简单卷帘模板实体"><a href="#简单卷帘模板实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>简单卷帘模板实体</h5>
+<p>某些集成可能会将您的 SwitchBot Blind Tilt 暴露给其他期望 100% 为打开、0% 为完全关闭的动作。使用<a href="/home-assistant/integrations/template/#cover" class="rp-link">卷帘模板</a>，可以创建一个代理实体，它在 100% 时为打开、在 0% 时为关闭。此模板实体仅限于向一个方向关闭。</p>
+<p>在此示例中，请将 <code>cover.example_blinds</code> 替换为您的 Blind Tilt 的实体 ID。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Example configuration.yaml entry</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">template</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">cover</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Example blinds (simple down)&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        device_class</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> blind</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        availability</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ has_value(&#x27;cover.example_blinds&#x27;) }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        open_cover</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.set_cover_tilt_position</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.example_blinds</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              tilt_position</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 50</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        close_cover</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.set_cover_tilt_position</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.example_blinds</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              tilt_position</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">        # 0% and 100% tilt are both closed, 50% tilt is fully open</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        position</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> &gt;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          {% set tilt = state_attr(&#x27;cover.example_blinds&#x27;,</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">                                   &#x27;current_tilt_position&#x27;) | int(0) %}</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          {{ 100 - (tilt - 50) | abs * 2 }}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        set_cover_position</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">          - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.set_cover_tilt_position</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.example_blinds</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">            data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              tilt_position</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ position / 2 }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>position</code> 模板将两个关闭的倾斜位置都显示为关闭，因此模板卷帘保持在 0% 到 100% 之间。<code>set_cover_position</code> 中的 <code>position</code> 变量仅在 Home Assistant 设置模板卷帘的位置时才存在。如果您在模板编辑器中测试此模板，它会显示 <code>position</code> 未定义的错误。这是正常现象。</p>
+<h4 class="rp-toc-include" id="roller-shade"><a href="#roller-shade" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Roller Shade</h4>
+<p>Roller Shade 以卷帘实体的形式呈现，仅可控制位置：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>位置</th><th>Roller Shade 状态</th></tr></thead><tbody><tr><td>&lt;=20%</td><td>打开</td></tr><tr><td>&gt;20%</td><td>关闭</td></tr></tbody></table></div>
+<p>功能：</p>
+<ul>
+<li>打开/关闭/暂停</li>
+<li>设置位置</li>
+<li>获取位置</li>
+<li>获取电池电量</li>
+<li>选择电机速度</li>
+</ul>
+<p>Roller Shade 支持两种电机速度，可在每次打开、关闭或移动到某个位置时进行选择：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>速度</th><th>描述</th></tr></thead><tbody><tr><td><code>performance</code></td><td>以全速移动卷帘。这是默认值。</td></tr><tr><td><code>quiet</code></td><td>降低电机噪音，但移动速度较慢。</td></tr></tbody></table></div>
+<p>要使用默认值以外的速度，请在<a href="/home-assistant/actions/cover.open_cover/" class="rp-link">打开卷帘</a>、<a href="/home-assistant/actions/cover.close_cover/" class="rp-link">关闭卷帘</a>或<a href="/home-assistant/actions/cover.set_cover_position/" class="rp-link">设置卷帘位置</a>动作上设置<strong>速度</strong>选项：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.close_cover</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.roller_shade</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  speed</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> quiet</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h4 class="rp-toc-include" id="车库门开启器"><a href="#车库门开启器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>车库门开启器</h4>
+<p>功能：</p>
+<ul>
+<li>打开/关闭</li>
+</ul>
+<h3 class="rp-toc-include" id="传感器-1"><a href="#传感器-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>传感器</h3>
+<p>温度计和湿度计设备、运动传感器、门窗传感器、漏水传感器、存在传感器、遥控按钮以及空调面板会添加传感器实体。</p>
+<h4 class="rp-toc-include" id="meter仪表"><a href="#meter仪表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Meter（仪表）</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="meter-plus"><a href="#meter-plus" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Meter Plus</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="indooroutdoor-meter室内室外仪表"><a href="#indooroutdoor-meter室内室外仪表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Indoor/Outdoor Meter（室内/室外仪表）</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="meter-pro"><a href="#meter-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Meter Pro</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="meter-pro-co2-monitor"><a href="#meter-pro-co2-monitor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Meter Pro CO2 Monitor</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取二氧化碳</li>
+<li>获取电池电量</li>
+<li>设置显示时间格式（12小时制/24小时制）</li>
+<li>设置显示时间偏移</li>
+<li>将设备日期和时间与 Home Assistant 同步</li>
+</ul>
+<details>
+<summary>设置显示时间偏移</summary>
+<p><strong>显示时间偏移</strong>实体会改变设备显示屏上显示的时间，而不会更改设备的内部计时。偏移量可以为负值，并且是独立应用的：例如，按下<strong>同步日期和时间</strong>按钮会将内部时钟更新为与 Home Assistant 一致，但不会更改或重置您的自定义偏移量。这使您可以在仍使用自动化来防止硬件时间漂移的同时，保持特定的时间偏移。</p>
+</details>
+<details>
+<summary>自动将设备日期和时间与 Home Assistant 同步</summary>
+<p>该集成会在设备详情页面添加一个<strong>同步日期和时间</strong>按钮。您可以设置自己的自动化，定期触发该按钮。这有助于缓解设备上的时间漂移。以下是一个 <code>configuration.yaml</code> 的简单示例：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Daily SwitchBot CO2 Time Sync&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Sync date and time sync for the Meter Pro CO2 every night.&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> time</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">        # Ensures the time is in sync after a DST (summer/winter) time change.</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        at</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;03:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> button.press</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">          # Replace with your actual entity ID</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> button.&lt;your_device_name&gt;_sync_date_and_time</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h4 class="rp-toc-include" id="contact-sensor门窗传感器"><a href="#contact-sensor门窗传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Contact Sensor（门窗传感器）</h4>
+<p>功能：</p>
+<ul>
+<li>打开或关闭状态</li>
+<li>运动检测状态</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="motion-sensor运动传感器"><a href="#motion-sensor运动传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Motion Sensor（运动传感器）</h4>
+<p>功能：</p>
+<ul>
+<li>运动检测状态</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="presence-sensor存在传感器"><a href="#presence-sensor存在传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Presence Sensor（存在传感器）</h4>
+<p>注意：设备电池数据存储在服务数据中，而非广播中。只有在蓝牙处于活动模式时才能获取此数据。</p>
+<p>功能</p>
+<ul>
+<li>获取光照强度</li>
+<li>获取电池</li>
+<li>获取占用状态</li>
+</ul>
+<h4 class="rp-toc-include" id="water-leak-detector漏水检测器"><a href="#water-leak-detector漏水检测器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Water Leak Detector（漏水检测器）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>漏水或干燥状态</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="remote遥控器"><a href="#remote遥控器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Remote（遥控器）</h4>
+<p>功能：</p>
+<ul>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="climate-panel空调面板"><a href="#climate-panel空调面板" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Climate Panel（空调面板）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取电池</li>
+<li>运动检测状态</li>
+<li>光照检测状态</li>
+<li>开启按钮按下事件</li>
+<li>关闭按钮按下事件</li>
+</ul>
+<h4 class="rp-toc-include" id="keypad-vision-pro"><a href="#keypad-vision-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Keypad Vision (Pro)</h4>
+<p>这是一款加密设备。如需测试，您可以在开发工具中单独执行该设备支持的动作。</p>
+<p>注意：用户需要先将设备与锁绑定，门铃事件才能被触发。</p>
+<p>功能：</p>
+<ul>
+<li>获取电池</li>
+<li>获取防拆报警</li>
+<li>获取门铃事件</li>
+</ul>
+<p>该设备支持<a href="/home-assistant/actions/switchbot.add_password/" class="rp-link">添加密码</a>动作。</p>
+<h3 class="rp-toc-include" id="灯光"><a href="#灯光" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>灯光</h3>
+<p>Color Bulb、LED Strip Light 和 Ceiling Light 会添加灯光实体。</p>
+<h4 class="rp-toc-include" id="ceiling-light吸顶灯"><a href="#ceiling-light吸顶灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Ceiling Light（吸顶灯）</h4>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+</ul>
+<h4 class="rp-toc-include" id="color-bulb彩色灯泡"><a href="#color-bulb彩色灯泡" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Color Bulb（彩色灯泡）</h4>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="led-strip-lightled-灯带"><a href="#led-strip-lightled-灯带" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LED Strip Light（LED 灯带）</h4>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="strip-light-3"><a href="#strip-light-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Strip Light 3</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="floor-lamp落地灯"><a href="#floor-lamp落地灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Floor Lamp（落地灯）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="rgbicww-strip-light"><a href="#rgbicww-strip-light" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>RGBICWW Strip Light</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="rgbicww-floor-lamp"><a href="#rgbicww-floor-lamp" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>RGBICWW Floor Lamp</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="rgbic-neon-rope-light-和-rgbic-neon-wire-rope-light"><a href="#rgbic-neon-rope-light-和-rgbic-neon-wire-rope-light" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>RGBIC Neon Rope Light 和 RGBIC Neon Wire Rope Light</h4>
+<p>这些是加密设备。要设置它们，请按照<a href="#adding-encrypted-switchbot-devices" class="rp-link">添加加密的 SwitchBot 设备</a>操作。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="rgbicww-light-bars"><a href="#rgbicww-light-bars" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>RGBICWW Light Bars</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="permanent-outdoor-light永久户外灯"><a href="#permanent-outdoor-light永久户外灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Permanent Outdoor Light（永久户外灯）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+<li>调节色温</li>
+<li>调节颜色</li>
+<li>设置效果</li>
+</ul>
+<h4 class="rp-toc-include" id="candle-warmer-lamp香薰蜡烛加热灯"><a href="#candle-warmer-lamp香薰蜡烛加热灯" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Candle Warmer Lamp（香薰蜡烛加热灯）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>调节亮度</li>
+</ul>
+<h3 class="rp-toc-include" id="锁-1"><a href="#锁-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>锁</h3>
+<p>注意：该集成目前仅使用主锁状态；在双锁模式下，并非所有功能都能正常工作。</p>
+<h4 class="rp-toc-include" id="lock锁"><a href="#lock锁" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lock（锁）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>上锁或解锁</li>
+<li>打开或关闭状态</li>
+<li>自动上锁暂停状态</li>
+<li>校准状态</li>
+<li>获取电池电量</li>
+</ul>
+<p>选项：</p>
+<ol>
+<li>要启用夜间闩锁操作模式，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在<strong>集成条目</strong>下，找到该锁并选择<strong>配置</strong>。</li>
+<li>在<strong>选项</strong>对话框中，配置夜间闩锁操作模式。</li>
+</ol>
+<h4 class="rp-toc-include" id="lock-pro-wifi"><a href="#lock-pro-wifi" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lock Pro (Wifi)</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>上锁或解锁</li>
+<li>打开或关闭状态</li>
+<li>自动上锁暂停状态</li>
+<li>校准状态</li>
+<li>获取电池电量</li>
+</ul>
+<p>选项：</p>
+<ol>
+<li>要启用夜间闩锁操作模式，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在<strong>集成条目</strong>下，找到该锁并选择<strong>配置</strong>。</li>
+<li>在<strong>选项</strong>对话框中，配置夜间闩锁操作模式。</li>
+</ol>
+<h4 class="rp-toc-include" id="lock-ultra"><a href="#lock-ultra" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lock Ultra</h4>
+<p>这是一款加密设备。半锁功能仅在欧盟（EU）型号上受支持。要使用它，您需要启用夜间闩锁操作模式。请参阅下方的选项部分。</p>
+<p>功能：</p>
+<ul>
+<li>上锁或解锁</li>
+<li>打开或关闭状态</li>
+<li>自动上锁暂停状态</li>
+<li>校准状态</li>
+<li>获取电池电量</li>
+<li>半锁</li>
+</ul>
+<p>选项：</p>
+<ol>
+<li>要启用夜间闩锁操作模式，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在<strong>集成条目</strong>下，找到该锁并选择<strong>配置</strong>。</li>
+<li>在<strong>选项</strong>对话框中，配置夜间闩锁操作模式。</li>
+</ol>
+<h4 class="rp-toc-include" id="lock-lite"><a href="#lock-lite" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lock Lite</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>上锁或解锁</li>
+<li>校准状态</li>
+<li>获取电池电量</li>
+</ul>
+<h4 class="rp-toc-include" id="lock-vision"><a href="#lock-vision" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lock Vision</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>上锁或解锁</li>
+<li>校准状态</li>
+<li>获取电池电量</li>
+</ul>
+<p>选项：</p>
+<ol>
+<li>要启用夜间闩锁操作模式，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在<strong>集成条目</strong>下，找到该锁并选择<strong>配置</strong>。</li>
+<li>在<strong>选项</strong>对话框中，配置夜间闩锁操作模式。</li>
+</ol>
+<h4 class="rp-toc-include" id="lock-vision-pro"><a href="#lock-vision-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Lock Vision Pro</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>上锁或解锁</li>
+<li>打开或关闭状态</li>
+<li>自动上锁暂停状态</li>
+<li>校准状态</li>
+<li>获取电池电量</li>
+</ul>
+<p>选项：</p>
+<ol>
+<li>要启用夜间闩锁操作模式，请前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>在<strong>集成条目</strong>下，找到该锁并选择<strong>配置</strong>。</li>
+<li>在<strong>选项</strong>对话框中，配置夜间闩锁操作模式。</li>
+</ol>
+<h3 class="rp-toc-include" id="集线器hub"><a href="#集线器hub" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集线器（Hub）</h3>
+<p>部分集线器可以作为网桥使用，同时通过蓝牙连接获取传感器数据。Hub 2 通过传感器线缆显示温度和湿度。Hub Mini Matter Enabled 虽然没有数字显示屏，也可以从传感器线缆读取数据。</p>
+<h4 class="rp-toc-include" id="hub-2"><a href="#hub-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Hub 2</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取光照强度</li>
+</ul>
+<h4 class="rp-toc-include" id="hub-mini-matter-enabled"><a href="#hub-mini-matter-enabled" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Hub Mini Matter Enabled</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+</ul>
+<h4 class="rp-toc-include" id="hub3"><a href="#hub3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Hub3</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取光照强度</li>
+<li>运动检测状态</li>
+</ul>
+<h4 class="rp-toc-include" id="hub4"><a href="#hub4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Hub4</h4>
+<p>功能：</p>
+<ul>
+<li>获取温度</li>
+<li>获取湿度</li>
+<li>获取光照强度（1 到 20 的等级，而非以勒克斯为单位的数值）</li>
+<li>运动检测状态</li>
+</ul>
+<h3 class="rp-toc-include" id="风扇-1"><a href="#风扇-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风扇</h3>
+<p>Battery Circulator Fan/Circulator Fan、Circulator Fan Pro 和 Standing Fan 会添加风扇实体。</p>
+<h4 class="rp-toc-include" id="battery-circulator-fancirculator-fan"><a href="#battery-circulator-fancirculator-fan" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Battery Circulator Fan/Circulator Fan</h4>
+<p>功能：</p>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>设置速度</li>
+<li>设置模式</li>
+<li>左右摆动</li>
+<li>获取电池电量（仅限 Battery Circulator Fan）</li>
+</ul>
+<h4 class="rp-toc-include" id="circulator-fan-pro"><a href="#circulator-fan-pro" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Circulator Fan Pro</h4>
+<p>这是一款加密设备。要设置它，请按照<a href="#adding-encrypted-switchbot-devices" class="rp-link">添加加密的 SwitchBot 设备</a>操作。</p>
+<p>Circulator Fan Pro 将风扇与内置夜灯结合在一起。它会添加以下实体：</p>
+<ul>
+<li>一个风扇，支持打开或关闭、设置速度、设置模式（包括飓风模式）以及摆动。</li>
+<li>一个用于两档（高和低）夜灯的灯光。</li>
+<li>一个用于垂直摆动的开关。</li>
+<li>一个用于电池电量的传感器。</li>
+</ul>
+<h4 class="rp-toc-include" id="standing-fan落地扇"><a href="#standing-fan落地扇" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Standing Fan（落地扇）</h4>
+<p>功能：</p>
+<ul>
+<li>打开或关闭</li>
+<li>设置速度</li>
+<li>设置模式（Normal、Natural、Sleep、Baby 或 Custom Natural）</li>
+<li>控制水平和垂直摆动</li>
+<li>设置水平和垂直摆动角度（30°、60° 或 90°）</li>
+<li>设置夜灯亮度（关闭、1 级或 2 级）</li>
+<li>查看电池电量</li>
+</ul>
+<h3 class="rp-toc-include" id="空气净化器"><a href="#空气净化器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>空气净化器</h3>
+<p>Air Purifier 和 Air Purifier Table 会添加风扇实体。</p>
+<p><strong>滤芯使用时长</strong>诊断传感器显示设备报告的滤芯已使用的小时数。</p>
+<p>更换滤芯后，使用设备页面上<strong>配置</strong>下的<strong>重置滤芯使用时长</strong>按钮来重置设备计数器。设备确认重置后，传感器将报告为零。</p>
+<p>空气净化器目前支持三个风速等级，您可以通过设置模式来调整。</p>
+<p>注意：空气净化器有美版（US）和日版（JP）两种型号。当光线传感器被激活时，打开或关闭灯光会使其停用。</p>
+<h4 class="rp-toc-include" id="air-purifier空气净化器"><a href="#air-purifier空气净化器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Air Purifier（空气净化器）</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开/关闭设备</li>
+<li>打开/关闭 LED</li>
+<li>打开/关闭童锁</li>
+<li>打开/关闭光线传感器</li>
+<li>设置风扇模式</li>
+<li>设置风扇速度</li>
+<li>设置 LED RGB</li>
+<li>设置 LED 亮度</li>
+<li>获取空气质量等级</li>
+<li>获取滤芯使用小时数</li>
+<li>更换滤芯后重置滤芯使用时长</li>
+<li>获取 PM2.5 数值（仅限美版）。空气中细颗粒物（PM2.5）的浓度，以 µg/m³ 为单位。</li>
+</ul>
+<h4 class="rp-toc-include" id="air-purifier-table"><a href="#air-purifier-table" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Air Purifier Table</h4>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开/关闭设备</li>
+<li>打开/关闭 LED</li>
+<li>打开/关闭童锁</li>
+<li>打开/关闭无线充电</li>
+<li>打开/关闭光线传感器</li>
+<li>设置风扇模式</li>
+<li>设置风扇速度</li>
+<li>设置 LED RGB</li>
+<li>设置 LED 亮度</li>
+<li>获取空气质量等级</li>
+<li>获取滤芯使用小时数</li>
+<li>更换滤芯后重置滤芯使用时长</li>
+<li>获取 PM2.5 数值（仅限美版）。空气中细颗粒物（PM2.5）的浓度，以 µg/m³ 为单位。</li>
+</ul>
+<h3 class="rp-toc-include" id="吸尘器"><a href="#吸尘器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>吸尘器</h3>
+<p>K10+、K10+ Pro、K10+ Pro Combo、K20、S10、K11+、S20 会添加吸尘器实体。</p>
+<p>功能：</p>
+<ul>
+<li>获取状态，包括 <code>cleaning</code>、<code>docked</code>、<code>idle</code>、<code>paused</code>、<code>returning</code> 和 <code>error</code>；详情请参阅已知限制</li>
+<li>启动</li>
+<li>返回基站</li>
+<li>获取电池</li>
+</ul>
+<h3 class="rp-toc-include" id="加湿器-1"><a href="#加湿器-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>加湿器</h3>
+<p>Humidifier 和 Evaporative Humidifier 会添加加湿器实体。</p>
+<h4 class="rp-toc-include" id="humidifier加湿器"><a href="#humidifier加湿器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Humidifier（加湿器）</h4>
+<p>功能：</p>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>设置模式</li>
+<li>设置湿度</li>
+</ul>
+<h4 class="rp-toc-include" id="evaporative-humidifier蒸发式加湿器"><a href="#evaporative-humidifier蒸发式加湿器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Evaporative Humidifier（蒸发式加湿器）</h4>
+<p>这是一款加密设备。
+注意：除非绑定温湿度传感器，否则并非所有模式都可用。</p>
+<p>功能：</p>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>设置模式</li>
+<li>设置湿度</li>
+</ul>
+<h3 class="rp-toc-include" id="空调"><a href="#空调" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>空调</h3>
+<p>智能暖气恒温器会添加 climate 实体。</p>
+<p>这是一款加密设备。</p>
+<p>功能：</p>
+<ul>
+<li>打开</li>
+<li>关闭</li>
+<li>设置模式</li>
+<li>设置目标温度</li>
+</ul>
+<h3 class="rp-toc-include" id="按钮-1"><a href="#按钮-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h3>
+<p>art frame 会添加 button 实体。</p>
+<p>这是一款加密设备。</p>
+<p>注意：用户需要先在应用中预设图片。</p>
+<p>功能：</p>
+<ul>
+<li>下一张图片</li>
+<li>上一张图片</li>
+<li>随机图片</li>
+</ul>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>SwitchBot 设备使用<a href="https://www.home-assistant.io/blog/2016-02-12-classifying-the-internet-of-things/#classifiers" target="_blank" rel="noopener noreferrer" class="rp-link">本地推送</a>策略来保持实时状态更新。当设备检测到状态变化时，它们会主动将更新推送到 Home Assistant 以实现即时同步。对于用户通过 Home Assistant 发起的操作（例如打开/关闭设备），该集成会额外执行一次主动状态获取，以确保新状态得到即时确认。
+该集成在本地连接设备，无需经由 SwitchBot 云端。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<h3 class="rp-toc-include" id="连接时间较慢"><a href="#连接时间较慢" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>连接时间较慢</h3>
+<p>将设备移近一些，或者更换为速度更快的蓝牙适配器。更多信息请参阅<a href="/home-assistant/connectivity/bluetooth/#improving-connection-times" class="rp-link">改善连接时间</a>。</p>
+<h3 class="rp-toc-include" id="设备名称未同步"><a href="#设备名称未同步" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备名称未同步</h3>
+<p>在 SwitchBot 应用中配置的设备名称不会传输到 Home Assistant。</p>
+<h3 class="rp-toc-include" id="电池电量"><a href="#电池电量" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>电池电量</h3>
+<p>由于固件限制，<strong>Lock</strong> 和 <strong>Lock Lite</strong> 等早期型号以粗略的范围而非精确值报告电池电量：</p>
+<ul>
+<li>&lt; 10 %  → 10</li>
+<li>10 % – 20 % → 20</li>
+<li>20 % – 60 % → 60</li>
+<li>≥ 60 % → 100</li>
+</ul>
+<p>精确定义请参阅 <a href="https://github.com/OpenWonderLabs/SwitchBotAPI" target="_blank" rel="noopener noreferrer" class="rp-link">OpenAPI 文档</a>的最新版本。</p>
+<h3 class="rp-toc-include" id="锁状态"><a href="#锁状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>锁状态</h3>
+<p>该集成目前仅使用主锁状态；在双锁模式下，并非所有功能都能正常工作。</p>
+<h3 class="rp-toc-include" id="吸尘器状态"><a href="#吸尘器状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>吸尘器状态</h3>
+<p>对于扫地机器人 K10+ 和 K10+ Pro，由于固件实现的原因，它仅返回 <code>cleaning</code> 和 <code>docked</code> 这两种状态。</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<p>一旦 <a href="/home-assistant/integrations/bluetooth" class="rp-link">Bluetooth</a> 集成启用并正常工作，SwitchBot 集成将自动发现设备。</p>
+<details>
+<summary>无法加载配置流程</summary>
+<p>可能是自定义集成冲突，使用了不同版本的 PySwitchbot；请尝试卸载该自定义集成。</p>
+</details>
+<details>
+<summary>未找到未配置的设备</summary>
+<p>请确保您的设备已通电并在有效范围内。</p>
+</details>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<h3 class="rp-toc-include" id="自动化创意"><a href="#自动化创意" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化创意</h3>
+<p>您可以使用传感器作为触发器，使用开关、窗帘和灯光作为动作，创建各种自动化。</p>
+<ul>
+<li>当检测到运动时，打开或关闭灯光和开关。</li>
+<li>当温度或湿度过低时，打开或关闭 Bot 来控制风扇、空调遥控器或循环扇。</li>
+<li>当温度过高时，关闭窗帘。</li>
+<li>当功耗过高时，关闭继电器开关。</li>
+<li>当二氧化碳过高时，通过 Bot 或继电器开关改变 LED 灯带或 Color Bulb 的颜色，或打开循环扇。</li>
+</ul>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>该集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#您可以用这个集成做什么" class="rp-toc-item rp-link" title="您可以用这个集成做什么" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">您可以用这个集成做什么</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#添加模式" class="rp-toc-item rp-link" title="添加模式" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">添加模式</span></a><a href="#添加加密的-switchbot-设备" class="rp-toc-item rp-link" title="添加加密的 SwitchBot 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">添加加密的 SwitchBot 设备</span></a><a href="#switchbot-oauth推荐" class="rp-toc-item rp-link" title="SwitchBot OAuth（推荐）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">SwitchBot OAuth（推荐）</span></a><a href="#switchbot-用户名和密码" class="rp-toc-item rp-link" title="SwitchBot 用户名和密码" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">SwitchBot 用户名和密码</span></a><a href="#手动输入锁的加密密钥" class="rp-toc-item rp-link" title="手动输入锁的加密密钥" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">手动输入锁的加密密钥</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#支持-home-assistant-认证设备" class="rp-toc-item rp-link" title="支持 Home Assistant 认证设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持 Home Assistant 认证设备</span></a><a href="#其他受支持的设备" class="rp-toc-item rp-link" title="其他受支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">其他受支持的设备</span></a><a href="#插头和开关" class="rp-toc-item rp-link" title="插头和开关" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">插头和开关</span></a><a href="#窗帘" class="rp-toc-item rp-link" title="窗帘" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">窗帘</span></a><a href="#灯具" class="rp-toc-item rp-link" title="灯具" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯具</span></a><a href="#锁" class="rp-toc-item rp-link" title="锁" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">锁</span></a><a href="#加湿器" class="rp-toc-item rp-link" title="加湿器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">加湿器</span></a><a href="#传感器" class="rp-toc-item rp-link" title="传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#集线器" class="rp-toc-item rp-link" title="集线器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集线器</span></a><a href="#风扇" class="rp-toc-item rp-link" title="风扇" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">风扇</span></a><a href="#扫地机器人" class="rp-toc-item rp-link" title="扫地机器人" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫地机器人</span></a><a href="#温控" class="rp-toc-item rp-link" title="温控" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">温控</span></a><a href="#按钮" class="rp-toc-item rp-link" title="按钮" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#keypad-vision-系列" class="rp-toc-item rp-link" title="Keypad Vision 系列" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Keypad Vision 系列</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#通用" class="rp-toc-item rp-link" title="通用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通用</span></a><a href="#选项" class="rp-toc-item rp-link" title="选项" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">选项</span></a><a href="#属性" class="rp-toc-item rp-link" title="属性" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">属性</span></a><a href="#插头和开关-1" class="rp-toc-item rp-link" title="插头和开关" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">插头和开关</span></a><a href="#bot" class="rp-toc-item rp-link" title="Bot" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Bot</span></a><a href="#plug-mini" class="rp-toc-item rp-link" title="Plug Mini" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Plug Mini</span></a><a href="#plug-mini-eu-和-it" class="rp-toc-item rp-link" title="Plug Mini EU 和 IT" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Plug Mini EU 和 IT</span></a><a href="#relay-switch-1" class="rp-toc-item rp-link" title="Relay Switch 1" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Relay Switch 1</span></a><a href="#relay-switch-1pm" class="rp-toc-item rp-link" title="Relay Switch 1PM" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Relay Switch 1PM</span></a><a href="#relay-switch-2pm" class="rp-toc-item rp-link" title="Relay Switch 2PM" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Relay Switch 2PM</span></a><a href="#窗帘-1" class="rp-toc-item rp-link" title="窗帘" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">窗帘</span></a><a href="#curtain" class="rp-toc-item rp-link" title="Curtain" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Curtain</span></a><a href="#curtain-3" class="rp-toc-item rp-link" title="Curtain 3" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Curtain 3</span></a><a href="#blind-tilt" class="rp-toc-item rp-link" title="Blind Tilt" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Blind Tilt</span></a><a href="#roller-shade" class="rp-toc-item rp-link" title="Roller Shade" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Roller Shade</span></a><a href="#车库门开启器" class="rp-toc-item rp-link" title="车库门开启器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">车库门开启器</span></a><a href="#传感器-1" class="rp-toc-item rp-link" title="传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">传感器</span></a><a href="#meter仪表" class="rp-toc-item rp-link" title="Meter（仪表）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Meter（仪表）</span></a><a href="#meter-plus" class="rp-toc-item rp-link" title="Meter Plus" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Meter Plus</span></a><a href="#indooroutdoor-meter室内室外仪表" class="rp-toc-item rp-link" title="Indoor/Outdoor Meter（室内/室外仪表）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Indoor/Outdoor Meter（室内/室外仪表）</span></a><a href="#meter-pro" class="rp-toc-item rp-link" title="Meter Pro" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Meter Pro</span></a><a href="#meter-pro-co2-monitor" class="rp-toc-item rp-link" title="Meter Pro CO2 Monitor" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Meter Pro CO2 Monitor</span></a><a href="#contact-sensor门窗传感器" class="rp-toc-item rp-link" title="Contact Sensor（门窗传感器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Contact Sensor（门窗传感器）</span></a><a href="#motion-sensor运动传感器" class="rp-toc-item rp-link" title="Motion Sensor（运动传感器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Motion Sensor（运动传感器）</span></a><a href="#presence-sensor存在传感器" class="rp-toc-item rp-link" title="Presence Sensor（存在传感器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Presence Sensor（存在传感器）</span></a><a href="#water-leak-detector漏水检测器" class="rp-toc-item rp-link" title="Water Leak Detector（漏水检测器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Water Leak Detector（漏水检测器）</span></a><a href="#remote遥控器" class="rp-toc-item rp-link" title="Remote（遥控器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Remote（遥控器）</span></a><a href="#climate-panel空调面板" class="rp-toc-item rp-link" title="Climate Panel（空调面板）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Climate Panel（空调面板）</span></a><a href="#keypad-vision-pro" class="rp-toc-item rp-link" title="Keypad Vision (Pro)" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Keypad Vision (Pro)</span></a><a href="#灯光" class="rp-toc-item rp-link" title="灯光" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">灯光</span></a><a href="#ceiling-light吸顶灯" class="rp-toc-item rp-link" title="Ceiling Light（吸顶灯）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Ceiling Light（吸顶灯）</span></a><a href="#color-bulb彩色灯泡" class="rp-toc-item rp-link" title="Color Bulb（彩色灯泡）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Color Bulb（彩色灯泡）</span></a><a href="#led-strip-lightled-灯带" class="rp-toc-item rp-link" title="LED Strip Light（LED 灯带）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">LED Strip Light（LED 灯带）</span></a><a href="#strip-light-3" class="rp-toc-item rp-link" title="Strip Light 3" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Strip Light 3</span></a><a href="#floor-lamp落地灯" class="rp-toc-item rp-link" title="Floor Lamp（落地灯）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Floor Lamp（落地灯）</span></a><a href="#rgbicww-strip-light" class="rp-toc-item rp-link" title="RGBICWW Strip Light" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">RGBICWW Strip Light</span></a><a href="#rgbicww-floor-lamp" class="rp-toc-item rp-link" title="RGBICWW Floor Lamp" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">RGBICWW Floor Lamp</span></a><a href="#rgbic-neon-rope-light-和-rgbic-neon-wire-rope-light" class="rp-toc-item rp-link" title="RGBIC Neon Rope Light 和 RGBIC Neon Wire Rope Light" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">RGBIC Neon Rope Light 和 RGBIC Neon Wire Rope Light</span></a><a href="#rgbicww-light-bars" class="rp-toc-item rp-link" title="RGBICWW Light Bars" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">RGBICWW Light Bars</span></a><a href="#permanent-outdoor-light永久户外灯" class="rp-toc-item rp-link" title="Permanent Outdoor Light（永久户外灯）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Permanent Outdoor Light（永久户外灯）</span></a><a href="#candle-warmer-lamp香薰蜡烛加热灯" class="rp-toc-item rp-link" title="Candle Warmer Lamp（香薰蜡烛加热灯）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Candle Warmer Lamp（香薰蜡烛加热灯）</span></a><a href="#锁-1" class="rp-toc-item rp-link" title="锁" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">锁</span></a><a href="#lock锁" class="rp-toc-item rp-link" title="Lock（锁）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Lock（锁）</span></a><a href="#lock-pro-wifi" class="rp-toc-item rp-link" title="Lock Pro (Wifi)" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Lock Pro (Wifi)</span></a><a href="#lock-ultra" class="rp-toc-item rp-link" title="Lock Ultra" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Lock Ultra</span></a><a href="#lock-lite" class="rp-toc-item rp-link" title="Lock Lite" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Lock Lite</span></a><a href="#lock-vision" class="rp-toc-item rp-link" title="Lock Vision" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Lock Vision</span></a><a href="#lock-vision-pro" class="rp-toc-item rp-link" title="Lock Vision Pro" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Lock Vision Pro</span></a><a href="#集线器hub" class="rp-toc-item rp-link" title="集线器（Hub）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集线器（Hub）</span></a><a href="#hub-2" class="rp-toc-item rp-link" title="Hub 2" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Hub 2</span></a><a href="#hub-mini-matter-enabled" class="rp-toc-item rp-link" title="Hub Mini Matter Enabled" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Hub Mini Matter Enabled</span></a><a href="#hub3" class="rp-toc-item rp-link" title="Hub3" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Hub3</span></a><a href="#hub4" class="rp-toc-item rp-link" title="Hub4" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Hub4</span></a><a href="#风扇-1" class="rp-toc-item rp-link" title="风扇" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">风扇</span></a><a href="#battery-circulator-fancirculator-fan" class="rp-toc-item rp-link" title="Battery Circulator Fan/Circulator Fan" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Battery Circulator Fan/Circulator Fan</span></a><a href="#circulator-fan-pro" class="rp-toc-item rp-link" title="Circulator Fan Pro" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Circulator Fan Pro</span></a><a href="#standing-fan落地扇" class="rp-toc-item rp-link" title="Standing Fan（落地扇）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Standing Fan（落地扇）</span></a><a href="#空气净化器" class="rp-toc-item rp-link" title="空气净化器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">空气净化器</span></a><a href="#air-purifier空气净化器" class="rp-toc-item rp-link" title="Air Purifier（空气净化器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Air Purifier（空气净化器）</span></a><a href="#air-purifier-table" class="rp-toc-item rp-link" title="Air Purifier Table" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Air Purifier Table</span></a><a href="#吸尘器" class="rp-toc-item rp-link" title="吸尘器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">吸尘器</span></a><a href="#加湿器-1" class="rp-toc-item rp-link" title="加湿器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">加湿器</span></a><a href="#humidifier加湿器" class="rp-toc-item rp-link" title="Humidifier（加湿器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Humidifier（加湿器）</span></a><a href="#evaporative-humidifier蒸发式加湿器" class="rp-toc-item rp-link" title="Evaporative Humidifier（蒸发式加湿器）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Evaporative Humidifier（蒸发式加湿器）</span></a><a href="#空调" class="rp-toc-item rp-link" title="空调" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">空调</span></a><a href="#按钮-1" class="rp-toc-item rp-link" title="按钮" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#连接时间较慢" class="rp-toc-item rp-link" title="连接时间较慢" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">连接时间较慢</span></a><a href="#设备名称未同步" class="rp-toc-item rp-link" title="设备名称未同步" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备名称未同步</span></a><a href="#电池电量" class="rp-toc-item rp-link" title="电池电量" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">电池电量</span></a><a href="#锁状态" class="rp-toc-item rp-link" title="锁状态" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">锁状态</span></a><a href="#吸尘器状态" class="rp-toc-item rp-link" title="吸尘器状态" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">吸尘器状态</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#自动化创意" class="rp-toc-item rp-link" title="自动化创意" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化创意</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

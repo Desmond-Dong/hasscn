@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测试自动化 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-323844b49b0d.f0a1787be7.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="测试自动化 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="如何测试自动化的触发器、条件和动作，以及如何使用追踪（trace）逐步查看自动化做了什么。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/docs/automation/testing.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/docs/automation/testing.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="如何测试自动化的触发器、条件和动作，以及如何使用追踪（trace）逐步查看自动化做了什么。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/docs/automation/testing.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/automations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_actions.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_states.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_events.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_yaml.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/docs/automation/testing.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">自动化</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/docs/automation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">概述</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/basics" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">基础知识</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/trigger" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/condition" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/action" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/modes" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/using_blueprints" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">使用蓝图</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/editor" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">可视化编辑器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/yaml" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">YAML 配置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/automation/troubleshooting" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">故障排除</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="测试自动化"><a href="#测试自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>测试自动化</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>有时自动化没有按你预期的方式运行。可能它根本没有运行，可能在错误的时刻运行，也可能中间的某个动作悄悄失败了。Home Assistant 内置了工具，帮助你确切了解发生了什么，而无需翻查日志文件。</p>
+<p>最有用的工具是<strong>追踪（trace）</strong>。每次自动化运行时，Home Assistant 都会记录一个逐步的时间线：什么触发了它、检查了哪些条件、每个动作做了什么。你还可以直接在编辑器中测试自动化的部分内容，而无需等待真实的触发器。</p>
+<p>如果你已经知道症状，例如自动化没有触发，请参阅<a href="/home-assistant/docs/automation/troubleshooting/" class="rp-link">自动化故障排除</a>。</p>
+<h2 class="rp-toc-include" id="测试你的自动化"><a href="#测试你的自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>测试你的自动化</h2>
+<p>许多自动化可以直接在自动化编辑器 UI 中测试。</p>
+<h3 class="rp-toc-include" id="检查条件的状态"><a href="#检查条件的状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检查条件的状态</h3>
+<p>当自动化在自动化编辑器中打开时，你可以随时查看每个条件是否通过。只要条件的某个实体发生变化，例如门被打开，Home Assistant 就会重新检查该条件。依赖于时间、模板或持续时间的条件也会每秒重新检查一次。这样，当情况发生变化时，你可以观察到结果的变化。编辑条件时也会重新检查它。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a> 并打开该自动化。</li>
+<li>将鼠标悬停在条件行开头条件图标上的状态指示器上。
+<ul>
+<li><strong>Triggered by</strong> 条件没有状态指示器。</li>
+<li>结果：工具提示显示以下状态之一：
+<ul>
+<li><strong>Condition passes</strong>：条件已满足。</li>
+<li><strong>Condition did not pass</strong>：条件未满足。</li>
+<li><strong>Invalid condition configuration</strong>：例如，条件的某个选项输入值无效。</li>
+<li><strong>Condition state unknown</strong>：例如，由于某个选项缺少输入值，无法检查条件状态。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="测试条件"><a href="#测试条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>测试条件</h3>
+<p>你可以单独测试自动化的每个条件。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a> 并打开该自动化。</li>
+<li>在条件行右侧，选择<strong>菜单</strong> [mdi:dots-vertical]，然后选择<strong>测试</strong>。
+<ul>
+<li>你可以将<strong>And</strong>等构建块作为一个整体进行测试，也可以测试其中的每个条件。</li>
+<li>该测试会单独检查条件，不包含触发器数据或来自前面块的变量。如果条件依赖于它们，结果就不可靠。在这种情况下，请改为<a href="#using-a-simulated-trigger-to-test-an-automation" class="rp-link">使用模拟触发器运行自动化</a>并查看其<a href="#traces" class="rp-link">追踪</a>。</li>
+<li>结果：条件会高亮显示几秒钟，以表明在测试时它是否通过：
+<ul>
+<li>如果条件满足，条件行会显示<strong>Condition passes</strong>消息。</li>
+<li>如果条件不满足，条件行会显示<strong>Condition did not pass</strong>消息。</li>
+<li>如果自动化的所有条件都通过，则自动化被触发时会运行其动作。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="测试动作"><a href="#测试动作" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>测试动作</h3>
+<p>要测试自动化的单个动作，你可以手动运行它。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a> 并打开你关注的自动化。</li>
+<li>在动作行右侧，选择<strong>菜单</strong> [mdi:dots-vertical]，然后选择<strong>运行动作</strong>。
+<ul>
+<li>该动作会单独运行，不包含触发器数据、变量或前面块返回的数据。如果动作依赖于它们，请改为<a href="#using-a-simulated-trigger-to-test-an-automation" class="rp-link">使用模拟触发器运行自动化</a>并查看其<a href="#traces" class="rp-link">追踪</a>。</li>
+<li>结果：动作立即运行。几秒钟内，动作行会显示<strong>Action ran successfully</strong>或<strong>Error running action</strong>消息。</li>
+</ul>
+</li>
+<li>如果动作失败，在消息显示时选择它，以查看有关错误的更多信息。</li>
+</ol>
+<h3 class="rp-toc-include" id="测试所有动作"><a href="#测试所有动作" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>测试所有动作</h3>
+<p>要测试自动化的完整动作序列，你可以一次性手动运行所有动作。这会跳过自动化的触发器和条件。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+动作在没有触发器数据的情况下运行，因此没有<a href="/home-assistant/docs/automation/trigger/#trigger-id" class="rp-link">触发器 ID</a>。如果某个动作依赖于哪个触发器启动了自动化，例如<strong>Choose</strong>块中的<strong>Triggered by</strong>条件，或使用 <code>trigger</code> 数据的模板，请改为<a href="#using-a-simulated-trigger-to-test-an-automation" class="rp-link">使用模拟触发器运行自动化</a>。</p></div></div>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a>。</li>
+<li>执行以下操作之一：
+<ul>
+<li>在自动化列表中，选择自动化旁边的<strong>溢出菜单</strong> [mdi:dots-vertical]。</li>
+<li>打开自动化，在自动化编辑器的顶栏中选择<strong>菜单</strong> [mdi:dots-vertical]。</li>
+</ul>
+</li>
+<li>选择<strong>运行动作</strong>。
+<ul>
+<li>结果：动作按顺序运行，就像自动化被触发且所有条件都满足一样。动作内部的条件仍然生效，因此条件步骤可以阻止其后的动作。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="手动触发自动化"><a href="#手动触发自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>手动触发自动化</h3>
+<p>要一起测试条件和动作，而无需等待真实的触发器，你可以从<strong>动作</strong>工具触发自动化。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+自动化在没有触发器数据的情况下运行，因此没有<a href="/home-assistant/docs/automation/trigger/#trigger-id" class="rp-link">触发器 ID</a>。<strong>Triggered by</strong>条件永远不会满足，使用 <code>trigger</code> 数据的模板也没有可读取的内容。如果你的条件或动作依赖于触发器，请改为<a href="#using-a-simulated-trigger-to-test-an-automation" class="rp-link">使用模拟触发器运行自动化</a>。</p></div></div>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_actions/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_actions.svg" alt="Open Settings &gt; Tools &gt; Actions in your Home Assistant instance."/></a>。</li>
+<li>在<strong>动作</strong>下拉列表中，选择<strong>触发自动化</strong>，旁边带有<strong>自动化</strong>。</li>
+<li>选择<strong>添加目标</strong>，然后选择你正在测试的自动化。</li>
+<li>要检查条件，请关闭<strong>跳过条件</strong>。要跳过它们，请保持开启。</li>
+<li>可选：要传递用于测试的变量，请切换到 <strong>YAML 模式</strong>，并在动作的 <code>data</code> 中的 <code>variables</code> 下添加它们。</li>
+<li>选择<strong>执行动作</strong>。
+<ul>
+<li>结果：自动化运行。如果<strong>跳过条件</strong>已关闭，自动化会先检查条件。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="使用模拟触发器测试自动化"><a href="#使用模拟触发器测试自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用模拟触发器测试自动化</h3>
+<p>要测试其条件或动作依赖于哪个触发器启动它的自动化，请使用模拟触发器运行它。你可以通过模拟状态更改或事件来引发触发器所响应的变化。然后自动化会从头开始运行，并带有真实的触发器数据，包括<a href="/home-assistant/docs/automation/trigger/#trigger-id" class="rp-link">触发器 ID</a>。</p>
+<p>这适用于响应状态更改或事件的触发器，例如<strong>状态已更改</strong>、<strong>数值状态越过阈值</strong>和<strong>收到手动事件</strong>触发器。对于其他触发器，例如时间或 MQTT 触发器，请改为引发触发器所响应的真实事件，例如发布 MQTT 消息。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>设备意外动作的风险</strong></p><p>模拟状态更改或触发事件会启动所有具有响应它的触发器的自动化。这些自动化控制着真实的设备和服务。</p><p>为避免这种情况：</p><ul>
+<li>在继续之前，检查哪些自动化会响应此状态更改或事件。</li>
+<li>关闭你不希望运行的这些自动化。
+:::</li>
+</ul><ol>
+<li>执行以下操作之一：
+<ul>
+<li>要模拟状态更改，请前往 <a href="https://my.home-assistant.io/redirect/tools_states/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_states.svg" alt="Open Settings &gt; Tools &gt; States in your Home Assistant instance."/></a>。
+<ul>
+<li>在<strong>实体</strong>下，选择该实体。然后使用<strong>设置状态</strong>来重现你的触发器所响应的变化：
+<ul>
+<li>对于<strong>状态已更改</strong>触发器，将<strong>状态</strong>从其<strong>From</strong>值设置为其<strong>To</strong>值。如果实体已经处于<strong>To</strong>状态，请先将其设置为另一个状态。再次设置相同的状态不算状态更改，因此触发器不会响应。</li>
+<li>对于<strong>数值状态越过阈值</strong>触发器，在<strong>状态</strong>中设置一个越过其<strong>Above</strong>或<strong>Below</strong>阈值的值。如果该值已经越过阈值，请先设置另一侧的值。</li>
+<li>对于基于属性的触发器，请在<strong>状态属性（YAML，可选）</strong>下更改该属性。</li>
+</ul>
+</li>
+<li>有关详细信息，请参阅<a href="/home-assistant/docs/tools/dev-tools/#setting-the-state-of-an-entity" class="rp-link">设置实体的状态</a>。</li>
+<li>在此处更改状态不会更改设备。它只更改 Home Assistant 显示的状态，以便触发器响应。测试后，在设备再次报告其状态之前，显示的状态可能是错误的。</li>
+<li>结果：每个具有响应该状态更改的触发器的自动化都会启动，并带有模拟更改的触发器数据。自动化的动作会真实运行。</li>
+</ul>
+</li>
+<li>要模拟事件，请前往 <a href="https://my.home-assistant.io/redirect/tools_events/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_events.svg" alt="Open Settings &gt; Tools &gt; Events in your Home Assistant instance."/></a>。
+<ul>
+<li>如果你不知道事件数据的样子，请先<a href="/home-assistant/docs/tools/dev-tools/#listening-to-events" class="rp-link">监听真实事件</a>以查看它。</li>
+<li>输入与你的自动化触发器中相同的<strong>事件类型</strong>和<strong>事件数据（YAML，可选）</strong>，然后选择<strong>触发事件</strong>。有关详细信息，请参阅<a href="/home-assistant/docs/tools/dev-tools/#firing-an-event" class="rp-link">触发事件</a>。</li>
+<li>结果：每个具有响应该事件的触发器的自动化都会启动，并带有模拟事件的触发器数据。自动化的动作会真实运行。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要查看自动化做了什么，请打开其<a href="#traces" class="rp-link">追踪</a>。</li>
+</ol><h3 class="rp-toc-include" id="检查是什么触发了自动化"><a href="#检查是什么触发了自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检查是什么触发了自动化</h3><p>当自动化在自动化编辑器中打开时，你可以看到触发器何时响应，以及它响应了什么。</p><ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a> 并打开该自动化。</li>
+<li>当触发器响应时，其行会显示<strong>Triggered</strong>消息几秒钟。选择该消息。
+<ul>
+<li>结果：<strong>触发事件详情</strong>对话框以 YAML 格式显示触发器数据，例如实体及其旧状态和新状态。</li>
+</ul>
+</li>
+</ol><h3 class="rp-toc-include" id="检查你的-yaml-配置"><a href="#检查你的-yaml-配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检查你的 YAML 配置</h3><p>如果你在用 YAML 编写自动化，请在重启 Home Assistant 之前检查配置是否存在语法错误。</p><ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/tools_yaml/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_yaml.svg" alt="Open Settings &gt; Tools &gt; YAML in your Home Assistant instance."/></a>。</li>
+<li>在<strong>检查并重启</strong>部分，选择<strong>检查配置</strong>。
+<ul>
+<li>结果：Home Assistant 显示配置是否有效，并列出任何错误或警告。</li>
+</ul>
+</li>
+</ol><h2 class="rp-toc-include" id="追踪"><a href="#追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>追踪</h2><p>每次自动化运行时，Home Assistant 都会记录一个追踪：一份逐步的记录。追踪显示哪个触发器启动了自动化、每个条件是否通过、每个动作做了什么，以及哪些变量发生了变化。如果你手动运行了动作，追踪中没有触发器，并且自动化的条件会被跳过。动作内部的条件（例如<strong>If-then</strong>或<strong>Choose</strong>块中的条件）仍会运行并显示。使用它来找出自动化为什么没有按你预期的方式运行。</p><h3 class="rp-toc-include" id="查看自动化的追踪"><a href="#查看自动化的追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看自动化的追踪</h3><p>当自动化没有按预期运行时，执行此操作，以查看它走了哪条路径以及在哪里停止。你可以从自动化列表、自动化编辑器或<strong>活动</strong>中打开追踪。</p><ol>
+<li>执行以下操作之一：
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a>。在自动化列表中，选择自动化旁边的<strong>溢出菜单</strong> [mdi:dots-vertical]，然后选择<strong>追踪</strong>。
+<ul>
+<li>结果：最新一次运行的追踪会打开。</li>
+</ul>
+</li>
+<li>在自动化编辑器中，在顶栏中选择<strong>追踪</strong>。在窄屏幕上，选择<strong>菜单</strong> [mdi:dots-vertical]，然后选择<strong>追踪</strong>。
+<ul>
+<li>结果：最新一次运行的追踪会打开。</li>
+</ul>
+</li>
+<li>在<strong>活动</strong>中，选择由该自动化引起的一个条目。在打开的对话框中，选择自动化旁边的<strong>查看追踪</strong>。
+<ul>
+<li>结果：引起此条目的那次运行的追踪会打开。如果自动化调用了脚本，每个脚本运行都有自己的<strong>查看追踪</strong>，可打开该次运行的追踪。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要查看另一次运行，请在<strong>选择追踪</strong>下选择它，或选择<strong>较早的追踪</strong> [mdi:ray-end-arrow]或<strong>较新的追踪</strong> [mdi:ray-start-arrow]。
+<ul>
+<li>列表显示每次运行的开始时间和结束方式，例如<strong>因条件未满足而停止</strong>。</li>
+</ul>
+</li>
+</ol><h3 class="rp-toc-include" id="追踪的组成部分"><a href="#追踪的组成部分" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>追踪的组成部分</h3><p>图表显示了自动化所走的路径。要查看某个步骤中发生了什么，请在图表中选择它。</p><p>触发器、条件和动作会以其类型的图标显示。常见的触发器和条件使用以下图标：</p><ul>
+<li>[mdi:state-machine] <strong>状态已更改</strong>触发器和<strong>状态</strong>条件。</li>
+<li>[mdi:numeric] <strong>数值状态越过阈值</strong>触发器和<strong>数值状态</strong>条件。</li>
+<li>[mdi:clock-outline] <strong>时间</strong>触发器和条件。</li>
+<li>[mdi:av-timer] <strong>时间模式</strong>触发器。</li>
+<li>[mdi:weather-sunny] <strong>太阳</strong>触发器和条件。</li>
+<li>[mdi:gesture-double-tap] <strong>收到手动事件</strong>触发器。</li>
+<li>[mdi:map-marker-radius] <strong>地理位置区域</strong>触发器和条件。</li>
+</ul><p>构建块使用以下图标：</p><ul>
+<li>[mdi:arrow-decision] <strong>Choose</strong>。如果自动化选择了某个选项，该选项会显示 [mdi:checkbox-marked-outline]，否则显示 [mdi:checkbox-blank-outline]。</li>
+<li>[mdi:call-split] <strong>If-then</strong>，其中 [mdi:call-received] 表示<strong>Then</strong>，[mdi:call-missed] 表示<strong>Else</strong>。</li>
+<li>[mdi:refresh] <strong>Repeat</strong>。</li>
+<li>[mdi:format-list-numbered] <strong>按顺序运行</strong>。</li>
+<li>[mdi:shuffle-disabled] <strong>并行运行</strong>。</li>
+<li>[mdi:timer-outline] <strong>等待时间流逝（延迟）</strong>。</li>
+<li>[mdi:code-braces] <strong>等待模板</strong>。</li>
+<li>[mdi:traffic-light] <strong>等待触发器</strong>。</li>
+<li>[mdi:close] 条件未满足时路径的终点。</li>
+</ul><p>图表旁边的标签页显示更多信息：</p><ul>
+<li><strong>步骤详情</strong>：所选步骤的结果，包含以下标签页：
+<ul>
+<li><strong>步骤配置</strong>：该步骤的配置。</li>
+<li><strong>已更改的变量</strong>：该步骤更改的变量。</li>
+<li><strong>相关活动</strong>：该步骤引起的活动。</li>
+</ul>
+</li>
+<li><strong>追踪时间线</strong>：运行了哪些步骤，以及何时运行。</li>
+<li><strong>相关活动</strong>：与此自动化运行相关的活动。</li>
+<li><strong>自动化配置</strong>：自动化运行时的配置。</li>
+<li><strong>蓝图配置</strong>：仅当自动化是从蓝图创建时才显示。</li>
+</ul><h3 class="rp-toc-include" id="下载追踪"><a href="#下载追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>下载追踪</h3><p>下载追踪以便在报告问题或寻求帮助时分享，例如在<a href="https://community.home-assistant.io" target="_blank" rel="noopener noreferrer" class="rp-link">社区论坛</a>中。</p><p>:::important
+<strong>分享追踪时暴露密码和个人数据的风险</strong></p><p>下载的追踪可能包含私密信息，例如来自你的 <code>secrets.yaml</code> 文件的密码，或某个人的位置。</p><p>在分享追踪之前，请删除这些信息。有关步骤，请参阅<a href="#preparing-a-trace-for-sharing" class="rp-link">准备要分享的追踪</a>。</p><p>如果你已经分享了密码或 webhook ID，请更改它们。</p></div></div>
+<ol>
+<li>打开你想要下载的追踪。有关步骤，请参阅<a href="#viewing-the-traces-of-an-automation" class="rp-link">查看自动化的追踪</a>。
+<ul>
+<li>如果在你打开追踪后自动化又运行了，请选择<strong>菜单</strong> [mdi:dots-vertical]，然后选择<strong>刷新</strong>以加载新的运行。</li>
+</ul>
+</li>
+<li>选择<strong>菜单</strong> [mdi:dots-vertical]，然后选择<strong>下载追踪</strong>。
+<ul>
+<li>结果：你的浏览器将追踪及其相关活动下载为 JSON 文件。</li>
+<li>在分享文件之前，请先进行处理。有关步骤，请参阅<a href="#preparing-a-trace-for-sharing" class="rp-link">准备要分享的追踪</a>。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="准备要分享的追踪"><a href="#准备要分享的追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>准备要分享的追踪</h3>
+<p>追踪可能包含私密信息，任何与你分享它的人都可以读取它。例如，追踪可能包含以下信息：</p>
+<ul>
+<li>自动化的配置，包括来自你的 <code>secrets.yaml</code> 文件的真实值，例如密码、API 密钥或 webhook ID。</li>
+<li>实体的状态和属性，例如某个人或手机的位置。</li>
+<li>启动自动化的数据，例如 webhook 请求的内容。</li>
+<li>你家中人员、设备和区域的名称。</li>
+</ul>
+<p>在分享追踪之前，请按照以下步骤删除这些信息：</p>
+<ol>
+<li>下载追踪。有关步骤，请参阅<a href="#downloading-a-trace" class="rp-link">下载追踪</a>。</li>
+<li>在文本编辑器中打开下载的文件。</li>
+<li>在文件中搜索私密值。查找以下值：
+<ul>
+<li>来自你的 <code>secrets.yaml</code> 文件的密码、API 密钥和令牌。</li>
+<li>Webhook ID。</li>
+<li>坐标（<code>latitude</code> 和 <code>longitude</code>），例如启动自动化的人员或手机的坐标。</li>
+<li>街道地址，如果自动化使用状态为地址的实体，例如 Companion 应用的地理编码位置传感器。</li>
+<li>电话号码和电子邮件地址，如果自动化向它们发送消息，例如通过短信或电子邮件通知。</li>
+</ul>
+</li>
+<li>将私密文本替换为占位符，例如 <code>REDACTED</code>，并保留周围的引号。将私密数字（例如坐标）替换为数字占位符，例如 <code>0</code>。保持 JSON 结构的其余部分不变。</li>
+<li>保存文件，并分享编辑后的副本。</li>
+</ol>
+<h3 class="rp-toc-include" id="保留多少条追踪"><a href="#保留多少条追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>保留多少条追踪</h3>
+<p>Home Assistant 会保留每个自动化的最后 5 条追踪。某些触发器在注意到相关变化但未启动自动化时，也会记录一条追踪。这些追踪被标记为<strong>未触发</strong>。它们被单独保存，因此永远不会取代真实运行的追踪。</p>
+<h3 class="rp-toc-include" id="为什么你想要的追踪不见了"><a href="#为什么你想要的追踪不见了" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>为什么你想要的追踪不见了</h3>
+<p>如果你找不到某次运行的追踪，很可能是被更新的运行取代了。每次运行都会占用一条存储的追踪，包括立即停止的运行。例如，当条件未满足时，或当自动化已经在<strong>Single</strong><a href="/home-assistant/docs/automation/modes/" class="rp-link">模式</a>下运行时，运行会立即停止。如果自动化频繁启动，这些短暂的运行可能会挤掉你想查看的追踪。要保留更多追踪，请参阅<a href="#changing-the-number-of-stored-traces" class="rp-link">更改存储的追踪数量</a>。</p>
+<p>在 Home Assistant 意外停止后，或者如果 YAML 中的自动化没有 <code>id</code>，追踪也可能丢失。有关详细信息，请参阅<a href="#traces-after-a-restart" class="rp-link">重启后的追踪</a>和<a href="#traces-of-automations-created-in-yaml" class="rp-link">以 YAML 创建的自动化的追踪</a>。</p>
+<h3 class="rp-toc-include" id="更改存储的追踪数量"><a href="#更改存储的追踪数量" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更改存储的追踪数量</h3>
+<p>默认情况下，Home Assistant 会保留每个自动化的最后 5 条追踪。要保留更多，请向自动化添加 <code>trace</code> 选项。可视化编辑器没有此选项的字段，因此你需要在 YAML 中添加它。</p>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open Settings &gt; Automations &amp; scenes in your Home Assistant instance."/></a> 并打开该自动化。</p>
+</li>
+<li>
+<p>选择<strong>菜单</strong> [mdi:dots-vertical]，然后选择<strong>以 YAML 编辑</strong>。</p>
+</li>
+<li>
+<p>添加以下选项，并设置你想要保留的追踪数量：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">trace</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  stored_traces</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 20</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</li>
+<li>
+<p>选择<strong>保存</strong>。</p>
+<ul>
+<li>结果：Home Assistant 会保留最多此数量的运行追踪，以及相同数量的<strong>未触发</strong>追踪。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="重启后的追踪"><a href="#重启后的追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重启后的追踪</h3>
+<p>Home Assistant 重启时追踪会被保留。Home Assistant 在停止时保存它们，并在启动后重新加载。如果 Home Assistant 意外停止，例如断电时，自上次重启以来的追踪会丢失。</p>
+<h3 class="rp-toc-include" id="以-yaml-创建的自动化的追踪"><a href="#以-yaml-创建的自动化的追踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>以 YAML 创建的自动化的追踪</h3>
+<p>以 YAML 创建的自动化必须具有 <a href="/home-assistant/docs/automation/yaml/#migrating-your-yaml-automations-to-automationsyaml" class="rp-link"><code>id</code></a>，其追踪才可用。</p>
+<h2 class="rp-toc-include" id="测试模板"><a href="#测试模板" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>测试模板</h2>
+<p>如果你的自动化使用了<a href="/home-assistant/docs/templating/" class="rp-link">模板</a>，请在将其用于自动化之前先在模板编辑器中测试。模板编辑器没有 <code>trigger</code> 变量，因此你需要自己定义模板所使用的值。有关步骤，请参阅<a href="/home-assistant/docs/tools/dev-tools/#testing-a-template" class="rp-link">测试模板</a>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/docs/automation/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>概述</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#测试你的自动化" class="rp-toc-item rp-link" title="测试你的自动化" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">测试你的自动化</span></a><a href="#检查条件的状态" class="rp-toc-item rp-link" title="检查条件的状态" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">检查条件的状态</span></a><a href="#测试条件" class="rp-toc-item rp-link" title="测试条件" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">测试条件</span></a><a href="#测试动作" class="rp-toc-item rp-link" title="测试动作" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">测试动作</span></a><a href="#测试所有动作" class="rp-toc-item rp-link" title="测试所有动作" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">测试所有动作</span></a><a href="#手动触发自动化" class="rp-toc-item rp-link" title="手动触发自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">手动触发自动化</span></a><a href="#使用模拟触发器测试自动化" class="rp-toc-item rp-link" title="使用模拟触发器测试自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">使用模拟触发器测试自动化</span></a><a href="#检查是什么触发了自动化" class="rp-toc-item rp-link" title="检查是什么触发了自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">检查是什么触发了自动化</span></a><a href="#检查你的-yaml-配置" class="rp-toc-item rp-link" title="检查你的 YAML 配置" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">检查你的 YAML 配置</span></a><a href="#追踪" class="rp-toc-item rp-link" title="追踪" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">追踪</span></a><a href="#查看自动化的追踪" class="rp-toc-item rp-link" title="查看自动化的追踪" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">查看自动化的追踪</span></a><a href="#追踪的组成部分" class="rp-toc-item rp-link" title="追踪的组成部分" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">追踪的组成部分</span></a><a href="#下载追踪" class="rp-toc-item rp-link" title="下载追踪" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">下载追踪</span></a><a href="#准备要分享的追踪" class="rp-toc-item rp-link" title="准备要分享的追踪" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">准备要分享的追踪</span></a><a href="#保留多少条追踪" class="rp-toc-item rp-link" title="保留多少条追踪" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">保留多少条追踪</span></a><a href="#为什么你想要的追踪不见了" class="rp-toc-item rp-link" title="为什么你想要的追踪不见了" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">为什么你想要的追踪不见了</span></a><a href="#更改存储的追踪数量" class="rp-toc-item rp-link" title="更改存储的追踪数量" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">更改存储的追踪数量</span></a><a href="#重启后的追踪" class="rp-toc-item rp-link" title="重启后的追踪" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">重启后的追踪</span></a><a href="#以-yaml-创建的自动化的追踪" class="rp-toc-item rp-link" title="以 YAML 创建的自动化的追踪" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">以 YAML 创建的自动化的追踪</span></a><a href="#测试模板" class="rp-toc-item rp-link" title="测试模板" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">测试模板</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

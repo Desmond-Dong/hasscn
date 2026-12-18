@@ -1,0 +1,69 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Big Ass Fans
+
+将 [Big Ass Fans](https://www.bigassfans.com/) 设备集成到 Home Assistant 中。
+
+## 支持的设备
+
+- 固件为 3.0 及更高版本的 Haiku 风扇（不支持旧版 SenseME 固件）
+- 固件为 3.0 及更高版本的已停产的 Haiku 灯具（不支持旧版 SenseME 固件）
+- i6 风扇
+
+## 平台
+
+### 二进制传感器
+
+对于支持 Auto Comfort 且运行固件 3.1 或更高版本的设备，可以使用占用传感器 实体。该传感器的保持时间约为 5 分钟，并推送状态更新。
+
+### 气候
+
+对于支持 Auto Comfort 的设备，气候 实体允许调整目标温度。
+
+:::note
+**气候和气候传感器变为不可用：** 在某些型号上，气候以及温度等一些传感器由遥控器提供，而非风扇本身。当风扇与遥控器失去连接时，这些实体可能会变为不可用，而风扇本身仍然可用。请查阅厂商文档，了解如何在风扇与遥控器之间重新建立连接，并重新加载集成以恢复实体的可用性。
+:::
+
+### 数字
+
+可以调整支持 Auto Comfort 的设备的最小和最大风速。
+
+运动检测后返回自动模式或重新关闭的超时时间以秒为单位。
+
+### 传感器
+
+如果设备支持，该集成会创建以下传感器，它们通过推送接收更新：
+
+- 温度
+- 湿度
+
+此外还提供一些诊断传感器，它们通常不接收推送更新，如需要可在 UI 中启用。
+
+### 开关
+
+该集成将 Whoosh 模式表示为风扇的开关。启用 Whoosh 后，风扇将锁定当前风速，并在锁定点附近变化风速。
+
+## 配置
+
+要将 Big Ass Fans device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=baf)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=baf) 按钮。
+
+- 搜索 **Big Ass Fans** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>

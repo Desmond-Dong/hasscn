@@ -1,0 +1,22 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["n9z"],{rbz(s,a,e){e.N(a);var r=e.r("X1"),n=e.r("l");function i(s){let a={a:"a",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...n.R(),...s.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)(a.h1,{id:"rip-hassbian",children:[(0,r.jsx)(a.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#rip-hassbian",children:"#"}),"R.I.P Hassbian"]}),`
+`,(0,r.jsx)(a.p,{children:"曾经是最简单的 Home Assistant 安装方式，如今到了该退役的时候了。"}),`
+`,(0,r.jsxs)(a.h2,{id:"rip-hassbian-1",children:[(0,r.jsx)(a.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#rip-hassbian-1",children:"#"}),"R.I.P Hassbian"]}),`
+`,(0,r.jsxs)(a.p,{children:[`你们中的一些人可能会好奇为什么 Hassbian 要退役，我会尽量给出一个合理的理由。
+首先是那个由来已久的因素：`,(0,r.jsx)(a.strong,{children:"时间"}),"。作为 Hassbian 的主要开发者，我一直无法给予它所需的时间和关注，也几乎没有其他人推动这个项目继续前进。唯一的例外是 ",(0,r.jsx)(a.a,{href:"https://github.com/ludeeus",rel:"noopener noreferrer",target:"_blank",children:"@ludeeus"}),`，在镜像被改造为使用正规的 apt 软件包和软件仓库时，大部分繁重的工作都是由他完成的。
+其次，作为一种安装方式，它对大多数人来说已不再是最佳选择。Hass.io 在我能想到的几乎所有方面都已经超越了 Hassbian。`]}),`
+`,(0,r.jsxs)(a.h2,{id:"hassbian-的下一步",children:[(0,r.jsx)(a.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#hassbian-的下一步",children:"#"}),"Hassbian 的下一步"]}),`
+`,(0,r.jsx)(a.p,{children:"由于 Hassbian 已经存在了相当长的一段时间，有不少用户不希望 Hassbian 消失。为了让这些用户尽可能轻松地过渡，以下是计划。"}),`
+`,(0,r.jsxs)(a.ul,{children:[`
+`,(0,r.jsxs)(a.li,{children:["托管 Hassbian 项目文件的 ",(0,r.jsx)(a.a,{href:"https://github.com/Hassbian/pi-gen",rel:"noopener noreferrer",target:"_blank",children:"pi-gen"})," 和 ",(0,r.jsx)(a.a,{href:"https://github.com/Hassbian/hassbian-scripts",rel:"noopener noreferrer",target:"_blank",children:"hassbian-scripts"})," 仓库将被迁移到一个新的组织下。"]}),`
+`,(0,r.jsxs)(a.li,{children:["我将在 2019 年第四季度中期进行最后一次发布。该镜像将托管在 ",(0,r.jsx)(a.a,{href:"https://github.com/Hassbian/pi-gen",rel:"noopener noreferrer",target:"_blank",children:"pi-gen"})," 仓库中。"]}),`
+`,(0,r.jsxs)(a.li,{children:[(0,r.jsx)(a.a,{href:"https://github.com/Hassbian/pi-gen",rel:"noopener noreferrer",target:"_blank",children:"pi-gen"})," 仓库将被重构，以便配合标准的 ",(0,r.jsx)(a.a,{href:"https://www.raspberrypi.org/downloads/raspbian/",rel:"noopener noreferrer",target:"_blank",children:"raspbian"}),' 镜像使用，只需少量修改，任何想要创建自己"类似 Hassbian"镜像的人都可以使用。这一直都是可行的，只是当前的仓库相对于 Raspbian 镜像目前的布局来说有些过时。']}),`
+`,(0,r.jsxs)(a.li,{children:[(0,r.jsx)(a.a,{href:"https://github.com/Hassbian/hassbian-scripts",rel:"noopener noreferrer",target:"_blank",children:"hassbian-scripts"})," 软件包将进行最后一次发布，并继续托管在 Gitlab 上。我们将做一些小的修改，以反映项目的变更。"]}),`
+`]}),`
+`,(0,r.jsxs)(a.h2,{id:"hassbian-用户的下一步",children:[(0,r.jsx)(a.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#hassbian-用户的下一步",children:"#"}),"Hassbian 用户的下一步"]}),`
+`,(0,r.jsxs)(a.p,{children:[`Hassbian 镜像一直力求等同于手动安装 Raspbian Lite 再添加一些软件包。
+对于所有 Hassbian 用户来说，实际上不会有任何重大变化；至于文档，请参考`,(0,r.jsx)(a.a,{href:"/docs/installation/raspberry-pi/",children:"在 Raspberry Pi 上手动安装"}),"方法。"]}),`
+`,(0,r.jsxs)(a.h2,{id:"替代方案",children:[(0,r.jsx)(a.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#替代方案",children:"#"}),"替代方案"]}),`
+`,(0,r.jsxs)(a.p,{children:["如果你想继续使用类似的方式，可以看看",(0,r.jsx)(a.a,{href:"/docs/installation/raspberry-pi/",children:"在 Raspberry Pi 上手动安装"}),`，因为 Hassbian 正是在它的基础上创建的。
+对于其他人，我衷心推荐 Hass.io，因为这就是我个人现在在使用的（它正是我曾希望 Hassbian 能成为的样子，但更好）。`]}),`
+`,(0,r.jsxs)(a.h2,{id:"最后但同样重要的是",children:[(0,r.jsx)(a.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#最后但同样重要的是",children:"#"}),"最后但同样重要的是"]}),`
+`,(0,r.jsx)(a.p,{children:"最后但同样重要的是，感谢所有以任何方式为 Hassbian 项目和镜像做出贡献的人。"})]})}function h(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:a}={...n.R(),...s.components};return a?(0,r.jsx)(a,{...s,children:(0,r.jsx)(i,{...s})}):i(s)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2019-10-25-rip-hassbian.md"]={toc:[{id:"rip-hassbian-1",text:"R.I.P Hassbian",depth:2},{id:"hassbian-的下一步",text:"Hassbian 的下一步",depth:2},{id:"hassbian-用户的下一步",text:"Hassbian 用户的下一步",depth:2},{id:"替代方案",text:"替代方案",depth:2},{id:"最后但同样重要的是",text:"最后但同样重要的是",depth:2}],title:"R.I.P Hassbian",headingTitle:"R.I.P Hassbian",frontmatter:{title:"R.I.P Hassbian",description:"Hassbian 的终结 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Hassbian 的终结 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},e.d(a,{},{default:h})}}]);

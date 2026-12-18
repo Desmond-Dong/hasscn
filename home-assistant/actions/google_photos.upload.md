@@ -1,0 +1,117 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 将媒体上传到 Google Photos
+
+使用此动作（action）将运行 Home Assistant 的机器上的照片或视频上传到您的 Google Photos 媒体库。您可以一次上传单个文件或多个文件，并将它们放入您选择的相册中。这对于自动备份摄像头快照或将媒体分享到 Google Photos 相册非常方便。
+
+## 前提条件
+
+在使用此动作之前，请确保您上传的文件路径已添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/index.md#allowlist_external_dirs) 中。否则，Home Assistant 无法读取这些文件，动作将返回错误。
+
+每个文件必须是图像或视频，并且有最大文件大小限制。如果文件过大、不是图像或视频，或者不存在，动作将返回错误。
+
+此动作可以返回数据，供您在同一自动化或脚本的后续步骤中使用。
+
+## 从用户界面使用此动作
+
+如果您更喜欢以可视化方式构建自动化和脚本，Home Assistant 会逐步引导您完成此动作。您选择目标对象，微调几个选项，然后保存。 无需 YAML 知识。
+
+要从自动化（automation）或脚本（script）上传媒体：
+
+1. 前往 [![Open 设置 > 自动化与场景 in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Google Photos: 将媒体上传到 Google Photos**。
+6. 选择要上传到的 **Google Photos 条目**。这是您在 Home Assistant 中设置的 Google Photos 账户。如果您添加了多个账户，请选择您想要的那个。
+7. 输入要上传文件的 **文件名**，以及要上传到的 **相册**。
+8. 在 **响应变量** 字段中，输入一个用于存储数据的名称，例如 `upload`。
+9. 选择 **保存**。\`\`\`
+
+此动作不支持目标（target）。在 UI 中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签。
+
+### UI 中的选项
+
+\{% options_ui %}
+Google Photos entry:
+description: 要上传到的 Google Photos 账户。这是您在 Home Assistant 中设置的账户。如果您添加了多个账户，请选择您想要的那个。
+required: true
+Filename:
+description: 要上传文件的完整路径。该路径必须在 `allowlist_external_dirs` 中被允许。您可以提供单个路径或路径列表，以一次上传多个文件。
+required: true
+Album:
+description: 要将文件上传到的相册名称。
+required: true
+\{% endoptions_ui %}
+
+\{% include actions/yaml_header.md %}
+
+在 YAML 中，此动作称为 `google_photos.upload`。一个基本示例如下：
+
+\{% example %}
+action: |
+action: google_photos.upload
+data:
+config_entry_id: a1bee602deade2b09bc522749bbce48e
+filename: /config/www/images/snapshot.jpg
+album: Home Assistant
+response_variable: upload
+\{% endexample %}
+
+这会将单张图像上传到 **Home Assistant** 相册。
+
+### YAML 中的选项
+
+\{% options_yaml %}
+config_entry_id:
+description: >
+要上传到的 Google Photos 配置条目的 ID。这是您在
+Home Assistant 中设置的账户。
+required: true
+type: string
+filename:
+description: >
+要上传文件的完整路径。该路径必须在
+`allowlist_external_dirs` 中被允许。您可以提供单个路径或路径
+列表，以一次上传多个文件。
+required: true
+type: \[string, list]
+album:
+description: 要将文件上传到的相册名称。
+required: true
+type: string
+\{% endoptions_yaml %}
+
+## 响应数据
+
+\{% include actions/response.md %}
+
+响应包含已上传的媒体。
+
+响应包含以下字段：
+
+- `media_items`：已上传项目的列表，每项都有一个在 Google Photos 中标识它的 `media_item_id`。
+- `album_id`：文件上传到的相册的 ID。
+
+响应的简化示例如下：
+
+```yaml
+media_items:
+  - media_item_id: AGj1epU-abc123
+  - media_item_id: AGj1epU-def456
+album_id: AHfP9hco-xyz789
+```
+
+## 亲自试一试
+
+准备好测试了吗？打开 [![Open Settings > Tools > Actions in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_actions.svg)](https://my.home-assistant.io/redirect/tools_actions/)，搜索此动作，填写各字段，然后选择 **执行动作**。无需编写一行 YAML，即可看到您的实际 实体 上会发生什么。
+
+## 仍然卡住了？
+
+要单独测试动作，可在自动化编辑器中使用 **Run action** 运行它，并查看它显示的消息。要查看自动化运行时该动作做了什么，请打开该次运行的追踪。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/index.md)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/index.md)。
+
+如果这些都没有帮助，Home Assistant 社区会很快提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你正在调用的动作以及你期望发生的结果，或在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant) 上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也可以解释动作，或者当你用日常语言描述需求时，为你推荐合适的动作。
+:::

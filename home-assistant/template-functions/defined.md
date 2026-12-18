@@ -1,0 +1,146 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 测试是否已定义：defined
+
+`defined` 测试用于检查某个变量是否已在当前模板上下文中定义。如果变量存在则返回 `true`，如果未定义则返回 `false`。
+
+当处理可能存在也可能不存在的变量时，此测试通常用来防止出错。例如，触发器 变量仅在 自动化 上下文中可用，而传递给脚本的可选变量并不总是会被设置。在访问变量之前先用 `defined` 进行测试，可以避免"未定义"错误，并让你据此分支处理逻辑。
+
+## 用法
+
+以下是使用此模板函数的方法。复制任意示例并根据你的设置进行调整。
+
+**作为测试**
+
+```jinja
+{% if my_variable is defined %}
+  Variable exists: {{ my_variable }}
+{% endif %}
+```
+
+输出（`string`）：`Variable exists: hello`
+
+## 函数签名
+
+签名是该模板函数的技术摘要。它显示了函数的名称、它接受的值（称为参数），以及每个参数期望的数据类型（例如一段文本或一个数字）。
+
+带有 `=` 且其后跟有值的函数参数是可选的。如果省略这些参数，将自动使用所示的默认值。
+
+不带 `=` 的函数参数通常是必需的。少数可选参数没有默认值，因此签名中它们同样不带 `=`。要确认某个参数是否为必需参数，请查看签名下方的参数列表。每个参数都标记为 **Required**（必需）或 **Optional**（可选）。
+
+最常见的没有默认值的可选参数是 `default`。`default` 参数用于设置函数无法产生结果时返回的值，例如，当 `float` 收到的文本不是数字时。如果省略 `default`，就没有回退值，因此大多数函数会引发错误，模板也会失败。每个函数的参数列表会说明具体会发生什么。如果设置了 `default`，函数将改为返回你设置的值。
+
+<details>
+<summary>如何阅读函数签名</summary>
+
+下面以 `round` 过滤器的签名为例：
+
+```text
+round(
+    value: Any,
+    precision: int = 0,
+    method: str = "common",
+    default: Any,
+) -> float | int | Any
+```
+
+- `round` 是函数的名称。
+- 括号内是参数。每个参数都有一个名称，其后是冒号和该参数期望的值类型。类型只是告诉你应传递哪种值。对于 `default: Any`，你传递的是任意类型的值，例如 `0` 或 `"unknown"`，而不是 `Any` 这个词。
+- `= 0` 和 `= "common"` 是默认值。你可以省略 `precision` 和 `method`，`round` 会使用这些默认值。
+- `default` 没有 `=`，但参数列表将 `default` 标记为可选。如果省略 `default`，且 `round` 收到的值不是数字，`round` 会引发错误。
+- `->` 显示函数返回值的类型。
+- 在签名中，`|` 表示"或"。该函数返回一个小数、一个整数，或你作为 `default` 传递的值。
+
+`round` 是一个过滤器，因此第一个参数 `value` 就是 `|` 之前的值。例如，`{{ 3.14159 | round(2) }}` 返回 `3.14`。
+
+你会最常看到的类型：
+
+- `str`：文本，例如 `"hello"`
+- `int`：整数，例如 `5`
+- `float`：小数，例如 `3.14`
+- `bool`：`true` 或 `false`
+- `list`：值列表，例如 `[1, 2, 3]`。`list[str]` 是一个文本列表。
+- `dict`：键值对的集合，例如 `{"name": "Kitchen"}`
+- `datetime` 和 `timedelta`：日期和时间，以及持续时间。详情请参阅[日期和时间](/home-assistant/docs/templating/dates-and-times/index.md)。
+- `None`：无值
+- `Any`：任意类型的值
+
+有些签名使用特殊形式：
+
+- `*args` 表示你可以传递任意数量的值，以逗号分隔。例如，`average(1, 2, 3)`。
+- `value | name(...)` 表示该函数是一个过滤器。`|` 之前的值会作为第一个参数传递给该过滤器。有些过滤器的签名（例如 `round` 的示例）则将该值显示为括号内的第一个参数。
+
+</details>
+
+```signature
+defined(
+    value: Any,
+) -> bool
+```
+
+### 函数参数
+
+可以向此测试提供以下参数。
+
+- **`value`**（`any`，必需）：要测试的变量。如果该变量在当前上下文中已定义，则返回 `true`。
+
+## 须知
+
+- 检查变量是否存在于当前上下文中，而不是检查它是否具有非空值。
+- 设置为 `None` 的变量会通过此测试。若要同时过滤掉这类变量，请使用 `is not none`。
+
+## 自己动手试试
+
+准备好测试了吗？打开 [![Open Settings > Tools > Template in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_template.svg)](https://my.home-assistant.io/redirect/tools_template/)，将示例粘贴到**模板编辑器**中，观察右侧的结果更新。编辑这些值，看看该函数如何适应你自己的 实体。
+
+## 更多示例
+
+在自动化和模板中会用到此功能的真实场景。复制任意示例，并根据你的设置进行调整。
+
+### 防护式访问触发器变量
+
+仅当 触发器 数据可用时才访问它。
+
+```jinja
+{% if trigger is defined %}
+  Triggered by: {{ trigger.entity_id }}
+{% else %}
+  No trigger context
+{% endif %}
+```
+
+输出（`string`）：`No trigger context`
+
+### 检查可选脚本变量
+
+优雅地处理 脚本 中的可选变量。
+
+```jinja
+{% if message is defined %}
+  {{ message }}
+{% else %}
+  Default notification text
+{% endif %}
+```
+
+输出（`string`）：`Default notification text`
+
+## 仍然遇到问题？
+
+Home Assistant 社区乐于快速提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你的模板和预期结果，或在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant) 上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也可以在你用通俗的语言描述需求时，为你解释或修复模板。
+:::
+
+## 相关模板函数
+
+这些函数与此函数搭配使用效果良好：
+
+- [测试是否未定义：undefined](/home-assistant/template-functions/undefined/index.md) - 测试变量是否未定义。
+
+- [Test if none: none](/home-assistant/template-functions/none/index.md) - 测试一个值是否为 None。
+
+- [设置默认值：default](/home-assistant/template-functions/default/index.md) - 如果变量未定义，则提供回退值。可选地还会替换 none、空值和 false 值。
+
+- [要求值已定义：is_defined](/home-assistant/template-functions/is_defined/index.md) - 如果值未定义则强制产生模板错误，确保变量在使用前已存在。

@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roborock - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-264d4dab65fc.e9de655764.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Roborock - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="如何将 Roborock 扫地机器人集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/roborock.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/roborock.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="如何将 Roborock 扫地机器人集成到 Home Assistant 的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/roborock.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="/home-assistant/images/screenshots/device-options.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/roborock.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="roborock"><a href="#roborock" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Roborock</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Roborock</strong> 集成 允许您将 <a href="https://us.roborock.com/pages/robot-vacuum-cleaner" target="_blank" rel="noopener noreferrer" class="rp-link">Roborock</a> 扫地机器人连接到 Home Assistant。Roborock 扫地机器人是智能家用清洁机器人，根据具体设备的不同，可能具备拖地功能、激光导航，以及更改清洁性能或家中位置等选项。此集成使您可以直接从 Home Assistant 控制和监控您的 Roborock 扫地机器人。</p>
+<p>该集成还支持自动化以及与其他智能家居设备的集成。例如，您可以在扫地机器人被困时发送通知，或在媒体播放器开始播放音乐时暂停扫地机器人。</p>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>此集成与已配对到官方 Roborock 应用的设备通信。虽然它最初是为扫地机器人开发的，但它也支持 Roborock 生态系统中的其他智能家居设备。</p>
+<h3 class="rp-toc-include" id="扫地机器人本地轮询云端回退"><a href="#扫地机器人本地轮询云端回退" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫地机器人（本地轮询，云端回退）</h3>
+<p>大多数扫地机器人使用混合通信模式。Home Assistant 使用本地通信进行命令和轮询，但在设置和回退控制方面依赖云端。</p>
+<ul>
+<li><strong>S、QV、Qrevo 和 Saros 系列：</strong> 完全支持。</li>
+<li><strong>Q 系列：</strong> 兼容性不一。虽然许多 Q 系列型号受支持，但较新的型号可能使用不同的协议，可能无法正常连接。如果您的型号不受支持，它可能通过原生 <a href="/home-assistant/integrations/matter/" class="rp-link">Matter</a> 集成提供部分本地控制。</li>
+</ul>
+<h3 class="rp-toc-include" id="非扫地机器人设备依赖云端"><a href="#非扫地机器人设备依赖云端" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>非扫地机器人设备（依赖云端）</h3>
+<p>与 Roborock 应用配对的非扫地机器人产品严格通过出站 MQTT 连接进行通信。这些设备<strong>不</strong>支持与 Home Assistant 的本地通信，完全依赖云端：</p>
+<ul>
+<li><strong>Roborock 洗地机（Dyad 系列）：</strong> 目前仅公开少量遥测和清洁传感器。</li>
+<li><strong>Roborock Zeo One（智能洗衣机/烘干机）：</strong> 公开洗涤周期状态、剩余时间以及特定的设备实体。</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<ol>
+<li>下载适用于 iOS 或 Android 的 Roborock 应用。</li>
+<li>创建账户并登录。</li>
+<li>将您的 Roborock 设备添加到 Roborock 应用（例如，通过扫描二维码）。</li>
+</ol>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Roborock hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=roborock" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=roborock" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Roborock</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>Email address</code></strong>：用于登录 Roborock 应用的电子邮件地址。添加 Roborock 集成时，验证码将发送到此电子邮件地址。</li>
+<li><strong><code>Roborock server Region</code></strong>：您的 Roborock 账户创建时所在的区域。除非遇到问题，否则请保持设置为 <strong>Auto</strong>。请参阅下方的故障排除步骤。</li>
+<li><strong><code>Verification code</code></strong>：添加 Roborock 集成时发送到您电子邮件地址的验证码。</li>
+</ul>
+<h2 class="rp-toc-include" id="选项"><a href="#选项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选项</h2>
+<p>要为 Roborock 定义选项，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>如果配置了多个 Roborock 实例，请选择要配置的实例。</p>
+</li>
+<li>
+<p>在卡片上，选择齿轮图标 [mdi:cog-outline]。</p>
+<ul>
+<li>如果卡片上没有齿轮图标，则该集成不支持此设备的选项。</li>
+</ul>
+<p><img src="/home-assistant/images/screenshots/device-options.png" alt="屏幕截图：显示&quot;设置 &gt; 设备与服务&quot;页面中集成卡片上的齿轮图标"/></p>
+</li>
+<li>
+<p>编辑选项，然后选择 <strong>提交</strong> 以保存更改。</p>
+</li>
+</ol>
+<p>可以配置此集成，以指定在地图上绘制哪些 Roborock 应用功能。</p>
+<ul>
+<li><strong><code>Charger</code></strong>：在地图上显示充电座。</li>
+<li><strong><code>Cleaned area</code></strong>：在地图上显示已清洁的区域。</li>
+<li><strong><code>Go-to path</code></strong>：在地图上显示前往路径。</li>
+<li><strong><code>Ignored obstacles</code></strong>：在地图上显示已忽略的障碍物。</li>
+<li><strong><code>Ignored obstacles with photo</code></strong>：在地图上显示带照片的已忽略障碍物。</li>
+<li><strong><code>Mop path</code></strong>：在地图上显示拖地路径。</li>
+<li><strong><code>No carpet zones</code></strong>：在地图上显示禁用地毯区域。</li>
+<li><strong><code>No-go zones</code></strong>：在地图上显示禁区</li>
+<li><strong><code>No mopping zones</code></strong>：在地图上显示禁拖区域。</li>
+<li><strong><code>Obstacles</code></strong>：在地图上显示障碍物。</li>
+<li><strong><code>Obstacles with photo</code></strong>：在地图上显示带照片的障碍物。</li>
+<li><strong><code>Path</code></strong>：在地图上显示路径。</li>
+<li><strong><code>Predicted path</code></strong>：在地图上显示预测路径。</li>
+<li><strong><code>Vacuum position</code></strong>：在地图上显示扫地机器人位置。</li>
+<li><strong><code>Virtual walls</code></strong>：在地图上显示虚拟墙。</li>
+<li><strong><code>Zones</code></strong>：在地图上显示区域。</li>
+<li><strong><code>Show background</code></strong>：在地图后面显示蓝色背景，而不是透明背景。</li>
+<li><strong><code>Show walls</code></strong>：在地图上显示墙壁。</li>
+<li><strong><code>Show rooms</code></strong>：在地图上显示房间。</li>
+</ul>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>此集成同时使用本地和云端 轮询，并通过 MQTT 接收云端推送事件。在可能的情况下优先使用本地通信。地图数据和例程始终通过云端获取，Dyad 和 Zeo 设备仅支持云端。</p>
+<p>此集成将使用云端 API 自动发现您的 Roborock 设备，并在支持的情况下获取与它们进行本地通信所需的信息。请确保您的 Home Assistant 实例能够与设备的本地 IP 通信。我们建议为您的 Roborock 扫地机器人设置静态 IP，以帮助避免将来出现问题。该设备通过端口 58867 通信。根据您的防火墙设置，您可能需要允许 Home Assistant 在该端口上与您的扫地机器人通信。</p>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<p>Roborock 设备具有多种功能，其中一些功能在某些设备上受支持，而在其他设备上则不受支持。只有您的设备支持的实体才会添加到您的集成中。</p>
+<h3 class="rp-toc-include" id="扫地机器人设备"><a href="#扫地机器人设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫地机器人设备</h3>
+<h4 class="rp-toc-include" id="vacuum"><a href="#vacuum" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Vacuum</h4>
+<p>Vacuum（吸尘器）实体能够控制扫地机器人可以执行的大多数操作，例如开始清洁、返回充电座或设置风速。</p>
+<h4 class="rp-toc-include" id="image"><a href="#image" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Image</h4>
+<ul>
+<li><strong>Map</strong>
+<ul>
+<li><strong>Description</strong>：显示您的 Roborock 扫地机器人清洁区域的实时地图。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="select"><a href="#select" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Select</h4>
+<ul>
+<li>
+<p><strong>Mop mode</strong></p>
+<ul>
+<li><strong>Description</strong>：描述如何拖地。在某些固件上，它被称为“拖地路线”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mop intensity</strong></p>
+<ul>
+<li><strong>Description</strong>：您希望扫地机器人拖地的力度。</li>
+</ul>
+</li>
+<li>
+<p><strong>Selected map</strong></p>
+<ul>
+<li><strong>Description</strong>：选择加载到扫地机器人上的地图。</li>
+</ul>
+</li>
+<li>
+<p><strong>Cleaning cycles</strong></p>
+<ul>
+<li><strong>Description</strong>：设置扫地机器人清洁每个区域的次数（1 次或 2 次）。</li>
+<li><strong>Availability</strong>：适用于 Q7 系列扫地机器人。</li>
+</ul>
+</li>
+<li>
+<p><strong>Empty mode</strong></p>
+<ul>
+<li><strong>Description</strong>：您可以设置“集尘模式”设置，包括 Max、Light、Balanced 和 Smart。</li>
+<li><strong>Availability</strong>：适用于配备自动集尘充电座的扫地机器人。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="binary-sensor"><a href="#binary-sensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Binary sensor</h4>
+<ul>
+<li>
+<p><strong>Charging</strong></p>
+<ul>
+<li><strong>Description</strong>：指示扫地机器人当前是否正在充电。</li>
+</ul>
+</li>
+<li>
+<p><strong>Cleaning</strong></p>
+<ul>
+<li><strong>Description</strong>：指示扫地机器人当前是否正在清洁。当机器人正在主动移动时，或当机器人电量低但清洁仍在进行中并将在稍后恢复而返回充电座时，此状态为开启。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mop attached</strong></p>
+<ul>
+<li><strong>Description</strong>：指示当前是否安装了拖布。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mop drying status</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在具有烘干功能的充电座上可用。指示拖布当前是否正在烘干。</li>
+</ul>
+</li>
+<li>
+<p><strong>Water box attached</strong></p>
+<ul>
+<li><strong>Description</strong>：指示当前是否安装了水箱。</li>
+</ul>
+</li>
+<li>
+<p><strong>Water shortage</strong></p>
+<ul>
+<li><strong>Description</strong>：指示水箱是否缺水 - 如果未检测到缺水，则为“Ok”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Cleaning fluid</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在具有清洁液功能的充电座上可用 - 指示充电座是否缺少清洁液，或清洁液容器未安装。</li>
+</ul>
+</li>
+<li>
+<p><strong>Clean water box</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在内置清水箱的充电座上可用。指示充电座是否已无清水，或清水箱未安装。</li>
+</ul>
+</li>
+<li>
+<p><strong>Dirty water box</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在内置污水箱的充电座上可用。指示污水箱是否已满，或污水箱未安装。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="sensor"><a href="#sensor" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sensor</h4>
+<ul>
+<li>
+<p><strong>Cleaning area</strong></p>
+<ul>
+<li><strong>Description</strong>：扫地机器人在当前运行中已清洁的面积。如果扫地机器人当前未在清洁，则为上次运行中清洁的面积。</li>
+</ul>
+</li>
+<li>
+<p><strong>Cleaning time</strong></p>
+<ul>
+<li><strong>Description</strong>：扫地机器人已清洁的时长。如果扫地机器人当前未在清洁，则为上次运行中清洁的时长。</li>
+</ul>
+</li>
+<li>
+<p><strong>Cleaning progress</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在部分较新的设备上可用 - 当前清洁已完成的百分比。</li>
+</ul>
+</li>
+<li>
+<p><strong>Dock error</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在非基础充电座上可用 - 扫地机器人或充电座的当前错误，如果没有错误则为“Ok”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Main brush time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议您更换主刷还剩多少时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mop drying remaining time</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在非基础充电座上可用 - 距离拖布烘干完成并可以继续清洁还剩多少时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Side brush time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议您更换边刷还剩多少时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Filter time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议您更换扫地机器人的空气滤网还剩多少时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Maintenance brush time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议您更换充电座的维护刷还剩多少时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Strainer time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议您更换充电座的滤网还剩多少时间。根据您的设备，这可能指水过滤器或清洁托盘。</li>
+</ul>
+</li>
+<li>
+<p><strong>Status</strong></p>
+<ul>
+<li><strong>Description</strong>：扫地机器人的当前状态。这通常描述当前正在执行的操作。例如，“spot_cleaning”或“docking”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Last clean begin</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人上次开始清洁的时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Last clean end</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人上次完成清洁的时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Total cleaning time</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人的累计清洁时长。</li>
+</ul>
+</li>
+<li>
+<p><strong>Total cleaning area</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人的累计清洁面积。</li>
+</ul>
+</li>
+<li>
+<p><strong>Total cleaning count</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人的累计清洁次数。</li>
+</ul>
+</li>
+<li>
+<p><strong>Vacuum error</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人的当前错误（如果存在）。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="time"><a href="#time" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Time</h4>
+<ul>
+<li>
+<p><strong>Do not disturb begin</strong></p>
+<ul>
+<li><strong>Description</strong>：启用_勿扰模式_后，扫地机器人在此时间点之后不会运行或发出语音。</li>
+</ul>
+</li>
+<li>
+<p><strong>Do not disturb end</strong></p>
+<ul>
+<li><strong>Description</strong>：启用_勿扰模式_后，扫地机器人在此时间点之前不会运行或发出语音。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="switch"><a href="#switch" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Switch</h4>
+<ul>
+<li>
+<p><strong>Child lock</strong></p>
+<ul>
+<li><strong>Description</strong>：这将禁用扫地机器人上的按钮。按下按钮时不会发生任何操作。</li>
+</ul>
+</li>
+<li>
+<p><strong>Status indicator light</strong></p>
+<ul>
+<li><strong>Description</strong>：这是扫地机器人顶部的 LED 灯。颜色会根据扫地机器人的状态而变化。</li>
+</ul>
+</li>
+<li>
+<p><strong>Do not disturb</strong></p>
+<ul>
+<li><strong>Description</strong>：这将在您在应用或时间实体中设置的时间段内启用_勿扰模式_。启用_勿扰模式_后，扫地机器人不会运行或发出语音。</li>
+</ul>
+</li>
+<li>
+<p><strong>Dust emptying</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在支持自动集尘的充电座上可用。指示充电座当前是否正在清空扫地机器人的集尘盒，并允许您开始或停止集尘。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mop washing</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在具有洗拖布功能的充电座上可用。指示拖布当前是否正在清洗，并允许您开始或停止清洗。</li>
+</ul>
+</li>
+<li>
+<p><strong>Mop drying</strong></p>
+<ul>
+<li><strong>Description</strong>：仅在具有烘干拖布功能的充电座上可用。指示拖布当前是否正在烘干，并允许您开始或停止烘干。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="number"><a href="#number" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Number</h4>
+<ul>
+<li><strong>Volume</strong>
+<ul>
+<li><strong>Description</strong>：这允许您控制机器人的语音音量。例如，当它说“开始清洁”时。这允许您将音量设置为 0%，而应用将其限制为 20%。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="button"><a href="#button" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Button</h4>
+<ul>
+<li><strong>Resolve dock error</strong>
+<ul>
+<li><strong>Availability</strong>：在提供 <strong>Dock error</strong> 传感器的受支持充电座上默认启用。</li>
+<li><strong>Description</strong>：在解决充电座错误的原因（例如，为空的清水箱加水）后，按下此按钮以确认当前的充电座错误。然后 Home Assistant 会刷新充电座状态。如果没有报告充电座错误，按下该按钮会显示错误且不发送任何命令。中断的清洁任务是否会恢复取决于设备。该按钮仅用于确认充电座错误。</li>
+</ul>
+</li>
+</ul>
+<p>以下维护按钮允许您重置扫地机器人上的各种维护项目。按下维护按钮后无法撤销。因此，维护按钮<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>，以确保不会被意外按下。</p>
+<ul>
+<li>
+<p><strong>Reset sensor consumable</strong></p>
+<ul>
+<li><strong>Description</strong>：扫地机器人上的传感器预计在使用 30 小时后进行清洁。</li>
+</ul>
+</li>
+<li>
+<p><strong>Reset side brush consumable</strong></p>
+<ul>
+<li><strong>Description</strong>：边刷预计每 200 小时更换一次。</li>
+</ul>
+</li>
+<li>
+<p><strong>Reset main brush consumable</strong></p>
+<ul>
+<li><strong>Description</strong>：主刷/滚刷预计每 300 小时更换一次。</li>
+</ul>
+</li>
+<li>
+<p><strong>Reset air filter</strong></p>
+<ul>
+<li><strong>Description</strong>：空气滤网预计每 150 小时更换一次。</li>
+</ul>
+</li>
+</ul>
+<p>此外，一些扫地机器人允许在应用中设置例程。对于每个这样的例程，都会创建一个按钮实体，允许您触发它。</p>
+<h3 class="rp-toc-include" id="dyad-设备"><a href="#dyad-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Dyad 设备</h3>
+<p>Roborock 洗地机目前通过 MQTT 连接公开一些实体 - 目前依赖云端。</p>
+<h4 class="rp-toc-include" id="sensor-1"><a href="#sensor-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sensor</h4>
+<ul>
+<li>
+<p><strong>Status</strong></p>
+<ul>
+<li><strong>Description</strong>：您的扫地机器人的当前状态。这通常描述当前正在执行的操作。例如，“drying”或“charging”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Battery</strong></p>
+<ul>
+<li><strong>Description</strong>：您设备的当前电量。</li>
+</ul>
+</li>
+<li>
+<p><strong>Filter time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议清洁/更换您的滤网还有多长时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Brush time left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离 Roborock 建议清洁/更换您的刷子还有多长时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Error</strong></p>
+<ul>
+<li><strong>Description</strong>：设备的当前错误（如果存在），否则为“None”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Total cleaning time</strong></p>
+<ul>
+<li><strong>Description</strong>：您使用洗地机清洁的总时长。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="zeo-实体"><a href="#zeo-实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zeo 实体</h3>
+<p>Roborock Zeo One 目前通过 MQTT 连接公开一些实体 - 目前依赖云端。</p>
+<h4 class="rp-toc-include" id="sensor-2"><a href="#sensor-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Sensor</h4>
+<ul>
+<li>
+<p><strong>State</strong></p>
+<ul>
+<li><strong>Description</strong>：您的洗衣机的当前状态。例如，“washing”或“rinsing”。</li>
+</ul>
+</li>
+<li>
+<p><strong>Countdown</strong></p>
+<ul>
+<li><strong>Description</strong>：距离机器启动的倒计时。</li>
+</ul>
+</li>
+<li>
+<p><strong>Washing left</strong></p>
+<ul>
+<li><strong>Description</strong>：距离您的洗衣机完成洗涤的剩余时间。</li>
+</ul>
+</li>
+<li>
+<p><strong>Error</strong></p>
+<ul>
+<li><strong>Description</strong>：Zeo 的当前错误（如果存在）。</li>
+</ul>
+</li>
+</ul>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>本集成遵循标准的集成移除流程，无需额外步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="常见问题"><a href="#常见问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>常见问题</h2>
+<h3 class="rp-toc-include" id="我可以在此集成的同时使用-mi-home-应用吗"><a href="#我可以在此集成的同时使用-mi-home-应用吗" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我可以在此集成的同时使用 Mi Home 应用吗？</h3>
+<p>不可以。此集成需要来自 Roborock 应用的信息才能完成设置，并使用 Roborock 的协议与您的设备通信。您必须已将扫地机器人同步到 Roborock 应用。</p>
+<h3 class="rp-toc-include" id="我可以屏蔽此设备的互联网访问吗"><a href="#我可以屏蔽此设备的互联网访问吗" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我可以屏蔽此设备的互联网访问吗？</h3>
+<p>不可以。当扫地机器人断开互联网连接时，它会阻止其本地 API，直到能够连接到 Roborock 服务器。不过，当通过 Matter 连接时，扫地机器人可以完全离线工作，但控制和传感器功能会受到限制。</p>
+<h3 class="rp-toc-include" id="支持哪些设备"><a href="#支持哪些设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持哪些设备？</h3>
+<p>如果您能将设备添加到 Roborock 应用中，那么它就是受支持的。不过，一些较旧的扫地机器人（如 Roborock S5）必须通过 Mi Home 应用连接，并可通过 <a href="/home-assistant/integrations/xiaomi_miio/" class="rp-link">Xiaomi Miio</a> 集成在 Home Assistant 中设置。</p>
+<h3 class="rp-toc-include" id="你们将支持哪些功能"><a href="#你们将支持哪些功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>你们将支持哪些功能？</h3>
+<p>我们正在努力为核心集成添加大量功能。我们已经逆向工程了超过 <a href="https://python-roborock.readthedocs.io/en/latest/api_commands.html" target="_blank" rel="noopener noreferrer" class="rp-link">100 个命令</a>。目前文档还非常简陋，我们正在寻找用户帮助我们使其更加完善。以下是我们计划添加到 Home Assistant Core 的一些功能。在添加这些功能的过程中，恳请您耐心等待。</p>
+<ul>
+<li>基座控制</li>
+<li>手动遥控扫地机器人</li>
+<li>查看摄像头画面</li>
+</ul>
+<h3 class="rp-toc-include" id="如何清洁特定房间"><a href="#如何清洁特定房间" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如何清洁特定房间？</h3>
+<ol>
+<li>前往您的 Roborock 设备的扫地机器人实体。</li>
+<li>选择齿轮图标按钮。</li>
+<li>选择<strong>将扫地机器人房间映射到区域</strong>。</li>
+<li>将 Roborock 房间映射到您的 Home Assistant 区域，并选择<strong>保存</strong>。</li>
+<li>返回扫地机器人实体，选择<strong>按区域清扫</strong>。</li>
+<li>选择您的区域，然后选择<strong>清扫</strong>。</li>
+</ol>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+Roborock 扫地机器人不支持按特定房间顺序进行清扫。</p></div></div>
+<p>要多次清洁房间，请参阅<a href="#automation-clean-rooms-more-than-once" class="rp-link">自动化：多次清洁房间</a>。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<h3 class="rp-toc-include" id="扫地机器人仅支持轮询"><a href="#扫地机器人仅支持轮询" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫地机器人仅支持轮询</h3>
+<p>Roborock 集成每 30 秒轮询一次您的扫地机器人，扫地机器人本身不提供基于推送的更新。应用也大约每 2 秒轮询一次扫地机器人。这意味着无法实现基于推送的更新。如果您希望从扫地机器人获得基于推送的更新，可以通过 Matter 连接它，但仅支持少数实体。</p>
+<h3 class="rp-toc-include" id="扫地机器人需要访问云端"><a href="#扫地机器人需要访问云端" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>扫地机器人需要访问云端</h3>
+<p>尽管此集成的 IoT 类别为本地轮询，但与其他基于云的集成一样，它需要访问云端才能工作。</p>
+<h3 class="rp-toc-include" id="区域清扫无法设置清扫次数"><a href="#区域清扫无法设置清扫次数" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>区域清扫无法设置清扫次数</h3>
+<p><a href="/home-assistant/actions/vacuum.clean_area/" class="rp-link">使用扫地机器人清洁区域</a>动作和<strong>按区域清扫</strong>无法让您选择扫地机器人清洁每个房间的次数。要多次清洁房间，请改为发送带有 <code>repeat</code> 选项的 <code>app_segment_clean</code> 命令。请参阅<a href="#automation-clean-rooms-more-than-once" class="rp-link">自动化：多次清洁房间</a>。</p>
+<h3 class="rp-toc-include" id="云端-api-的速率限制"><a href="#云端-api-的速率限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>云端 API 的速率限制</h3>
+<p>Roborock 云端允许一定数量的请求，超过后它会决定封禁您的 IP 地址。为了应对这一点，此集成所基于的 Python 包中内置了速率限制。这是为了尽量防止您的实例对 Roborock 服务器造成过大压力，从而导致任何形式的 IP 封禁。</p>
+<h4 class="rp-toc-include" id="原因"><a href="#原因" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>原因</h4>
+<p>如果您的扫地机器人电量耗尽、进入休眠或关机，Home Assistant 可能会联系云端 API。如果您有一个脚本在集成不可用时自动重新加载它，那么您会频繁重新加载，这会导致触发速率限制。</p>
+<p>Home Assistant 中诸如 <a href="#action-get-vacuum-current-position" class="rp-link"><code>get vacuum current position</code></a> 之类的动作会使用云端 API，如果频繁使用可能会触发速率限制。</p>
+<h4 class="rp-toc-include" id="症状"><a href="#症状" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状</h4>
+<p>除非您选择忽略，否则 Home Assistant 会以<strong>修复问题</strong>的形式通知您，并在日志中提供有关速率限制的信息。在足够多的轮询之后，速率限制将生效并停止轮询云端，这将导致所有实体变为不可用。</p>
+<p>有关如何修复<a href="#the-integration-tells-me-it-cannot-reach-my-vacuum-and-is-using-the-cloud-api-and-that-this-is-not-supported-or-i-am-having-any-networking-issues" class="rp-link">此问题</a>的信息</p>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="我收到无效或没有用户协议的错误---但我的应用中什么也没显示"><a href="#我收到无效或没有用户协议的错误---但我的应用中什么也没显示" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我收到无效或没有用户协议的错误 - 但我的应用中什么也没显示</h3>
+<p>Roborock 服务器要求在使用 API 之前接受用户协议，这可能会在设置过程中阻止 Home Assistant。此外，即使您之前已经接受过，Roborock 也可能要求您重新输入用户协议。要让 Home Assistant 使用 Roborock API，您需要执行以下步骤：</p>
+<ol>
+<li>打开您的 Roborock 应用。</li>
+<li>打开<strong>个人资料</strong> &gt; <strong>关于我们</strong> &gt; <strong>用户协议与隐私政策</strong>。</li>
+<li>点击<strong>撤销授权</strong>。</li>
+<li>重新登录并接受该协议。</li>
+<li>重新加载 Roborock 集成！</li>
+</ol>
+<h3 class="rp-toc-include" id="集成告诉我无法连接到我的扫地机器人正在使用云端-api且这不受支持或者我遇到了网络问题"><a href="#集成告诉我无法连接到我的扫地机器人正在使用云端-api且这不受支持或者我遇到了网络问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集成告诉我无法连接到我的扫地机器人，正在使用云端 API，且这不受支持，或者我遇到了网络问题</h3>
+<p>有关<a href="#rate-limiting-on-the-cloud-api" class="rp-link">此问题</a>的原因和症状的信息</p>
+<p>解决此问题所需的步骤取决于您的网络设置。以下是一些通用的故障排除步骤：</p>
+<ol>
+<li>确保您的扫地机器人可以通过端口 8883（MQTT）进行出站访问，以便与云端服务器通信。</li>
+<li>确保允许您的扫地机器人通过 TCP 58867 和 UDP 58866 直接与 Home Assistant 实例的内部 IP 地址通信。</li>
+<li>如果您使用全网范围的广告或 DNS 拦截器（如 Pi-hole、AdGuard Home 或 NextDNS），请确保将 Roborock 扫地机器人的 IP 地址完全排除在过滤之外。过于激进的广告拦截列表可能会无意中破坏本地握手协议，迫使 Home Assistant 通过云端连接到它。</li>
+<li>Roborock 扫地机器人非常依赖稳定的本地握手。建议登录路由器的管理界面，为您的扫地机器人分配静态 IP / DHCP 保留，以防止在 DHCP 租约续订时连接中断。</li>
+<li>检查路由器的网页。如果设备正在失去连接，您需要专注于提高 Wi-Fi 网络的性能。
+如果您无法登录路由器的网页，可以在 Roborock 应用中，前往<strong>设置</strong> &gt; <strong>产品信息</strong> &gt; <strong>Wi-Fi 名称</strong>，您应该能看到其信号强度。</li>
+</ol>
+<h3 class="rp-toc-include" id="我的设备会随机短暂地变为不可用---我该如何解决这个问题"><a href="#我的设备会随机短暂地变为不可用---我该如何解决这个问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我的设备会随机短暂地变为不可用 - 我该如何解决这个问题？</h3>
+<p>扫地机器人会随机断开互联网连接约一分钟，然后自动重新连接。这会导致集成变为不可用，直到扫地机器人重新可访问。这不是集成的问题，而是集成在对设备的状态做出反应。</p>
+<h3 class="rp-toc-include" id="尽管我的账户中有设备但集成告诉我没有找到任何设备"><a href="#尽管我的账户中有设备但集成告诉我没有找到任何设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>尽管我的账户中有设备，但集成告诉我没有找到任何设备。</h3>
+<p>某些设备尚不受支持，因为它们使用与其他设备不同的协议。请确保您使用的是最新版本的 Home Assistant。</p>
+<h3 class="rp-toc-include" id="当我尝试添加集成时---它说我的地区不正确"><a href="#当我尝试添加集成时---它说我的地区不正确" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>当我尝试添加集成时 - 它说我的地区不正确</h3>
+<p>我们建议为您的地区使用&quot;Auto&quot;设置。如果因为您在多个地区拥有账户而无法使用，请尝试以下步骤：</p>
+<ol>
+<li>如果您曾在错误的 Roborock 服务器地区意外创建了 Roborock 账户，请使用 Roborock 应用将其删除。</li>
+<li>您账户的 Roborock 服务器地区可能并不总是与您实际所在的国家/地区相关联。在设置集成时，您可以选择要登录的 Roborock 服务器地区，有四个可用选项：US、EU、RU 或 CN，您可能需要尝试与预期不同的地区。大多数位于俄罗斯或中国以外的用户都在 US 和 EU Roborock 服务器地区。</li>
+<li>应用中显示的&quot;Region&quot;实际上是您的账户注册所在的国家/地区。它并不总是与集成所寻找的地区相匹配。</li>
+</ol>
+<h2 class="rp-toc-include" id="roborock-集成自动化"><a href="#roborock-集成自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Roborock 集成自动化</h2>
+<p>Roborock 集成允许直接控制您的扫地机器人，但只有连接到更广泛的 Home Assistant 生态系统时，它的真正潜力才能得到释放。</p>
+<h3 class="rp-toc-include" id="自动化离家时清扫"><a href="#自动化离家时清扫" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：离家时清扫</h3>
+<p>与其将扫地机器人安排在您可能在家或正在开工作会议的固定时间运行，不如在您的警报系统布防为&quot;离家&quot;的那一刻自动触发全面清扫。</p>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+在警报系统布防时运行扫地机器人可能会误触发运动传感器（PIR）并导致意外警报。仅当您的运动传感器对宠物免疫、位于扫地机器人的路径之外，或者您能够可靠地远程验证家庭安全（例如，通过安防摄像头）以在紧急服务出动之前确认是否真的发生入室盗窃时，才使用此自动化。</p></div></div>
+<ul>
+<li><strong>触发器</strong>：<code>alarm_control_panel.home_alarm</code> 被设置为 <code>&quot;armed_away&quot;</code>。</li>
+<li><strong>条件</strong>：<code>vacuum.roborock_s8</code> 为 <code>&quot;docked&quot;</code>。</li>
+<li><strong>动作</strong>：<code>vacuum.start</code> 启动扫地机器人，在所有人离家时清扫房屋。</li>
+</ul>
+<details>
+<summary>报警设为 armed away 后打扫房屋的 YAML 示例</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Vacuum: Clean when house is empty&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Triggers a full clean when the house alarm is armed to away.&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> alarm_control_panel.home_alarm</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;armed_away&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> vacuum.roborock_s8</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    state</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;docked&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> vacuum.start</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> vacuum.roborock_s8</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> single</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h3 class="rp-toc-include" id="自动化烹饪后的厨房清洁"><a href="#自动化烹饪后的厨房清洁" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：烹饪后的厨房清洁</h3>
+<p>烹饪常常会在炉灶附近留下碎屑或溢出物。您可以自动化您的 Roborock，当您的智能炉灶或烤箱关闭时，让它直接前往厨房进行清理。</p>
+<ul>
+<li><strong>触发器</strong>：<code>switch.smart_hob_power</code> 切换到 <code>&quot;off&quot;</code> 并持续一分钟。</li>
+<li><strong>条件</strong>：<code>vacuum.roborock_s8</code> 为 <code>&quot;docked&quot;</code>。</li>
+<li><strong>动作</strong>：<code>vacuum.clean_area</code> 并设置 <code>cleaning_area_id: kitchen</code>，在烹饪完成后启动扫地机器人清洁厨房。</li>
+</ul>
+<details>
+<summary>灶台关闭一分钟后打扫厨房的 YAML 示例</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Vacuum: Clean kitchen after cooking&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Sends the vacuum to the kitchen zone 1 minute after the stovetop turns off.&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> single</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.smart_hob_power</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    from</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;on&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    to</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;off&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    for</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      minutes</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> 1 minute</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> vacuum.roborock_s8</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    state</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;docked&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> vacuum.clean_area</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> vacuum.roborock_s8</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      cleaning_area_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> kitchen</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<h3 class="rp-toc-include" id="自动化多次清洁房间"><a href="#自动化多次清洁房间" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：多次清洁房间</h3>
+<p>让扫地机器人每天 10:00 清洁某些房间三次。要查找房间的 ID 编号，请使用<a href="/home-assistant/actions/roborock.get_maps/" class="rp-link">获取地图</a>动作。</p>
+<ul>
+<li><strong>触发器</strong>：时间
+<ul>
+<li><strong>时间</strong>：<code>10:00:00</code></li>
+</ul>
+</li>
+<li><strong>动作</strong>：向扫地机器人发送命令
+<ul>
+<li><strong>目标</strong>：您的 Roborock 扫地机器人</li>
+<li><strong>命令</strong>：<code>app_segment_clean</code></li>
+<li><strong>参数</strong>：包含一个条目的列表。以 YAML 模式输入，如示例所示。该条目有两个键：
+<ul>
+<li><code>segments</code>：要清洁的房间的 ID 编号。</li>
+<li><code>repeat</code>：清扫次数，从 1 到 3。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>打扫两个房间三次的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Vacuum: Clean rooms three times&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: time</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      at: &quot;10:00:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: vacuum.send_command</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: vacuum.roborock_s8</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        command: app_segment_clean</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        params:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        # Replace these IDs with the room IDs from the Get maps action</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - segments:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">              - 16</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">              - 17</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">            repeat: 3</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#扫地机器人本地轮询云端回退" class="rp-toc-item rp-link" title="扫地机器人（本地轮询，云端回退）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫地机器人（本地轮询，云端回退）</span></a><a href="#非扫地机器人设备依赖云端" class="rp-toc-item rp-link" title="非扫地机器人设备（依赖云端）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">非扫地机器人设备（依赖云端）</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#选项" class="rp-toc-item rp-link" title="选项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">选项</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#扫地机器人设备" class="rp-toc-item rp-link" title="扫地机器人设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫地机器人设备</span></a><a href="#vacuum" class="rp-toc-item rp-link" title="Vacuum" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Vacuum</span></a><a href="#image" class="rp-toc-item rp-link" title="Image" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Image</span></a><a href="#select" class="rp-toc-item rp-link" title="Select" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Select</span></a><a href="#binary-sensor" class="rp-toc-item rp-link" title="Binary sensor" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Binary sensor</span></a><a href="#sensor" class="rp-toc-item rp-link" title="Sensor" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Sensor</span></a><a href="#time" class="rp-toc-item rp-link" title="Time" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Time</span></a><a href="#switch" class="rp-toc-item rp-link" title="Switch" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Switch</span></a><a href="#number" class="rp-toc-item rp-link" title="Number" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Number</span></a><a href="#button" class="rp-toc-item rp-link" title="Button" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Button</span></a><a href="#dyad-设备" class="rp-toc-item rp-link" title="Dyad 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Dyad 设备</span></a><a href="#sensor-1" class="rp-toc-item rp-link" title="Sensor" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Sensor</span></a><a href="#zeo-实体" class="rp-toc-item rp-link" title="Zeo 实体" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Zeo 实体</span></a><a href="#sensor-2" class="rp-toc-item rp-link" title="Sensor" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Sensor</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a><a href="#常见问题" class="rp-toc-item rp-link" title="常见问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">常见问题</span></a><a href="#我可以在此集成的同时使用-mi-home-应用吗" class="rp-toc-item rp-link" title="我可以在此集成的同时使用 Mi Home 应用吗？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我可以在此集成的同时使用 Mi Home 应用吗？</span></a><a href="#我可以屏蔽此设备的互联网访问吗" class="rp-toc-item rp-link" title="我可以屏蔽此设备的互联网访问吗？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我可以屏蔽此设备的互联网访问吗？</span></a><a href="#支持哪些设备" class="rp-toc-item rp-link" title="支持哪些设备？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">支持哪些设备？</span></a><a href="#你们将支持哪些功能" class="rp-toc-item rp-link" title="你们将支持哪些功能？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">你们将支持哪些功能？</span></a><a href="#如何清洁特定房间" class="rp-toc-item rp-link" title="如何清洁特定房间？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">如何清洁特定房间？</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#扫地机器人仅支持轮询" class="rp-toc-item rp-link" title="扫地机器人仅支持轮询" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫地机器人仅支持轮询</span></a><a href="#扫地机器人需要访问云端" class="rp-toc-item rp-link" title="扫地机器人需要访问云端" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">扫地机器人需要访问云端</span></a><a href="#区域清扫无法设置清扫次数" class="rp-toc-item rp-link" title="区域清扫无法设置清扫次数" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">区域清扫无法设置清扫次数</span></a><a href="#云端-api-的速率限制" class="rp-toc-item rp-link" title="云端 API 的速率限制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">云端 API 的速率限制</span></a><a href="#原因" class="rp-toc-item rp-link" title="原因" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">原因</span></a><a href="#症状" class="rp-toc-item rp-link" title="症状" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#我收到无效或没有用户协议的错误---但我的应用中什么也没显示" class="rp-toc-item rp-link" title="我收到无效或没有用户协议的错误 - 但我的应用中什么也没显示" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我收到无效或没有用户协议的错误 - 但我的应用中什么也没显示</span></a><a href="#集成告诉我无法连接到我的扫地机器人正在使用云端-api且这不受支持或者我遇到了网络问题" class="rp-toc-item rp-link" title="集成告诉我无法连接到我的扫地机器人，正在使用云端 API，且这不受支持，或者我遇到了网络问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集成告诉我无法连接到我的扫地机器人，正在使用云端 API，且这不受支持，或者我遇到了网络问题</span></a><a href="#我的设备会随机短暂地变为不可用---我该如何解决这个问题" class="rp-toc-item rp-link" title="我的设备会随机短暂地变为不可用 - 我该如何解决这个问题？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">我的设备会随机短暂地变为不可用 - 我该如何解决这个问题？</span></a><a href="#尽管我的账户中有设备但集成告诉我没有找到任何设备" class="rp-toc-item rp-link" title="尽管我的账户中有设备，但集成告诉我没有找到任何设备。" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">尽管我的账户中有设备，但集成告诉我没有找到任何设备。</span></a><a href="#当我尝试添加集成时---它说我的地区不正确" class="rp-toc-item rp-link" title="当我尝试添加集成时 - 它说我的地区不正确" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">当我尝试添加集成时 - 它说我的地区不正确</span></a><a href="#roborock-集成自动化" class="rp-toc-item rp-link" title="Roborock 集成自动化" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Roborock 集成自动化</span></a><a href="#自动化离家时清扫" class="rp-toc-item rp-link" title="自动化：离家时清扫" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：离家时清扫</span></a><a href="#自动化烹饪后的厨房清洁" class="rp-toc-item rp-link" title="自动化：烹饪后的厨房清洁" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：烹饪后的厨房清洁</span></a><a href="#自动化多次清洁房间" class="rp-toc-item rp-link" title="自动化：多次清洁房间" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：多次清洁房间</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

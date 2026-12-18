@@ -1,0 +1,81 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["faf"],{Aw(e,s,i){i.N(s);var a=i.r("X1"),r=i.r("l");function n(e){let s={a:"a",em:"em",h1:"h1",h2:"h2",img:"img",li:"li",p:"p",strong:"strong",ul:"ul",...r.R(),...e.components};return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsxs)(s.h1,{id:"2025-年路线图以集体智慧打造真正的智能家居",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#2025-年路线图以集体智慧打造真正的智能家居",children:"#"}),"2025 年路线图：以集体智慧打造真正的智能家居"]}),`
+`,(0,a.jsx)(s.img,{alt:"Devices, Automations, Dashboards, Voice & Music, Frontend",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/roadmap-2025-cover.png",className:"no-shadow"}),`
+`,(0,a.jsxs)(s.p,{children:["距离我们发布 Home Assistant 的",(0,a.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-2024h1/index.html",children:"首份路线图"}),"已经过去一年了，是时候发布今年的第一次更新了！在 2025 年，我们将延续让 Home Assistant 对您家中的每个人都更易于使用的方向，并更进一步，让智能家居更加直观、主动和用户友好。🚀"]}),`
+`,(0,a.jsxs)(s.p,{children:["这一切的核心是帮助 Home Assistant 在上下文中理解设备，并通过一个名为 Device Database 的新项目，对每一款与 Home Assistant 兼容的设备进行编目。我们将以 Home Assistant 的方式来实现——借助我们社区的力量和集体智慧。（……但这还不是全部！路线图还涵盖了我们计划投入精力的许多产品领域，从自动化到语音再到仪表盘，",(0,a.jsx)(s.a,{href:"#and-thats-not-all-for-this-year",children:"以及更多"}),"！）"]}),`
+`,(0,a.jsxs)(s.p,{children:["如果您对我们的路线图还不熟悉，或者好奇它们如何指导 Home Assistant 的开发，请务必阅读",(0,a.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-introduction/index.html",children:"我们对 Home Assistant 路线图的介绍"}),"。一如既往，您的反馈对我们极其宝贵，欢迎在评论中分享您的想法。"]}),`
+`,`
+`,(0,a.jsxs)(s.ul,{children:[`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#one-year-on-the-road",children:"一年之路"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#the-smart-home-administrator-as-an-inventor",children:"作为发明家的智能家居管理员"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#from-shared-wisdom-to-collective-intelligence",children:"从共享智慧到集体智慧"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#putting-devices-in-context",children:"将设备置于上下文中"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#introducing-the-device-database",children:"Device Database 介绍"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#and-thats-not-all-for-this-year",children:"今年还不止这些！"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"#laying-the-groundwork-for-a-truly-smart-home",children:"为真正的智能家居奠定基础"})}),`
+`]}),`
+`,`
+`,`
+`,(0,a.jsxs)(s.h2,{id:"一年之路",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#一年之路",children:"#"}),"一年之路"]}),`
+`,(0,a.jsxs)(s.p,{children:["去年，我们发布了",(0,a.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-2024h1/index.html",children:"首份路线图"}),"——它不仅仅是纸上的计划。它标志着 Home Assistant 新篇章的开启：我们明确了方向，设定了雄心勃勃的目标，并邀请整个社区与我们同行。"]}),`
+`,(0,a.jsxs)(s.p,{children:["在 ",(0,a.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-2024h1/index.html",children:"2024 年"}),'，我们专注于打造一个具有高"家庭认可度"（Home Approval Factor）的智能家居：帮助智能家居的维护者和居住者无需成为专家，就能从 Home Assistant 中获得更多价值。为此，我们改进了家庭所有成员都会接触到的触点，例如自动化、仪表盘和语音交互，同时为我们的高级用户和管理员保留了平台的强大功能与深度。']}),`
+`,(0,a.jsx)(s.p,{children:"真正的挑战在于从零开始构建一份路线图。这不仅意味着要仔细梳理并确定每一项功能请求的优先级，还要提高透明度，在组织内部和社区中建立对路线图的信任，使其成为能够指导项目发展的灯塔。得益于全球社区的反馈、热情和贡献，我们取得了巨大的进步。在过去一年里，我们解决了一些最大的痛点，例如拖放式仪表盘的改进、自动化分组、标准化的语音助手硬件、更好的自动备份等等。"}),`
+`,(0,a.jsxs)(s.p,{children:["现在，在 2025 年，我们已准备好为下一个重大飞跃奠定基础：通过我们的集体努力和智慧，让 Home Assistant 变得",(0,a.jsx)(s.em,{children:"真正智能"}),"。"]}),`
+`,(0,a.jsxs)(s.h2,{id:"作为发明家的智能家居管理员",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#作为发明家的智能家居管理员",children:"#"}),"作为发明家的智能家居管理员"]}),`
+`,(0,a.jsx)(s.p,{children:'"家庭认可度"意味着一个成功的智能家居不仅对搭建它的人很棒，也要对住在那里的每个人都很好。无论是您的伴侣、孩子还是室友，我们都希望 Home Assistant 对整个家庭来说都直观且贴心。'}),`
+`,(0,a.jsx)(s.p,{children:"从某种意义上说，成为一名智能家居管理员就像成为一名发明家（或者用我们的话说，产品经理）。要成为一名优秀的发明家，您需要了解您的用户。他们的需求是什么？您可以发明什么解决方案来解决他们的问题？您如何知道自己解决了他们的问题？您能否改进这个解决方案？"}),`
+`,(0,a.jsx)(s.p,{children:"Home Assistant 为我们的管理员提供了所有的构建模块，让他们可以随心所欲地构建任何东西，尽情发挥想象力。更棒的是，得益于我们去年所做的改进，这一切比以往任何时候都更容易！然而，这也是一张白纸的诅咒。为小众问题发明有趣且高度个性化的解决方案是 Home Assistant 的一大魅力，但有时，维护智能家居可能是一件苦差事——并非每个问题都需要重新发明轮子。"}),`
+`,(0,a.jsxs)(s.p,{children:["现实情况是，根据我们的",(0,a.jsx)(s.a,{href:"/home-assistant/blog/2025-04-16-state-of-the-open-home-recap/index.html#research",children:"社区调查"}),"，在长期使用 Home Assistant 的用户中，只有 46% 的伴侣和仅 27% 的孩子会直接与 Home Assistant 交互。这是一个巨大的差距，也凸显了一个更广泛的挑战：即使是最有经验的智能家居管理员，也不一定能完全了解家庭的需求。他们可能直到出了问题才意识到什么会有帮助。而且，期望每个人都是万事通也是不合理的——从自动化到仪表盘，再到新用户的引导。"]}),`
+`,(0,a.jsxs)(s.h2,{id:"从共享智慧到集体智慧",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#从共享智慧到集体智慧",children:"#"}),"从共享智慧到集体智慧"]}),`
+`,(0,a.jsx)(s.p,{className:"img",children:(0,a.jsx)(s.img,{alt:"wisdom spread across social, chats, and videos",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/shared-wisdom.jpg"})}),`
+`,(0,a.jsx)(s.p,{children:"现在，如果一位智能家居管理员想要改进自己的配置，他们必须四处搜寻——翻遍我们的社区论坛、GitHub 仓库、Reddit 帖子、YouTube 视频、Discord 聊天……应有尽有——试图找到适用于自己特定情况的技巧和窍门。你们每天都在彼此分享令人惊叹的智慧，但其中很多内容是分散的、短暂的，或者需要大量定制才能应用。"}),`
+`,(0,a.jsx)(s.p,{children:"我们认为是时候有一个更智能的系统了。"}),`
+`,(0,a.jsx)(s.p,{children:"如果 Home Assistant 能够从我们社区的最佳创意中学习，并利用这些知识主动提出改进建议，会怎样？如果它能够根据其他人在类似情况下的做法来引导用户，又会怎样？这就是我们努力实现的愿景：利用集体智慧来驱动一个真正智能的家居。"}),`
+`,(0,a.jsx)(s.p,{className:"img",children:(0,a.jsx)(s.img,{alt:"organized shared wisdom is collective intelligence",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/collective-intelligence.jpg"})}),`
+`,(0,a.jsxs)(s.p,{children:["为了实现这一目标，Home Assistant 需要",(0,a.jsx)(s.em,{children:"理解"}),"家中有什么。每个家庭里都有人、空间和设备。今年，我们将从帮助 Home Assistant 从以下两个方面理解设备开始：（1）",(0,a.jsx)(s.strong,{children:"上下文"}),"：每个设备是什么以及如何使用；（2）",(0,a.jsx)(s.strong,{children:"信息"}),"：每一款与 Home Assistant 兼容的设备以及它的支持情况。"]}),`
+`,(0,a.jsxs)(s.h2,{id:"将设备置于上下文中",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#将设备置于上下文中",children:"#"}),"将设备置于上下文中"]}),`
+`,(0,a.jsx)(s.p,{children:"如今，Home Assistant 中的大多数设备都以一组实体的形式呈现：这里是一个温度传感器，那里是一个开关。这是有意为之的设计——我们希望在配置系统时提供极致的灵活性，并将继续这样做。然而，这并非没有缺点。"}),`
+`,(0,a.jsx)(s.p,{className:"img",children:(0,a.jsx)(s.img,{alt:"Fridge as a series of entities",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/devices-without-context.jpg"})}),`
+`,(0,a.jsx)(s.p,{children:"例如，我们并不总是知道这些实体共同构成了，比如说，一台冰箱——它本质上是一个自成一体的小房子：它可能有温度传感器、门传感器、一盏灯等等，但 Home Assistant 无法将它们视为房间里的其他传感器或灯。没有这种上下文，Home Assistant 除了让用户从零开始构建自己的仪表盘和自动化之外，能做的并不多。"}),`
+`,(0,a.jsx)(s.p,{children:"随着您添加更多设备，实体会不断堆积，Home Assistant 开始无法理清家中实际有什么。您的智能家居应该随着设备的增加而变得更强大，但维护它们的难度也在呈指数级增长。"}),`
+`,(0,a.jsxs)(s.p,{children:["当我们",(0,a.jsx)(s.strong,{children:"将设备置于上下文中"}),"时，一切都会改变。一台冰箱不再仅仅是一列实体——它成为一个真正的设备，可以拥有专属的仪表盘、默认自动化和情境语音命令。"]}),`
+`,(0,a.jsx)(s.p,{className:"img",children:(0,a.jsx)(s.img,{alt:"Dashboards, Automation and Voice in context",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/device-context.jpg"})}),`
+`,(0,a.jsx)(s.p,{children:"以下是上下文如何在整个平台上解锁更流畅的体验："}),`
+`,(0,a.jsxs)(s.ul,{children:[`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.strong,{children:"语音："}),' Assist 目前可以在知道设备所在区域的情况下找到正确的传感器。未来，我们还可以智能地从语音查询中排除不相关的传感器。例如，"厨房的温度是多少？"不应该返回冰箱冷冻室的内部温度。']}),`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.strong,{children:"仪表盘："})," 集成可以从一开始就提供定制的卡片和仪表盘，提供更加流畅的体验。例如，我们可以提供一个冰箱仪表盘。它也适用于其他设备。想象一下汽车仪表盘或 3D 打印机仪表盘。"]}),`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.strong,{children:"自动化："}),' 通过了解用户拥有哪些设备以及它们通常如何使用，我们可以智能地推荐由我们社区创建的自动化。例如，"冰箱门未关"或"冰箱漏水"的提醒可以直接提供，而无需手动从零开始构建。']}),`
+`]}),`
+`,(0,a.jsx)(s.p,{children:"这将是一项核心架构变更，将在未来几个月内提出并讨论。我们建立在贡献者已经在集成中分享的内容之上：关于设备如何构建以及应该如何表现的知识。我希望这将为我们的贡献者提供一个框架，让他们能够以令人兴奋的新方式向我们的代码贡献仪表盘和自动化蓝图。"}),`
+`,(0,a.jsxs)(s.h2,{id:"device-database-介绍",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#device-database-介绍",children:"#"}),"Device Database 介绍"]}),`
+`,(0,a.jsx)(s.p,{children:"要让这一切成为现实，我们还需要一个集中化、结构化的地方来存储和共享设备知识。这就是 Device Database——Open Home Foundation 的一个全新项目——的用武之地。"}),`
+`,(0,a.jsx)(s.p,{children:"把它想象成一个由社区创建、维护和验证的事实来源。在这里，我们汇集从元数据（如功耗或红外码）到事实信息（如如何添加或重置设备的设置说明），再到实际使用心得和社区创作（如自动化示例）的一切。它将只包含用户主动提交到数据库的信息，未经您的明确同意，不会自动收集任何内容。"}),`
+`,(0,a.jsx)(s.p,{children:"这不仅仅是把所有设备文档放在一个地方。我们希望将我们关于设备的所有集体经验统一到一个地方，这比在线网站和聊天室更易于访问、更集中、更有条理。"}),`
+`,(0,a.jsx)(s.p,{children:"借助 Device Database，新老用户都可以轻松做出明智的选择，根据真实的使用体验挑选最适合自己的 Home Assistant 兼容设备，从而轻松地基于开放家居价值观——隐私、选择和可持续性——做出决策。"}),`
+`,(0,a.jsx)(s.p,{children:"这些数据将在 Home Assistant 和其他 Open Home Foundation 项目中使用和交叉引用，并作为其集成的基础。例如，未来的红外集成理论上可以从数据库中随时可用的红外码中受益。"}),`
+`,(0,a.jsx)(s.p,{className:"img",children:(0,a.jsx)(s.img,{alt:"Protocols, device database, feeding choice",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/working-together.png"})}),`
+`,(0,a.jsx)(s.p,{children:"这不是我们能够独自完成的事情。我们依靠全球社区的力量将这一愿景变为现实，并以我们的基础设施、工程努力和合作伙伴关系作为支撑："}),`
+`,(0,a.jsxs)(s.ul,{children:[`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.a,{href:"https://www.openhomefoundation.org/",rel:"noopener noreferrer",target:"_blank",children:"Open Home Foundation"})," 将提供框架，帮助我们轻松、安全地收集和协作共享知识。"]}),`
+`,(0,a.jsxs)(s.li,{children:["我们正在与我们的商业合作伙伴 ",(0,a.jsx)(s.a,{href:"https://www.nabucasa.com/",rel:"noopener noreferrer",target:"_blank",children:"Nabu Casa"})," 合作，打造最可靠的硬件天线，支持更多开放协议，如 Z-Wave、Zigbee、蓝牙等，以扩展 Home Assistant 生态系统。"]}),`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.a,{href:"https://works-with.home-assistant.io/",rel:"noopener noreferrer",target:"_blank",children:"Works with Home Assistant 认证计划"}),"正在得到加强，以便更容易地为平台找到值得信赖的高质量设备，正如您在过去几个月中可能已经看到的",(0,a.jsx)(s.a,{href:"https://www.home-assistant.io/blog/categories/works-with-home-assistant/",rel:"noopener noreferrer",target:"_blank",children:"众多新合作伙伴"}),"的加入。"]}),`
+`]}),`
+`,(0,a.jsx)(s.p,{children:"结果如何？一个没有任何管理员需要独自摸索一切的系统。Home Assistant 可以从社区的集体智慧中汲取养分（而不是像科技巨头那样在未经同意的情况下抓取用户数据），为用户提供建议、引导、适应，并指明正确的方向。"}),`
+`,(0,a.jsxs)(s.h2,{id:"今年还不止这些",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#今年还不止这些",children:"#"}),"今年还不止这些！"]}),`
+`,(0,a.jsx)(s.p,{className:"img",children:(0,a.jsx)(s.img,{alt:"Devices, Automations, Dashboards, Voice & Music, Frontend",src:"/home-assistant/images/blog/2025-05-roadmap-2025h1/roadmap-2025.png"})}),`
+`,(0,a.jsx)(s.p,{children:"虽然设备上下文和 Device Database 是今年路线图的主要主题，但这并不意味着我们会放弃其他不契合这些主题的工作。我们将继续改进产品体验的其他部分："}),`
+`,(0,a.jsxs)(s.ul,{children:[`
+`,(0,a.jsx)(s.li,{children:"对自动化触发器和条件进行全面改版，使其更易于使用且更强大。"}),`
+`,(0,a.jsx)(s.li,{children:"对导航和设计系统进行全面改革，以改善功能发现。"}),`
+`,(0,a.jsx)(s.li,{children:"持续改进，让仪表盘开箱即用更加方便，包括一个新的默认仪表盘等等。"}),`
+`,(0,a.jsx)(s.li,{children:"为用户、访客和公开访问增强隐私控制（是的，我知道这件事。）"}),`
+`,(0,a.jsx)(s.li,{children:"更简单的 Music Assistant 设置。"}),`
+`,(0,a.jsx)(s.li,{children:"让 Assist 更加对话化，例如能够确认和澄清查询。"}),`
+`,(0,a.jsx)(s.li,{children:"继续探索使用 LLM 来改善语音之外的整体用户体验。"}),`
+`]}),`
+`,(0,a.jsx)(s.p,{children:"与此同时，我们正在努力让我们的路线图更加公开透明，以便您可以与我们一起讨论并跟踪我们的进展！敬请期待。"}),`
+`,(0,a.jsxs)(s.h2,{id:"为真正的智能家居奠定基础",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#为真正的智能家居奠定基础",children:"#"}),"为真正的智能家居奠定基础"]}),`
+`,(0,a.jsx)(s.p,{children:"这份路线图不是为了追逐炫目的最新技术潮流（现在流行的是什么来着？）或抽象的功能。它是为了打造一个持久的基础，让我们的社区能够构建出比我们所有人加在一起更伟大的东西：一个能够学习、成长和适应的智能家居平台——充分尊重隐私、选择和可持续性。"}),`
+`,(0,a.jsx)(s.p,{children:"路线图的核心主题是，让 Home Assistant 变得更智能始于理解上下文，例如了解设备是什么以及如何使用它们，我们将利用这种集体智慧来为用户体验的三大支柱——自动化、语音和仪表盘——注入强大动力。"}),`
+`,(0,a.jsx)(s.p,{children:"我们正在让智能家居的维护变得更轻松，让它不再像一项强制性的苦差事，同时保留动手折腾的乐趣（比如说，您想在 YAML 上大显身手），并通过创建工具帮助管理员解决他们甚至还没意识到的问题。我们相信，随着我们的高级用户继续折腾他们的系统，他们的创造和发现也将惠及并提升每一位用户的智能家居。"}),`
+`,(0,a.jsx)(s.p,{children:"我们迫不及待地想在今年的剩余时间里推进这些计划！让我们一起构建吧！🚀👩🏻‍🚀👩🏼‍🚀👨🏼‍🚀"}),`
+`,(0,a.jsxs)(s.p,{children:["- ",(0,a.jsx)(s.a,{href:"https://github.com/Madelena",rel:"noopener noreferrer",target:"_blank",children:"Madelena"}),"、",(0,a.jsx)(s.a,{href:"https://github.com/jlpouffier",rel:"noopener noreferrer",target:"_blank",children:"JLo"})," 和 ",(0,a.jsx)(s.a,{href:"https://github.com/laupalombi",rel:"noopener noreferrer",target:"_blank",children:"Laura"})]})]})}function t(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...r.R(),...e.components};return s?(0,a.jsx)(s,{...e,children:(0,a.jsx)(n,{...e})}):n(e)}t.__RSPRESS_PAGE_META={},t.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2025-05-09-roadmap-2025h1.md"]={toc:[{id:"一年之路",text:"一年之路",depth:2},{id:"作为发明家的智能家居管理员",text:"作为发明家的智能家居管理员",depth:2},{id:"从共享智慧到集体智慧",text:"从共享智慧到集体智慧",depth:2},{id:"将设备置于上下文中",text:"将设备置于上下文中",depth:2},{id:"device-database-介绍",text:"Device Database 介绍",depth:2},{id:"今年还不止这些",text:"今年还不止这些！",depth:2},{id:"为真正的智能家居奠定基础",text:"为真正的智能家居奠定基础",depth:2}],title:"2025 年路线图：以集体智慧打造真正的智能家居",headingTitle:"2025 年路线图：以集体智慧打造真正的智能家居",frontmatter:{title:"2025 年路线图：以集体智慧打造真正的智能家居",description:"在实现首年路线图的目标后，我们现已推出一个雄心勃勃的新项目。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"在实现首年路线图的目标后，我们现已推出一个雄心勃勃的新项目。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},i.d(s,{},{default:t})}}]);

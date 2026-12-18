@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-afafc6d413dc.5761ceb00d.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Anthropic - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="将 Anthropic Claude 与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/anthropic.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/anthropic.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="将 Anthropic Claude 与 Home Assistant 集成的说明 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/anthropic.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/voice_assistants.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="/home-assistant/images/screenshots/service-options.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_ai.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/anthropic.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="anthropic"><a href="#anthropic" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Anthropic</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Anthropic</strong> 集成 为 Home Assistant 添加了由 <a href="https://www.anthropic.com" target="_blank" rel="noopener noreferrer" class="rp-link">Anthropic</a> 的 Claude 模型驱动的对话代理和 AI 任务实体。</p>
+<p>控制 Home Assistant 的方式是让 AI 访问<strong>设备控制</strong>这组工具。您可以在 <a href="https://my.home-assistant.io/redirect/voice_assistants/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/voice_assistants.svg" alt="Open 已公开实体页面 in your Home Assistant instance."/></a> 中控制它可以访问哪些设备和实体。AI 可以为您提供有关设备的信息并控制它们。</p>
+<p>当您通过 assistant 与 Anthropic 对话代理交谈时，Home Assistant 会首先检查您的<a href="/home-assistant/triggers/conversation/" class="rp-link">句子触发器</a>。如果其中之一匹配，则由句子触发器回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 <code>conversation.process</code> 动作），句子触发器不会运行。当您回答对话代理的后续问题时，句子触发器也不会运行。</p>
+<p>法律声明：个人和爱好者欢迎使用 Anthropic API <a href="https://support.anthropic.com/en/articles/8987200-can-i-use-the-claude-api-for-individual-use" target="_blank" rel="noopener noreferrer" class="rp-link">进行个人使用</a>，但无论您是个人还是代表公司，API 的使用均受其<a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer" class="rp-link">商业服务条款</a>约束。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<ul>
+<li>此集成需要 API 密钥才能使用，<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" class="rp-link">您可以在此处生成</a>。</li>
+<li>这是一项付费服务，我们建议您在 <a href="https://console.anthropic.com/settings/cost" target="_blank" rel="noopener noreferrer" class="rp-link">Anthropic 门户</a>中密切关注您的费用。</li>
+</ul>
+<h3 class="rp-toc-include" id="生成-api-密钥"><a href="#生成-api-密钥" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>生成 API 密钥</h3>
+<p>Anthropic API 密钥用于对 Anthropic API 的请求进行身份验证。要生成 API 密钥，请执行以下步骤：</p>
+<ol>
+<li>登录 <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer" class="rp-link">Anthropic 门户</a>或注册一个账户。</li>
+<li>在<a href="https://console.anthropic.com/settings/plans" target="_blank" rel="noopener noreferrer" class="rp-link">套餐页面</a>上使用有效的信用卡启用计费。</li>
+<li>访问 <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" class="rp-link">API 密钥页面</a>以获取用于配置集成的 API 密钥。</li>
+</ol>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Anthropic service 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=anthropic" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=anthropic" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Anthropic</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ul>
+<li><strong><code>API key</code></strong>：来自 Anthropic 的用于身份验证的 API 密钥。</li>
+</ul>
+<h2 class="rp-toc-include" id="选项"><a href="#选项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选项</h2>
+<p>要为 Anthropic 定义选项，请按照以下步骤操作：</p>
+<ol>
+<li>
+<p>在 Home Assistant 中，前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>如果配置了多个 Anthropic 实例，请选择要配置的实例。</p>
+</li>
+<li>
+<p>在卡片上，选择齿轮图标 [mdi:cog-outline]。</p>
+<ul>
+<li>如果卡片上没有齿轮图标，则该集成不支持此服务的选项。</li>
+</ul>
+<p><img src="/home-assistant/images/screenshots/service-options.png" alt="屏幕截图：显示&quot;设置 &gt; 设备与服务&quot;页面中集成卡片上的齿轮图标"/></p>
+</li>
+<li>
+<p>编辑选项，然后选择 <strong>提交</strong> 以保存更改。</p>
+</li>
+</ol>
+<p>该集成提供以下类型的子条目：</p>
+<ul>
+<li>
+<p><a href="/home-assistant/integrations/conversation/" class="rp-link">对话</a></p>
+</li>
+<li>
+<p><a href="/home-assistant/integrations/ai_task/" class="rp-link">AI 任务</a></p>
+</li>
+<li>
+<p><strong><code>Instructions</code></strong>：给 AI 的关于如何响应您请求的指令。使用 <a href="/home-assistant/docs/templating/" class="rp-link">Home Assistant 模板</a>编写。</p>
+</li>
+<li>
+<p><strong><code>AI tools</code></strong>：<strong>设备控制</strong>仅访问您<a href="/home-assistant/voice_control/voice_remote_expose_devices/" class="rp-link">公开</a>给语音助手的实体。<strong>Home Assistant</strong> 可访问所有内容，且仅对管理员有效，不适用于语音卫星设备。详情请参阅 <a href="/home-assistant/integrations/llm/#sets-of-ai-tools" class="rp-link">AI 工具集</a>。</p>
+</li>
+<li>
+<p><strong><code>Recommended settings</code></strong>：如果启用，将选择推荐的模型和设置。</p>
+</li>
+</ul>
+<p>如果您选择不使用推荐设置，可以配置以下选项：</p>
+<ul>
+<li><strong><code>Model</code></strong>：将用于完成您提示词的模型。更多详情和选项请参阅<a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer" class="rp-link">模型概览</a>。</li>
+<li><strong><code>Maximum tokens to return in response</code></strong>：要生成的最大输出 token 数，包括思考 token 和最终响应。Claude 可能会在达到此限制之前停止。启用思考时，请为推理和答案都留出足够空间。上限取决于所选模型；详情请参阅<a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer" class="rp-link">模型概览</a>。</li>
+<li><strong><code>Caching strategy</code></strong>：通过允许从提示词中的特定前缀恢复来优化您的 API 使用。这可以显著减少多轮对话的处理时间和成本，但可能会增加单轮对话的成本。缓存持续时间为 5 分钟，缓存写入按基础输入 token 价格的 1.25 倍<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing" target="_blank" rel="noopener noreferrer" class="rp-link">计费</a>，缓存读取 token 为基础输入 token 价格的 0.1 倍。这意味着如果您可能会调用工具来控制您的家（这也算作多轮对话），或者向模型回复后续问题，缓存可以降低您的成本和延迟。有 3 种缓存策略可用：<code>Disabled</code>（如果您经常提出没有后续问题的常识性问题）、<code>System prompt</code>（缓存系统提示词和工具，适用于您经常进行简短对话，例如询问时间或开灯）和 <code>Full</code>（缓存每条用户消息，适用于您经常进行长对话）。</li>
+<li><strong><code>Thinking type</code></strong>：控制 Claude 何时花费额外的 token 来推理请求或工具结果。<strong>Disabled</strong> 关闭思考，<strong>Enabled</strong> 使用思考预算，<strong>Adaptive</strong> 让 Claude 决定何时思考以及思考多少。<strong>Between tool calls</strong> 关闭预先思考，因此 Claude 在回答之前不会思考，只在工具调用之间写简短的笔记。对于无法关闭思考的模型（如 Claude Sonnet 5.5），这是最低的设置。在支持该功能的模型上，默认值为 <strong>Adaptive</strong>。如果所选模型仅支持一种类型，则不显示此选项。详情请参阅<a href="https://platform.claude.com/docs/en/build-with-claude/thinking" target="_blank" rel="noopener noreferrer" class="rp-link">思考</a>。</li>
+<li><strong><code>Thinking budget</code></strong>：当<strong>思考类型</strong>为 <strong>Enabled</strong> 时，可用于<a href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking" target="_blank" rel="noopener noreferrer" class="rp-link">扩展思考</a>的 token 数。预算必须小于<strong>响应中返回的最大 token 数</strong>。更大的预算可以改善复杂请求的推理，但可能会增加响应时间和成本。此选项在支持手动扩展思考的模型上可用，在其他思考类型下不使用。要关闭思考，请在<strong>思考类型</strong>下选择 <strong>Disabled</strong>（如果模型支持）。</li>
+<li><strong><code>Effort</code></strong>：控制 Claude 在响应中投入多少工作，在彻底性、响应时间和 token 使用之间取得平衡。根据模型的不同，可用级别为 <strong>Low</strong>、<strong>Medium</strong>、<strong>High</strong>、<strong>X-High</strong> 和 <strong>Max</strong>。默认值为 <strong>Low</strong>。Effort 独立于<strong>思考类型</strong>应用，包括在禁用思考或在同时支持两者的模型上使用手动思考预算时。某些模型在更高的 effort 级别下需要思考。<strong>X-High</strong> 和 <strong>Max</strong> 不适用于 <strong>Between tool calls</strong>。详情请参阅 <a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank" rel="noopener noreferrer" class="rp-link">effort</a>。</li>
+<li><strong><code>Code execution</code></strong>：启用服务器端<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool" target="_blank" rel="noopener noreferrer" class="rp-link">代码执行工具</a>。使用此工具，模型可以在安全的沙盒环境中分析数据、执行复杂计算、运行系统命令，包括编写代码。</li>
+<li><strong><code>Enable web search</code></strong>：启用服务器端<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool" target="_blank" rel="noopener noreferrer" class="rp-link">网络搜索工具</a>，直接访问实时网络内容，使其能够用超出其知识截止日期的最新信息回答问题。请注意，此工具有自己的<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#usage-and-pricing" target="_blank" rel="noopener noreferrer" class="rp-link">定价</a>。在支持<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#dynamic-filtering" target="_blank" rel="noopener noreferrer" class="rp-link">动态过滤</a>的模型上，还应启用<strong>代码执行</strong>，以便在将搜索结果添加到对话之前对其进行过滤。</li>
+<li><strong><code>Maximum web searches</code></strong>：限制每个用户请求可以执行的网络搜索次数。达到限制后，在该对话期间将不再执行其他搜索。</li>
+<li><strong><code>Include home location</code></strong>：此参数允许您根据 Home Assistant 的位置对搜索结果进行本地化。</li>
+<li><strong><code>Enable web fetch</code></strong>：启用服务器端<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool" target="_blank" rel="noopener noreferrer" class="rp-link">网页抓取工具</a>，以实时网络内容增强 Claude 的上下文。该工具允许 Claude 从指定的网页和 PDF 文档中检索完整内容。请注意，出于安全原因，网页抓取工具只能抓取之前出现在对话上下文中的 URL。这包括用户消息中的 URL、客户端工具结果中的 URL，以及之前网络搜索或网页抓取结果中的 URL。此工具有自己的<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#usage-and-pricing" target="_blank" rel="noopener noreferrer" class="rp-link">定价</a>。在支持动态过滤的模型上，还应启用<strong>代码执行</strong>，以便在将抓取的内容添加到对话之前对其进行过滤。</li>
+<li><strong><code>Maximum web fetches</code></strong>：限制每个用户请求可以执行的网页抓取次数。</li>
+<li><strong><code>Enable tool search tool</code></strong>：使用<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener noreferrer" class="rp-link">此工具</a>，Claude 不再将所有工具定义预先加载到上下文窗口中，而是搜索工具目录并仅加载它需要的工具。如果您不需要每次都控制设备，或者您的提示词很长或有很多额外的工具，这可能会提高性能。</li>
+</ul>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<h3 class="rp-toc-include" id="模型"><a href="#模型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>模型</h3>
+<p>该集成使用 Anthropic 报告的功能和 token 限制来为所选模型提供设置。新发布的模型如果引入了不向后兼容的 API 更改，可能需要更新 Home Assistant。</p>
+<p>Anthropic 会随时间推移<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener noreferrer" class="rp-link">弃用和停用模型</a>。已弃用的模型在停用之前仍可使用，但您应在停用日期之前替换它们。已停用的模型不再可用，也无法在集成中选择。</p>
+<p>当配置的模型被弃用或停用时，Home Assistant 会创建一个修复问题。打开<strong>设置</strong> &gt; <strong>系统</strong> &gt; <strong>修复</strong>，并为每个受影响的对话或 AI 任务配置选择一个有效的替代模型。</p>
+<h3 class="rp-toc-include" id="功能矩阵"><a href="#功能矩阵" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>功能矩阵</h3>
+<p>下表描述了支持和不支持哪些 <a href="https://platform.claude.com/docs/en/build-with-claude/overview" target="_blank" rel="noopener noreferrer" class="rp-link">API 功能</a>。一般来说，我们不支持 beta 功能。</p>
+<h4 class="rp-toc-include" id="模型功能"><a href="#模型功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>模型功能</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>功能</th><th>描述</th><th>状态</th><th>备注</th></tr></thead><tbody><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer" class="rp-link">上下文窗口</a></td><td>最多 1M token，用于处理大型文档、庞大的代码库和长对话。</td><td>支持</td><td>这是基本功能，默认支持</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/thinking" target="_blank" rel="noopener noreferrer" class="rp-link">自适应思考</a></td><td>让 Claude 根据请求决定何时思考以及思考多少。</td><td>支持</td><td>在可用的情况下，在<strong>思考类型</strong>下选择 <strong>Adaptive</strong>，并使用 <strong>Effort</strong> 调整 Claude 在响应中投入的工作量</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer" class="rp-link">批处理</a></td><td>异步处理大量请求以节省成本。每批发送多个查询。批处理 API 调用的成本比标准 API 调用低 50%。</td><td>不支持</td><td>此功能不适用于 Home Assistant。目前批处理没有明确的智能家居用例。</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/citations" target="_blank" rel="noopener noreferrer" class="rp-link">引用</a></td><td>将 Claude 的响应建立在源文档的基础上。通过引用，Claude 可以提供对其用于生成响应的确切句子和段落的详细参考，从而产生更可验证、更值得信赖的输出。</td><td>不支持</td><td>我们支持接收引用，但目前不在界面中显示它们</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/data-residency" target="_blank" rel="noopener noreferrer" class="rp-link">数据驻留</a></td><td>使用地理控制来控制模型推理的运行位置。通过 <code>inference_geo</code> 参数为每个请求指定 <code>&quot;global&quot;</code> 或 <code>&quot;us&quot;</code> 路由。</td><td>不支持</td><td>我们以后可能会添加支持，但不清楚为什么您在 Home Assistant 中需要这个</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank" rel="noopener noreferrer" class="rp-link">Effort</a></td><td>使用 effort 参数控制 Claude 响应时使用的 token 数量，在响应彻底性和 token 效率之间进行权衡。</td><td>支持</td><td>在支持该功能的模型上使用 <strong>Effort</strong>，包括在禁用思考时</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking" target="_blank" rel="noopener noreferrer" class="rp-link">扩展思考</a></td><td>针对复杂任务的增强推理能力，在给出最终答案之前提供 Claude 逐步思考过程的透明度。</td><td>支持</td><td>在支持的模型上，在<strong>思考类型</strong>下选择 <strong>Enabled</strong> 并设置<strong>思考预算</strong>。思考摘要在 Assist 界面中显示</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support" target="_blank" rel="noopener noreferrer" class="rp-link">PDF 支持</a></td><td>处理和分析 PDF 文档中的文本和视觉内容。</td><td>支持</td><td>使用带附件的 <code>ai_task.generate_data</code> 动作来使用此功能</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/search-results" target="_blank" rel="noopener noreferrer" class="rp-link">搜索结果</a></td><td>通过提供带有正确来源归属的搜索结果，为 RAG 应用启用自然引用。为自定义知识库和工具实现网络搜索级别的引用质量。</td><td>不支持</td><td>我们会收到引用，但目前不在界面中显示。响应文本本身通常提供足够的信息。</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer" class="rp-link">结构化输出</a></td><td>通过两种方式保证符合模式：用于结构化数据响应的 JSON 输出，以及用于验证工具输入的严格工具使用。</td><td>支持</td><td>使用带响应模式的 <code>ai_task.generate_data</code> 动作来使用此功能</td></tr></tbody></table></div>
+<h4 class="rp-toc-include" id="工具"><a href="#工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>工具</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>功能</th><th>描述</th><th>状态</th><th>备注</th></tr></thead><tbody><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool" target="_blank" rel="noopener noreferrer" class="rp-link">代码执行</a></td><td>在沙盒环境中运行代码，用于高级数据分析、计算和文件处理。</td><td>支持</td><td>使用<strong>代码执行</strong>参数启用</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool" target="_blank" rel="noopener noreferrer" class="rp-link">网页抓取</a></td><td>从指定的网页和 PDF 文档中检索完整内容，进行深入分析。</td><td>支持</td><td>使用<strong>启用网页抓取</strong>参数启用</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool" target="_blank" rel="noopener noreferrer" class="rp-link">网络搜索</a></td><td>用来自整个网络的当前真实数据来增强 Claude 的全面知识。</td><td>支持</td><td>使用<strong>启用网络搜索</strong>参数启用</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool" target="_blank" rel="noopener noreferrer" class="rp-link">Bash</a></td><td>执行 bash 命令和脚本以与系统 shell 交互并执行命令行操作。</td><td>不支持</td><td>这是一个客户端工具，bash 隐含在 Home Assistant 一侧，这可能会危及安全，并且与使用沙盒环境的代码执行功能相比没有实际好处。</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool" target="_blank" rel="noopener noreferrer" class="rp-link">计算机使用</a></td><td>通过截屏和发出鼠标和键盘命令来控制计算机界面。</td><td>不支持</td><td>这可能不适用于 Home Assistant 的用例</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener noreferrer" class="rp-link">记忆</a></td><td>使 Claude 能够跨对话存储和检索信息。随时间构建知识库、维护项目上下文并从过去的交互中学习。</td><td>不支持</td><td>这更像是一个 SDK 功能而不是 API 功能。因此，它可以作为第三方 LLM API 实现。</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool" target="_blank" rel="noopener noreferrer" class="rp-link">文本编辑器</a></td><td>使用内置的文本编辑器界面创建和编辑文本文件，用于文件操作任务。</td><td>不支持</td><td>这可能不适用于 Home Assistant 的用例</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener noreferrer" class="rp-link">Agent Skills</a></td><td>使用 Skills 扩展 Claude 的能力。使用预构建的 Skills（PowerPoint、Excel、Word、PDF）或使用指令和脚本创建自定义 Skills。Skills 使用渐进式披露来高效管理上下文。</td><td>不支持</td><td>此功能仍处于 beta 阶段</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector" target="_blank" rel="noopener noreferrer" class="rp-link">MCP 连接器</a></td><td>直接从 Messages API 连接到远程 MCP 服务器，无需单独的 MCP 客户端。</td><td>不支持</td><td>此功能仍处于 beta 阶段</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener noreferrer" class="rp-link">工具搜索</a></td><td>通过基于正则表达式的搜索按需动态发现和加载工具，扩展到数千个工具，优化上下文使用并提高工具选择准确性。</td><td>支持</td><td>使用<strong>启用工具搜索工具</strong>参数来使用此功能</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/files" target="_blank" rel="noopener noreferrer" class="rp-link">Files API</a></td><td>上传和管理文件以供 Claude 使用，无需在每次请求时重新上传内容。支持 PDF、图像和文本文件。</td><td>不支持</td><td>此功能仍处于 beta 阶段</td></tr></tbody></table></div>
+<h4 class="rp-toc-include" id="上下文管理"><a href="#上下文管理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>上下文管理</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>功能</th><th>描述</th><th>状态</th><th>备注</th></tr></thead><tbody><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/compaction" target="_blank" rel="noopener noreferrer" class="rp-link">压缩</a></td><td>针对长时间运行对话的服务器端上下文摘要。当上下文接近窗口限制时，API 会自动总结对话的较早部分。</td><td>不支持</td><td>此功能仍处于 beta 阶段</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener noreferrer" class="rp-link">上下文编辑</a></td><td>使用可配置的策略自动管理对话上下文。支持在接近 token 限制时清除工具结果，以及在扩展思考对话中管理思考块。</td><td>不支持</td><td>此功能仍处于 beta 阶段</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching" target="_blank" rel="noopener noreferrer" class="rp-link">自动提示词缓存</a></td><td>将提示词缓存简化为单个 API 参数。系统会自动缓存请求中最后一个可缓存的块，并随着对话的增长将缓存点向前移动。</td><td>支持</td><td>将<strong>缓存策略</strong>设置为 <strong>Full</strong> 以使用此功能</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer" class="rp-link">提示词缓存（5 分钟）</a></td><td>为 Claude 提供更多背景知识和示例输出，以降低成本和延迟。</td><td>支持</td><td>将<strong>缓存策略</strong>设置为 <strong>System prompt</strong>，为系统提示词和工具启用缓存，但不为单个对话消息启用缓存，以便在典型的 Home Assistant 智能家居用例中保持较低的 Anthropic API 成本</td></tr><tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration" target="_blank" rel="noopener noreferrer" class="rp-link">提示词缓存（1 小时）</a></td><td>为较少访问但重要的上下文提供延长的 1 小时缓存持续时间，作为标准 5 分钟缓存的补充。</td><td>不支持</td><td>这是提示词缓存的更昂贵版本；对于智能家居来说可能不值得，但我们将来可能会添加此选项。此外，Home Assistant 中的聊天会话在 5 分钟后过期</td></tr><tr><td><a href="https://platform.claude.com/docs/en/api/messages-count-tokens" target="_blank" rel="noopener noreferrer" class="rp-link">Token 计数</a></td><td>Token 计数使您能够在将消息发送给 Claude 之前确定消息中的 token 数量，帮助您对提示词和使用做出明智的决策。</td><td>不支持</td><td>这可能不适用于 Home Assistant 的用例</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="可用性"><a href="#可用性" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>可用性</h3>
+<p>启动时，集成会验证连接和 API 密钥的有效性，在此连接测试成功之前不会加载配置条目。此外，启动后还会进行定期连接检查。当连接被认为已中断时，<code>conversation</code> 和 <code>ai_task</code> 实体将显示为 <code>不可用</code>，直到连接再次成功。这不会阻止动作的执行。</p>
+<h2 class="rp-toc-include" id="用例"><a href="#用例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>用例</h2>
+<p>该集成提供由 Anthropic API 驱动的 <code>conversation</code> 和 <code>ai_task</code> 实体。更多详情和示例请参阅相应的集成：</p>
+<ul>
+<li><a href="/home-assistant/integrations/conversation/" class="rp-link">对话</a></li>
+<li><a href="/home-assistant/integrations/ai_task/" class="rp-link">AI 任务</a></li>
+</ul>
+<p>几个示例：</p>
+<h3 class="rp-toc-include" id="assist-管道"><a href="#assist-管道" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Assist 管道</h3>
+<p>按照<a href="/home-assistant/voice_control/assist_create_open_ai_personality/" class="rp-link">语音指南</a>中的描述，在 <a href="/home-assistant/integrations/assist_pipeline/" class="rp-link">Assist 管道</a>中设置并配置 Claude 作为对话代理。然后，您可以使用此管道通过 Home Assistant 网页界面聊天，在 <a href="/home-assistant/voice_control/android/" class="rp-link">Android</a> 或 <a href="/home-assistant/voice_control/apple/" class="rp-link">Apple</a> 设备上使用 <a href="https://companion.home-assistant.io/docs/getting_started/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Companion App</a> 聊天，或通过 <a href="/home-assistant/integrations/assist_satellite/" class="rp-link">Assist 卫星设备</a>进行语音聊天。</p>
+<p><a href="/home-assistant/voice_control/voice_remote_expose_devices/" class="rp-link">公开实体</a>并为您希望模型控制的实体配置别名。</p>
+<h3 class="rp-toc-include" id="home-assistant-界面"><a href="#home-assistant-界面" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home Assistant 界面</h3>
+<p>您可以将 Claude AI 任务实体设置为默认的 AI 任务实体。为此，请转到 <a href="https://my.home-assistant.io/redirect/config_ai/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_ai.svg" alt="Open 设置 &gt; 系统 &gt; AI in your Home Assistant instance."/></a> 并选择 Claude AI 任务实体。这会使 Claude AI 任务实体成为蓝图以及界面各处<strong>使用 AI 建议</strong>按钮的默认选项。</p>
+<h3 class="rp-toc-include" id="自动化"><a href="#自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化</h3>
+<p>您可以在脚本和自动化中使用 <code>conversation.process</code> 和 <code>ai_task.generate_data</code> 动作。
+下面是一个简单的自动化，它使用 <a href="/home-assistant/integrations/telegram_bot" class="rp-link">Telegram bot 集成</a>实现了一个 Claude Telegram 聊天机器人：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">triggers</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">event.bot_update_event</span><span style="color:var(--shiki-token-comment)"> # Replace with your Telegram bot event entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">conditions</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.to_state.attributes.event_type == &#x27;telegram_text&#x27; }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> conversation.process</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      agent_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> conversation.claude_conversation</span><span style="color:var(--shiki-token-comment)"> # Replace with your Claude conversation entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      conversation_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;telegram_{{ trigger.to_state.attributes.chat_id }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      text</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.to_state.attributes.text }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    response_variable</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> response</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> telegram_bot.send_message</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      chat_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.to_state.attributes.chat_id }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      message</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ response.response.speech.plain.speech }}&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      parse_mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> plain_text</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      config_entry_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;{{ trigger.to_state.attributes.bot.config_entry_id }}&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="响应在句子中间被截断或者模型说它会执行控制设备的动作但没有执行"><a href="#响应在句子中间被截断或者模型说它会执行控制设备的动作但没有执行" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>响应在句子中间被截断，或者模型说它会执行控制设备的动作但没有执行</h3>
+<p>当<strong>响应中返回的最大 token 数</strong>集成选项值太小时，可能会发生这种情况。较小的保守限制有利于降低成本，但在某些情况下可能不是最佳选择。</p>
+<h3 class="rp-toc-include" id="集成设置失败日志显示-importerror-或-attributeerror"><a href="#集成设置失败日志显示-importerror-或-attributeerror" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集成设置失败，日志显示 ImportError 或 AttributeError</h3>
+<p>如果 Python anthropic 客户端未能升级到正确的版本，可能会发生这种情况。如果您知道如何登录 Home Assistant 容器并手动重新安装客户端，可以尝试这样做。否则，降级再重新升级 Home Assistant 应该会有所帮助。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准的集成移除流程。无需额外的步骤。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#生成-api-密钥" class="rp-toc-item rp-link" title="生成 API 密钥" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">生成 API 密钥</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#选项" class="rp-toc-item rp-link" title="选项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">选项</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#模型" class="rp-toc-item rp-link" title="模型" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">模型</span></a><a href="#功能矩阵" class="rp-toc-item rp-link" title="功能矩阵" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">功能矩阵</span></a><a href="#模型功能" class="rp-toc-item rp-link" title="模型功能" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">模型功能</span></a><a href="#工具" class="rp-toc-item rp-link" title="工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">工具</span></a><a href="#上下文管理" class="rp-toc-item rp-link" title="上下文管理" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">上下文管理</span></a><a href="#可用性" class="rp-toc-item rp-link" title="可用性" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">可用性</span></a><a href="#用例" class="rp-toc-item rp-link" title="用例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">用例</span></a><a href="#assist-管道" class="rp-toc-item rp-link" title="Assist 管道" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Assist 管道</span></a><a href="#home-assistant-界面" class="rp-toc-item rp-link" title="Home Assistant 界面" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Home Assistant 界面</span></a><a href="#自动化" class="rp-toc-item rp-link" title="自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#响应在句子中间被截断或者模型说它会执行控制设备的动作但没有执行" class="rp-toc-item rp-link" title="响应在句子中间被截断，或者模型说它会执行控制设备的动作但没有执行" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">响应在句子中间被截断，或者模型说它会执行控制设备的动作但没有执行</span></a><a href="#集成设置失败日志显示-importerror-或-attributeerror" class="rp-toc-item rp-link" title="集成设置失败，日志显示 ImportError 或 AttributeError" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">集成设置失败，日志显示 ImportError 或 AttributeError</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

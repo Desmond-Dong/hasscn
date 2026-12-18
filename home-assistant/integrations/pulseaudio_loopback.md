@@ -1,0 +1,50 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# PulseAudio Loopback
+
+此开关的目标是基于 [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/) 实现一个非常灵活的全屋音频系统。
+
+例如，对于一个配备 7.1 环绕声声卡并运行 3 个 [MPD](https://www.musicpd.org/) 实例的系统，可以通过加载/卸载回环模块，快速将任意 MPD 实例的输出路由到声卡上 8 个可用（4 个立体声）通道中的任意一个。此加载/卸载功能由本集成提供。当开关为 `on` 时，回环模块被加载。当开关为 `off` 时，模块不被加载。
+
+这种方法的优点在于，音频路由无需修改 MPD 或 PulseAudio 的设计时配置即可完成。
+
+此集成使用 TCP 连接来控制本地或远程的 PulseAudio 服务器，因此没有本地依赖。
+
+要启用此开关，请将以下行添加到您的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/index.md#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open Entities in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
+
+```yaml
+# Example configuration.yaml entry
+switch:
+  - platform: pulseaudio_loopback
+```
+
+```yaml
+sink_name:
+  description: 接收音频的 Pulseaudio sink 的名称。
+  required: true
+  type: string
+source_name:
+  description: 提供音频的 Pulseaudio source 的名称。
+  required: true
+  type: string
+name:
+  description: 开关的名称。
+  required: false
+  default: paloopback
+  type: string
+host:
+  description: PulseAudio 服务器的 IP 地址或主机名。
+  required: false
+  default: Use client configuration in /etc/pulse
+  type: string
+port:
+  description: Pulseaudio 正在监听的端口。
+  required: false
+  default: 4713
+  type: integer
+```
+
+:::important
+此集成依赖向 PulseAudio 发送原始 TCP 命令。为了让 PulseAudio 接受此集成发送的命令，必须在 PulseAudio 服务器上加载 `module-native-protocol-tcp auth-ip-acl=<homeassistant ip>`。
+:::

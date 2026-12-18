@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG Infrared - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-bf7b90b10aa8.a023998783.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="LG Infrared - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="通过红外发射器控制 LG 电视、LG 家庭影院和 LG 分体式空调的集成，并可通过红外接收器接收来自 LG 遥控器的命令。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/lg_infrared.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/lg_infrared.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="通过红外发射器控制 LG 电视、LG 家庭影院和 LG 分体式空调的集成，并可通过红外接收器接收来自 LG 遥控器的命令。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/lg_infrared.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/lg_infrared.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="lg-infrared"><a href="#lg-infrared" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LG Infrared</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>LG Infrared</strong> 集成 集成让您可以使用 Home Assistant 中已配置的任意红外发射器来控制 LG 电视、LG 家庭影院（如蓝光或 DVD 接收机）或兼容的 LG 分体式空调。如果您还配置了红外接收器，它还可以接收来自 LG 遥控器的命令，让您可以使用遥控器在 Home Assistant 中触发自动化。</p>
+<p>由于该集成通过红外通信，它以单向、“发送即忘”的方式工作：命令会发送到设备，但没有反馈通道来确认当前状态。因此该集成使用假定状态。</p>
+<h2 class="rp-toc-include" id="集成的使用方式"><a href="#集成的使用方式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集成的使用方式</h2>
+<p>设置完成后，您可以像使用遥控器一样从 Home Assistant 控制 LG 电视、家庭影院或空调，并将其纳入您的自动化中。例如，您可以：</p>
+<ul>
+<li>打开窗户时关闭空调。</li>
+<li>在您到家之前为房间降温。</li>
+<li>控制家庭影院系统的音量、电源或播放。</li>
+<li>使用 LG 电视遥控器上的备用按键（如彩色按键）来控制灯光或运行场景。</li>
+<li>继续使用空调的物理遥控器。有了红外接收器，气候（climate）实体会跟随您用遥控器所做的更改。</li>
+</ul>
+<h2 class="rp-toc-include" id="支持的设备"><a href="#支持的设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的设备</h2>
+<p>该集成支持：</p>
+<ul>
+<li>可通过标准 LG 红外协议控制的 LG 电视。</li>
+<li>可通过 Samsung32 红外协议控制的 LG 家庭影院（如蓝光或 DVD 家庭影院系统，例如 BH4030S）。</li>
+<li>可通过标准 LG 空调红外协议控制的兼容 LG 分体式空调。</li>
+</ul>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>此集成需要一个已在 Home Assistant 中设置完成、并提供 <a href="/home-assistant/integrations/infrared/" class="rp-link">红外</a> 实体 的红外遥控适配器（代理）。有关可以使用的遥控适配器，请参阅 <a href="/home-assistant/connectivity/infrared/#infrared-remote-adapters" class="rp-link">红外遥控适配器</a>。</p>
+<p>要发送命令，您需要一个红外发射器。要捕获来自 LG 遥控器的命令，您还需要一个红外接收器。例如，您可以使用一个 ESPHome 设备，将红外 LED 对准您的 LG 设备来发送命令，并使用红外接收模块来捕获来自遥控器的命令。</p>
+<p>对于家庭影院或空调，红外发射器是必需的。只有当您至少有一个可用的红外发射器时，<strong>Home theater</strong> 和 <strong>Air conditioner</strong> 选项才会出现。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 LG Infrared device 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=lg_infrared" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=lg_infrared" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>LG Infrared</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<p>第一步会询问您要设置哪种类型的 LG 设备：<strong>TV</strong>、<strong>Home theater</strong> 或 <strong>Air conditioner</strong>。其余选项取决于该选择。要设置多台设备，请为每台设备添加该集成。</p>
+<ul>
+<li><strong><code>Infrared emitter</code></strong>：用于向 LG 设备发送命令的红外发射器实体。这必须是由硬件集成（如 ESPHome）提供的、且已配置红外发射器的实体。家庭影院或空调必须配置此项。</li>
+<li><strong><code>Infrared receiver</code></strong>：用于接收来自 LG 遥控器命令的红外接收器实体。这必须是由硬件集成（如 ESPHome）提供的、且已配置红外接收器的实体。对于电视，接收到的命令以事件形式提供，可用于自动化。对于空调，它们使气候实体与物理遥控器保持同步。</li>
+<li><strong><code>Supported modes</code></strong>：您的空调支持的运行模式。至少选择 <strong>Cool</strong>、<strong>Heat</strong>、<strong>Dry</strong> 和 <strong>Fan only</strong> 中的一项。请查看您的遥控器或设备手册以了解其支持哪些模式。选择设备不支持的模式不会造成任何问题，您的空调只是不会响应它。此选项仅在设置空调时显示。</li>
+</ul>
+<p>对于电视，请至少选择 <strong>Infrared emitter</strong> 或 <strong>Infrared receiver</strong> 中的一项。如果您既想向电视发送命令，又想响应来自遥控器的命令，请两者都选择。对于家庭影院，请选择一个 <strong>Infrared emitter</strong>。</p>
+<h2 class="rp-toc-include" id="重新配置集成"><a href="#重新配置集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>重新配置集成</h2>
+<p>如果您更换了红外发射器、稍后添加了接收器，或者想更改空调的模式，您可以在不删除并重新添加集成的情况下更新设备。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+<li>找到 <strong>LG Infrared</strong> 集成并选择它。</li>
+<li>在要更改的设备旁边，选择三个点 [mdi:dots-vertical] 菜单并选择 <strong>Reconfigure</strong>。</li>
+<li>更改选项并选择 <strong>Submit</strong>。</li>
+</ol>
+<p>与设置时相同的规则适用：家庭影院或空调需要红外发射器，电视需要至少一个红外发射器或接收器。设备类型无法更改。要在设备类型之间切换，请重新添加该集成。</p>
+<p>如果您从电视中移除了红外发射器或接收器，依赖于它的实体将不再提供。例如，媒体播放器和按钮需要发射器，而事件需要接收器。您可以在实体设置中删除这些实体。如果您移除了空调当前所处的模式，其气候实体将显示 <strong>Off</strong>，直到您选择另一个模式。</p>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<h3 class="rp-toc-include" id="tv"><a href="#tv" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>TV</h3>
+<h4 class="rp-toc-include" id="按钮"><a href="#按钮" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h4>
+<p>配置红外发射器后会创建按钮实体。每个按钮在按下时会向电视发送相应的红外命令。</p>
+<ul>
+<li><strong>Power on</strong>、<strong>Power off</strong></li>
+<li><strong>HDMI 1</strong>、<strong>HDMI 2</strong>、<strong>HDMI 3</strong>、<strong>HDMI 4</strong></li>
+<li><strong>Input</strong></li>
+<li><strong>Up</strong>、<strong>Down</strong>、<strong>Left</strong>、<strong>Right</strong>、<strong>OK</strong></li>
+<li><strong>Back</strong>、<strong>Exit</strong>、<strong>Home</strong>、<strong>Menu</strong></li>
+<li><strong>Info</strong>、<strong>Guide</strong></li>
+<li><strong>0</strong> 到 <strong>9</strong></li>
+</ul>
+<h4 class="rp-toc-include" id="事件"><a href="#事件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>事件</h4>
+<p>配置红外接收器后会创建事件实体。每次接收到 LG 电视遥控器命令时，它都会触发一个事件，因此您可以使用遥控器在 Home Assistant 中触发自动化。</p>
+<ul>
+<li><strong>Received command</strong>
+<ul>
+<li><strong>描述</strong>：当从红外接收器解码出来自 LG 电视遥控器的命令时触发。触发的事件类型与遥控器上按下的按钮相对应。</li>
+<li><strong>事件类型</strong>：
+<ul>
+<li>导航：<code>back</code>、<code>exit</code>、<code>guide</code>、<code>home</code>、<code>info</code>、<code>list</code>、<code>menu</code>、<code>nav_down</code>、<code>nav_left</code>、<code>nav_right</code>、<code>nav_up</code>、<code>ok</code>、<code>settings</code></li>
+<li>输入源和频道：<code>channel_down</code>、<code>channel_up</code>、<code>hdmi_1</code>、<code>hdmi_2</code>、<code>hdmi_3</code>、<code>hdmi_4</code>、<code>input</code></li>
+<li>播放：<code>fast_forward</code>、<code>pause</code>、<code>play</code>、<code>rewind</code>、<code>stop</code></li>
+<li>音量和音频：<code>mute</code>、<code>sap</code>、<code>subtitle</code>、<code>text</code>、<code>volume_down</code>、<code>volume_up</code></li>
+<li>电源：<code>power</code>、<code>power_off</code>、<code>power_on</code></li>
+<li>数字键：<code>num_0</code> 到 <code>num_9</code></li>
+<li>彩色按钮：<code>blue</code>、<code>green</code>、<code>red</code>、<code>yellow</code></li>
+<li>其他 LG 命令：<code>aspect</code>、<code>ez_adjust</code>、<code>in_start</code></li>
+<li><code>unknown</code> 表示任何无法识别的 LG 命令</li>
+</ul>
+</li>
+<li><strong>备注</strong>：仅处理使用 LG 红外地址的命令。来自其他遥控器的信号将被忽略。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="媒体播放器"><a href="#媒体播放器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体播放器</h4>
+<p>配置红外发射器后会创建媒体播放器实体。</p>
+<ul>
+<li><strong>LG TV</strong>
+<ul>
+<li><strong>描述</strong>：代表 LG 电视，并允许您通过红外命令控制它。</li>
+<li><strong>支持的功能</strong>：打开、关闭、音量增大、音量减小、静音、频道上调、频道下调、播放、暂停和停止。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="home-theater"><a href="#home-theater" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home theater</h3>
+<h4 class="rp-toc-include" id="按钮-1"><a href="#按钮-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h4>
+<p>配置红外发射器后会创建按钮实体。每个按钮在按下时会向家庭影院发送相应的红外命令。</p>
+<ul>
+<li><strong>Power</strong></li>
+<li><strong>Home</strong>、<strong>Input</strong>、<strong>Info</strong>、<strong>Disc menu</strong>、<strong>Title/popup</strong></li>
+<li><strong>Up</strong>、<strong>Down</strong>、<strong>Left</strong>、<strong>Right</strong>、<strong>OK</strong></li>
+<li><strong>Back</strong>、<strong>Clear</strong></li>
+<li><strong>0</strong> 到 <strong>9</strong>、<strong>Asterisk</strong></li>
+<li><strong>Open/close</strong>、<strong>Optical/TV sound</strong>、<strong>Sound effect</strong>、<strong>Speaker level</strong></li>
+<li><strong>Audio track</strong>、<strong>Subtitle</strong>、<strong>Sleep</strong>、<strong>Record</strong>、<strong>Repeat</strong></li>
+<li><strong>Rewind</strong>、<strong>Fast forward</strong></li>
+<li><strong>Red</strong>、<strong>Green</strong>、<strong>Yellow</strong>、<strong>Blue</strong></li>
+</ul>
+<h4 class="rp-toc-include" id="媒体播放器-1"><a href="#媒体播放器-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>媒体播放器</h4>
+<p>配置红外发射器后会创建带有 <code>receiver</code> 设备类别的媒体播放器实体。</p>
+<ul>
+<li><strong>LG Home Theater</strong>
+<ul>
+<li><strong>描述</strong>：代表 LG 家庭影院接收机，并允许您通过红外命令控制它。</li>
+<li><strong>支持的功能</strong>：打开、关闭、音量增大、音量减小、静音、下一曲、上一曲、播放、暂停和停止。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="air-conditioner"><a href="#air-conditioner" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Air conditioner</h3>
+<p>您设置的每台 LG 空调设备都会创建一个气候实体。</p>
+<ul>
+<li><strong>LG AC</strong>
+<ul>
+<li><strong>描述</strong>：代表 LG 分体式空调，并允许您通过红外命令控制它。</li>
+<li><strong>支持的功能</strong>：打开、关闭、设置 HVAC 模式、设置风扇模式、设置摆风模式和设置水平摆风模式。当 <strong>Cool</strong> 或 <strong>Heat</strong> 是您在设置期间选择的受支持模式之一时，还可以设置目标温度。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="支持的模式"><a href="#支持的模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的模式</h4>
+<p>气候实体提供您在设置期间选择的模式。打开空调时会恢复其上一次所处的模式，如果尚未开启过，则使用您选择的第一个模式。</p>
+<ul>
+<li><strong>Cool</strong>：制冷到设定温度。</li>
+<li><strong>Heat</strong>：制热到设定温度。并非所有 LG 空调型号都支持。</li>
+<li><strong>Dry</strong>：除湿模式。协议将温度固定在 24 °C。</li>
+<li><strong>Fan only</strong>：仅风扇循环，不制热或制冷。</li>
+</ul>
+<h4 class="rp-toc-include" id="风扇速度"><a href="#风扇速度" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>风扇速度</h4>
+<ul>
+<li><strong>Auto</strong>：设备自动选择速度。</li>
+<li><strong>Quiet</strong>：最低噪音水平。</li>
+<li><strong>Low</strong>：低风扇速度。</li>
+<li><strong>Medium low</strong>：介于低和中等之间。</li>
+<li><strong>Medium</strong>：中等风扇速度。</li>
+<li><strong>Medium high</strong>：介于中等和高之间。</li>
+<li><strong>High</strong>：高风扇速度。</li>
+</ul>
+<h4 class="rp-toc-include" id="摆风模式"><a href="#摆风模式" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>摆风模式</h4>
+<p>气候实体有两个独立的摆风控制，一个用于垂直导风板，一个用于水平导风板。您的空调可能并非两者都有。</p>
+<p>垂直摆风将气流定位向上或向下：</p>
+<ul>
+<li><strong>Off</strong>：导风板保持当前位置。</li>
+<li><strong>Lowest</strong>、<strong>Low</strong>、<strong>Middle low</strong>、<strong>Middle high</strong>、<strong>High</strong>、<strong>Highest</strong>：从最低到最高的固定导风板位置。</li>
+<li><strong>Swing</strong>：导风板持续上下移动。</li>
+</ul>
+<p>水平摆风将气流定位向左或向右：</p>
+<ul>
+<li><strong>Off</strong>：导风板保持当前位置。</li>
+<li><strong>Left</strong>、<strong>Middle left</strong>、<strong>Middle</strong>、<strong>Middle right</strong>、<strong>Right</strong>：从左到右的固定导风板位置。</li>
+<li><strong>Left half</strong>、<strong>Right half</strong>：导风板在范围的左半部分或右半部分摆动。</li>
+<li><strong>Swing</strong>：导风板持续左右移动。</li>
+</ul>
+<h4 class="rp-toc-include" id="温度范围"><a href="#温度范围" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>温度范围</h4>
+<p>支持的范围：16 °C 到 30 °C，步长 1 °C。</p>
+<h4 class="rp-toc-include" id="按钮-2"><a href="#按钮-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按钮</h4>
+<p>配置红外发射器后，会为空调创建这些按钮实体。每个按钮发送一条单独的红外命令。协议中没有针对这些功能的单独开和关代码，因此它们是按钮而不是开关。</p>
+<ul>
+<li><strong>Jet mode</strong>：以最大功率运行设备，实现快速制冷或制热。</li>
+<li><strong>Eco mode</strong>：降低设备的功耗。某些遥控器将此按钮标记为 Diet。</li>
+<li><strong>Viraat mode</strong>：运行额外的增强模式，独立于 <strong>Jet mode</strong>。仅 LG 印度型号提供此功能，因此此按钮<a href="/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity" class="rp-link">默认禁用</a>。如果您的遥控器有 Viraat 按钮，请启用它。</li>
+<li><strong>AI mode</strong>：打开自动 AI 运行模式。</li>
+</ul>
+<p>要关闭这些模式之一，请选择任何其他模式，例如 <strong>Cool</strong>。</p>
+<ul>
+<li><strong>Toggle light</strong>：打开或关闭设备的显示灯。</li>
+<li><strong>Toggle beep</strong>：打开或关闭设备的确认提示音。</li>
+<li><strong>Start Wi-Fi pairing</strong>：使设备进入 Wi-Fi 配对模式。</li>
+<li><strong>Diagnose</strong>：触发设备的自诊断程序。</li>
+<li><strong>Toggle vertical swing</strong>：在摆动和关闭之间切换垂直导风板。此按钮默认禁用，因为气候实体的摆风模式控制以更多位置提供了相同的功能。仅当您的型号不响应摆风模式控制时才启用它。</li>
+</ul>
+<h4 class="rp-toc-include" id="选择select"><a href="#选择select" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>选择（Select）</h4>
+<p>配置红外发射器后，会为每台已配置的空调创建一个 <strong>Energy limit</strong> 选择实体。它将设备的功耗限制在其最大值的一定百分比。</p>
+<ul>
+<li><strong>Off</strong>：无限制。</li>
+<li><strong>40%</strong>、<strong>60%</strong>、<strong>80%</strong>：将功耗限制在所选百分比。</li>
+</ul>
+<h4 class="rp-toc-include" id="开关"><a href="#开关" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>开关</h4>
+<p>配置红外发射器后，会为空调创建这些开关实体。每个开关使用单独的红外代码来打开或关闭该功能。</p>
+<ul>
+<li><strong>Ion generator</strong>：打开或关闭负离子或等离子空气净化功能。</li>
+<li><strong>Auto clean</strong>：打开或关闭自清洁干燥循环。</li>
+</ul>
+<h4 class="rp-toc-include" id="物理遥控器状态跟踪"><a href="#物理遥控器状态跟踪" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>物理遥控器状态跟踪</h4>
+<p>如果您还有红外接收器实体（来自也能监听的红外发射器），您可以在设置期间选择它。选择后，该集成会解码来自物理 LG 空调遥控器的信号并更新气候实体以保持一致，从而使模式、风扇速度、目标温度和摆风模式保持同步。</p>
+<h2 class="rp-toc-include" id="lg-infrared-自动化示例"><a href="#lg-infrared-自动化示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LG Infrared 自动化示例</h2>
+<p>以下示例展示了如何自动化 LG 电视和 LG 空调。更多想法，请参阅媒体播放器<a href="/home-assistant/integrations/media_player/#list-of-actions" class="rp-link">动作参考</a>和气候平台<a href="/home-assistant/integrations/climate/#list-of-actions" class="rp-link">动作参考</a>。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。</p></div></div>
+<h3 class="rp-toc-include" id="自动化使用电视遥控器上的红色按钮切换灯光"><a href="#自动化使用电视遥控器上的红色按钮切换灯光" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：使用电视遥控器上的红色按钮切换灯光</h3>
+<ul>
+<li><strong>触发器</strong>：接收到事件
+<ul>
+<li><strong>目标</strong>：LG TV received command（<code>event.lg_tv_received_command</code>）</li>
+<li><strong>事件类型</strong>：Red</li>
+</ul>
+</li>
+<li><strong>动作</strong>：切换灯光
+<ul>
+<li><strong>目标</strong>：Living room（<code>light.living_room</code>）</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>用红色按钮切换灯光的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Toggle the living room lights with the red button&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: event.received</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: event.lg_tv_received_command</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      options:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        event_type:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">          - red</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: light.toggle</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: light.living_room</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h3 class="rp-toc-include" id="自动化打开窗户时关闭空调"><a href="#自动化打开窗户时关闭空调" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化：打开窗户时关闭空调</h3>
+<ul>
+<li><strong>触发器</strong>：窗户打开
+<ul>
+<li><strong>目标</strong>：Living room window（<code>binary_sensor.living_room_window</code>）</li>
+</ul>
+</li>
+<li><strong>动作</strong>：设置恒温器 HVAC 模式
+<ul>
+<li><strong>目标</strong>：LG AC（<code>climate.lg_ac</code>）</li>
+<li><strong>HVAC 模式</strong>：Off</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>窗户打开时关闭空调的 YAML 示例</summary>
+<details>
+<summary>示例 YAML 配置</summary>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> |</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  alias: &quot;Turn off the air conditioner when the window opens&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  triggers:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - trigger: window.opened</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: binary_sensor.living_room_window</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">  actions:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">    - action: climate.set_hvac_mode</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      target:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        entity_id: climate.lg_ac</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">      data:</span></span>
+<span class="line"><span style="color:var(--shiki-token-string)">        hvac_mode: &quot;off&quot;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+</details>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li>电视和家庭影院的媒体播放器及按钮实体使用假定状态，这意味着 Home Assistant 无法验证设备的实际状态。对于电视，从物理遥控器接收到的命令仅以事件形式呈现，不会更新实体状态。</li>
+<li>空调的气候实体也使用假定状态，即使启用了物理遥控器状态跟踪也是如此。接收器报告的是遥控器发送的内容，而不是设备实际正在执行的操作，因此两者仍可能出现偏差，例如有东西遮挡了视线时。</li>
+<li>打开和关闭家庭影院发送的是相同的红外电源切换命令。电视则使用单独的开机和关机命令。</li>
+<li>电视和家庭影院的音量控制仅支持步进调节；无法设置绝对音量级别。</li>
+<li>对于空调，除湿模式的温度由 LG 空调红外协议固定为 24 °C，无法更改。仅送风模式则完全没有目标温度。在这两种模式下更改目标温度会被记住，以便下次切换到制冷或制热时使用，但不会向设备发送任何内容。</li>
+<li>在空调关闭时更改风扇速度也会被记住而不是发送。它会在下一条打开设备的命令中生效。</li>
+<li>空调按钮实体各自发送一条单独的命令，没有状态。设备不会报告某项功能当前是开启还是关闭，因此像 <strong>Jet mode</strong> 或 <strong>Eco mode</strong> 这样的功能无法显示为激活状态。</li>
+<li>每台空调的 <strong>Energy limit</strong> 选择实体也使用假定状态。它发送一条离散的红外代码，但 Home Assistant 无法确认设备是否接收到，因此显示的选项反映的是最后发送的命令。</li>
+<li>空调开关实体也使用假定状态。每个开关发送一条离散的红外代码，但 Home Assistant 无法确认设备是否接收到，因此显示的状态反映的是最后发送的命令。</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="电视家庭影院或空调不响应命令"><a href="#电视家庭影院或空调不响应命令" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>电视、家庭影院或空调不响应命令</h3>
+<p>如果实体在 Home Assistant 中发生了变化，但您的设备没有反应，则红外信号可能没有到达设备。请确保红外发射器对准设备的接收窗口，并且两者之间没有任何东西阻挡。更多步骤，请参阅<a href="/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands" class="rp-link">设备不响应命令</a>。</p>
+<p>如果您的空调对大多数命令有反应，但对某个模式或按钮没有反应，则您的型号可能不支持该功能。请查看您的遥控器或设备手册。</p>
+<h3 class="rp-toc-include" id="按下电视遥控器按钮时事件实体不触发"><a href="#按下电视遥控器按钮时事件实体不触发" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按下电视遥控器按钮时事件实体不触发</h3>
+<p>事件实体仅对从 LG 电视遥控器接收到的命令触发。来自其他遥控器的信号（包括设置为其他品牌的万能遥控器）将被忽略。</p>
+<ol>
+<li>确保电视已选择红外接收器。如果没有，请通过<a href="#reconfiguring-the-integration" class="rp-link">重新配置集成</a>添加一个。</li>
+<li>检查按下按钮时红外接收器实体是否更新。如果没有，请参阅<a href="/home-assistant/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals" class="rp-link">红外接收器无法接收信号</a>。</li>
+</ol>
+<h3 class="rp-toc-include" id="报告问题"><a href="#报告问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报告问题</h3>
+<p>如果您需要报告问题，请启用<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics" class="rp-link">调试日志</a>，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。</p>
+<h2 class="rp-toc-include" id="移除集成"><a href="#移除集成" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除集成</h2>
+<p>此集成遵循标准集成移除流程。</p>
+<h3 class="rp-toc-include" id="从-home-assistant-中移除集成实例"><a href="#从-home-assistant-中移除集成实例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>从 Home Assistant 中移除集成实例</h3>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择集成卡片。</li>
+<li>在要删除的条目旁边，选择三个点 [mdi:dots-vertical] 菜单。然后，选择<strong>删除</strong>。
+<ul>
+<li>根据集成的不同，条目会列在以下标题之一下方：
+<ul>
+<li><strong>设备</strong></li>
+<li><strong>集线器</strong></li>
+<li><strong>服务</strong></li>
+<li><strong>集成条目</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>要确认，请选择<strong>删除</strong>。
+<ul>
+<li>Home Assistant 还会删除该条目的设备和实体。</li>
+</ul>
+</li>
+<li>如果 Home Assistant 要求你重启，请<a href="/home-assistant/common-tasks/general/restarting/#restarting-home-assistant" class="rp-link">重启 Home Assistant</a>。</li>
+<li>如果 Home Assistant 询问是否也删除应用凭据，请选择<strong>移除</strong>或<strong>保留</strong>。
+<ul>
+<li>如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。</li>
+<li>要稍后删除它们，请参阅<a href="/home-assistant/integrations/application_credentials/#deleting-application-credentials" class="rp-link">删除应用凭据</a>。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#集成的使用方式" class="rp-toc-item rp-link" title="集成的使用方式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">集成的使用方式</span></a><a href="#支持的设备" class="rp-toc-item rp-link" title="支持的设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的设备</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#重新配置集成" class="rp-toc-item rp-link" title="重新配置集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重新配置集成</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#tv" class="rp-toc-item rp-link" title="TV" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">TV</span></a><a href="#按钮" class="rp-toc-item rp-link" title="按钮" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#事件" class="rp-toc-item rp-link" title="事件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">事件</span></a><a href="#媒体播放器" class="rp-toc-item rp-link" title="媒体播放器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">媒体播放器</span></a><a href="#home-theater" class="rp-toc-item rp-link" title="Home theater" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Home theater</span></a><a href="#按钮-1" class="rp-toc-item rp-link" title="按钮" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#媒体播放器-1" class="rp-toc-item rp-link" title="媒体播放器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">媒体播放器</span></a><a href="#air-conditioner" class="rp-toc-item rp-link" title="Air conditioner" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Air conditioner</span></a><a href="#支持的模式" class="rp-toc-item rp-link" title="支持的模式" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">支持的模式</span></a><a href="#风扇速度" class="rp-toc-item rp-link" title="风扇速度" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">风扇速度</span></a><a href="#摆风模式" class="rp-toc-item rp-link" title="摆风模式" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">摆风模式</span></a><a href="#温度范围" class="rp-toc-item rp-link" title="温度范围" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">温度范围</span></a><a href="#按钮-2" class="rp-toc-item rp-link" title="按钮" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">按钮</span></a><a href="#选择select" class="rp-toc-item rp-link" title="选择（Select）" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">选择（Select）</span></a><a href="#开关" class="rp-toc-item rp-link" title="开关" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">开关</span></a><a href="#物理遥控器状态跟踪" class="rp-toc-item rp-link" title="物理遥控器状态跟踪" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">物理遥控器状态跟踪</span></a><a href="#lg-infrared-自动化示例" class="rp-toc-item rp-link" title="LG Infrared 自动化示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">LG Infrared 自动化示例</span></a><a href="#自动化使用电视遥控器上的红色按钮切换灯光" class="rp-toc-item rp-link" title="自动化：使用电视遥控器上的红色按钮切换灯光" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：使用电视遥控器上的红色按钮切换灯光</span></a><a href="#自动化打开窗户时关闭空调" class="rp-toc-item rp-link" title="自动化：打开窗户时关闭空调" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化：打开窗户时关闭空调</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#电视家庭影院或空调不响应命令" class="rp-toc-item rp-link" title="电视、家庭影院或空调不响应命令" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">电视、家庭影院或空调不响应命令</span></a><a href="#按下电视遥控器按钮时事件实体不触发" class="rp-toc-item rp-link" title="按下电视遥控器按钮时事件实体不触发" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">按下电视遥控器按钮时事件实体不触发</span></a><a href="#报告问题" class="rp-toc-item rp-link" title="报告问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">报告问题</span></a><a href="#移除集成" class="rp-toc-item rp-link" title="移除集成" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">移除集成</span></a><a href="#从-home-assistant-中移除集成实例" class="rp-toc-item rp-link" title="从 Home Assistant 中移除集成实例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">从 Home Assistant 中移除集成实例</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

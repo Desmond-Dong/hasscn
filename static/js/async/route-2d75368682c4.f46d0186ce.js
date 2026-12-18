@@ -1,0 +1,36 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["cs4"],{BI(s,i,e){e.N(i);var a=e.r("X1"),r=e.r("l");function n(s){let i={a:"a",h1:"h1",h2:"h2",h3:"h3",li:"li",p:"p",ul:"ul",...r.R(),...s.components};return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsxs)(i.h1,{id:"hassio-2018",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#hassio-2018",children:"#"}),"Hass.io 2018"]}),`
+`,(0,a.jsx)(i.p,{children:"我们注意到，社区中对 Hass.io 与 Home Assistant 的关系，以及即将到来的 Hass.io 变更会带来什么影响，存在一些困惑。我们将在这篇博文中尽力澄清这一切。"}),`
+`,(0,a.jsxs)(i.h2,{id:"什么是-hassio",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#什么是-hassio",children:"#"}),"什么是 Hass.io"]}),`
+`,(0,a.jsx)(i.p,{children:"Hass.io 是由 Home Assistant 的作者推出的、用于运行 Home Assistant 的完整解决方案。Hass.io 的目标是提供一个易于使用且安全的系统，并完全通过 Home Assistant 用户界面进行管理。"}),`
+`,(0,a.jsx)(i.p,{children:"Hass.io 是一个完整的解决方案，这意味着它自带高度安全且经过优化的操作系统、一个用于维护和配置该系统的 Supervisor（管理器）应用程序，当然还有 Home Assistant 本身。"}),`
+`,(0,a.jsx)(i.p,{children:"使用 Hass.io 时，你会在 Home Assistant 界面中看到一个新的 Hass.io 面板。用户可以从这里配置系统，只需点击一下按钮即可安装 Home Assistant 更新。用户还可以为系统创建快照（snapshot），从而轻松地将所有配置迁移到新系统，或将系统恢复到之前的状态。"}),`
+`,(0,a.jsx)(i.p,{children:"我们也希望能通过 UI 为其他应用程序提供无缝更新和配置的便利，因此我们推出了 Hass.io 附加组件（add-on）。任何应用程序都可以打包成 Hass.io 附加组件，让任何用户都能轻松安装和管理。自推出以来，我们看到用户与社区分享附加组件的数量增长惊人。现在只需点击一下，就可以为你的网络安装广告拦截器、MQTT 代理或 Tor。"}),`
+`,(0,a.jsxs)(i.h2,{id:"hassio-即将到来的变更",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#hassio-即将到来的变更",children:"#"}),"Hass.io 即将到来的变更"]}),`
+`,(0,a.jsx)(i.p,{children:"我们于[去年 7 月]推出了 Hass.io。从那时起，我们注意到在让 Hass.io 更易用、更轻量易维护、以及更易于与其他主机系统集成方面，还有一些改进空间。"}),`
+`,(0,a.jsx)(i.p,{children:"请注意，以下对即将到来的改进的描述可能会相当技术化。你可以直接跳到[结论部分]。"}),`
+`,(0,a.jsxs)(i.h3,{id:"附加组件自动配置",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#附加组件自动配置",children:"#"}),"附加组件自动配置"]}),`
+`,(0,a.jsx)(i.p,{children:"Home Assistant 最近引入了配置条目（configuration entries）。我们将接入这一新功能，允许附加组件自动配置其在 Home Assistant 中相关的集成（integration）。例如，如果用户安装了 MQTT 代理附加组件，我们将自动设置 Home Assistant 连接到它。"}),`
+`,(0,a.jsxs)(i.h3,{id:"主机管理",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#主机管理",children:"#"}),"主机管理"]}),`
+`,(0,a.jsx)(i.p,{children:"为了控制主机系统，我们目前使用一个名为 HostControl 的自定义服务。它允许用户管理主机，并在 Home Assistant 中重启/关闭计算机。我们将不再依赖我们自己的系统，而是改用 D-Bus。D-Bus 是一种标准化的机制，供服务和应用程序之间进行通信。使用定义好的标准意味着主机的所有部分现在都可以远程配置：声音、网络等等。我们将在 Home Assistant 的 Hass.io 面板中扩展控件，以配置主机的各个部分。"}),`
+`,(0,a.jsxs)(i.h3,{id:"hassio-os",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#hassio-os",children:"#"}),"Hass.io OS"]}),`
+`,(0,a.jsx)(i.p,{children:"Hass.io 目前使用 ResinOS 的一个分支版本作为我们的操作系统。ResinOS 的设计初衷是运行一个精简的 Docker 环境、支持简单的空中（OTA）更新，并连接到 ResinIO 云。我们的分支移除了 ResinIO 的逻辑。随着时间的推移，ResinOS 一直在演进，但其方向与我们的目标并不一致，导致维护我们的分支占用了大量时间。"}),`
+`,(0,a.jsx)(i.p,{children:"ResinOS 的构建系统基于 Yocto Project。这是一个非常强大的系统，但也需要为每种硬件平台专门添加并维护支持（比如 Raspberry Pi 的每个版本），这导致 Hass.io 的构建和开发周期很长。"}),`
+`,(0,a.jsxs)(i.p,{children:["所有这些因素促使我们决定构建自己的定制操作系统。我们显然不会从零开始，而是以 ",(0,a.jsx)(i.a,{href:"https://buildroot.org/",rel:"noopener noreferrer",target:"_blank",children:"Buildroot"})," 为基础，并使用 ",(0,a.jsx)(i.a,{href:"https://www.rauc.io/",rel:"noopener noreferrer",target:"_blank",children:"RAUC"})," 进行空中（OTA）更新。"]}),`
+`,(0,a.jsx)(i.p,{children:"新操作系统将能够实现的一些功能："}),`
+`,(0,a.jsxs)(i.ul,{children:[`
+`,(0,a.jsx)(i.li,{children:"更容易为新硬件添加支持。"}),`
+`,(0,a.jsx)(i.li,{children:"更新将是原子化的，并具有故障安全（Fail-safe）机制。如果系统在操作系统升级后无法启动，它将回退并启动之前可正常工作的版本。"}),`
+`,(0,a.jsx)(i.li,{children:"更新必须由 Home Assistant 团队进行安全签名，增加了一层全新的安全保障。"}),`
+`,(0,a.jsx)(i.li,{children:"压缩根文件系统，使其在 SD 卡和慢速 IO 接口上运行更快。"}),`
+`,(0,a.jsx)(i.li,{children:"压缩部分内存，以便存储更多信息。"}),`
+`]}),`
+`,(0,a.jsxs)(i.h2,{id:"hassio-用户应为这些更新做哪些准备",children:[(0,a.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#hassio-用户应为这些更新做哪些准备",children:"#"}),"Hass.io 用户应为这些更新做哪些准备"]}),`
+`,(0,a.jsx)(i.p,{children:"目前：什么都不用做。"}),`
+`,(0,a.jsx)(i.p,{children:"新的 Hass.io Supervisor 仍然支持旧的 ResinOS 构建（我们针对 Raspberry Pi 和 Intel NUC 的官方下载版本）以及通用 Linux 安装。如果你在 SUSE Linux 或 Ubuntu 上使用通用 Linux 安装，并且想使用新功能，则需要更新你本地的 AppArmor 配置文件（发布时会提供操作说明）。"}),`
+`,(0,a.jsx)(i.p,{children:"一旦我们发布了带有 HassioOS 的新安装镜像，你需要重新刷写一次设备。你可以使用我们的快照功能来完成此操作，而不会丢失任何配置："}),`
+`,(0,a.jsxs)(i.ul,{children:[`
+`,(0,a.jsx)(i.li,{children:"为你当前的安装创建一个快照，并将其下载到你的电脑。"}),`
+`,(0,a.jsx)(i.li,{children:"使用新的 Hass.io OS 镜像刷写 SD 卡。"}),`
+`,(0,a.jsx)(i.li,{children:"恢复你的快照。"}),`
+`,(0,a.jsx)(i.li,{children:"尽享全新且改进的 Hass.io"}),`
+`]})]})}function h(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:i}={...r.R(),...s.components};return i?(0,a.jsx)(i,{...s,children:(0,a.jsx)(n,{...s})}):n(s)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2018-04-22-hassio-2018.md"]={toc:[{id:"什么是-hassio",text:"什么是 Hass.io",depth:2},{id:"hassio-即将到来的变更",text:"Hass.io 即将到来的变更",depth:2},{id:"附加组件自动配置",text:"附加组件自动配置",depth:3},{id:"主机管理",text:"主机管理",depth:3},{id:"hassio-os",text:"Hass.io OS",depth:3},{id:"hassio-用户应为这些更新做哪些准备",text:"Hass.io 用户应为这些更新做哪些准备",depth:2}],title:"Hass.io 2018",headingTitle:"Hass.io 2018",frontmatter:{title:"Hass.io 2018",description:"我们想澄清 Hass.io 与 Home Assistant 的关系，并谈谈 Hass.io 在 2018 年的发展路线图。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"我们想澄清 Hass.io 与 Home Assistant 的关系，并谈谈 Hass.io 在 2018 年的发展路线图。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},e.d(i,{},{default:h})}}]);

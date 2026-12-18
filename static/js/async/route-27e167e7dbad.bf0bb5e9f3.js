@@ -1,0 +1,16 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["71k"],{x45(e,i,s){s.N(i);var t=s.r("X1"),n=s.r("l");function a(e){let i={a:"a",code:"code",h1:"h1",h2:"h2",img:"img",li:"li",p:"p",strong:"strong",ul:"ul",...n.R(),...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(i.h1,{id:"persistent-notification",children:[(0,t.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#persistent-notification",children:"#"}),"Persistent Notification"]}),`
+`,(0,t.jsxs)(i.p,{children:[(0,t.jsx)(i.strong,{children:"持久通知"}),"（Persistent Notification）集成 可用于在前端显示一条通知，该通知需要由用户手动关闭。"]}),`
+`,(0,t.jsxs)(i.p,{className:"img",children:[`
+  `,(0,t.jsx)(i.img,{src:"/home-assistant/images/screenshots/persistent-notification.png"}),`
+`]}),`
+`,(0,t.jsx)(i.p,{children:(0,t.jsx)(i.a,{id:"automation"})}),`
+`,(0,t.jsxs)(i.h2,{id:"触发器列表",children:[(0,t.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#触发器列表",children:"#"}),"触发器列表"]}),`
+`,(0,t.jsxs)(i.p,{children:["该集成目前尚未提供任何已记录在案的触发器。请参阅",(0,t.jsx)(i.a,{href:"/home-assistant/triggers/index.html",children:"触发器参考"}),"以查看来自其他集成的触发器。"]}),`
+`,(0,t.jsxs)(i.h2,{id:"动作列表",children:[(0,t.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#动作列表",children:"#"}),"动作列表"]}),`
+`,(0,t.jsxs)(i.p,{children:["此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅",(0,t.jsx)(i.a,{href:"/home-assistant/actions/index.html",children:"动作参考"}),"。"]}),`
+`,(0,t.jsxs)(i.h2,{id:"用作通知器",children:[(0,t.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#用作通知器",children:"#"}),"用作通知器"]}),`
+`,(0,t.jsxs)(i.p,{children:["当 ",(0,t.jsx)(i.a,{href:"/home-assistant/integrations/notify/index.html",children:"Notify 集成"})," 加载后，持久通知也可以用作预配置的通知器（notifier）。它以 ",(0,t.jsx)(i.code,{children:"notify.persistent_notification"})," 的形式提供。这让你可以在需要通知器的功能中使用它，例如 ",(0,t.jsx)(i.a,{href:"/home-assistant/integrations/group/index.html#notify-action-groups",children:"notify 动作组"})," 或 ",(0,t.jsx)(i.a,{href:"/home-assistant/integrations/alert/index.html",children:"Alert 集成"}),"。"]}),`
+`,(0,t.jsxs)(i.p,{children:["你可以在 ",(0,t.jsx)(i.code,{children:"data"})," 中放置以下属性以实现扩展功能："]}),`
+`,(0,t.jsxs)(i.ul,{children:[`
+`,(0,t.jsxs)(i.li,{children:[(0,t.jsx)(i.code,{children:"notification_id"}),"：如果提供了通知 ID，当已存在具有该 ID 的通知时，它将覆盖该通知。"]}),`
+`]})]})}function r(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:i}={...n.R(),...e.components};return i?(0,t.jsx)(i,{...e,children:(0,t.jsx)(a,{...e})}):a(e)}r.__RSPRESS_PAGE_META={},r.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Fpersistent_notification.md"]={toc:[{id:"触发器列表",text:"触发器列表",depth:2},{id:"动作列表",text:"动作列表",depth:2},{id:"用作通知器",text:"用作通知器",depth:2}],title:"Persistent Notification",headingTitle:"Persistent Notification",frontmatter:{title:"Persistent Notification",ha_release:.23,ha_domain:"persistent_notification",ha_integration_type:"system",ha_iot_class:"Local Push",ha_quality_scale:"internal",ha_codeowners:["@home-assistant/core"],description:"有关如何将持久通知集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"有关如何将持久通知集成到 Home Assistant 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},s.d(i,{},{default:r})}}]);

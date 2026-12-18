@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-e412b3ac98e8.d888bc1661.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="LLM - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="提供对话代理和 AI 应用用来读取信息、控制实体以及管理 Home Assistant 的 AI 工具。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/llm.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/llm.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="提供对话代理和 AI 应用用来读取信息、控制实体以及管理 Home Assistant 的 AI 工具。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/llm.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/voice_assistants.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/developer_template.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/developer_services.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/areas.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/labels.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/devices.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/entities.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/automations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/scripts.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/scenes.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/blueprints.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/repairs.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/supervisor.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/general.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/network.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_statistics.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/history.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/logs.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_energy.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/developer_statistics.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/llm.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="llm"><a href="#llm" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>LLM</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong><abbr title="Large Language Model">LLM</abbr></strong> 集成 集成提供 Home Assistant 中的 AI 工具。AI 工具是一种函数，conversation agents 和 AI apps 可以用它来读取信息、控制 实体 或管理 Home Assistant。例如，借助 AI 工具，对话代理可以告诉您客厅的温度、打开您的灯，或重新加载一个设置失败的集成。</p>
+<p>AI 工具被分组为<a href="#sets-of-ai-tools" class="rp-link">集合</a>。您可以在对话代理的 <strong>AI tools</strong> 选项中选择它可以使用哪些集合。Home Assistant 之外的 AI 应用可以通过 <a href="/home-assistant/integrations/mcp_server/" class="rp-link">Model Context Protocol</a> 集成使用相同的集合。关于您可以要求 AI 用这些工具做什么，请参阅<a href="/home-assistant/common-tasks/general/configuring-with-ai/" class="rp-link">使用 AI 配置 Home Assistant</a>。</p>
+<p><strong>LLM</strong> 集成是一个内部系统集成。它作为<a href="/home-assistant/integrations/default_config/" class="rp-link">默认配置</a>的一部分加载。每个添加对话代理的 AI 集成也会加载它。您无法添加或移除它，它也没有任何选项。</p>
+<h2 class="rp-toc-include" id="ai-工具集合"><a href="#ai-工具集合" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>AI 工具集合</h2>
+<p>每个集合包含相关的 AI 工具。Home Assistant 有两个内置集合：</p>
+<ul>
+<li><strong>Device control</strong>：读取和控制您向语音助手公开的 实体。例如，它可以查看卧室温度或关闭厨房的灯。任何用户都可以使用它。</li>
+<li><strong>Home Assistant</strong>：查看和管理 Home Assistant 本身。例如，它可以读取日志、查询过去的传感器数值，或重新加载一个设置失败的 集成。它可以访问整个 Home Assistant，而不仅仅是公开的实体。只有管理员可以使用它。</li>
+</ul>
+<p>在本页中，<strong>Home Assistant</strong> 集合中的工具被称为 Home Assistant AI 工具。</p>
+<p>集成可以添加更多集合。例如，<a href="/home-assistant/integrations/knx/" class="rp-link">KNX</a> 添加了一个 <strong>KNX</strong> 集合，而 <a href="/home-assistant/integrations/mcp/" class="rp-link">Model Context Protocol Client</a> 会为您连接的每个服务器添加一个集合。</p>
+<p>您可以在每个 对话代理 的 <strong>AI tools</strong> 选项中选择集合。例如，<a href="/home-assistant/integrations/anthropic/" class="rp-link">Anthropic</a>、<a href="/home-assistant/integrations/google_generative_ai_conversation/" class="rp-link">Google Gemini</a>、<a href="/home-assistant/integrations/ollama/" class="rp-link">Ollama</a> 和 <a href="/home-assistant/integrations/openai_conversation/" class="rp-link">OpenAI</a> 都有此选项。新的对话代理默认只启用 <strong>Device control</strong>。在 Ollama 中，它默认不启用任何集合。</p>
+<p>:::important
+<strong>设备意外操作的风险</strong></p>
+<p><strong>Home Assistant</strong> AI 工具集合可以控制每个实体并更改 Home Assistant 本身。它在执行操作前不会询问您。它也不局限于您向语音助手公开的实体。如果对话代理误解了请求，它可能会关闭 设备 或更改您无意更改的设置。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>仅为用于管理 Home Assistant 的对话代理选择 <strong>Home Assistant</strong> 集合。</li>
+<li>对于日常语音控制，请使用一个单独的 assistant，其对话代理只使用 <strong>Device control</strong>。具体步骤请参阅<a href="#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools" class="rp-link">为 Home Assistant AI 工具设置单独的助手</a>。
+:::</li>
+</ul>
+<h2 class="rp-toc-include" id="home-assistant-ai-工具能做什么"><a href="#home-assistant-ai-工具能做什么" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home Assistant AI 工具能做什么</h2>
+<p>Home Assistant AI 工具 可以读取每个实体的状态、您的 集成 的状态、您的日志以及传感器的历史记录。它们还可以读取您的自动化、脚本、场景和蓝图的配置，以及自动化和脚本的追踪记录。完整列表请参阅 <a href="#list-of-home-assistant-ai-tools" class="rp-link">Home Assistant AI 工具列表</a>。</p>
+<p>许多 Home Assistant AI 工具只执行读取操作。会更改内容的 AI 工具可以执行以下操作：</p>
+<ul>
+<li>在 Home Assistant 中对任何实体、设备或区域执行任何 动作。这包括您未公开的实体。例如，它们可以关闭灯、运行脚本或重启 Home Assistant。</li>
+<li>添加和重新加载集成与辅助元素。它们还可以更改已设置集成的选项和连接设置。此外，它们可以为集成添加服务。例如，它们可以为 OpenAI 添加对话代理。</li>
+<li>更改您家的信息。例如，它们可以更改名称、位置、时区、单位系统和 Home Assistant URL。</li>
+<li>修复修复问题（当 Home Assistant 提供修复方案时）。</li>
+<li>创建、更改和删除 区域、楼层和标签。</li>
+<li>更改 设备 和 实体 的设置。例如，它们可以重命名、禁用设备或实体，或将设备或实体移动到另一个区域。它们还可以更改实体 ID。</li>
+<li>移除其集成不再提供的实体。</li>
+<li>更改 <strong>Energy</strong> 仪表盘的设置。例如，它们可以添加太阳能电池板或移除燃气表。</li>
+</ul>
+<p><a href="#list-of-home-assistant-ai-tools" class="rp-link">Home Assistant AI 工具列表</a>中的每个条目都会说明该 AI 工具是只读取还是会更改内容。</p>
+<p>:::important
+<strong>自动化停止工作的风险</strong></p>
+<p>当 AI 工具删除区域、楼层或标签，或更改实体 ID 时，您的自动化和脚本不会随之更新。使用它们作为目标的自动化、脚本和语音命令将停止工作。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>在要求对话代理重新整理您的家之前，请先<a href="/home-assistant/common-tasks/general/backups/#creating-a-manual-backup" class="rp-link">创建备份</a>。</li>
+<li>之后，更新使用了被删除的区域、楼层、标签或旧实体 ID 的自动化和脚本。
+:::</li>
+</ul>
+<h2 class="rp-toc-include" id="谁可以使用-home-assistant-ai-工具"><a href="#谁可以使用-home-assistant-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>谁可以使用 Home Assistant AI 工具</h2>
+<p>只有管理员可以使用 Home Assistant AI 工具。Home Assistant 会检查每个请求来自哪个用户账户。当您在 Home Assistant 的 Assist 中或 Home Assistant Companion app 中与 对话代理 对话时，请求来自当前登录的用户账户。</p>
+<p>voice satellite 不会登录到用户账户。例如，<a href="https://www.home-assistant.io/voice-pe/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Voice Preview Edition</a> 就是一个语音卫星。它的请求不属于任何用户。如果其对话代理选择了 <strong>Home Assistant</strong> 集合，则来自语音卫星的每个请求都会失败。这也会使该对话代理上的 <strong>Device control</strong> 停止工作。这意味着语音卫星也无法打开灯。来自非管理员用户的请求也会以同样的方式失败。</p>
+<h2 class="rp-toc-include" id="将-home-assistant-ai-工具添加到您的对话代理"><a href="#将-home-assistant-ai-工具添加到您的对话代理" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>将 Home Assistant AI 工具添加到您的对话代理</h2>
+<p>如果只有管理员使用您的 对话代理，请使用此流程。之后，您可以询问它为什么某个 集成 无法工作，或日志中有哪些错误。此后，该对话代理将不再适用于 voice satellites 或非管理员用户。详情请参阅<a href="#who-can-use-the-home-assistant-ai-tools" class="rp-link">谁可以使用 Home Assistant AI 工具</a>。</p>
+<p>前提条件：</p>
+<ul>
+<li>Home Assistant 中的管理员账户。</li>
+<li>来自 AI 集成的对话代理。例如，<a href="/home-assistant/integrations/openai_conversation/" class="rp-link">OpenAI</a> 会添加对话代理。</li>
+</ul>
+<p>要将 Home Assistant AI 工具 添加到您的对话代理：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择您的 AI 集成。
+<ul>
+<li>例如，选择 <strong>OpenAI</strong>。</li>
+</ul>
+</li>
+<li>在对话代理所在的行中，选择 <strong>Reconfigure conversation agent</strong> [mdi:cog-outline]。
+<ul>
+<li>右侧行在名称下方显示 <strong>Conversation agent</strong>。例如，OpenAI 将其称为 <strong>OpenAI Conversation</strong>。</li>
+<li>不要使用它下方的行。那些显示的是它的设备。</li>
+<li>某些集成将此按钮称为 <strong>Configure</strong>。</li>
+</ul>
+</li>
+<li>在 <strong>AI tools</strong> 下，选择 <strong>Home Assistant</strong>。
+<ul>
+<li>要继续控制您的设备，请保持 <strong>Device control</strong> 处于选中状态。</li>
+</ul>
+</li>
+<li>选择 <strong>Submit</strong>。如果对话框显示更多选项，请再次选择 <strong>Submit</strong>。
+<ul>
+<li>结果：下次与对话代理对话时，它就可以使用 Home Assistant AI 工具了。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="为-home-assistant-ai-工具设置单独的助手"><a href="#为-home-assistant-ai-工具设置单独的助手" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>为 Home Assistant AI 工具设置单独的助手</h2>
+<p>如果 voice satellites 或非管理员用户使用您的 assistant，请使用此流程。您当前的助手对他们保持不变。您将获得第二个助手，可以询问它为什么某个 集成 无法工作。详情请参阅<a href="#who-can-use-the-home-assistant-ai-tools" class="rp-link">谁可以使用 Home Assistant AI 工具</a>。</p>
+<p>前提条件：</p>
+<ul>
+<li>Home Assistant 中的管理员账户。</li>
+<li>一个会添加对话代理的 AI 集成。例如，<a href="/home-assistant/integrations/openai_conversation/" class="rp-link">OpenAI</a> 会添加它们。</li>
+</ul>
+<p>要为 Home Assistant AI 工具设置单独的助手：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择您的 AI 集成。
+<ul>
+<li>例如，选择 <strong>OpenAI</strong>。</li>
+</ul>
+</li>
+<li>选择 <strong>Add conversation agent</strong>。</li>
+<li>在 <strong>Name</strong> 下，为新对话代理输入一个名称。
+<ul>
+<li>例如，输入 <code>Home Assistant helper</code>。</li>
+</ul>
+</li>
+<li>在 <strong>AI tools</strong> 下，选择 <strong>Home Assistant</strong>。
+<ul>
+<li>如果也想用它控制您的设备，请保持 <strong>Device control</strong> 处于选中状态。</li>
+</ul>
+</li>
+<li>选择 <strong>Submit</strong>。如果对话框显示更多选项，请再次选择 <strong>Submit</strong>。</li>
+<li>前往 <a href="https://my.home-assistant.io/redirect/voice_assistants/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/voice_assistants.svg" alt="Open Settings &gt; Voice assistants in your Home Assistant instance."/></a>，并选择 <strong>Add assistant</strong>。</li>
+<li>为助手输入一个名称。在 <strong>Conversation agent</strong> 下，选择您刚刚添加的对话代理。</li>
+<li>选择 <strong>Create</strong>。</li>
+<li>要使用新助手，请打开 Assist 对话框。在顶部，选择当前助手的名称，然后选择新助手。
+<ul>
+<li>结果：新助手可以在 Home Assistant 和 Home Assistant Companion app 的 Assist 对话框中使用 Home Assistant AI 工具。这需要您使用管理员账户登录才能生效。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="支持的功能"><a href="#支持的功能" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>支持的功能</h2>
+<h3 class="rp-toc-include" id="home-assistant-ai-工具列表"><a href="#home-assistant-ai-工具列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Home Assistant AI 工具列表</h3>
+<p>您不会自己调用这些工具。当您向 对话代理 提问时，它会决定调用哪些工具。您无法选择单个工具。您将整个集合交给对话代理，如<a href="#adding-the-home-assistant-ai-tools-to-your-conversation-agent" class="rp-link">将 Home Assistant AI 工具添加到您的对话代理</a>中所述。</p>
+<p><strong>Home Assistant</strong> AI 工具 集合包含以下章节中的 AI 工具。每个条目以工具的标题开头，后跟其 ID。Assist 对话框会在 <strong>Show details</strong> 下显示该 ID。许多工具执行的操作您也可以自己在 UI 中完成，无需对话代理。在可能的情况下，条目会说明如何操作。例如，您可以核对对话代理告诉您的内容。</p>
+<h4 class="rp-toc-include" id="通用-ai-工具"><a href="#通用-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通用 AI 工具</h4>
+<ul>
+<li><strong>Search Home Assistant</strong> (<code>search__search</code>)：按名称查找实体、设备、区域、楼层、标签、自动化、脚本和场景。它还可以查找已禁用的实体和设备。只读取。
+<ul>
+<li>自己操作的方法：使用<a href="/home-assistant/docs/tools/quick-search/" class="rp-link">快速搜索</a>。</li>
+</ul>
+</li>
+<li><strong>Render template</strong> (<code>homeassistant__render_template</code>)：渲染<a href="/home-assistant/docs/templating/" class="rp-link">模板</a>并返回结果。模板可以读取所有 实体 的状态和属性。只读取。
+<ul>
+<li>自己操作的方法：使用 <a href="https://my.home-assistant.io/redirect/developer_template/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/developer_template.svg" alt="Open Settings &gt; Tools &gt; Template in your Home Assistant instance."/></a> 下的 <strong>Template</strong> 标签页。</li>
+</ul>
+</li>
+<li><strong>Get date and time</strong> (<code>llm__GetDateTime</code>)：返回当前日期和时间。<strong>Device control</strong> 和 <strong>Home Assistant</strong> 这两个内置 AI 工具集合都有此工具。只读取。</li>
+<li><strong>Search actions</strong> (<code>homeassistant__search_actions</code>)：查找 Home Assistant 可以执行的 动作，包括其目标和字段。只读取。
+<ul>
+<li>自己操作的方法：使用 <a href="https://my.home-assistant.io/redirect/developer_services/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/developer_services.svg" alt="Open Settings &gt; Tools &gt; Actions in your Home Assistant instance."/></a> 下的 <strong>Actions</strong> 标签页。</li>
+</ul>
+</li>
+<li><strong>Call action</strong> (<code>homeassistant__call_action</code>)：执行一个动作，如果有响应则返回响应。会更改内容。
+<ul>
+<li>自己操作的方法：使用 <a href="https://my.home-assistant.io/redirect/developer_services/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/developer_services.svg" alt="Open Settings &gt; Tools &gt; Actions in your Home Assistant instance."/></a> 下的 <strong>Actions</strong> 标签页。</li>
+<li>查看对话代理执行了哪些动作：前往 <strong>Settings</strong> &gt; <strong>Tools</strong> &gt; <strong>Action history</strong>。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="集成-ai-工具"><a href="#集成-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>集成 AI 工具</h4>
+<ul>
+<li><strong>Search available integrations</strong> (<code>config__search_integrations</code>)：搜索可以从 UI 设置的集成和辅助元素，包括您尚未添加的。它可以按类别筛选。例如，它可以只列出辅助元素。只读取。
+<ul>
+<li>自己操作的方法：在 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 下选择 <strong>Add integration</strong>。</li>
+</ul>
+</li>
+<li><strong>Get config entries</strong> (<code>config__get_config_entries</code>)：列出已设置的 集成 和辅助元素，包括它们的状态（如已加载或设置失败）以及错误原因。它可以按集成和状态筛选。某些集成会添加多个服务。每个服务在集成页面上都有自己的按钮。例如，<a href="/home-assistant/integrations/openai_conversation/" class="rp-link">OpenAI</a> 有 <strong>Add conversation agent</strong>。对于这些集成，它还会列出您添加的服务。只读取。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>Reload config entry</strong> (<code>config__reload_config_entry</code>)：重新加载一个已设置的集成。例如，在出现临时连接错误后它会有帮助。会更改内容。
+<ul>
+<li>自己操作的方法：在 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 下的集成页面上，在集成条目上选择 <strong>Menu</strong> [mdi:dots-vertical] &gt; <strong>Reload</strong>。</li>
+</ul>
+</li>
+<li><strong>Get config flows in progress</strong> (<code>config__get_flows_in_progress</code>)：列出 Home Assistant 自行启动并正在等待您的流程。例如，它列出 Home Assistant 发现的设备，以及要求您重新登录的集成。只读取。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。发现的设备和需要您关注的集成会显示在顶部。</li>
+</ul>
+</li>
+<li><strong>Start configuration flow</strong> (<code>config__start_flow</code>)：开始添加集成或辅助元素。它还可以开始更改已设置集成的选项或其连接设置。例如，连接设置可以是主机名或密码。它还可以为集成添加服务。例如，它可以为 OpenAI 添加对话代理。它还可以更改您添加的服务的设置。会更改内容。
+<ul>
+<li>自己操作的方法：在 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 下，选择 <strong>Add integration</strong>。要更改已设置的集成，请打开集成页面。要更改选项，请在集成条目上选择 <strong>Configure</strong>。要更改连接设置，请选择 <strong>Menu</strong> [mdi:dots-vertical] &gt; <strong>Reconfigure</strong>。</li>
+</ul>
+</li>
+<li><strong>Configure flow step</strong> (<code>config__configure_flow</code>)：完成 <strong>Start configuration flow</strong> 启动的流程或 <strong>Get config flows in progress</strong> 发现的流程的各个步骤。它会填写每个步骤的字段并在菜单中选择选项。它还可以取消流程。会更改内容。
+<ul>
+<li>自己操作的方法：填写添加或更改集成时打开的对话框。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="区域楼层和标签-ai-工具"><a href="#区域楼层和标签-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>区域、楼层和标签 AI 工具</h4>
+<p>要查找区域、楼层或标签，对话代理会先使用 <strong>Search Home Assistant</strong>。</p>
+<ul>
+<li><strong>Get area settings</strong> (<code>config__get_area_settings</code>)：返回 区域 的设置。这些设置包括名称、别名、楼层、图标、标签，以及显示该区域温度和湿度的传感器。只读取。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/areas/#editing-an-area" class="rp-link">编辑区域</a>。</li>
+</ul>
+</li>
+<li><strong>Create area</strong> (<code>config__create_area</code>)：创建一个区域，其设置与 <strong>Get area settings</strong> 返回的设置相同。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/areas/#creating-an-area" class="rp-link">创建区域</a>。</li>
+</ul>
+</li>
+<li><strong>Update area settings</strong> (<code>config__update_area_settings</code>)：更改区域的设置。它只更改被要求更改的设置。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/areas/#editing-an-area" class="rp-link">编辑区域</a>。</li>
+</ul>
+</li>
+<li><strong>Delete area</strong> (<code>config__delete_area</code>)：删除一个区域。其设备和实体会保留，但不再属于任何区域。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/areas/#deleting-an-area" class="rp-link">删除区域</a>。</li>
+</ul>
+</li>
+<li><strong>Get floor settings</strong> (<code>config__get_floor_settings</code>)：返回<a href="/home-assistant/docs/organizing/floors/" class="rp-link">楼层</a>的设置。这些设置包括名称、别名、图标和层级。层级是楼层的编号。例如，<code>0</code> 是地面楼层，<code>-1</code> 是其下一层。如果楼层没有图标，层级将决定其默认图标。只读取。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/areas/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/areas.svg" alt="Open Settings &gt; Areas, labels &amp; zones in your Home Assistant instance."/></a>。在楼层旁边，选择 <strong>Menu</strong> [mdi:dots-vertical] &gt; <strong>Edit floor</strong>。</li>
+</ul>
+</li>
+<li><strong>Create floor</strong> (<code>config__create_floor</code>)：创建一个楼层，其设置与 <strong>Get floor settings</strong> 返回的设置相同。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/floors/#creating-a-floor" class="rp-link">创建楼层</a>。</li>
+</ul>
+</li>
+<li><strong>Update floor settings</strong> (<code>config__update_floor_settings</code>)：更改楼层的设置。它只更改被要求更改的设置。会更改内容。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/areas/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/areas.svg" alt="Open Settings &gt; Areas, labels &amp; zones in your Home Assistant instance."/></a>。在楼层旁边，选择 <strong>Menu</strong> [mdi:dots-vertical] &gt; <strong>Edit floor</strong>。</li>
+</ul>
+</li>
+<li><strong>Delete floor</strong> (<code>config__delete_floor</code>)：删除一个楼层。其区域会保留，但不再属于任何楼层。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/floors/#deleting-a-floor" class="rp-link">删除楼层</a>。</li>
+</ul>
+</li>
+<li><strong>Get label settings</strong> (<code>config__get_label_settings</code>)：返回<a href="/home-assistant/docs/organizing/labels/" class="rp-link">标签</a>的设置。这些设置包括名称、颜色、图标和描述。只读取。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/labels/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/labels.svg" alt="Open Settings &gt; Areas, labels &amp; zones &gt; Labels in your Home Assistant instance."/></a>。列表会显示您的标签。对于每个标签，它会显示其颜色、图标和描述。</li>
+</ul>
+</li>
+<li><strong>Create label</strong> (<code>config__create_label</code>)：创建一个标签，其设置与 <strong>Get label settings</strong> 返回的设置相同。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/labels/#creating-a-label" class="rp-link">创建标签</a>。</li>
+</ul>
+</li>
+<li><strong>Update label settings</strong> (<code>config__update_label_settings</code>)：更改标签的设置。它只更改被要求更改的设置。会更改内容。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/labels/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/labels.svg" alt="Open Settings &gt; Areas, labels &amp; zones &gt; Labels in your Home Assistant instance."/></a>，并选择该标签。</li>
+</ul>
+</li>
+<li><strong>Delete label</strong> (<code>config__delete_label</code>)：删除一个标签。该标签会从所有带有它的对象中移除。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/organizing/labels/#deleting-a-label" class="rp-link">删除标签</a>。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="设备和实体-ai-工具"><a href="#设备和实体-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备和实体 AI 工具</h4>
+<p>要查找设备或实体，对话代理会先使用 <strong>Search Home Assistant</strong>。</p>
+<ul>
+<li><strong>Get device settings</strong> (<code>config__get_device_settings</code>)：返回 设备 的设置。这些设置包括来自集成的名称、您为它起的名称、区域、标签，以及设备是否被禁用。它还会返回制造商和型号。<a href="/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices" class="rp-link">子设备</a>没有制造商和型号。对于子设备，它还会返回其父设备的 ID。只读取。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/devices/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/devices.svg" alt="Open Settings &gt; Devices &amp; services &gt; Devices in your Home Assistant instance."/></a>，并选择该设备。</li>
+</ul>
+</li>
+<li><strong>Update device settings</strong> (<code>config__update_device_settings</code>)：更改设备的名称、区域和标签。它还可以禁用或启用设备。禁用设备也会禁用其实体。它只更改被要求更改的设置。会更改内容。
+<ul>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/configuration/customizing-entities/#renaming-a-device" class="rp-link">重命名设备</a>和<a href="/home-assistant/docs/organizing/areas/#assigning-a-device-or-entity-to-an-area" class="rp-link">将设备或实体分配到区域</a>。</li>
+</ul>
+</li>
+<li><strong>Get entity settings</strong> (<code>config__get_entity_settings</code>)：返回 实体 的设置。这些设置包括名称、图标、区域、设备类别、别名和标签。它们还会显示实体是否被隐藏或禁用。对于传感器，它还会返回单位和保留的小数位数。只读取。
+<ul>
+<li>自己操作的方法：前往 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a>，选择该实体，然后选择 <strong>Settings</strong> [mdi:cog-outline]。</li>
+</ul>
+</li>
+<li><strong>Update entity settings</strong> (<code>config__update_entity_settings</code>)：更改实体的名称、图标、区域、设备类别、别名和标签。它还可以隐藏或显示实体，以及禁用或启用实体。它还可以更改实体 ID。对于传感器，它可以更改单位和保留的小数位数。它只更改被要求更改的设置。会更改内容。
+<ul>
+<li>如果它更改了实体 ID，使用旧实体 ID 的自动化和脚本不会随之更新。</li>
+<li>如果它启用了一个实体，Home Assistant 会重新加载集成以添加该实体。某些集成则需要重启 Home Assistant。</li>
+<li>自己操作的方法：参阅<a href="/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity" class="rp-link">更改实体的属性</a>。</li>
+</ul>
+</li>
+<li><strong>Remove entity</strong> (<code>config__remove_entity</code>)：移除其集成不再提供的实体。例如，您已移除的设备的实体。它无法移除集成仍在提供的实体。会更改内容。
+<ul>
+<li>自己操作的方法：在 <a href="https://my.home-assistant.io/redirect/entities/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/entities.svg" alt="Open Settings &gt; Devices &amp; services &gt; Entities in your Home Assistant instance."/></a> 下，选择该实体，然后选择 <strong>Settings</strong> [mdi:cog-outline] &gt; <strong>Delete</strong>。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="自动化脚本场景蓝图和跟踪的-ai-工具"><a href="#自动化脚本场景蓝图和跟踪的-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化、脚本、场景、蓝图和跟踪的 AI 工具</h4>
+<p>这些 AI 工具只读取数据。它们无法更改、运行或开关你的自动化、脚本和场景。</p>
+<ul>
+<li><strong>列出自动化</strong>（<code>automation__list_automations</code>）：按名称列出你的自动化。对于每个自动化，它会返回其是开启还是关闭、上次触发的时间，以及其描述、区域、分类和标签。配置中有错误的自动化不可用。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/automations.svg" alt="Open 设置 &gt; 自动化与场景 in your Home Assistant instance."/></a>。列表会显示你的自动化。对于每个自动化，它会显示上次触发的时间以及是开启还是关闭。</li>
+</ul>
+</li>
+<li><strong>获取自动化配置</strong>（<code>automation__get_config</code>）：返回一个自动化的触发器、条件和动作。如果该自动化使用<a href="/home-assistant/docs/automation/using_blueprints/" class="rp-link">蓝图</a>，它会返回所使用的蓝图以及你输入的输入项，而不是蓝图本身的内容。要读取蓝图本身，对话代理会使用<strong>获取蓝图</strong>。仅读取。
+<ul>
+<li>自己操作：请参阅<a href="/home-assistant/docs/automation/editor/#editing-an-automation-in-yaml" class="rp-link">在 YAML 中编辑自动化</a>。</li>
+</ul>
+</li>
+<li><strong>列出脚本</strong>（<code>script__list_scripts</code>）：按名称列出你的脚本。对于每个脚本，它会返回其是否正在运行、上次运行的时间，以及其描述、区域、分类和标签。配置中有错误的脚本不可用。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/scripts/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/scripts.svg" alt="Open 设置 &gt; 自动化与场景 &gt; 脚本 in your Home Assistant instance."/></a>。列表会显示你的脚本。</li>
+</ul>
+</li>
+<li><strong>获取脚本配置</strong>（<code>script__get_config</code>）：返回一个脚本的字段和动作。如果该脚本使用蓝图，它会返回所使用的蓝图以及你输入的输入项。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/scripts/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/scripts.svg" alt="Open 设置 &gt; 自动化与场景 &gt; 脚本 in your Home Assistant instance."/></a>，打开该脚本。然后选择<strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>在 YAML 中编辑</strong>。</li>
+</ul>
+</li>
+<li><strong>列出场景</strong>（<code>scene__list_scenes</code>）：按名称列出你的场景。对于每个场景，它会返回上次激活的时间，以及其区域、分类和标签。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/scenes/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/scenes.svg" alt="Open 设置 &gt; 自动化与场景 &gt; 场景 in your Home Assistant instance."/></a>。列表会显示你的场景。对于每个场景，它会显示上次激活的时间。</li>
+</ul>
+</li>
+<li><strong>获取场景配置</strong>（<code>scene__get_config</code>）：返回一个场景为每个实体设置的状态和属性。它只适用于你在 Home Assistant 中创建的场景，不适用于来自集成的场景。仅读取。
+<ul>
+<li>自己操作：请参阅<a href="/home-assistant/docs/scene/#editing-a-scene-in-the-yaml-editor" class="rp-link">在 YAML 编辑器中编辑场景</a>。</li>
+</ul>
+</li>
+<li><strong>列出蓝图</strong>（<code>blueprint__list_blueprints</code>）：按类型和名称列出你的蓝图。对于每个蓝图，它会返回其类型（例如自动化或脚本）及其文件路径。对话代理会将这两者与<strong>获取蓝图</strong>一起使用。如果蓝图包含这些信息，它还会返回其描述、作者以及你导入它的来源地址。对于加载失败的蓝图，它会返回错误。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/blueprints/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/blueprints.svg" alt="Open 设置 &gt; 自动化与场景 &gt; 蓝图 in your Home Assistant instance."/></a>。列表会显示你的蓝图。对于每个蓝图，它会显示其类型和文件名。</li>
+</ul>
+</li>
+<li><strong>获取蓝图</strong>（<code>blueprint__get_blueprint</code>）：返回一个蓝图的 YAML。这包括其输入项，以及使用这些输入项的触发器、条件和动作。仅读取。</li>
+<li><strong>列出跟踪</strong>（<code>trace__list_traces</code>）：列出一个自动化或脚本存储的跟踪记录，最新的在前。对于每条跟踪，它会返回运行开始和结束的时间、结束方式、触发原因以及任何错误。默认情况下，Home Assistant 保留最近 5 条跟踪。仅读取。
+<ul>
+<li>某些触发器在检测到变化但未启动自动化时也会存储跟踪。在 UI 中，这些跟踪被标记为<strong>未触发</strong>。AI 工具也会列出它们。</li>
+<li>你在 YAML 中创建的自动化需要一个 <code>id</code> 才能存储其跟踪。详情请参阅<a href="/home-assistant/docs/automation/testing/#traces-of-automations-created-in-yaml" class="rp-link">在 YAML 中创建的自动化的跟踪</a>。</li>
+<li>自己操作：请参阅<a href="/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation" class="rp-link">查看自动化的跟踪</a>。</li>
+</ul>
+</li>
+<li><strong>获取跟踪</strong>（<code>trace__get_trace</code>）：按运行顺序返回一个自动化或脚本某次运行的每个步骤。对于每个步骤，它会返回结果、任何错误以及发生变化的变量。这有助于找出自动化为什么没有按预期执行。仅读取。
+<ul>
+<li>自己操作：请参阅<a href="/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation" class="rp-link">查看自动化的跟踪</a>。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="系统-ai-工具"><a href="#系统-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>系统 AI 工具</h4>
+<ul>
+<li><strong>获取系统信息</strong>（<code>system_health__get_system_info</code>）：返回安装类型、CPU 架构、时区，以及 Home Assistant Core、前端、Python、操作系统和 Supervisor 的版本。例如，你可以用它来填写错误报告。仅读取。
+<ul>
+<li>自己操作：在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a> 下，选择<strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>系统信息</strong>。</li>
+</ul>
+</li>
+<li><strong>获取已安装的应用</strong>（<code>hassio__get_apps</code>）：列出你已安装的应用，包括其版本、是否有可用更新以及是否正在运行。它仅在 Home Assistant Operating System 和 Home Assistant Supervised 安装上可用。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/supervisor/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/supervisor.svg" alt="Open 设置 &gt; 应用 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>获取核心配置</strong>（<code>config__get_core_config</code>）：返回关于你家的信息。这包括名称、位置和海拔、家庭地理位置区域的半径、时区、国家、货币、语言和单位系统。它还返回 Home Assistant 的 URL。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/general/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/general.svg" alt="Open 设置 &gt; 系统 &gt; 家庭信息 in your Home Assistant instance."/></a>。关于 URL，请前往 <a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open 设置 &gt; 系统 &gt; 网络 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>更新核心配置</strong>（<code>config__update_core_config</code>）：更改关于你家的信息和 Home Assistant 的 URL。它只更改被要求更改的设置。如果它更改了单位系统，你的传感器的单位也会随之更改。你自己设置的单位保持不变。会更改内容。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/general/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/general.svg" alt="Open 设置 &gt; 系统 &gt; 家庭信息 in your Home Assistant instance."/></a>。关于 URL，请前往 <a href="https://my.home-assistant.io/redirect/network/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/network.svg" alt="Open 设置 &gt; 系统 &gt; 网络 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>获取修复问题</strong>（<code>repairs__get_issues</code>）：列出 Home Assistant 发现的问题及其严重程度。例如，问题可以是一个损坏的自动化或一个有问题的设备。它还包括你忽略的问题，并显示哪些问题 Home Assistant 可以修复。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>启动修复流程</strong>（<code>repairs__start_fix_flow</code>）：开始修复一个修复问题。它只适用于 Home Assistant 可以修复的问题。<strong>获取修复问题</strong>会显示哪些是这些问题。会更改内容。
+<ul>
+<li>某些修复有一个需要你的浏览器的步骤。例如，你需要登录一个账户。当修复进行到这样的步骤时，AI 工具会取消修复。请自己在 <a href="https://my.home-assistant.io/redirect/repairs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/repairs.svg" alt="Open 设置 &gt; 系统 &gt; 修复 in your Home Assistant instance."/></a> 下修复这些问题。</li>
+</ul>
+</li>
+<li><strong>配置修复流程步骤</strong>（<code>repairs__configure_fix_flow</code>）：完成由<strong>启动修复流程</strong>启动的修复的各个步骤。它会填写每个步骤的字段并在菜单中选择选项。它也可以取消修复。会更改内容。
+<ul>
+<li>自己操作：填写选择该问题时打开的对话框。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="历史和日志-ai-工具"><a href="#历史和日志-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>历史和日志 AI 工具</h4>
+<ul>
+<li><strong>搜索统计</strong>（<code>history__search_statistics</code>）：按名称、实体的别名或 ID 查找统计信息。这包括没有实体的统计信息。它可以按单位类型过滤，例如能量或功率。它还可以按统计类型过滤。例如，它可以只查找递增计数的仪表（如电能表），或只查找测量值（如温度）。对于每个统计，它会返回其 ID、名称和单位。对话代理会将该 ID 与<strong>获取历史</strong>或<strong>更新能源偏好</strong>一起使用。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/tools_statistics/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_statistics.svg" alt="Open 设置 &gt; 工具 &gt; 统计 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>获取历史</strong>（<code>history__get_history</code>）：返回统计信息，而不是单个状态变化。例如，它可以返回每 5 分钟或每小时的平均、最低和最高温度。它适用于有统计信息的实体，例如具有状态类别的传感器。它也适用于集成在没有实体的情况下添加的统计信息。例如，<a href="/home-assistant/integrations/opower/" class="rp-link">Opower</a> 集成就是这样添加你公用事业的能源使用情况的。仅读取。
+<ul>
+<li>自己操作：使用 <a href="https://my.home-assistant.io/redirect/history/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/history.svg" alt="Open 历史 in your Home Assistant instance."/></a> 面板。</li>
+</ul>
+</li>
+<li><strong>获取系统日志条目</strong>（<code>system_log__get_entries</code>）：返回系统日志中最近的错误和警告。它不包括信息或调试消息。它可以按级别和集成过滤。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open 设置 &gt; 系统 &gt; 日志 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>获取日志</strong>（<code>system_log__get_logs</code> 或 <code>hassio__get_logs</code>）：读取一个时间窗口内的完整日志。这包括信息和调试消息（如果 Home Assistant 记录了它们）。看起来像凭据的值会被遮蔽。仅读取。
+<ul>
+<li>在 Home Assistant Operating System 和 Home Assistant Supervised 安装上，ID 是 <code>hassio__get_logs</code>。它还读取 Supervisor、操作系统、DNS、音频和多播插件的日志，以及你的应用的日志。</li>
+<li>在 Home Assistant Container 安装以及其他没有 Supervisor 的安装上，ID 是 <code>system_log__get_logs</code>。它只读取 Home Assistant 日志，并且需要日志文件。</li>
+<li>自己操作：在 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open 设置 &gt; 系统 &gt; 日志 in your Home Assistant instance."/></a> 下，选择<strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>显示原始日志</strong>。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="能源-ai-工具"><a href="#能源-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>能源 AI 工具</h4>
+<ul>
+<li><strong>获取能源偏好</strong>（<code>energy__get_preferences</code>）：返回<a href="/home-assistant/docs/energy/" class="rp-link">能源仪表盘</a>的设置。这些是你的电网连接、太阳能电池板、家用电池以及燃气和水表。它们还包括你的<a href="/home-assistant/docs/energy/home-consumption/" class="rp-link">家庭用电</a>的仪表（如果你添加了一个）。它还返回你跟踪其电力、燃气或水使用情况的设备。仅读取。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/config_energy/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_energy.svg" alt="Open 设置 &gt; 仪表盘 &gt; 能源 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+<li><strong>更新能源偏好</strong>（<code>energy__update_preferences</code>）：更改<strong>能源</strong>仪表盘的设置。它会用它更改的每个列表（例如太阳能电池板列表）替换为新列表。如果对话代理遗漏了该列表中的某一项，该项将被移除。它未更改的列表保持不变。之后，它会返回新的设置，以及 Home Assistant 在其中发现的任何问题。会更改内容。
+<ul>
+<li>自己操作：前往 <a href="https://my.home-assistant.io/redirect/config_energy/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_energy.svg" alt="Open 设置 &gt; 仪表盘 &gt; 能源 in your Home Assistant instance."/></a>。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="设备控制-ai-工具列表"><a href="#设备控制-ai-工具列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设备控制 AI 工具列表</h3>
+<p><strong>设备控制</strong>中的 AI 工具取决于你向语音助手公开了什么。大多数 AI 工具只有在你至少公开了一个它们可以控制的实体时才会出现。例如，<strong>设置灯光</strong>只有在你公开了一个灯时才会出现。除非条目另有说明，否则 AI 工具只能访问你公开的实体。关于如何公开实体，请参阅<a href="/home-assistant/voice_control/voice_remote_expose_devices/" class="rp-link">向语音助手公开实体</a>。</p>
+<h4 class="rp-toc-include" id="通用-ai-工具-1"><a href="#通用-ai-工具-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通用 AI 工具</h4>
+<p>无论你公开哪些实体，<strong>设备控制</strong>都有以下 AI 工具。AI apps 可以获得除<strong>计划命令</strong>之外的所有工具。</p>
+<ul>
+<li><strong>获取实时上下文</strong>（<code>homeassistant__GetLiveContext</code>）：返回你公开的实体的当前状态。例如，它可以检查灯是否开启，或客厅的温度是多少。</li>
+<li><strong>获取日期和时间</strong>（<code>llm__GetDateTime</code>）：返回当前日期和时间。</li>
+<li><strong>打开</strong>（<code>intent__HassTurnOn</code>）：打开、开启或按下一个实体。对于锁，它会将其上锁。</li>
+<li><strong>关闭</strong>（<code>intent__HassTurnOff</code>）：关闭或合上一个实体。对于锁，它会将其解锁。</li>
+<li><strong>取消所有计时器</strong>（<code>intent__HassCancelAllTimers</code>）：取消所有<a href="/home-assistant/voice_control/builtin_sentences/#timers" class="rp-link">语音计时器</a>。它也可以只取消一个区域内的语音计时器。</li>
+<li><strong>广播消息</strong>（<code>assist_satellite__broadcast</code>）：在你的其他可以播放公告的 voice satellites 上播放一条消息。它也能到达你没有公开的语音卫星。它可以只在某个区域或某个楼层播放消息。例如，你可以说<em>告诉厨房晚饭准备好了</em>。
+<ul>
+<li>要了解哪些语音卫星会收到消息，请参阅<a href="/home-assistant/voice_control/builtin_sentences/#broadcasting" class="rp-link">广播</a>。</li>
+</ul>
+</li>
+<li><strong>计划命令</strong>（<code>intent__schedule_command</code>）：在延迟后运行一个命令。例如，你可以说<em>5 分钟后关闭客厅的灯</em>。它也适用于不支持语音计时器的地方。例如，它适用于 Home Assistant 中的 Assist 对话框。
+<ul>
+<li>当延迟结束时，对话代理 会在新的对话中运行该命令。它不会记住之前的对话。</li>
+<li>只有对话代理可以使用此工具。AI apps 不能。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="语音计时器-ai-工具"><a href="#语音计时器-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>语音计时器 AI 工具</h4>
+<p>当你与支持语音计时器的 voice satellite 对话时，<strong>设备控制</strong>还具有以下 AI 工具。例如，<a href="https://www.home-assistant.io/voice-pe/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Voice Preview Edition</a> 支持语音计时器。</p>
+<ul>
+<li><strong>启动计时器</strong>（<code>intent__HassStartTimer</code>）：启动一个语音计时器。</li>
+<li><strong>取消计时器</strong>（<code>intent__HassCancelTimer</code>）：取消一个语音计时器。</li>
+<li><strong>增加计时器时间</strong>（<code>intent__HassIncreaseTimer</code>）：为一个语音计时器增加时间。</li>
+<li><strong>减少计时器时间</strong>（<code>intent__HassDecreaseTimer</code>）：从一个语音计时器中减少时间。</li>
+<li><strong>暂停计时器</strong>（<code>intent__HassPauseTimer</code>）：暂停一个语音计时器。</li>
+<li><strong>恢复计时器</strong>（<code>intent__HassUnpauseTimer</code>）：恢复一个已暂停的语音计时器。</li>
+<li><strong>获取计时器状态</strong>（<code>intent__HassTimerStatus</code>）：返回你的语音计时器还剩多少时间。</li>
+</ul>
+<h4 class="rp-toc-include" id="按实体类型划分的-ai-工具"><a href="#按实体类型划分的-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>按实体类型划分的 AI 工具</h4>
+<p>当你至少公开了一个以下类型的实体时，<strong>设备控制</strong>还具有该类型的 AI 工具：</p>
+<ul>
+<li>窗帘和阀门：
+<ul>
+<li><strong>设置位置</strong>（<code>intent__HassSetPosition</code>）：设置窗帘或阀门的位置。例如，它可以将百叶窗打开一半。</li>
+<li><strong>停止移动</strong>（<code>intent__HassStopMoving</code>）：停止正在移动的窗帘或阀门。</li>
+</ul>
+</li>
+<li>灯光：
+<ul>
+<li><strong>设置灯光</strong>（<code>light__HassLightSet</code>）：设置灯的亮度、颜色或色温。</li>
+</ul>
+</li>
+<li>气候设备：
+<ul>
+<li><strong>设置温度</strong>（<code>climate__HassClimateSetTemperature</code>）：设置目标温度。</li>
+</ul>
+</li>
+<li>风扇：
+<ul>
+<li><strong>设置风扇速度</strong>（<code>fan__HassFanSetSpeed</code>）：以百分比设置风扇的速度。</li>
+</ul>
+</li>
+<li>加湿器：
+<ul>
+<li><strong>设置湿度</strong>（<code>humidifier__HassHumidifierSetpoint</code>）：设置目标湿度。</li>
+<li><strong>设置加湿器模式</strong>（<code>humidifier__HassHumidifierMode</code>）：设置加湿器的模式。</li>
+</ul>
+</li>
+<li>媒体播放器：
+<ul>
+<li><strong>暂停媒体</strong>（<code>media_player__HassMediaPause</code>）和<strong>恢复媒体</strong>（<code>media_player__HassMediaUnpause</code>）：暂停和恢复播放。</li>
+<li><strong>下一曲</strong>（<code>media_player__HassMediaNext</code>）和<strong>上一曲</strong>（<code>media_player__HassMediaPrevious</code>）：跳到下一个项目，或重新播放上一个项目。</li>
+<li><strong>设置音量</strong>（<code>media_player__HassSetVolume</code>）：以百分比设置音量。</li>
+<li><strong>调整音量</strong>（<code>media_player__HassSetVolumeRelative</code>）：调高或调低音量。</li>
+<li><strong>静音播放器</strong>（<code>media_player__HassMediaPlayerMute</code>）和<strong>取消静音播放器</strong>（<code>media_player__HassMediaPlayerUnmute</code>）：静音和取消静音媒体播放器。</li>
+<li><strong>搜索媒体</strong>（<code>media_player__search_media</code>）和<strong>播放媒体</strong>（<code>media_player__play_media</code>）：在媒体播放器中搜索音乐或其他媒体，并播放结果。这些 AI 工具只有在你公开的其中一个媒体播放器支持搜索和播放媒体时才会出现。</li>
+</ul>
+</li>
+<li>吸尘器：
+<ul>
+<li><strong>启动吸尘器</strong>（<code>vacuum__HassVacuumStart</code>）：启动吸尘器。</li>
+<li><strong>吸尘器返回基站</strong>（<code>vacuum__HassVacuumReturnToBase</code>）：让吸尘器返回其基站。</li>
+<li><strong>清扫区域</strong>（<code>vacuum__HassVacuumCleanArea</code>）：让吸尘器清扫一个区域。这只有在你将吸尘器的分区映射到区域后才有效。步骤请参阅<a href="/home-assistant/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas" class="rp-link">将吸尘器区域映射到 Home Assistant 区域</a>。</li>
+</ul>
+</li>
+<li>割草机：
+<ul>
+<li><strong>开始割草</strong>（<code>lawn_mower__HassLawnMowerStartMowing</code>）：启动割草机。</li>
+<li><strong>割草机返回充电座</strong>（<code>lawn_mower__HassLawnMowerDock</code>）：让割草机返回其充电座。</li>
+</ul>
+</li>
+<li>待办事项列表：
+<ul>
+<li><strong>获取待办事项列表项</strong>（<code>todo__get_items</code>）：返回待办事项列表中的项目。默认情况下，它只返回未完成的项目。</li>
+<li><strong>添加待办事项列表项</strong>（<code>todo__HassListAddItem</code>）：向待办事项列表添加一个项目。</li>
+<li><strong>完成待办事项列表项</strong>（<code>todo__HassListCompleteItem</code>）：将待办事项列表中的一个项目标记为已完成。</li>
+<li><strong>移除待办事项列表项</strong>（<code>todo__HassListRemoveItem</code>）：从待办事项列表中移除项目。</li>
+</ul>
+</li>
+<li>日历：
+<ul>
+<li><strong>获取日历事件</strong>（<code>calendar__get_events</code>）：返回日历中今天或未来 7 天的事件。</li>
+</ul>
+</li>
+</ul>
+<h4 class="rp-toc-include" id="来自你的脚本的-ai-工具"><a href="#来自你的脚本的-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>来自你的脚本的 AI 工具</h4>
+<p>你自己的脚本也可以成为 AI 工具：</p>
+<ul>
+<li>你公开的每个脚本都会成为它自己的 AI 工具。其 ID 以 <code>script__</code> 开头，后跟脚本的 ID。该脚本也可以控制你没有公开的实体。详情请参阅<a href="/home-assistant/voice_control/exposing_scripts_to_llms/" class="rp-link">向使用 AI 的对话代理公开脚本</a>。</li>
+<li>每个<a href="/home-assistant/integrations/intent_script/" class="rp-link">意图脚本</a>都会成为它自己的 AI 工具。其 ID 以 <code>intent_script__</code> 开头，后跟意图名称。在 ID 中，字母和数字以外的字符会变成下划线。如果意图脚本只适用于某些类型的实体，则只有在你公开了该类型的实体时它才会出现。</li>
+</ul>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<h3 class="rp-toc-include" id="访问-ai-工具"><a href="#访问-ai-工具" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>访问 AI 工具</h3>
+<ul>
+<li>只有管理员才能使用 Home Assistant 的 AI 工具。没有管理员账户的请求会失败。例如，来自 voice satellite 的请求会失败，来自非管理员用户的请求也会失败。这也会使该 对话代理 上的<strong>设备控制</strong>失效，因为该代理无法准备它的任何一组 AI 工具。</li>
+<li><a href="/home-assistant/integrations/cloud/" class="rp-link">Home Assistant Link</a> 的 <strong>Home Assistant Link</strong> 对话代理无法使用 Home Assistant AI 工具。它始终使用<strong>设备控制</strong>。</li>
+</ul>
+<h3 class="rp-toc-include" id="实体历史"><a href="#实体历史" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体历史</h3>
+<ul>
+<li><strong>获取历史</strong>返回的是统计数据，而不是单个状态变化。没有统计数据的 实体 对此工具而言没有历史记录。例如，开关没有统计数据，没有<a href="/home-assistant/integrations/sensor/#state-class" class="rp-link">状态类别</a>的传感器也没有。有关统计数据的运作方式，请参阅<a href="/home-assistant/docs/configuration/long-term-statistics/" class="rp-link">长期统计数据</a>。</li>
+</ul>
+<h3 class="rp-toc-include" id="日志和凭据"><a href="#日志和凭据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>日志和凭据</h3>
+<ul>
+<li>在 Home Assistant Container 安装以及其他没有 Supervisor 的安装中，<strong>获取日志</strong>需要 Home Assistant 日志文件。如果 Home Assistant 没有写入日志文件，则此工具不可用。例如，<code>HA_DISABLE_LOG_FILE</code> 环境变量会关闭日志文件。</li>
+<li><strong>获取日志</strong>会遮蔽看起来像凭据的值，例如令牌、密码和 API 密钥。它无法识别所有凭据，因此日志中的其他机密信息仍可能到达 AI 提供商。</li>
+</ul>
+<h3 class="rp-toc-include" id="计划命令"><a href="#计划命令" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>计划命令</h3>
+<ul>
+<li>你无法取消、暂停或更改已计划的命令。</li>
+<li>如果 Home Assistant 在延迟结束前重启，该命令将不会运行。</li>
+<li>你听不到结果。如果命令失败，Home Assistant 会在<a href="/home-assistant/common-tasks/general/logs/" class="rp-link">日志</a>中写入一条警告。</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<details>
+<summary>对话代理回答“Error preparing LLM API”</summary>
+<h3 class="rp-toc-include" id="症状error-preparing-llm-api"><a href="#症状error-preparing-llm-api" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：&quot;Error preparing LLM API&quot;</h3>
+<p>当你与 对话代理 对话时，它没有按你的要求执行，而是回答 &quot;Error preparing LLM API&quot;。</p>
+<h4 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>对话代理无法准备它的 AI 工具 组。这种情况发生在以下情形中：</p>
+<ul>
+<li>对话代理拥有 Home Assistant AI 工具，而请求并非来自管理员。例如，请求来自 voice satellite，或来自非管理员用户。在这种情况下，此对话代理上的<strong>设备控制</strong>也无法工作。</li>
+<li>对话代理使用的某组 AI 工具已不存在。例如，你移除了添加它的 集成。</li>
+</ul>
+<h4 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>Home Assistant AI 工具仅对管理员有效。你无法将它们提供给其他用户或语音卫星。如果语音卫星或非管理员用户使用此对话代理，请从中移除 Home Assistant AI 工具：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择你的 AI 集成。</li>
+<li>在对话代理所在行，选择<strong>重新配置对话代理</strong> [mdi:cog-outline]。
+<ul>
+<li>在某些集成中，此按钮名为 <strong>Configure</strong>。</li>
+</ul>
+</li>
+<li>在 <strong>AI tools</strong> 下，清除 <strong>Home Assistant</strong>。
+<ul>
+<li>若要继续通过此对话代理控制你的设备，请确保已选中<strong>设备控制</strong>。</li>
+</ul>
+</li>
+<li>选择<strong>提交</strong>。如果对话框显示更多选项，请再次选择<strong>提交</strong>。
+<ul>
+<li>结果：对话代理再次控制你的设备，对所有使用它的用户均如此。</li>
+</ul>
+</li>
+</ol>
+<p>若要自己继续使用 Home Assistant AI 工具，请为它们设置一个单独的助手。具体步骤请参阅<a href="#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools" class="rp-link">为 Home Assistant AI 工具设置单独的助手</a>。</p>
+<p>如果你移除了添加某组 AI 工具的集成，请按上文步骤 1 和 2 所述打开对话代理的设置。然后选择<strong>提交</strong>。如果对话框显示更多选项，请再次选择<strong>提交</strong>。设置中只显示仍然存在的 AI 工具组，因此保存设置会移除缺失的那组。</p>
+</details>
+<details>
+<summary>获取历史：“No statistics are recorded for this ID”</summary>
+<h3 class="rp-toc-include" id="症状对话代理无法告诉你实体的历史值"><a href="#症状对话代理无法告诉你实体的历史值" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：对话代理无法告诉你实体的历史值</h3>
+<p>你向 对话代理 询问某个 实体 的历史值，但它无法回答。在 Assist 对话框的<strong>显示详情</strong>下，<code>history__get_history</code> 的结果显示 &quot;No statistics are recorded for this ID.&quot;。</p>
+<h4 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p><strong>获取历史</strong>只读取统计数据，而不是单个状态变化。只有当实体随时间测量某些内容时（例如温度传感器或电表），它才有统计数据。其他实体没有统计数据。例如，开关就没有。有关统计数据的运作方式，请参阅<a href="/home-assistant/docs/configuration/long-term-statistics/" class="rp-link">长期统计数据</a>。</p>
+<h4 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<ul>
+<li>若要自己查看实体的历史状态，请使用 <a href="https://my.home-assistant.io/redirect/history/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/history.svg" alt="Open History in your Home Assistant instance."/></a> 面板。</li>
+<li>如果该实体是应该有统计数据的传感器，请在 <a href="https://my.home-assistant.io/redirect/developer_statistics/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/developer_statistics.svg" alt="Open Settings &gt; Tools &gt; Statistics in your Home Assistant instance."/></a> 下检查是否存在问题。有关如何修复，请参阅<a href="/home-assistant/docs/tools/dev-tools/#fixing-a-statistics-issue" class="rp-link">修复统计数据问题</a>。</li>
+</ul>
+</details><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#ai-工具集合" class="rp-toc-item rp-link" title="AI 工具集合" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">AI 工具集合</span></a><a href="#home-assistant-ai-工具能做什么" class="rp-toc-item rp-link" title="Home Assistant AI 工具能做什么" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Home Assistant AI 工具能做什么</span></a><a href="#谁可以使用-home-assistant-ai-工具" class="rp-toc-item rp-link" title="谁可以使用 Home Assistant AI 工具" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">谁可以使用 Home Assistant AI 工具</span></a><a href="#将-home-assistant-ai-工具添加到您的对话代理" class="rp-toc-item rp-link" title="将 Home Assistant AI 工具添加到您的对话代理" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">将 Home Assistant AI 工具添加到您的对话代理</span></a><a href="#为-home-assistant-ai-工具设置单独的助手" class="rp-toc-item rp-link" title="为 Home Assistant AI 工具设置单独的助手" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">为 Home Assistant AI 工具设置单独的助手</span></a><a href="#支持的功能" class="rp-toc-item rp-link" title="支持的功能" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">支持的功能</span></a><a href="#home-assistant-ai-工具列表" class="rp-toc-item rp-link" title="Home Assistant AI 工具列表" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Home Assistant AI 工具列表</span></a><a href="#通用-ai-工具" class="rp-toc-item rp-link" title="通用 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通用 AI 工具</span></a><a href="#集成-ai-工具" class="rp-toc-item rp-link" title="集成 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">集成 AI 工具</span></a><a href="#区域楼层和标签-ai-工具" class="rp-toc-item rp-link" title="区域、楼层和标签 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">区域、楼层和标签 AI 工具</span></a><a href="#设备和实体-ai-工具" class="rp-toc-item rp-link" title="设备和实体 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">设备和实体 AI 工具</span></a><a href="#自动化脚本场景蓝图和跟踪的-ai-工具" class="rp-toc-item rp-link" title="自动化、脚本、场景、蓝图和跟踪的 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">自动化、脚本、场景、蓝图和跟踪的 AI 工具</span></a><a href="#系统-ai-工具" class="rp-toc-item rp-link" title="系统 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">系统 AI 工具</span></a><a href="#历史和日志-ai-工具" class="rp-toc-item rp-link" title="历史和日志 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">历史和日志 AI 工具</span></a><a href="#能源-ai-工具" class="rp-toc-item rp-link" title="能源 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">能源 AI 工具</span></a><a href="#设备控制-ai-工具列表" class="rp-toc-item rp-link" title="设备控制 AI 工具列表" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设备控制 AI 工具列表</span></a><a href="#通用-ai-工具-1" class="rp-toc-item rp-link" title="通用 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">通用 AI 工具</span></a><a href="#语音计时器-ai-工具" class="rp-toc-item rp-link" title="语音计时器 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">语音计时器 AI 工具</span></a><a href="#按实体类型划分的-ai-工具" class="rp-toc-item rp-link" title="按实体类型划分的 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">按实体类型划分的 AI 工具</span></a><a href="#来自你的脚本的-ai-工具" class="rp-toc-item rp-link" title="来自你的脚本的 AI 工具" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">来自你的脚本的 AI 工具</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#访问-ai-工具" class="rp-toc-item rp-link" title="访问 AI 工具" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">访问 AI 工具</span></a><a href="#实体历史" class="rp-toc-item rp-link" title="实体历史" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">实体历史</span></a><a href="#日志和凭据" class="rp-toc-item rp-link" title="日志和凭据" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">日志和凭据</span></a><a href="#计划命令" class="rp-toc-item rp-link" title="计划命令" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">计划命令</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#症状error-preparing-llm-api" class="rp-toc-item rp-link" title="症状：&quot;Error preparing LLM API&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状："Error preparing LLM API"</span></a><a href="#描述" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#症状对话代理无法告诉你实体的历史值" class="rp-toc-item rp-link" title="症状：对话代理无法告诉你实体的历史值" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：对话代理无法告诉你实体的历史值</span></a><a href="#描述-1" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-1" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

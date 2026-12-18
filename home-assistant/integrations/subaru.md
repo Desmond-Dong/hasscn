@@ -1,0 +1,223 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Subaru
+
+此集成可获取车辆信息，并执行 [MySubaru Connected Services](https://www.subaru.com/vehicle-info/connected-services/mysubaru-connected-services.html)（前身为 Subaru STARLINK）提供的远程服务。该服务目前仅在美国和加拿大可用。
+
+此集成需要配备远程信息处理（telematics）功能的 Subaru 车辆，以及有效的 MySubaru 服务车辆订阅。在使用此集成之前，您必须先注册 [MySubaru](https://www.mysubaru.com) 并拥有登录凭据。
+
+Subaru 已部署了三代功能各异的远程信息处理系统。请使用下表确定您车辆的远程信息处理世代及功能。此表仅为最佳推测。
+
+| 车型 | 第 1 代 | 第 2 代 | 第 3 代 |
+| - | - | - | - |
+| Ascent | --- | 2019-2023 | 2024+ |
+| BRZ | --- | 2022-2023 | --- |
+| Crosstrek | 2016-2018 | 2019+ | --- |
+| Forester | 2016-2018 | 2019+ | --- |
+| Impreza | 2016-2018 | 2019-2022 | 2023+ |
+| Legacy | 2016-2019 | 2020-2022 | 2023+ |
+| Outback | 2016-2019 | 2020-2022 | 2023+ |
+| WRX | 2017-2021 | 2022-2023 | --- |
+
+:::note
+此集&#x6210;_&#x4E0D;_&#x652F;持 Subaru Solterra 电动车或任何使用 [SubaruConnect](https://www.subaru.com/vehicle-info/connected-services/subaruconnect.html) 服务的其他 Subaru 车型。
+:::
+
+除了远程信息处理世代差异之外，MySubaru 订阅也有不同级别。远程服务（如车门锁定和位置跟踪）需要"Companion+"或"Security"级别的订阅。
+
+## 配置
+
+要将 Subaru hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=subaru)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=subaru) 按钮。
+
+- 搜索 **Subaru** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+:::important
+如果您的账户包含多辆车，所有车辆将使用同一个 PIN。请确保您账户中的所有车辆都已配置为相同的 PIN。
+:::
+
+## 传感器
+
+可用传感器因车型、年份和订阅类型而异。集成会为您的车辆添加所有受支持的传感器。除非启用了[轮询选项](#options)，否则传感器数据通常仅在车辆熄火后更新。
+
+| 传感器 | 第 1 代 | 第 2 代 | 第 3 代 |
+| - | - | - | - |
+| 平均油耗 | | ✓ | ✓ |
+| 剩余可行驶距离 | | ✓ | ✓ |
+| EV 电池电量 | | ✓ | ✓ |
+| EV 续航里程 | | ✓ | ✓ |
+| EV 充满电所需时间 | | ✓ | ✓ |
+| 里程表 | ✓\* | ✓ | ✓ |
+| 建议前轮胎压 | | ✓ | ✓ |
+| 建议后轮胎压 | | ✓ | ✓ |
+| 胎压 | | ✓ | ✓ |
+| 车辆状态 | | ✓ | ✓ |
+
+\* 第 1 代里程表每 500 英里才更新一次。<br>
+
+EV 传感器（EV 电池电量、EV 续航里程、EV 充满电所需时间）仅存在于 PHEV 车辆上。建议胎压传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/index.md#disabling-or-enabling-an-entity)，在较旧的第 2 代车辆上，如果车辆未在 `vehicle_health` 中上报胎压建议，则可能显示 `unknown`。车辆状态传感器报告 `ignition_off`、`ignition_acc`（附件电源）、`ignition_on` 或 `engine_on_remote_start` 之一；如果您的车辆报告的值不在此列表中，请提交错误报告并附上集成的诊断下载文件。
+
+## 二进制传感器
+
+第 2 代及更新车型会添加二进制传感器。大多数二进制传感器来自车辆在发动机熄火后推送的数据，因此在收到第一次推送之前，传感器可能显示 `unknown`。
+
+### 开合状态
+
+每扇车门和车窗都会报告打开或关闭状态：
+
+- 左前门
+- 右前门
+- 左后门
+- 右后门
+- 发动机罩
+- 尾门
+- 左前车窗
+- 右前车窗
+- 左后车窗
+- 右后车窗
+- 天窗
+
+### 每车门锁定状态
+
+每扇车门（左前/右前、左后/右后、尾门）的只读锁定状态——独立于[可控制的锁实体](#lock)，后者反映的是最后发送的命令，而非车辆的实际状态。
+
+### EV
+
+PHEV 车辆会额外获得两个二进制传感器：
+
+- EV 充电插头：连接充电线时为开启。
+- 充电中（默认禁用）：仅在车辆正在主动充电时为开启，与仅插上充电线不同。
+
+### 车辆健康
+
+车辆的警告指示灯（故障指示灯，即 MIL）以诊断二进制传感器的形式呈现。车辆健康默认启用，反映整体汇总状态。以下各个指示灯默认禁用；请启用您想要跟踪的指示灯。只会创建您的车辆实际报告的指示灯。
+
+- 安全气囊
+- AWD
+- ABS
+- 变速箱温度
+- 盲点/后方横向来车
+- 检查发动机
+- 电子制动力分配
+- 电子驻车制动
+- 发动机机油油位
+- EyeSight
+- 怠速启停
+- 机油压力
+- 电动助力转向
+- 倒车自动制动
+- 转向响应式大灯
+- 远程信息处理
+- 胎压
+- 车辆动态控制
+- 玻璃清洗液
+
+## 锁
+
+此集成支持远程锁定和解锁车门。如果车门被远程解锁，且在一分钟内没有车门被打开，车门将自动重新锁定。此自动重新锁定不会有远程通知。
+
+锁实体的状态反映的是最后发送的命令，不一定是车辆的实际状态。要查看每扇车门的当前锁定状态，请使用[每车门锁定状态二进制传感器](#per-door-lock-status)。
+
+### 解锁指定车门
+
+除了锁实体内置的标准操作之外，此集成还提供 `subaru.unlock_specific_door` 操作，用于指定要解锁的车门。
+
+该操作需要 `door` 参数，可设置为以下之一：
+
+- `all`：解锁所有车门
+- `driver`：仅解锁驾驶员车门
+- `tailgate`：仅解锁尾门（并非所有车辆都支持此选项）
+
+## 设备跟踪器
+
+跟踪车辆最近报告的位置。车辆在熄火时会报告其位置。如果启用了[轮询选项](#options)，也会更新车辆位置。
+
+## 远程启动
+
+受支持的第 2/3 代车辆可使用远程启动和停止功能。
+
+### 空调预设选择
+
+目前，远程启动操作将使用内置的"Auto"空调预设。未来将添加对选择空调预设的支持。
+
+## 选项
+
+Subaru 集成选项通过以下方式设置：
+
+[![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) > **Subaru** > **Options**。
+
+- **启用车辆轮询 _\[默认：关闭]_：** 启用后，车辆轮询将每 2 小时向您的车辆发送一条远程命令以获取新的传感器数据。这涉及"唤醒"您的车辆并请求其向 Subaru 服务器发送新数据。如果不启用车辆轮询，只有在车辆自动推送数据时（通常在发动机熄火后）才会收到新的传感器数据。此选项仅适用于拥有 Security Plus 订阅的车辆，因为它使用"locate"命令来请求数据。
+
+:::warning
+车辆轮询会消耗 12V 电池的电量。长期停放不驾驶可能会耗尽电池，导致无法启动。
+:::
+
+## 常见问题 - 故障排除
+
+**问：** 如何在 Home Assistant 中使用定位器以及远程灯光/喇叭功能？
+
+**答：** 这些功能由底层的 [subarulink](https://github.com/G-Two/subarulink) Python 包支持，很快将集成到 Home Assistant 中。
+
+***
+
+**问：** 为什么在配置过程中需要输入我的 PIN？
+
+**答：** PIN 会保存到您的配置中以支持车辆轮询，因为会向您的车辆发送远程更新命令。此外，PIN 还用于支持锁平台，未来也将用于远程启动、定位器以及灯光/喇叭功能。
+
+***
+
+**问：** 为什么在配置过程中没有要求我输入 PIN？
+
+**答：** 只有发送远程命令才需要 PIN。如果您的订阅不支持远程命令，则不会提示您输入 PIN。
+
+***
+
+**问：** 为什么我的传感器读数似乎不是"实时"变化的？
+
+**答：** 第 2/3 代远程信息处理车辆会在车辆熄火时发送更新数据。大约 5 分钟后，数据应会反映在 Home Assistant 中。此外，某些数据（如胎压）仅在车辆行驶时测量。报告的胎压是车辆熄火前的最后一次读数。
+
+***
+
+**问：** 我应该启用车辆轮询选项吗？
+
+**答：** 可能不需要。一个使用场景是您拥有 PHEV 并想监控充电进度。否则，车辆熄火后数据不会有太大变化（胎压仅在车辆行驶时更新）。未来的版本将把车辆轮询作为一项操作公开，以便纳入自动化中。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 \[mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/index.md#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/index.md#deleting-application-credentials)。
+
+如果您还想撤销 Home Assistant 对您的 MySubaru 账户的访问权限，请登录 [MySubaru](https://www.mysubaru.com)，并在 **Settings** > **Devices** 下移除 Home Assistant 设备。

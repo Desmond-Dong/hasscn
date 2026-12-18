@@ -1,0 +1,169 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Lektrico Charging Station
+
+**Lektrico 充电站** 集成 集成（integration）可将您的 [Lektrico 充电站](https://lektri.co) 接入 Home Assistant，并允许您对其进行监控。
+
+Lektrico 充电站设备将作为传感器添加到 Home Assistant 中。
+
+## 配置
+
+要将 Lektrico Charging Station device 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lektrico)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=lektrico) 按钮。
+
+- 搜索 **Lektrico Charging Station** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 二进制传感器
+
+库中可用的二进制传感器：
+
+### 充电桩
+
+| 条件 | 描述 |
+| :- | :- |
+| state_e_activated | 电动车错误 |
+| overtemp | 过温 |
+| critical_temp | 临界温度 |
+| overcurrent | 过流 |
+| meter_fault | 电表故障 |
+| undervoltage | 欠压 |
+| overvoltage | 过压 |
+| rcd_error | <abbr title="residual current device">RCD</abbr>（剩余电流装置）错误 |
+| cp_diode_failure | 电动车通信错误 |
+| contactor_failure | 接触器故障 |
+
+## 传感器
+
+库中可用的传感器：
+
+### 单相充电桩
+
+| 条件 | 单位 | 描述 |
+| :- | :- | :- |
+| state | | 充电桩的状态。 |
+| charging_time | s | 指示当前会话的充电时间。 |
+| power | kW | 当前瞬时功率。 |
+| energy | kWh | 当前充电会话的总充电能量。 |
+| temperature | °C | 电路板温度。 |
+| lifetime_energy | kWh | 自安装以来的总充电能量。 |
+| installation_current | A | 由软件限制的当前电流值 \[A]。 |
+| limit_reason | | 当前限制原因。 |
+| voltage | V | 测量电压。 |
+| current | A | 测量电流。 |
+
+### 三相充电桩
+
+| 条件 | 单位 | 描述 |
+| :- | :- | :- |
+| state | | 充电桩的状态。 |
+| charging_time | s | 指示当前会话的充电时间。 |
+| power | kW | 当前瞬时功率。 |
+| energy | kWh | 当前充电会话的总充电能量。 |
+| temperature | °C | 电路板温度。 |
+| lifetime_energy | kWh | 自安装以来的总充电能量。 |
+| installation_current | A | 由软件限制的当前电流值 \[A]。 |
+| limit_reason | | 当前限制原因。 |
+| voltage_l1 | V | L1 上的测量电压。 |
+| voltage_l2 | V | L2 上的测量电压。 |
+| voltage_l3 | V | L3 上的测量电压。 |
+| current_l1 | A | L1 上的测量电流。 |
+| current_l2 | A | L2 上的测量电流。 |
+| current_l3 | A | L3 上的测量电流。 |
+
+### 单相电能表
+
+| 条件 | 单位 | 描述 |
+| :- | :- | :- |
+| breaker_current | A | 主断路器电流。 |
+| power | kW | 测量的有功功率。 |
+| pf | | 功率因数。 |
+
+### 三相电能表
+
+| 条件 | 单位 | 描述 |
+| :- | :- | :- |
+| breaker_current | A | 主断路器电流。 |
+| power_l1 | kW | L1 上测量的有功功率。 |
+| power_l2 | kW | L2 上测量的有功功率。 |
+| power_l3 | kW | L3 上测量的有功功率。 |
+| pf_l1 | | L1 上的功率因数。 |
+| pf_l2 | | L2 上的功率因数。 |
+| pf_l3 | | L3 上的功率因数。 |
+
+## 按钮
+
+库中可用的按钮：
+
+### 充电桩
+
+| 按钮 | 描述 |
+| :- | :- |
+| charge_start | 命令充电桩开始充电。 |
+| charge_stop | 命令充电桩停止充电。 |
+| charging_schedule_override | 命令充电桩在下一个充电会话中覆盖充电计划。 |
+| reboot | 重启充电桩。 |
+
+### 电能表
+
+| 按钮 | 描述 |
+| :- | :- |
+| reboot | 重启电能表。 |
+
+## 数字
+
+库中可用的数字：
+
+### 充电桩
+
+| 数字 | 单位 | 范围 | 描述 |
+| :- | :- | :- | :- |
+| led_max_brightness | % | 0 - 100 | 设置充电桩的 LED 亮度。 |
+| dynamic_limit | A | 0 - 32 | 设置允许的最大充电电流。 |
+
+## 选择
+
+库中可用的选择：
+
+### 电能表
+
+| 选择 | 描述 |
+| :- | :- |
+| lb_mode | 选择电能表的负载均衡模式。选项包括 **Disabled**（禁用）、**Power**（功率）、**Hybrid**（混合）和 **Green**（绿色）。 |
+
+## 开关
+
+库中可用的开关：
+
+### 单相充电桩
+
+| 开关 | 描述 |
+| :- | :- |
+| authentication | 允许您选择充电桩是自动开始充电还是需要身份验证。 |
+| lock | 允许您选择充电桩是否锁定。当充电桩被锁定时，无法进行充电。 |
+| compatibility_mode | 如果充电电流在充电会话期间波动，请启用此选项。 |
+
+### 三相充电桩
+
+| 开关 | 描述 |
+| :- | :- |
+| authentication | 允许您选择充电桩是自动开始充电还是需要身份验证。 |
+| lock | 允许您选择充电桩是否锁定。当充电桩被锁定时，无法进行充电。 |
+| force_single_phase | 允许您将三相充电桩置于单相模式或三相模式。 |

@@ -1,0 +1,11 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 系统检测到不受信任的内容
+
+## 问题所在
+
+Home Assistant 检测到不受信任的代码。似乎有人/某些东西向您的 Home Assistant 系统注入了未签名的镜像或代码。
+
+## 解决方案
+
+请确保您的网络没有受到入侵者的影响。我们建议重新安装您的系统，并确保只有经过授权的人员才能访问您的实例。

@@ -1,0 +1,148 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["ebt"],{S00(s,e,n){n.N(e);var r=n.r("X1"),i=n.r("l"),o=n.r("A");function a(s){let e={a:"a",code:"code",details:"details",em:"em",h2:"h2",h3:"h3",img:"img",li:"li",ol:"ol",p:"p",pre:"pre",span:"span",strong:"strong",summary:"summary",ul:"ul",...i.R(),...s.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)(e.p,{children:[(0,r.jsx)(e.a,{href:"https://owntracks.org/",rel:"noopener noreferrer",target:"_blank",children:"OwnTracks"})," 是一款适用于 iOS 和 Android 的免费开源应用，可让您追踪自己的位置并将其直接发送到 Home Assistant。OwnTracks 可以通过 ",(0,r.jsx)(e.strong,{children:(0,r.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/integrations/",rel:"noopener noreferrer",target:"_blank",children:(0,r.jsx)(e.img,{src:"https://my.home-assistant.io/badges/integrations.svg",alt:"Open Settings > Devices & services in your Home Assistant instance."})})})," 进行设置。"]}),`
+`,(0,r.jsxs)(e.p,{children:["默认情况下，该集成通过 HTTP 监听来自 OwnTracks 的传入消息。如果 Home Assistant 配置为使用 MQTT，则会改为监听 MQTT 消息。当通过 HTTP 提交位置时，Home Assistant 会返回所有",(0,r.jsx)(e.a,{href:"/home-assistant/integrations/person/index.html",children:"人员（Person）"}),"的最后已知位置。这些位置将显示在 OwnTracks 应用中。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"配置",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#配置",children:"#"}),"配置"]}),`
+`,(0,r.jsxs)(e.ol,{children:[`
+`,(0,r.jsxs)(e.li,{children:["要在 Home Assistant 中设置 OwnTracks，请前往 ",(0,r.jsx)(e.strong,{children:(0,r.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/integrations/",rel:"noopener noreferrer",target:"_blank",children:(0,r.jsx)(e.img,{src:"https://my.home-assistant.io/badges/integrations.svg",alt:"Open Settings > Devices & services in your Home Assistant instance."})})}),"。"]}),`
+`,(0,r.jsxs)(e.li,{children:["添加 ",(0,r.jsx)(e.strong,{children:"OwnTracks"}),` 集成。
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:["这将为您提供 ",(0,r.jsx)(e.strong,{children:"Webhook"})," URL 以及在移动设备配置（见下文）期间使用的",(0,r.jsx)(e.strong,{children:"加密密钥"}),"。"]}),`
+`]}),`
+`]}),`
+`]}),`
+`,(0,r.jsxs)(e.h3,{id:"配置应用---android",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#配置应用---android",children:"#"}),"配置应用 - Android"]}),`
+`,(0,r.jsxs)(e.ol,{children:[`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:["安装适用于 Android 的 ",(0,r.jsx)(e.a,{href:"https://play.google.com/store/apps/details?id=org.owntracks.android",rel:"noopener noreferrer",target:"_blank",children:"OwnTracks"})," 应用。"]}),`
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:['如果您需要不带 Google Play Services 的 OwnTracks 版本，"OSS" 版本可在',(0,r.jsx)(e.a,{href:"https://github.com/owntracks/android/releases",rel:"noopener noreferrer",target:"_blank",children:"这里"}),"获取。"]}),`
+`]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:["在应用中，打开侧边栏并选择 ",(0,r.jsx)(e.strong,{children:"Preferences"}),"，然后选择 ",(0,r.jsx)(e.strong,{children:"Connection"}),"。"]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsx)(e.p,{children:"更改以下设置："}),`
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Mode"}),"：HTTP"]}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Host"}),"：",(0,r.jsx)(e.code,{children:"<URL given to you when setting up the integration>"})]}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Identification"}),`：
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Username"}),"：",(0,r.jsx)(e.code,{children:"<Username>"}),"：您可以为 OwnTracks 随意起一个。"]}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Password"}),"：可以留空。"]}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Device ID"}),"：",(0,r.jsx)(e.code,{children:"<Device name>"}),"：能帮您记住是哪台设备用于 OwnTracks 的名称。"]}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Tracker ID"}),"：",(0,r.jsx)(e.code,{children:"<xx>"})," 两个字符的追踪器 ID。（可以留空）"]}),`
+`]}),`
+`]}),`
+`]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:["您的追踪设备在 Home Assistant 中将显示为 ",(0,r.jsx)(e.code,{children:"<Username>_<Device name>"}),"。如果您输入了 Tracker ID，则 ",(0,r.jsx)(e.code,{children:"tid"})," 属性将被设置为该 ID。"]}),`
+`]}),`
+`]}),`
+`,(0,r.jsxs)(e.h3,{id:"配置应用---ios",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#配置应用---ios",children:"#"}),"配置应用 - iOS"]}),`
+`,(0,r.jsxs)(e.ol,{children:[`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsx)(e.p,{children:(0,r.jsx)(e.a,{href:"https://apps.apple.com/app/id692424691",rel:"noopener noreferrer",target:"_blank",children:"安装适用于 iOS 的 OwnTracks 应用。"})}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsxs)(e.p,{children:["在 OwnTracks 应用中，点击左上角的 (i) 并选择 ",(0,r.jsx)(e.strong,{children:"Settings"}),"。"]}),`
+`]}),`
+`,(0,r.jsxs)(e.li,{children:[`
+`,(0,r.jsx)(e.p,{children:"更改以下设置："}),`
+`,(0,r.jsxs)(e.ul,{children:[`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"Mode"}),"：HTTP"]}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"URL"}),"：",(0,r.jsx)(e.code,{children:"<URL given to you when setting up the integration>"})]}),`
+`,(0,r.jsx)(e.li,{children:"开启身份验证"}),`
+`,(0,r.jsxs)(e.li,{children:[(0,r.jsx)(e.strong,{children:"User ID"}),"：",(0,r.jsx)(e.code,{children:"<Your name>"}),"。您可以为 OwnTracks 随意起一个。"]}),`
+`]}),`
+`]}),`
+`]}),`
+`,(0,r.jsxs)(e.h2,{id:"设备追踪器状态属性",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#设备追踪器状态属性",children:"#"}),"设备追踪器状态属性"]}),`
+`,(0,r.jsx)(e.p,{children:"当 Home Assistant 收到来自 OwnTracks 的位置更新时，设备追踪器实体将包含以下状态属性。"}),`
+`,(0,r.jsxs)(e.details,{children:[`
+`,(0,r.jsx)(e.summary,{children:"状态属性示例"}),`
+`,(0,r.jsx)(r.Fragment,{children:(0,r.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,r.jsxs)(e.code,{children:[(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"source_type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" gps"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"latitude"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 12.345678"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"longitude"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 12.345678"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"gps_accuracy"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 60"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"battery_level"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 92"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"tid"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" ab"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"velocity"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 0"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"course"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 248"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"update_timestamp"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "2026-03-09T12:18:40+00:00"'})]})]})})}),`
+`]}),`
+`,(0,r.jsxs)(e.p,{children:[(0,r.jsx)(e.code,{children:"update_timestamp"})," 属性来自 OwnTracks 的 ",(0,r.jsx)(e.code,{children:"tst"})," 字段，表示设备报告的原始更新时间。它仅在位置消息包含 `tst 值时才会出现，而标准位置消息总是包含该值。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"高级配置",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#高级配置",children:"#"}),"高级配置"]}),`
+`,(0,r.jsxs)(e.p,{children:["OwnTracks 允许用户通过在 ",(0,r.jsx)(e.code,{children:"configuration.yaml"})," 中添加一个部分来设置高级配置。"]}),`
+`,(0,r.jsx)(r.Fragment,{children:(0,r.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,r.jsxs)(e.code,{children:[(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"# Example configuration.yaml entry"})}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"owntracks"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]})]})})}),`
+`,(0,r.jsx)(r.Fragment,{children:(0,r.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,r.jsxs)(e.code,{children:[(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"max_gps_accuracy"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" 有时 OwnTracks 报告的 GPS 位置精度可能非常低（几公里）。这可能会在您的 Home Assistant 安装中触发错误的进入区域判定。使用此参数可以过滤这些 GPS 报告。该数字必须以米为单位。例如，如果设置为 200，则只有精度在 200 米以内的 GPS 报告才会被采纳。"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" integer"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"waypoints"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "OwnTracks 用户可以定义[路径点（waypoint）](https://owntracks.org/booklet/features/waypoints/)（也称为区域），其概念与 Home Assistant 的地理位置区域（zone）类似。如果此配置变量为 `true`，则列在 `waypoint_whitelist` 中的 OwnTracks 用户可以从设备导出路径点。Home Assistant 会将这些路径点导入为区域定义。"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  default"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" true"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" boolean"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"waypoint_whitelist"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "允许将其路径点从 OwnTracks 导出到 Home Assistant 的用户名列表（如 [OwnTracks](/home-assistant/integrations/owntracks) 中定义的那样）。即基础主题名称中的 `username` 部分（例如 owntracks/username/iPhone）。"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  default"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" All users who are connected to Home Assistant via OwnTracks."})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" list"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"secret"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "[载荷加密密钥](https://owntracks.org/booklet/features/encrypt/)。在与不受信任的第三方服务器或公共服务器（任何人都可以订阅任何主题）通信时使用。默认情况下，载荷被假定为未加密（尽管 Home Assistant 与服务器之间的通信可能仍是加密的）。此功能需要存在 `libsodium` 库。"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" string"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"mqtt_topic"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" 在您的 MQTT 实例上订阅 OwnTracks 更新的主题。"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  default"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" owntracks/#"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" string"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"events_only"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" Home Assistant 将忽略所有位置更新，仅依赖进入/离开地理围栏事件。"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" boolean"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  default"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"region_mapping"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" \"用于将 OwnTracks 应用中配置的区域名称重新映射到 Home Assistant 地理位置区域的字典。如果您有多个住所或多个 Home Assistant 实例，并希望将不同的标签映射到 'home'，可以使用此选项。`key: value` 将 OwnTracks 区域 `key` 映射到 Home Assistant 地理位置区域 `value`。\""})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" list"})]})]})})}),`
+`,(0,r.jsxs)(e.p,{children:[(0,r.jsx)(e.code,{children:"owntracks"})," 平台的完整示例配置如下所示："]}),`
+`,(0,r.jsx)(r.Fragment,{children:(0,r.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,r.jsxs)(e.code,{children:[(0,r.jsx)(e.span,{className:"line",children:(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"# Example configuration.yaml entry"})}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"owntracks"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  max_gps_accuracy"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" 200"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  waypoints"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" true"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  mqtt_topic"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "owntracks/#"'})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  events_only"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" true"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  waypoint_whitelist"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"    - "}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"jon"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"    - "}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"ram"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  region_mapping"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    cabin"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" home"})]}),`
+`,(0,r.jsxs)(e.span,{className:"line",children:[(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    office"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,r.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" work"})]})]})})}),`
+`,(0,r.jsxs)(e.h2,{id:"使用-owntracks-区域",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#使用-owntracks-区域",children:"#"}),"使用 OwnTracks 区域"]}),`
+`,(0,r.jsxs)(e.p,{children:["OwnTracks 可以追踪区域，并向 Home Assistant 发送进入和离开区域的信息。为此，请在 OwnTracks 应用中设置一个区域。请确保在 Home Assistant 的地理位置区域（Zone）中使用相同的区域名称。在添加区域的坐标时，请注意 OwnTracks 中 ",(0,r.jsx)(e.strong,{children:"Radius"})," 使用的单位是",(0,r.jsx)(e.em,{children:"米"}),"。更多信息请参阅 ",(0,r.jsx)(e.a,{href:"https://owntracks.org/booklet/guide/waypoints/",rel:"noopener noreferrer",target:"_blank",children:"OwnTracks 文档"}),"。"]}),`
+`,(0,r.jsx)(e.p,{children:"Home Assistant 使用进入和离开消息来设置您的区域位置。当您进入时，您的位置将被设置为区域的中心。当您在区域内时，来自 OwnTracks 的位置更新将被忽略。"}),`
+`,(0,r.jsx)(e.p,{children:"当您离开一个区域时，Home Assistant 将重新开始使用位置更新来追踪您。为确保 Home Assistant 正确判断离开区域（它根据您的 GPS 坐标计算），您可能需要将 Home Assistant 中的区域半径设置为略小于 OwnTracks 区域的半径。"}),`
+`,(0,r.jsxs)(e.h2,{id:"使用-owntracks-区域---使用-ibeacons-强制-owntracks-更新",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#使用-owntracks-区域---使用-ibeacons-强制-owntracks-更新",children:"#"}),"使用 OwnTracks 区域 - 使用 iBeacons 强制 OwnTracks 更新"]}),`
+`,(0,r.jsx)(o.P,{type:"note",title:"Note",children:(0,r.jsx)(e.p,{children:`
+OwnTracks v2.0.0 移除了对 Android 上 iBeacons 的支持。`})}),`
+`,(0,r.jsxs)(e.p,{children:["当以通常的",(0,r.jsx)(e.em,{children:"显著变化模式"}),"运行时（这种模式对手机电池比较友好），OwnTracks 有时无法在您到达某个区域时尽快更新您的位置。如果您想在到家时触发自动化，这可能会很烦人。您可以使用 iBeacons 来改善这种情况。"]}),`
+`,(0,r.jsxs)(e.p,{children:['iBeacons 是发送"我在这里"消息的简单蓝牙设备。iOS 和部分 Android 设备支持它们。OwnTracks 在',(0,r.jsx)(e.a,{href:"https://owntracks.org/booklet/guide/beacons/",rel:"noopener noreferrer",target:"_blank",children:"这里"}),"有更多说明。"]}),`
+`,(0,r.jsxs)(e.p,{children:["当您进入一个 iBeacon 区域时，OwnTracks 会如上所述向 Home Assistant 发送 ",(0,r.jsx)(e.code,{children:"region enter"})," 消息。因此，如果您想在到家时触发一个事件，可以在前门外放置一个 iBeacon。如果您设置了一个名为 ",(0,r.jsx)(e.code,{children:"home"})," 的 OwnTracks iBeacon 区域，那么靠近信标就会触发对 Home Assistant 的更新，将您的区域设置为 ",(0,r.jsx)(e.code,{children:"home"}),"。"]}),`
+`,(0,r.jsx)(e.p,{children:"当您离开一个 iBeacon 区域时，Home Assistant 将切换回使用 GPS 来确定您的位置。根据您的区域大小和 GPS 位置的精度，这可能会改变您的 Home Assistant 地理位置区域。"}),`
+`,(0,r.jsxs)(e.p,{children:["有时 OwnTracks 会与 iBeacon 失去连接几秒钟。如果您的信标名称以 ",(0,r.jsx)(e.code,{children:"-"})," 开头，OwnTracks 在判定已离开信标区域之前会等待更长时间。Home Assistant 在将 OwnTracks 区域与地理位置区域匹配时会忽略 ",(0,r.jsx)(e.code,{children:"-"}),"。因此，如果您将 OwnTracks 区域命名为 ",(0,r.jsx)(e.code,{children:"-home"}),"，Home Assistant 会将其识别为 ",(0,r.jsx)(e.code,{children:"home"}),"，但您的 iBeacon 连接会更稳定。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"使用-owntracks-ibeacons-追踪设备",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#使用-owntracks-ibeacons-追踪设备",children:"#"}),"使用 OwnTracks iBeacons 追踪设备"]}),`
+`,(0,r.jsx)(e.p,{children:"iBeacons 不需要是固定的。您可以把一个放在钥匙圈上，或放在车里。"}),`
+`,(0,r.jsx)(e.p,{children:"当您的手机看到一个它已知的移动 iBeacon 时，它会告诉 Home Assistant 该 iBeacon 的位置。如果您在连接到 iBeacon 时手机发生移动，Home Assistant 将更新该 iBeacon 的位置。但当您的手机失去连接时，Home Assistant 将停止更新该 iBeacon 的位置。"}),`
+`,(0,r.jsxs)(e.p,{children:["要在 Home Assistant 中使用移动 iBeacons，您只需设置一个与您的地理位置区域名称不匹配的区域。如果 Home Assistant 看到一个与地理位置区域名称不匹配的 iBeacon 区域的进入事件（比如 ",(0,r.jsx)(e.code,{children:"keys"}),"），它将开始追踪它，将该设备称为 ",(0,r.jsx)(e.code,{children:"device_tracker.beacon_keys"}),"）。"]}),`
+`,(0,r.jsxs)(e.p,{children:["这使您可以为无法自行追踪的设备编写区域自动化（例如",(0,r.jsx)(e.em,{children:"当我离开家而我的钥匙还在家里时提醒我"}),"）。另一个例子是",(0,r.jsx)(e.em,{children:"当我的车到家时打开大门"}),"。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"同时使用移动和固定-ibeacons",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#同时使用移动和固定-ibeacons",children:"#"}),"同时使用移动和固定 iBeacons"]}),`
+`,(0,r.jsxs)(e.p,{children:["您可以同时使用这两种类型的 iBeacons，因此如果您有一个地理位置区域 ",(0,r.jsx)(e.code,{children:"drive"}),"，其 iBeacon 区域名为 ",(0,r.jsx)(e.code,{children:"-drive"}),"，而您带着一个名为 ",(0,r.jsx)(e.code,{children:"-car"})," 的移动 iBeacon 到家，那么 ",(0,r.jsx)(e.code,{children:"device_tracker.beacon_car"})," 将被设置为 ",(0,r.jsx)(e.code,{children:"drive"})," 状态。"]}),`
+`,(0,r.jsxs)(e.h2,{id:"将-owntracks-路径点导入为地理位置区域",children:[(0,r.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#将-owntracks-路径点导入为地理位置区域",children:"#"}),"将 OwnTracks 路径点导入为地理位置区域"]}),`
+`,(0,r.jsxs)(e.p,{children:["默认情况下，任何连接到 Home Assistant 的 OwnTracks 用户都可以导出其路径点定义（通过 ",(0,r.jsx)(e.em,{children:"Export - Export to Endpoint"})," 菜单项），然后这些定义将被转换为 Home Assistant 中的区域定义。这些区域将被命名为 ",(0,r.jsx)(e.code,{children:"<user>-<device> - <region name>:<region uuid>"}),"。此功能可以通过两种方式控制："]}),`
+`,(0,r.jsxs)(e.ol,{children:[`
+`,(0,r.jsxs)(e.li,{children:["配置变量 ",(0,r.jsx)(e.code,{children:"waypoints"})," 可以设置为 ",(0,r.jsx)(e.code,{children:"false"}),"，这将为所有用户禁用路径点导入。"]}),`
+`,(0,r.jsxs)(e.li,{children:["配置变量 ",(0,r.jsx)(e.code,{children:"waypoint_whitelist"})," 可以包含允许导入路径点的用户列表。"]}),`
+`]})]})}function l(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,r.jsx)(e,{...s,children:(0,r.jsx)(a,{...s})}):a(s)}l.__RSPRESS_PAGE_META={},l.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Fowntracks.md"]={toc:[{id:"配置",text:"配置",depth:2},{id:"配置应用---android",text:"配置应用 - Android",depth:3},{id:"配置应用---ios",text:"配置应用 - iOS",depth:3},{id:"设备追踪器状态属性",text:"设备追踪器状态属性",depth:2},{id:"高级配置",text:"高级配置",depth:2},{id:"使用-owntracks-区域",text:"使用 OwnTracks 区域",depth:2},{id:"使用-owntracks-区域---使用-ibeacons-强制-owntracks-更新",text:"使用 OwnTracks 区域 - 使用 iBeacons 强制 OwnTracks 更新",depth:2},{id:"使用-owntracks-ibeacons-追踪设备",text:"使用 OwnTracks iBeacons 追踪设备",depth:2},{id:"同时使用移动和固定-ibeacons",text:"同时使用移动和固定 iBeacons",depth:2},{id:"将-owntracks-路径点导入为地理位置区域",text:"将 OwnTracks 路径点导入为地理位置区域",depth:2}],title:"OwnTracks",headingTitle:"",frontmatter:{title:"OwnTracks",ha_release:"0.7.4",ha_domain:"owntracks",ha_integration_type:"service",ha_category:["Phones & companion apps"],ha_iot_class:"Local Push",ha_config_flow:!0,ha_platforms:["device_tracker"],description:"关于如何在 Home Assistant 中使用 OwnTracks 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"关于如何在 Home Assistant 中使用 OwnTracks 追踪设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},n.d(e,{},{default:l})}}]);

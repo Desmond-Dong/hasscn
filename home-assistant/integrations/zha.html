@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zigbee Home Automation - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-1760f41438fe.e93b99b26c.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Zigbee Home Automation - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="关于如何在 Home Assistant 中集成你的 Zigbee Home Automation（ZHA）设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/zha.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/zha.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="关于如何在 Home Assistant 中集成你的 Zigbee Home Automation（ZHA）设备的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/zha.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_zha.svg"/><link rel="preload" as="image" href="/home-assistant/images/integrations/zha/zha-change-channel.png"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/zha.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="zigbee-home-automation"><a href="#zigbee-home-automation" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee Home Automation</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Zigbee Home Automation</strong>（ZHA）集成允许你使用众多兼容的硬件适配器（称为 <em>Zigbee 协调器</em>）之一，将许多现成的<a href="https://csa-iot.org/csa-iot_products/" target="_blank" rel="noopener noreferrer" class="rp-link">基于 Zigbee 的设备</a>直接无线连接到 Home Assistant。</p>
+<p>本页面介绍 <strong>Zigbee Home Automation</strong> 集成。要了解更多关于 Zigbee 的信息，请参阅 <a href="/home-assistant/connectivity/zigbee/" class="rp-link">Zigbee</a>。</p>
+<p>此 集成 目前支持 Home Assistant 中的以下设备类型：</p>
+<ul>
+<li><a href="/home-assistant/integrations/alarm_control_panel/" class="rp-link">警报控制面板</a></li>
+<li><a href="/home-assistant/integrations/binary_sensor/" class="rp-link">二进制传感器</a></li>
+<li><a href="/home-assistant/integrations/button/" class="rp-link">按钮</a></li>
+<li><a href="/home-assistant/integrations/climate/" class="rp-link">气候</a>（测试版）</li>
+<li><a href="/home-assistant/integrations/cover/" class="rp-link">卷帘</a></li>
+<li><a href="/home-assistant/integrations/device_tracker/" class="rp-link">设备追踪器</a></li>
+<li><a href="/home-assistant/integrations/event/" class="rp-link">事件</a></li>
+<li><a href="/home-assistant/integrations/fan/" class="rp-link">风扇</a></li>
+<li><a href="/home-assistant/integrations/infrared/" class="rp-link">红外</a></li>
+<li><a href="/home-assistant/integrations/light/" class="rp-link">灯</a></li>
+<li><a href="/home-assistant/integrations/lock/" class="rp-link">锁</a></li>
+<li><a href="/home-assistant/integrations/number/" class="rp-link">数字</a>（模拟输入/输出）</li>
+<li><a href="/home-assistant/integrations/select/" class="rp-link">选择</a></li>
+<li><a href="/home-assistant/integrations/sensor/" class="rp-link">传感器</a></li>
+<li><a href="/home-assistant/integrations/siren/" class="rp-link">警报器</a></li>
+<li><a href="/home-assistant/integrations/switch/" class="rp-link">开关</a></li>
+<li><a href="/home-assistant/integrations/update/" class="rp-link">更新</a></li>
+<li><a href="/home-assistant/integrations/valve/" class="rp-link">阀门</a></li>
+</ul>
+<h2 class="rp-toc-include" id="简介"><a href="#简介" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>简介</h2>
+<p>ZHA 集成是一个独立于硬件的 Zigbee 网关实现，可以替代大多数专有的 Zigbee 网关（或桥接器、集线器、控制器）。ZHA 会创建一个单一的 Zigbee 网络，你可以将大多数基于 Zigbee 的设备添加到其中。</p>
+<p>如果你还没有协调器，推荐使用 <a href="https://www.home-assistant.io/connect/zbt-2/" target="_blank" rel="noopener noreferrer" class="rp-link">Home Assistant Connect ZBT-2</a>。有关所有选项，请参阅 <a href="/home-assistant/connectivity/zigbee/#zigbee-adapters" class="rp-link">Zigbee 适配器</a>。</p>
+<h2 class="rp-toc-include" id="配置要求"><a href="#配置要求" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置要求</h2>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+在继续配置之前，请确保已连接兼容的无线电模块并重启 Home Assistant。</p></div></div>
+<p>ZHA 在配置了 Zigbee 协调器后会自动创建一个 Zigbee 网络；之后你就可以添加兼容的设备了。</p>
+<p>强烈建议先阅读<a href="#zigbee-interference-avoidance-and-network-rangecoverage-optimization" class="rp-link">Zigbee 干扰规避与网络范围/覆盖优化</a>的指南。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Zigbee Home Automation hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=zha" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=zha" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Zigbee Home Automation</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<ol>
+<li>在弹出的对话框中，从系统检测到的选项中选择<strong>串行设备路径</strong>。
+<ul>
+<li>选择你的无线电设备所连接的那一项。</li>
+</ul>
+</li>
+<li>选择<strong>提交</strong>。</li>
+<li>提交后，集成 将尝试自动检测无线电类型。</li>
+<li>如果检测失败，你需要手动设置无线电类型：
+<ul>
+<li>选择你的<strong>无线电类型</strong>：
+<ul>
+<li><strong>ezsp</strong>：Silicon Labs EmberZNet 协议（例如 Home Assistant ZBT-1 或 ZBT-2、Elelabs、HUSBZB-1、Telegesis）</li>
+<li><strong>deCONZ</strong>：dresden elektronik deCONZ 协议（例如 ConBee I/II、RaspBee I/II）</li>
+<li><strong>znp</strong>：Texas Instruments（例如 CC253x、CC26x2、CC13x2）</li>
+<li><strong>zigate</strong>：ZiGate 串行协议（例如 ZiGate USB-TTL、PiZiGate、ZiGate WiFi）</li>
+<li><strong>xbee</strong>：Digi XBee ZB Coordinator 固件协议（例如 Digi XBee Series 2、2C、3）</li>
+</ul>
+</li>
+<li>选择<strong>提交</strong>以继续下一步。</li>
+</ul>
+</li>
+<li>输入<strong>串行设备路径</strong>：
+<ul>
+<li>大多数设备至少需要串行设备路径，例如 <code>/dev/ttyUSB0</code>，但建议使用 <code>/dev/serial/by-id</code> 文件夹中的设备路径（例如 <code>/dev/serial/by-id/usb-Silicon_Labs_HubZ_Smart_Home_Controller_C0F003D3-if01-port0</code>）。</li>
+<li>要查找设备路径，请前往<strong>设置</strong> &gt; <strong>连接</strong> &gt; <strong>串行</strong>。在无线电设备的端口旁边，选择<strong>端口信息</strong> [mdi:information-outline]，然后复制<strong>设备</strong>字段。更多详情，请参阅<a href="/home-assistant/connectivity/serial/#viewing-your-serial-ports" class="rp-link">查看你的串行端口</a>。</li>
+</ul>
+</li>
+<li>设置<strong>端口速度</strong>（并非所有无线电设备都适用）。</li>
+<li>设置<strong>数据流控制</strong>（并非所有无线电设备都适用）。</li>
+<li>按<strong>提交</strong>。
+<ul>
+<li>如果失败，弹出窗口中会显示错误。</li>
+<li>如果 Home Assistant 无法访问 USB 设备，或者你的设备未更新到最新版本，则很可能出现错误。</li>
+<li>更多信息，请参阅下方的<a href="#troubleshooting" class="rp-link">故障排除</a>。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="zigate-或-sonoff-zbbridge-设备"><a href="#zigate-或-sonoff-zbbridge-设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>ZiGate 或 Sonoff ZBBridge 设备</h3>
+<p>如果你使用 ZiGate 或 Sonoff ZBBridge 设备，则需要对 <code>usb_path</code> 进行额外配置。</p>
+<details>
+<summary>额外的 ZBBridge 配置</summary>
+<ul>
+<li>ZiGate USB TTL 或 DIN：<code>/dev/ttyUSB0</code> 或 <code>auto</code> 以自动发现 zigate</li>
+<li>PiZigate：<code>pizigate:/dev/ttyS0</code></li>
+<li>Wi-Fi ZiGate：<code>socket://[IP]:[PORT]</code>（例如 <code>socket://192.168.1.10:9999</code>）</li>
+<li>Sonoff ZBBridge：<code>socket://[IP]:[PORT]</code>（例如 <code>socket://192.168.1.11:8888</code>）</li>
+</ul>
+</details>
+<h3 class="rp-toc-include" id="全局选项"><a href="#全局选项" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>全局选项</h3>
+<p>ZHA 配置完成后，可以使用一些全局选项。要访问这些设置，请前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a> 并选择<strong>选项</strong>。</p>
+<p>这些选项如下：</p>
+<ul>
+<li><strong><code>Identify on join</code></strong>：当新设备加入网络时，它会执行识别过程（例如闪烁），以便你找到它。如果你正在批量添加大量设备且不需要视觉反馈，或者某个设备的识别行为具有干扰性（例如会鸣响的警报器），请关闭此选项。默认值：<code>on</code>。</li>
+<li><strong><code>Light transition time</code></strong>：更改灯状态时使用的默认过渡时间（以秒为单位）。设置为 <code>0</code> 可禁用过渡效果。如果你希望所有灯默认都有渐亮和渐暗效果，而无需在每个自动化中设置过渡，请增大此值（例如 <code>1</code> 或 <code>2</code>）。默认值：<code>0</code>。</li>
+<li><strong><code>Smooth transition power-on</code></strong>：对于较旧的非 Zigbee 3.0 灯，此选项允许从关闭状态平滑过渡到新的颜色或亮度级别，而不会先显示旧颜色。如果你的灯泡较旧（例如较旧的 IKEA 或 Philips 灯泡），在带过渡效果开启时会短暂闪烁之前的颜色，请启用此选项。仅在绝对必要时才启用此选项。如果多个灯同时开启，可能会导致临时网络拥塞。默认值：<code>off</code>。</li>
+<li><strong><code>Prevent slider jumping during transitions</code></strong>：防止亮度滑块在灯过渡期间跳到中间值。这可以避免在带过渡效果开启灯时 UI 中出现令人困惑的视觉闪烁。如果你正在调试灯的行为并希望在过渡期间看到实际的中间亮度值，请禁用此选项。默认值：<code>on</code>。</li>
+<li><strong><code>Assume state of group</code></strong>：当你开启 ZHA 组灯时，所有组成员会乐观地更新为 <code>on</code> 状态，而不是等待轮询。如果组中有不可靠、有时不响应的灯泡，请禁用此选项，这样 UI 将反映实际状态而非假定状态。默认值：<code>on</code>。</li>
+<li><strong><code>Consider mains-powered devices unavailable after</code></strong>：市电供电设备在无活动多长时间（以秒为单位）后被视为不可用。设置为 <code>0</code> 可禁用。如果你希望在插头或灯泡断电时更快地检测到，请降低此值（例如 <code>3600</code>（1 小时））。默认值：<code>7200</code>（2 小时）。</li>
+<li><strong><code>Consider battery-powered devices unavailable after</code></strong>：电池供电设备在无活动多长时间（以秒为单位）后被视为不可用。设置为 <code>0</code> 可禁用。对于仅在触发时才报告的休眠传感器（例如门磁或温度传感器），请增大此值，以防止它们反复变为不可用。如果你希望在电池耗尽时更快收到通知，请降低此值。默认值：<code>21600</code>（6 小时）。</li>
+<li><strong><code>Refresh mains-powered devices state on startup</code></strong>：在 ZHA 启动时轮询市电供电设备以刷新其状态。如果你的网络较大且启动轮询导致拥塞，或者你的设备在重启后重新连接较慢，请禁用此选项。默认值：<code>on</code>。</li>
+</ul>
+<h3 class="rp-toc-include" id="关于网络信息"><a href="#关于网络信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>关于网络信息</h3>
+<p>网络信息页面提供有关你的 Zigbee 网络和协调器的详细信息。要打开它，请前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a> 并选择<strong>网络信息</strong>。</p>
+<p>显示的信息如下：</p>
+<ul>
+<li><strong>信道</strong>：网络当前使用的 Zigbee 信道。有效信道为 11 到 26（均在 2.4 GHz 频段内）。这是你唯一可以更改的字段。要编辑它，请选择铅笔 [mdi:edit] 图标。</li>
+<li><strong>PAN ID</strong>：你的 Zigbee 网络的 16 位个人区域网标识符。此值在附近的 Zigbee 网络中唯一标识该网络。</li>
+<li><strong>扩展 PAN ID</strong>：PAN ID 的 64 位扩展版本。此值用于在更远距离和更多设备的情况下唯一标识网络。</li>
+<li><strong>协调器 IEEE</strong>：Zigbee 协调器的 IEEE 802.15.4 硬件地址（MAC 地址）。此地址是固定的，且对该协调器硬件是唯一的。</li>
+<li><strong>无线电类型</strong>：协调器使用的 Zigbee 无线电协议栈。常见值有 <code>ezsp</code>（Silicon Labs）、<code>znp</code>（Texas Instruments）、<code>deconz</code>（ConBee/RaspBee）、<code>zigate</code> 和 <code>xbee</code>。</li>
+<li><strong>串行端口</strong>：协调器所连接的串行设备的路径，例如 <code>/dev/ttyUSB0</code>，或网络连接适配器的 <code>socket://</code> URL。</li>
+<li><strong>波特率</strong>：串行连接的通信速度，以每秒位数为单位（例如 <code>115200</code>）。此字段仅对直接串行连接显示，对于基于网络/套接字（以太网）的适配器则隐藏。</li>
+</ul>
+<h3 class="rp-toc-include" id="检查-zigbee-网络的健康状况"><a href="#检查-zigbee-网络的健康状况" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检查 Zigbee 网络的健康状况</h3>
+<p>网络健康状况页面显示你的 Zigbee 设备的连接情况以及哪些设备需要你的关注。协调器本身不包含在内。要检查 ZHA 集成本身（例如是否已设置、日志中是否有错误），请参阅<a href="/home-assistant/docs/configuration/troubleshooting/#checking-the-health-of-an-integration" class="rp-link">检查集成的健康状况</a>。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。
+<ul>
+<li>如果有设备需要你的关注，<strong>网络健康状况</strong>条目会显示数量，例如 <strong>2 台设备需要关注</strong>。</li>
+</ul>
+</li>
+<li>选择<strong>网络健康状况</strong>。
+<ul>
+<li>该页面每分钟更新一次。</li>
+</ul>
+</li>
+<li>在<strong>你的 Zigbee 网络</strong>下，查看有多少设备信号<strong>强</strong>、<strong>一般</strong>或<strong>弱</strong>，以及有多少设备<strong>离线</strong>。
+<ul>
+<li>信号基于设备的链路质量（LQI）：低于 30 为弱，30 到 59 为一般，60 或以上为强。对于终端设备（例如大多数使用电池供电的设备），这是指它所连接的路由器的链路。</li>
+<li>信号强度经常变化，因此单个弱值并不是问题。有关 LQI 的含义，请参阅<a href="#how-to-interpret-rssi-and-lqi-values" class="rp-link">如何解读 RSSI 和 LQI 值</a>。</li>
+</ul>
+</li>
+<li>如果有设备需要你的关注，它们会列在一张卡片中并显示设备数量，例如 <strong>2 台设备需要关注</strong>。选择一台设备可打开其页面。
+<ul>
+<li><strong>离线</strong>：Home Assistant 已有一段时间没有收到该设备的消息。列表会显示它最后一次出现的时间。请检查设备是否有电，或更换其电池。</li>
+<li><strong>设置未完成</strong>：设备已加入网络，但它没有任何实体。请移除该设备，然后重新<a href="#adding-devices" class="rp-link">添加</a>。</li>
+<li>你已禁用的设备不会列出。</li>
+</ul>
+</li>
+<li>在<strong>值得关注</strong>下，选择<strong>信号弱</strong>或<strong>电量低</strong>以查看设备。
+<ul>
+<li><strong>信号弱</strong>：信号较弱的设备。列表会显示每台设备的 LQI，对于终端设备还会显示它所连接的路由器。这通常无害。如果设备有问题，可在该设备与其路由器之间添加一个市电供电的 Zigbee 设备。要查看连接情况，请选择<strong>显示地图</strong>。</li>
+<li><strong>电量低</strong>：电池电量低于或等于 20% 的设备。请在设备离线之前更换电池。</li>
+<li>离线设备仅列在需要关注的设备卡片中。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="定义要使用的-zigbee-信道"><a href="#定义要使用的-zigbee-信道" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>定义要使用的 Zigbee 信道</h3>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+最佳做法是_不要更改 ZHA 默认的 Zigbee 信道_。</p></div></div>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<strong>在现有网络上更改 Zigbee 信道之前</strong>，请先阅读本页的以下章节：</p><ul>
+<li><a href="/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties" class="rp-link">避免配对/连接困难的最佳实践</a></li>
+<li><a href="#zigbee-interference-avoidance-and-network-rangecoverage-optimization" class="rp-link">Zigbee 干扰规避与网络范围/覆盖优化</a></li>
+</ul><p>这两个章节都提供了改善 Zigbee 网络性能的有用建议。</p></div></div>
+<h4 class="rp-toc-include" id="更改-zigbee-信道"><a href="#更改-zigbee-信道" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>更改 Zigbee 信道</h4>
+<ol>
+<li>
+<p>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>选择<strong>网络信息</strong>。</p>
+</li>
+<li>
+<p>要编辑 Zigbee 信道，请选择铅笔 [mdi:edit]。</p>
+</li>
+<li>
+<p>从下拉菜单中选择所需的 Zigbee 信道。</p>
+<ul>
+<li><strong>智能</strong>：扫描所有信道，然后选择最佳信道，优先选择 <code>15</code>、<code>20</code>、<code>25</code> 而非其他所有信道。
+<ul>
+<li>这是一次性操作。它不会持续监测信道并在检测到干扰时更改信道。</li>
+<li>这很可能是最佳选项。除非你有特定理由，否则不要更改它。</li>
+</ul>
+</li>
+</ul>
+<p><img src="/home-assistant/images/integrations/zha/zha-change-channel.png" alt="更改 Zigbee 信道"/></p>
+</li>
+<li>
+<p>要确认，请选择<strong>更改信道</strong>。</p>
+</li>
+<li>
+<p>所有设备重新连接到新信道可能需要长达一小时的时间。</p>
+<ul>
+<li>要查看状态，请查看 <a href="#visualization-of-the-zigbee-network-topology-and-device-links" class="rp-link">Zigbee 网络拓扑的可视化</a>。</li>
+<li>要加快此过程，请将你的 Zigbee 终端设备断电重启。</li>
+</ul>
+</li>
+</ol>
+<h4 class="rp-toc-include" id="zigbee-信道故障排除"><a href="#zigbee-信道故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee 信道故障排除</h4>
+<p>上述相关的故障排除部分会告诉你，如果 Wi-Fi 和 Zigbee 之间存在频率重叠问题，通常更好的做法是先只尝试在 Wi-Fi 路由器或所有 Wi-Fi 接入点上更改并设置固定的 Wi-Fi 信道（而不是直接更换到另一个 Zigbee 信道）。</p>
+<p>MetaGeek Support 有一篇关于信道选择的优秀参考文章：<a href="https://support.metageek.com/hc/en-us/articles/203845040-ZigBee-and-WiFi-Coexistence" target="_blank" rel="noopener noreferrer" class="rp-link">Zigbee 和 WiFi 共存</a>。</p>
+<h3 class="rp-toc-include" id="修改设备类型"><a href="#修改设备类型" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>修改设备类型</h3>
+<p>由于并非所有设备制造商都遵循 Zigbee 标准，有时设备可能会被错误分类。例如，一个开关可能被分类为灯。</p>
+<p>要更正设备类型（也称为 domain），请将以下内容添加到您的 <code>configuration.yaml</code> 中并重启 Home Assistant：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">zha</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  device_config</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    84:71:27:ff:fe:93:17:24-1</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-comment)">    # format: {ieee}-{endpoint_id}</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      type</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;switch&quot;</span><span style="color:var(--shiki-token-comment)">              # corrected device type</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>{ieee}</code> 是设备的硬件地址，可以在 Home Assistant 界面中查看 <em>设备信息</em> 时读取。<code>{endpoint_id}</code> 可以在设备信息中通过查看 <em>Zigbee 设备签名</em> 找到。<em>请务必在将 <code>{ieee}</code> 添加到 configuration.yaml 文件时将其完全转换为_小写_，因为设备硬件地址区分大小写。</em></p>
+<h3 class="rp-toc-include" id="zigbee-设备固件的-ota-更新"><a href="#zigbee-设备固件的-ota-更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee 设备固件的 OTA 更新</h3>
+<p>ZHA 集成可以对 Zigbee 设备执行 OTA（空中下载）固件更新。此功能默认启用。由于它使用 Home Assistant 中标准的 <a href="/home-assistant/integrations/update/" class="rp-link">Update</a> 实体，当特定设备有可用的 OTA 固件更新时，用户会收到界面通知，并可选择启动更新或忽略该设备的特定更新。</p>
+<p>要查看设备的 OTA 更新，该设备必须支持 OTA 更新，且制造商必须公开提供该设备的固件镜像。ZHA 目前仅包含少数公开提供这些更新的制造商的 OTA 提供源。</p>
+<p><strong>已包含的制造商：</strong></p>
+<ul>
+<li>IKEA</li>
+<li>Inovelli</li>
+<li>Ledvance/OSRAM</li>
+<li>Sonoff/iTead</li>
+<li>Third Reality</li>
+</ul>
+<div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Warning</div><div class="rp-callout__content"><p>
+在更新设备之前，您应该搜索是否存在任何缺点，或者是否确实需要安装可用的更新。某些固件更新可能会破坏您可能使用的功能（例如，IKEA 设备的群组绑定）。某些更新可能还需要对 ZHA 进行更改。在极少数情况下，安装固件更新甚至可能使设备变砖。</p></div></div>
+<h4 class="rp-toc-include" id="高级-ota-配置"><a href="#高级-ota-配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>高级 OTA 配置</h4>
+<p>少数制造商的 OTA 默认启用，目前包括 Ledvance、Sonoff、Inovelli 和 ThirdReality。其他制造商也受支持但默认禁用，因为它们的更新可能会更改或移除设备功能，可能需要您重新配置设备，或者由社区贡献且可能仅经过少量测试。</p>
+<p>有关其他 OTA 提供源的更多信息，请参阅 <a href="https://github.com/zigpy/zigpy/wiki/OTA-Configuration" target="_blank" rel="noopener noreferrer" class="rp-link">zigpy 的 OTA 配置文档</a>。</p>
+<h2 class="rp-toc-include" id="添加设备"><a href="#添加设备" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>添加设备</h2>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+添加设备时，请查看本页面的以下部分：</p><ul>
+<li><a href="/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties" class="rp-link">避免配对/连接困难的最佳实践</a></li>
+<li><a href="#zigbee-interference-avoidance-and-network-rangecoverage-optimization" class="rp-link">Zigbee 干扰避免和网络范围/覆盖优化</a></li>
+</ul><p>这两个部分都提供了改善 Zigbee 网络性能的有用建议。</p></div></div>
+<p><strong>要添加新的 Zigbee 设备：</strong></p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。</li>
+<li>要打开您的 Zigbee 网络以允许新设备加入，请在屏幕右下角选择 <strong>添加设备</strong>。</li>
+<li>根据制造商提供的设备说明，将您的 Zigbee 设备恢复出厂设置（例如，将灯开关切换多达 10 次；开关通常有重置按钮或重置孔）。设备可能需要几秒钟才会出现。您可以选择 <strong>显示日志</strong> 以查看更详细的输出。</li>
+<li>设备加入后，它将出现在该页面上，并自动添加到您的设备中。您可以选择更改其名称并将其添加到区域（稍后可以更改）。如果网络已关闭，请选择 <strong>重试</strong> 以添加另一台设备，或返回已添加设备的列表。</li>
+</ol>
+<h3 class="rp-toc-include" id="devices-with-several-outputs"><a href="#devices-with-several-outputs" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Devices with several outputs</h3>
+<p>Some Zigbee devices have several identical outputs, such as multi-gang switches and relays, power strips, dual dimmers, dual cover modules, dual plugs, and dual valves.
+For models that ZHA supports splitting, Home Assistant shows each output as a separate <a href="/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices" class="rp-link">child device</a>.
+The entities for each output belong to its child device, so you can give each output its own name and area.
+Device triggers, such as button presses, and entities that apply to the whole device, such as firmware updates or total power use, stay on the main device.</p>
+<p>By default, the full entity name starts with the parent device&#x27;s name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device&#x27;s name.</p>
+<h3 class="rp-toc-include" id="adding-green-power-devices"><a href="#adding-green-power-devices" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Adding Green Power devices</h3>
+<p>Zigbee Green Power 设备（例如 Philips Hue Tap 和一些 &quot;Friends of Hue&quot; 开关）没有电池。它们发送短消息，由附近的 Zigbee 路由设备转发给 Zigbee 协调器。</p>
+<p>对 Green Power 设备的支持是在 Home Assistant 2026.11.0 中添加的。某些 Zigbee 协调器也可以直接接收来自 Green Power 设备的消息，通常对设备数量没有限制。使用这些协调器时，在协调器范围内的 Green Power 设备无需路由设备即可工作。以下无线电类型可直接接收 Green Power 消息：</p>
+<ul>
+<li>Ziggurat (<code>ziggurat</code>)</li>
+<li>Silicon Labs (<code>ezsp</code>)</li>
+<li>deCONZ (<code>deconz</code>)</li>
+</ul>
+<p>使用其他无线电类型（如 Texas Instruments (<code>znp</code>)、ZiGate (<code>zigate</code>) 和 XBee (<code>xbee</code>)）时，Green Power 设备只能通过转发其消息的路由设备工作。要检查您的协调器使用的无线电类型，请前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>，选择 <strong>网络信息</strong>，然后查看 <strong>无线电类型</strong>。</p>
+<p>大多数 Green Power 设备没有足够的电量来搜索您的 Zigbee 网络。相反，您可能需要手动选择设备的 Zigbee 信道，通常是在加入时按下按钮组合。如果您的 Green Power 设备需要手动选择信道，请先找到您的 Zigbee 网络的信道。</p>
+<p>要查找您的 Zigbee 网络的信道：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。</li>
+<li>选择 <strong>网络信息</strong>。</li>
+<li>记下 <strong>信道</strong> 下显示的数字。</li>
+</ol>
+<p>检查您的 Green Power 设备是否支持此信道。如果不支持，您可以<a href="#to-change-the-zigbee-channel" class="rp-link">更改 Zigbee 信道</a>为它支持的信道，但网络中的其他设备也必须支持该信道。有关更多信息，请参阅<a href="/home-assistant/connectivity/zigbee/#about-zigbee-channels" class="rp-link">关于 Zigbee 信道</a>。</p>
+<p>要添加 Green Power 设备：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a> 并选择 <strong>添加设备</strong>。</li>
+<li>如果您的设备需要手动选择信道，请根据制造商提供的说明将设备设置为您的 Zigbee 网络的信道。</li>
+<li>根据制造商提供的说明将设备置于配对模式。</li>
+<li>设备加入后，它将出现在该页面上，并自动添加到您的设备中。</li>
+</ol>
+<p>与其他 Zigbee 终端设备不同，Green Power 设备不连接到单个父路由设备。相反，每个接收到其消息的路由设备都会转发这些消息。每个路由设备只能为有限数量的 Green Power 设备执行此操作。根据制造商的不同，此限制从 5 到 40 以上不等。Philips Hue 灯和其他 Philips Hue 路由设备的限制较高。如果您拥有多个 Green Power 设备，请确保它们范围内有足够多限制较高的路由设备。</p>
+<p>Green Power 设备的工作方式与其他 Zigbee 设备不同：</p>
+<ul>
+<li>它们始终显示为可用，因为它们只在您使用时才发送消息。</li>
+<li>它们显示源 ID 而不是网络（NWK）地址。</li>
+<li>您无法重新配置、绑定它们或管理它们的集群。</li>
+</ul>
+<h3 class="rp-toc-include" id="通过-usb-或-zeroconf-发现"><a href="#通过-usb-或-zeroconf-发现" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 USB 或 Zeroconf 发现</h3>
+<p>某些设备可以被自动发现，这可以简化 ZHA 的设置过程。以下设备已经过发现测试，并提供快速的设置体验。</p>
+<details>
+<summary>USB 发现的设备</summary>
+<ul>
+<li><strong>Bitron</strong>
+<ul>
+<li><a href="https://manuals.smabit.eu/len/av2010_10.html" target="_blank" rel="noopener noreferrer" class="rp-link">Bitron Video/SMaBiT BV AV2010/10</a>
+<ul>
+<li>标识符：<code>10C4:8B34</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>ConBee</strong>
+<ul>
+<li><a href="https://phoscon.de/conbee2" target="_blank" rel="noopener noreferrer" class="rp-link">ConBee II</a>
+<ul>
+<li>标识符：<code>1CF1:0030</code></li>
+</ul>
+</li>
+<li><a href="https://phoscon.de/conbee3" target="_blank" rel="noopener noreferrer" class="rp-link">ConBee III</a>
+<ul>
+<li>标识符：<code>0403:6015</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>ITead</strong>
+<ul>
+<li><a href="https://itead.cc/product/zigbee-3-0-usb-dongle/" target="_blank" rel="noopener noreferrer" class="rp-link">ITead SONOFF Zigbee 3.0 USB Dongle Plus V2 Model &quot;ZBDongle-E&quot; (EFR32MG21 variant)</a>
+<ul>
+<li>标识符：<code>1A86:55D4</code></li>
+</ul>
+</li>
+<li><a href="https://itead.cc/product/sonoff-zigbee-3-0-usb-dongle-plus" target="_blank" rel="noopener noreferrer" class="rp-link">ITead SONOFF Zigbee 3.0 USB Dongle Plus Model &quot;ZBDongle-P&quot; (CC2652P variant)</a>
+<ul>
+<li>标识符：<code>10C4:EA60</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Nortek</strong>
+<ul>
+<li><a href="https://www.nortekcontrol.com/products/2gig/husbzb-1-gocontrol-quickstick-combo/" target="_blank" rel="noopener noreferrer" class="rp-link">Nortek HUSBZB-1</a>
+<ul>
+<li>标识符：<code>10C4:8A2A</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>slae.sh</strong>
+<ul>
+<li><a href="https://slae.sh/projects/cc2652/" target="_blank" rel="noopener noreferrer" class="rp-link">slae.sh CC2652RB development stick</a>
+<ul>
+<li>标识符：<code>10C4:EA60</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>SMLIGHT</strong>
+<ul>
+<li><a href="https://smlight.tech/product/slzb-07/" target="_blank" rel="noopener noreferrer" class="rp-link">SMLIGHT SLZB-07</a>
+<ul>
+<li>标识符：<code>10C4:EA60</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Tube</strong>
+<ul>
+<li><a href="https://www.tubeszb.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Tube’s EFR32 Pro Ethernet/Serial Coordinator</a>
+<ul>
+<li>标识符：<code>10C4:EA60</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>ZigStar</strong>
+<ul>
+<li><a href="https://zig-star.com/projects/zigbee-stick-v4/" target="_blank" rel="noopener noreferrer" class="rp-link">ZigStar Stick (CC2652 + CH340B variant)</a>
+<ul>
+<li>标识符：<code>1A86:7523</code></li>
+</ul>
+</li>
+<li><a href="https://zig-star.com/" target="_blank" rel="noopener noreferrer" class="rp-link">ZigStar Coordinators</a>
+<ul>
+<li>标识符：<code>1A86:7523</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</details>
+<details>
+<summary>Zeroconf 发现的设备</summary>
+<ul>
+<li><strong>cod.m</strong>
+<ul>
+<li><a href="https://docs.codm.de/zigbee/coordinator/" target="_blank" rel="noopener noreferrer" class="rp-link">cod.m Zigbee Coordinator</a>
+<ul>
+<li>标识符：<code>czc._tcp.local.</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>SMLIGHT</strong>
+<ul>
+<li><a href="https://smlight.tech/product/slzb-06/" target="_blank" rel="noopener noreferrer" class="rp-link">SMLIGHT SLZB-06 POE Zigbee LAN WiFi USB Adapter</a>
+<ul>
+<li>标识符：<code>slzb-06.local.</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Tube</strong>
+<ul>
+<li><a href="https://www.tubeszb.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Tube&#x27;s CC2652P2 USB-powered Zigbee to Ethernet Serial Coordinator</a>
+<ul>
+<li>标识符：<code>tube_zb_gw_cc2652p2.local.</code></li>
+</ul>
+</li>
+<li><a href="https://www.tubeszb.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Tube&#x27;s CC2652P2 PoE-powered Zigbee to Ethernet Serial Coordinator</a>
+<ul>
+<li>标识符：<code>tube_zb_gw_cc2652p2_poe.local.</code></li>
+</ul>
+</li>
+<li><a href="https://www.tubeszb.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Tube&#x27;s EFR32 Based Zigbee to Ethernet Serial Coordinator</a>
+<ul>
+<li>标识符：<code>tube_zb_gw_efr32.local.</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>XZG</strong>
+<ul>
+<li><a href="https://xzg.xyzroe.cc/" target="_blank" rel="noopener noreferrer" class="rp-link">XZG - Universal Firmware for Zigbee Gateway</a>
+<ul>
+<li>标识符：<code>xzg.local.</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>ZigStar</strong>
+<ul>
+<li><a href="https://uzg.zig-star.com" target="_blank" rel="noopener noreferrer" class="rp-link">ZigStar UZG Universal Zigbee Gateway (UZG-01)</a>
+<ul>
+<li>标识符：<code>uzg-01._tcp.local.</code></li>
+</ul>
+</li>
+<li><a href="https://zig-star.com/projects/zigbee-gw-lan/" target="_blank" rel="noopener noreferrer" class="rp-link">ZigStar LAN/POE Coordinators</a>
+<ul>
+<li>标识符：<code>zigstargw.local.</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><a href="/home-assistant/connectivity/zigbee/#zigbee-adapters" class="rp-link">兼容硬件</a>部分中的其他设备也可能可被发现，但是，上面仅列出了已确认可发现的设备。</p>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="zigbee-群组和设备绑定"><a href="#zigbee-群组和设备绑定" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee 群组和设备绑定</h2>
+<p>ZHA 支持创建 Zigbee 群组（不同于 Home Assistant 的 <a href="/home-assistant/integrations/group/" class="rp-link">Group</a> 集成），以及将设备相互绑定。群组和设备绑定可以相互独立地设置，但也可以组合使用（例如，将一个设备绑定到另一组设备）。</p>
+<h3 class="rp-toc-include" id="群组"><a href="#群组" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>群组</h3>
+<p>Zigbee 群组是两个或更多 Zigbee 灯、开关或风扇的集合。之后可以仅使用一个命令/实体来控制 Zigbee 群组。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+使用原生 Zigbee 群组而不是 Home Assistant 的 <a href="/home-assistant/integrations/group/" class="rp-link">Group</a> 集成可以提高视觉响应速度，但如果重复发出广播命令，可能会使 Zigbee 网络泛滥。</p></div></div>
+<h4 class="rp-toc-include" id="创建-zigbee-群组"><a href="#创建-zigbee-群组" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>创建 Zigbee 群组</h4>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。</li>
+<li>选择 <strong>群组</strong> 并点击 <strong>创建群组</strong> 按钮。</li>
+<li>输入群组名称。</li>
+<li>选择要包含在群组中的设备：
+<ul>
+<li>在创建群组实体之前，必须至少向 Zigbee 群组添加两个设备。</li>
+<li>群组应由相同设备类型的产品组成（全部为灯、全部为开关或全部为风扇）。</li>
+</ul>
+</li>
+<li>要确认，请选择 <strong>创建群组</strong>。
+<ul>
+<li>现在您可以使用单个命令或实体控制群组中的所有设备。例如，您可以在仪表盘上添加一个开关来打开/关闭群组中的所有灯。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="绑定"><a href="#绑定" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>绑定</h3>
+<p>绑定 Zigbee 设备会将一个设备的端点连接到另一个设备（或群组）的端点。</p>
+<p>在绑定的设备之间发送的命令会绕过 ZHA（即使 ZHA 或 Home Assistant 不工作），并直接控制目标设备。绑定设备还可以带来更快的响应时间和更流畅的控制。</p>
+<p>在绑定设备之前，请注意以下几点：</p>
+<ul>
+<li>ZHA 默认将遥控器绑定到 Zigbee 协调器，以便将点击事件转发给 Home Assistant。</li>
+<li>某些遥控器只能绑定到单个目标；您可能需要先将遥控器与协调器解绑，然后才能将其绑定到另一个目标。</li>
+<li>所有遥控器对其可绑定的设备数量都有一定的上限。</li>
+<li>并非所有设备都支持绑定，有些仅支持绑定群组，有些仅支持绑定设备；请参阅设备制造商或社区的文档以确认功能。</li>
+</ul>
+<h4 class="rp-toc-include" id="管理-zigbee-设备的绑定"><a href="#管理-zigbee-设备的绑定" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>管理 Zigbee 设备的绑定</h4>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+本节仅概述如何进行一般性的绑定管理。它不会涵盖所有用例。</p><p>前提条件和步骤可能因设备类型、制造商以及您期望的最终结果而异。</p></div></div>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。</li>
+<li>选择 <strong>设备</strong>，然后选择您要管理绑定的设备。</li>
+<li>在 <strong>重新配置</strong> 按钮旁边的三个点 [mdi:dots-vertical] 菜单中，选择 <strong>管理 Zigbee 设备</strong>。</li>
+<li>在弹出的对话框中，选择 <strong>绑定</strong> 选项卡。</li>
+<li>从 <strong>可绑定设备</strong>（或 <strong>可绑定群组</strong>）列表中选择设备。</li>
+<li>如果遥控器是电池供电或低功耗的，请在发送命令之前立即按下按钮将其唤醒。</li>
+<li>确认 <strong>绑定</strong> 或 <strong>解绑</strong> 操作：
+<ul>
+<li>要绑定设备，请选择 <strong>绑定</strong>（或 <strong>绑定群组</strong>）。</li>
+<li>要解绑设备，请选择 <strong>解绑</strong>（或 <strong>解绑群组</strong>）。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="备份和迁移"><a href="#备份和迁移" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>备份和迁移</h2>
+<p>ZHA 集成 会自动备份您的 Zigbee 网络，使您能够从备份恢复/还原网络，或迁移到不同的 Zigbee 协调器（无线电适配器）。</p>
+<p>恢复 Home Assistant 备份后，您可以重新配置 ZHA 或迁移到新的 Zigbee 协调器，而不会丢失任何设置或已连接的设备。如果您当前的无线电设备出现故障，或者出现了您想要迁移到的新无线电适配器类型/型号，这会很有帮助。</p>
+<p>也可以在配置页面的 <strong>网络设置</strong> 下手动创建备份。</p>
+<h3 class="rp-toc-include" id="在-zha-内迁移到新的-zigbee-适配器"><a href="#在-zha-内迁移到新的-zigbee-适配器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 ZHA 内迁移到新的 Zigbee 适配器</h3>
+<p>如果备份是在 ZHA 内创建的，ZHA 支持在基于 Silicon Labs、Texas Instruments 或 ConBee/RaspBee 芯片的不同 Zigbee 适配器之间迁移 Zigbee 网络。</p>
+<h4 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h4>
+<p>迁移之前，请确认您满足以下要求：</p>
+<ul>
+<li>之前的适配器用于 ZHA 集成，而_不是_用于 deCONZ 或 Zigbee2MQTT。</li>
+<li>无线电类型为以下之一：
+<ul>
+<li>ezsp <em>(Silicon Labs EmberZNet)</em></li>
+<li>znp <em>(Texas Instruments Z-Stack ZNP)</em></li>
+<li>deCONZ <em>(ConBee/RaspBee from dresden elektronik)</em>
+<ul>
+<li>请确保其运行的是 <a href="https://github.com/dresden-elektronik/deconz-rest-plugin/wiki/Firmware-Changelog" target="_blank" rel="noopener noreferrer" class="rp-link">固件 0x26700700（2021-08-18 版本）</a>或更高版本。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<details>
+<summary>要在 ZHA 内迁移到新的 Zigbee 适配器：</summary>
+<div class="rp-callout rp-callout--important"><div class="rp-callout__title">Important</div><div class="rp-callout__content"><p>
+在迁移后设备加入网络之前，您将无法控制现有的 Zigbee 设备。这可能需要几分钟时间。</p><p>如果某些现有设备在一段时间后未恢复正常功能，请尝试对它们断电重启以尝试重新加入网络。</p></div></div>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。</li>
+<li>选择 <strong>迁移</strong>。</li>
+<li>插入新的 Zigbee 适配器。
+<ul>
+<li>为尽量减少干扰：
+<ul>
+<li>使用 USB 延长线。</li>
+<li>使用 USB 2.0 端口或带供电的 USB 2.0 集线器。</li>
+<li>使 Zigbee 适配器远离 USB 3.0 设备。</li>
+<li>此<a href="https://support.nabucasa.com/hc/articles/26124431414557" target="_blank" rel="noopener noreferrer" class="rp-link">视频</a>展示了干扰的影响。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>ZHA 的重新配置开始。选择 <strong>提交</strong>。
+<ul>
+<li>将执行自动备份。</li>
+</ul>
+</li>
+<li>在 <strong>迁移或更改适配器设置</strong> 下，选择 <strong>迁移到新适配器</strong>。</li>
+<li>从串口列表中选择新的 Zigbee 适配器，然后选择 <strong>提交</strong>。</li>
+<li>选择用于迁移的备份：
+<ul>
+<li><strong>选项 1</strong>：要使用在此次迁移过程中创建的备份，请选择 <strong>自动迁移（推荐）</strong>。
+<ul>
+<li>这是完成迁移最快的方式。</li>
+</ul>
+</li>
+<li><strong>选项 2</strong>：要恢复特定的较旧备份，请选择 <strong>高级迁移</strong>。
+<ul>
+<li>这将允许您选择您选择的备份。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>在极少数情况下，如果新无线电设备需要覆盖 IEEE 地址（唯一的 MAC 地址），您将看到 <strong>覆盖无线电 IEEE 地址</strong> 的提示。
+<ul>
+<li>勾选 <strong>永久替换无线电 IEEE 地址</strong> 复选框并选择 <strong>提交</strong>。</li>
+<li>必须选择此选项，迁移过程才能成功完成。</li>
+<li>覆盖 IEEE 地址可能需要一些时间。</li>
+<li>此时旧的和新的 Zigbee 适配器具有相同的 Zigbee IEEE 地址。</li>
+<li>除非您更改其 Zigbee IEEE 地址，否则不应在同一区域使用旧适配器。</li>
+<li>如果您不从旧的 Zigbee 适配器迁移 Zigbee IEEE 地址，您将不得不重新连接许多设备才能使它们继续工作。</li>
+</ul>
+</li>
+<li>迁移过程现已完成。
+<ul>
+<li>旧适配器正在被重置。</li>
+<li>对于 Z-Wave 和 Zigbee 组合适配器（如 HUSBZB-1 适配器），仅重置 Zigbee 无线电部分。</li>
+<li><strong>信息</strong>：在设备重新加入网络之前，您将无法控制它们。
+<ul>
+<li>通常，它们会在一小时内重新加入。</li>
+<li>您可以通过对设备断电重启来加快此过程。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>您现在可以移除旧的 Zigbee 适配器。</li>
+</ol>
+</details>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+为帮助解决任何小问题或兼容性问题，请附带调试日志以 issue 的形式报告 bug。</p></div></div>
+<h3 class="rp-toc-include" id="限制"><a href="#限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>限制</h3>
+<p>ZHA 的限制列表可能并不详尽。</p>
+<details>
+<summary>ZHA 限制列表：</summary>
+<p><strong>ZHA 仅支持将一个专用 Zigbee 协调器连接到一个 Zigbee 网络：</strong></p>
+<ul>
+<li>Zigbee 协调器不能已被任何其他应用程序连接或使用。</li>
+<li>当前或曾经连接到其他 Zigbee 实现的设备，需要先恢复出厂默认设置，才能与 ZHA 配对/加入。</li>
+<li>有关重置步骤，请参阅各设备制造商的文档。</li>
+</ul>
+<p><strong>一个 Zigbee 设备只能连接到一个 Zigbee 协调器（只能有一个 Zigbee 网关）：</strong></p>
+<ul>
+<li>这是 Zigbee 协议规范中的限制，由 <a href="https://csa-iot.org/all-solutions/zigbee/" target="_blank" rel="noopener noreferrer" class="rp-link">CSA（Connectivity Standards Alliance，连接标准联盟）</a>管理，适用于所有 Zigbee 实现，而不仅仅是 ZHA 实现。</li>
+</ul>
+<p><strong>通过 <code>zha.permit</code> 动作使用“安装码”或“二维码”调试 Zigbee 3.0 设备的支持：</strong></p>
+<ul>
+<li>Home Assistant 的用户界面目前不支持在 ZHA 的 UI 中扫描二维码以进行 Zigbee 3.0 设备预调试的安全配置（目前，您需要使用带有 qr_code 参数的 <code>zha.permit</code> 动作）。</li>
+</ul>
+<p><strong>ZHA 目前_不_支持只能使用以下内容的设备：</strong></p>
+<ul>
+<li>ZSE（“Zigbee Smart Energy”）配置文件：
+<ul>
+<li>这是因为“Zigbee SE”规范不属于标准 Zigbee 3.0 规范的一部分，因此在常见的 Zigbee 协调器无线适配器和模块所使用的大多数 Zigbee 协议栈中均未实现。</li>
+</ul>
+</li>
+</ul>
+</details>
+<h3 class="rp-toc-include" id="了解哪些设备受支持"><a href="#了解哪些设备受支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>了解哪些设备受支持</h3>
+<p>Home Assistant 的 ZHA 集成支持 <a href="https://csa-iot.org/all-solutions/zigbee/" target="_blank" rel="noopener noreferrer" class="rp-link">CSA（Connectivity Standards Alliance，连接标准联盟，前身为 Zigbee 联盟）</a>定义的所有标准 Zigbee 设备类型。</p>
+<p>因此，没有官方的兼容性列表来列出哪些设备可以与 ZHA 集成开箱即用。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+请查看 <a href="https://zigbee.blakadder.com" target="_blank" rel="noopener noreferrer" class="rp-link">blakadder 的非官方 Zigbee 设备兼容性资料库</a>。</p><p>这个非官方列表包含独立社区成员针对多种家庭自动化网关/桥接器/集线器软件（包括 ZHA、Zigbee2MQTT 和 Tasmota/Zigbee2Tasmota 等开源 Zigbee 实现）的报告_（或特定设备的配对技巧）_。</p><p>任何人都可以通过提交设备兼容性信息来帮助维护该网站。</p></div></div>
+<p>并非所有硬件制造商都完全遵循标准。这可能包括：</p>
+<ul>
+<li>实现独特的（但非标准的）功能，</li>
+<li>在 Home Assistant 集成概览中不显示所有预期的实体（entity）。</li>
+<li>在 Home Assistant 中完全不显示任何实体。</li>
+</ul>
+<p>如果您熟悉编写 Python 代码，可以通过在自定义设备处理器中添加转换/翻译代码来解决此类互操作性问题。更多信息，请参阅<a href="#how-to-add-support-for-new-and-unsupported-devices" class="rp-link">如何添加对新设备和支持不佳设备的支持</a>。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+<em>如果设备完全无法加入或配对</em>，请查看本页的以下章节：</p><ul>
+<li><a href="/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties" class="rp-link">避免配对/连接困难的最佳实践</a></li>
+<li><a href="#zigbee-interference-avoidance-and-network-rangecoverage-optimization" class="rp-link">Zigbee 干扰避免和网络范围/覆盖优化</a></li>
+</ul><p>这两个章节都提供了改善 Zigbee 网络性能的有用建议。</p></div></div>
+<h3 class="rp-toc-include" id="如何添加对新设备和支持不佳设备的支持"><a href="#如何添加对新设备和支持不佳设备的支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如何添加对新设备和支持不佳设备的支持</h3>
+<p>如果您的 Zigbee 设备与 ZHA 集成成功配对/加入，但没有显示所有预期的实体：</p>
+<ol>
+<li>尝试多次重新配对/重新加入该设备。</li>
+<li>查看故障排除章节。</li>
+<li>在 Home Assistant <a href="/home-assistant/help/" class="rp-link">社区论坛或 Discord 聊天服务器</a>中搜索类似情况。</li>
+<li>仍然无法工作？您可能需要一个新的自定义 ZHA 设备处理器。该设备处理器向 ZHA 添加异常处理代码，以解决特定设备的问题。
+要为新的自定义 ZHA 设备处理器提交设备支持请求，请参阅 <a href="#zha-device-handlers" class="rp-link">ZHA 设备处理器</a>。</li>
+</ol>
+<h4 class="rp-toc-include" id="zha-设备处理器"><a href="#zha-设备处理器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>ZHA 设备处理器</h4>
+<p>对于不遵循 CSA 的 ZCL（Zigbee Cluster Library，Zigbee 集群库）中定义的标准的设备，ZHA 集成依赖于一个名为“<a href="https://github.com/zigpy/zha-device-handlers" target="_blank" rel="noopener noreferrer" class="rp-link">ZHA Device Handlers（也称为 &quot;zha-quirk&quot;）</a>”的项目。</p>
+<p>该项目包含称为“quirks”的特定设备的 Python 脚本，可以通过即时转换自定义 Zigbee 配置或为特定设备实现制造商特定功能，来解决合规性和互操作性问题。</p>
+<p>其他 Zigbee 网关解决方案也有类似的概念，即为非标准设备使用自定义处理器/转换器，例如 Zigbee2MQTT（和 IoBroker）使用 <a href="https://www.zigbee2mqtt.io/advanced/support-new-devices/01_support_new_devices.html" target="_blank" rel="noopener noreferrer" class="rp-link">zigbee-herdsman 转换器</a>。</p>
+<p>如果您不想自己创建“quirk”，可以向 <a href="https://github.com/zigpy/zha-device-handlers/issues" target="_blank" rel="noopener noreferrer" class="rp-link">GitHub 上的 ZHA Device Handlers 项目仓库</a>提交一个“设备支持请求”作为新 issue。</p>
+<details>
+<summary>提交新的设备支持请求：</summary>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+如果没有设备支持请求，志愿者开发者社区可能不会知道您的特定 Zigbee 设备在 ZHA 中无法正常工作。</p><p>该项目依赖于志愿者；提交新的设备支持请求并不保证会有人为 ZHA 开发自定义 quirk。</p></div></div>
+<ol>
+<li>登录 GitHub.com（需要账户）</li>
+<li>前往 <a href="https://github.com/zigpy/zha-device-handlers/issues" target="_blank" rel="noopener noreferrer" class="rp-link">ZHA Device Handlers 项目 issue 页面</a></li>
+<li>选择 <strong>New issue</strong> 并按照说明操作。
+<ul>
+<li>新的设备支持请求需要设备签名 + 诊断信息。</li>
+<li>您可能还需要积极协助进一步的测试，或向志愿开发者提供额外信息。</li>
+</ul>
+</li>
+</ol>
+</details>
+<h3 class="rp-toc-include" id="zigbee-干扰避免和网络范围覆盖优化"><a href="#zigbee-干扰避免和网络范围覆盖优化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee 干扰避免和网络范围/覆盖优化</h3>
+<p>无线电的干扰源可能导致连接问题、Zigbee 消息或信号收发错误，以及性能的显著下降。实施一些良好的实践可以作为获得更好信号质量和接收效果、改善覆盖范围和扩展距离的起点。</p>
+<p>了解低功耗/低带宽 2.4 GHz 数字无线电的已知限制非常重要，以避免因干扰或 Zigbee 无线适配器或设备放置不当而引起的问题。</p>
+<p>所有电气设备/电器，尤其是计算机和计算机外设，都会产生 EMI/EMF/RMI（导致<a href="https://en.wikipedia.org/wiki/Electromagnetic_interference" target="_blank" rel="noopener noreferrer" class="rp-link">电磁干扰</a>的电磁场）。这通常被称为_射频干扰_或_信号噪声_，它会干扰 2.4 GHz 无线电上的信号传输。它可能部分降低甚至完全阻断您的 Zigbee 适配器与设备之间的无线通信。</p>
+<p>现实中的干扰源示例包括：</p>
+<ul>
+<li>来自 USB 3.x 端口的信号噪声，</li>
+<li>未屏蔽的 USB 3.x 设备，</li>
+<li>未屏蔽的 USB 3.x 外设电缆
+<ul>
+<li>众所周知，这些会影响低功耗/低带宽设备的 2.4 GHz 无线电接收。</li>
+<li>您应始终将 Zigbee 适配器放置在尽可能远离任何潜在 EMI/EMF/RMI 干扰源的位置，最好使用足够长的屏蔽 USB 延长线并连接到 USB 2.0 端口。</li>
+</ul>
+</li>
+</ul>
+<p>Zigbee 依赖于<a href="https://en.wikipedia.org/wiki/Mesh_networking" target="_blank" rel="noopener noreferrer" class="rp-link">网状网络</a>的概念，大多数使用市电供电的设备都是充当信号中继器和距离扩展器的“Zigbee 路由器”。它们共同通过在中间设备组成的 Zigbee 网络网状结构中传递数据消息，将数据传输到较远的距离，以到达更远的 Zigbee 设备。</p>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+要拥有健康的 Zigbee 网络，您需要许多彼此相对靠近的 Zigbee 路由器设备，以实现良好的覆盖范围和距离。</p></div></div>
+<h4 class="rp-toc-include" id="优化-zigbee-协调器无线硬件的措施"><a href="#优化-zigbee-协调器无线硬件的措施" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>优化 Zigbee 协调器无线硬件的措施</h4>
+<p>性能不可靠的常见根本原因通常是 Zigbee 协调器无线适配器硬件过时，受限于陈旧的芯片、糟糕的天线设计或旧版/有 bug 的固件。您可以通过使用良好的 Zigbee 协调器无线适配器并对其进行维护来改善大多数 Zigbee 设置。</p>
+<ul>
+<li>
+<p>购买并使用基于较新/现代芯片硬件的受支持 Zigbee 协调器 USB 适配器。</p>
+<ul>
+<li>考虑使用带外部天线的 Zigbee 协调器 USB 适配器，以获得更大的灵活性。</li>
+</ul>
+</li>
+<li>
+<p>将现有无线适配器上的 Zigbee 协调器固件更新到较新版本。</p>
+<ul>
+<li>大多数制造商通常会提供简单明了的固件更新指南。</li>
+</ul>
+</li>
+<li>
+<p>尝试不同的 Zigbee 协调器及其天线的物理放置位置和朝向。</p>
+<ul>
+<li>Zigbee 适配器的最佳放置位置是尽可能靠近房屋中央。</li>
+<li>尝试将 Zigbee 协调器放置在距离墙壁、天花板和地板一定距离的位置。</li>
+<li>尝试不同的 Zigbee 协调器适配器或其天线的朝向。</li>
+</ul>
+</li>
+</ul>
+<p>虽然使用较旧的 Zigbee 协调器无线适配器硬件可能也能工作，但使用过时的硬件或旧固件可能会妨碍可靠运行。此外，当您遇到设备问题时，在进一步排除故障之前，通常最好先升级 Zigbee 协调器固件。</p>
+<h4 class="rp-toc-include" id="避免或规避-emiemfrmi-干扰的措施"><a href="#避免或规避-emiemfrmi-干扰的措施" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>避免或规避 EMI/EMF/RMI 干扰的措施</h4>
+<p>由于所有 Zigbee 协调器无线适配器对所有类型的 EMI/EMF/RMI 都非常敏感/易受影响，您应始终尝试优化 Zigbee 协调器的放置位置，并避开已知的干扰源。</p>
+<ul>
+<li>
+<p>使用较长的 USB 延长线，并将 Zigbee 协调器放置在远离干扰和障碍物的位置。</p>
+<ul>
+<li>确保 USB 延长线有足够的屏蔽（较粗的电缆通常屏蔽效果更好）。</li>
+<li>将 Zigbee 协调器放置在远离电线/电缆、电源和家用电器的地方。</li>
+<li>延长线还使尝试适配器或天线的不同朝向变得更加容易。</li>
+</ul>
+</li>
+<li>
+<p>避免 USB 3.0 端口/计算机/外设，因为它们是已知的 RFI/EMI/EMF 干扰元凶。（参见参考文献 <a href="https://www.usb.org/sites/default/files/327216.pdf" target="_blank" rel="noopener noreferrer" class="rp-link">1</a> 和 <a href="https://www.unit3compliance.co.uk/2-4ghz-intra-system-or-self-platform-interference-demonstration/" target="_blank" rel="noopener noreferrer" class="rp-link">2</a>）。</p>
+<ul>
+<li>确保只将 Zigbee USB 适配器连接到 USB 2.0 端口（而不是 USB 3.x 端口）。</li>
+<li>如果计算机只有 USB 3.x 端口，则购买一个带供电的 USB 2.0 集线器，并通过它连接 Zigbee 协调器。</li>
+</ul>
+</li>
+<li>
+<p>通过添加全金属外壳/机箱/护罩来屏蔽任何未屏蔽的计算机/外设/设备。</p>
+<ul>
+<li>为所有外部外设/设备使用屏蔽 USB 电缆，尤其是 USB 3.x 外设。</li>
+<li>请注意，金属外壳可能会降低内置 Zigbee 协调器的性能。</li>
+</ul>
+</li>
+<li>
+<p>避开 Wi-Fi 路由器和 Wi-Fi 接入点，或者更改 Wi-Fi 信道或 Zigbee 信道。</p>
+<ul>
+<li>将您的 Zigbee 协调器放置在远离任何 Wi-Fi 接入点和所有其他 Wi-Fi 干扰源的地方。</li>
+<li>Wi-Fi 的频率范围可能与 Zigbee 重叠，请参阅上文关于定义 Zigbee 信道使用的章节。</li>
+</ul>
+</li>
+</ul>
+<h3 class="rp-toc-include" id="通过-ota-升级-zigbee-设备固件的问题"><a href="#通过-ota-升级-zigbee-设备固件的问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>通过 OTA 升级 Zigbee 设备固件的问题</h3>
+<p>在进行任何 OTA 固件升级之前，建议为设备安装新电池。OTA 固件更新非常耗电，一些设备在开始升级前会检查最低电池电量。如果电池电量过低，这些设备可能会拒绝启动更新过程。但是，并非所有设备固件都包含此检查。</p>
+<p>如果 Zigbee 固件升级未在 Zigbee 终端设备（即电池供电的产品）上启动，请注意您通常需要“唤醒设备”（例如，触发状态变化或按下按钮（如果有）），使设备进入唤醒状态，从而能够接收启动 OTA 升级的命令。原因在于电池供电的产品是所谓的“睡眠设备”，因此它们通常处于睡眠状态，只有在设备状态发生变化时才接收命令。</p>
+<p>如果升级仍未启动，请尝试通过断开电源/电池几秒钟来手动重启设备，然后重试；再次确保在发送更新请求之前，通过触发状态变化或按下设备上的按钮来激活设备。有时，通过反复按下按钮或触发状态变化使设备保持唤醒状态，直到您在用户界面中看到第一条“Updating... ”消息，也会有所帮助。</p>
+<p>请注意，Zigbee 设备的 OTAU（Over-The-Air Upgrade，空中升级）通常每个设备需要大约 10 分钟；如果耗时更长，Zigbee 固件升级未启动、耗时很长甚至失败的另一个常见原因是接收效果差或 Zigbee 网络网状结构不稳定。请采取措施优化您的 Zigbee 网络，避免射频干扰，并添加许多 Zigbee 路由器设备（中继器/扩展器）以扩展距离和覆盖范围。请尽量遵循故障排除中 <a href="#zigbee-interference-avoidance-and-network-rangecoverage-optimization" class="rp-link">Zigbee 干扰避免和网络范围/覆盖优化</a>章节中的所有最佳实践提示。</p>
+<h3 class="rp-toc-include" id="zigbee-网络拓扑和设备链路的可视化"><a href="#zigbee-网络拓扑和设备链路的可视化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee 网络拓扑和设备链路的可视化</h3>
+<p>要在您的 Zigbee 网络拓扑中可视化设备链路，请前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a> 并选择 <strong>Show map</strong>。</p>
+<p>要查找离线、信号弱或电量低的设备，请使用<a href="#checking-the-health-of-your-zigbee-network" class="rp-link">网络健康页面</a>。</p>
+<p>网络可视化可以帮助识别连接不良的设备（即链路上的数值较低）。您需要查看 ZHA 日志以找到故障排除所需的更详细信息。</p>
+<p>可视化显示了您已配对设备之间的多跳连接，以及它们报告的接收信号强度指示（RSSI）和链路质量指示（LQI）的累计值。</p>
+<p>这些值的具体报告方式取决于每个设备上使用的 Zigbee 网络协议栈。当消息在网状网络矩阵中传播时，LQI 值可能在每一步都被修改。</p>
+<h4 class="rp-toc-include" id="为什么-zigbee-网络拓扑图中会缺少一些链路"><a href="#为什么-zigbee-网络拓扑图中会缺少一些链路" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>为什么 Zigbee 网络拓扑图中会缺少一些链路</h4>
+<p>在 Zigbee 网络可视化图中，Zigbee 终端设备（通常是电池供电的设备）之间的链路缺失是常见的。如果设备仍在报告状态变化，这通常不是设备故障的迹象。这种情况发生在睡眠型 Zigbee 终端设备上，并不意味着设备不再连接。</p>
+<p>一些终端设备（例如小米门窗传感器）会长时间睡眠，导致父级 Zigbee 路由器通过一项称为路由器子设备老化的功能将它们从其子设备表中移除。由于使用子设备老化并将其从子设备表中移除是 Zigbee 3.0 的一项功能，因此这并不总是发生，因为并非所有 Zigbee 路由器设备都使用子设备老化。</p>
+<p>这就是导致设备显示链路缺失的原因。即使设备不再位于子设备表中，终端设备仍然可以通过父级 Zigbee 路由器进行通信。</p>
+<h4 class="rp-toc-include" id="如何解读-rssi-和-lqi-值"><a href="#如何解读-rssi-和-lqi-值" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>如何解读 RSSI 和 LQI 值</h4>
+<p>解读 RSSI 和 LQI 值可能很复杂，因为网络健康状况和通信质量的指标由设备自身提供，而每个设备可能以不同的方式得出其结果。除非您本人是 Zigbee 专家或有专家指导，否则请忽略这些值。它们可能具有误导性。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+重要的是不要单独评判 RSSI 或 LQI 值。在排查被丢弃的 Zigbee 消息时，您必须综合解读 RSSI 和 LQI 两者的组合。</p></div></div>
+<details>
+<summary>关于 RSSI（接收信号强度指示）</summary>
+<p>RSSI（Received Signal Strength Indicator，接收信号强度指示）值是两个设备之间原始信号强度的指示值。</p>
+<p>RSSI 值是以 -dBm 格式表示的负数，范围从 0 到 -100，表示以一毫瓦为基准的测量功率的分贝功率比。较低的负值表示干扰较少且信号良好。</p>
+<p>该值是终端设备与距该设备第一跳之间的测量值。它不一定显示到 Zigbee 协调器的信号强度，而可能显示的是到最近的 Zigbee 路由器设备的信号强度。</p>
+<p>一般来说：</p>
+<ul>
+<li>-60 及以上的值（即 -50、-40 等）表示信号强，丢失消息的风险非常低。</li>
+<li>-80 及以下的值（即 -85、-90 等）表示环境“嘈杂”，您可能面临丢失消息的风险。</li>
+</ul>
+</details>
+<details>
+<summary>关于 LQI（链路质量指数）</summary>
+<p>LQI（Link Quality Index，链路质量指数）值以正数刻度显示，但对于 Zigbee 来说可能非常难以解读，作为单独的故障排除指标不如其他指标有用。</p>
+<p>这是因为 Zigbee 和 IEEE 802.15.4 规范并未标准化如何进行 LQI 测量。Zigbee 设备提供的 LQI 值并非由所有设备制造商和 Zigbee 协议栈使用统一标准测量，而且 LQI 通常仅测量最后一跳的链路质量，这并不总是有用的信息。</p>
+<p>理论上，较高的正 LQI 值更好，较低的 LQI 值更差。根据您的设备，这不一定反映实际情况。良好的做法是仅将 LQI 与其他类型的指标或数据点结合使用，而不是作为独立指标。</p>
+<p>供应商特定的示例：</p>
+<ul>
+<li>基于 Silicon Labs EmberZNet 协议栈的 Zigbee 设备使用正数显示 LQI，值越高越好，值越低越差。</li>
+<li>Texas Instruments Z-Stack 通过在无线电定义的最小和最大射频功率电平之间进行线性缩放，从原始接收信号强度指数（RSSI）计算每个接收数据包的 LQI，实际上提供了一个基于接收信号强度的 LQI 值。
+<ul>
+<li>如果您所处的环境嘈杂且存在相同频率范围内的干扰，这可能会产生误导，因为即使真实链路质量下降，RSSI 值也可能显示为增加。</li>
+</ul>
+</li>
+<li>其他制造商和 Zigbee 协议栈以其他方式测量和计算 LQI 值。</li>
+</ul>
+</details>
+<h3 class="rp-toc-include" id="报告问题"><a href="#报告问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>报告问题</h3>
+<p>有关在何处以及如何报告问题的更多详情，请参阅<a href="/home-assistant/help/reporting_issues/" class="rp-link">报告问题页面</a>。</p>
+<p>在问题跟踪器上报告与 ZHA 集成相关的潜在缺陷时，除了标准问题模板所要求的信息外，请务必提供以下 ZHA/Zigbee 特定的信息：</p>
+<ol>
+<li>该问题的调试日志，参见<a href="#debug-logging" class="rp-link">调试日志</a>。</li>
+<li>所使用的 Zigbee 无线电（Zigbee 协调器适配器）的确切型号和固件。</li>
+<li>如果问题与某个特定的 Zigbee 设备有关，请同时提供 <strong>Zigbee 设备签名</strong>和<strong>诊断</strong>信息。
+<ul>
+<li>前往 <a href="https://my.home-assistant.io/redirect/config_zha/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_zha.svg" alt="Open Settings &gt; Connectivity &gt; Zigbee in your Home Assistant instance."/></a>。
+<ol>
+<li>选择 <strong>Devices</strong>，然后从列表中选择您的设备。</li>
+<li>在 <strong>Reconfigure</strong> 按钮旁边的三点 [mdi:dots-vertical] 菜单中，选择 <strong>Download diagnostics</strong>。</li>
+<li>在 <strong>Reconfigure</strong> 按钮旁边的三点 [mdi:dots-vertical] 菜单中，选择 <strong>Manage Zigbee device</strong>。</li>
+<li>打开 <strong>Signature</strong> 标签页并复制签名。</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+<div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
+如需故障排除，请阅读本页的以下章节。它们提供了改善 Zigbee 网络性能的信息。</p><ul>
+<li><a href="/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties" class="rp-link">避免配对/连接困难的最佳实践</a></li>
+<li><a href="#zigbee-interference-avoidance-and-network-rangecoverage-optimization" class="rp-link">Zigbee 干扰规避与网络范围/覆盖优化</a>
+:::</li>
+</ul><h3 class="rp-toc-include" id="调试日志"><a href="#调试日志" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>调试日志</h3><p>要启用调试日志，请按照<a href="/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics" class="rp-link">调试日志和诊断</a>中的步骤操作。</p><h3 class="rp-toc-include" id="添加之前已绑定到其他网桥的-philips-hue-灯泡"><a href="#添加之前已绑定到其他网桥的-philips-hue-灯泡" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>添加之前已绑定到其他网桥的 Philips Hue 灯泡</h3><p>之前已与其他网桥或网关配对过的 Philips Hue 灯泡，在您添加 Zigbee 设备时不会加入 ZHA。灯泡必须恢复到出厂默认设置。</p><p>:::important
+您必须将设备恢复出厂设置。</p><ul>
+<li>仅仅从旧的网桥/网关上“移除”它们是不够的。</li>
+<li>使用此方法时，请确保附近没有刚刚通电的其他 Hue 灯泡，否则在此过程中可能会将它们重置。
+:::</li>
+</ul><p>可以使用以下重置方法（取决于灯泡的版本）：</p><ul>
+<li><strong>Zigbee 遥控器：</strong>
+<ul>
+<li>下面列出了使用 <em>Philips Hue Dimmer Switch</em> 或 <em>Lutron Connected Bulb Remote</em> 的步骤。</li>
+<li>该遥控器不必与您之前的网桥配对。</li>
+</ul>
+</li>
+<li><strong>通过 Android 应用使用蓝牙：</strong>
+<ul>
+<li>较新的 Philips Hue 灯泡可以使用官方 Android 应用通过蓝牙重置。</li>
+<li>即使灯泡已经与网桥配对，这也是一个可行的选项。</li>
+</ul>
+</li>
+<li><strong>Hue Thief 命令行工具</strong>：
+<ul>
+<li>如果您习惯使用命令行工具，可以使用名为 <a href="https://github.com/vanviegen/hue-thief/" target="_blank" rel="noopener noreferrer" class="rp-link">Hue Thief</a> 的第三方工具。</li>
+<li>这需要一个基于 EZSP 的 Zigbee USB 适配器。</li>
+</ul>
+</li>
+</ul><h4 class="rp-toc-include" id="使用-zigbee-遥控器恢复出厂设置"><a href="#使用-zigbee-遥控器恢复出厂设置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 Zigbee 遥控器恢复出厂设置</h4><p>图标或按钮名称可能因遥控器的代次而异。用于重置的遥控器不必与您之前的网桥配对。</p><details>
+<summary>使用遥控器重置：</summary><ol>
+<li>确定稍后将用于执行重置的按钮（取决于遥控器的品牌）：
+<ul>
+<li><strong>Philips Hue Dimmer Switch</strong>：
+<ul>
+<li>使用 <strong>(I)/(ON)</strong> 和 <strong>(O)/(OFF)</strong> 按钮。</li>
+<li>按钮标签或图标可能因 Hue 遥控器的代次而异。</li>
+</ul>
+</li>
+<li><strong>Lutron Connected Bulb Remote：</strong>
+<ul>
+<li>使用 <strong>第 2 个（向上箭头）</strong> 和 <strong>第 4 个（关灯）</strong> 按钮。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>打开您要重置的 Hue 灯泡。
+<ul>
+<li>重要的是灯泡是_刚刚_通电的。</li>
+</ul>
+</li>
+<li>将遥控器靠近灯泡，距离小于 10 厘米（约 4 英寸）。</li>
+<li>同时按住第一步中确定的两个按钮，并在灯泡开始闪烁后继续保持按住。
+<ul>
+<li>预计在灯泡闪烁期间需要再按住按钮约 10 秒钟。</li>
+<li><strong>Lutron Connected Bulb Remote：</strong> 遥控器上的绿色 LED 也应开始缓慢闪烁。</li>
+</ul>
+</li>
+<li>灯泡熄灭后，松开两个按钮。
+<ul>
+<li><strong>Lutron Connected Bulb Remote：</strong> 当遥控器上的绿色 LED 停止闪烁后，您可以松开按钮。</li>
+</ul>
+</li>
+<li>灯泡会立即重新亮起，表示恢复出厂设置已完成。
+<ul>
+<li>此时灯泡已准备好按照<a href="#adding-devices" class="rp-link">添加设备</a>的正常步骤与 ZHA 配对。</li>
+</ul>
+</li>
+</ol><p>:::tip
+Philips Hue Dimmer Switch 遥控器左上角的绿灯亮起，表示您的灯泡已成功重置为出厂默认设置。</p>
+</details>
+<p>如果您无法使用上述方法重置灯泡，请将其从 Hue Bridge 中移除（如果它已被 Hue Bridge 重新发现），然后再次尝试该过程。</p>
+<h3 class="rp-toc-include" id="zha-在-home-assistant-或-home-assistant-container-中的启动问题"><a href="#zha-在-home-assistant-或-home-assistant-container-中的启动问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>ZHA 在 Home Assistant 或 Home Assistant Container 中的启动问题</h3>
+<p>在 Linux 主机上，ZHA 可能会在 Home Assistant 启动或重启时无法启动，因为 Zigbee USB 设备被主机的 modemmanager 服务占用了。要解决此问题，请在主机系统上禁用 modemmanager。</p>
+<p>要从 Debian/Ubuntu 主机上移除 modemmanager，请运行以下命令：</p>
+<div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">sudo</span><span style="color:var(--shiki-token-string)"> apt-get</span><span style="color:var(--shiki-token-string)"> purge</span><span style="color:var(--shiki-token-string)"> modemmanager</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="无法连接-usb-设备且正在使用-docker"><a href="#无法连接-usb-设备且正在使用-docker" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无法连接 USB 设备且正在使用 Docker</h3>
+<p>如果您正在使用 Docker 且无法连接，很可能需要将设备从主机转发到 Docker 实例。这可以通过在启动字符串末尾添加设备映射来实现，或者最好使用 Docker compose。</p>
+<h4 class="rp-toc-include" id="docker-compose"><a href="#docker-compose" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Docker Compose</h4>
+<p>为您的平台安装 Docker-Compose（Linux - <code>sudo apt-get install docker-compose</code>）。</p>
+<p>使用以下数据创建一个 <code>docker-compose.yml</code>：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">version</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &#x27;2&#x27;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">services</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  homeassistant</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">    # customizable name</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    container_name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> home-assistant</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">    # must be image for your platform, this is the rpi3 variant</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    image</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> homeassistant/raspberrypi3-homeassistant</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    volumes</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">&lt;DIRECTORY HOLDING HOME ASSISTANT CONFIG FILES&gt;:/config</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">/etc/localtime:/etc/localtime:ro</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    devices</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)">      # your usb device forwarding to the docker image</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-string-expression)">/dev/ttyUSB0:/dev/ttyUSB0</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    restart</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> always</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    network_mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> host</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="ezsp-错误及其他日志消息"><a href="#ezsp-错误及其他日志消息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>EZSP 错误及其他日志消息</h3>
+<h4 class="rp-toc-include" id="ncp-进入失败状态"><a href="#ncp-进入失败状态" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>NCP 进入失败状态</h4>
+<p>当您在正常运行期间的日志中看到 <code>NCP entered failed state. Requesting APP controller restart</code> 时，表示 ZHA 与 Silabs EmberZNet Zigbee 协调器的串行接口之间的通信中断了。</p>
+<p>Silicon Labs EmberZNet Zigbee 协调器适配器所使用的 EZSP（EmberZNet Serial Protocol）接口需要与串行端口保持稳定的连接。因此，不建议通过 Wi-Fi、WAN 或 VPN 进行连接。</p>
+<h3 class="rp-toc-include" id="zigbee-30-支持"><a href="#zigbee-30-支持" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Zigbee 3.0 支持</h3>
+<p>某些协调器可能不支持具备 Zigbee 3.0 能力的固件，但它们仍然可以完全正常工作，并具备满足您需求的所有功能。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+此类固件是否提供由硬件制造商决定。如果您的协调器出厂时带有较旧的固件版本，您或许可以手动升级固件。</p></div></div></div></div><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#简介" class="rp-toc-item rp-link" title="简介" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">简介</span></a><a href="#配置要求" class="rp-toc-item rp-link" title="配置要求" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置要求</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#zigate-或-sonoff-zbbridge-设备" class="rp-toc-item rp-link" title="ZiGate 或 Sonoff ZBBridge 设备" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">ZiGate 或 Sonoff ZBBridge 设备</span></a><a href="#全局选项" class="rp-toc-item rp-link" title="全局选项" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">全局选项</span></a><a href="#关于网络信息" class="rp-toc-item rp-link" title="关于网络信息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">关于网络信息</span></a><a href="#检查-zigbee-网络的健康状况" class="rp-toc-item rp-link" title="检查 Zigbee 网络的健康状况" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">检查 Zigbee 网络的健康状况</span></a><a href="#定义要使用的-zigbee-信道" class="rp-toc-item rp-link" title="定义要使用的 Zigbee 信道" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">定义要使用的 Zigbee 信道</span></a><a href="#更改-zigbee-信道" class="rp-toc-item rp-link" title="更改 Zigbee 信道" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">更改 Zigbee 信道</span></a><a href="#zigbee-信道故障排除" class="rp-toc-item rp-link" title="Zigbee 信道故障排除" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Zigbee 信道故障排除</span></a><a href="#修改设备类型" class="rp-toc-item rp-link" title="修改设备类型" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">修改设备类型</span></a><a href="#zigbee-设备固件的-ota-更新" class="rp-toc-item rp-link" title="Zigbee 设备固件的 OTA 更新" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Zigbee 设备固件的 OTA 更新</span></a><a href="#高级-ota-配置" class="rp-toc-item rp-link" title="高级 OTA 配置" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">高级 OTA 配置</span></a><a href="#添加设备" class="rp-toc-item rp-link" title="添加设备" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">添加设备</span></a><a href="#devices-with-several-outputs" class="rp-toc-item rp-link" title="Devices with several outputs" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Devices with several outputs</span></a><a href="#adding-green-power-devices" class="rp-toc-item rp-link" title="Adding Green Power devices" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Adding Green Power devices</span></a><a href="#通过-usb-或-zeroconf-发现" class="rp-toc-item rp-link" title="通过 USB 或 Zeroconf 发现" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过 USB 或 Zeroconf 发现</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#zigbee-群组和设备绑定" class="rp-toc-item rp-link" title="Zigbee 群组和设备绑定" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Zigbee 群组和设备绑定</span></a><a href="#群组" class="rp-toc-item rp-link" title="群组" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">群组</span></a><a href="#创建-zigbee-群组" class="rp-toc-item rp-link" title="创建 Zigbee 群组" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">创建 Zigbee 群组</span></a><a href="#绑定" class="rp-toc-item rp-link" title="绑定" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">绑定</span></a><a href="#管理-zigbee-设备的绑定" class="rp-toc-item rp-link" title="管理 Zigbee 设备的绑定" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">管理 Zigbee 设备的绑定</span></a><a href="#备份和迁移" class="rp-toc-item rp-link" title="备份和迁移" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">备份和迁移</span></a><a href="#在-zha-内迁移到新的-zigbee-适配器" class="rp-toc-item rp-link" title="在 ZHA 内迁移到新的 Zigbee 适配器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在 ZHA 内迁移到新的 Zigbee 适配器</span></a><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#限制" class="rp-toc-item rp-link" title="限制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">限制</span></a><a href="#了解哪些设备受支持" class="rp-toc-item rp-link" title="了解哪些设备受支持" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">了解哪些设备受支持</span></a><a href="#如何添加对新设备和支持不佳设备的支持" class="rp-toc-item rp-link" title="如何添加对新设备和支持不佳设备的支持" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">如何添加对新设备和支持不佳设备的支持</span></a><a href="#zha-设备处理器" class="rp-toc-item rp-link" title="ZHA 设备处理器" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">ZHA 设备处理器</span></a><a href="#zigbee-干扰避免和网络范围覆盖优化" class="rp-toc-item rp-link" title="Zigbee 干扰避免和网络范围/覆盖优化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Zigbee 干扰避免和网络范围/覆盖优化</span></a><a href="#优化-zigbee-协调器无线硬件的措施" class="rp-toc-item rp-link" title="优化 Zigbee 协调器无线硬件的措施" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">优化 Zigbee 协调器无线硬件的措施</span></a><a href="#避免或规避-emiemfrmi-干扰的措施" class="rp-toc-item rp-link" title="避免或规避 EMI/EMF/RMI 干扰的措施" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">避免或规避 EMI/EMF/RMI 干扰的措施</span></a><a href="#通过-ota-升级-zigbee-设备固件的问题" class="rp-toc-item rp-link" title="通过 OTA 升级 Zigbee 设备固件的问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过 OTA 升级 Zigbee 设备固件的问题</span></a><a href="#zigbee-网络拓扑和设备链路的可视化" class="rp-toc-item rp-link" title="Zigbee 网络拓扑和设备链路的可视化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Zigbee 网络拓扑和设备链路的可视化</span></a><a href="#为什么-zigbee-网络拓扑图中会缺少一些链路" class="rp-toc-item rp-link" title="为什么 Zigbee 网络拓扑图中会缺少一些链路" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">为什么 Zigbee 网络拓扑图中会缺少一些链路</span></a><a href="#如何解读-rssi-和-lqi-值" class="rp-toc-item rp-link" title="如何解读 RSSI 和 LQI 值" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">如何解读 RSSI 和 LQI 值</span></a><a href="#报告问题" class="rp-toc-item rp-link" title="报告问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">报告问题</span></a><a href="#调试日志" class="rp-toc-item rp-link" title="调试日志" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">调试日志</span></a><a href="#添加之前已绑定到其他网桥的-philips-hue-灯泡" class="rp-toc-item rp-link" title="添加之前已绑定到其他网桥的 Philips Hue 灯泡" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">添加之前已绑定到其他网桥的 Philips Hue 灯泡</span></a><a href="#使用-zigbee-遥控器恢复出厂设置" class="rp-toc-item rp-link" title="使用 Zigbee 遥控器恢复出厂设置" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">使用 Zigbee 遥控器恢复出厂设置</span></a><a href="#zha-在-home-assistant-或-home-assistant-container-中的启动问题" class="rp-toc-item rp-link" title="ZHA 在 Home Assistant 或 Home Assistant Container 中的启动问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">ZHA 在 Home Assistant 或 Home Assistant Container 中的启动问题</span></a><a href="#无法连接-usb-设备且正在使用-docker" class="rp-toc-item rp-link" title="无法连接 USB 设备且正在使用 Docker" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无法连接 USB 设备且正在使用 Docker</span></a><a href="#docker-compose" class="rp-toc-item rp-link" title="Docker Compose" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Docker Compose</span></a><a href="#ezsp-错误及其他日志消息" class="rp-toc-item rp-link" title="EZSP 错误及其他日志消息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">EZSP 错误及其他日志消息</span></a><a href="#ncp-进入失败状态" class="rp-toc-item rp-link" title="NCP 进入失败状态" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">NCP 进入失败状态</span></a><a href="#zigbee-30-支持" class="rp-toc-item rp-link" title="Zigbee 3.0 支持" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Zigbee 3.0 支持</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排查配置问题 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-cb6282789201.04145b0ea3.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="排查配置问题 - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="Home Assistant 配置中的常见问题及其解决方法，包括如何阅读日志以及在重启前检查 YAML。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/docs/configuration/troubleshooting.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/docs/configuration/troubleshooting.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="Home Assistant 配置中的常见问题及其解决方法，包括如何阅读日志以及在重启前检查 YAML。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/docs/configuration/troubleshooting.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/tools_yaml.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/logs.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/docs/configuration/troubleshooting.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item rp-hover-group__item--active" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">配置</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/docs/configuration/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">配置概述</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/basic" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">基础配置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/yaml" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">YAML 语法</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/splitting_configuration" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">配置拆分</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/packages" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">包</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/secrets" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">密钥管理</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/securing" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安全设置</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/remote" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">远程访问</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/events" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">事件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/state_object" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">状态对象</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/entities_domains" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">实体与域</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/platform_options" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">平台选项</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/configuration/troubleshooting" class="rp-sidebar-item rp-sidebar-item--active rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">故障排除</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="排查配置问题"><a href="#排查配置问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>排查配置问题</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p>在配置 Home Assistant 时，你可能会遇到问题。例如，某个集成没有显示出来，或者行为异常。本页将讨论一些最常见的问题。</p>
+<p>在我们深入常见问题之前，请确保你知道自己的配置目录在哪里。Home Assistant 启动时会打印出它正在使用的配置目录。</p>
+<p>每当集成或配置选项产生警告时，该警告都会存储在<a href="/home-assistant/integrations/logger/#viewing-logs" class="rp-link">日志</a>中。</p>
+<h2 class="rp-toc-include" id="我的集成没有显示出来"><a href="#我的集成没有显示出来" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>我的集成没有显示出来</h2>
+<p>当某个集成没有显示出来时，可能有多种不同情况。在尝试以下任何步骤之前，请务必查看<a href="/home-assistant/integrations/logger/#viewing-logs" class="rp-link">日志</a>，看看是否有与你正在尝试设置的集成相关的错误。</p>
+<p>如果你的配置文件中存在错误条目，可以使用下面的配置检查命令来帮助找出它们。</p>
+<h3 class="rp-toc-include" id="配置问题"><a href="#配置问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置问题</h3>
+<p>Home Assistant 最常见的问题之一，是 <code>configuration.yaml</code> 或其他配置文件无效。要找出问题，请在 <a href="https://my.home-assistant.io/redirect/tools_yaml/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/tools_yaml.svg" alt="Open Settings &gt; Tools &gt; YAML in your Home Assistant instance."/></a> &gt; <strong>检查配置</strong> 下检查你的配置。你也可以从命令行运行配置检查：</p>
+<ul>
+<li><a href="/home-assistant/common-tasks/os/#running-a-configuration-check-from-the-cli" class="rp-link">Home Assistant Operating System</a></li>
+<li><a href="/home-assistant/common-tasks/container/#configuration-check" class="rp-link">Home Assistant Container</a></li>
+</ul>
+<details>
+<summary>Home Assistant 报告配置无效</summary>
+<h4 class="rp-toc-include" id="症状出现invalid-config-for错误"><a href="#症状出现invalid-config-for错误" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：出现“Invalid config for”错误</h4>
+<p>配置检查或日志会显示以 <code>Invalid config for</code> 开头的错误，后面跟着集成名称。例如：<code>Invalid config for &#x27;example&#x27; at configuration.yaml, line 12: required key &#x27;host&#x27; not provided</code>。</p>
+<h5 class="rp-toc-include" id="描述"><a href="#描述" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>该集成的配置与集成所期望的不匹配。例如，缺少必需设置、选项拼写错误，或值的类型错误。错误通常会显示问题所在的文件和行号。</p>
+<h5 class="rp-toc-include" id="解决方法"><a href="#解决方法" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ol>
+<li>打开错误中提到的文件，并转到它提到的行。</li>
+<li>将配置与该集成的文档进行比较。你可以在<a href="/home-assistant/integrations/" class="rp-link">集成页面</a>上找到该文档。
+<ul>
+<li>如果缺少必需设置，请添加它。</li>
+<li>如果某个选项无效，请检查其拼写。错误通常会提示你原本想用的选项。</li>
+</ul>
+</li>
+<li>如果你不确定 YAML 结构是否正确，请使用在线工具检查，例如 <a href="https://yaml-online-parser.appspot.com/" target="_blank" rel="noopener noreferrer" class="rp-link">YAML 在线解析器</a> 或 <a href="https://codebeautify.org/yaml-validator/" target="_blank" rel="noopener noreferrer" class="rp-link">YAML 验证器</a>。要了解常见的 YAML 错误，请阅读 SaltStack 编写的 <a href="https://docs.saltproject.io/en/latest/topics/troubleshooting/yaml_idiosyncrasies.html" target="_blank" rel="noopener noreferrer" class="rp-link">YAML IDIOSYNCRASIES</a>。其中的示例专门针对 SaltStack，但它们很好地解释了 YAML 问题。</li>
+<li>再次检查你的配置。</li>
+</ol>
+</details>
+<details>
+<summary>多个同名部分中只有一个生效</summary>
+<h4 class="rp-toc-include" id="症状contains-duplicate-key"><a href="#症状contains-duplicate-key" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“contains duplicate key”</h4>
+<p>你多次添加了同一个顶层配置段，例如两次添加 <code>sensor:</code>，而其中只有一个生效。日志会显示类似 <code>YAML file configuration.yaml contains duplicate key &quot;sensor&quot;. Check lines 10 and 20</code> 的警告。</p>
+<h5 class="rp-toc-include" id="描述-1"><a href="#描述-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>一个 YAML 文件中每个顶层配置段只能出现一次。如果某个配置段出现两次，Home Assistant 只会使用最后一个。</p>
+<h5 class="rp-toc-include" id="解决方法-1"><a href="#解决方法-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>将这些配置段合并为一个，并在其下列出每个平台：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">sensor</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">platform</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> forecast</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">    ...</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">platform</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> bitcoin</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">    ...</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+</details>
+<details>
+<summary>Home Assistant 无法读取配置文件</summary>
+<h4 class="rp-toc-include" id="症状utf-8-codec-cant-decode-byte"><a href="#症状utf-8-codec-cant-decode-byte" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“&#x27;utf-8&#x27; codec can&#x27;t decode byte”</h4>
+<p>日志会显示类似 <code>Unable to read file configuration.yaml: &#x27;utf-8&#x27; codec can&#x27;t decode byte</code> 的错误。</p>
+<h5 class="rp-toc-include" id="描述-2"><a href="#描述-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>所有配置文件（包括 <code>configuration.yaml</code>）都必须以 UTF-8 编码保存。某些编辑器会以不同的编码保存文件，例如当文件包含特殊字符时。</p>
+<h5 class="rp-toc-include" id="解决方法-2"><a href="#解决方法-2" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<p>在文本编辑器中打开错误中提到的文件，并再次以 UTF-8 编码保存。</p>
+</details>
+<details>
+<summary>验证配置时出现意外错误</summary>
+<h4 class="rp-toc-include" id="症状unexpected-error-calling-config-validator"><a href="#症状unexpected-error-calling-config-validator" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：“Unexpected error calling config validator”</h4>
+<p>当你检查配置时，会看到以 <code>Unexpected error calling config validator:</code> 开头的错误。随后日志会显示 <code>Unexpected error validating config</code>。</p>
+<h5 class="rp-toc-include" id="描述-3"><a href="#描述-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>检查你的某个集成配置的代码意外停止了，而不是报告哪里出错。这通常是由集成（往往是自定义集成）中的缺陷，或集成不期望的配置造成的。</p>
+<h5 class="rp-toc-include" id="解决方法-3"><a href="#解决方法-3" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/logs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/logs.svg" alt="Open Settings &gt; System &gt; Logs in your Home Assistant instance."/></a>，并打开 <code>Unexpected error validating config</code> 条目。
+<ul>
+<li>该条目由 <code>homeassistant.helpers.check_config</code> 记录，因此它看起来可能像是 Home Assistant 本身的问题。</li>
+<li>要找出导致该错误的集成，请在完整错误中查找类似 <code>custom_components/&lt;name&gt;/</code>（用于自定义集成）或 <code>homeassistant/components/&lt;name&gt;/</code>（用于内置集成）的路径。</li>
+</ul>
+</li>
+<li>检查该集成的 YAML 配置是否有错误，例如值放错位置或值类型错误。将其与该集成的文档进行比较。</li>
+<li>如果它是自定义集成，请将其更新到最新版本。如果错误仍然存在，请向该自定义集成的作者报告。</li>
+<li>如果它是内置集成，并且你的配置看起来正确，请<a href="/home-assistant/help/reporting_issues/" class="rp-link">报告问题</a>，并附上日志中的错误。</li>
+</ol>
+</details>
+<details>
+<summary>集成无法安装其依赖项</summary>
+<h4 class="rp-toc-include" id="症状出现requirements-for--not-found错误"><a href="#症状出现requirements-for--not-found错误" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：出现“Requirements for … not found”错误</h4>
+<p>集成无法启动，日志会显示类似 <code>Setup failed for &#x27;example&#x27;: Requirements for example not found</code> 的错误。</p>
+<h5 class="rp-toc-include" id="描述-4"><a href="#描述-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>几乎所有集成都会使用额外的软件包来与你的设备和服务通信。Home Assistant 在设置集成时会安装这些软件包。有时它无法安装它们，例如因为没有互联网连接。</p>
+<h5 class="rp-toc-include" id="解决方法-4"><a href="#解决方法-4" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ol>
+<li>确保 Home Assistant 已连接到互联网。</li>
+<li>重启 Home Assistant，并检查问题是否仍然存在。</li>
+<li>如果仍然存在，请查看<a href="/home-assistant/integrations/logger/#viewing-logs" class="rp-link">日志</a>，了解有关该错误的更多详细信息。</li>
+<li>如果找不到原因，请<a href="/home-assistant/help/reporting_issues/" class="rp-link">报告问题</a>，并附上日志中的错误。</li>
+</ol>
+</details>
+<details>
+<summary>集成停止工作</summary>
+<h4 class="rp-toc-include" id="症状集成无法工作或在一段时间后停止工作"><a href="#症状集成无法工作或在一段时间后停止工作" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：集成无法工作，或在一段时间后停止工作</h4>
+<p>某个集成在你设置好后立即无法工作，或者在 Home Assistant 运行一段时间后停止工作。</p>
+<h5 class="rp-toc-include" id="描述-5"><a href="#描述-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h5>
+<p>这可能有许多原因，例如设备或服务的问题、网络问题，或集成中的缺陷。</p>
+<h5 class="rp-toc-include" id="解决方法-5"><a href="#解决方法-5" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h5>
+<ol>
+<li><a href="#checking-the-health-of-an-integration" class="rp-link">检查该集成的健康状况</a>。</li>
+<li>查看<a href="/home-assistant/integrations/logger/#viewing-logs" class="rp-link">日志</a>，了解与该集成相关的错误。
+<ul>
+<li>要获取更多详细信息，请为该集成<a href="#enabling-debug-logging" class="rp-link">开启调试日志记录</a>。</li>
+</ul>
+</li>
+<li>查看该集成文档页面上的故障排查部分。</li>
+<li>如果找不到原因，请<a href="/home-assistant/help/reporting_issues/" class="rp-link">报告问题</a>，并附上日志。</li>
+</ol>
+</details>
+<h4 class="rp-toc-include" id="多个文件"><a href="#多个文件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>多个文件</h4>
+<p>如果你的设置使用多个文件，请确保指针正确，并且文件的格式有效。理解不同类型的 <code>!include</code> 以及每个文件的内容应如何组织很重要——有关将配置拆分为多个文件的各种方法的更多信息，请参见<a href="/home-assistant/docs/configuration/splitting_configuration" class="rp-link">此处</a>。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">light</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> !include</span><span style="color:var(--shiki-token-string-expression)"> devices/lights.yaml</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">sensor</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> !include</span><span style="color:var(--shiki-token-string-expression)"> devices/sensors.yaml</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>lights.yaml</code> 的内容（注意其中不包含 <code>light:</code>）：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">platform</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> hyperion</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  host</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 192.168.1.98</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">  ...</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><code>sensors.yaml</code> 的内容：</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">platform</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> mqtt</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Room Humidity&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  state_topic</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;room/humidity&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">- </span><span style="color:var(--shiki-token-keyword)">platform</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> mqtt</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Door Motion&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  state_topic</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;door/motion&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-constant)">  ...</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+每当你报告问题时，请注意我们是志愿者，无法接触世界上的每一台设备，也没有无限的时间来修复所有问题。</p></div></div>
+<h3 class="rp-toc-include" id="实体名称"><a href="#实体名称" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体名称</h3>
+<p>实体名称中唯一有效的字符是：</p>
+<ul>
+<li>小写字母</li>
+<li>数字</li>
+<li>下划线</li>
+</ul>
+<p>实体名称不得以下划线开头或结尾。如果你从 UI 使用其他字符创建实体，Home Assistant 会验证名称。如果你直接在 YAML 文件中更改名称，那么 Home Assistant 可能不会为该实体生成错误。但是，尝试使用该实体会生成错误（也可能静默失败）。</p>
+<p>有关如何更改实体名称的说明，请参阅<a href="/home-assistant/docs/configuration/customizing-entities/" class="rp-link">自定义实体</a>一节。</p>
+<h2 class="rp-toc-include" id="使用-ai-进行故障排查"><a href="#使用-ai-进行故障排查" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>使用 AI 进行故障排查</h2>
+<p>AI 可以帮助你查明某个 集成 为什么无法工作。你可以在 Assist 中向 对话代理 提问，或向 AI app（例如 Claude 或 ChatGPT）提问。借助 <strong>Home Assistant</strong> 的 AI 工具 集合，对话代理或 AI 应用可以读取你的日志、集成状态以及有关你系统的信息。你可以按照<a href="#debug-logs-and-diagnostics" class="rp-link">调试日志和诊断</a>中的步骤检查答案。AI 还可以帮助你配置 Home Assistant。有关详细信息，请参阅<a href="/home-assistant/common-tasks/general/configuring-with-ai/" class="rp-link">使用 AI 配置 Home Assistant</a>。</p>
+<p>:::important
+<strong>共享敏感信息的风险</strong></p>
+<p>对话代理或 AI 应用会将其读取的内容发送给其 AI 提供商。这包括你的日志。<strong>获取日志</strong> AI 工具会屏蔽看起来像凭据的值，但它无法识别所有机密。日志还可能包含其他敏感信息。例如，日志可能包含 IP 地址、用户名或你的位置。</p>
+<p>为避免这种情况：</p>
+<ul>
+<li>提问前，请检查日志中包含什么。有关详细信息，请参阅<a href="/home-assistant/common-tasks/general/logs/#sensitive-information-in-logs" class="rp-link">日志中的敏感信息</a>。</li>
+<li>在不需要调试日志记录时将其关闭。调试日志通常包含更多敏感信息。</li>
+<li>使用本地 AI 模型。这样你的日志就不会离开你的网络。例如，使用来自 <a href="/home-assistant/integrations/ollama/" class="rp-link">Ollama</a> 的对话代理，它在你家中的计算机上运行 AI 模型。对于 AI 应用，请参阅<a href="#asking-an-ai-app" class="rp-link">向 AI 应用提问</a>。
+:::</li>
+</ul>
+<h3 class="rp-toc-include" id="在-assist-中向对话代理提问"><a href="#在-assist-中向对话代理提问" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 Assist 中向对话代理提问</h3>
+<p>你可以在 Home Assistant 的 Assist 对话框中向对话代理提问。<strong>Home Assistant</strong> AI 工具还可以在不先询问你的情况下更改内容。例如，它们可以重新加载集成或执行动作。有关详细信息，请参阅 <a href="/home-assistant/integrations/llm/#sets-of-ai-tools" class="rp-link">AI 工具集</a>。</p>
+<p>先决条件：</p>
+<ul>
+<li>Home Assistant 中的管理员账户。</li>
+<li>一个其对话代理使用 <strong>Home Assistant</strong> AI 工具集的助手。有关步骤，请参阅<a href="/home-assistant/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools" class="rp-link">为 Home Assistant AI 工具设置单独的助手</a>。</li>
+</ul>
+<p>要在 Assist 中向对话代理提问：</p>
+<ol>
+<li>在仪表盘右上角，选择 <strong>Assist</strong> [mdi:comment-processing-outline]。
+<ul>
+<li>在窄屏幕上，它位于 <strong>菜单</strong> [mdi:dots-vertical] 下。在计算机上，你也可以按 <kbd>A</kbd>。</li>
+</ul>
+</li>
+<li>在对话框顶部，选择助手的名称，并选择使用 Home Assistant AI 工具的助手。</li>
+<li>描述问题，并询问其原因。
+<ul>
+<li>例如，询问“为什么我的集成不工作？”或“日志中有哪些错误？”</li>
+</ul>
+</li>
+<li>可选：要查看对话代理查看了什么，请在答案上方选择 <strong>显示详情</strong>。
+<ul>
+<li>结果：详情会列出对话代理使用的 AI 工具，以及它得到的结果。</li>
+</ul>
+</li>
+<li>在根据答案采取行动之前，请先检查答案。
+<ul>
+<li>对话代理可能会出错。请将其答案与<a href="/home-assistant/common-tasks/general/logs/" class="rp-link">日志</a>进行比较。</li>
+</ul>
+</li>
+</ol>
+<h3 class="rp-toc-include" id="向-ai-应用提问"><a href="#向-ai-应用提问" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>向 AI 应用提问</h3>
+<p>你也可以向 AI app 提问。例如，你可以询问 Claude、ChatGPT、Claude Code、Codex 或 OpenCode。AI 应用通过 <a href="/home-assistant/integrations/mcp_server/" class="rp-link">Model Context Protocol</a> 集成连接到 Home Assistant。然后，它使用与对话代理相同的 AI 工具。</p>
+<p>要让日志保留在你的网络中，请使用带有本地 AI 模型的 AI 应用。例如，OpenCode 可以使用你家中计算机上 Ollama 服务器中的模型。有关步骤，请参阅 Ollama 文档中的 <a href="https://docs.ollama.com/integrations/opencode" target="_blank" rel="noopener noreferrer" class="rp-link">OpenCode</a>。</p>
+<p>先决条件：</p>
+<ul>
+<li>Home Assistant 中的管理员账户。</li>
+<li>支持 <abbr title="Model Context Protocol">MCP</abbr> 服务器的 AI 应用。</li>
+</ul>
+<p>要向 AI 应用提问：</p>
+<ol>
+<li>将你的 AI 应用连接到 Home Assistant，并使用管理员账户登录。
+<ul>
+<li>有关步骤，请参阅 Model Context Protocol 文档中的<a href="/home-assistant/integrations/mcp_server/#prerequisites" class="rp-link">先决条件</a>和<a href="/home-assistant/integrations/mcp_server/#client-configuration" class="rp-link">客户端配置</a>。</li>
+<li>使用 <strong>主 URL</strong>。各个单独的 URL 会忽略集成的配置选项，包括 <strong>只读</strong>。</li>
+<li>AI 应用需要 <strong>Home Assistant</strong> AI 工具集。当你启用该集成时，主 URL 会包含它。如果你之前已设置好，请检查 <strong>公开所有 AI 工具</strong> 是否已开启，或 <strong>AI 工具</strong> 下是否已选择 <strong>Home Assistant</strong>。</li>
+</ul>
+</li>
+<li>可选：要阻止 AI 应用更改任何内容，请开启 <strong>只读</strong>。有关详细信息，请参阅<a href="/home-assistant/integrations/mcp_server/#configuration-options" class="rp-link">配置选项</a>。
+<ul>
+<li>此选项仅适用于主 URL。各个单独的 URL 会忽略它。</li>
+<li>结果：AI 应用仍然可以读取你的日志，但无法更改任何内容。例如，它无法重新加载集成或执行动作。</li>
+</ul>
+</li>
+<li>在 AI 应用中描述问题，并询问其原因。
+<ul>
+<li>例如，询问“为什么我的集成不工作？”或“日志中有哪些错误？”</li>
+</ul>
+</li>
+<li>在根据答案采取行动之前，请先检查答案。
+<ul>
+<li>AI 应用可能会出错。请将其答案与<a href="/home-assistant/common-tasks/general/logs/" class="rp-link">日志</a>进行比较。</li>
+</ul>
+</li>
+</ol>
+<h2 class="rp-toc-include" id="检查集成的健康状况"><a href="#检查集成的健康状况" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>检查集成的健康状况</h2>
+<p>当某个集成未按预期工作时，请先检查其健康状况。健康状况检查会集中显示该集成是否已设置、其哪些实体不可用，以及是否存在未解决的修复项或日志中的错误。对于大多数问题，它还会链接到你可以修复问题的页面。</p>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择该集成。</li>
+<li>在有问题的条目上，选择 <strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>健康状况</strong> [mdi:heart-pulse]。
+<ul>
+<li>如果你多次设置该集成，集成页面会为每个条目列出对应项。</li>
+<li>结果：会打开 <strong>……的健康状况</strong> 对话框。顶部会说明一切正常、有些内容需要检查，还是该集成存在问题。</li>
+</ul>
+</li>
+<li>检查此摘要下方的各行：
+<ul>
+<li>条目的状态。例如 <strong>已加载</strong> 或 <strong>设置失败，将重试</strong>。如果设置失败，该行还会显示错误。</li>
+<li>该条目是否需要重新认证或重新配置。要执行此操作，请选择 <strong>前往集成</strong>。</li>
+<li>其有多少实体可用。对话框最多列出 5 个不可用实体。要查看该条目的所有实体，请选择 <strong>查看实体</strong>。</li>
+<li>未解决修复项的数量。要查看它们，请选择 <strong>查看修复</strong>。</li>
+<li>最近日志中的错误和警告数量。要查看它们，请选择 <strong>查看日志</strong>。日志打开时会带有针对该集成的筛选器。</li>
+<li>该集成启动所用时间。</li>
+<li>修复项、日志消息和启动时间针对的是整个集成，而不是单个条目。如果你多次设置该集成，它们可能来自另一个条目。</li>
+</ul>
+</li>
+<li>如果健康状况检查没有显示原因，请<a href="#enabling-debug-logging" class="rp-link">开启调试日志记录</a>，或<a href="#downloading-diagnostics" class="rp-link">下载诊断信息</a>。</li>
+</ol>
+<h2 class="rp-toc-include" id="启动期间的问题"><a href="#启动期间的问题" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>启动期间的问题</h2>
+<details>
+<summary>Home Assistant 启动耗时很长</summary>
+<h3 class="rp-toc-include" id="症状home-assistant-启动时间很长"><a href="#症状home-assistant-启动时间很长" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>症状：Home Assistant 启动时间很长</h3>
+<p>重启后，Home Assistant 会在屏幕底部长时间显示 <strong>Home Assistant 正在启动</strong> 消息。在启动完成之前，某些功能尚不可用。</p>
+<h4 class="rp-toc-include" id="描述-6"><a href="#描述-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>描述</h4>
+<p>Home Assistant 会在启动期间设置所有集成。当所有集成都已设置完成或设置失败时，启动才算完成。某个集成如果等待没有响应的设备或服务，可能会使启动耗时更长。</p>
+<h4 class="rp-toc-include" id="解决方法-6"><a href="#解决方法-6" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>解决方法</h4>
+<p>这些步骤需要管理员权限。其他用户看不到 <strong>启动详情</strong> 按钮。</p>
+<ol>
+<li>在 Home Assistant 启动时，在 <strong>Home Assistant 正在启动</strong> 消息中选择 [mdi:information-outline] <strong>启动详情</strong>。
+<ul>
+<li>对话框会显示此刻正在设置哪些集成，以及已用时间。</li>
+<li>启动后，它会显示最慢的集成以及设置失败的集成。</li>
+<li>有关详细信息，请参阅<a href="/home-assistant/more-info/system-information/#following-the-startup-of-home-assistant" class="rp-link">跟踪 Home Assistant 的启动过程</a>。</li>
+</ul>
+</li>
+<li>如果启动已经完成，请检查<a href="/home-assistant/more-info/system-information/#viewing-integration-startup-times" class="rp-link">集成启动时间</a>。</li>
+<li>对于启动缓慢或设置失败的集成，请<a href="#checking-the-health-of-an-integration" class="rp-link">检查其健康状况</a>。
+<ul>
+<li>它通常会等待没有响应的设备或服务。请检查该设备是否已开启并连接到你的网络。</li>
+</ul>
+</li>
+<li>如果原因仍不明确，请为该集成<a href="#enabling-debug-logging" class="rp-link">开启调试日志记录</a>，然后重启 Home Assistant。调试日志记录会在下一次启动期间保持开启。</li>
+</ol>
+</details>
+<h2 class="rp-toc-include" id="调试日志和诊断"><a href="#调试日志和诊断" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>调试日志和诊断</h2>
+<p>当某个集成未按预期工作时，调试日志和诊断信息有助于找出原因。调试日志会详细显示该集成执行的操作。诊断信息描述该集成是如何设置的。在收集它们之前，请<a href="#checking-the-health-of-an-integration" class="rp-link">检查该集成的健康状况</a>。</p>
+<h3 class="rp-toc-include" id="启用调试日志记录"><a href="#启用调试日志记录" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>启用调试日志记录</h3>
+<p>调试日志记录会将某个集成的详细消息写入日志。开启它，让问题再次出现，然后将其关闭以获取日志。</p>
+<p>调试日志记录会写入许多消息，这会占用磁盘空间。在让问题再次出现后，请尽快将其关闭。</p>
+<p>如果你重启 Home Assistant 一次，调试日志记录会保持开启，因此日志也会显示启动期间发生的情况。在下一次重启后，它会再次关闭。</p>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择该集成。
+<ul>
+<li>如果问题在你设置集成时发生，则该集成尚未列出。要在添加它之前开启调试日志记录，请直接打开其页面：在你的 Home Assistant 地址后添加 <code>/config/integrations/integration/&lt;domain&gt;</code>。将 <code>&lt;domain&gt;</code> 替换为该集成文档页面地址的最后一部分。例如，对于 <code>https://www.home-assistant.io/integrations/hue/</code>，使用 <code>hue</code>。</li>
+</ul>
+</li>
+<li>选择 <strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>启用调试日志记录</strong>。
+<ul>
+<li>结果：集成页面会显示 <strong>调试日志记录已启用</strong>。</li>
+</ul>
+</li>
+<li>让问题再次出现。如果你想在重现问题时实时跟踪消息，请参阅<a href="#viewing-the-live-log-of-an-integration" class="rp-link">查看集成的实时日志</a>。
+<ul>
+<li>例如，运行失败的自动化、使用没有响应的设备，或再次<a href="/home-assistant/getting-started/integration/#adding-integrations" class="rp-link">添加该集成</a>。</li>
+</ul>
+</li>
+<li>要获取日志，请继续执行<a href="#disabling-debug-logging-and-downloading-the-log" class="rp-link">禁用调试日志记录并下载日志</a>。</li>
+</ol>
+<h3 class="rp-toc-include" id="禁用调试日志记录并下载日志"><a href="#禁用调试日志记录并下载日志" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>禁用调试日志记录并下载日志</h3>
+<p>当你关闭调试日志记录时，集成页面会提供日志供下载。该日志包含 Home Assistant 的所有消息，包括该集成的调试消息。</p>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择该集成。
+<ul>
+<li>如果该集成尚未设置，请直接打开其页面，如<a href="#enabling-debug-logging" class="rp-link">启用调试日志记录</a>中所述。</li>
+</ul>
+</li>
+<li>选择 <strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>禁用调试日志记录</strong>。
+<ul>
+<li>你也可以在 <strong>调试日志记录已启用</strong> 旁边选择 <strong>禁用</strong>。</li>
+<li>结果：集成页面会显示 <strong>调试日志已就绪</strong>。该消息会一直保留，直到你关闭它、再次开启调试日志记录或离开页面。</li>
+</ul>
+</li>
+<li>选择 <strong>下载</strong>。
+<ul>
+<li>结果：你的浏览器会将日志保存为文件，例如 <code>home-assistant_&lt;integration&gt;_&lt;date and time&gt;.log</code>。</li>
+</ul>
+</li>
+</ol>
+<p>如果 Home Assistant 不写入日志文件（例如因为设置了 <code>HA_DISABLE_LOG_FILE</code> 环境变量），对话框会告诉你无法下载日志。</p>
+<h3 class="rp-toc-include" id="查看集成的实时日志"><a href="#查看集成的实时日志" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>查看集成的实时日志</h3>
+<p>在调试日志记录开启时，你可以实时跟踪某个集成的日志消息，而无需翻阅完整日志。</p>
+<p>先决条件：已为该集成启用调试日志记录。有关步骤，请参阅<a href="#enabling-debug-logging" class="rp-link">启用调试日志记录</a>。</p>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择该集成。</li>
+<li>在 <strong>调试日志记录已启用</strong> 旁边，选择 <strong>显示日志</strong>。
+<ul>
+<li>结果：会打开 <strong>实时日志</strong> 对话框。它会显示自 Home Assistant 启动以来该集成及其库记录的消息，随后会在新消息到达时显示这些新消息。</li>
+</ul>
+</li>
+<li>让问题再次出现，并观察消息。
+<ul>
+<li>要查找消息，请使用搜索字段。</li>
+<li>要开启或关闭自动换行，请使用换行按钮。</li>
+</ul>
+</li>
+<li>可选：要保留对话框中消息的副本，请选择 <strong>下载</strong>。</li>
+</ol>
+<h3 class="rp-toc-include" id="在-yaml-中设置日志级别"><a href="#在-yaml-中设置日志级别" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>在 YAML 中设置日志级别</h3>
+<p>从 UI 启用的调试日志记录是临时的。它会在第二次重启后自动关闭。要让调试日志记录保持开启，或设置某个集成所用库的日志级别，请在 <code>configuration.yaml</code> 文件中设置日志级别。有关步骤，请参阅 <a href="/home-assistant/integrations/logger/" class="rp-link">Logger 集成</a>。</p>
+<h3 class="rp-toc-include" id="下载诊断信息"><a href="#下载诊断信息" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>下载诊断信息</h3>
+<p>诊断信息描述某个集成是如何设置的，例如其设置。并非所有集成都提供诊断信息。</p>
+<ol>
+<li>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>，并选择该集成。</li>
+<li>在该集成的条目旁边，选择 <strong>菜单</strong> [mdi:dots-vertical] &gt; <strong>下载诊断信息</strong>。
+<ul>
+<li>如果未显示 <strong>下载诊断信息</strong>，则该集成不提供诊断信息。</li>
+<li>结果：你的浏览器会将诊断信息保存为文件。</li>
+</ul>
+</li>
+</ol><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/home-assistant/docs/configuration/platform_options" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>平台选项</span></span></a><div class="rp-prev-next-page__placeholder"></div></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#我的集成没有显示出来" class="rp-toc-item rp-link" title="我的集成没有显示出来" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">我的集成没有显示出来</span></a><a href="#配置问题" class="rp-toc-item rp-link" title="配置问题" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">配置问题</span></a><a href="#症状出现invalid-config-for错误" class="rp-toc-item rp-link" title="症状：出现“Invalid config for”错误" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：出现“Invalid config for”错误</span></a><a href="#症状contains-duplicate-key" class="rp-toc-item rp-link" title="症状：“contains duplicate key”" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：“contains duplicate key”</span></a><a href="#症状utf-8-codec-cant-decode-byte" class="rp-toc-item rp-link" title="症状：“&#x27;utf-8&#x27; codec can&#x27;t decode byte”" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：“'utf-8' codec can't decode byte”</span></a><a href="#症状unexpected-error-calling-config-validator" class="rp-toc-item rp-link" title="症状：“Unexpected error calling config validator”" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：“Unexpected error calling config validator”</span></a><a href="#症状出现requirements-for--not-found错误" class="rp-toc-item rp-link" title="症状：出现“Requirements for … not found”错误" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：出现“Requirements for … not found”错误</span></a><a href="#症状集成无法工作或在一段时间后停止工作" class="rp-toc-item rp-link" title="症状：集成无法工作，或在一段时间后停止工作" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">症状：集成无法工作，或在一段时间后停止工作</span></a><a href="#多个文件" class="rp-toc-item rp-link" title="多个文件" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">多个文件</span></a><a href="#实体名称" class="rp-toc-item rp-link" title="实体名称" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">实体名称</span></a><a href="#使用-ai-进行故障排查" class="rp-toc-item rp-link" title="使用 AI 进行故障排查" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">使用 AI 进行故障排查</span></a><a href="#在-assist-中向对话代理提问" class="rp-toc-item rp-link" title="在 Assist 中向对话代理提问" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在 Assist 中向对话代理提问</span></a><a href="#向-ai-应用提问" class="rp-toc-item rp-link" title="向 AI 应用提问" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">向 AI 应用提问</span></a><a href="#检查集成的健康状况" class="rp-toc-item rp-link" title="检查集成的健康状况" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">检查集成的健康状况</span></a><a href="#启动期间的问题" class="rp-toc-item rp-link" title="启动期间的问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">启动期间的问题</span></a><a href="#症状home-assistant-启动时间很长" class="rp-toc-item rp-link" title="症状：Home Assistant 启动时间很长" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">症状：Home Assistant 启动时间很长</span></a><a href="#描述-6" class="rp-toc-item rp-link" title="描述" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">描述</span></a><a href="#解决方法-6" class="rp-toc-item rp-link" title="解决方法" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">解决方法</span></a><a href="#调试日志和诊断" class="rp-toc-item rp-link" title="调试日志和诊断" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">调试日志和诊断</span></a><a href="#启用调试日志记录" class="rp-toc-item rp-link" title="启用调试日志记录" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">启用调试日志记录</span></a><a href="#禁用调试日志记录并下载日志" class="rp-toc-item rp-link" title="禁用调试日志记录并下载日志" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">禁用调试日志记录并下载日志</span></a><a href="#查看集成的实时日志" class="rp-toc-item rp-link" title="查看集成的实时日志" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">查看集成的实时日志</span></a><a href="#在-yaml-中设置日志级别" class="rp-toc-item rp-link" title="在 YAML 中设置日志级别" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">在 YAML 中设置日志级别</span></a><a href="#下载诊断信息" class="rp-toc-item rp-link" title="下载诊断信息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">下载诊断信息</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>

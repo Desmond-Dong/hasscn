@@ -1,0 +1,2132 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teslemetry - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/static/css/styles.7751220912.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/home-assistant-theme.css">
+<link rel="preload" href="/static/js/async/route-754a906198d0.fab9cf784a.js" as="script">
+<script defer src="/static/js/styles.07893f5795.js"></script>
+<script defer src="/static/js/lib-react.97899b7bb8.js"></script>
+<script defer src="/static/js/lib-router.f4ab35ff25.js"></script>
+<script defer src="/static/js/route-table.7416a388f1.js"></script>
+<script defer src="/static/js/2td.9b0ae7cc0f.js"></script>
+<script defer src="/static/js/index.e4c4934a03.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" type="module"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.2.0">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="author" content="老王杂谈说">
+<meta name="application-name" content="Home Assistant 中文网">
+<meta name="apple-mobile-web-app-title" content="Home Assistant 中文网">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#18bcf2">
+<meta name="keywords" content="Home Assistant,Home Assistant 中国,老王杂谈说,Home Assistant 中国社区,Home Assistant 中文,Music Assistant,ESPHome,Home Assistant Companion,Home Assistant 中文网,Home Assistant 中文站,Home Assistant OS 极速版,HAOS,智能家居,开源智能家居,IoT,家庭助理">
+<meta property="og:title" content="Teslemetry - Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说">
+<meta property="og:description" content="如何在 Home Assistant 中集成 Teslemetry 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hasscn.top/home-assistant/integrations/teslemetry.html"/>
+<meta property="og:site_name" content="Home Assistant 中文网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.hasscn.top/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant 中文网 | 老王杂谈说">
+<meta name="twitter:description" content="Home Assistant 中国用户的安装部署、汉化资源、Music Assistant、ESPHome与配套应用。">
+<meta name="twitter:image" content="https://www.hasscn.top/icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" type="text/markdown" href="/home-assistant/integrations/teslemetry.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="icon" href="/icon.png">
+<link rel="sitemap" type="application/xml" href="https://www.hasscn.top/sitemap.xml">
+<meta name="description" content="如何在 Home Assistant 中集成 Teslemetry 的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。">
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3MhQABjxy4RZQ6Ig",ck:"3MhQABjxy4RZQ6Ig"})</script>
+<link rel="canonical" href="https://www.hasscn.top/home-assistant/integrations/teslemetry.html" />
+</head>
+
+  <body>
+    <div id="__rspress_root"><link rel="preconnect" href="https://3QBOJD1WV0-dsn.algolia.net" crossorigin=""/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-light.png"/><link rel="preload" as="image" href="/home-assistant-wordmark-with-margins-color-on-dark.png"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/config_flow_start.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/integrations.svg"/><link rel="preload" as="image" href="https://my.home-assistant.io/badges/labs.svg"/><div class="rp-llms-hint" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);clip-path:inset(50%);white-space:nowrap;border:0">For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt, and this page is available as Markdown at /home-assistant/integrations/teslemetry.md.</div><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/" class="rp-nav__title__link rp-link"><div class="rp-nav__title__logo"><img src="/home-assistant-wordmark-with-margins-color-on-light.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" id="logo" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--light"/><img src="/home-assistant-wordmark-with-margins-color-on-dark.png" alt="Home Assistant (家庭助理) | Home Assistant 中文网 | 公众号：老王杂谈说" class="rspress-logo rp-nav__title__logo-image rp-nav__title__logo-image--dark"/></div></a></div></div><div class="rp-nav__right"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索 (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">搜索</span></span><span class="DocSearch-Button-Keys"></span></button><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/" class="rp-nav-menu__item__container rp-link">返回首页</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/" class="rp-nav-menu__item__container rp-link">Home Assistant</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/installation/" class="rp-nav-menu__item__container rp-link">安装</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/getting-started/" class="rp-nav-menu__item__container rp-link">入门指南</a></li><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/home-assistant/integrations/" class="rp-nav-menu__item__container rp-link">集成</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/dashboards/" class="rp-nav-menu__item__container rp-link">仪表盘</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/common-tasks/" class="rp-nav-menu__item__container rp-link">常见任务</a></li><li class="rp-nav-menu__item"><a href="/home-assistant/voice_control/" class="rp-nav-menu__item__container rp-link">语音控制</a></li><li class="rp-nav-menu__item"><div class="rp-nav-menu__item__container">更多<svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-nav-menu__item__icon"><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></div><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--center"><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/cloud/" class="rp-hover-group__item__link rp-link" aria-label="云服务">云服务</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/developers/" class="rp-hover-group__item__link rp-link" aria-label="开发者">开发者</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/docs/" class="rp-hover-group__item__link rp-link" aria-label="文档">文档</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/faq/" class="rp-hover-group__item__link rp-link" aria-label="常见问题">常见问题</a></li><li class="rp-hover-group__item" style="padding-left:8px" data-depth="0"><a href="/home-assistant/blog/" class="rp-hover-group__item__link rp-link" aria-label="博客">博客</a></li></ul></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"><!--$!--><template data-dgst=""></template><!--/$--></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="/sponsor" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon></div></div></a><a href="/community.html" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg></div></div></a><a href="https://github.com/ha-china/" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><a href="https://space.bilibili.com/358562782" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg></div></div></a><a href="https://gitcode.com/ha-china/ha-apps" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><div class="rp-sidebar-item rp-sidebar-group" style="margin-left:0" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Home Assistant</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div class="rp-sidebar-group__items"><span aria-hidden="true" class="rp-sidebar-group__line" style="left:13px"></span><a href="/home-assistant/actions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">动作</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/blog/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">博客</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/building-blocks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">构建模块</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/changelogs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更新日志</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/cloud/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">云服务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/common-tasks/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见任务</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/conditions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">条件</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/connectivity/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">连接方式</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/dashboards/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">仪表盘</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/home-assistant/developers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">开发者</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/docs/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">文档</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/faq/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">常见问题</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/getting-started/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">入门指南</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/help/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">帮助</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/installation/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">安装</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/integrations/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">集成</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/more-info/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">更多信息</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/template-functions/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">模板函数</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/triggers/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">触发器</span></div><div class="rp-sidebar-item__right"></div></a><a href="/home-assistant/voice_control/" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="margin-left:20px" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">语音控制</span></div><div class="rp-sidebar-item__right"></div></a></div></div></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="teslemetry"><a href="#teslemetry" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Teslemetry</h1><div class="rp-not-doc rp-llms-container"><button class="rp-not-doc rp-llms-button rp-llms-copy-button"><div class="rp-llms-copy-button__icon-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-llms-copy-button__icon-copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg></div><span>复制 Markdown</span></button><button aria-label="View options" aria-expanded="false" aria-haspopup="true" class="rp-llms-button rp-llms-view-options__trigger "><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-llms-view-options__arrow "><path fill="currentColor" d="M16 22 6 12l1.4-1.4 8.6 8.6 8.6-8.6L26 12z"></path></svg></button></div>
+<p><strong>Teslemetry</strong> 集成 集成会公开连接到 <a href="https://teslemetry.com/" target="_blank" rel="noopener noreferrer" class="rp-link">Teslemetry</a> 订阅的 Tesla 车辆和能源站点（energy site）的各种命令和传感器。</p>
+<h2 class="rp-toc-include" id="前提条件"><a href="#前提条件" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>前提条件</h2>
+<p>您必须拥有一个带有有效订阅的 <a href="https://teslemetry.com" target="_blank" rel="noopener noreferrer" class="rp-link">Teslemetry</a> 账户。</p>
+<p><a href="https://teslemetry.com/docs/topics/virtualkey" target="_blank" rel="noopener noreferrer" class="rp-link">虚拟密钥</a> 是 Teslemetry 的公钥，通过 Tesla 应用安装在您的车辆中。车队遥测（fleet telemetry，实时流式传输）和签名车辆命令都需要它。由于几乎所有车辆都同时支持这两者，几乎所有用户都需要它：如果您的车辆支持虚拟密钥，请将其作为标准设置步骤进行安装。在此类车辆上安装该密钥之前，Home Assistant 会显示修复问题，车辆数据不会更新，其命令也会失败。密钥安装完成后，流式传输会立即开始，无需重新加载集成。不支持虚拟密钥的车辆属于例外。它们仍可使用 Teslemetry，但功能受限——数据通过轮询而非流式传输获取，且在 Tesla 允许的情况下命令不进行签名。</p>
+<h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>配置</h2>
+<p>要将 Teslemetry hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：</p>
+<p><a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=teslemetry" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a></p>
+<details>
+<summary>手动配置步骤</summary>
+<p>如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：</p>
+<ul>
+<li>
+<p>浏览到您的 Home Assistant 实例。</p>
+</li>
+<li>
+<p>转到 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a>。</p>
+</li>
+<li>
+<p>在右下角，选择
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=teslemetry" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open Add integration in your Home Assistant instance."/></a> 按钮。</p>
+</li>
+<li>
+<p>搜索 <strong>Teslemetry</strong> 并选择它。</p>
+</li>
+<li>
+<p>按照屏幕上的说明完成设置。</p>
+</li>
+</ul>
+</details>
+<h2 class="rp-toc-include" id="蓝牙车辆控制"><a href="#蓝牙车辆控制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝牙车辆控制</h2>
+<p>默认情况下，Teslemetry 通过云端发送所有车辆命令。如果 Home Assistant 可以访问<a href="/home-assistant/integrations/bluetooth/" class="rp-link">蓝牙适配器</a>，您可以通过蓝牙配对车辆，使其命令通过本地连接直接发送到汽车，并在本地连接不可用时自动回退到云端。</p>
+<h3 class="rp-toc-include" id="要求"><a href="#要求" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>要求</h3>
+<ul>
+<li>Home Assistant 可用的蓝牙适配器，例如内置适配器或<a href="/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" class="rp-link">蓝牙代理</a>。</li>
+<li>设置配对时，车辆必须在该适配器的蓝牙范围内。</li>
+<li>车辆必须支持 Tesla 的车辆命令协议。不支持的车辆（例如某些 2021 年之前的 Model S 和 Model X 车辆）在添加本地车辆时不会显示在列表中。</li>
+</ul>
+<h3 class="rp-toc-include" id="设置蓝牙控制"><a href="#设置蓝牙控制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设置蓝牙控制</h3>
+<p>蓝牙控制为可选功能，按车辆设置。您可以从 Teslemetry 集成中添加每辆想要本地控制的车辆。</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择 <strong>Teslemetry</strong> 集成。</li>
+<li>选择 <strong>添加本地车辆</strong>。</li>
+<li>选择您想通过蓝牙控制的账户车辆，然后选择 <strong>提交</strong>。</li>
+<li>Home Assistant 会通过蓝牙查找车辆。请确保车辆在范围内，且附近的车钥匙少于三把，然后继续。</li>
+<li>如果车辆的密钥列表中还没有 Home Assistant 的蓝牙密钥，Home Assistant 会要求您添加它。选择 <strong>提交</strong>，然后在约 30 秒内将您的钥匙卡轻触中控台读卡器。车辆触摸屏在等待卡片时会显示提示。如果未及时轻触卡片，请再次选择 <strong>提交</strong> 并更快地轻触。</li>
+</ol>
+<p>每辆车只需执行一次此操作。如果 Home Assistant 的密钥之后从车辆的密钥列表中被移除，下次添加该车辆时，Home Assistant 会再次要求您轻触钥匙卡。</p>
+<p>当车辆在蓝牙范围内时，其命令会优先使用本地连接，并在需要时自动回退到云端。这可以让锁定、解锁或闪烁灯光等命令明显更快。当车辆离开时，其命令使用云端，并在返回时自动切换回蓝牙。</p>
+<h3 class="rp-toc-include" id="蓝牙连接传感器"><a href="#蓝牙连接传感器" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝牙连接传感器</h3>
+<p>每辆为蓝牙控制配对的车辆都会获得两个诊断二进制传感器。没有蓝牙控制的车辆则没有。</p>
+<ul>
+<li><strong>蓝牙</strong>：当 Home Assistant 蓝牙适配器当前能看到车辆时开启，表示汽车在范围内且可通过蓝牙访问。它并不表示 Home Assistant 已连接到车辆。它只监听车辆的蓝牙广播，因此绝不会连接或唤醒汽车。当车辆离开范围后，其广播可能需要长达约 195 秒才会被视为过期，再加上 Home Assistant 下次检查最多 300 秒，之后此传感器才会关闭。</li>
+<li><strong>蓝牙会话</strong>：当 Home Assistant 与车辆之间存在打开的蓝牙连接时开启。连接仅在发送命令期间保持，因此此传感器大部分时间处于关闭状态。它默认被禁用。</li>
+</ul>
+<h3 class="rp-toc-include" id="移除蓝牙控制"><a href="#移除蓝牙控制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>移除蓝牙控制</h3>
+<p>移除 Teslemetry 集成或单辆车的配对，会使 Home Assistant 停止通过蓝牙路由该车辆的命令，并忘记存储的蓝牙地址。它不会从车辆本身撤销 Home Assistant 的虚拟密钥。该密钥在汽车上保持授权状态，直到您在车辆上将其移除。</p>
+<p>要完全撤销 Home Assistant 的访问权限：</p>
+<ol>
+<li>坐进车内，在触摸屏上选择 <strong>Controls</strong> &gt; <strong>Locks</strong>。</li>
+<li>在密钥列表中，找到您为 Home Assistant 设置蓝牙控制时添加的那一个，并选择其垃圾桶图标。</li>
+<li>出现提示时，通过将已认证的钥匙卡或钥匙扣轻触中控台读卡器来确认移除。</li>
+</ol>
+<p>如果您使用的其他应用也通过虚拟密钥连接到车辆，它们会出现在同一列表中，因此请确保移除正确的那一个。</p>
+<h2 class="rp-toc-include" id="本地-powerwall-控制"><a href="#本地-powerwall-控制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>本地 Powerwall 控制</h2>
+<p>默认情况下，Teslemetry 通过云端发送能源站点命令。如果您的能源站点包含 Powerwall 2 或 Powerwall 3，您可以将 Home Assistant 与您的 Powerwall 配对，使其可以通过本地网络直接发送命令。本地命令更快。每当本地连接不可用时，Home Assistant 会自动回退到云端，因此您现有的基于云端的能源实体仍可正常工作。</p>
+<h3 class="rp-toc-include" id="要求-1"><a href="#要求-1" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>要求</h3>
+<ul>
+<li>本地网络上可访问的 Powerwall 2 或 Powerwall 3。</li>
+</ul>
+<h3 class="rp-toc-include" id="设置本地控制"><a href="#设置本地控制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>设置本地控制</h3>
+<p>本地控制为可选功能，按能源站点添加。只有带有 Powerwall 的站点才能添加，因此仅有壁挂充电连接器或太阳能电池板的站点不会提供此选项。</p>
+<p>要配对您的 Powerwall 或 Backup Gateway：</p>
+<ol>
+<li>前往 <a href="https://my.home-assistant.io/redirect/integrations/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/integrations.svg" alt="Open Settings &gt; Devices &amp; services in your Home Assistant instance."/></a> 并选择 <strong>Teslemetry</strong> 集成。</li>
+<li>选择 <strong>添加本地能源站点</strong>。</li>
+<li>在 <strong>能源站点</strong> 下，选择您想通过本地网络控制其 Powerwall 的站点，然后继续。</li>
+<li>在 <strong>批准本地访问密钥</strong> 步骤，将主 Powerwall 上的开/关开关拨到关闭再拨回开启，以批准 Home Assistant 的访问，然后继续。此操作只需执行一次。</li>
+<li>在 <strong>连接到您的 Powerwall 系统</strong> 步骤，确认 Home Assistant 发现的本地网络地址（如有需要可编辑），并在 <strong>密码</strong> 字段中输入 Powerwall 的 Wi-Fi 密码。只需最后 5 个字符——可在 Powerwall 3 前盖后面的 QR 标签上找到，或在 Powerwall 2 的 Backup Gateway 门后找到。</li>
+</ol>
+<p>配对完成后，Home Assistant 会存储您 Powerwall 的地址和密码，并直接向其发送能源命令，每当无法访问 Powerwall 时会自动回退到云端。</p>
+<p>配对的能源站点还会获得仅在本地网络上从您的 Powerwall 获取的额外实体，例如 <strong>电网正常</strong> 和 <strong>接触器已闭合</strong>。它们在<a href="#energy-sites" class="rp-link">能源站点实体表</a>中标记为 <strong>本地</strong>。每个实体仅在您的 Powerwall 报告其值时才会创建，并且在无法访问 Powerwall 时变为不可用。如果 Home Assistant 启动时无法访问您的 Powerwall，这些实体仍会被创建并保持不可用状态，一旦 Powerwall 响应便会自行更新，无需重新加载。</p>
+<p><a href="/home-assistant/actions/teslemetry.dispatch_battery_power/" class="rp-link">调度电池电力</a> 动作（以设定功率在设定时间内为 Powerwall 充电或放电）和<a href="/home-assistant/actions/teslemetry.resume_battery_operation/" class="rp-link">恢复电池运行</a> 动作（使其提前恢复正常运行）适用于任何带有 Powerwall 的能源站点。在配对的能源站点上，它们会首先直接发送到您的 Powerwall，当无法访问 Powerwall 时则通过 Teslemetry 发送。</p>
+<p>配对的能源站点还会获得连接到主 Powerwall 3 的每路太阳能组串的电压和电流，例如 <strong>PV 组串 A 电压</strong> 和 <strong>PV 组串 A 电流</strong>。与其他 <strong>本地</strong> 实体一样，每个实体仅在您的 Powerwall 报告其值时才会创建。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+移除 Teslemetry 集成不会从您的 Powerwall 系统中撤销访问密钥，因此使用相同密钥的其他应用或集成仍可正常工作。</p></div></div>
+<h2 class="rp-toc-include" id="实体"><a href="#实体" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>实体</h2>
+<p>这些是 Teslemetry 集成中可用的实体。并非所有实体默认启用，也并非所有值始终可用。
+设备追踪器平台中的实体特别需要 <code>Vehicle location</code> 权限范围，否则将显示为不可用。
+<strong>太阳能充电</strong> 开关和 <strong>太阳能充电下限</strong> 数字实体属于 Labs 预览功能的一部分，只有在启用后才会出现，如下文<a href="#charge-on-solar" class="rp-link">太阳能充电</a>所述。
+<strong>启用保持附件电源</strong> 和 <strong>禁用保持附件电源</strong> 按钮仅为固件 2025.38 或更新版本的车辆创建。</p>
+<h3 class="rp-toc-include" id="车辆"><a href="#车辆" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>车辆</h3>
+<p><strong>蓝牙</strong> 列标记了在车辆已配对且在 Home Assistant 蓝牙适配器范围内时，其命令可通过蓝牙控制车辆的实体。设置和要求请参见<a href="#bluetooth-vehicle-control" class="rp-link">蓝牙车辆控制</a>。</p>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Note</div><div class="rp-callout__content"><p>
+只有车辆控制会通过蓝牙发送命令。当已配对且进行流式传输的车辆在蓝牙范围内时，其通过蓝牙广播的状态也会更新 <strong>锁</strong>、四个车门二进制传感器、<strong>充电口盖</strong>、<strong>前备箱</strong> 和 <strong>后备箱</strong> 遮罩、Cybertruck 卷帘盖以及 <strong>挡位状态</strong> 传感器，与 Teslemetry 的数据流并行。所有其他状态，以及轮询车辆的所有状态，都通过 Teslemetry 的云端连接或数据流获取，即使对于标记为 <strong>是</strong> 的实体也是如此。例外情况是<a href="#bluetooth-connectivity-sensors" class="rp-link">蓝牙连接传感器</a>，它们来自 Home Assistant 自己的蓝牙适配器。当车辆超出蓝牙范围时，其命令使用云端，本地连接无法完成的单个命令会自动回退到云端。能源站点和 Wall Connector 实体不通过车辆蓝牙控制。</p></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>域</th><th>名称</th><th>已启用</th><th>数据</th><th>蓝牙</th></tr></thead><tbody><tr><td>二进制传感器</td><td>自动盲区摄像头</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>自动紧急制动关闭</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>电池加热器</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>盲区碰撞警告提示音</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>蓝牙</td><td>是</td><td>蓝牙</td><td>否</td></tr><tr><td>二进制传感器</td><td>蓝牙会话</td><td>否</td><td>蓝牙</td><td>否</td></tr><tr><td>二进制传感器</td><td>BMS 满充</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>制动踏板</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>车厢过热保护正在制冷</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>蜂窝网络</td><td>是</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>充电线缆</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>充电启用请求</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>充电口寒冷天气模式</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>充电器多相</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>行车记录仪</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>DC DC</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>预热除霜</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>驱动轨道</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>驾驶员座椅安全带警告</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>驾驶员座椅有人</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>紧急车道偏离避免</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>欧洲车辆</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>快充充电器存在</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>前排驾驶员车门</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>前排驾驶员车窗</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>前排乘客车门</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>前排乘客车窗</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>GPS 状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>访客模式已启用</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>危险警示灯</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>远光灯</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>Homelink 附近</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>空调自动模式</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>高压互锁回路故障</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>位于收藏地点</td><td>是</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>位于家</td><td>是</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>位于工作地点</td><td>是</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>越野灯条</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>行车密码已启用</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>预热已启用</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>预热</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>后排显示屏空调</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>后排驾驶员车门</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>后排驾驶员车窗</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>后排乘客车门</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>后排乘客车窗</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>远程启动</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>右舵</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>预约充电待执行</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>座椅通风已启用</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>服务模式</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>限速</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>状态</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>二进制传感器</td><td>超级充电站行程规划器</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>胎压警告左前</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>胎压警告右前</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>胎压警告左后</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>胎压警告右后</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>行程充电</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>用户在场</td><td>是</td><td>轮询</td><td>否</td></tr><tr><td>二进制传感器</td><td>Wi-Fi</td><td>是</td><td>流式</td><td>否</td></tr><tr><td>二进制传感器</td><td>雨刮加热</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>按钮</td><td>禁用保持附件电源</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>启用保持附件电源</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>闪烁灯光</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>HomeLink</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>鸣笛</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>无钥匙驾驶</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>播放放屁声</td><td>是</td><td>—</td><td>是</td></tr><tr><td>按钮</td><td>唤醒</td><td>是</td><td>—</td><td>是</td></tr><tr><td>空调</td><td>车厢过热保护</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>空调</td><td>空调</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>遮罩</td><td>充电口盖</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>遮罩</td><td>前备箱</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>遮罩</td><td>天窗</td><td>否</td><td>轮询</td><td>是</td></tr><tr><td>遮罩</td><td>后备箱</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>遮罩</td><td>车窗通风</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>设备追踪器</td><td>位置</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>设备追踪器</td><td>起点</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>设备追踪器</td><td>路线</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>锁</td><td>充电线缆锁</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>锁</td><td>锁</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>锁</td><td>速度限制</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>媒体播放器</td><td>媒体播放器</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>数字</td><td>充电电流</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>数字</td><td>充电限制</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>数字</td><td>太阳能充电下限</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>选择</td><td>座椅制冷左前</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅制冷右前</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅加热左前</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅加热右前</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅加热后排中央</td><td>否</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅加热左后</td><td>否</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅加热右后</td><td>否</td><td>两者</td><td>是</td></tr><tr><td>选择</td><td>座椅加热第三排左侧</td><td>否</td><td>轮询</td><td>是</td></tr><tr><td>选择</td><td>座椅加热第三排右侧</td><td>否</td><td>轮询</td><td>是</td></tr><tr><td>选择</td><td>方向盘加热</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>传感器</td><td>电池电量</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>电池续航</td><td>是</td><td>轮询</td><td>否</td></tr><tr><td>传感器</td><td>BMS 状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>制动踏板位置</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>电芯电压最大值</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>电芯电压最小值</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>充电线缆</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>已充入电量</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>充电速率</td><td>是</td><td>轮询</td><td>否</td></tr><tr><td>传感器</td><td>充电器电流</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>充电器功率</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>充电器电压</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>充电中</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>巡航跟随距离</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>巡航设定速度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>当前限速</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>直流充电输入能量</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>直流充电功率</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>目的地</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>距到达距离</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>驾驶员温度设定</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>传感器</td><td>预估电池续航</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>外观颜色</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>快充充电器类型</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>前驱动逆变器轴转速</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动逆变器电池电压</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动逆变器散热器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动逆变器电机电流</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动逆变器状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动逆变器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动单元实际扭矩</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>前驱动单元定子温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>空调功率状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>理想电池续航</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>车内温度</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>左侧温度请求</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>累计动能回收能量</td><td>否</td><td></td><td>否</td></tr><tr><td>传感器</td><td>重置后里程</td><td>否</td><td></td><td>否</td></tr><tr><td>传感器</td><td>里程表</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>车外温度</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>乘客温度设定</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>传感器</td><td>功率</td><td>否</td><td>轮询</td><td>否</td></tr><tr><td>传感器</td><td>后驱动逆变器轴转速</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动逆变器电池电压</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动逆变器散热器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动逆变器电机电流</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动逆变器状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动逆变器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动单元实际扭矩</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>后驱动单元定子温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动逆变器轴转速</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动逆变器电池电压</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动逆变器散热器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动逆变器电机电流</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动逆变器状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动逆变器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动单元实际扭矩</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>左后驱动单元定子温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动逆变器轴转速</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动逆变器电池电压</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动逆变器散热器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动逆变器电机电流</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动逆变器状态</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动逆变器温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动单元实际扭矩</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右后驱动单元定子温度</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>右侧温度请求</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>车顶颜色</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>预约充电模式</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>预约充电开始时间</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>预约出发时间</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>辅助驱动单元扭矩命令</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>重置后自动驾驶里程</td><td>否</td><td></td><td>否</td></tr><tr><td>传感器</td><td>哨兵模式</td><td>是</td><td>流式</td><td>否</td></tr><tr><td>传感器</td><td>挡位状态</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>速度</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>到达时电量</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>到达时间</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>充满电时间</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>距到达时间</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>距充满电时间</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压左前</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压右前</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压上次测量左前</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压上次测量右前</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压上次测量左后</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压上次测量右后</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压左后</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>胎压右后</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>交通延误</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>可用电池电量</td><td>否</td><td>两者</td><td>否</td></tr><tr><td>传感器</td><td>驱动单元扭矩命令</td><td>否</td><td>流式</td><td>否</td></tr><tr><td>开关</td><td>自动座椅空调左侧</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>开关</td><td>自动座椅空调右侧</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>开关</td><td>自动方向盘加热</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>开关</td><td>充电</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>开关</td><td>太阳能充电</td><td>是</td><td>两者</td><td>否</td></tr><tr><td>开关</td><td>除霜</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>开关</td><td>访客模式</td><td>是</td><td>流式</td><td>是</td></tr><tr><td>开关</td><td>哨兵模式</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>开关</td><td>代客模式</td><td>是</td><td>两者</td><td>是</td></tr><tr><td>更新</td><td>更新</td><td>是</td><td>两者</td><td>是</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="能源站点"><a href="#能源站点" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>能源站点</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>域</th><th>名称</th><th>已启用</th><th>数据</th></tr></thead><tbody><tr><td>二进制传感器</td><td>Backup capable</td><td>是</td><td>轮询</td></tr><tr><td>二进制传感器</td><td>Contactor closed</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>ESCAN firmware updating</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>Grid OK</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>Grid services active</td><td>是</td><td>轮询</td></tr><tr><td>二进制传感器</td><td>Grid services enabled</td><td>是</td><td>轮询</td></tr><tr><td>二进制传感器</td><td>Grid status</td><td>是</td><td>轮询</td></tr><tr><td>二进制传感器</td><td>Microgrid OK</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>PW3CAN firmware updating</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>Site manager running</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>Site running</td><td>是</td><td>本地</td></tr><tr><td>二进制传感器</td><td>Storm watch active</td><td>是</td><td>轮询</td></tr><tr><td>日历</td><td>Buy tariff</td><td>是</td><td>轮询</td></tr><tr><td>日历</td><td>Sell tariff</td><td>是</td><td>轮询</td></tr><tr><td>数字</td><td>Backup reserve</td><td>是</td><td>轮询</td></tr><tr><td>数字</td><td>Off grid reserve</td><td>是</td><td>轮询</td></tr><tr><td>选择</td><td>Allow export</td><td>是</td><td>轮询</td></tr><tr><td>选择</td><td>Operation mode</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Battery power</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Conductor power</td><td>否</td><td>本地</td></tr><tr><td>传感器</td><td>Consumer imported from battery</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Consumer imported from generator</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Consumer imported from grid</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Consumer imported from solar</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Generator exported</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Generator power</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid exported</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid exported from battery</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid exported from generator</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid exported from solar</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid imported</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid power</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid services exported</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid services imported</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Grid services power</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Home usage</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Island status</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Load power</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Percentage charged</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>PV string A current</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string A voltage</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string B current</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string B voltage</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string C current</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string C voltage</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string D current</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string D voltage</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string E current</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string E voltage</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string F current</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>PV string F voltage</td><td>是</td><td>本地</td></tr><tr><td>传感器</td><td>Solar exported</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Solar generated</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Solar power</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Solar RGM power</td><td>否</td><td>本地</td></tr><tr><td>传感器</td><td>Version</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>VPP backup reserve</td><td>是</td><td>轮询</td></tr><tr><td>开关</td><td>Allow charging from grid</td><td>是</td><td>轮询</td></tr><tr><td>开关</td><td>Storm watch</td><td>是</td><td>轮询</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="壁挂式充电桩wall-connector"><a href="#壁挂式充电桩wall-connector" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>壁挂式充电桩（Wall connector）</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>域</th><th>名称</th><th>已启用</th><th>数据</th></tr></thead><tbody><tr><td>传感器</td><td>Energy delivered</td><td>是</td><td>流式传输</td></tr><tr><td>传感器</td><td>Fault state</td><td>否</td><td>轮询</td></tr><tr><td>传感器</td><td>Power</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>State</td><td>是</td><td>轮询</td></tr><tr><td>传感器</td><td>Vehicle</td><td>是</td><td>轮询</td></tr></tbody></table></div>
+<h3 class="rp-toc-include" id="元数据"><a href="#元数据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>元数据</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>域</th><th>名称</th><th>已启用</th><th>数据</th></tr></thead><tbody><tr><td>传感器</td><td>Teslemetry credits</td><td>是</td><td>流式传输</td></tr></tbody></table></div>
+<h2 class="rp-toc-include" id="动作列表"><a href="#动作列表" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>动作列表</h2>
+<p>此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅<a href="/home-assistant/actions/" class="rp-link">动作参考</a>。</p>
+<h2 class="rp-toc-include" id="太阳能充电"><a href="#太阳能充电" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>太阳能充电</h2>
+<div class="rp-callout rp-callout--note"><div class="rp-callout__title">Labs 预览</div><div class="rp-callout__content"><p>
+需要 <strong>Charge on solar</strong> Labs 预览功能。请在 <a href="https://my.home-assistant.io/redirect/labs/" target="_blank" rel="noopener noreferrer" class="rp-link"><img src="https://my.home-assistant.io/badges/labs.svg" alt="Open Settings &gt; System &gt; Labs in your Home Assistant instance."/></a> 中启用它。</p></div></div>
+<p>太阳能充电（Charge on solar）可让您的 Tesla 车辆在家庭有富余太阳能电力时继续充电，并在富余电力耗尽后再次暂停。当您的 Teslemetry 账户已授予 <code>Vehicle commands</code> 权限范围时，启用 <strong>Charge on solar</strong> Labs 预览功能会为每辆车添加两个实体：</p>
+<ul>
+<li>一个 <strong>Charge on solar</strong> 开关，用于开启或关闭该模式。</li>
+<li>一个 <strong>Charge on solar lower limit</strong> 数字实体，用于设置即使没有太阳能时车辆仍会充电到的电池百分比，以免电量过低。</li>
+</ul>
+<p>太阳能充电没有单独的上限实体。它复用车辆现有的 <strong>Charge limit</strong> 数字实体作为上限，因此下限永远不会被设置为高于该值。如果您将充电上限降低到当前下限以下，下限会在车辆的下一次更新时随之降低。</p>
+<p>如果您禁用该 Labs 预览功能，或 <code>Vehicle commands</code> 权限范围不再被授予，这两个实体都会被移除，直到它们再次可用。</p>
+<h2 class="rp-toc-include" id="能源仪表盘"><a href="#能源仪表盘" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>能源仪表盘</h2>
+<p>Tesla Fleet API 仅提供 Powerwall 和太阳能产品的功率数据。这意味着它们无法直接用于能源仪表盘。</p>
+<p>可以使用<a href="/home-assistant/integrations/template/" class="rp-link">模板传感器（Template Sensor）</a>从 <code>Battery power</code> 和 <code>Grid power</code> 传感器计算能量流动，将正负值分离为正向输入和输出值。
+然后，<code>Load power</code>、<code>Solar power</code> 以及模板传感器可以使用 <a href="/home-assistant/integrations/integration/" class="rp-link">Riemann Sum</a> 将其瞬时功率（kW）值转换为累计能量值（kWh），
+随后即可在能源仪表盘中使用。</p>
+<h2 class="rp-toc-include" id="数据更新"><a href="#数据更新" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>数据更新</h2>
+<p>Teslemetry 根据产品不同，通过流式传输或轮询方式提供数据。上方实体表格中的 <strong>数据</strong> 列显示了每个实体的更新方式：</p>
+<ul>
+<li><strong>流式传输（Streaming）</strong>：数值通过实时流实时到达。</li>
+<li><strong>轮询（Polling）</strong>：数值来自 Teslemetry 缓存的车辆数据。</li>
+<li><strong>两者（Both）</strong>：数值可以通过流式传输或轮询到达，取决于车辆及其配置。</li>
+<li><strong>本地（Local）</strong>：数值通过本地网络直接从您的 Powerwall 轮询获取。这些实体仅存在于已配对<a href="#local-powerwall-control" class="rp-link">本地 Powerwall 控制</a>的能源站点。</li>
+<li><strong>—</strong>（破折号）：该实体不报告数据。按钮发送命令，因此没有数据来源。</li>
+</ul>
+<h3 class="rp-toc-include" id="车辆数据"><a href="#车辆数据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>车辆数据</h3>
+<p>大多数车辆会将其数据实时流式传输到 Home Assistant。流式传输没有按次更新的成本，并且集成会为您设置和管理它。这些车辆不会在上方表格中获得标记为 <strong>轮询</strong> 的实体，因为那会产生持续命令点数的成本。</p>
+<p>不支持流式传输的旧款车辆（某些 2021 年之前的 Model S 和 Model X 车辆）会获得除上方表格中标记为 <strong>流式传输</strong> 之外的所有实体。Teslemetry 在云端处理这些数据的轮询，作为您订阅的一部分，大约每 15 分钟一次；如果车辆符合 Tesla 的轮询折扣条件，则大约每 90 秒一次。</p>
+<p>集成不会唤醒处于休眠状态的车辆来获取数据。更新会暂停，直到车辆自行唤醒或您与其交互。</p>
+<h3 class="rp-toc-include" id="能源站点数据"><a href="#能源站点数据" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>能源站点数据</h3>
+<p>能源站点的实时状态、站点信息、电价和能源历史通过 Teslemetry 数据流到达。如果您已将 Powerwall 配对用于<a href="#local-powerwall-control" class="rp-link">本地控制</a>，Home Assistant 还会每 5 秒通过本地网络直接读取其实时数值，并每 30 秒读取其备用储备和运行模式。每当无法连接到您的 Powerwall 时，Home Assistant 会改用云端数值。实体可用性仍遵循 Teslemetry 数据流。</p>
+<p>对于已配对<a href="#local-powerwall-control" class="rp-link">本地 Powerwall 控制</a>的能源站点，标记为 <strong>本地</strong> 的本地状态实体（例如 <strong>Grid OK</strong>）每 10 秒从您的 Powerwall 状态轮询一次。太阳能组串实体（例如 <strong>PV string A voltage</strong>）每 30 秒从您的 Powerwall 轮询一次。</p>
+<p>每个壁挂式充电桩的 <strong>Energy delivered</strong> 传感器是它在当天（按站点所在时区）输送的能量。当站点的壁挂式充电桩正在充电时，Teslemetry 会流式传输该数据，并在充电停止后再传输一次。充电会话计入其开始的那一天，因此持续过午夜的会话会计入前一天。</p>
+<h2 class="rp-toc-include" id="已知限制"><a href="#已知限制" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>已知限制</h2>
+<ul>
+<li><strong>车辆休眠：</strong> 集成不会主动唤醒车辆来获取数据。但是，发送命令（例如锁定、解锁或空调控制）会唤醒车辆。</li>
+<li><strong>速率限制：</strong> 虽然 Teslemetry 会处理与 Tesla 之间的上游速率限制，但来自激进自动化的过度轮询或命令使用可能会遇到临时的 API 限制。</li>
+<li><strong>虚拟密钥：</strong> 有关何时需要虚拟密钥，请参阅<a href="#prerequisites" class="rp-link">前提条件</a>。要进行设置，请按照 <a href="https://teslemetry.com/console" target="_blank" rel="noopener noreferrer" class="rp-link">Teslemetry Console</a> 上的说明操作。</li>
+<li><strong>太阳能充电的假定状态：</strong> Tesla 的 API 目前不会从车辆反馈太阳能充电的状态，因此 <strong>Charge on solar</strong> 开关及其下限数字实体显示的是您发送的最后一条命令的状态，而不是来自车辆的确认反馈。</li>
+</ul>
+<h2 class="rp-toc-include" id="故障排除"><a href="#故障排除" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>故障排除</h2>
+<h3 class="rp-toc-include" id="无效令牌"><a href="#无效令牌" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>无效令牌</h3>
+<p>如果您的 Teslemetry 身份验证令牌失效或过期，Home Assistant 会提示您重新进行身份验证。这通常需要通过集成的配置流程重新登录。</p>
+<h3 class="rp-toc-include" id="超时"><a href="#超时" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>超时</h3>
+<p>超时可能由于 Home Assistant、Teslemetry、Tesla 或车辆本身之间的连接问题而发生（例如，车辆处于蜂窝信号较差的区域）。这些通常是暂时的。如果超时持续存在，请联系 <code>support@teslemetry.com</code>。</p>
+<h3 class="rp-toc-include" id="超出流式传输配额"><a href="#超出流式传输配额" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>超出流式传输配额</h3>
+<p>每个 Teslemetry 套餐都为每辆车提供流式传输配额。如果 Home Assistant 为某辆车请求的流式传输配置超出了该配额，Teslemetry 会拒绝该配置，并且 Home Assistant 会提出一个指明该车辆的修复问题。被拒绝配置中的流式传输数值不会更新。要解决此问题，请至少执行以下操作之一，然后重新加载集成：</p>
+<ul>
+<li>禁用该车辆中您不需要的实体，以便 Home Assistant 停止请求它们的字段。</li>
+<li>在 <a href="https://teslemetry.com/console" target="_blank" rel="noopener noreferrer" class="rp-link">Teslemetry Console</a> 中该车辆的 <strong>Fields</strong> 页面上，移除字段或提高其 <strong>Minimum Interval Seconds</strong>。当被移除字段的实体处于启用状态时，Home Assistant 会再次请求该字段。</li>
+<li>将车辆升级到更高的 Teslemetry 套餐。</li>
+</ul>
+<h2 class="rp-toc-include" id="示例"><a href="#示例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>示例</h2>
+<h3 class="rp-toc-include" id="常见用例"><a href="#常见用例" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>常见用例</h3>
+<ul>
+<li><strong>太阳能充电：</strong> 根据富余太阳能发电量自动调节车辆的充电电流或状态，以最大限度地利用可再生能源。</li>
+<li><strong>智能预热：</strong> 使用日历事件或基于时间的触发器，在您出发前预热车辆座舱温度。</li>
+<li><strong>自动车库门：</strong> 当您在导航中接近家时自动打开车库门。</li>
+</ul>
+<h3 class="rp-toc-include" id="自动化"><a href="#自动化" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>自动化</h3>
+<p><strong>根据太阳能发电量自动充电</strong></p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Charge Tesla from Solar&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor.home_solar_power</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        above</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 3000</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> switch.my_tesla_charge</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> number.set_value</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> number.my_tesla_charge_current</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        data</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          value</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 16</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p><strong>在日历事件前预热车辆</strong></p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">automation</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">alias</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;Precondition for Work&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> calendar</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        event</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> start</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        offset</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;-00:15:00&quot;</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> calendar.work</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> climate.turn_on</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> climate.my_tesla_climate</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h3 class="rp-toc-include" id="蓝图"><a href="#蓝图" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>蓝图</h3>
+<p><strong>根据导航打开车库门</strong></p>
+<p>使用到达距离传感器准确判断您何时接近特定位置（例如您的家），并打开车库门或其他盖板（cover）实体。需要您正在导航至目的地，即使您不需要路线指引。</p>
+<div class="rp-codeblock language-yaml"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="yaml"><code><span class="line"><span style="color:var(--shiki-token-keyword)">blueprint</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Teslemetry Garage Door Opener</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  author</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Brett Adams</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  description</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Opens a garage door when your Tesla is approaching</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  domain</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> automation</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">  input</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    distance_to_arrival_entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Distance to arrival entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      selector</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-keyword)">integration</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> teslemetry</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              domain</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> sensor</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              device_class</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> distance</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    distance_to_arrival</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Distance to arrival value to trigger open</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      selector</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        number</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          min</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          max</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 100</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          step</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> any</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> box</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    route_entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Route entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      selector</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-keyword)">integration</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> teslemetry</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">              domain</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> device_tracker</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    route_zone</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Route destination</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      selector</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-keyword)">domain</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> zone</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    cover_entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      name</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> Garage door entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      selector</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">        entity</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">          filter</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">            - </span><span style="color:var(--shiki-token-keyword)">domain</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">trigger</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> numeric_state</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    entity_id</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">      - </span><span style="color:var(--shiki-token-keyword)">!input</span><span style="color:var(--shiki-token-string-expression)"> distance_to_arrival_entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    below</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> !input</span><span style="color:var(--shiki-token-string-expression)"> distance_to_arrival</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    above</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">condition</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> zone.in_zone</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> !input</span><span style="color:var(--shiki-token-string-expression)"> route_entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    options</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      zone</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> !input</span><span style="color:var(--shiki-token-string-expression)"> route_zone</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">actions</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-foreground)">  - </span><span style="color:var(--shiki-token-keyword)">action</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> cover.open_cover</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">    target</span><span style="color:var(--shiki-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">      entity_id</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-keyword)"> !input</span><span style="color:var(--shiki-token-string-expression)"> cover_entity</span></span>
+<span class="line"><span style="color:var(--shiki-token-keyword)">mode</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> restart</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/home-assistant/actions/" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>动作</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#前提条件" class="rp-toc-item rp-link" title="前提条件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">前提条件</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#蓝牙车辆控制" class="rp-toc-item rp-link" title="蓝牙车辆控制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">蓝牙车辆控制</span></a><a href="#要求" class="rp-toc-item rp-link" title="要求" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">要求</span></a><a href="#设置蓝牙控制" class="rp-toc-item rp-link" title="设置蓝牙控制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设置蓝牙控制</span></a><a href="#蓝牙连接传感器" class="rp-toc-item rp-link" title="蓝牙连接传感器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">蓝牙连接传感器</span></a><a href="#移除蓝牙控制" class="rp-toc-item rp-link" title="移除蓝牙控制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">移除蓝牙控制</span></a><a href="#本地-powerwall-控制" class="rp-toc-item rp-link" title="本地 Powerwall 控制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">本地 Powerwall 控制</span></a><a href="#要求-1" class="rp-toc-item rp-link" title="要求" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">要求</span></a><a href="#设置本地控制" class="rp-toc-item rp-link" title="设置本地控制" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">设置本地控制</span></a><a href="#实体" class="rp-toc-item rp-link" title="实体" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">实体</span></a><a href="#车辆" class="rp-toc-item rp-link" title="车辆" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">车辆</span></a><a href="#能源站点" class="rp-toc-item rp-link" title="能源站点" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">能源站点</span></a><a href="#壁挂式充电桩wall-connector" class="rp-toc-item rp-link" title="壁挂式充电桩（Wall connector）" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">壁挂式充电桩（Wall connector）</span></a><a href="#元数据" class="rp-toc-item rp-link" title="元数据" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">元数据</span></a><a href="#动作列表" class="rp-toc-item rp-link" title="动作列表" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">动作列表</span></a><a href="#太阳能充电" class="rp-toc-item rp-link" title="太阳能充电" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">太阳能充电</span></a><a href="#能源仪表盘" class="rp-toc-item rp-link" title="能源仪表盘" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">能源仪表盘</span></a><a href="#数据更新" class="rp-toc-item rp-link" title="数据更新" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">数据更新</span></a><a href="#车辆数据" class="rp-toc-item rp-link" title="车辆数据" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">车辆数据</span></a><a href="#能源站点数据" class="rp-toc-item rp-link" title="能源站点数据" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">能源站点数据</span></a><a href="#已知限制" class="rp-toc-item rp-link" title="已知限制" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">已知限制</span></a><a href="#故障排除" class="rp-toc-item rp-link" title="故障排除" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排除</span></a><a href="#无效令牌" class="rp-toc-item rp-link" title="无效令牌" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">无效令牌</span></a><a href="#超时" class="rp-toc-item rp-link" title="超时" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">超时</span></a><a href="#超出流式传输配额" class="rp-toc-item rp-link" title="超出流式传输配额" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">超出流式传输配额</span></a><a href="#示例" class="rp-toc-item rp-link" title="示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">示例</span></a><a href="#常见用例" class="rp-toc-item rp-link" title="常见用例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">常见用例</span></a><a href="#自动化" class="rp-toc-item rp-link" title="自动化" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自动化</span></a><a href="#蓝图" class="rp-toc-item rp-link" title="蓝图" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">蓝图</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>
