@@ -89,7 +89,7 @@ function HomeLayout() {
           createElement(
             'p',
             { className: 'home-sponsors__qr-intro' },
-            '如果本站对你有帮助，欢迎扫码支持服务器与内容维护。',
+            '如果本站对你有帮助，欢迎扫码赞助 Home Assistant OS 极速版、加载项（应用）与站点内容的持续维护。',
           ),
           createElement(
             'div',
