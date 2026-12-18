@@ -30,7 +30,7 @@ og:
 
 | 微信支持 | 支付宝支持 |
 |----------|------------|
-| ![微信](./images/WeChat_Pay.jpg) | ![支付宝](./images/Ali_Pay.jpg) |
+| ![微信](/images/WeChat_Pay.jpg) | ![支付宝](/images/Ali_Pay.jpg) |
 
 ## 🙏 特别鸣谢
 

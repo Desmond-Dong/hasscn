@@ -37,10 +37,6 @@ export const globalNav = [
     link: "/roadmap.html"
   },
   {
-    text: '支持我',
-    link: '/sponsor',
-  },
-  {
     text: '关于',
     items: [
       {

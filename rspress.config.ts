@@ -119,6 +119,14 @@ export default defineConfig({
 
     socialLinks: [
       {
+        // 支持我：与 easytier.cn 相同的 Twemoji 红色爱心（iconify-icon 已全局加载）
+        icon: {
+          svg: '<iconify-icon icon="twemoji:red-heart" style="font-size:1.2em" aria-label="支持我"></iconify-icon>',
+        },
+        mode: 'link',
+        content: '/sponsor',
+      },
+      {
         icon: 'wechat',
         mode: 'link',
         content: '/community.html',

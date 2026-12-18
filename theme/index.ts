@@ -8,7 +8,7 @@ import {
   Search as PluginAlgoliaSearch,
   ZH_LOCALES,
 } from '@rspress/plugin-algolia/runtime';
-import { createElement } from 'react';
+import { createElement, useEffect } from 'react';
 import {
   globalNav,
   homeAssistantNav,
@@ -27,13 +27,25 @@ function resolveNavByPathname(pathname: string) {
 }
 
 function Layout(props: LayoutProps) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { site } = useSite();
 
   site.themeConfig = {
     ...site.themeConfig,
     nav: resolveNavByPathname(pathname),
   };
+
+  // Rspress 的 hash 链接只更新地址栏，这里补上锚点滚动（如首页「赞助」按钮定位到赞助区）
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const target = document.getElementById(id);
+    if (!target) return;
+    const timer = window.setTimeout(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash]);
 
   return createElement(OriginalLayout, props);
 }
@@ -42,7 +54,7 @@ function HomeLayout() {
   return createElement(OriginalHomeLayout, {
     afterFeatures: createElement(
       'section',
-      { className: 'home-sponsors' },
+      { className: 'home-sponsors', id: 'sponsor' },
       createElement(
         'div',
         { className: 'home-sponsors__inner' },
@@ -69,6 +81,40 @@ function HomeLayout() {
             '为 Home Assistant OS 极速版 与 OTA 服务 提供服务器长期支持。',
           ),
           createElement('span', { className: 'home-sponsors__link' }, '访问官网'),
+        ),
+        createElement(
+          'div',
+          { className: 'home-sponsors__qr' },
+          createElement('h3', { className: 'home-sponsors__qr-title' }, '扫码赞助'),
+          createElement(
+            'p',
+            { className: 'home-sponsors__qr-intro' },
+            '如果本站对你有帮助，欢迎扫码支持服务器与内容维护。',
+          ),
+          createElement(
+            'div',
+            { className: 'home-sponsors__qr-grid' },
+            createElement(
+              'figure',
+              { className: 'home-sponsors__qr-item' },
+              createElement('img', {
+                src: '/images/WeChat_Pay.jpg',
+                alt: '微信赞助',
+                loading: 'lazy',
+              }),
+              createElement('figcaption', null, '微信赞助'),
+            ),
+            createElement(
+              'figure',
+              { className: 'home-sponsors__qr-item' },
+              createElement('img', {
+                src: '/images/Ali_Pay.jpg',
+                alt: '支付宝赞助',
+                loading: 'lazy',
+              }),
+              createElement('figcaption', null, '支付宝赞助'),
+            ),
+          ),
         ),
       ),
     ),

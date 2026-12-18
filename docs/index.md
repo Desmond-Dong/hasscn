@@ -22,6 +22,9 @@ hero:
     - theme: alt
       text: 安装指南
       link: installations
+    - theme: sponsor
+      text: 💚 赞助
+      link: '#sponsor'
   image:
     src:
       light: /home-assistant-wordmark-vertical-color-on-light.png
