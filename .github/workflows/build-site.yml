@@ -68,13 +68,6 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
 
-      - name: Upload build output artifact
-        if: success()
-        uses: actions/upload-artifact@v7
-        with:
-          name: doc-build
-          path: doc_build
-
       - name: Publish build output to site-build branch
         uses: peaceiris/actions-gh-pages@v4.1.0
         with:
