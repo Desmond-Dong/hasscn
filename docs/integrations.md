@@ -145,6 +145,7 @@ layout: doc
 |--|--|--|
 | 飞牛 NAS | [![fn_nas](https://img.shields.io/badge/Marketplace-飞牛__nas-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=anxms&repository=fn_nas&category=integration) | 飞牛 NAS 设备集成，支持状态监控与管理|
 | 绿联 | [![iYan UGNAS](https://img.shields.io/badge/Marketplace-绿联__NAS-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=flamestsui&repository=iyan_ugnas&category=integration) | 绿联设备集成，支持状态监控与管理 |
+| UGreen NAS | [![UGreen NAS](https://img.shields.io/badge/Marketplace-UGreen%20NAS-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Tom-Bom-badil&repository=home-assistant_ugreen-nas&category=integration) | 绿联 NAS（UGOS 系统）监控集成，通过 UGOS 内置 API 读取运行数据，无需 SSH 或额外工具，附带现成仪表盘示例 |
 
 ### 网盘备份
 

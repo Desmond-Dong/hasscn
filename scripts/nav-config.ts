@@ -11,10 +11,6 @@ export const globalNav = [
         link: '/addoncn',
       },
       {
-        text: '汉化蓝图',
-        link: '/blueprints',
-      },
-      {
         text: '热门集成推荐',
         link: '/integrations',
       },
