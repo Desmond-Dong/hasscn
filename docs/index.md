@@ -33,6 +33,7 @@ hero:
     alt: Logo
 
 features:
+  # 第一行：系统与文档（新手入门三件套）
   - title: 📚 Home Assistant OS 极速版
     details: 专为中国用户优化的 Home Assistant OS 版本，享受极速丝滑的体验。
     icon: 🚀
@@ -45,22 +46,7 @@ features:
     details: 提供 Home Assistant 配套应用文档与使用说明，帮助你更好地配置移动端能力。
     icon: 📱
     link: /companion/
-  - title: 🎵 Music Assistant
-    details: 汇总 Music Assistant 汉化文档与配置教程，快速搭建本地智能音乐系统。
-    icon: 🎧
-    link: /music-assistant/
-  - title: 🔊 Sendspin
-    details: 了解 Open Home Foundation 开源的多房间同步音频协议，让全屋音箱播放同一首歌。
-    icon: 🔊
-    link: /sendspin
-  - title: 🔧 ESPHome
-    details: 整理 ESPHome 中文教程与设备示例，帮助你低成本接入更多智能硬件。
-    icon: 📟
-    link: /esphome/
-  - title: 🧑‍💻 贡献者
-    details: 帮助构建开放之家：代码、设计、文档、翻译或社区，无论你贡献什么，都从这里开始。
-    icon: 🧑‍💻
-    link: /contributors
+  # 第二行：应用与集成（扩展能力）
   - title: 🧩 Home Assistant OS 应用
     details: 专为国人优化的应用库，收录优质第三方应用与本人开发的加载项，开箱即用。
     icon: 🧩
@@ -69,6 +55,23 @@ features:
     details: 收录国人常用的社区集成，均可通过应用市场（Marketplace）一键添加。
     icon: 🏷️
     link: /integrations
+  - title: 🔧 ESPHome
+    details: 整理 ESPHome 中文教程与设备示例，帮助你低成本接入更多智能硬件。
+    icon: 📟
+    link: /esphome/
+  # 第三行：生态与社区
+  - title: 🎵 Music Assistant
+    details: 汇总 Music Assistant 汉化文档与配置教程，快速搭建本地智能音乐系统。
+    icon: 🎧
+    link: /music-assistant/
+  - title: 🔊 Sendspin
+    details: 了解 Open Home Foundation 开源的多房间同步音频协议，让全屋音箱播放同一首歌。
+    icon: 🔊
+    link: /sendspin
+  - title: 🧑‍💻 贡献者
+    details: 帮助构建开放之家：代码、设计、文档、翻译或社区，无论你贡献什么，都从这里开始。
+    icon: 🧑‍💻
+    link: /contributors
 ---
 # Home Assistant 中文网 - 汉化资源、文档与安装指南 | 老王杂谈说
 
