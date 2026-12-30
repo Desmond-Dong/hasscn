@@ -4,19 +4,6 @@ export const globalNav = [
     link: '/',
   },
   {
-    text: '汉化资源',
-    items: [
-      {
-        text: 'Home Assistant OS 应用',
-        link: '/addoncn',
-      },
-      {
-        text: '热门集成推荐',
-        link: '/integrations',
-      },
-    ],
-  },
-  {
     text: '下载专区',
     link: '/download',
   },

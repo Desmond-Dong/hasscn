@@ -61,6 +61,14 @@ features:
     details: 帮助构建开放之家：代码、设计、文档、翻译或社区，无论你贡献什么，都从这里开始。
     icon: 🧑‍💻
     link: /contributors
+  - title: 🧩 Home Assistant OS 应用
+    details: 专为国人优化的应用库，收录优质第三方应用与本人开发的加载项，开箱即用。
+    icon: 🧩
+    link: /addoncn
+  - title: 🏷️ 热门集成推荐
+    details: 收录国人常用的社区集成，均可通过应用市场（Marketplace）一键添加。
+    icon: 🏷️
+    link: /integrations
 ---
 # Home Assistant 中文网 - 汉化资源、文档与安装指南 | 老王杂谈说
 
