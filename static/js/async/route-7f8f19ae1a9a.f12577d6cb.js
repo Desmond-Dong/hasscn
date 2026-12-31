@@ -1,0 +1,17 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["djq"],{BbG(e,r,n){n.N(r);var s=n.r("X1"),t=n.r("l");function a(e){let r={a:"a",div:"div",h1:"h1",h3:"h3",iframe:"iframe",p:"p",...t.R(),...e.components};return(0,s.jsxs)(s.Fragment,{children:[(0,s.jsxs)(r.h1,{id:"社区亮点",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#社区亮点",children:"#"}),"社区亮点"]}),`
+`,(0,s.jsxs)(r.p,{children:["我们的社区非常有帮助且充满创意。如果你还没有来过，一定要到我们的",(0,s.jsx)(r.a,{href:"https://discord.gg/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"聊天室"}),"来看看，和我们一起交流。在这篇博文中，我想重点介绍社区近期的一些出色项目和视频。"]}),`
+`,(0,s.jsxs)(r.h3,{id:"scenegen---用于创建场景的命令行工具",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#scenegen---用于创建场景的命令行工具",children:"#"}),"SceneGen - 用于创建场景的命令行工具"]}),`
+`,(0,s.jsxs)(r.p,{children:["SceneGen 是由 ",(0,s.jsx)(r.a,{href:"https://github.com/acockburn",rel:"noopener noreferrer",target:"_blank",children:"Andrew Cockburn"})," 开发的一款新命令行工具，可帮助为 Home Assistant 创建场景配置。要使用它，你只需将房屋置于期望的状态，运行 SceneGen，它便会根据你当前的状态打印出场景配置。"]}),`
+`,(0,s.jsxs)(r.h3,{id:"视频",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#视频",children:"#"}),"视频"]}),`
+`,(0,s.jsxs)(r.p,{children:[(0,s.jsx)(r.a,{href:"https://partofthething.com",rel:"noopener noreferrer",target:"_blank",children:"Nick Touran"})," 一直在致力于将红外遥控器与 Home Assistant 集成。他将其做成了一个组件，应该会在几天后发布的下一版本中提供。与此同时，他写了一篇",(0,s.jsx)(r.a,{href:"https://partofthething.com/thoughts/?p=1010",rel:"noopener noreferrer",target:"_blank",children:"博文"}),"，并发布了一段展示这一新集成的视频，非常酷！"]}),`
+`,(0,s.jsxs)(r.div,{className:"videoWrapper",children:[`
+`,(0,s.jsx)(r.iframe,{width:"560",height:"315",src:"https://www.youtube.com/embed/6I_Lfpda0hc",frameBorder:"0",allowFullScreen:!0}),`
+`]}),`
+`,(0,s.jsxs)(r.p,{children:["来自 ",(0,s.jsx)(r.a,{href:"http://www.bruhautomation.com/",rel:"noopener noreferrer",target:"_blank",children:"BRUH Automation"})," 的 Ben 又发布了一段精彩的视频，介绍如何使用 MQTT 和 OwnTracks 开始在 Home Assistant 中跟踪你的位置。"]}),`
+`,(0,s.jsxs)(r.div,{className:"videoWrapper",children:[`
+`,(0,s.jsx)(r.iframe,{width:"560",height:"315",src:"https://www.youtube.com/embed/VaWdvVVYU3A",frameBorder:"0",allowFullScreen:!0}),`
+`]}),`
+`,(0,s.jsx)(r.p,{children:"Muhammed Kilic 制作了一段视频，介绍如何使用免费的动态 DNS 服务 DuckDNS 让您的 Home Assistant 实例可从互联网访问。"}),`
+`,(0,s.jsxs)(r.div,{className:"videoWrapper",children:[`
+`,(0,s.jsx)(r.iframe,{width:"560",height:"315",src:"https://www.youtube.com/embed/UM15pRk56h8",frameBorder:"0",allowFullScreen:!0}),`
+`]})]})}function h(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...t.R(),...e.components};return r?(0,s.jsx)(r,{...e,children:(0,s.jsx)(a,{...e})}):a(e)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2016-06-01-community-highlights.md"]={toc:[{id:"scenegen---用于创建场景的命令行工具",text:"SceneGen - 用于创建场景的命令行工具",depth:3},{id:"视频",text:"视频",depth:3}],title:"社区亮点",headingTitle:"社区亮点",frontmatter:{title:"社区亮点",description:"展示我们社区中一些出色的项目和视频。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"展示我们社区中一些出色的项目和视频。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},n.d(r,{},{default:h})}}]);

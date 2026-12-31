@@ -1,0 +1,80 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["8yx"],{e9T(e,s,a){a.N(s);var r=a.r("X1"),t=a.r("l");function n(e){let s={a:"a",em:"em",h1:"h1",h2:"h2",h3:"h3",h4:"h4",hr:"hr",img:"img",li:"li",p:"p",ul:"ul",...t.R(),...e.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)(s.h1,{id:"路线图-2024-年中更新让家认可的智能家居安心无忧以及更多精彩",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#路线图-2024-年中更新让家认可的智能家居安心无忧以及更多精彩",children:"#"}),"路线图 2024 年中更新：让家认可的智能家居、安心无忧，以及更多精彩！"]}),`
+`,(0,r.jsx)(s.p,{children:(0,r.jsx)(s.img,{src:"/home-assistant/images/blog/2024-06-roadmap-2024h1/banner.png",className:"no-shadow",alt:"Banner for Roadmap 2024 Midyear Update"})}),`
+`,(0,r.jsxs)(s.p,{children:["在四月的",(0,r.jsx)(s.a,{href:"https://www.youtube.com/watch?v=oa__fLArsFk&t=7649s",rel:"noopener noreferrer",target:"_blank",children:"Open Home 现状直播"}),"中，我们展示了 Home Assistant、开放协议以及 Home Assistant Link（前身为 Home Assistant Cloud）的路线图。如果你不确定什么是路线图，或者为什么我们不直接列出功能和日期——请阅读我们的",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-introduction.html",children:"Home Assistant 路线图"}),"介绍。"]}),`
+`,(0,r.jsxs)(s.p,{children:["社区中已经围绕这些路线图展开了大量精彩的讨论，我们非常鼓励你在本篇博客的评论中分享你的想法——因为它们将影响",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-introduction/index.html#how-are-roadmaps-made",children:"路线图随时间的演进"}),"。"]}),`
+`,(0,r.jsx)(s.p,{children:"你可以直接跳转到你最感兴趣的部分："}),`
+`,(0,r.jsxs)(s.ul,{children:[`
+`,(0,r.jsx)(s.li,{children:(0,r.jsx)(s.a,{href:"#home-assistant-a-home-approved-smart-home",children:'Home Assistant："获得家庭认可的智能家居"'})}),`
+`,(0,r.jsx)(s.li,{children:(0,r.jsx)(s.a,{href:"#home-assistant-link-peace-of-mind",children:'Home Assistant Link："安心无忧"'})}),`
+`,(0,r.jsx)(s.li,{children:(0,r.jsx)(s.a,{href:"#open-standards-certified-quality",children:'开放标准："认证品质"'})}),`
+`]}),`
+`,(0,r.jsxs)(s.p,{children:["~ ",(0,r.jsx)(s.a,{href:"https://github.com/madelena",rel:"noopener noreferrer",target:"_blank",children:"Madelena"})," & ",(0,r.jsx)(s.a,{href:"https://github.com/jlpouffier",rel:"noopener noreferrer",target:"_blank",children:"JLo"})]}),`
+`,(0,r.jsx)(s.p,{children:(0,r.jsx)(s.em,{children:"非常感谢在整个过程中向我们提供反馈的每一个人！"})}),`
+`,`
+`,(0,r.jsxs)(s.h2,{id:"home-assistant获得家庭认可的智能家居",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant获得家庭认可的智能家居",children:"#"}),'Home Assistant："获得家庭认可的智能家居"']}),`
+`,(0,r.jsx)(s.p,{children:(0,r.jsx)(s.img,{src:"/home-assistant/images/blog/2024-06-roadmap-2024h1/ha-roadmap-2024h1.png",className:"no-shadow",alt:"[Home Assistant Roadmap 2024 Midyear Update"})}),`
+`,(0,r.jsx)(s.p,{children:"Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、选择、可持续性）的最佳智能家居平台，并由一个乐于助人的开源用户社区提供支持。"}),`
+`,(0,r.jsx)(s.p,{children:"一个智能家居平台应该让用户能够观察、控制、自动化并预判家中的关键功能，从而为住户提供安全、保障、舒适、便利、个性化和无障碍体验。"}),`
+`,(0,r.jsxs)(s.p,{children:["通过用户研究，我们了解到，虽然 Home Assistant 对于那些优先考虑更好隐私和可定制性的人来说是一个强大的平台，但我们也发现，它在家庭中的普及则是另一回事。我们的用户常常费尽心思让 Home Assistant 对家庭其他成员更易使用，要么使用另一个应用作为用户界面，要么完全隐藏该平台的任何可见痕迹。我们将家庭其他成员对 Home Assistant 的接受程度称为",(0,r.jsx)(s.a,{href:"https://newsletter.openhomefoundation.org/open-home-approval-factor/",rel:"noopener noreferrer",target:"_blank",children:'"家庭认可度"（Home Approval Factor）'}),"。"]}),`
+`,(0,r.jsx)(s.p,{children:"因此，在 Home Assistant 未来的路线图中，我们建议我们的贡献者社区以及我们这些核心维护者，将精力集中在让 Home Assistant 更具家庭认可度上。这可以通过改善家庭所有成员都会接触的触点来实现，例如自动化、仪表盘和语音助手，同时为我们的高级用户和管理员保持平台的强大与深度。我们的计划分为以下几个方面："}),`
+`,(0,r.jsxs)(s.h3,{id:"仪表盘",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#仪表盘",children:"#"}),"仪表盘"]}),`
+`,(0,r.jsx)(s.p,{children:"自去年以来，我们一直在努力改造我们的仪表盘。接下来，我们将专注于让所有用户的仪表盘使用体验更好。"}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项让仪表盘的定制简单直观",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项让仪表盘的定制简单直观",children:"#"}),"当前优先事项：让仪表盘的定制简单直观"]}),`
+`,(0,r.jsxs)(s.p,{children:["借助新的分区（Sections）视图布局、更好的磁贴卡片，以及广受好评的",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2024-03-04-dashboard-chapter-1/index.html",children:"拖放"})," 🐉 功能，我们最近已开始着手让仪表盘定制变得简单直观。我们的目标是为仪表盘实现一个直观且有条理的网格系统。我们需要社区贡献来更新现有卡片以适配网格系统。"]}),`
+`,(0,r.jsxs)(s.h4,{id:"下一个优先事项让默认仪表盘更有用更相关",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#下一个优先事项让默认仪表盘更有用更相关",children:"#"}),"下一个优先事项：让默认仪表盘更有用、更相关"]}),`
+`,(0,r.jsx)(s.p,{children:"我们目前的默认仪表盘给用户两个选择：要么列出系统连接的每个实体，要么从零开始。借助仪表盘蓝图，我们知道可以让默认仪表盘比这更有用。我们需要你的意见来优化它们，从一开始就显示最相关的信息。"}),`
+`,(0,r.jsxs)(s.h4,{id:"后续优先事项改善用户访客和公开访问的隐私",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#后续优先事项改善用户访客和公开访问的隐私",children:"#"}),"后续优先事项：改善用户、访客和公开访问的隐私"]}),`
+`,(0,r.jsx)(s.p,{children:"无法为访客或家庭其他成员精细调整 Home Assistant 的访问权限，是许多用户反映的痛点。我们希望研究缓解这一问题的方法，同时提升家庭的隐私。"}),`
+`,(0,r.jsxs)(s.h3,{id:"语音助手",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#语音助手",children:"#"}),"语音助手"]}),`
+`,(0,r.jsxs)(s.p,{children:["自去年以来，我们通过",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2022-12-20-year-of-voice/index.html",children:'"语音之年"'}),"计划从零构建了我们的语音助手框架。现在基础设施已经就绪，我们希望确保它对每个人都可用（在 Alexa 和 Google Assistant 消亡之前 😜）。"]}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项-1改进-assist-的开箱即用能力",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项-1改进-assist-的开箱即用能力",children:"#"}),"当前优先事项 1：改进 Assist 的开箱即用能力"]}),`
+`,(0,r.jsxs)(s.p,{children:["我们的",(0,r.jsx)(s.a,{href:"https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669",rel:"noopener noreferrer",target:"_blank",children:"研究表明"}),"，用户最感兴趣的是我们改进 Assist 的开箱即用能力，例如计时器、提醒和音乐控制。"]}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项-2让-assist-更容易上手",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项-2让-assist-更容易上手",children:"#"}),"当前优先事项 2：让 Assist 更容易上手"]}),`
+`,(0,r.jsx)(s.p,{children:"目前，要开始使用语音，你需要安装或配置若干东西。我们希望让设置和入门更简单。已经有一些不错的硬件选择可以开始使用语音，但我们正在探索构建自己的语音卫星硬件，以创造更即插即用的体验。"}),`
+`,(0,r.jsxs)(s.h3,{id:"自动化",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#自动化",children:"#"}),"自动化"]}),`
+`,(0,r.jsx)(s.p,{children:"自动化是家庭自动化行业的基石之一。让你的家按你期望的时间和方式自动运行，无论用户经验水平如何，都既令人着迷又极具回报。如今，Home Assistant 的自动化引擎是市场上最强大的引擎之一。然而，这也有代价：它不是最容易上手的。"}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项-1让自动化更容易整理",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项-1让自动化更容易整理",children:"#"}),"当前优先事项 1：让自动化更容易整理"]}),`
+`,(0,r.jsxs)(s.p,{children:["随着用户智能家居的发展，他们会创建更多自动化。我们的自动化以一个大表格列出，随着增长很容易变得杂乱。今年早些时候，我们做了大量工作来改进自动化的组织，包括",(0,r.jsx)(s.a,{href:"https://youtu.be/g3Xo0ArcMaY?si=OrqvNDASLFvyKhEs",rel:"noopener noreferrer",target:"_blank",children:"标签、筛选器和分类"}),"，这不仅让自动化更容易整理，也让 Home Assistant 设置中几乎所有的表格受益。"]}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项-2让自动化更容易创建",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项-2让自动化更容易创建",children:"#"}),"当前优先事项 2：让自动化更容易创建"]}),`
+`,(0,r.jsx)(s.p,{children:"虽然我们在今年早些时候在让自动化更容易创建方面取得了进展，但我们需要一个更全面的努力，包括完整的产品开发周期——研究、探索、构思和验证——以便自信地做出设计和实现决策。目前，许多看似简单的自动化可能过于复杂而难以创建和调试，还有很大的改进空间。我们预见，当这项工作完成时，管理员和家庭成员都能轻松创建自动化。"}),`
+`,(0,r.jsx)(s.hr,{}),`
+`,(0,r.jsxs)(s.h3,{id:"研究",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#研究",children:"#"}),"研究"]}),`
+`,(0,r.jsx)(s.p,{children:"为了做出明智的产品决策，我们需要将工作建立在扎实的研究之上。因此，我们一直在建设我们的研究能力，包括用户研究和技术研究两个方面。"}),`
+`,(0,r.jsxs)(s.h4,{id:"用户研究",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#用户研究",children:"#"}),"用户研究"]}),`
+`,(0,r.jsx)(s.p,{children:"为了让我们社区中的每个人都能做出正确的产品、设计和工程决策，我们需要对我们真正的用户有清晰的认识。去年，我们做了一些初步研究，主要聚焦于仪表盘。今年，我们希望通过完整的用户基础研究来获得全貌。"}),`
+`,(0,r.jsx)(s.p,{children:"其次，在 Open Home 的三大价值观——隐私、选择和可持续性——中，我们对选择有相当扎实的理解，对可持续性也有一些理解，而隐私的概念则可以从更多的清晰度中受益。我们希望更好地理解隐私对一个家庭及其住户究竟意味着什么。"}),`
+`,(0,r.jsxs)(s.h4,{id:"技术研究研发",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#技术研究研发",children:"#"}),"技术研究（研发）"]}),`
+`,(0,r.jsxs)(s.p,{children:["是的，大语言模型（LLM）是一个热门趋势，但这并不是我们探索它们的原因。我们知道它们可以解决家庭中非常有趣的问题，而且凭借用户在历史记录中收集的大量数据，我们相信 Home Assistant 之下还有许多尚未发掘的潜力，它具有成为 AI 智能家居平台的独特优势。",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2024-06-07-ai-agents-for-the-smart-home/index.html",children:"我们的 AI 愿景"}),"为我们接下来在 AI 和 LLM 方面要做的事情奠定了基础。"]}),`
+`,(0,r.jsx)(s.p,{children:"为了帮助 AI 做出更好的决策，我们需要更好地理解每个设备实际上是什么的上下文。为此，我们需要完善我们的信息架构。例如，我们最近推出了楼层功能，帮助 Home Assistant 更好地理解你的房子。这不是一项小任务，但它对于在家庭中实现更好的语音甚至 AI 可能至关重要。"}),`
+`,(0,r.jsx)(s.hr,{}),`
+`,(0,r.jsxs)(s.h2,{id:"home-assistant-link安心无忧",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-link安心无忧",children:"#"}),'Home Assistant Link："安心无忧"']}),`
+`,(0,r.jsxs)(s.p,{children:[(0,r.jsx)(s.a,{href:"https://www.nabucasa.com/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Link"})," 由我们的商业合作伙伴 Nabu Casa 提供支持，为大众带来通常只有拥有昂贵硬件的高级用户才能享受的 Home Assistant 高级功能，同时在隐私上毫不妥协。"]}),`
+`,(0,r.jsx)(s.p,{children:"目前，Home Assistant Link 提供了在世界任何地方访问你的 Home Assistant 实例的最简单、最安全的方式，并可连接第三方云语音助手，如 Google 和 Alexa 的产品。Link 最新增加的能力是卸载语音转文字和文字转语音这类资源密集型任务。这让我们的用户可以在家中使用低功耗硬件，例如仅耗电三瓦的 Home Assistant Green，却能执行通常需要数百瓦家庭服务器才能完成的任务。"}),`
+`,(0,r.jsx)(s.p,{children:"对于 Home Assistant Link 的下一阶段，我们希望继续构建符合上述使命的功能。即将开展的计划主题围绕为我们的用户提供安心保障："}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项强化安全性",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项强化安全性",children:"#"}),"当前优先事项：强化安全性"]}),`
+`,(0,r.jsx)(s.p,{children:"我们希望强化安全性，为远程访问提供更多控制，并为你的 Nabu Casa 账户提供双因素认证（2FA）。"}),`
+`,(0,r.jsxs)(s.h4,{id:"下一个优先事项加密云备份",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#下一个优先事项加密云备份",children:"#"}),"下一个优先事项：加密云备份"]}),`
+`,(0,r.jsx)(s.p,{children:"这将让用户的 Home Assistant 安装更具韧性，即使实例完全崩溃，也可以从云端恢复。"}),`
+`,(0,r.jsxs)(s.h4,{id:"后续优先事项通过-link-进行监控",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#后续优先事项通过-link-进行监控",children:"#"}),"后续优先事项：通过 Link 进行监控"]}),`
+`,(0,r.jsx)(s.p,{children:"如果你的 Home Assistant 实例宕机，我们将能够检测到并发送电子邮件通知。这让你可以监控停机时间，并有望在未来避免更多停机，让你的全家保持愉快 😁。"}),`
+`,(0,r.jsxs)(s.p,{children:["如果你目前是 Home Assistant Link 的订阅用户，再次感谢你对本项目的大力支持，请告诉我们如何改进我们的服务。如果你还没有订阅，可以",(0,r.jsx)(s.a,{href:"https://nabucasa.com",rel:"noopener noreferrer",target:"_blank",children:"在这里"}),"了解！"]}),`
+`,(0,r.jsx)(s.hr,{}),`
+`,(0,r.jsxs)(s.h2,{id:"开放标准认证品质",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#开放标准认证品质",children:"#"}),'开放标准："认证品质"']}),`
+`,(0,r.jsx)(s.p,{children:"我们相信开放标准对于为开放家居的未来提供选择至关重要，这就是为什么我们在支持现有和新兴标准上投入了大量工作。它们为制造商提供了广泛兼容性的途径，同时也通过确保设备的持久性为用户提供了安心保障。"}),`
+`,(0,r.jsx)(s.p,{children:"我们所有团队目前都在为认证而努力工作——我们要确保我们所有的开放标准实现都达到行业标准。"}),`
+`,(0,r.jsxs)(s.h3,{id:"zigbee",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#zigbee",children:"#"}),"Zigbee"]}),`
+`,(0,r.jsxs)(s.p,{children:["对于 Zigbee，我们已经通过 ",(0,r.jsx)(s.a,{href:"https://www.home-assistant.io/skyconnect/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Connect ZBT-1"}),"（前身为 SkyConnect）拥有成熟的硬件解决方案。我们继续贡献代码并完善 ZHA 和 Zigpy——Home Assistant 中驱动 Zigbee 的软件。"]}),`
+`,(0,r.jsxs)(s.h3,{id:"matter",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#matter",children:"#"}),"Matter"]}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项-1认证",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项-1认证",children:"#"}),"当前优先事项 1：认证"]}),`
+`,(0,r.jsx)(s.p,{children:"Matter 通过我们的 Matter Server 提供，该服务器随标准一同演进，我们将继续成为采用最新 Matter 标准的首个家庭自动化系统。我们的 Home Assistant Connect ZBT-1 硬件也通过对 Matter over Thread 的支持来支持该标准。"}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项-2设备配对",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项-2设备配对",children:"#"}),"当前优先事项 2：设备配对"]}),`
+`,(0,r.jsx)(s.p,{children:"仍有一些重大挑战需要解决，例如设备配对，目前过于复杂，我们正在与行业合作改进这一点。"}),`
+`,(0,r.jsxs)(s.h3,{id:"z-wave",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#z-wave",children:"#"}),"Z-Wave"]}),`
+`,(0,r.jsxs)(s.h4,{id:"当前优先事项认证",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#当前优先事项认证",children:"#"}),"当前优先事项：认证"]}),`
+`,(0,r.jsxs)(s.p,{children:["今年，我们在支持 Z-Wave 方面发布了多项重大公告。我们于今年二月加入了 Z-Wave Alliance，并一直在",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2024-05-08-zwave-is-not-dead.html",children:"努力改进我们的 Z-Wave JS 软件"}),"。"]}),`
+`,(0,r.jsxs)(s.h4,{id:"下一个优先事项用于-z-wave-的-home-assistant-connect-硬件",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#下一个优先事项用于-z-wave-的-home-assistant-connect-硬件",children:"#"}),"下一个优先事项：用于 Z-Wave 的 Home Assistant Connect 硬件"]}),`
+`,(0,r.jsx)(s.p,{children:"为了为该协议构建最无缝的用户体验，我们正在构建自己的 Z-Wave 棒，用于将设备连接到 Home Assistant。这款新的 Z-Wave 棒将加入我们的 Home Assistant Connect 产品家族。"}),`
+`,(0,r.jsx)(s.hr,{}),`
+`,(0,r.jsxs)(s.h2,{id:"接下来是什么",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#接下来是什么",children:"#"}),"接下来是什么？"]}),`
+`,(0,r.jsx)(s.p,{children:"我们的路线图是对我们所关注产品领域贡献的公开邀请。它概述了 Home Assistant 项目的核心维护者在不久的将来将要开展的工作。这是我们的贡献者和我们这些项目维护者共同规划未来的工具。由于这是一份动态文档，我们将每半年重新审视并更新我们的路线图。"}),`
+`,(0,r.jsxs)(s.p,{children:["有关路线图如何制定以及你如何贡献的更多信息，请查看",(0,r.jsx)(s.a,{href:"/home-assistant/blog/2024-06-12-roadmap-introduction.html",children:"这篇博客文章"}),"。"]})]})}function i(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...t.R(),...e.components};return s?(0,r.jsx)(s,{...e,children:(0,r.jsx)(n,{...e})}):n(e)}i.__RSPRESS_PAGE_META={},i.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2024-06-12-roadmap-2024h1.md"]={toc:[{id:"home-assistant获得家庭认可的智能家居",text:'Home Assistant："获得家庭认可的智能家居"',depth:2},{id:"仪表盘",text:"仪表盘",depth:3},{id:"当前优先事项让仪表盘的定制简单直观",text:"当前优先事项：让仪表盘的定制简单直观",depth:4},{id:"下一个优先事项让默认仪表盘更有用更相关",text:"下一个优先事项：让默认仪表盘更有用、更相关",depth:4},{id:"后续优先事项改善用户访客和公开访问的隐私",text:"后续优先事项：改善用户、访客和公开访问的隐私",depth:4},{id:"语音助手",text:"语音助手",depth:3},{id:"当前优先事项-1改进-assist-的开箱即用能力",text:"当前优先事项 1：改进 Assist 的开箱即用能力",depth:4},{id:"当前优先事项-2让-assist-更容易上手",text:"当前优先事项 2：让 Assist 更容易上手",depth:4},{id:"自动化",text:"自动化",depth:3},{id:"当前优先事项-1让自动化更容易整理",text:"当前优先事项 1：让自动化更容易整理",depth:4},{id:"当前优先事项-2让自动化更容易创建",text:"当前优先事项 2：让自动化更容易创建",depth:4},{id:"研究",text:"研究",depth:3},{id:"用户研究",text:"用户研究",depth:4},{id:"技术研究研发",text:"技术研究（研发）",depth:4},{id:"home-assistant-link安心无忧",text:'Home Assistant Link："安心无忧"',depth:2},{id:"当前优先事项强化安全性",text:"当前优先事项：强化安全性",depth:4},{id:"下一个优先事项加密云备份",text:"下一个优先事项：加密云备份",depth:4},{id:"后续优先事项通过-link-进行监控",text:"后续优先事项：通过 Link 进行监控",depth:4},{id:"开放标准认证品质",text:'开放标准："认证品质"',depth:2},{id:"zigbee",text:"Zigbee",depth:3},{id:"matter",text:"Matter",depth:3},{id:"当前优先事项-1认证",text:"当前优先事项 1：认证",depth:4},{id:"当前优先事项-2设备配对",text:"当前优先事项 2：设备配对",depth:4},{id:"z-wave",text:"Z-Wave",depth:3},{id:"当前优先事项认证",text:"当前优先事项：认证",depth:4},{id:"下一个优先事项用于-z-wave-的-home-assistant-connect-硬件",text:"下一个优先事项：用于 Z-Wave 的 Home Assistant Connect 硬件",depth:4},{id:"接下来是什么",text:"接下来是什么？",depth:2}],title:"路线图 2024 年中更新：让家认可的智能家居、安心无忧，以及更多精彩！",headingTitle:"路线图 2024 年中更新：让家认可的智能家居、安心无忧，以及更多精彩！",frontmatter:{title:"路线图 2024 年中更新：让家认可的智能家居、安心无忧，以及更多精彩！",description:"我们的首份详细路线图，勾勒出 Home Assistant 项目持续开发的方向 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"我们的首份详细路线图，勾勒出 Home Assistant 项目持续开发的方向 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},a.d(s,{},{default:i})}}]);

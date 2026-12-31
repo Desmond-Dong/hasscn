@@ -1,0 +1,1617 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["zfx"],{C1(e,t,r){r.N(t);var s=r.r("X1"),o=r.r("l");function n(e){let t={a:"a",code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...o.R(),...e.components};return(0,s.jsxs)(s.Fragment,{children:[(0,s.jsxs)(t.h1,{id:"home-assistant-core-20235-完整更新日志",children:[(0,s.jsx)(t.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-core-20235-完整更新日志",children:"#"}),"Home Assistant Core 2023.5 完整更新日志"]}),`
+`,(0,s.jsx)(t.p,{children:"以下是 Home Assistant Core 2023.5 版本中包含的所有更改。"}),`
+`,(0,s.jsxs)(t.p,{children:[`如需更易读的摘要，请参阅：
+`,(0,s.jsx)(t.a,{href:"/home-assistant/blog/2023-05-03-release-20235/index.html",children:"本版本的发布说明博客"}),"。"]}),`
+`,(0,s.jsxs)(t.h2,{id:"完整变更日志",children:[(0,s.jsx)(t.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#完整变更日志",children:"#"}),"完整变更日志"]}),`
+`,(0,s.jsxs)(t.ul,{children:[`
+`,(0,s.jsx)(t.li,{children:"为 qBittorrent 添加配置流程（[@chrisx8] - [#82560]）"}),`
+`,(0,s.jsx)(t.li,{children:"将版本提升至 2023.5.0dev0（[@frenck] - [#90477]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 ProxmoxEntity 移至 entity.py（[@dougiteixeira] - [#90480]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除不必要的回调装饰器（[@raman325] - [#90478]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Snapcast 添加配置流程（[@luar123] - [#80288]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 frontier_silicon 配置流程添加重新认证（[@wlcrs] - [#90443]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 niko home control 添加可调光灯具支持（[@jellenijhof12] - [#90141]）"}),`
+`,(0,s.jsx)(t.li,{children:"通过 ultraheat-api 添加 Landis+Gyr MWh 读数（[@vpathuis] - [#89937]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加新的 control4 辅助函数（[@nalin29] - [#90234]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用多进程加快 hassfest.dependencies 的速度（[@akx] - [#81486]）"}),`
+`,(0,s.jsx)(t.li,{children:"重命名 hassfest _validate_dependencies_exist（[@emontnemery] - [#90503]）"}),`
+`,(0,s.jsx)(t.li,{children:"为单位系统添加首选风速单位（[@emontnemery] - [#90504]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 Accuweather 集成内部使用公制单位（[@bieniu] - [#90444]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 BMW/Mini 添加电动车充电远程服务（[@rikroe] - [#88759]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免在 owntracks 使用 mqtt 时在回调中创建任务（[@bdraco] - [#90548]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免在发现辅助函数中创建更多任务（[@bdraco] - [#90552]）"}),`
+`,(0,s.jsx)(t.li,{children:"将图标常量移至实体属性（[@epenet] - [#90518]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 PyVicare 提升至 2.25.0（[@oischinger] - [#90536]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 ruff 更新至 v0.0.260（[@frenck] - [#90566]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 codecov 任务添加 CI 超时（[@frenck] - [#90572]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 black 更新至 23.3.0（[@frenck] - [#90569]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 snapcast 分组和客户端使用更有意义的状态（[@luar123] - [#77449]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sentry-sdk 更新至 1.18.0（[@frenck] - [#90571]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 orjson 更新至 3.8.9（[@frenck] - [#90570]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 simplepush 添加附件（[@tymm] - [#81033]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保数值传感器具有有效值（[@epenet] - [#85605]）"}),`
+`,(0,s.jsx)(t.li,{children:"将归因常量移至实体属性（[@epenet] - [#90519]）"}),`
+`,(0,s.jsxs)(t.li,{children:["使用 ",(0,s.jsx)(t.code,{children:"get_ha_sensor_data"})," 方法更新 glances 传感器（[@engrbm87] - [#83983]）"]}),`
+`,(0,s.jsx)(t.li,{children:"重构 vicare 配置流程测试（[@oischinger] - [#90568]）"}),`
+`,(0,s.jsxs)(t.li,{children:["从 ",(0,s.jsx)(t.code,{children:"async_migrate_entry"})," 中移除对 ",(0,s.jsx)(t.code,{children:"async_update_entry"})," 的不必要调用（[@emontnemery] - [#90575]）"]}),`
+`,(0,s.jsx)(t.li,{children:"从 google_assistant 中移除一些无用代码（[@emontnemery] - [#90581]）"}),`
+`,(0,s.jsxs)(t.li,{children:["从实体中移除 ",(0,s.jsx)(t.strong,{children:"eq"})," 双下划线方法（[@emontnemery] - [#90585]）"]}),`
+`,(0,s.jsx)(t.li,{children:"添加 ComponentProtocol 以改进类型检查（[@epenet] - [#90586]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 xbox_live 集成（[@MartinHjelmare] - [#90592]）"}),`
+`,(0,s.jsx)(t.li,{children:"TTS：允许解析引擎并测试支持的选项（[@balloob] - [#90539]）"}),`
+`,(0,s.jsx)(t.li,{children:"对话：允许获取代理信息（[@balloob] - [#90540]）"}),`
+`,(0,s.jsx)(t.li,{children:"语音助手：改进错误处理（[@balloob] - [#90541]）"}),`
+`,(0,s.jsx)(t.li,{children:"在存在大量 glob 匹配器时加快实体过滤速度（[@bdraco] - [#90615]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用 webrtcvad 在管道中检测静音（[@synesthesiam] - [#90610]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 securetar 提升至 2023.3.0（[@bdraco] - [#90612]）"}),`
+`,(0,s.jsx)(t.li,{children:"调整日志簿处理器中的上下文 ID 变量名以提高可读性（[@bdraco] - [#90617]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用 async_timeout 替代 asyncio.wait_for（[@starkillerOG] - [#90496]）"}),`
+`,(0,s.jsx)(t.li,{children:"加快备份速度（[@bdraco] - [#90613]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理记录器统计中的一些重复代码（[@bdraco] - [#90549]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复语音助手错误变量（[@balloob] - [#90658]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Android TV 重命名为 Android Debug Bridge（[@tronikos] - [#90657]）"}),`
+`,(0,s.jsx)(t.li,{children:"Reolink 后期评审意见（[@starkillerOG] - [#90668]）"}),`
+`,(0,s.jsx)(t.li,{children:"弃用 imap_content 传感器（[@jbouwh] - [#90429]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 dwd_weather_warnings 依赖 dwdwfsapi 升级至 1.0.6（[@andarotajo] - [#90683]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加对 Supla 车库门的支持（[@alh84001] - [#90593]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Obihai 添加 DHCP 发现（[@ejpenney] - [#88984]）"}),`
+`,(0,s.jsx)(t.li,{children:"为购物清单添加排序列表服务（[@mib1185] - [#90671]）"}),`
+`,(0,s.jsx)(t.li,{children:"使服务字段过滤参数互斥（[@emontnemery] - [#90728]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 LIFX 传感器更新协调器（[@Djelibeybi] - [#90740]）"}),`
+`,(0,s.jsx)(t.li,{children:"从音频流函数运行管道（[@balloob] - [#90748]）"}),`
+`,(0,s.jsx)(t.li,{children:"将自己添加为 rest 的代码所有者（[@epenet] - [#90770]）"}),`
+`,(0,s.jsxs)(t.li,{children:["为持续时间传感器设备类添加 ",(0,s.jsx)(t.code,{children:"ms"})," 单位注释（[@raman325] - [#90757]）"]}),`
+`,(0,s.jsx)(t.li,{children:"为发现数据类使用 slots（[@bdraco] - [#90751]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sqlalchemy 提升至 2.0.8（[@bdraco] - [#90756]）"}),`
+`,(0,s.jsx)(t.li,{children:"初步支持 Matter 窗帘（[@hidaris] - [#90262]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 core 作为 stt 集成的代码所有者（[@MartinHjelmare] - [#90777]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 rest 测试中使用域常量（[@epenet] - [#90765]）"}),`
+`,(0,s.jsx)(t.li,{children:"重命名 renault 协调器和基础实体（[@epenet] - [#90760]）"}),`
+`,(0,s.jsx)(t.li,{children:"迁移旧版 stt（[@MartinHjelmare] - [#90776]）"}),`
+`,(0,s.jsx)(t.li,{children:"防止旧版设备追踪器创建数百个执行器任务（[@bdraco] - [#90690]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Supla 基础实体提取到独立文件（[@alh84001] - [#90781]）"}),`
+`,(0,s.jsx)(t.li,{children:"对 matter 固定装置运行 prettier（[@emontnemery] - [#90784]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 lock/services.yaml 中移除旧版服务（[@emontnemery] - [#90779]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复部分 prettier 运行的 glob 展开（[@emontnemery] - [#90787]）"}),`
+`,(0,s.jsx)(t.li,{children:"重构 MQTT 配置合并及默认值添加（[@jbouwh] - [#90529]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 locationsharinglib 提升至 5.0.0（[@GuyKh] - [#90790]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 Landis+Gyr 热量表中的 getattr（[@vpathuis] - [#90637]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新至 goodwe v0.2.31（[@mletenay] - [#90808]）"}),`
+`,(0,s.jsx)(t.li,{children:"将自己从 vicare 代码所有者中移除（[@oischinger] - [#90755]）"}),`
+`,(0,s.jsx)(t.li,{children:"为常见辅助任务添加名称（[@bdraco] - [#90803]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 dwd_weather_warnings 常量移至独立文件（[@andarotajo] - [#90810]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进日历触发器测试中的类型提示（[@epenet] - [#90827]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复图像处理测试中残留的定时器（[@epenet] - [#90829]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复邮箱测试中残留的定时器（[@epenet] - [#90830]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进 HomeKit（除）加湿器的最小/最大湿度处理（[@stackia] - [#90854]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 ISY994 相对湿度使用内置百分比单位（[@shbatm] - [#90863]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复传感器测试中残留的定时器（[@epenet] - [#90856]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许导入已弃用的 audioop 模块（[@emontnemery] - [#90869]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 voice_assistant 测试中使用 send_json_auto_id（[@emontnemery] - [#90857]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复日历测试中残留的定时器（[@epenet] - [#90845]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 fnvhash 切换到 fnv-hash-fast（[@bdraco] - [#90761]）"}),`
+`,(0,s.jsx)(t.li,{children:"Android TV Remote 集成（[@tronikos] - [#89935]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 PrusaLink 中无主机名时添加设备名称回退（[@piitaya] - [#90831]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 device_tracker 中残留的定时器（[@epenet] - [#90824]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 xiaomi-ble 提升至 0.17.0（[@Ernst79] - [#90806]）"}),`
+`,(0,s.jsx)(t.li,{children:"将枚举映射器移至独立文件以避免循环依赖（[@jesserockz] - [#90890]）"}),`
+`,(0,s.jsx)(t.li,{children:"将本地日历诊断移至 pytest.mark.freezetime（[@allenporter] - [#90886]）"}),`
+`,(0,s.jsx)(t.li,{children:'回退"将本地日历诊断移至 pytest.mark.freezetime"（[@bdraco] - [#90899]）'}),`
+`,(0,s.jsx)(t.li,{children:"为 CO2signal 添加实体名称翻译（[@mib1185] - [#90877]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 StorageCollection() 中未使用的 logger 参数（[@emontnemery] - [#90913]）"}),`
+`,(0,s.jsx)(t.li,{children:"重写邮箱测试（[@epenet] - [#90906]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 coronavirus 集成（[@emontnemery] - [#90934]）"}),`
+`,(0,s.jsxs)(t.li,{children:["允许在 ",(0,s.jsx)(t.code,{children:"StorageCollection"})," 中存储非无类型 ",(0,s.jsx)(t.code,{children:"dict"})," 的其他项目（[@emontnemery] - [#90932]）"]}),`
+`,(0,s.jsx)(t.li,{children:"允许 TTS 请求在后台解析（[@balloob] - [#90944]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 mypy 更新至 1.2.0（[@cdce8p] - [#90947]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 voice_assistant 添加管道存储（[@emontnemery] - [#90844]）"}),`
+`,(0,s.jsx)(t.li,{children:"重构云 Alexa 和 Google 的公开实体处理（[@emontnemery] - [#89877]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 CI 中添加 mysql 8.0.32（[@bdraco] - [#90898]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 androidtvremote2 提升至 0.0.5（[@tronikos] - [#90922]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进 proxmoxve 泛型类型（[@cdce8p] - [#90948]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复云中残留的定时器（[@epenet] - [#90822]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 plant 常量移至独立文件（[@joostlek] - [#91008]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 xiaomi_miio 中禁用延迟发现（[@mrwogu] - [#82601]）"}),`
+`,(0,s.jsx)(t.li,{children:"当值未更改/未计算时，过滤后的值不再四舍五入（[@dgomes] - [#76164]）"}),`
+`,(0,s.jsx)(t.li,{children:"Android TV Remote：将 androidtvremote2 提升至 0.0.7（[@tronikos] - [#91001]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 Advantage Air 空调中处理所有三种运行模式（[@Bre77] - [#91107]）"}),`
+`,(0,s.jsx)(t.li,{children:"获取历史记录时要求提供实体 ID 列表（[@bdraco] - [#90992]）"}),`
+`,(0,s.jsx)(t.li,{children:"慢速实体更新警告改回使用 call_later（[@bdraco] - [#91067]）"}),`
+`,(0,s.jsx)(t.li,{children:"在配置流程中澄清 HomeKit 包含行为（[@bdraco] - [#91106]）"}),`
+`,(0,s.jsx)(t.li,{children:"当 BPUP 存活时缩短 bond 回退轮询间隔（[@bdraco] - [#90871]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 tasmota 发现回调函数转换为普通函数（[@bdraco] - [#90865]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 homekit 任务添加名称以更好地追踪启动问题（[@bdraco] - [#90802]）"}),`
+`,(0,s.jsx)(t.li,{children:"减少 MQTT 相关发现任务的创建（[@bdraco] - [#90801]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 transmission-rpc 提升至 4.1.5（[@Mic92] - [#91088]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 homematicip 提升至 1.0.14（[@hahn-th] - [#91140]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Advantage Air 提升至 0.4.2（[@Bre77] - [#91144]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sqlalchemy 提升至 2.0.9（[@bdraco] - [#91151]）"}),`
+`,(0,s.jsx)(t.li,{children:"为新的 MariaDB/MySQL 数据库减少存储 state_attributes 和 event_data 的空间（[@bdraco] - [#91150]）"}),`
+`,(0,s.jsx)(t.li,{children:"在新安装中减少旧版数据库列的开销（[@bdraco] - [#90246]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 orjson 提升至 3.8.10（[@bdraco] - [#91132]）"}),`
+`,(0,s.jsx)(t.li,{children:"语音助手：要求采样率作为输入（[@balloob] - [#91182]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复不稳定的 filesize 测试（[@epenet] - [#91200]）"}),`
+`,(0,s.jsx)(t.li,{children:"在记录器测试中使用 tmp_path（[@epenet] - [#91202]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除测试中不正确的常量使用（[@epenet] - [#91198]）"}),`
+`,(0,s.jsx)(t.li,{children:"将自己从 LIFX 集成代码所有者中移除（[@Djelibeybi] - [#91143]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 UniFi 客户端追踪器 host_name 缺失问题（[@Kane610] - [#91188]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 aioswitcher 提升至 3.3.0（[@regevbr] - [#91215]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 spotipy 更新至 2.23.0（[@frenck] - [#91217]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Pillow 更新至 9.5.0（[@frenck] - [#91218]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理 mqtt CONFIG_SCHEMA_ENTRY（[@jbouwh] - [#90791]）"}),`
+`,(0,s.jsx)(t.li,{children:"使 HA 核心中的数据类使用 slots（[@rlippmann] - [#91208]）"}),`
+`,(0,s.jsx)(t.li,{children:"Voip 集成（[@synesthesiam] - [#90945]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 withings 测试中的配置条目卸载（[@epenet] - [#91210]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 azure event hub 测试中条目已卸载（[@epenet] - [#91224]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免历史 API 调用多次往返数据库（[@bdraco] - [#91193]）"}),`
+`,(0,s.jsx)(t.li,{children:"在周期性清理任务中调用 sqlite pragma optimize（[@bdraco] - [#91245]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许通过 UI 配置公开给 voice_assistant 的实体（[@emontnemery] - [#91233]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 rest 中捕获 ssl 错误（[@mib1185] - [#91074]）"}),`
+`,(0,s.jsx)(t.li,{children:"为后台服务调用任务添加名称（[@bdraco] - [#91252]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 zwave-js 卸载时抑制 CancelledError（[@epenet] - [#91222]）"}),`
+`,(0,s.jsx)(t.li,{children:"在测试中使用 tmp_path（[@epenet] - [#91203]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 derivative 中使用 RestoreSensor（[@gjohansson-ST] - [#91071]）"}),`
+`,(0,s.jsx)(t.li,{children:"重命名 MQTT 条目模拟并进行清理（[@jbouwh] - [#91223]）"}),`
+`,(0,s.jsxs)(t.li,{children:["在 Obihai 和 Sonos 中于执行器中运行 ",(0,s.jsx)(t.code,{children:"socket.gethostbyname"}),"（[@farmio] - [#91190]）"]}),`
+`,(0,s.jsx)(t.li,{children:"将 zwave-me-ws 版本更新至 0.4.2（[@lawfulchaos] - [#91068]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Brottsplatskartan 添加配置流程（[@gjohansson-ST] - [#70233]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 codecov/codecov-action 从 3.1.1 提升至 3.1.2（@dependabot - [#91258]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 hass-nabucasa 从 0.63.1 提升至 0.64.1（[@ludeeus] - [#91271]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Lutron 键盘 LED 状态在启动时始终为关闭的问题（[@mikeknoop] - [#91149]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 vesync 集成添加平台状态测试（[@chuckdeal97] - [#90466]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许 OpenAI 多实例（[@balloob] - [#90609]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许 mqtt 实体使用 None 设备类和 UOM（[@jbouwh] - [#91240]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 honeywell 添加测试（[@mkmer] - [#87209]）"}),`
+`,(0,s.jsx)(t.li,{children:"SQL 出错时保留配置流程信息（[@dougiteixeira] - [#91142]）"}),`
+`,(0,s.jsx)(t.li,{children:"支持模板窗帘的未知状态、位置或倾斜角度（[@jbouwh] - [#91172]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 HomeKit 摄像头添加 h264_v4l2m2m 编解码器和配置文件（[@shmuelzon] - [#91246]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理 srp_energy（[@briglx] - [#86822]）"}),`
+`,(0,s.jsx)(t.li,{children:"使 hass 测试固定装置异步化（[@epenet] - [#91264]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 sqlalchemy 2.0 更新记录器连接池的类型标注（[@bdraco] - [#91244]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Jinja 中的 to_json 添加美化打印、键排序和更好的性能（[@depoll] - [#91253]）"}),`
+`,(0,s.jsx)(t.li,{children:"为云远程添加证书状态（[@ludeeus] - [#91277]）"}),`
+`,(0,s.jsx)(t.li,{children:"Dockerdev：改进 docker 缓存层（[@oliv3r] - [#85186]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sentry-sdk 更新至 1.19.1（[@frenck] - [#91310]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 coverage 更新至 7.2.3（[@frenck] - [#91309]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Pi-hole 字符串中的组合翻译（[@frenck] - [#91305]）"}),`
+`,(0,s.jsx)(t.li,{children:"Spotify 服务调用失败时抛出 HomeAssistant 错误（[@frenck] - [#91299]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 debugpy 更新至 1.6.7（[@frenck] - [#91267]）"}),`
+`,(0,s.jsx)(t.li,{children:"使认证测试固定装置异步化（[@epenet] - [#91263]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加语言工具（[@synesthesiam] - [#91290]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 VoIP 实体（[@balloob] - [#91320]）"}),`
+`,(0,s.jsx)(t.li,{children:"管道默认使用 Home Assistant 代理（[@balloob] - [#91321]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 httpx 提升至 0.24.0，httpcore 提升至 0.17.0（[@bdraco] - [#91308]）"}),`
+`,(0,s.jsx)(t.li,{children:"调整 EntityComponent 中的关闭注册（[@epenet] - [#90938]）"}),`
+`,(0,s.jsx)(t.li,{children:"在通用恒湿器中使用 async_write_ha_state（[@frenck] - [#91331]）"}),`
+`,(0,s.jsx)(t.li,{children:"在测试中使用 async_write_ha_state（[@frenck] - [#91333]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 deconz 中的竞态条件（[@epenet] - [#91328]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 tts 中残留的定时器（[@epenet] - [#90834]）"}),`
+`,(0,s.jsx)(t.li,{children:"移动 picnic 传感器定义（[@joostlek] - [#91367]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 CI 中对残留定时器报错（第 2 部分）（[@epenet] - [#89976]）"}),`
+`,(0,s.jsx)(t.li,{children:"调用 schedule_update_ha_state 且不强制更新时避免创建任务（[@frenck] - [#91352]）"}),`
+`,(0,s.jsx)(t.li,{children:"对不必要使用 async_update_ha_state 发出警告（[@frenck] - [#91372]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 stt 实体（[@MartinHjelmare] - [#91230]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Picnic 添加实体名称翻译（[@joostlek] - [#91362]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加自动取消 track_time_interval 的能力（[@epenet] - [#91381]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 actions/checkout 从 3.5.0 提升至 3.5.2（@dependabot - [#91373]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 async_update_ha_state 使用的错误警告（[@frenck] - [#91387]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 voice_assistant 重命名为 assist_pipeline（[@emontnemery] - [#91371]）"}),`
+`,(0,s.jsx)(t.li,{children:"提升能源仪表盘求和的性能（[@bdraco] - [#91342]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 flux_led 中残留的定时器（[@epenet] - [#91379]）"}),`
+`,(0,s.jsx)(t.li,{children:"ESPHome 语音助手（[@jesserockz] - [#90691]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 analytics 中残留的定时器（[@epenet] - [#91363]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 EntityRegistryDisabledHandler 中残留的定时器（[@epenet] - [#91376]）"}),`
+`,(0,s.jsx)(t.li,{children:"支持通过 websocket 使用 Sonos 通知（[@jjlawren] - [#91145]）"}),`
+`,(0,s.jsx)(t.li,{children:"不允许 mqtt 灯具将亮度设置为零（[@jbouwh] - [#91296]）"}),`
+`,(0,s.jsx)(t.li,{children:"将颗粒物传感器重命名为 PM（[@frenck] - [#91384]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许在 webhook 触发器中使用 GET（[@swiergot] - [#56446]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 webhook 触发器 allowed_methods/local_only 选项（[@esev] - [#66494]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 accuweather 提升至 0.5.1（[@bieniu] - [#91412]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除重复的 webhook 测试（[@epenet] - [#91420]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 OpenTherm Gateway 集成中删除过时行并添加一些缺失的类型提示（[@PatrickGlesner] - [#90530]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 default_config 中的数据类添加 slots（[@rlippmann] - [#91410]）"}),`
+`,(0,s.jsx)(t.li,{children:"历史 API entity_id 验证（[@flip-dots] - [#90067]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 yalexs 提升至 1.3.0（[@bdraco] - [#91431]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加关闭 Debouncer 的能力（[@epenet] - [#91439]）"}),`
+`,(0,s.jsx)(t.li,{children:"提升时间变化追踪的性能（[@bdraco] - [#91433]）"}),`
+`,(0,s.jsx)(t.li,{children:"为每秒触发的 track_time_change 使用快速路径（[@bdraco] - [#91432]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保记录器线程抛出异常时始终尝试干净关闭（[@bdraco] - [#91261]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除集成中的组合翻译（[@epenet] - [#91337]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新精选集成截图（[@joostlek] - [#91345]）"}),`
+`,(0,s.jsx)(t.li,{children:"支持将 assist 管道标记为首选（[@emontnemery] - [#91418]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进 async_track_point_in_time（[@epenet] - [#91451]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进 mqtt 状态订阅连接的测试（[@jbouwh] - [#91463]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 httpx 客户端添加选择可接受 ssl 加密套件列表的选项（[@mib1185] - [#91389]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 rest 添加 ssl_cipher_list 选项（[@mib1185] - [#91078]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 SQL 查询中列不存在时的错误（[@dougiteixeira] - [#91166]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 samsungtv 中残留的定时器（[@epenet] - [#91450]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 nextdns 提升至 1.4.0（[@bieniu] - [#91490]）"}),`
+`,(0,s.jsxs)(t.li,{children:["从 Accuweather 中移除 ",(0,s.jsx)(t.code,{children:"ozone"})," 状态属性和 ",(0,s.jsx)(t.code,{children:"ozone"})," 传感器（[@bieniu] - [#91492]）"]}),`
+`,(0,s.jsx)(t.li,{children:"精简 todoist 测试固定装置（[@allenporter] - [#91405]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 buienradar 中残留的定时器（[@epenet] - [#91378]）"}),`
+`,(0,s.jsx)(t.li,{children:"自动重试丢失/超时的 LIFX 请求（[@bdraco] - [#91157]）"}),`
+`,(0,s.jsx)(t.li,{children:"公开 Starlink 丢包率传感器（[@boswelja] - [#91444]）"}),`
+`,(0,s.jsx)(t.li,{children:"持续记录事件直至最终写入（[@bdraco] - [#91260]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 onvif 添加 dhcp IP 更新支持（[@bdraco] - [#91474]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 aioruuvigateway 提升至 0.1.0（[@bdraco] - [#91512]）"}),`
+`,(0,s.jsx)(t.li,{children:"提升 TP-Link Omada API 以强制最低控制器版本（[@MarkGodwin] - [#91498]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 bluetooth-data-tools 提升至 0.4.0（[@bdraco] - [#91442]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 esphome 中使用 bluetooth data tools 进行地址转换（[@bdraco] - [#91443]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Advantage Air 添加 MyPlace 支持（[@Bre77] - [#91108]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 Synology Photos 支持（[@lodesmets] - [#86894]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Advantage Air 提升至 0.4.4（[@Bre77] - [#91147]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Advantage Air 添加数据模型（[@Bre77] - [#91519]）"}),`
+`,(0,s.jsx)(t.li,{children:"VoIP：添加通话中二进制传感器（[@balloob] - [#91486]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 RAPT Bluetooth 集成（[@sairon] - [#87872]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除已弃用的 UniFi Protect set_doorbell_message 服务（[@AngellusMortis] - [#91523]）"}),`
+`,(0,s.jsx)(t.li,{children:"ESPHome：使用现有属性与生成的信号字符串（[@jesserockz] - [#91525]）"}),`
+`,(0,s.jsx)(t.li,{children:"防止 strings.json 中出现组合翻译（[@epenet] - [#91334]）"}),`
+`,(0,s.jsx)(t.li,{children:"处理失效的 Plex 令牌（[@jjlawren] - [#91438]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pyfibaro 更新至 0.7.0（[@rappenze] - [#91510]）"}),`
+`,(0,s.jsx)(t.li,{children:"homekit 默认监听所有接口以匹配 Home Assistant 行为（[@bdraco] - [#91520]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Intellifire 添加 monessen 虚拟集成（[@jeeftor] - [#89315]）"}),`
+`,(0,s.jsx)(t.li,{children:"构建 protobuf upb 轮子（[@bdraco] - [#90812]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 assist_pipeline 启用严格类型检查（[@emontnemery] - [#91529]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 alert 集成中残留的定时器（[@epenet] - [#91452]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 sia 测试中残留的定时器（[@epenet] - [#91407]）"}),`
+`,(0,s.jsx)(t.li,{children:"将红外灯设置的实体类别从 control 改为 config（[@krazos] - [#91382]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 core 作为 tts 的代码所有者（[@MartinHjelmare] - [#91539]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复翻译脚本中错误的正则表达式（[@epenet] - [#91536]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新 pip 约束以允许 pip 23.1（[@frenck] - [#91535]）"}),`
+`,(0,s.jsx)(t.li,{children:"SQL 字符串更新 db_url（[@gjohansson-ST] - [#91537]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 onvif 添加更多规则解析器（[@bdraco] - [#91533]）"}),`
+`,(0,s.jsx)(t.li,{children:"按照最佳实践更新 Todoist 全天事件处理（[@allenporter] - [#90491]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 cryptography 更新至 40.0.2（[@frenck] - [#91528]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许配置条目卸载动作为协程（[@epenet] - [#91531]）"}),`
+`,(0,s.jsx)(t.li,{children:"Honeywell 中 AuthError 时不重新加载集成（[@mkmer] - [#91228]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 PipelineEvent.as_dict（[@emontnemery] - [#91546]）"}),`
+`,(0,s.jsx)(t.li,{children:"使 tts.Provider 中实现 supported_languages 成为必选项（[@emontnemery] - [#91347]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加用于调试先前 assist_pipeline 运行的 WS API（[@emontnemery] - [#91541]）"}),`
+`,(0,s.jsx)(t.li,{children:"迁移旧版 tts（[@MartinHjelmare] - [#91538]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许为 VoIP 设备选择管道（[@balloob] - [#91524]）"}),`
+`,(0,s.jsx)(t.li,{children:"创建基础 TriggerEntity（[@gjohansson-ST] - [#91128]）"}),`
+`,(0,s.jsx)(t.li,{children:"使 tts/stt/conversation 在管道中可选（[@bramkragten] - [#91555]）"}),`
+`,(0,s.jsxs)(t.li,{children:["添加 ",(0,s.jsx)(t.code,{children:"stt"})," 的 WS API（[@emontnemery] - [#91329]）"]}),`
+`,(0,s.jsx)(t.li,{children:"提升 intents 依赖（[@synesthesiam] - [#91556]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 tts 添加 WS API（[@emontnemery] - [#91330]）"}),`
+`,(0,s.jsx)(t.li,{children:"使 Debouncer 关闭异步化（[@epenet] - [#91542]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复历史统计查询使用错误微秒的问题（[@bdraco] - [#91250]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除先前已弃用的 ISY994 服务（[@shbatm] - [#91569]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复管道选择（[@bramkragten] - [#91570]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除更新协调器中的重复代码（[@epenet] - [#91573]）"}),`
+`,(0,s.jsx)(t.li,{children:"ESPHome 二进制传感器表示 assist 管道正在运行（[@jesserockz] - [#91406]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除先前已弃用的 ISY994 YAML 支持（[@shbatm] - [#91575]）"}),`
+`,(0,s.jsx)(t.li,{children:"ESPHome 选择器用于 assist 管道选择（[@jesserockz] - [#91526]）"}),`
+`,(0,s.jsx)(t.li,{children:"VoIP 音频队列（[@synesthesiam] - [#91577]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 stt/tts 中使用语言工具（[@synesthesiam] - [#91521]）"}),`
+`,(0,s.jsx)(t.li,{children:"在日志簿中使用缓存查找事件类型 ID（[@bdraco] - [#91576]）"}),`
+`,(0,s.jsx)(t.li,{children:"EasyEnergy：添加两个额外传感器以帮助选择最佳时段（[@sstriker] - [#90543]）"}),`
+`,(0,s.jsx)(t.li,{children:"根据可用内存动态调整记录器最大积压大小（[@bdraco] - [#90894]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理 MQTT 平台设置和发现启动（[@jbouwh] - [#91007]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 hass-nabucasa 提升至 0.65.0（[@balloob] - [#91565]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进对话中的注释（[@emontnemery] - [#91595]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除对 mqtt 订阅已弃用回调移除的检查（[@jbouwh] - [#91464]）"}),`
+`,(0,s.jsx)(t.li,{children:"为管道运行添加时间戳（[@emontnemery] - [#91599]）"}),`
+`,(0,s.jsx)(t.li,{children:"未指定时使用首选 assist 管道（[@emontnemery] - [#91611]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 async_get_pipeline 中移除语言参数（[@emontnemery] - [#91612]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加关闭更新协调器的能力（[@epenet] - [#91456]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 webhook 翻译文件（[@epenet] - [#91616]）"}),`
+`,(0,s.jsxs)(t.li,{children:["为 ",(0,s.jsx)(t.code,{children:"AbstractConversationAgent"})," 添加 ",(0,s.jsx)(t.code,{children:"supported_languages"})," 属性（[@emontnemery] - [#91588]）"]}),`
+`,(0,s.jsx)(t.li,{children:"同时支持 stt 实体和旧版提供程序（[@synesthesiam] - [#91633]）"}),`
+`,(0,s.jsx)(t.li,{children:"根据 Supervisor 问题生成修复建议（[@mdegat01] - [#90893]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Workday 添加配置流程（[@gjohansson-ST] - [#72558]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加带 stt 的 wyoming 集成（[@synesthesiam] - [#91579]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 tts.Provider 添加 async_get_supported_voices（[@emontnemery] - [#91649]）"}),`
+`,(0,s.jsx)(t.li,{children:"重构 LastFM 以使用简写属性（[@joostlek] - [#91606]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Steam 实体移至独立文件（[@joostlek] - [#91630]）"}),`
+`,(0,s.jsx)(t.li,{children:"使 context 成为 async_pipeline_from_audio_stream 的必选参数（[@emontnemery] - [#91658]）"}),`
+`,(0,s.jsx)(t.li,{children:"重构 ZHA（[@dmulcahey] - [#91476]）"}),`
+`,(0,s.jsx)(t.li,{children:"重构用于列出代理的对话代理 WS API（[@emontnemery] - [#91590]）"}),`
+`,(0,s.jsx)(t.li,{children:"调整 AbstractConversationAgent.supported_languages 的类型标注（[@emontnemery] - [#91648]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 assist_pipeline 添加到 default_config（[@emontnemery] - [#91651]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 ZHA 控制器关闭时清理设备句柄（[@epenet] - [#91591]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 WS conversation/agent/info 添加测试（[@emontnemery] - [#91652]）"}),`
+`,(0,s.jsx)(t.li,{children:"为蓝牙设备不可用后可重新发现添加测试覆盖（[@bdraco] - [#91645]）"}),`
+`,(0,s.jsx)(t.li,{children:"为较新的 bleak 更新蓝牙调试日志（[@bdraco] - [#91643]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加匹配 shelly 按钮的测试用例（[@bdraco] - [#91642]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许使用复杂模式验证 WS 命令（[@emontnemery] - [#91655]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 SinopeTechnologiesThermostat 中残留的定时器（[@epenet] - [#91681]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 ZHA 灯光过渡中残留的定时器（[@epenet] - [#91683]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 ZHA 防抖器中残留的定时器（[@epenet] - [#91685]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 ZHA 测试中残留的定时器（[@epenet] - [#91688]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 unifiprotect 发现中残留的定时器（[@epenet] - [#91695]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 ZHA 集群测试中残留的定时器（[@epenet] - [#91693]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Thread 检测 eero 品牌（[@balloob] - [#91699]）"}),`
+`,(0,s.jsx)(t.li,{children:"根据对 Supervisor 问题的反馈修复修复建议（[@mdegat01] - [#91680]）"}),`
+`,(0,s.jsx)(t.li,{children:"从日志簿中移除旧版上下文查找实现（[@bdraco] - [#91710]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保启动依赖平台时 MQTT 客户端可用（[@jbouwh] - [#91164]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Home Assistant 基础镜像更新至 2023.04.0（[@frenck] - [#91720]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复蓝牙中残留的定时器（第 2 部分）（[@epenet] - [#91674]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 StorageCollectionWebsocket.ws_list_item 添加缺失的回调装饰器（[@emontnemery] - [#91727]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加用于列出完整 assist 管道所支持语言的 WS API（[@emontnemery] - [#91669]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 WS tts/engine/list 中包含匹配的语言（[@emontnemery] - [#91732]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 WS stt/engine/list 中包含匹配的语言（[@emontnemery] - [#91731]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 WS conversation/agent/list 中包含匹配的语言（[@emontnemery] - [#91730]）"}),`
+`,(0,s.jsx)(t.li,{children:"测试在 async_pipeline_from_audio_stream 调用中指定管道（[@emontnemery] - [#91739]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 HomeKit 重命名为 HomeKit Bridge（[@frenck] - [#91741]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加获取 assist 管道的 WS 命令（[@emontnemery] - [#91725]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加新的 Roborock 集成（[@Lash-L] - [#89456]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 assist 管道添加额外参数（[@emontnemery] - [#91619]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复蓝牙中残留的定时器（第 1 部分）（[@epenet] - [#91673]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 assist_pipeline 测试（[@emontnemery] - [#91757]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 pjlink 常量（[@HarlemSquirrel] - [#91749]）"}),`
+`,(0,s.jsx)(t.li,{children:"优先选择国家而非语言族 + MATCH_ALL（[@synesthesiam] - [#91753]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Wyoming 集成添加 Supervisor 附加组件发现（[@frenck] - [#91761]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 wallbox 测试（[@epenet] - [#91752]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新转发至 HA 博客文章的 URL（[@DutchDeffy] - [#91698]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 hassio 中残留的计时器（[@epenet] - [#91702]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 netatmo 中残留的计时器（[@epenet] - [#91728]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 asyncsleepiq 库升级至 1.3.3（[@kbickar] - [#91772]）"}),`
+`,(0,s.jsx)(t.li,{children:'VoIP 监听提示音和"未配置"消息（[@synesthesiam] - [#91762]）'}),`
+`,(0,s.jsx)(t.li,{children:"为支持蓝牙将推荐的 esphome 版本升级至 2023.4.0（[@bdraco] - [#91509]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 aioesphomeapi 升级至 13.7.1（[@bdraco] - [#91783]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 tts 实体（[@MartinHjelmare] - [#91692]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 arcam-fmj 升级至 1.3.0（[@kernelpanic85] - [#91747]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 ruff 更新至 v0.0.262（[@frenck] - [#91767]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sentry-sdk 更新至 1.20.0（[@frenck] - [#91771]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 ZHA 单元测试中加载 quirks（[@puddly] - [#91779]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 dbus-fast 升级至 1.85.0（[@bdraco] - [#91784]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保设置集成时正确等待依赖项（[@jbouwh] - [#91454]）"}),`
+`,(0,s.jsxs)(t.li,{children:["让 ",(0,s.jsx)(t.code,{children:"snips"})," 的 MQTT 可用性由依赖项管理（[@jbouwh] - [#91790]）"]}),`
+`,(0,s.jsx)(t.li,{children:"为 CPython ABI cp311 构建 wheel（[@frenck] - [#91736]）"}),`
+`,(0,s.jsx)(t.li,{children:"在配置条目卸载时关闭协调器（[@epenet] - [#91748]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 Wheels 任务中移除 libexecinfo-dev 包（[@frenck] - [#91798]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 actions/setup-python 从 4.5.0 升级至 4.6.0（@dependabot - [#91792]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 codecov/codecov-action 从 3.1.2 升级至 3.1.3（@dependabot - [#91791]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pysiaalarm 更新至 3.1.0（[@eavanvalkenburg] - [#91500]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 openwrt-luci-rpc 版本升级至 1.1.16（[@mzdrale] - [#91358]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 discovery 中残留的计时器（[@epenet] - [#91804]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 psutil 更新至 5.9.5（[@frenck] - [#91807]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 opencv-python-headless 更新至 4.7.0.72（[@frenck] - [#91802]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 waze_travel_time 流程使用选择器（[@eifinger] - [#91778]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 usb 中残留的计时器（[@epenet] - [#91800]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 todoist 中残留的计时器（[@epenet] - [#91808]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 tplink 中残留的计时器（[@epenet] - [#91806]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 traccar 中残留的计时器（[@epenet] - [#91812]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 smartthings 测试中残留的计时器（[@epenet] - [#91697]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pyeconet 升级至 0.1.20（[@CodingSquirrel] - [#90950]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 broadlink 设备/心跳添加类型提示（[@epenet] - [#91737]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理 Plugwise 中的网关逻辑（[@frenck] - [#91769]）"}),`
+`,(0,s.jsx)(t.li,{children:"跟进关于引导测试更改的评论（[@jbouwh] - [#91803]）"}),`
+`,(0,s.jsxs)(t.li,{children:["将 ",(0,s.jsx)(t.code,{children:"aionotion"})," 升级至 2023.04.2 以应对即将到来的 API 变更（[@bachya] - [#91786]）"]}),`
+`,(0,s.jsx)(t.li,{children:"为 tts 语音添加名称（[@emontnemery] - [#91814]）"}),`
+`,(0,s.jsx)(t.li,{children:"为日志簿加速 LazyEventPartialState（[@bdraco] - [#91840]）"}),`
+`,(0,s.jsx)(t.li,{children:"在不需要 ORM 行时加速 SQL 查询（[@bdraco] - [#91839]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sense_energy 升级至 0.11.2（[@bdraco] - [#91836]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 mqtt 集成发现中不可达的代码（[@jbouwh] - [#91796]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 plugwise 升级至 v0.31.0（[@bouwew] - [#91831]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进测试引导依赖项测试中关于修补 _import 方法的注释（[@jbouwh] - [#91848]）"}),`
+`,(0,s.jsx)(t.li,{children:"加速 SQLite/MariaDB/MySQL 上二进制列的处理（[@bdraco] - [#91818]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加使用单一支持 color_mode 的 mqtt 灯测试（[@jbouwh] - [#91811]）"}),`
+`,(0,s.jsx)(t.li,{children:"Reolink 门铃扩展功能（[@starkillerOG] - [#90469]）"}),`
+`,(0,s.jsx)(t.li,{children:"为记录器事件类型管理器添加负缓存（[@bdraco] - [#91770]）"}),`
+`,(0,s.jsx)(t.li,{children:"为历史记录选择属性时减少列数（[@bdraco] - [#91717]）"}),`
+`,(0,s.jsx)(t.li,{children:"为日志簿减少选择的列数（[@bdraco] - [#91718]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加更多 PrusaLink 传感器（[@5n8ke] - [#80424]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 YARL 更新至 1.9.1（[@frenck] - [#91852]）"}),`
+`,(0,s.jsx)(t.li,{children:"CI：为 codecov 上传操作添加自动重试（[@frenck] - [#91857]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Accuweather 集成添加空气质量传感器（[@bieniu] - [#91516]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 SFR Box 中重构 SnapshotAssertion（[@epenet] - [#90775]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 1-wire 测试中使用 SnapshotAssertion（[@epenet] - [#90782]）"}),`
+`,(0,s.jsx)(t.li,{children:"针对 cp311 ABI 的若干 Wheels 构建更改（[@frenck] - [#91850]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 onvif 添加 webhook 支持（[@bdraco] - [#91485]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 whirlpool-sixth-sense 升级至 0.18.3（[@mkmer] - [#91859]）"}),`
+`,(0,s.jsx)(t.li,{children:"订阅 mqtt 主题时子状态永远不会为 None（[@jbouwh] - [#91856]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 tplink-omada-client 升级至 1.2.4（[@MarkGodwin] - [#91853]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 NextDNS 添加新的家长控制开关（[@bieniu] - [#91507]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新 Watson TTS 集成中支持的语音列表（[@rutkai] - [#91458]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 xknx 更新至 2.9.0（[@farmio] - [#91282]）"}),`
+`,(0,s.jsx)(t.li,{children:"对话列表命令支持匹配所有语言的代理（[@balloob] - [#91844]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pyunifiprotect 升级至 4.8.2（[@AngellusMortis] - [#91861]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新 Egardia 以支持更多设备（[@tristangrichard] - [#91430]）"}),`
+`,(0,s.jsx)(t.li,{children:"为人员实体添加 device_trackers 属性（[@depoll] - [#91312]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 Sonos 订阅失败时创建修复问题（[@jjlawren] - [#87437]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 PI-Hole 添加诊断功能（[@mib1185] - [#91383]）"}),`
+`,(0,s.jsx)(t.li,{children:"Wheels：不在 cp311 上构建 azure-servicebus（[@frenck] - [#91862]）"}),`
+`,(0,s.jsx)(t.li,{children:"CI：取消并发的 Wheel 任务（[@frenck] - [#91867]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 BTHome 添加事件（[@Ernst79] - [#91691]）"}),`
+`,(0,s.jsx)(t.li,{children:"修正 Synology DSM 传感器的测量单位（[@mib1185] - [#90633]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 wiz 中残留的计时器（[@epenet] - [#91745]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 yeelight SSDP 发现中残留的计时器（[@epenet] - [#91694]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Supervisor 添加实体名称翻译（[@mib1185] - [#90937]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保测试中配置条目被卸载（[@epenet] - [#90850]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加缺失的 ViCare 诊断测试（[@epenet] - [#90821]）"}),`
+`,(0,s.jsx)(t.li,{children:"Wheels：不在 cp311 上构建 beacontools（[@frenck] - [#91868]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 locationsharinglib 升级至 5.0.1（[@cirrusblau] - [#91259]）"}),`
+`,(0,s.jsx)(t.li,{children:"Wheels：不在 cp311 上构建 opencv-python-headless（[@frenck] - [#91872]）"}),`
+`,(0,s.jsx)(t.li,{children:"在失败时跳过添加 WeMo 设备（[@esev] - [#91621]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 Anova 集成（[@Lash-L] - [#86254]）"}),`
+`,(0,s.jsx)(t.li,{children:'回滚"将 opencv-python-headless 更新至 4.7.0.72"（[@frenck] - [#91871]）'}),`
+`,(0,s.jsx)(t.li,{children:"当订阅续订失败时将 onvif 事件标记为过期（[@bdraco] - [#91567]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 workflow_dispatch 运行添加 run-name [ci]（[@cdce8p] - [#91873]）"}),`
+`,(0,s.jsx)(t.li,{children:"在尝试将摄像头快照保存到不允许的路径时抛出异常（[@bdraco] - [#91869]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 media/ptz/image onvif 服务处理 404 以允许继续设置（[@bdraco] - [#91875]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Sonos 扬声器添加平衡实体（[@pyos] - [#85205]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 onvif 在摄像头未正确响应时重试设置（[@bdraco] - [#91866]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 KNX 系统传感器添加实体名称翻译（[@farmio] - [#91396]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 assist 管道的 TTS 输出中使用配置的语音（[@balloob] - [#91878]）"}),`
+`,(0,s.jsx)(t.li,{children:"将原始音频文件重命名为 .pcm（[@synesthesiam] - [#91879]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 .pcm 二进制文件的换行符不被更改（[@synesthesiam] - [#91881]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 VoIP 用户（[@balloob] - [#91884]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进 notion 的泛型类型（[@cdce8p] - [#91883]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 ulid-transform 升级至 0.7.0（[@bdraco] - [#91888]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pylint 更新至 2.17.2（[@cdce8p] - [#91894]）"}),`
+`,(0,s.jsx)(t.li,{children:"HA deconz：添加对 Tuya Smart Air Housekeeper 6in1 空气质量监测仪的支持（[@m4k2k] - [#87866]）"}),`
+`,(0,s.jsx)(t.li,{children:"Wheels：在 armhf 上为 Python 3.11 禁用 Pandas（[@frenck] - [#91898]）"}),`
+`,(0,s.jsx)(t.li,{children:"Assist 管道使用配置的值（[@balloob] - [#91901]）"}),`
+`,(0,s.jsx)(t.li,{children:"Wyoming tts（[@synesthesiam] - [#91712]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 NUT 设备动作（[@pestevez] - [#80986]）"}),`
+`,(0,s.jsx)(t.li,{children:"Wheels：修复 armhf 上 env_canada 依赖的拼写错误（[@frenck] - [#91918]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 zeroconf 升级至 0.58.0（[@bdraco] - [#91917]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用 onvif 抑制 tns1:MediaControl/VideoEncoderConfiguration 的事件（[@bdraco] - [#91916]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复负事件类型缓存的迁移问题（[@bdraco] - [#91910]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免在不支持的设备上创建 onvif 开关（[@bdraco] - [#91907]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 Wyoming TTS 实体中移除重复的名称（[@balloob] - [#91930]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加处理提示音（[@synesthesiam] - [#91931]）"}),`
+`,(0,s.jsx)(t.li,{children:"在查找前清理 onvif 主题（[@bdraco] - [#91914]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除已弃用的 async_get_registry（[@bdraco] - [#91928]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许为 STT 实体设置实体名称（[@balloob] - [#91932]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除已弃用的 async_setup_platforms（[@bdraco] - [#91929]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 MQTT 风扇方向支持（[@rubenbe] - [#91700]）"}),`
+`,(0,s.jsx)(t.li,{children:"从机器构建中移除不需要的 pygatt 包（[@frenck] - [#91940]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Pylast 升级至 5.1.0（[@joostlek] - [#91909]）"}),`
+`,(0,s.jsx)(t.li,{children:"不在 assist 管道中解析默认 stt 引擎（[@emontnemery] - [#91936]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 onvif 在摄像头取消订阅失败时仍可被卸载（[@bdraco] - [#91887]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 onvif 添加 PullPoint 到 Webhook URL 变化时的保护（[@bdraco] - [#91886]）"}),`
+`,(0,s.jsx)(t.li,{children:"当 onvif 设置时间失败时回退到设备地理位置区域时间或无时区（[@bdraco] - [#91882]）"}),`
+`,(0,s.jsx)(t.li,{children:"不在 assist 管道中解析默认 tts 引擎（[@emontnemery] - [#91943]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进 onvif 配置流程中的错误报告（[@bdraco] - [#91876]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 onvif LineDetector 和 CountAggregation 添加规则解析器（[@bdraco] - [#91885]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 IMAP 配置流程添加密码套件列表选项（[@jbouwh] - [#91896]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理更新事件中 device_entry 永远不会为 None 的不可达代码（[@jbouwh] - [#91855]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Roborock 添加吸尘器测试（[@Lash-L] - [#91870]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 zh Hant/Hans（[@synesthesiam] - [#91390]）"}),`
+`,(0,s.jsx)(t.li,{children:"抑制与 audioop 弃用相关的 pylint 错误（[@emontnemery] - [#91950]）"}),`
+`,(0,s.jsx)(t.li,{children:"修正 AVM FRITZ!SmartHome 中的实体类别（[@mib1185] - [#91073]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 powerwall 字符串中的拼写错误（[@bdraco] - [#91956]）"}),`
+`,(0,s.jsx)(t.li,{children:"Elmax - 使用重试方式处理 422 忙碌错误（[@albertogeniola] - [#91926]）"}),`
+`,(0,s.jsx)(t.li,{children:"依赖项升级至 forecast-solar 3.0.0（[@koleo9am] - [#91951]）"}),`
+`,(0,s.jsx)(t.li,{children:"在重启管道前等待 TTS 完成（[@synesthesiam] - [#91962]）"}),`
+`,(0,s.jsx)(t.li,{children:"在启动时创建默认 assist 管道（[@emontnemery] - [#91947]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用首选区域列表中的顺序（[@synesthesiam] - [#91959]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 yalexs 升级至 1.3.2（[@bdraco] - [#91963]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Roborock 添加拖地功能（[@Lash-L] - [#91766]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 aiounifi 升级至 v47（[@Kane610] - [#91966]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 home-assistant-bluetooth 升级至 1.10.0（[@bdraco] - [#91977]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 describe 事件抛出异常时日志簿仍能响应（[@bdraco] - [#91961]）"}),`
+`,(0,s.jsx)(t.li,{children:"在管道配置错误时播放预录消息（[@synesthesiam] - [#91985]）"}),`
+`,(0,s.jsx)(t.li,{children:"升级 ZHA 依赖项（[@puddly] - [#91969]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 hassio 发现数据中包含 UUID（[@emontnemery] - [#91970]）"}),`
+`,(0,s.jsx)(t.li,{children:"跟随源传感器的不可用状态（[@dgomes] - [#91975]）"}),`
+`,(0,s.jsx)(t.li,{children:"移除 EDL21 集成中未使用的属性（[@StephanU] - [#91922]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 TriggerBaseEntity 移入 helpers（[@gjohansson-ST] - [#91945]）"}),`
+`,(0,s.jsx)(t.li,{children:"支持 Prosegur 中的多个合同（[@dgomes] - [#89097]）"}),`
+`,(0,s.jsx)(t.li,{children:"Elmax/传感器改进（[@albertogeniola] - [#74323]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sqlalchemy 升级至 2.0.10（[@bdraco] - [#91982]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 asyncsleepiq 库升级至 1.3.4（[@ClayBenson94] - [#91860]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 stt 和 tts 中移除模糊语言匹配（[@emontnemery] - [#92002]）"}),`
+`,(0,s.jsx)(t.li,{children:"为警报控制面板 - Elmax 添加撤防码检查（[@albertogeniola] - [#91158]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复云连接信号只触发一次的问题（[@emontnemery] - [#92009]）"}),`
+`,(0,s.jsxs)(t.li,{children:["调整几个与 ",(0,s.jsx)(t.code,{children:"stt"})," 和 ",(0,s.jsx)(t.code,{children:"tts"})," 相关的断言（[@emontnemery] - [#92012]）"]}),`
+`,(0,s.jsx)(t.li,{children:"为 onvif 添加重新认证（[@bdraco] - [#91957]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 tibber 库更新至 0.27.1（[@Danielhiversen] - [#92016]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 hass-nabucasa 从 0.65.0 升级至 0.66.1（[@ludeeus] - [#92020]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复时区问题（[@vingerha] - [#92005]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用附加组件 uuid 作为 wyoming 配置条目的唯一 ID（[@emontnemery] - [#92008]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复注释中的拼写错误（[@davet2001] - [#92021]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 zwave-js-server-python 升级至 0.48.0（[@raman325] - [#91989]）"}),`
+`,(0,s.jsx)(t.li,{children:"对于没有标题的对话代理回退使用域名（[@emontnemery] - [#92014]）"}),`
+`,(0,s.jsx)(t.li,{children:"为所有窗帘启用打开、关闭、停止设备动作（[@mvdwetering] - [#92006]）"}),`
+`,(0,s.jsx)(t.li,{children:"不重新加载 Shelly TRV 配置条目（[@bieniu] - [#92000]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理 tts 测试夹具（[@MartinHjelmare] - [#92025]）"}),`
+`,(0,s.jsx)(t.li,{children:"仅在高级模式下显示 MQTT 高级设置（[@jbouwh] - [#91996]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 mqtt_statestream 的测试添加关于使用 xfail 的说明（[@jbouwh] - [#91999]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Freebox 添加摄像头平台（[@nachonam] - [#88104]）"}),`
+`,(0,s.jsx)(t.li,{children:"反转 ISY994 黄昏/黎明传感器以匹配预期状态（[@shbatm] - [#92035]）"}),`
+`,(0,s.jsx)(t.li,{children:"ISY994 在无位置调用打开窗帘时移除值（[@shbatm] - [#92036]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理默认 ZHA 实体名称（[@puddly] - [#91841]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 yalexs-ble 升级至 2.1.16（[@bdraco] - [#92034]）"}),`
+`,(0,s.jsx)(t.li,{children:"使用云端 stt + tts 自动创建 assist 管道（[@emontnemery] - [#91991]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加按钮实体以手动将 zwave 通知值置为空闲（[@raman325] - [#91446]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许在 TTS 引擎部分的缓存键中使用数字（[@synesthesiam] - [#92031]）"}),`
+`,(0,s.jsx)(t.li,{children:"根据音频长度设置 TTS 超时（[@synesthesiam] - [#92032]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 aioesphomeapi 升级至 13.7.2（[@bdraco] - [#92027]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 zeroconf 升级至 0.58.2（[@bdraco] - [#92049]）"}),`
+`,(0,s.jsx)(t.li,{children:"正确允许 UniFi 控制 PoE 直通（[@Kane610] - [#92028]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 forecast-solar 能量传感器的测量单位设置为 Wh（[@koleo9am] - [#92022]）"}),`
+`,(0,s.jsx)(t.li,{children:"仅检查一次 support_entry_unload/support_remove_from_device（[@bdraco] - [#92041]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 hass-nabucasa 从 0.66.1 升级至 0.66.2（[@ludeeus] - [#92054]）"}),`
+`,(0,s.jsx)(t.li,{children:"对蓝牙内部进行小幅清理（[@bdraco] - [#92045]）"}),`
+`,(0,s.jsx)(t.li,{children:"从云客户端中移除云 assist 管道设置（[@emontnemery] - [#92056]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 assist_pipeline 设为 cloud 的 after 依赖（[@emontnemery] - [#92057]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Nextcloud YAML 弃用消息中的拼写错误（[@farmio] - [#92060]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Wyoming 的 tts 附加组件发现（[@frenck] - [#92064]）"}),`
+`,(0,s.jsx)(t.li,{children:"调整 /api/cloud/login 的响应（[@emontnemery] - [#92058]）"}),`
+`,(0,s.jsx)(t.li,{children:"如果默认 TTS 缓存目录存在则使 TTS 测试失败（[@emontnemery] - [#92023]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加今日剩余发电量估算（[@koleo9am] - [#91965]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Home Assistant Yellow 添加 LED 设置支持（[@emontnemery] - [#86451]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 imap 集成添加代码所有者（[@jbouwh] - [#92067]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 assist 管道和语言选择器（[@bramkragten] - [#92030]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 lutron_caseta 日志簿平台在集成未加载时不抛出异常（[@bdraco] - [#91978]）"}),`
+`,(0,s.jsx)(t.li,{children:"如果仪表盘不可用则稍后重试创建 esphome 更新实体（[@bdraco] - [#92042]）"}),`
+`,(0,s.jsx)(t.li,{children:"让 switch_as_x 了解公开的实体（[@emontnemery] - [#92059]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 device_automation 可以处理 RequirementsNotFound（[@bdraco] - [#92037]）"}),`
+`,(0,s.jsx)(t.li,{children:"通过将邮件文本正文截断至 2 KiB 修复大型 imap_content 事件警告（[@jbouwh] - [#92066]）"}),`
+`,(0,s.jsx)(t.li,{children:'回滚"如果默认 TTS 缓存目录存在则使 TTS 测试失败（#92023）"（[@frenck] - [#92079]）'}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230426.0（[@bramkragten] - [#92074]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Matter 窗帘设备类别和反转位置（[@marcelveldt] - [#92063]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许将 ZHA 默认灯光过渡时间配置为浮点数（[@puddly] - [#92075]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 ZHA 的配置流程中添加警告步骤，建议不要使用某些无线电设备（[@puddly] - [#92078]）"}),`
+`,(0,s.jsx)(t.li,{children:"在移除 matter 桥接器时移除桥接的 matter 设备（[@ArturoGuerra] - [#91995]）"}),`
+`,(0,s.jsx)(t.li,{children:"从管道选择器设置 pipeline_id（[@jesserockz] - [#92085]）"}),`
+`,(0,s.jsx)(t.li,{children:"ESPHome 语音助手：版本 2 - 将原始 tts 音频流回设备进行播放（[@jesserockz] - [#92052]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 intents 升级至 2023.4.26（[@synesthesiam] - [#92070]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 ZHA 添加信道更改 API（[@puddly] - [#92076]）"}),`
+`,(0,s.jsx)(t.li,{children:"从 transmission 服务清单中移除 name 属性（[@avee87] - [#92083]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 YARL 更新至 1.9.2（[@frenck] - [#92086]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Synology DSM 中通过 SSDP 或 Zeroconf 发现的重新配置（[@mib1185] - [#92088]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Assist 实体名称的大小写（[@balloob] - [#92098]）"}),`
+`,(0,s.jsx)(t.li,{children:"在事件中使用管道 ID（[@balloob] - [#92100]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 vizio 的 integration_type（[@raman325] - [#92103]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免向 Google Assistant 公开不支持的实体（[@emontnemery] - [#92105]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免向 Alexa 公开不支持的实体（[@emontnemery] - [#92107]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 frontier_silicon 不重试设置且缺少字符串的问题（[@wlcrs] - [#92111]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 WS 命令 cloud/alexa/entities/get（[@emontnemery] - [#92121]）"}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230427.0（[@piitaya] - [#92123]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sqlalchemy 升级至 2.0.11 以修复 postgresql 的一个严重回归（[@bdraco] - [#92126]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 Wyoming 集成添加附加组件发现 URL 和标题（[@frenck] - [#92129]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 roborock 升级至 0.8.1 以修复测试版问题（[@Lash-L] - [#92131]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Workday 的选项流程（[@gjohansson-ST] - [#92140]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复使用 Konke 按钮时 ZHA 启动失败的问题（[@puddly] - [#92144]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保清除操作可以清理数据库中旧格式的分离状态（[@bdraco] - [#92145]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复被忽略的 Apple TV 被反复扫描的问题（[@bdraco] - [#92150]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 Roborock 升级至 0.8.3（[@Lash-L] - [#92151]）"}),`
+`,(0,s.jsxs)(t.li,{children:["正确解析 Sonos 广播的 ",(0,s.jsx)(t.code,{children:"media_source"})," URL（[@jjlawren] - [#92154]）"]}),`
+`,(0,s.jsx)(t.li,{children:"保持 assist 的公开设置同步（[@emontnemery] - [#92158]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pyvizio 升级至 0.1.61（[@raman325] - [#92161]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 lakeside 升级至 0.13（[@nkgilley] - [#92173]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 ZHA 设备触发器（[@dmulcahey] - [#92186]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复禁用出生消息时 mqtt 订阅防抖器初始延迟过长的问题（[@jbouwh] - [#92188]）"}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230428.0（[@piitaya] - [#92190]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 BAF 风扇添加缺失的 PRESET_MODE 功能（[@jfroy] - [#92200]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 bond 风扇中缺失的 preset_mode 功能（[@bdraco] - [#92202]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 BMW 目标 SoC 移至 number 平台（[@rikroe] - [#91081]）"}),`
+`,(0,s.jsx)(t.li,{children:'回滚"在 Overkiz 中为 DynamicShutter（ogp:Shutter）添加静音选项"（[@iMicknl] - [#91354]）'}),`
+`,(0,s.jsx)(t.li,{children:"将 AVM FRITZ!Box Tools 的呼叫转移开关转换为协调器实体（[@mib1185] - [#91913]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 solaredge-local 的 protobuf 异常（[@rajeevan] - [#92090]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复包含已禁用实体的 Insteon 场景（[@teharris1] - [#92137]）"}),`
+`,(0,s.jsxs)(t.li,{children:["将 ",(0,s.jsx)(t.code,{children:"sonos-websocket"})," 升级至 0.1.0（[@jjlawren] - [#92209]）"]}),`
+`,(0,s.jsx)(t.li,{children:"将 env_canada 升级至 0.5.34（[@michaeldavie] - [#92216]）"}),`
+`,(0,s.jsx)(t.li,{children:"为无效 rrule 日历错误消息添加更多细节（[@allenporter] - [#92222]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 history YAML 弃用问题（[@frenck] - [#92238]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Filter 实体中未知/不可用的源传感器（[@frenck] - [#92241]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 plugwise 升级至 v0.31.1（[@bouwew] - [#92249]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pyunifiprotect 升级至 4.8.3（[@bdraco] - [#92251]）"}),`
+`,(0,s.jsxs)(t.li,{children:["固定 ",(0,s.jsx)(t.code,{children:"pyasn1"})," 和 ",(0,s.jsx)(t.code,{children:"pysnmplib"}),"，因为 ",(0,s.jsx)(t.code,{children:"pyasn1"})," 0.5.0 包含向后不兼容的更改，且 ",(0,s.jsx)(t.code,{children:"pysnmp-pyasn1"})," 和 ",(0,s.jsx)(t.code,{children:"pyasn1"})," 都使用 ",(0,s.jsx)(t.code,{children:"pyasn1"})," 命名空间（[@bdraco] - [#92254]）"]}),`
+`,(0,s.jsx)(t.li,{children:"当 detail 以字节形式返回时处理 onvif 错误（[@bdraco] - [#92259]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 VoIP 错误提示音（[@synesthesiam] - [#92260]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Google Mail 传感器的键错误（[@tkdrob] - [#92262]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 MQTT 证书文件设置（[@jbouwh] - [#92266]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 Fritz!Tools 中的呼叫转移更新（[@mib1185] - [#92267]）"}),`
+`,(0,s.jsx)(t.li,{children:"自动修复 MySQL 架构中不正确的排序规则（[@bdraco] - [#92270]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 ONVIF 配置流程中处理由错误端口引起的 AttributeError（[@bdraco] - [#92272]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复当 API 报告 locking 和 locked 具有相同时间戳时的 august 锁状态（[@bdraco] - [#92276]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pynina 升级至 0.3.0（[@DeerMaximum] - [#92286]）"}),`
+`,(0,s.jsx)(t.li,{children:"在本地日历中添加缺失的 fstring（[@tkdrob] - [#92288]）"}),`
+`,(0,s.jsx)(t.li,{children:"阻止安装 pysnmp，因为它不适用于较新的 Python（[@bdraco] - [#92292]）"}),`
+`,(0,s.jsx)(t.li,{children:"升级 beacontools 以修复与 construct<2.10 和 >=2.8.16 的冲突（[@bdraco] - [#92293]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 bleak 升级至 0.20.2（[@bdraco] - [#92294]）"}),`
+`,(0,s.jsx)(t.li,{children:"确保 onvif webhook 可以被注册（[@bdraco] - [#92295]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复启动 snips 时 mqtt 不可用的问题（[@jbouwh] - [#92296]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许在 VoIP 中配置 SIP 端口（[@synesthesiam] - [#92210]）"}),`
+`,(0,s.jsx)(t.li,{children:"减小迁移事务的大小以适应缓慢/繁忙的系统（[@bdraco] - [#92312]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 onvif 设置被意外取消时重试（[@bdraco] - [#92313]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 sqlalchemy 升级至 2.0.12（[@bdraco] - [#92315]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复 SQL 中 db_url 的问题（[@gjohansson-ST] - [#92324]）"}),`
+`,(0,s.jsx)(t.li,{children:"添加 voip 配置 URL（[@balloob] - [#92326]）"}),`
+`,(0,s.jsx)(t.li,{children:"避免不必要地轮询 ZHA 电气测量传感器（[@dmulcahey] - [#92330]）"}),`
+`,(0,s.jsx)(t.li,{children:"如果摄像头报告不支持则避免启动 ONVIF PullPoint（[@bdraco] - [#92333]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 voip-utils 升级至 0.0.6（[@synesthesiam] - [#92334]）"}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230501.0（[@bramkragten] - [#92339]）"}),`
+`,(0,s.jsx)(t.li,{children:"增加 sense 中的默认超时（[@jpettitt] - [#90556]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 ulid-transform 升级至 0.7.2（[@bdraco] - [#92344]）"}),`
+`,(0,s.jsx)(t.li,{children:"清理 zwave_js.cover（[@raman325] - [#92353]）"}),`
+`,(0,s.jsx)(t.li,{children:"更晚启动 onvif 事件（[@bdraco] - [#92354]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许向助手公开不在实体注册表中的实体（[@emontnemery] - [#92363]）"}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230502.0（[@bramkragten] - [#92373]）"}),`
+`,(0,s.jsx)(t.li,{children:"修复反序列化错误并添加测试覆盖（[@balloob] - [#92382]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 pybravia 升级至 0.3.3（[@Drafteed] - [#92378]）"}),`
+`,(0,s.jsx)(t.li,{children:"为 ZHA 添加窗帘绑定（[@repaxan] - [#92387]）"}),`
+`,(0,s.jsx)(t.li,{children:"改进公开实体测试（[@emontnemery] - [#92389]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 ExposedEntities 中不使用存储集合辅助元素（[@emontnemery] - [#92396]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许向默认对话代理公开任何实体（[@emontnemery] - [#92398]）"}),`
+`,(0,s.jsx)(t.li,{children:"升级 ZHA quirks（[@dmulcahey] - [#92400]）"}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230503.0（[@bramkragten] - [#92402]）"}),`
+`,(0,s.jsx)(t.li,{children:"允许在任何实体上设置 google 禁用 2fa 标志（[@emontnemery] - [#92403]）"}),`
+`,(0,s.jsx)(t.li,{children:"在 onvif 中处理 webhook URL 被拒绝的情况（[@bdraco] - [#92405]）"}),`
+`,(0,s.jsx)(t.li,{children:"在云列表中包含所有实体（[@emontnemery] - [#92406]）"}),`
+`,(0,s.jsx)(t.li,{children:"在云测试中使用 exposed_entities API（[@emontnemery] - [#92408]）"}),`
+`,(0,s.jsx)(t.li,{children:"更新用于获取实体的云 WS API（[@emontnemery] - [#92409]）"}),`
+`,(0,s.jsx)(t.li,{children:"将前端更新至 20230503.1（[@bramkragten] - [#92410]）"}),`
+`,(0,s.jsx)(t.li,{children:"将 bluetooth-auto-recovery 升级至 1.1.1（[@bdraco] - [#92412]）"}),`
+`,(0,s.jsx)(t.li,{children:"为所有 Alexa 实体迁移云设置（[@emontnemery] - [#92413]）"}),`
+`,(0,s.jsx)(t.li,{children:"在意图处理器中跳过未公开的实体（[@synesthesiam] - [#92415]）"}),`
+`,(0,s.jsx)(t.li,{children:"为所有 Google 实体迁移云设置（[@emontnemery] - [#92416]）"}),`
+`,(0,s.jsx)(t.li,{children:"通过 VoIP 传递 OPUS 载荷 ID（[@synesthesiam] - [#92421]）"}),`
+`,(0,s.jsxs)(t.li,{children:[`将 voip-utils 升级至 0.0.7（[@synesthesiam] - [#92372]）
+[#56446]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/56446",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/56446"}),`
+[#66494]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/66494",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/66494"}),`
+[#70233]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/70233",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/70233"}),`
+[#72558]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/72558",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/72558"}),`
+[#74323]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/74323",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/74323"}),`
+[#76164]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/76164",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/76164"}),`
+[#77449]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/77449",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/77449"}),`
+[#80288]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/80288",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/80288"}),`
+[#80424]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/80424",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/80424"}),`
+[#80986]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/80986",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/80986"}),`
+[#81033]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/81033",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/81033"}),`
+[#81486]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/81486",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/81486"}),`
+[#82560]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/82560",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/82560"}),`
+[#82601]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/82601",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/82601"}),`
+[#83983]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/83983",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/83983"}),`
+[#85186]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/85186",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/85186"}),`
+[#85205]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/85205",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/85205"}),`
+[#85605]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/85605",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/85605"}),`
+[#86254]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/86254",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/86254"}),`
+[#86451]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/86451",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/86451"}),`
+[#86822]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/86822",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/86822"}),`
+[#86894]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/86894",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/86894"}),`
+[#87209]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/87209",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/87209"}),`
+[#87437]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/87437",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/87437"}),`
+[#87866]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/87866",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/87866"}),`
+[#87872]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/87872",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/87872"}),`
+[#88104]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/88104",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/88104"}),`
+[#88759]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/88759",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/88759"}),`
+[#88984]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/88984",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/88984"}),`
+[#89097]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89097",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89097"}),`
+[#89315]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89315",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89315"}),`
+[#89456]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89456",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89456"}),`
+[#89877]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89877",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89877"}),`
+[#89935]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89935",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89935"}),`
+[#89937]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89937",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89937"}),`
+[#89976]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/89976",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/89976"}),`
+[#90067]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90067",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90067"}),`
+[#90141]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90141",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90141"}),`
+[#90234]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90234",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90234"}),`
+[#90246]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90246",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90246"}),`
+[#90262]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90262",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90262"}),`
+[#90429]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90429",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90429"}),`
+[#90443]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90443",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90443"}),`
+[#90444]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90444",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90444"}),`
+[#90466]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90466",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90466"}),`
+[#90469]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90469",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90469"}),`
+[#90477]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90477",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90477"}),`
+[#90478]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90478",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90478"}),`
+[#90480]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90480",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90480"}),`
+[#90491]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90491",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90491"}),`
+[#90496]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90496",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90496"}),`
+[#90503]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90503",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90503"}),`
+[#90504]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90504",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90504"}),`
+[#90518]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90518",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90518"}),`
+[#90519]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90519",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90519"}),`
+[#90529]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90529",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90529"}),`
+[#90530]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90530",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90530"}),`
+[#90536]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90536",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90536"}),`
+[#90539]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90539",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90539"}),`
+[#90540]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90540",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90540"}),`
+[#90541]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90541",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90541"}),`
+[#90543]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90543",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90543"}),`
+[#90548]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90548",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90548"}),`
+[#90549]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90549",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90549"}),`
+[#90552]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90552",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90552"}),`
+[#90556]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90556",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90556"}),`
+[#90566]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90566",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90566"}),`
+[#90568]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90568",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90568"}),`
+[#90569]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90569",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90569"}),`
+[#90570]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90570",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90570"}),`
+[#90571]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90571",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90571"}),`
+[#90572]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90572",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90572"}),`
+[#90575]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90575",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90575"}),`
+[#90581]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90581",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90581"}),`
+[#90585]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90585",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90585"}),`
+[#90586]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90586",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90586"}),`
+[#90592]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90592",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90592"}),`
+[#90593]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90593",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90593"}),`
+[#90609]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90609",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90609"}),`
+[#90610]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90610",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90610"}),`
+[#90612]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90612",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90612"}),`
+[#90613]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90613",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90613"}),`
+[#90615]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90615",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90615"}),`
+[#90617]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90617",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90617"}),`
+[#90633]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90633",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90633"}),`
+[#90637]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90637",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90637"}),`
+[#90657]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90657",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90657"}),`
+[#90658]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90658",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90658"}),`
+[#90668]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90668",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90668"}),`
+[#90671]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90671",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90671"}),`
+[#90683]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90683",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90683"}),`
+[#90690]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90690",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90690"}),`
+[#90691]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90691",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90691"}),`
+[#90728]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90728",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90728"}),`
+[#90740]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90740",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90740"}),`
+[#90748]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90748",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90748"}),`
+[#90751]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90751",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90751"}),`
+[#90755]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90755",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90755"}),`
+[#90756]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90756",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90756"}),`
+[#90757]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90757",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90757"}),`
+[#90760]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90760",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90760"}),`
+[#90761]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90761",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90761"}),`
+[#90765]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90765",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90765"}),`
+[#90770]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90770",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90770"}),`
+[#90775]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90775",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90775"}),`
+[#90776]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90776",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90776"}),`
+[#90777]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90777",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90777"}),`
+[#90779]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90779",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90779"}),`
+[#90781]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90781",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90781"}),`
+[#90782]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90782",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90782"}),`
+[#90784]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90784",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90784"}),`
+[#90787]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90787",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90787"}),`
+[#90790]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90790",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90790"}),`
+[#90791]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90791",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90791"}),`
+[#90801]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90801",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90801"}),`
+[#90802]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90802",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90802"}),`
+[#90803]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90803",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90803"}),`
+[#90806]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90806",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90806"}),`
+[#90808]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90808",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90808"}),`
+[#90810]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90810",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90810"}),`
+[#90812]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90812",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90812"}),`
+[#90821]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90821",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90821"}),`
+[#90822]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90822",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90822"}),`
+[#90824]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90824",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90824"}),`
+[#90827]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90827",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90827"}),`
+[#90829]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90829",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90829"}),`
+[#90830]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90830",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90830"}),`
+[#90831]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90831",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90831"}),`
+[#90834]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90834",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90834"}),`
+[#90844]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90844",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90844"}),`
+[#90845]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90845",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90845"}),`
+[#90850]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90850",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90850"}),`
+[#90854]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90854",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90854"}),`
+[#90856]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90856",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90856"}),`
+[#90857]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90857",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90857"}),`
+[#90863]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90863",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90863"}),`
+[#90865]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90865",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90865"}),`
+[#90869]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90869",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90869"}),`
+[#90871]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90871",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90871"}),`
+[#90877]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90877",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90877"}),`
+[#90886]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90886",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90886"}),`
+[#90890]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90890",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90890"}),`
+[#90893]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90893",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90893"}),`
+[#90894]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90894",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90894"}),`
+[#90898]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90898",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90898"}),`
+[#90899]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90899",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90899"}),`
+[#90906]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90906",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90906"}),`
+[#90913]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90913",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90913"}),`
+[#90922]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90922",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90922"}),`
+[#90932]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90932",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90932"}),`
+[#90934]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90934",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90934"}),`
+[#90937]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90937",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90937"}),`
+[#90938]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90938",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90938"}),`
+[#90944]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90944",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90944"}),`
+[#90945]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90945",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90945"}),`
+[#90947]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90947",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90947"}),`
+[#90948]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90948",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90948"}),`
+[#90950]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90950",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90950"}),`
+[#90992]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/90992",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/90992"}),`
+[#91001]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91001",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91001"}),`
+[#91007]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91007",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91007"}),`
+[#91008]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91008",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91008"}),`
+[#91067]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91067",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91067"}),`
+[#91068]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91068",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91068"}),`
+[#91071]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91071",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91071"}),`
+[#91073]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91073",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91073"}),`
+[#91074]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91074",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91074"}),`
+[#91078]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91078",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91078"}),`
+[#91081]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91081",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91081"}),`
+[#91088]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91088",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91088"}),`
+[#91106]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91106",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91106"}),`
+[#91107]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91107",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91107"}),`
+[#91108]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91108",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91108"}),`
+[#91128]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91128",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91128"}),`
+[#91132]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91132",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91132"}),`
+[#91140]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91140",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91140"}),`
+[#91142]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91142",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91142"}),`
+[#91143]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91143",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91143"}),`
+[#91144]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91144",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91144"}),`
+[#91145]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91145",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91145"}),`
+[#91147]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91147",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91147"}),`
+[#91149]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91149",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91149"}),`
+[#91150]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91150",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91150"}),`
+[#91151]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91151",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91151"}),`
+[#91157]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91157",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91157"}),`
+[#91158]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91158",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91158"}),`
+[#91164]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91164",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91164"}),`
+[#91166]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91166",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91166"}),`
+[#91172]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91172",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91172"}),`
+[#91182]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91182",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91182"}),`
+[#91188]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91188",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91188"}),`
+[#91190]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91190",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91190"}),`
+[#91193]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91193",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91193"}),`
+[#91198]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91198",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91198"}),`
+[#91200]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91200",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91200"}),`
+[#91202]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91202",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91202"}),`
+[#91203]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91203",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91203"}),`
+[#91208]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91208",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91208"}),`
+[#91210]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91210",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91210"}),`
+[#91215]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91215",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91215"}),`
+[#91217]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91217",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91217"}),`
+[#91218]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91218",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91218"}),`
+[#91222]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91222",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91222"}),`
+[#91223]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91223",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91223"}),`
+[#91224]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91224",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91224"}),`
+[#91228]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91228",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91228"}),`
+[#91230]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91230",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91230"}),`
+[#91233]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91233",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91233"}),`
+[#91240]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91240",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91240"}),`
+[#91244]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91244",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91244"}),`
+[#91245]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91245",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91245"}),`
+[#91246]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91246",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91246"}),`
+[#91250]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91250",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91250"}),`
+[#91252]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91252",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91252"}),`
+[#91253]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91253",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91253"}),`
+[#91258]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91258",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91258"}),`
+[#91259]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91259",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91259"}),`
+[#91260]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91260",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91260"}),`
+[#91261]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91261",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91261"}),`
+[#91263]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91263",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91263"}),`
+[#91264]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91264",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91264"}),`
+[#91267]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91267",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91267"}),`
+[#91271]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91271",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91271"}),`
+[#91277]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91277",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91277"}),`
+[#91282]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91282",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91282"}),`
+[#91290]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91290",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91290"}),`
+[#91296]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91296",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91296"}),`
+[#91299]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91299",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91299"}),`
+[#91305]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91305",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91305"}),`
+[#91308]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91308",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91308"}),`
+[#91309]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91309",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91309"}),`
+[#91310]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91310",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91310"}),`
+[#91312]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91312",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91312"}),`
+[#91320]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91320",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91320"}),`
+[#91321]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91321",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91321"}),`
+[#91328]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91328",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91328"}),`
+[#91329]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91329",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91329"}),`
+[#91330]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91330",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91330"}),`
+[#91331]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91331",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91331"}),`
+[#91333]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91333",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91333"}),`
+[#91334]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91334",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91334"}),`
+[#91337]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91337",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91337"}),`
+[#91342]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91342",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91342"}),`
+[#91345]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91345",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91345"}),`
+[#91347]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91347",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91347"}),`
+[#91352]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91352",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91352"}),`
+[#91354]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91354",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91354"}),`
+[#91358]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91358",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91358"}),`
+[#91362]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91362",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91362"}),`
+[#91363]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91363",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91363"}),`
+[#91367]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91367",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91367"}),`
+[#91371]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91371",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91371"}),`
+[#91372]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91372",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91372"}),`
+[#91373]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91373",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91373"}),`
+[#91376]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91376",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91376"}),`
+[#91378]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91378",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91378"}),`
+[#91379]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91379",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91379"}),`
+[#91381]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91381",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91381"}),`
+[#91382]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91382",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91382"}),`
+[#91383]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91383",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91383"}),`
+[#91384]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91384",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91384"}),`
+[#91387]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91387",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91387"}),`
+[#91389]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91389",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91389"}),`
+[#91390]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91390",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91390"}),`
+[#91396]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91396",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91396"}),`
+[#91405]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91405",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91405"}),`
+[#91406]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91406",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91406"}),`
+[#91407]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91407",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91407"}),`
+[#91410]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91410",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91410"}),`
+[#91412]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91412",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91412"}),`
+[#91418]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91418",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91418"}),`
+[#91420]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91420",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91420"}),`
+[#91430]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91430",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91430"}),`
+[#91431]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91431",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91431"}),`
+[#91432]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91432",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91432"}),`
+[#91433]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91433",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91433"}),`
+[#91438]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91438",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91438"}),`
+[#91439]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91439",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91439"}),`
+[#91442]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91442",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91442"}),`
+[#91443]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91443",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91443"}),`
+[#91444]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91444",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91444"}),`
+[#91446]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91446",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91446"}),`
+[#91450]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91450",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91450"}),`
+[#91451]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91451",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91451"}),`
+[#91452]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91452",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91452"}),`
+[#91454]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91454",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91454"}),`
+[#91456]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91456",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91456"}),`
+[#91458]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91458",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91458"}),`
+[#91463]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91463",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91463"}),`
+[#91464]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91464",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91464"}),`
+[#91474]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91474",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91474"}),`
+[#91476]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91476",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91476"}),`
+[#91485]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91485",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91485"}),`
+[#91486]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91486",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91486"}),`
+[#91490]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91490",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91490"}),`
+[#91492]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91492",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91492"}),`
+[#91497]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91497",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91497"}),`
+[#91498]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91498",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91498"}),`
+[#91500]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91500",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91500"}),`
+[#91507]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91507",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91507"}),`
+[#91509]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91509",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91509"}),`
+[#91510]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91510",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91510"}),`
+[#91512]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91512",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91512"}),`
+[#91516]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91516",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91516"}),`
+[#91519]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91519",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91519"}),`
+[#91520]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91520",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91520"}),`
+[#91521]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91521",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91521"}),`
+[#91523]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91523",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91523"}),`
+[#91524]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91524",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91524"}),`
+[#91525]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91525",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91525"}),`
+[#91526]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91526",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91526"}),`
+[#91528]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91528",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91528"}),`
+[#91529]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91529",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91529"}),`
+[#91531]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91531",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91531"}),`
+[#91533]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91533",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91533"}),`
+[#91535]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91535",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91535"}),`
+[#91536]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91536",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91536"}),`
+[#91537]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91537",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91537"}),`
+[#91538]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91538",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91538"}),`
+[#91539]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91539",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91539"}),`
+[#91541]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91541",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91541"}),`
+[#91542]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91542",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91542"}),`
+[#91546]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91546",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91546"}),`
+[#91555]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91555",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91555"}),`
+[#91556]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91556",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91556"}),`
+[#91565]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91565",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91565"}),`
+[#91567]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91567",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91567"}),`
+[#91569]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91569",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91569"}),`
+[#91570]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91570",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91570"}),`
+[#91573]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91573",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91573"}),`
+[#91575]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91575",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91575"}),`
+[#91576]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91576",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91576"}),`
+[#91577]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91577",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91577"}),`
+[#91579]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91579",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91579"}),`
+[#91588]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91588",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91588"}),`
+[#91590]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91590",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91590"}),`
+[#91591]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91591",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91591"}),`
+[#91595]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91595",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91595"}),`
+[#91599]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91599",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91599"}),`
+[#91606]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91606",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91606"}),`
+[#91611]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91611",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91611"}),`
+[#91612]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91612",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91612"}),`
+[#91616]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91616",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91616"}),`
+[#91619]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91619",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91619"}),`
+[#91621]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91621",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91621"}),`
+[#91630]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91630",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91630"}),`
+[#91633]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91633",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91633"}),`
+[#91642]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91642",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91642"}),`
+[#91643]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91643",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91643"}),`
+[#91645]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91645",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91645"}),`
+[#91648]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91648",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91648"}),`
+[#91649]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91649",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91649"}),`
+[#91651]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91651",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91651"}),`
+[#91652]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91652",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91652"}),`
+[#91655]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91655",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91655"}),`
+[#91658]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91658",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91658"}),`
+[#91669]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91669",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91669"}),`
+[#91673]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91673",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91673"}),`
+[#91674]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91674",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91674"}),`
+[#91680]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91680",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91680"}),`
+[#91681]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91681",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91681"}),`
+[#91683]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91683",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91683"}),`
+[#91685]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91685",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91685"}),`
+[#91688]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91688",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91688"}),`
+[#91691]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91691",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91691"}),`
+[#91692]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91692",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91692"}),`
+[#91693]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91693",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91693"}),`
+[#91694]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91694",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91694"}),`
+[#91695]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91695",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91695"}),`
+[#91697]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91697",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91697"}),`
+[#91698]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91698",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91698"}),`
+[#91699]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91699",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91699"}),`
+[#91700]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91700",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91700"}),`
+[#91702]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91702",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91702"}),`
+[#91710]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91710",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91710"}),`
+[#91712]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91712",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91712"}),`
+[#91717]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91717",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91717"}),`
+[#91718]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91718",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91718"}),`
+[#91720]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91720",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91720"}),`
+[#91725]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91725",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91725"}),`
+[#91727]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91727",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91727"}),`
+[#91728]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91728",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91728"}),`
+[#91730]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91730",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91730"}),`
+[#91731]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91731",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91731"}),`
+[#91732]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91732",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91732"}),`
+[#91736]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91736",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91736"}),`
+[#91737]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91737",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91737"}),`
+[#91739]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91739",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91739"}),`
+[#91741]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91741",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91741"}),`
+[#91745]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91745",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91745"}),`
+[#91747]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91747",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91747"}),`
+[#91748]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91748",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91748"}),`
+[#91749]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91749",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91749"}),`
+[#91752]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91752",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91752"}),`
+[#91753]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91753",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91753"}),`
+[#91757]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91757",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91757"}),`
+[#91761]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91761",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91761"}),`
+[#91762]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91762",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91762"}),`
+[#91766]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91766",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91766"}),`
+[#91767]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91767",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91767"}),`
+[#91769]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91769",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91769"}),`
+[#91770]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91770",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91770"}),`
+[#91771]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91771",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91771"}),`
+[#91772]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91772",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91772"}),`
+[#91778]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91778",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91778"}),`
+[#91779]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91779",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91779"}),`
+[#91783]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91783",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91783"}),`
+[#91784]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91784",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91784"}),`
+[#91786]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91786",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91786"}),`
+[#91790]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91790",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91790"}),`
+[#91791]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91791",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91791"}),`
+[#91792]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91792",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91792"}),`
+[#91796]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91796",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91796"}),`
+[#91798]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91798",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91798"}),`
+[#91800]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91800",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91800"}),`
+[#91802]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91802",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91802"}),`
+[#91803]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91803",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91803"}),`
+[#91804]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91804",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91804"}),`
+[#91806]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91806",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91806"}),`
+[#91807]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91807",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91807"}),`
+[#91808]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91808",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91808"}),`
+[#91811]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91811",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91811"}),`
+[#91812]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91812",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91812"}),`
+[#91814]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91814",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91814"}),`
+[#91818]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91818",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91818"}),`
+[#91831]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91831",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91831"}),`
+[#91836]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91836",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91836"}),`
+[#91839]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91839",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91839"}),`
+[#91840]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91840",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91840"}),`
+[#91841]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91841",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91841"}),`
+[#91844]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91844",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91844"}),`
+[#91848]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91848",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91848"}),`
+[#91850]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91850",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91850"}),`
+[#91852]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91852",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91852"}),`
+[#91853]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91853",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91853"}),`
+[#91855]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91855",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91855"}),`
+[#91856]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91856",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91856"}),`
+[#91857]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91857",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91857"}),`
+[#91859]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91859",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91859"}),`
+[#91860]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91860",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91860"}),`
+[#91861]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91861",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91861"}),`
+[#91862]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91862",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91862"}),`
+[#91866]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91866",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91866"}),`
+[#91867]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91867",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91867"}),`
+[#91868]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91868",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91868"}),`
+[#91869]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91869",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91869"}),`
+[#91870]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91870",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91870"}),`
+[#91871]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91871",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91871"}),`
+[#91872]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91872",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91872"}),`
+[#91873]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91873",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91873"}),`
+[#91875]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91875",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91875"}),`
+[#91876]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91876",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91876"}),`
+[#91878]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91878",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91878"}),`
+[#91879]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91879",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91879"}),`
+[#91881]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91881",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91881"}),`
+[#91882]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91882",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91882"}),`
+[#91883]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91883",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91883"}),`
+[#91884]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91884",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91884"}),`
+[#91885]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91885",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91885"}),`
+[#91886]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91886",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91886"}),`
+[#91887]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91887",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91887"}),`
+[#91888]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91888",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91888"}),`
+[#91894]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91894",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91894"}),`
+[#91896]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91896",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91896"}),`
+[#91898]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91898",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91898"}),`
+[#91901]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91901",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91901"}),`
+[#91907]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91907",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91907"}),`
+[#91909]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91909",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91909"}),`
+[#91910]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91910",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91910"}),`
+[#91913]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91913",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91913"}),`
+[#91914]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91914",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91914"}),`
+[#91916]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91916",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91916"}),`
+[#91917]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91917",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91917"}),`
+[#91918]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91918",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91918"}),`
+[#91922]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91922",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91922"}),`
+[#91926]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91926",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91926"}),`
+[#91928]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91928",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91928"}),`
+[#91929]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91929",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91929"}),`
+[#91930]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91930",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91930"}),`
+[#91931]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91931",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91931"}),`
+[#91932]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91932",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91932"}),`
+[#91936]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91936",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91936"}),`
+[#91940]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91940",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91940"}),`
+[#91943]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91943",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91943"}),`
+[#91945]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91945",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91945"}),`
+[#91947]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91947",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91947"}),`
+[#91950]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91950",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91950"}),`
+[#91951]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91951",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91951"}),`
+[#91956]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91956",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91956"}),`
+[#91957]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91957",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91957"}),`
+[#91959]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91959",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91959"}),`
+[#91961]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91961",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91961"}),`
+[#91962]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91962",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91962"}),`
+[#91963]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91963",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91963"}),`
+[#91965]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91965",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91965"}),`
+[#91966]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91966",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91966"}),`
+[#91969]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91969",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91969"}),`
+[#91970]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91970",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91970"}),`
+[#91975]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91975",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91975"}),`
+[#91977]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91977",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91977"}),`
+[#91978]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91978",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91978"}),`
+[#91982]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91982",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91982"}),`
+[#91985]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91985",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91985"}),`
+[#91989]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91989",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91989"}),`
+[#91991]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91991",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91991"}),`
+[#91995]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91995",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91995"}),`
+[#91996]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91996",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91996"}),`
+[#91999]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/91999",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/91999"}),`
+[#92000]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92000",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92000"}),`
+[#92002]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92002",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92002"}),`
+[#92005]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92005",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92005"}),`
+[#92006]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92006",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92006"}),`
+[#92008]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92008",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92008"}),`
+[#92009]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92009",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92009"}),`
+[#92012]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92012",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92012"}),`
+[#92014]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92014",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92014"}),`
+[#92016]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92016",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92016"}),`
+[#92020]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92020",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92020"}),`
+[#92021]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92021",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92021"}),`
+[#92022]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92022",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92022"}),`
+[#92023]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92023",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92023"}),`
+[#92025]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92025",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92025"}),`
+[#92027]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92027",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92027"}),`
+[#92028]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92028",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92028"}),`
+[#92030]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92030",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92030"}),`
+[#92031]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92031",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92031"}),`
+[#92032]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92032",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92032"}),`
+[#92034]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92034",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92034"}),`
+[#92035]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92035",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92035"}),`
+[#92036]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92036",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92036"}),`
+[#92037]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92037",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92037"}),`
+[#92041]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92041",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92041"}),`
+[#92042]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92042",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92042"}),`
+[#92045]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92045",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92045"}),`
+[#92049]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92049",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92049"}),`
+[#92052]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92052",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92052"}),`
+[#92054]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92054",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92054"}),`
+[#92056]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92056",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92056"}),`
+[#92057]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92057",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92057"}),`
+[#92058]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92058",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92058"}),`
+[#92059]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92059",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92059"}),`
+[#92060]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92060",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92060"}),`
+[#92063]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92063",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92063"}),`
+[#92064]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92064",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92064"}),`
+[#92066]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92066",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92066"}),`
+[#92067]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92067",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92067"}),`
+[#92070]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92070",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92070"}),`
+[#92074]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92074",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92074"}),`
+[#92075]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92075",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92075"}),`
+[#92076]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92076",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92076"}),`
+[#92078]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92078",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92078"}),`
+[#92079]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92079",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92079"}),`
+[#92083]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92083",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92083"}),`
+[#92085]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92085",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92085"}),`
+[#92086]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92086",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92086"}),`
+[#92088]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92088",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92088"}),`
+[#92090]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92090",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92090"}),`
+[#92098]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92098",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92098"}),`
+[#92100]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92100",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92100"}),`
+[#92103]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92103",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92103"}),`
+[#92105]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92105",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92105"}),`
+[#92107]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92107",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92107"}),`
+[#92111]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92111",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92111"}),`
+[#92121]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92121",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92121"}),`
+[#92123]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92123",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92123"}),`
+[#92126]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92126",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92126"}),`
+[#92129]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92129",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92129"}),`
+[#92131]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92131",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92131"}),`
+[#92137]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92137",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92137"}),`
+[#92140]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92140",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92140"}),`
+[#92144]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92144",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92144"}),`
+[#92145]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92145",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92145"}),`
+[#92150]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92150",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92150"}),`
+[#92151]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92151",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92151"}),`
+[#92154]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92154",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92154"}),`
+[#92158]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92158",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92158"}),`
+[#92161]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92161",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92161"}),`
+[#92173]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92173",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92173"}),`
+[#92186]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92186",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92186"}),`
+[#92188]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92188",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92188"}),`
+[#92190]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92190",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92190"}),`
+[#92200]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92200",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92200"}),`
+[#92202]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92202",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92202"}),`
+[#92209]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92209",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92209"}),`
+[#92210]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92210",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92210"}),`
+[#92216]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92216",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92216"}),`
+[#92222]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92222",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92222"}),`
+[#92238]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92238",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92238"}),`
+[#92241]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92241",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92241"}),`
+[#92249]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92249",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92249"}),`
+[#92251]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92251",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92251"}),`
+[#92254]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92254",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92254"}),`
+[#92259]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92259",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92259"}),`
+[#92260]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92260",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92260"}),`
+[#92262]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92262",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92262"}),`
+[#92266]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92266",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92266"}),`
+[#92267]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92267",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92267"}),`
+[#92270]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92270",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92270"}),`
+[#92272]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92272",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92272"}),`
+[#92276]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92276",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92276"}),`
+[#92286]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92286",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92286"}),`
+[#92288]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92288",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92288"}),`
+[#92292]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92292",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92292"}),`
+[#92293]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92293",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92293"}),`
+[#92294]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92294",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92294"}),`
+[#92295]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92295",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92295"}),`
+[#92296]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92296",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92296"}),`
+[#92312]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92312",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92312"}),`
+[#92313]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92313",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92313"}),`
+[#92315]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92315",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92315"}),`
+[#92324]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92324",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92324"}),`
+[#92326]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92326",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92326"}),`
+[#92330]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92330",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92330"}),`
+[#92333]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92333",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92333"}),`
+[#92334]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92334",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92334"}),`
+[#92339]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92339",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92339"}),`
+[#92344]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92344",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92344"}),`
+[#92353]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92353",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92353"}),`
+[#92354]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92354",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92354"}),`
+[#92363]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92363",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92363"}),`
+[#92372]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92372",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92372"}),`
+[#92373]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92373",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92373"}),`
+[#92378]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92378",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92378"}),`
+[#92382]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92382",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92382"}),`
+[#92387]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92387",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92387"}),`
+[#92389]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92389",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92389"}),`
+[#92396]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92396",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92396"}),`
+[#92398]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92398",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92398"}),`
+[#92400]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92400",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92400"}),`
+[#92402]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92402",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92402"}),`
+[#92403]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92403",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92403"}),`
+[#92405]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92405",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92405"}),`
+[#92406]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92406",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92406"}),`
+[#92408]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92408",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92408"}),`
+[#92409]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92409",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92409"}),`
+[#92410]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92410",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92410"}),`
+[#92412]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92412",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92412"}),`
+[#92413]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92413",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92413"}),`
+[#92415]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92415",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92415"}),`
+[#92416]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92416",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92416"}),`
+[#92421]: `,(0,s.jsx)(t.a,{href:"https://github.com/home-assistant/core/pull/92421",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/home-assistant/core/pull/92421"}),`
+[@5n8ke]: `,(0,s.jsx)(t.a,{href:"https://github.com/5n8ke",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/5n8ke"}),`
+[@AngellusMortis]: `,(0,s.jsx)(t.a,{href:"https://github.com/AngellusMortis",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/AngellusMortis"}),`
+[@ArturoGuerra]: `,(0,s.jsx)(t.a,{href:"https://github.com/ArturoGuerra",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/ArturoGuerra"}),`
+[@Bre77]: `,(0,s.jsx)(t.a,{href:"https://github.com/Bre77",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Bre77"}),`
+[@ClayBenson94]: `,(0,s.jsx)(t.a,{href:"https://github.com/ClayBenson94",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/ClayBenson94"}),`
+[@CodingSquirrel]: `,(0,s.jsx)(t.a,{href:"https://github.com/CodingSquirrel",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/CodingSquirrel"}),`
+[@Danielhiversen]: `,(0,s.jsx)(t.a,{href:"https://github.com/Danielhiversen",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Danielhiversen"}),`
+[@DeerMaximum]: `,(0,s.jsx)(t.a,{href:"https://github.com/DeerMaximum",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/DeerMaximum"}),`
+[@Djelibeybi]: `,(0,s.jsx)(t.a,{href:"https://github.com/Djelibeybi",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Djelibeybi"}),`
+[@Drafteed]: `,(0,s.jsx)(t.a,{href:"https://github.com/Drafteed",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Drafteed"}),`
+[@DutchDeffy]: `,(0,s.jsx)(t.a,{href:"https://github.com/DutchDeffy",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/DutchDeffy"}),`
+[@Ernst79]: `,(0,s.jsx)(t.a,{href:"https://github.com/Ernst79",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Ernst79"}),`
+[@GuyKh]: `,(0,s.jsx)(t.a,{href:"https://github.com/GuyKh",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/GuyKh"}),`
+[@HarlemSquirrel]: `,(0,s.jsx)(t.a,{href:"https://github.com/HarlemSquirrel",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/HarlemSquirrel"}),`
+[@Kane610]: `,(0,s.jsx)(t.a,{href:"https://github.com/Kane610",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Kane610"}),`
+[@Lash-L]: `,(0,s.jsx)(t.a,{href:"https://github.com/Lash-L",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Lash-L"}),`
+[@MarkGodwin]: `,(0,s.jsx)(t.a,{href:"https://github.com/MarkGodwin",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/MarkGodwin"}),`
+[@MartinHjelmare]: `,(0,s.jsx)(t.a,{href:"https://github.com/MartinHjelmare",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/MartinHjelmare"}),`
+[@Mic92]: `,(0,s.jsx)(t.a,{href:"https://github.com/Mic92",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/Mic92"}),`
+[@PatrickGlesner]: `,(0,s.jsx)(t.a,{href:"https://github.com/PatrickGlesner",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/PatrickGlesner"}),`
+[@StephanU]: `,(0,s.jsx)(t.a,{href:"https://github.com/StephanU",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/StephanU"}),`
+[@akx]: `,(0,s.jsx)(t.a,{href:"https://github.com/akx",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/akx"}),`
+[@albertogeniola]: `,(0,s.jsx)(t.a,{href:"https://github.com/albertogeniola",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/albertogeniola"}),`
+[@alh84001]: `,(0,s.jsx)(t.a,{href:"https://github.com/alh84001",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/alh84001"}),`
+[@allenporter]: `,(0,s.jsx)(t.a,{href:"https://github.com/allenporter",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/allenporter"}),`
+[@andarotajo]: `,(0,s.jsx)(t.a,{href:"https://github.com/andarotajo",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/andarotajo"}),`
+[@avee87]: `,(0,s.jsx)(t.a,{href:"https://github.com/avee87",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/avee87"}),`
+[@bachya]: `,(0,s.jsx)(t.a,{href:"https://github.com/bachya",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/bachya"}),`
+[@balloob]: `,(0,s.jsx)(t.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/balloob"}),`
+[@bdraco]: `,(0,s.jsx)(t.a,{href:"https://github.com/bdraco",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/bdraco"}),`
+[@bieniu]: `,(0,s.jsx)(t.a,{href:"https://github.com/bieniu",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/bieniu"}),`
+[@boswelja]: `,(0,s.jsx)(t.a,{href:"https://github.com/boswelja",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/boswelja"}),`
+[@bouwew]: `,(0,s.jsx)(t.a,{href:"https://github.com/bouwew",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/bouwew"}),`
+[@bramkragten]: `,(0,s.jsx)(t.a,{href:"https://github.com/bramkragten",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/bramkragten"}),`
+[@briglx]: `,(0,s.jsx)(t.a,{href:"https://github.com/briglx",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/briglx"}),`
+[@cdce8p]: `,(0,s.jsx)(t.a,{href:"https://github.com/cdce8p",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/cdce8p"}),`
+[@chrisx8]: `,(0,s.jsx)(t.a,{href:"https://github.com/chrisx8",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/chrisx8"}),`
+[@chuckdeal97]: `,(0,s.jsx)(t.a,{href:"https://github.com/chuckdeal97",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/chuckdeal97"}),`
+[@cirrusblau]: `,(0,s.jsx)(t.a,{href:"https://github.com/cirrusblau",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/cirrusblau"}),`
+[@davet2001]: `,(0,s.jsx)(t.a,{href:"https://github.com/davet2001",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/davet2001"}),`
+[@depoll]: `,(0,s.jsx)(t.a,{href:"https://github.com/depoll",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/depoll"}),`
+[@dgomes]: `,(0,s.jsx)(t.a,{href:"https://github.com/dgomes",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/dgomes"}),`
+[@dmulcahey]: `,(0,s.jsx)(t.a,{href:"https://github.com/dmulcahey",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/dmulcahey"}),`
+[@dougiteixeira]: `,(0,s.jsx)(t.a,{href:"https://github.com/dougiteixeira",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/dougiteixeira"}),`
+[@eavanvalkenburg]: `,(0,s.jsx)(t.a,{href:"https://github.com/eavanvalkenburg",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/eavanvalkenburg"}),`
+[@eifinger]: `,(0,s.jsx)(t.a,{href:"https://github.com/eifinger",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/eifinger"}),`
+[@ejpenney]: `,(0,s.jsx)(t.a,{href:"https://github.com/ejpenney",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/ejpenney"}),`
+[@emontnemery]: `,(0,s.jsx)(t.a,{href:"https://github.com/emontnemery",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/emontnemery"}),`
+[@engrbm87]: `,(0,s.jsx)(t.a,{href:"https://github.com/engrbm87",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/engrbm87"}),`
+[@epenet]: `,(0,s.jsx)(t.a,{href:"https://github.com/epenet",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/epenet"}),`
+[@esev]: `,(0,s.jsx)(t.a,{href:"https://github.com/esev",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/esev"}),`
+[@farmio]: `,(0,s.jsx)(t.a,{href:"https://github.com/farmio",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/farmio"}),`
+[@flip-dots]: `,(0,s.jsx)(t.a,{href:"https://github.com/flip-dots",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/flip-dots"}),`
+[@frenck]: `,(0,s.jsx)(t.a,{href:"https://github.com/frenck",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/frenck"}),`
+[@gjohansson-ST]: `,(0,s.jsx)(t.a,{href:"https://github.com/gjohansson-ST",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/gjohansson-ST"}),`
+[@hahn-th]: `,(0,s.jsx)(t.a,{href:"https://github.com/hahn-th",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/hahn-th"}),`
+[@hidaris]: `,(0,s.jsx)(t.a,{href:"https://github.com/hidaris",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/hidaris"}),`
+[@iMicknl]: `,(0,s.jsx)(t.a,{href:"https://github.com/iMicknl",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/iMicknl"}),`
+[@jbouwh]: `,(0,s.jsx)(t.a,{href:"https://github.com/jbouwh",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jbouwh"}),`
+[@jeeftor]: `,(0,s.jsx)(t.a,{href:"https://github.com/jeeftor",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jeeftor"}),`
+[@jellenijhof12]: `,(0,s.jsx)(t.a,{href:"https://github.com/jellenijhof12",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jellenijhof12"}),`
+[@jesserockz]: `,(0,s.jsx)(t.a,{href:"https://github.com/jesserockz",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jesserockz"}),`
+[@jfroy]: `,(0,s.jsx)(t.a,{href:"https://github.com/jfroy",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jfroy"}),`
+[@jjlawren]: `,(0,s.jsx)(t.a,{href:"https://github.com/jjlawren",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jjlawren"}),`
+[@joostlek]: `,(0,s.jsx)(t.a,{href:"https://github.com/joostlek",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/joostlek"}),`
+[@jpettitt]: `,(0,s.jsx)(t.a,{href:"https://github.com/jpettitt",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/jpettitt"}),`
+[@kbickar]: `,(0,s.jsx)(t.a,{href:"https://github.com/kbickar",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/kbickar"}),`
+[@kernelpanic85]: `,(0,s.jsx)(t.a,{href:"https://github.com/kernelpanic85",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/kernelpanic85"}),`
+[@koleo9am]: `,(0,s.jsx)(t.a,{href:"https://github.com/koleo9am",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/koleo9am"}),`
+[@krazos]: `,(0,s.jsx)(t.a,{href:"https://github.com/krazos",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/krazos"}),`
+[@lawfulchaos]: `,(0,s.jsx)(t.a,{href:"https://github.com/lawfulchaos",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/lawfulchaos"}),`
+[@lodesmets]: `,(0,s.jsx)(t.a,{href:"https://github.com/lodesmets",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/lodesmets"}),`
+[@luar123]: `,(0,s.jsx)(t.a,{href:"https://github.com/luar123",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/luar123"}),`
+[@ludeeus]: `,(0,s.jsx)(t.a,{href:"https://github.com/ludeeus",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/ludeeus"}),`
+[@m4k2k]: `,(0,s.jsx)(t.a,{href:"https://github.com/m4k2k",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/m4k2k"}),`
+[@marcelveldt]: `,(0,s.jsx)(t.a,{href:"https://github.com/marcelveldt",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/marcelveldt"}),`
+[@mdegat01]: `,(0,s.jsx)(t.a,{href:"https://github.com/mdegat01",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mdegat01"}),`
+[@mib1185]: `,(0,s.jsx)(t.a,{href:"https://github.com/mib1185",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mib1185"}),`
+[@michaeldavie]: `,(0,s.jsx)(t.a,{href:"https://github.com/michaeldavie",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/michaeldavie"}),`
+[@mikeknoop]: `,(0,s.jsx)(t.a,{href:"https://github.com/mikeknoop",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mikeknoop"}),`
+[@mkmer]: `,(0,s.jsx)(t.a,{href:"https://github.com/mkmer",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mkmer"}),`
+[@mletenay]: `,(0,s.jsx)(t.a,{href:"https://github.com/mletenay",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mletenay"}),`
+[@mrwogu]: `,(0,s.jsx)(t.a,{href:"https://github.com/mrwogu",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mrwogu"}),`
+[@mvdwetering]: `,(0,s.jsx)(t.a,{href:"https://github.com/mvdwetering",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mvdwetering"}),`
+[@mzdrale]: `,(0,s.jsx)(t.a,{href:"https://github.com/mzdrale",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/mzdrale"}),`
+[@nachonam]: `,(0,s.jsx)(t.a,{href:"https://github.com/nachonam",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/nachonam"}),`
+[@nalin29]: `,(0,s.jsx)(t.a,{href:"https://github.com/nalin29",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/nalin29"}),`
+[@nkgilley]: `,(0,s.jsx)(t.a,{href:"https://github.com/nkgilley",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/nkgilley"}),`
+[@oischinger]: `,(0,s.jsx)(t.a,{href:"https://github.com/oischinger",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/oischinger"}),`
+[@oliv3r]: `,(0,s.jsx)(t.a,{href:"https://github.com/oliv3r",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/oliv3r"}),`
+[@pestevez]: `,(0,s.jsx)(t.a,{href:"https://github.com/pestevez",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/pestevez"}),`
+[@piitaya]: `,(0,s.jsx)(t.a,{href:"https://github.com/piitaya",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/piitaya"}),`
+[@puddly]: `,(0,s.jsx)(t.a,{href:"https://github.com/puddly",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/puddly"}),`
+[@pyos]: `,(0,s.jsx)(t.a,{href:"https://github.com/pyos",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/pyos"}),`
+[@rajeevan]: `,(0,s.jsx)(t.a,{href:"https://github.com/rajeevan",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/rajeevan"}),`
+[@raman325]: `,(0,s.jsx)(t.a,{href:"https://github.com/raman325",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/raman325"}),`
+[@rappenze]: `,(0,s.jsx)(t.a,{href:"https://github.com/rappenze",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/rappenze"}),`
+[@regevbr]: `,(0,s.jsx)(t.a,{href:"https://github.com/regevbr",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/regevbr"}),`
+[@repaxan]: `,(0,s.jsx)(t.a,{href:"https://github.com/repaxan",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/repaxan"}),`
+[@rikroe]: `,(0,s.jsx)(t.a,{href:"https://github.com/rikroe",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/rikroe"}),`
+[@rlippmann]: `,(0,s.jsx)(t.a,{href:"https://github.com/rlippmann",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/rlippmann"}),`
+[@rubenbe]: `,(0,s.jsx)(t.a,{href:"https://github.com/rubenbe",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/rubenbe"}),`
+[@rutkai]: `,(0,s.jsx)(t.a,{href:"https://github.com/rutkai",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/rutkai"}),`
+[@sairon]: `,(0,s.jsx)(t.a,{href:"https://github.com/sairon",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/sairon"}),`
+[@shbatm]: `,(0,s.jsx)(t.a,{href:"https://github.com/shbatm",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/shbatm"}),`
+[@shmuelzon]: `,(0,s.jsx)(t.a,{href:"https://github.com/shmuelzon",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/shmuelzon"}),`
+[@sstriker]: `,(0,s.jsx)(t.a,{href:"https://github.com/sstriker",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/sstriker"}),`
+[@stackia]: `,(0,s.jsx)(t.a,{href:"https://github.com/stackia",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/stackia"}),`
+[@starkillerOG]: `,(0,s.jsx)(t.a,{href:"https://github.com/starkillerOG",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/starkillerOG"}),`
+[@swiergot]: `,(0,s.jsx)(t.a,{href:"https://github.com/swiergot",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/swiergot"}),`
+[@synesthesiam]: `,(0,s.jsx)(t.a,{href:"https://github.com/synesthesiam",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/synesthesiam"}),`
+[@teharris1]: `,(0,s.jsx)(t.a,{href:"https://github.com/teharris1",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/teharris1"}),`
+[@tkdrob]: `,(0,s.jsx)(t.a,{href:"https://github.com/tkdrob",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/tkdrob"}),`
+[@tristangrichard]: `,(0,s.jsx)(t.a,{href:"https://github.com/tristangrichard",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/tristangrichard"}),`
+[@tronikos]: `,(0,s.jsx)(t.a,{href:"https://github.com/tronikos",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/tronikos"}),`
+[@tymm]: `,(0,s.jsx)(t.a,{href:"https://github.com/tymm",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/tymm"}),`
+[@vingerha]: `,(0,s.jsx)(t.a,{href:"https://github.com/vingerha",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/vingerha"}),`
+[@vpathuis]: `,(0,s.jsx)(t.a,{href:"https://github.com/vpathuis",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/vpathuis"}),`
+[@wlcrs]: `,(0,s.jsx)(t.a,{href:"https://github.com/wlcrs",rel:"noopener noreferrer",target:"_blank",children:"https://github.com/wlcrs"}),`
+[accuweather docs]: /integrations/accuweather/
+[advantage_air docs]: /integrations/advantage_air/
+[airvisual docs]: /integrations/airvisual/
+[alert docs]: /integrations/alert/
+[alexa docs]: /integrations/alexa/
+[ambient_station docs]: /integrations/ambient_station/
+[analytics docs]: /integrations/analytics/
+[androidtv docs]: /integrations/androidtv/
+[androidtv_remote docs]: /integrations/androidtv_remote/
+[anova_sous_vide docs]: /integrations/anova_sous_vide/
+[apple_tv docs]: /integrations/apple_tv/
+[arcam_fmj docs]: /integrations/arcam_fmj/
+[assist_pipeline docs]: /integrations/assist_pipeline/
+[august docs]: /integrations/august/
+[axis docs]: /integrations/axis/
+[azure_event_hub docs]: /integrations/azure_event_hub/
+[backup docs]: /integrations/backup/
+[baf docs]: /integrations/baf/
+[bluetooth docs]: /integrations/bluetooth/
+[bmw_connected_drive docs]: /integrations/bmw_connected_drive/
+[bond docs]: /integrations/bond/
+[braviatv docs]: /integrations/braviatv/
+[broadlink docs]: /integrations/broadlink/
+[brottsplatskartan docs]: /integrations/brottsplatskartan/
+[bthome docs]: /integrations/bthome/
+[buienradar docs]: /integrations/buienradar/
+[calendar docs]: /integrations/calendar/
+[camera docs]: /integrations/camera/
+[cloud docs]: /integrations/cloud/
+[co2signal docs]: /integrations/co2signal/
+[control4 docs]: /integrations/control4/
+[conversation docs]: /integrations/conversation/
+[coronavirus docs]: /integrations/coronavirus/
+[cover docs]: /integrations/cover/
+[debugpy docs]: /integrations/debugpy/
+[deconz docs]: /integrations/deconz/
+[default_config docs]: /integrations/default_config/
+[demo docs]: /integrations/demo/
+[derivative docs]: /integrations/derivative/
+[device_automation docs]: /integrations/device_automation/
+[device_tracker docs]: /integrations/device_tracker/
+[dhcp docs]: /integrations/dhcp/
+[discovery docs]: /integrations/discovery/
+[dwd_weather_warnings docs]: /integrations/dwd_weather_warnings/
+[easyenergy docs]: /integrations/easyenergy/
+[econet docs]: /integrations/econet/
+[eddystone_temperature docs]: /integrations/eddystone_temperature/
+[edl21 docs]: /integrations/edl21/
+[egardia docs]: /integrations/egardia/
+[elmax docs]: /integrations/elmax/
+[environment_canada docs]: /integrations/environment_canada/
+[esphome docs]: /integrations/esphome/
+[eufy docs]: /integrations/eufy/
+[fibaro docs]: /integrations/fibaro/
+[filesize docs]: /integrations/filesize/
+[filter docs]: /integrations/filter/
+[flux_led docs]: /integrations/flux_led/
+[forecast_solar docs]: /integrations/forecast_solar/
+[freebox docs]: /integrations/freebox/
+[fritz docs]: /integrations/fritz/
+[fritzbox docs]: /integrations/fritzbox/
+[frontend docs]: /integrations/frontend/
+[frontier_silicon docs]: /integrations/frontier_silicon/
+[glances docs]: /integrations/glances/
+[goodwe docs]: /integrations/goodwe/
+[google_assistant docs]: /integrations/google_assistant/
+[google_assistant_sdk docs]: /integrations/google_assistant_sdk/
+[google_mail docs]: /integrations/google_mail/
+[google_maps docs]: /integrations/google_maps/
+[gtfs docs]: /integrations/gtfs/
+[hassio docs]: /integrations/hassio/
+[history docs]: /integrations/history/
+[history_stats docs]: /integrations/history_stats/
+[homeassistant docs]: /integrations/homeassistant/
+[homeassistant_yellow docs]: /integrations/homeassistant_yellow/
+[homekit docs]: /integrations/homekit/
+[homematicip_cloud docs]: /integrations/homematicip_cloud/
+[honeywell docs]: /integrations/honeywell/
+[http docs]: /integrations/http/
+[image_processing docs]: /integrations/image_processing/
+[imap docs]: /integrations/imap/
+[imap_email_content docs]: /integrations/imap_email_content/
+[insteon docs]: /integrations/insteon/
+[integration docs]: /integrations/integration/
+[intent docs]: /integrations/intent/
+[isy994 docs]: /integrations/isy994/
+[knx docs]: /integrations/knx/
+[landisgyr_heat_meter docs]: /integrations/landisgyr_heat_meter/
+[lastfm docs]: /integrations/lastfm/
+[ld2410_ble docs]: /integrations/ld2410_ble/
+[led_ble docs]: /integrations/led_ble/
+[lifx docs]: /integrations/lifx/
+[local_calendar docs]: /integrations/local_calendar/
+[lock docs]: /integrations/lock/
+[logbook docs]: /integrations/logbook/
+[luci docs]: /integrations/luci/
+[lutron docs]: /integrations/lutron/
+[lutron_caseta docs]: /integrations/lutron_caseta/
+[mailbox docs]: /integrations/mailbox/
+[matter docs]: /integrations/matter/
+[monessen docs]: /integrations/monessen/
+[mqtt docs]: /integrations/mqtt/
+[mqtt_json docs]: /integrations/mqtt_json/
+[mqtt_statestream docs]: /integrations/mqtt_statestream/
+[mysensors docs]: /integrations/mysensors/
+[netatmo docs]: /integrations/netatmo/
+[nextcloud docs]: /integrations/nextcloud/
+[nextdns docs]: /integrations/nextdns/
+[niko_home_control docs]: /integrations/niko_home_control/
+[nina docs]: /integrations/nina/
+[notion docs]: /integrations/notion/
+[nut docs]: /integrations/nut/
+[obihai docs]: /integrations/obihai/
+[onewire docs]: /integrations/onewire/
+[onvif docs]: /integrations/onvif/
+[openai_conversation docs]: /integrations/openai_conversation/
+[opencv docs]: /integrations/opencv/
+[opentherm_gw docs]: /integrations/opentherm_gw/
+[otbr docs]: /integrations/otbr/
+[overkiz docs]: /integrations/overkiz/
+[owntracks docs]: /integrations/owntracks/
+[person docs]: /integrations/person/
+[pi_hole docs]: /integrations/pi_hole/
+[picnic docs]: /integrations/picnic/
+[pjlink docs]: /integrations/pjlink/
+[plant docs]: /integrations/plant/
+[plex docs]: /integrations/plex/
+[plugwise docs]: /integrations/plugwise/
+[powerwall docs]: /integrations/powerwall/
+[profiler docs]: /integrations/profiler/
+[prosegur docs]: /integrations/prosegur/
+[proxmoxve docs]: /integrations/proxmoxve/
+[prusalink docs]: /integrations/prusalink/
+[qbittorrent docs]: /integrations/qbittorrent/
+[rapt_ble docs]: /integrations/rapt_ble/
+[recorder docs]: /integrations/recorder/
+[renault docs]: /integrations/renault/
+[reolink docs]: /integrations/reolink/
+[rest docs]: /integrations/rest/
+[roborock docs]: /integrations/roborock/
+[ruuvi_gateway docs]: /integrations/ruuvi_gateway/
+[samsungtv docs]: /integrations/samsungtv/
+[sense docs]: /integrations/sense/
+[sensor docs]: /integrations/sensor/
+[sentry docs]: /integrations/sentry/
+[sfr_box docs]: /integrations/sfr_box/
+[sharkiq docs]: /integrations/sharkiq/
+[shelly docs]: /integrations/shelly/
+[shopping_list docs]: /integrations/shopping_list/
+[sia docs]: /integrations/sia/
+[simplepush docs]: /integrations/simplepush/
+[sleepiq docs]: /integrations/sleepiq/
+[smartthings docs]: /integrations/smartthings/
+[snapcast docs]: /integrations/snapcast/
+[snips docs]: /integrations/snips/
+[solaredge_local docs]: /integrations/solaredge_local/
+[sonos docs]: /integrations/sonos/
+[spotify docs]: /integrations/spotify/
+[sql docs]: /integrations/sql/
+[srp_energy docs]: /integrations/srp_energy/
+[ssdp docs]: /integrations/ssdp/
+[starlink docs]: /integrations/starlink/
+[steam_online docs]: /integrations/steam_online/
+[stream docs]: /integrations/stream/
+[stt docs]: /integrations/stt/
+[supla docs]: /integrations/supla/
+[switch_as_x docs]: /integrations/switch_as_x/
+[switcher_kis docs]: /integrations/switcher_kis/
+[synology_dsm docs]: /integrations/synology_dsm/
+[systemmonitor docs]: /integrations/systemmonitor/
+[tasmota docs]: /integrations/tasmota/
+[template docs]: /integrations/template/
+[thread docs]: /integrations/thread/
+[tibber docs]: /integrations/tibber/
+[todoist docs]: /integrations/todoist/
+[tplink docs]: /integrations/tplink/
+[tplink_omada docs]: /integrations/tplink_omada/
+[traccar docs]: /integrations/traccar/
+[trace docs]: /integrations/trace/
+[transmission docs]: /integrations/transmission/
+[tts docs]: /integrations/tts/
+[unifi docs]: /integrations/unifi/
+[unifiprotect docs]: /integrations/unifiprotect/
+[usb docs]: /integrations/usb/
+[velbus docs]: /integrations/velbus/
+[vesync docs]: /integrations/vesync/
+[vicare docs]: /integrations/vicare/
+[vizio docs]: /integrations/vizio/
+[voice_assistant docs]: /integrations/voice_assistant/
+[voip docs]: /integrations/voip/
+[wallbox docs]: /integrations/wallbox/
+[watson_tts docs]: /integrations/watson_tts/
+[waze_travel_time docs]: /integrations/waze_travel_time/
+[webhook docs]: /integrations/webhook/
+[websocket_api docs]: /integrations/websocket_api/
+[wemo docs]: /integrations/wemo/
+[whirlpool docs]: /integrations/whirlpool/
+[withings docs]: /integrations/withings/
+[wiz docs]: /integrations/wiz/
+[workday docs]: /integrations/workday/
+[wyoming docs]: /integrations/wyoming/
+[xbox_live docs]: /integrations/xbox_live/
+[xiaomi_ble docs]: /integrations/xiaomi_ble/
+[xiaomi_miio docs]: /integrations/xiaomi_miio/
+[yalexs_ble docs]: /integrations/yalexs_ble/
+[yeelight docs]: /integrations/yeelight/
+[zeroconf docs]: /integrations/zeroconf/
+[zha docs]: /integrations/zha/
+[zwave_js docs]: /integrations/zwave_js/
+[zwave_me docs]: /integrations/zwave_me/`]}),`
+`]})]})}function h(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:t}={...o.R(),...e.components};return t?(0,s.jsx)(t,{...e,children:(0,s.jsx)(n,{...e})}):n(e)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fchangelogs%2Fcore-2023.5.md"]={toc:[{id:"完整变更日志",text:"完整变更日志",depth:2}],title:"Home Assistant Core 2023.5 完整更新日志",headingTitle:"Home Assistant Core 2023.5 完整更新日志",frontmatter:{title:"Home Assistant Core 2023.5 完整更新日志",description:"Home Assistant Core 2023.5 版本的详细更新日志 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"Home Assistant Core 2023.5 版本的详细更新日志 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},r.d(t,{},{default:h})}}]);

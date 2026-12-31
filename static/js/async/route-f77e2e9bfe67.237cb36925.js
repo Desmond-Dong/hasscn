@@ -1,0 +1,34 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["o6n"],{Qd(s,i,n){n.N(i);var e=n.r("X1"),r=n.r("l");function o(s){let i={a:"a",code:"code",h1:"h1",li:"li",ol:"ol",p:"p",ul:"ul",...r.R(),...s.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsxs)(i.h1,{id:"什么时候才会有官方的-home-assistant-android-应用",children:[(0,e.jsx)(i.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#什么时候才会有官方的-home-assistant-android-应用",children:"#"}),"什么时候才会有官方的 Home Assistant Android 应用？？？"]}),`
+`,(0,e.jsxs)(i.p,{children:["1 年 11 个月零 17 天前，也就是 716 天前，",(0,e.jsx)(i.a,{href:"/home-assistant/blog/2017-04-15-ios/index.html",children:"我在这个博客上宣布了 Home Assistant Companion for iOS"}),`。
+从那时起，至少每周一次，有时频率更高，我都会被问到一个直到今天我才真正能够回答的问题。
+这个问题几乎每次出现都让我心烦。我能理解为什么人们想要一个官方 Android 应用来实现与 iOS 应用相同的功能。
+但我从未认为自己是最适合实现这个想法的人。`]}),`
+`,(0,e.jsx)(i.p,{children:`最近，这些请求已经达到了震耳欲聋的程度，我受够了。快两年过去了，官方应用仍未问世。是时候让我行动了。
+于是我买了一部 Pixel 3，重新沉浸在 Android 中——自从我的 Nexus 5 之后，我就再没使用过它超过几分钟的时间。从那时起，它已经发生了很大变化，在我看来是变得更好了。
+我知道我能做到，因为我以前就做到过一次。这需要学习一门新语言——Kotlin，但我曾为了开发 iOS 应用学过 Swift，而且效果很好。`}),`
+`,(0,e.jsx)(i.p,{children:"所以，我在此向大家宣布：官方的 Home Assistant Companion for Android 即将开始开发。"}),`
+`,(0,e.jsx)(i.p,{children:"我会尽可能复制 iOS 应用的时间线，不过一开始发布之间的间隔会更短。1.0 版本将具备三个核心功能："}),`
+`,(0,e.jsxs)(i.ol,{children:[`
+`,(0,e.jsx)(i.li,{children:"一个足以与 iOS 应用匹敌的位置引擎。这意味着外出时的位置更新以及区域监控。"}),`
+`,(0,e.jsx)(i.li,{children:"力求与 iOS 同样强大的推送通知。首先会加入动作和声音，最终我希望加入摄像头视频流和地图等嵌入式内容。再也不需要 HTML5 通知了。"}),`
+`,(0,e.jsx)(i.li,{children:"全屏展示 Paulus 及其团队打造的精美 Web UI。没错，没有原生 UI，至少目前是这样。"}),`
+`]}),`
+`,(0,e.jsx)(i.p,{children:"从长远来看，我希望在 Android 上提供与 iOS 类似的功能集。这意味着 Android Wear 支持、传感器和小部件。"}),`
+`,(0,e.jsx)(i.p,{children:"如果你是正在阅读本文的 iOS 用户，不用担心。以下是我目前的时间表："}),`
+`,(0,e.jsxs)(i.ul,{children:[`
+`,(0,e.jsx)(i.li,{children:"2019 年 4 月 1 日：宣布 Android 应用"}),`
+`,(0,e.jsx)(i.li,{children:"不晚于 2019 年 4 月 31 日：向 App Store 发布 iOS 2.0"}),`
+`,(0,e.jsx)(i.li,{children:"2019 年夏初至仲夏：发布 Android 应用的首个测试版"}),`
+`,(0,e.jsx)(i.li,{children:"2019 年仲夏至夏末：向 Play Store 发布 Android 应用 1.0"}),`
+`,(0,e.jsx)(i.li,{children:"2019 年夏末至仲秋：将 iOS 13 的新功能引入 iOS 应用，即 2.5 版本。"}),`
+`]}),`
+`,(0,e.jsxs)(i.p,{children:["我已经在 Home Assistant 本身中打好了基础，实现了极其出色的 ",(0,e.jsx)(i.code,{children:"mobile_app"})," 组件，它为移动应用提供了非常安全且功能丰富的集成系统。"]}),`
+`,(0,e.jsx)(i.p,{children:`现在，我想花点时间谈谈那个大家都心知肚明的问题：那些为了填补长期没有官方应用而留下的空白而纷纷涌现的其他 Android 应用怎么办？答案是：什么都不会变。
+第三方应用的作者可以继续开发他们的应用，提供将手机与 Home Assistant 融合的创新功能。他们将能够利用已经为他们准备好的基础：mobile app 组件。
+这些应用是我们生态系统的一部分，我们不打算排挤它们，而是要拥抱它们。它们能提供的应用越好，用户的选择就越多，对 Home Assistant 生态系统也就越有利。`}),`
+`,(0,e.jsx)(i.p,{children:`你可能想知道，除了前面提到的那些没完没了的提问之外，我们为什么选择现在做这件事。最近，我们看到越来越多的应用做出了糟糕的集成选择，甚至是令人震惊的安全选择，数量之多令人担忧。
+此外，Home Assistant 将永远保持免费，而你的隐私是我们使命的关键部分。基于这一核心理念，我们不喜欢在 Home Assistant 移动应用中看到广告，因为此前已经证明这些应用并不关心你的隐私，在某些情况下甚至相当危险。
+我们希望提供一个功能齐全、开源并且关心你隐私的解决方案。`}),`
+`,(0,e.jsx)(i.p,{children:"就是这样。这就是你们中 74.15 % 的人一直在等待的应用。很快就会来到你身边的 Play Store。你很快就能通过这个博客、Twitter、Facebook、Discord 等渠道听到并看到它的进展。"}),`
+`,(0,e.jsxs)(i.p,{children:["最后，我要公开宣传一下我的 ",(0,e.jsx)(i.a,{href:"https://patreon.com/robbiet480",rel:"noopener noreferrer",target:"_blank",children:"Patreon"}),`，希望它能很快让我在 2019 年剩下的时间里把 100% 的时间都投入到 Home Assistant 上。
+这意味着全职投入 iOS、Android 以及更多有趣的事情。提前感谢你们一直以来的支持。`]})]})}function d(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:i}={...r.R(),...s.components};return i?(0,e.jsx)(i,{...s,children:(0,e.jsx)(o,{...s})}):o(s)}d.__RSPRESS_PAGE_META={},d.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2019-04-01-android.md"]={toc:[],title:"什么时候才会有官方的 Home Assistant Android 应用？？？",headingTitle:"什么时候才会有官方的 Home Assistant Android 应用？？？",frontmatter:{title:"什么时候才会有官方的 Home Assistant Android 应用？？？",description:"Home Assistant Companion for Android 正式发布 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Home Assistant Companion for Android 正式发布 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},n.d(i,{},{default:d})}}]);

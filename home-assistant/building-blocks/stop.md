@@ -1,0 +1,139 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 停止
+
+**停止**构建模块会停止自动化或脚本。后续步骤不会运行。可以使用它提前结束一次运行，例如在 **If-then** 中当某些情况不符合预期时。脚本也可以使用它来返回响应。
+
+## 在用户界面中使用此构建模块
+
+1. 前往 [![Open 设置 > 自动化与场景 in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/) 并选择一个自动化。要编辑脚本，请前往 **脚本** 标签页并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 选择 **模块**，然后选择 **停止**。
+4. 可选：在 **停止原因** 中，输入运行停止的原因。该原因会显示在日志和[追踪](/home-assistant/docs/automation/testing/index.md#traces)中。
+5. 可选：要从脚本返回响应，在 **用作响应的变量名称** 中，输入保存响应的变量名称。
+6. 可选：要将运行标记为失败，请开启 **因意外错误而停止**。
+7. 选择 **保存**。
+
+### 用户界面中的选项
+
+- **`Reason for stopping`**（可选）：运行停止的原因。显示在日志和追踪中。
+- **`The name of the variable to use as response`**（可选）：保存脚本响应的变量。该变量必须包含键值映射。不能与 **因意外错误而停止** 一起使用。
+- **`Stop because of an unexpected error`**（可选）：如果开启，运行将被标记为失败。默认关闭。
+
+## 在 YAML 中使用此构建模块
+
+在 YAML 中，使用 `stop` 并附带原因：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  stop: "Stop running the rest of the sequence"
+```
+
+</details>
+
+要从脚本返回响应，添加 `response_variable` 并指定保存响应的变量名称：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  stop: "Stop running the rest of the sequence"
+  response_variable: "my_response_variable"
+```
+
+</details>
+
+要将运行标记为失败，添加 `error: true`：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  stop: "Well, that was unexpected!"
+  error: true
+```
+
+</details>
+
+### YAML 中的选项
+
+- **`stop`**（`string`，必需）：运行停止的原因。显示在日志和追踪中。必须添加 `stop`，但原因可以留空，例如 `stop: ""`。
+- **`response_variable`**（`string`，可选）：保存脚本响应的变量名称。该变量必须包含键值映射。不能与 `error` 组合使用。
+- **`error`**（`boolean`，可选，默认 `false`）：如果为 `true`，运行将被标记为失败。
+
+## 了解更多
+
+- **停止** 会结束整个运行，而不仅仅是当前的构建模块。在 **并行运行** 中，已经启动的其他动作仍会完成。
+- 如果只想在某个条件不成立时停止当前序列中的后续步骤，请改用[**条件**](/home-assistant/building-blocks/condition/index.md)构建模块。
+- 如果 **用作响应的变量名称** 中的变量不存在，运行将因错误而停止。
+
+## 示例
+
+### 脚本和自动化：从脚本返回室外温度
+
+脚本 `get_outdoor_temperature` 将室外温度放入一个变量中，并通过 **停止** 返回它。自动化每天早上调用该脚本，在自己的变量中接收响应，并通过通知发送出去。
+
+要接收响应，自动化必须直接调用脚本，即 `script.get_outdoor_temperature`。`script.turn_on` 动作不会等待脚本完成，也不会返回响应。详情请参阅[等待脚本完成](/home-assistant/docs/script/index.md#waiting-for-a-script-to-complete)。
+
+- **脚本**：获取室外温度
+  - **动作**：定义变量
+    - `result`：室外温度
+  - **动作**：停止
+    - **停止原因**：`Return the outdoor temperature`
+    - **用作响应的变量名称**：`result`
+- **自动化**：早晨温度
+  - **触发器**：时间
+    - **在时间**：`07:00`
+  - **动作**：获取室外温度（该脚本）
+    - **响应变量**：`weather`
+  - **动作**：发送通知消息
+    - **目标**：My Device（`notify.my_device`）
+    - **消息**：`It's {{ weather.temperature }} °C outside.`
+
+<details>
+<summary>YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+script: |
+  get_outdoor_temperature:
+    alias: "Get outdoor temperature"
+    sequence:
+      - variables:
+          result:
+            temperature: "{{ states('sensor.outdoor_temperature') }}"
+      - stop: "Return the outdoor temperature"
+        response_variable: result
+```
+
+</details>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Morning temperature"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: script.get_outdoor_temperature
+      response_variable: weather
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "It's {{ weather.temperature }} °C outside."
+```
+
+</details>
+
+</details>

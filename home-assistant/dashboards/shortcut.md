@@ -1,0 +1,132 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 快捷方式卡片
+
+快捷方式卡片让您可以从仪表盘快速触发动作。您可以用它导航到另一个页面、打开 URL、启动语音助手或执行某个动作。它以磁贴的形式呈现，因此可以与仪表盘上的其他磁贴卡片很好地并排显示。
+
+标签、图标和颜色会根据您配置的动作自动解析。例如，如果您导航到某个仪表盘视图，快捷方式会自动获取该视图的标题和图标。如果您想要不同的效果，可以覆盖这些值中的任意一个。
+
+## 将 快捷方式卡片 添加到仪表盘
+
+1. 在屏幕右上角，选择编辑 \[mdi:edit] 按钮。
+   - 如果这是您第一次编辑仪表盘，将会出现 **编辑仪表盘** 对话框。
+     - 通过编辑仪表盘，您将接管此仪表盘的控制权。
+     - 这意味着当新的仪表盘元素可用时，它将不再自动更新。
+     - 一旦您接管了控制权，就无法让此特定仪表盘恢复自动更新。不过，您可以创建一个新的默认仪表盘。
+     - 要继续，请在对话框中选择三个点 \[mdi:dots-vertical] 菜单，然后选择 **接管控制**。
+2. 在您的仪表盘中[添加卡片并自定义动作和功能](/home-assistant/dashboards/cards/index.md#adding-cards-to-your-dashboard)。
+
+## 卡片设置
+
+大多数选项都可以在用户界面中配置。
+
+- **`Label`**：卡片上显示的文本。如果留空，标签会根据动作自动解析。例如，导航动作会显示视图标题，辅助（Assist）动作会显示 **Assist**。
+- **`Description`**：显示在标签下方的可选次要文本行。
+- **`Icon`**：卡片上显示的图标。如果留空，图标会根据动作自动解析。
+- **`Color`**：图标和背景强调色的颜色。接受[颜色令牌](#available-colors)或十六进制颜色代码。默认为主题的主色。
+- **`Vertical`**：将图标显示在标签上方，而不是旁边。
+- **`Tap action`**：点击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/index.md#tap-action)。
+- **`Hold action`**：点击并按住卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/index.md#hold-action)。
+- **`Double tap action`**：双击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/index.md#double-tap-action)。
+
+## YAML 配置
+
+当您使用 YAML 模式，或者更倾向于在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
+
+```yaml
+type:
+  required: true
+  description: "`shortcut`"
+  type: string
+label:
+  required: false
+  description: 卡片上显示的文本。如果未设置，标签会根据所配置的 `tap_action` 自动解析。
+  type: string
+description:
+  required: false
+  description: 显示在标签下方的可选次要文本行。
+  type: string
+icon:
+  required: false
+  description: 卡片上显示的图标。如果未设置，图标会根据所配置的 `tap_action` 自动解析。
+  type: string
+color:
+  required: false
+  description: 图标和背景强调色的颜色。接受[颜色令牌](#available-colors)或十六进制颜色代码。
+  type: string
+  default: primary
+vertical:
+  required: false
+  description: 将图标显示在标签上方，而不是旁边。
+  type: boolean
+  default: false
+tap_action:
+  required: true
+  description: 点击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
+  type: map
+hold_action:
+  required: false
+  description: 点击并按住卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
+  type: map
+double_tap_action:
+  required: false
+  description: 双击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
+  type: map
+```
+
+## 示例
+
+导航到某个仪表盘视图。标签和图标取自该视图：
+
+```yaml
+type: shortcut
+tap_action:
+  action: navigate
+  navigation_path: /lovelace/kitchen
+```
+
+使用自定义标签和图标打开外部 URL：
+
+```yaml
+type: shortcut
+label: "Home Assistant docs"
+icon: mdi:book-open-variant
+tap_action:
+  action: url
+  url_path: https://www.home-assistant.io
+```
+
+启动语音助手：
+
+```yaml
+type: shortcut
+tap_action:
+  action: assist
+```
+
+执行某个动作，并使用自定义颜色和描述：
+
+```yaml
+type: shortcut
+label: "Good night"
+description: "Turn off all lights"
+color: indigo
+tap_action:
+  action: perform-action
+  perform_action: script.good_night
+```
+
+垂直布局：
+
+```yaml
+type: shortcut
+label: "Kitchen"
+vertical: true
+tap_action:
+  action: navigate
+  navigation_path: /lovelace/kitchen
+```
+
+## 可用颜色
+
+以下颜色可用于快捷方式卡片：`primary`、`accent`、`disabled`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`grey`、`blue-grey`、`black`、`white`，或任意十六进制颜色代码（例如 `#93c47d`）。

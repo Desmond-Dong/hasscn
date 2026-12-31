@@ -1,0 +1,12 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["40s"],{WN(e,r,n){n.N(r);var s=n.r("X1"),t=n.r("l");function i(e){let r={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...t.R(),...e.components};return(0,s.jsxs)(s.Fragment,{children:[(0,s.jsxs)(r.h1,{id:"数字",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#数字",children:"#"}),"数字"]}),`
+`,(0,s.jsx)(r.p,{children:"2017 年的第 3 周，已经发生了很多了不起的事情。这只是一个小小的回顾。"}),`
+`,(0,s.jsxs)(r.ul,{children:[`
+`,(0,s.jsx)(r.li,{children:"在 OSS Metrics 排行榜上，我们排在第 30 位。在三个月内，我们从 2016 年 9 月起步时的第 66 位上升到了现在的位置。"}),`
+`,(0,s.jsxs)(r.li,{children:["我们登上了 ",(0,s.jsx)(r.a,{href:"https://github.com/trending/python",rel:"noopener noreferrer",target:"_blank",children:"Github Trending"}),"。",(0,s.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"})," 也被列为热门开发者。"]}),`
+`,(0,s.jsxs)(r.li,{children:[(0,s.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"})," 在 OpenIoT Summit 2016 上的演讲被评为该会议的",(0,s.jsx)(r.a,{href:"https://www.linuxfoundation.org/blog/2017/01/top-5-videos-from-embedded-linux-conference-and-openiot-summit-2016/",rel:"noopener noreferrer",target:"_blank",children:"五大视频"}),"之一。"]}),`
+`,(0,s.jsxs)(r.li,{children:["我们现在已提供超过 ",(0,s.jsx)(r.a,{href:"/home-assistant/integrations/index.html#all",children:"500"})," 个组件和平台。"]}),`
+`,(0,s.jsxs)(r.li,{children:["到目前为止，我们已经在",(0,s.jsx)(r.a,{href:"https://github.com/home-assistant/home-assistant",rel:"noopener noreferrer",target:"_blank",children:"主仓库"}),"上处理了超过 3500 个 Pull request。"]}),`
+`]}),`
+`,(0,s.jsx)(r.p,{children:'你可能会问为什么这很了不起。这很了不起，因为我们是一个完全由社区驱动的项目，由志愿者推动，没有资金支持，没有背后的公司，也没有拿薪水的开发者在为 Home Assistant 工作。这里再说一声"谢谢"，因为你们是 Home Assistant 背后的推动力量。'}),`
+`,(0,s.jsxs)(r.p,{children:["还想要更多数字？请查看 ",(0,s.jsx)(r.a,{href:"/home-assistant/help/trivia/index.html#numbers",children:"Trivia 页面"}),"……"]}),`
+`,(0,s.jsx)(r.p,{children:"-- Fabian"})]})}function l(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...t.R(),...e.components};return r?(0,s.jsx)(r,{...e,children:(0,s.jsx)(i,{...e})}):i(e)}l.__RSPRESS_PAGE_META={},l.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2017-01-18-numbers.md"]={toc:[],title:"数字",headingTitle:"数字",frontmatter:{title:"数字",description:"数字、列表等 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"数字、列表等 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},n.d(r,{},{default:l})}}]);

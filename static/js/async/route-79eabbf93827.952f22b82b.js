@@ -1,0 +1,16 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["4z"],{Mf(e,s,o){o.N(s);var a=o.r("X1"),n=o.r("l");function l(e){let s={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...n.R(),...e.components};return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsxs)(s.h1,{id:"home-assistant-能与-apple-homegoogle-home-和-alexa-一起使用吗",children:[(0,a.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-能与-apple-homegoogle-home-和-alexa-一起使用吗",children:"#"}),"Home Assistant 能与 Apple Home、Google Home 和 Alexa 一起使用吗？"]}),`
+`,(0,a.jsx)(s.p,{children:"可以。Home Assistant 可以与 Apple Home、Google Home 和 Amazon Alexa 协同工作，因此您无需只选择一个智能家居平台。"}),`
+`,(0,a.jsx)(s.p,{children:"您可以将 Home Assistant 的 设备 暴露给："}),`
+`,(0,a.jsxs)(s.ul,{children:[`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.a,{href:"/home-assistant/integrations/homekit/index.html",children:"Apple Home"}),"，这样您就可以在 iPhone、iPad 或 Mac 上的“家庭”应用中控制它们，并询问 Siri。"]}),`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.a,{href:"https://www.nabucasa.com/config/google_assistant/",rel:"noopener noreferrer",target:"_blank",children:"Google Home"}),"，这样您就可以在 Google Home 应用中控制它们，并询问 Google Assistant。"]}),`
+`,(0,a.jsxs)(s.li,{children:[(0,a.jsx)(s.a,{href:"https://www.nabucasa.com/config/amazon_alexa/",rel:"noopener noreferrer",target:"_blank",children:"Amazon Alexa"}),"，这样您就可以通过支持 Alexa 的扬声器和显示屏来控制它们。"]}),`
+`]}),`
+`,(0,a.jsx)(s.p,{children:"这意味着，例如，一个不直接支持 Apple Home 的设备，在添加到 Home Assistant 之后，仍然可以出现在“家庭”应用中。您可以继续使用您已经喜欢的语音助手和应用，而 Home Assistant 则在后台将一切连接在一起。"}),`
+`,(0,a.jsx)(s.p,{children:"了解更多："}),`
+`,(0,a.jsxs)(s.ul,{children:[`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"/home-assistant/integrations/homekit/index.html",children:"Apple HomeKit Bridge"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"https://www.nabucasa.com/config/google_assistant/",rel:"noopener noreferrer",target:"_blank",children:"通过 Home Assistant Link 使用 Google Home"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"https://www.nabucasa.com/config/amazon_alexa/",rel:"noopener noreferrer",target:"_blank",children:"通过 Home Assistant Link 使用 Amazon Alexa"})}),`
+`,(0,a.jsx)(s.li,{children:(0,a.jsx)(s.a,{href:"/home-assistant/integrations/index.html",children:"浏览所有集成"})}),`
+`]})]})}function t(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...n.R(),...e.components};return s?(0,a.jsx)(s,{...e,children:(0,a.jsx)(l,{...e})}):l(e)}t.__RSPRESS_PAGE_META={},t.__RSPRESS_PAGE_META["home-assistant%2Ffaq%2Fworks-with-apple-google-alexa.md"]={toc:[],title:"Home Assistant 能与 Apple Home、Google Home 和 Alexa 一起使用吗？",headingTitle:"Home Assistant 能与 Apple Home、Google Home 和 Alexa 一起使用吗？",frontmatter:{title:"Home Assistant 能与 Apple Home、Google Home 和 Alexa 一起使用吗？",description:"可以。Home Assistant 可以与 Apple Home、Google Home 和 Amazon Alexa 协同工作，因此您无需在平台之间做出选择。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"可以。Home Assistant 可以与 Apple Home、Google Home 和 Amazon Alexa 协同工作，因此您无需在平台之间做出选择。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},o.d(s,{},{default:t})}}]);

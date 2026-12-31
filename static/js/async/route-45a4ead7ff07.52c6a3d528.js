@@ -1,0 +1,15 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["a"],{ZGC(e,t,s){s.N(t);var a=s.r("X1"),l=s.r("l");function n(e){let t={a:"a",blockquote:"blockquote",code:"code",h1:"h1",li:"li",p:"p",strong:"strong",ul:"ul",...l.R(),...e.components};return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsxs)(t.h1,{id:"关于-emulated-hue-的澄清说明",children:[(0,a.jsx)(t.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#关于-emulated-hue-的澄清说明",children:"#"}),"关于 Emulated Hue 的澄清说明"]}),`
+`,(0,a.jsxs)(t.p,{children:["关于 Emulated Hue 组件的未来，目前流传着一些误解，我想在此澄清事实。",(0,a.jsx)(t.strong,{children:"Emulated Hue 组件不会被移除，我们也绝不会从 Home Assistant 中移除任何功能来迫使你通过订阅 Community Support Package 来支持 Home Assistant 项目。"})]}),`
+`,(0,a.jsxs)(t.p,{children:["人们之所以担心 Emulated Hue 组件的未来，是因为一条弃用消息中的措辞不当。这条消息是",(0,a.jsx)(t.a,{href:"https://github.com/home-assistant/home-assistant/pull/5549",rel:"noopener noreferrer",target:"_blank",children:"一年前引入的"}),"，当时我们弃用了 Emulated Hue 组件的配置选项 ",(0,a.jsx)(t.code,{children:"type: alexa"}),"："]}),`
+`,(0,a.jsxs)(t.blockquote,{children:[`
+`,(0,a.jsx)(t.p,{children:"Alexa type is deprecated and will be removed in a future version"}),`
+`]}),`
+`,(0,a.jsxs)(t.p,{children:["那个配置选项本不应该叫 ",(0,a.jsx)(t.code,{children:"type: alexa"}),"，而应该叫 ",(0,a.jsx)(t.code,{children:"mode: legacy"}),"。仔细想想，模拟某个东西为什么会根据使用者而具有不同的模拟模式呢？这意味着两种模拟模式中必有一种是错误的。"]}),`
+`,(0,a.jsxs)(t.p,{children:["旧的实现并非 100% 正确。它与 Alexa（最初的目标）配合使用已经足够正确，但与 Google Home 却不行。在修复 Emulated Hue 时，我们添加了 ",(0,a.jsx)(t.code,{children:"type: alexa"})," 以重新启用旧的实现，这样人们就不必费心重新添加他们的 Alexa 设备。该选项被弃用是为了表明我们将来会移除这种不正确的模拟。然而，我们忘记了真正去落实这一点。"]}),`
+`,(0,a.jsxs)(t.p,{children:["我们犯的错误是把正确的模式命名为 ",(0,a.jsx)(t.code,{children:"google_home"}),"，尽管它与 Google Home 毫无关系。这让人们感到困惑，他们不断在配置中添加 ",(0,a.jsx)(t.code,{children:"type: alexa"}),"，从而触发了弃用警告。"]}),`
+`,(0,a.jsx)(t.p,{children:"从 Home Assistant 0.62 开始，该警告将被更新，并且还会包含指向这篇博客文章的链接。"}),`
+`,(0,a.jsx)(t.p,{children:"更多信息："}),`
+`,(0,a.jsxs)(t.ul,{children:[`
+`,(0,a.jsxs)(t.li,{children:["要了解 Emulated Hue 第一版中哪些地方不正确，请查看修复它的 PR：",(0,a.jsx)(t.a,{href:"https://github.com/home-assistant/home-assistant/pull/4708",rel:"noopener noreferrer",target:"_blank",children:"Re-org emulated_hue and fix google home"}),"。"]}),`
+`,(0,a.jsxs)(t.li,{children:["阅读",(0,a.jsx)(t.a,{href:"/integrations/emulated_hue/#configuration",children:"关于如何配置 Emulated Hue 的文档"})]}),`
+`]})]})}function r(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:t}={...l.R(),...e.components};return t?(0,a.jsx)(t,{...e,children:(0,a.jsx)(n,{...e})}):n(e)}r.__RSPRESS_PAGE_META={},r.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2018-01-21-clarification-emulated-hue.md"]={toc:[],title:"关于 Emulated Hue 的澄清说明",headingTitle:"关于 Emulated Hue 的澄清说明",frontmatter:{title:"关于 Emulated Hue 的澄清说明",description:"Emulated Hue 组件不会被移除，我们也绝不会从 Home Assistant 中移除任何功能来迫使你订阅 Community Support Package。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Emulated Hue 组件不会被移除，我们也绝不会从 Home Assistant 中移除任何功能来迫使你订阅 Community Support Package。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},s.d(t,{},{default:r})}}]);

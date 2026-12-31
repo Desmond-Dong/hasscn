@@ -1,0 +1,42 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([[949],{h4U(s,e,i){i.N(e);var t=i.r("X1"),h=i.r("l");function n(s){let e={a:"a",h1:"h1",h2:"h2",li:"li",p:"p",ul:"ul",...h.R(),...s.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(e.h1,{id:"自动化-home-assistant",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#自动化-home-assistant",children:"#"}),"自动化 Home Assistant"]}),`
+`,(0,t.jsx)(e.p,{children:"自动化可以让您的家在发生某些事情时自动做出反应，例如在日落时开灯，或在您接到电话时暂停音乐。您可以在自动化编辑器中，通过选择您的设备和实体来创建自动化。无需编写代码。"}),`
+`,(0,t.jsxs)(e.h2,{id:"入门",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#入门",children:"#"}),"入门"]}),`
+`,(0,t.jsxs)(e.ul,{children:[`
+`,(0,t.jsxs)(e.li,{children:["要逐步创建您的第一个自动化，请按照教程",(0,t.jsx)(e.a,{href:"/home-assistant/getting-started/automation/index.html",children:"创建您的第一个自动化"}),"操作。"]}),`
+`,(0,t.jsxs)(e.li,{children:["要了解自动化的组成部分，请参阅",(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/basics/index.html",children:"理解自动化"}),"。"]}),`
+`,(0,t.jsxs)(e.li,{children:["要使用他人已经制作好的自动化，请参阅",(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/using_blueprints/index.html",children:"使用自动化蓝图"}),"。"]}),`
+`]}),`
+`,(0,t.jsxs)(e.h2,{id:"了解更多",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#了解更多",children:"#"}),"了解更多"]}),`
+`,(0,t.jsxs)(e.ul,{children:[`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/how-automations-react-to-changes/index.html",children:"自动化如何对变化做出反应"}),"：为什么自动化是在某事发生时启动，而不是在某事为真时启动。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/which-tool-to-use/index.html",children:"使用哪种工具"}),"：何时使用自动化、脚本、场景、蓝图或辅助元素。"]}),`
+`]}),`
+`,(0,t.jsxs)(e.h2,{id:"自动化中可以使用的内容",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#自动化中可以使用的内容",children:"#"}),"自动化中可以使用的内容"]}),`
+`,(0,t.jsx)(e.p,{children:"要查询自动化中可以使用的内容，请使用以下参考："}),`
+`,(0,t.jsxs)(e.ul,{children:[`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/triggers/index.html",children:"所有触发器"}),"：每个触发器，按集成分组。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/conditions/index.html",children:"所有条件"}),"：每个条件，按集成分组。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/actions/index.html",children:"所有动作"}),"：每个动作，按集成分组。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/building-blocks/index.html",children:"所有构建块"}),"：控制动作流程的步骤，例如等待、选择和重复。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/targets/index.html",children:"目标"}),"：当您选择区域、楼层、标签或设备时，触发器、条件或动作所涵盖的实体。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/trigger-data/index.html",children:"模板中的触发器数据"}),"：每个触发器传递给模板的数据。"]}),`
+`]}),`
+`,(0,t.jsxs)(e.h2,{id:"设置自动化",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#设置自动化",children:"#"}),"设置自动化"]}),`
+`,(0,t.jsx)(e.p,{children:"要创建和调整您的自动化，请参阅以下页面："}),`
+`,(0,t.jsxs)(e.ul,{children:[`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/editor/index.html",children:"自动化编辑器"}),"：如何创建和编辑自动化。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/modes/index.html",children:"自动化模式"}),"：当自动化仍在运行时再次启动会发生什么。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/yaml/index.html",children:"YAML 中的自动化"}),"：完整的 YAML 结构，以及仅在 YAML 中可用的选项。"]}),`
+`]}),`
+`,(0,t.jsxs)(e.h2,{id:"脚本场景和蓝图",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#脚本场景和蓝图",children:"#"}),"脚本、场景和蓝图"]}),`
+`,(0,t.jsx)(e.p,{children:"自动化通常与脚本、场景和蓝图配合使用："}),`
+`,(0,t.jsxs)(e.ul,{children:[`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/script/index.html",children:"脚本"}),"：保存的步骤列表，在您启动时运行，例如从自动化或仪表盘启动。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/scene/index.html",children:"场景"}),"：一步将一组设备设置为保存的状态。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/blueprint/index.html",children:"蓝图"}),"：现成的自动化和脚本，您可以安装并根据自己的家庭进行调整。"]}),`
+`]}),`
+`,(0,t.jsxs)(e.h2,{id:"出现问题时",children:[(0,t.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#出现问题时",children:"#"}),"出现问题时"]}),`
+`,(0,t.jsxs)(e.ul,{children:[`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/testing/index.html",children:"测试自动化"}),"：运行自动化或单个步骤，并查看其追踪信息。"]}),`
+`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.a,{href:"/home-assistant/docs/automation/troubleshooting/index.html",children:"自动化故障排除"}),"：按症状查找常见问题的原因。"]}),`
+`]})]})}function a(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...h.R(),...s.components};return e?(0,t.jsx)(e,{...s,children:(0,t.jsx)(n,{...s})}):n(s)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fdocs%2Fautomation.md"]={toc:[{id:"入门",text:"入门",depth:2},{id:"了解更多",text:"了解更多",depth:2},{id:"自动化中可以使用的内容",text:"自动化中可以使用的内容",depth:2},{id:"设置自动化",text:"设置自动化",depth:2},{id:"脚本场景和蓝图",text:"脚本、场景和蓝图",depth:2},{id:"出现问题时",text:"出现问题时",depth:2}],title:"自动化 Home Assistant",headingTitle:"自动化 Home Assistant",frontmatter:{title:"自动化 Home Assistant",description:"让您的家通过自动化自动做出反应。在自动化编辑器中创建自动化，无需编写代码，并了解自动化的工作原理、如何测试以及如何修复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"让您的家通过自动化自动做出反应。在自动化编辑器中创建自动化，无需编写代码，并了解自动化的工作原理、如何测试以及如何修复。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},i.d(e,{},{default:a})}}]);

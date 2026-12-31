@@ -1,0 +1,187 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# WeatherFlow
+
+**WeatherFlow** 集成 是一个仅限本地的 集成，可从本地网络中所有兼容 [WeatherFlow Tempest](https://tempest.earth/tempest-home-weather-system/) 的气象站读取天气数据。
+
+:::note
+你可能会发现 Home Assistant 中报告的数值与 WeatherFlow 应用中的数值略有偏差。这是因为 WeatherFlow 应用除了使用本 集成 所用的本地数据外，还会考虑预报和邻近气象站的数据。
+:::
+
+## 应该使用哪个集成？
+
+WeatherFlow 设备有两个集成，你可以不限于只选择其中一个。
+
+- [WeatherFlow](/home-assistant/integrations/weatherflow/index.md) 是一个仅限本地的、基于 UDP 的集成，直接从设备读取数据。此集成要求 Home Assistant 服务器与 WeatherFlow 设备位于同一子网。
+
+- [WeatherFlow Cloud](/home-assistant/integrations/weatherflow_cloud/index.md) 是一个基于云的集成，与 Tempest 应用中提供的数据高度一致，对大多数用户来说可能是一个很好的起点，因为它同时提供预报和传感器数据。
+
+## 配置
+
+要将 WeatherFlow hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=weatherflow)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=weatherflow) 按钮。
+
+- 搜索 **WeatherFlow** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+## 传感器
+
+本 集成 将提供以下传感器：
+
+### 大气传感器
+
+- **空气密度**
+  - **描述**：地球大气单位体积的质量。
+
+- **气压**
+  - **描述**：气象站所在高度的气压。
+
+- **露点**
+  - **描述**：空气冷却到被水蒸气饱和时的温度。
+
+- **体感温度**
+  - **描述**：结合温度和湿度来确定体感温度的指数。
+
+- **湿度**
+  - **描述**：空气中水分占当前温度下最大含水量的百分比。
+
+- **温度**
+  - **描述**：该区域的热度或温度强度。
+
+- **蒸气压**
+  - **描述**：空气中水蒸气产生的压力（绝对含水量）。
+
+- **湿球温度**
+  - **描述**：在当前环境条件下，仅通过水的蒸发所能达到的最低温度。
+
+### 风传感器
+
+- **风向**
+  - **描述**：相对于气象站方向的风向。
+
+- **平均风向**
+  - **描述**：过去一分钟内的平均风向。
+
+- **阵风**
+  - **描述**：过去一分钟内最高的 3 秒风速。
+
+- **风谷**
+  - **描述**：过去一分钟内最低的 3 秒风速。
+
+- **风速**
+  - **描述**：气象站处的风速。
+
+### 降水传感器
+
+- **降水量**
+  - **描述**：降水量（过去一分钟内累积）。
+
+- **降水强度**
+  - **描述**：降水强度（根据过去一分钟的累积量[外推](https://weatherflow.github.io/Tempest/api/derived-metric-formulas.html#rain-rate)得出）。
+
+- **降水类型**
+  - **描述**：降水类型（`none`、`rain`、`hail`、`rain_hail`）。
+
+### 雷电传感器
+
+气象站使用 [AS3935 雷电传感器](https://www.sciosense.com/as3935-franklin-lightning-sensor-ic/) 检测雷电。它报告的距离是对风暴距离的估计值，而不是对每次雷击的测量值。详情请参阅[已知限制](#known-limitations)。
+
+- **雷电平均距离**
+  - **描述**：过去一分钟内检测到的雷击所报告的估计距离的平均值。未检测到雷击时为未知。
+
+- **雷电计数**
+  - **描述**：过去一分钟内检测到的雷击次数。
+
+- **最近雷电距离**
+  - **描述**：到风暴的估计距离，与最近检测到的雷击一起报告。
+
+- **最近雷电能量**
+  - **描述**：传感器为最近检测到的雷击报告的数值。它没有单位，据传感器制造商称，也没有物理意义。
+
+- **最近雷击**
+  - **描述**：最近检测到的雷击的时间戳。
+
+**最近雷电距离**、**最近雷电能量**和**最近雷击**传感器在 Home Assistant 重启后会保留其数值，因此即使雷击发生在重启之前，它们也会显示最近的雷击。
+
+### 太阳和光照传感器
+
+- **照度**
+  - **描述**：接收到的可见光量，以勒克斯（lux）为单位。
+
+- **辐照度**
+  - **描述**：接收到的太阳总辐射，以 W/m² 为单位。
+
+- **紫外线指数**
+  - **描述**：接收到的紫外线辐射强度。
+
+### 诊断传感器
+
+此外，还提供以下诊断传感器：
+
+- **电池（百分比）**
+  - **描述**：气象站电池（百分比）。
+
+- **电池电压**
+  - **描述**：气象站的电池电压。
+
+- **信号强度**
+  - **描述**：气象站与集线器之间的信号强度。
+
+- **运行时间**
+  - **描述**：气象站的运行时间。
+
+## 事件实体
+
+WeatherFlow 设备还会在降水开始时以及检测到雷击时发送事件。每个设备只会获得其发送的事件对应的事件实体：
+
+- **Tempest**：**雷击**和**降水开始**
+- **AIR**：仅有**雷击**
+- **SKY**：仅有**降水开始**
+- **Hub**：无事件实体
+
+本 集成 将提供这些 事件 实体，可用于自动化。将提供以下实体：
+
+- **雷击**
+  - **描述**：当气象站检测到雷击时触发。
+
+- **降水开始**
+  - **描述**：当气象站处开始降水时触发。
+
+## 数据更新
+
+该集成不会 轮询。它监听你的 WeatherFlow 集线器在本地网络上通过 UDP 广播的更新，并在更新到达时更新实体。有关所需的端口，请参阅[网络说明](#networking-notes)。
+
+## 已知限制
+
+### 雷电检测
+
+该传感器不会检测到每一次雷击，气象站附近的电磁干扰可能导致误检测。气象站会广播它检测到的每一次雷击，本 集成 直接使用这些广播。WeatherFlow 会将雷击与其他来源进行核对，因此 WeatherFlow 应用和 [WeatherFlow Cloud](/home-assistant/integrations/weatherflow_cloud/index.md) 集成 可能显示不同的雷击次数和不同的距离。
+
+### 雷电距离
+
+传感器根据最近检测到的雷击来估计到风暴最近边缘的距离。随着风暴接近或远离，估计值会逐渐变化，因此它可能与到最近一次雷击的距离不同。传感器以 1（头顶）、5、6、8、10、12、14、17、20、24、27、31、34、37 和 40 公里的步长报告距离。
+
+当雷击超出范围时，传感器无法估计其距离，**最近雷电距离**将显示为未知。某些 Tempest 固件版本（包括 181）仍会将此类雷击按 63 公里计入**雷电平均距离**，因此在有超出范围雷击的那一分钟内，平均值会偏高。
+
+## 网络说明
+
+本 集成 依赖于 Home Assistant 在端口 `50222` 上接收 UDP 流量的能力。如果你的网络设置较为复杂（使用 VLAN 或多个子网），可能会遇到问题。
+
+集线器对每次更新只广播一次，不会重发。如果 Home Assistant 通过 Wi-Fi 连接，偶尔可能会错过更新。有线连接更可靠。

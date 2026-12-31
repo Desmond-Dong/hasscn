@@ -1,0 +1,25 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# OS 分区上的文件系统检查失败
+
+## 问题所在
+
+每次启动时，Home Assistant 都会检查其存储分区的完整性。此次检查在其中一个 OS 分区上未能成功完成。这可能意味着文件系统已损坏，在这种情况下，文件可能会丢失、无法读取或处于不一致的状态。在意外断电后，检查也可能在启动过程中被中断，而没有任何内容受损。
+
+这最常见的原因是意外断电或存储设备（SD 卡、USB 驱动器或 eMMC）出现故障。
+
+您的数据分区（存储您的配置、自动化和附加组件）位于单独的分区上，不受此问题影响。
+
+## 解决方法
+
+请先尝试重启您的系统。Home Assistant OS 使用两个 OS 槽位，因此系统可能会自动切换到健康的槽位，下次启动时检查可能会通过。您可以前往 [![Open Settings > System > Hardware in your Home Assistant instance.](https://my.home-assistant.io/badges/hardware.svg)](https://my.home-assistant.io/redirect/hardware/) 重启系统。然后，选择右上角的电源 \[mdi:power] 图标，选择 **More options**，然后选择 **Reboot system**。
+
+如果问题仍然存在，并且存放 OS 的存储设备正在出现故障，您可以在不丢失数据的情况下更换它：
+
+1. 在新设备上安装 Home Assistant OS。
+2. 将存放您数据分区的设备连接到新安装的系统。
+3. Home Assistant OS 将检测到现有数据并提示您采用它，让您从上次中断的地方继续。
+
+如果您的数据分区与 OS 位于同一物理设备上，请在更换存储设备之前，确保您已将最近的备份下载到另一台设备上。
+
+[![Open Backups in your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_backups.svg)](https://my.home-assistant.io/redirect/supervisor_backups/)

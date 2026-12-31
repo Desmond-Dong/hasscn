@@ -1,0 +1,163 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 日历事件开始
+
+**日历事件开始**触发器（trigger）会在日历事件开始时触发。您还可以设置触发器在事件开始之前或之后触发。
+
+使用它可以根据日历事件的开始自动执行操作。
+
+## 在用户界面中使用此触发器
+
+如果您更喜欢以可视化方式构建自动化，Home Assistant 会逐步引导您完成此触发器的配置。您只需选择要监视的对象，调整几个选项，然后保存即可。无需任何 YAML 知识。
+
+要在自动化（automation）中使用此触发器：
+
+1. 前往 [![Open 设置 > 自动化与场景 in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**日历事件开始**。
+5. 在**目标**下（参见[目标](#targets)），选择**添加目标**并选择要监视的对象。例如，选择包含要监视的事件的日历实体（entity）。您也可以选择设备或标签。
+6. 可选：设置偏移量，以便在事件开始之前或之后触发：
+   - 在**偏移量**下，选择**之前**或**之后**。
+   - 在**时长**下，输入距离事件开始多长时间触发，例如 15 分钟。
+7. 选择**保存**。
+
+### 界面中的选项
+
+- **`Offset`**：是在事件开始之前还是之后触发：
+
+  - **无偏移量**：在事件开始时准确触发。这是默认值。
+  - **之前**：在事件开始前您输入的时长触发。
+  - **之后**：在事件开始后您输入的时长触发。
+
+## 在 YAML 中使用此触发器
+
+如果您直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了您在 YAML 中使用的字段名称、它们的类型，以及哪些是必填项。有关如何在 YAML 中构建自动化，请参阅 [YAML 中的自动化](/home-assistant/docs/automation/yaml/index.md)。
+
+在 YAML 中，将此触发器特有的设置放在 `options` 下。如果触发器使用了 `target`，请将其与 `id`、`alias`、`enabled` 和 `variables` 等常规设置一起保留在顶层，紧邻 `trigger`。
+
+当此触发器启动自动化时，它会将所发生事件的相关数据传递给自动化。您可以在条件和动作的模板中使用这些触发器数据。要查看哪些数据可用，请参阅 [模板中的触发器数据](/home-assistant/docs/automation/trigger-data/index.md#calendar-triggers)。
+
+在 YAML 中，此触发器写作 `calendar.event_started`。一个基本示例如下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+trigger: |
+  trigger: calendar.event_started
+  target:
+    entity_id: calendar.personal
+  options:
+    offset:
+      hours: -1
+      minutes: -15
+      seconds: -5
+      days: -1
+```
+
+</details>
+
+这会在 `calendar.personal` 中某个事件开始前 1 天、1 小时、15 分钟和 5 秒触发。
+
+### YAML 中的选项
+
+- **`offset`**（`time`，可选，默认 `00:00:00`）：距离事件开始的时间长度。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）会在事件开始之前触发。正值则在之后触发。
+
+<!-- Keep the "include" below if your integration supports targets -->
+
+<a id="targets"></a>
+<a id="targets-of-the-trigger"></a>
+
+## 触发器的目标
+
+此触发器需要一个目标。目标是 Home Assistant 将要监视的对象。您可以选择单个 实体、一个设备、一个区域、一个楼层或一个标签作为目标，Home Assistant 将监视该目标背后所有匹配的 calendar 实体。
+
+- **实体**：一个特定的 calendar 实体，例如 `{{ target_example }}`。
+- **设备**：属于某个设备的所有 calendar 实体。
+- **区域**：某个房间或区域中的所有 calendar 实体。
+- **楼层**：某个楼层上的所有 calendar 实体。
+- **标签**：共享某个标签的所有 calendar 实体。
+
+您还可以在一个触发器中选择不同的目标类型。例如，您可以在同一个触发器中添加一个特定实体和一个区域作为目标，以便同时监视两者。
+
+要了解 Home Assistant 会为设备、区域、楼层或标签包含哪些实体，以及它如何处理多个实体，请参阅[自动化目标](/home-assistant/docs/automation/targets/index.md)。
+
+要排除其中一些实体，请参阅[排除目标](/home-assistant/docs/automation/targets/index.md#excluding-targets)。例如，您可以排除某个区域中的一个 calendar 实体。
+
+### 触发器变量
+
+当触发器响应时，`trigger` 变量包含以下数据：
+
+- `trigger.entity_id`：日历的实体 ID。
+- `trigger.event`：`start`。
+- `trigger.offset`：偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。
+- `trigger.calendar_event`：日历事件，包含其 `summary`、`start`、`end`、`all_day`、`description` 和 `location`。
+
+例如，在动作（action）中使用 `{{ trigger.calendar_event.summary }}` 可以在通知中包含事件的标题。
+
+有关日历事件的所有属性，请参阅[日历触发器](/home-assistant/docs/automation/trigger-data/index.md#calendar-triggers)。
+
+## 了解更多
+
+- 请注意，日历每 15 分钟读取一次。测试时，请确保您规划的事件距离当前时间不少于 15 分钟，否则您的 触发器 可能不会触发。
+- 您还可以基于日历 实体 的状态创建自动化。
+- 日历触发器通常不应使用 `single` 自动化模式，以确保在多个事件同时开始时触发器能够触发。例如，请改用 `queued` 或 `parallel`。有关这些模式的详细信息，请参阅[自动化模式](/home-assistant/docs/automation/modes/index.md)页面。
+
+## 自己动手试试
+
+准备好测试了吗？前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，创建一个新的自动化，并添加此触发器。保存自动化，然后让触发器产生反应。例如，更改目标 实体 的状态，打开触发器监控的灯，或更改其亮度。要检查自动化是否已运行，请[打开其跟踪](/home-assistant/docs/automation/testing/index.md#viewing-the-traces-of-an-automation)。
+
+## 更多示例
+
+此触发器在自动化和脚本中触发的实际场景。复制任意示例，并根据你的设置进行调整。在可视化编辑器中，如果示例中列出的 UI 选项可用，请选择这些选项，或者粘贴 YAML 代码。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：日历事件开始时发送通知
+
+对于日历实体 `calendar.my_calendar`，在任何日历事件开始时，此自动化会发送一条在 Home Assistant 通知面板中可见的通知。此自动化允许多个事件同时开始。
+
+- **触发器**：日历事件开始
+- **动作**：发送持久通知
+
+<details>
+<summary>发送日历事件通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Calendar notification"
+  triggers:
+    - trigger: calendar.event_started
+      target:
+        entity_id: calendar.my_calendar
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: Event started!
+```
+
+</details>
+
+</details>
+
+## 仍然没有解决？
+
+要找出触发器没有反应的原因，请进行它应该响应的更改，然后打开该自动化的跟踪信息。如果自动化没有运行，通常不会有跟踪记录，但某些触发器会记录一条 **未触发** 的跟踪信息。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/index.md)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/index.md)。
+
+如果这些方法都没有帮助，Home Assistant 社区能快速提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发帖，说明你正在使用的触发器以及期望发生的情况，或者在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant)上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也能解释触发器，或者在你用通俗语言描述需求时，为你推荐合适的触发器。
+:::
+
+## 相关触发器
+
+探索相关触发器：
+
+- [日历事件结束](/home-assistant/triggers/calendar.event_ended/index.md)：在一个或多个日历事件结束时触发。

@@ -1,0 +1,101 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Home Assistant Labs
+
+**Labs** 集成 提供了一个专属面板，让你可以在 Home Assistant 新功能仍在打磨阶段时就进行体验。Labs 是 Home Assistant 与社区共同开放构建的方式：无需等到功能完成并完善之后，你就可以提前试用、在自己的环境中使用，并帮助决定其发展方向。
+
+Labs 中的预览功能在上线之前都经过完整的功能实现和稳定性测试。它们并非半成品的实验。如果某个功能让你感兴趣，我们鼓励你启用并试用它。你的真实使用体验正是决定该功能未来走向的关键。
+
+Labs 与 Beta 测试有所不同：
+
+- **Beta 测试** 侧重于即将发布的 Home Assistant 版本的稳定性。
+- **Labs** 邀请你在新想法仍在孕育阶段就进行尝试、测试并施加影响。预览功能已经过测试且可以使用，但其方向和行为仍可能根据你和其他用户的使用体验进行调整。
+
+## 关于 Labs
+
+Labs 允许你：
+
+- 在新功能成为标准功能之前进行预览。
+- 在自己的环境中、使用自己的设备体验即将推出的功能。
+- 提供真实使用反馈，直接影响功能的最终方向。
+
+Labs 中的所有预览功能都具有以下共同特性：
+
+- 可选：默认处于禁用状态。由你决定启用哪些功能。
+- 可用：已经可以在真实环境中使用。你不会接触到无法运行的软件。
+- 可能变化：其功能集、行为和方向可能会根据社区反馈而演变。
+- 可逆：你可以随时禁用它们。
+
+## 关于预览功能
+
+Labs 中每个预览功能部分包括：
+
+- **名称** 和 **描述**：该功能的作用。
+- **启用/禁用** 按钮：开启或关闭该功能。
+
+此外还可能包括：
+
+- **反馈** 链接：与社区分享你的使用体验。
+- **文档** 链接：了解更多关于该功能的信息。
+- **报告问题** 链接：报告错误或问题。
+
+## 启用预览功能
+
+### 前提条件
+
+- 你需要管理员权限才能访问此面板。
+- 某些预览功能需要安装并配置特定的集成（integration）。
+  - 如果某个功能不可用，并显示需要某个集成的提示信息，请先设置该集成，然后重试。
+
+### 启用预览功能
+
+1. 前往 [![Open Settings > System > Labs in your Home Assistant instance.](https://my.home-assistant.io/badges/labs.svg)](https://my.home-assistant.io/redirect/labs/)。
+2. 找到你想要试用的功能。
+3. 选择 **Enable**。
+4. 出现提示时，你可以创建[备份](/home-assistant/integrations/backup/index.md)，作为启用功能前的快速安全保障。
+   - 这让你可以通过一键操作轻松恢复到之前的状态，从而可以放心地试验和体验新功能，因为你知道随时可以回滚。
+   - 创建备份是可选的，但它能让试用预览功能更加轻松。你可以尽情探索新事物，而无需考虑之后要手动撤销任何操作。
+
+你还可以使用 My Home Assistant 链接直接前往 Labs 中的特定功能。例如：
+
+```text
+https://my.home-assistant.io/redirect/labs/?domain=kitchen_sink&preview_feature=special_repair
+```
+
+这些链接在发布说明、文档中，或者与他人分享特定功能时非常有用。
+
+## 禁用预览功能
+
+### 前提条件
+
+- 你需要管理员权限才能访问此面板。
+- 你已启用某个预览功能。
+
+### 禁用预览功能
+
+1. 前往 [![Open Settings > System > Labs in your Home Assistant instance.](https://my.home-assistant.io/badges/labs.svg)](https://my.home-assistant.io/redirect/labs/)。
+2. 找到已启用的功能。
+3. 选择 **Disable**。
+
+## 提供反馈
+
+反馈是 Labs 得以运作的关键。预览功能会根据真实用户遇到的问题不断演进，因此花几分钟描述你的使用体验，就能直接影响该功能的最终设计。
+
+当你启用预览功能后：
+
+1. 使用 **Give feedback** 链接在社区论坛上分享你的体验。
+2. 使用 **Report issue** 链接在 GitHub 上报告错误。
+3. 具体说明哪些方面运行良好，哪些方面可以改进。
+4. 提供相关细节，例如你的 Home Assistant 版本和你的环境配置。
+
+坦诚的反馈是最有价值的反馈。即使只是一句简短的“这对我有效”或“这不适合我的环境，因为 X”，也能帮助开发者决定功能应如何演进。
+
+## 已知限制
+
+- 预览功能可能会根据用户反馈在版本之间发生变化。
+- 功能设计和行为可能会在不另行通知的情况下进行调整。
+- 某些功能可能需要安装特定的集成。
+
+## 移除集成
+
+此集成是 Home Assistant 的核心组成部分，无法移除。

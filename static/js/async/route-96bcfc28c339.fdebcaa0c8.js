@@ -1,0 +1,10 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["udj"],{U6(e,s,n){n.N(s);var r=n.r("X1"),i=n.r("l");function t(e){let s={a:"a",code:"code",h1:"h1",li:"li",p:"p",pre:"pre",span:"span",ul:"ul",...i.R(),...e.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)(s.h1,{id:"连接错误",children:[(0,r.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#连接错误",children:"#"}),"连接错误"]}),`
+`,(0,r.jsx)(s.p,{children:"日志中的连接错误通常表示您一侧的设备、服务或网络无法访问，并非 Home Assistant 的故障。例如："}),`
+`,(0,r.jsx)(r.Fragment,{children:(0,r.jsx)(s.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"text",children:(0,r.jsx)(s.code,{children:(0,r.jsx)(s.span,{className:"line",children:(0,r.jsx)(s.span,{children:"ConnectionRefusedError: [Errno 111] Connection refused"})})})})}),`
+`,(0,r.jsx)(s.p,{children:"需要检查以下内容："}),`
+`,(0,r.jsxs)(s.ul,{children:[`
+`,(0,r.jsx)(s.li,{children:"集成 所连接的设备或服务已开启，并且可以在您的网络中访问到。"}),`
+`,(0,r.jsx)(s.li,{children:"您的网络运行正常。路由器、DNS 或 DHCP 问题可能导致服务无法使用。"}),`
+`,(0,r.jsx)(s.li,{children:"对于云服务，请查看服务提供商的状态页面；互联网服务可能暂时中断。"}),`
+`]}),`
+`,(0,r.jsx)(s.p,{children:"如果错误中提到了特定的集成组件，该组件的文档页面通常会提供更详细的故障排除建议。"})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...i.R(),...e.components};return s?(0,r.jsx)(s,{...e,children:(0,r.jsx)(t,{...e})}):t(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Ffaq%2Fconnection-error.md"]={toc:[],title:"连接错误",headingTitle:"连接错误",frontmatter:{title:"连接错误",description:"日志中的连接错误几乎总是意味着您这边的设备、服务或网络无法访问，而不是 Home Assistant 的 bug。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"日志中的连接错误几乎总是意味着您这边的设备、服务或网络无法访问，而不是 Home Assistant 的 bug。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},n.d(s,{},{default:a})}}]);

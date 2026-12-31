@@ -1,0 +1,16 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["vcy"],{co(s,e,t){t.N(e);var n=t.r("X1"),i=t.r("l");function a(s){let e={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...i.R(),...s.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(e.h1,{id:"home-assistant-能在没有互联网连接的情况下工作吗",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-能在没有互联网连接的情况下工作吗",children:"#"}),"Home Assistant 能在没有互联网连接的情况下工作吗？"]}),`
+`,(0,n.jsx)(e.p,{children:"可以。Home Assistant 运行在你家中的自有硬件上，因此即使互联网中断，它也能继续工作。"}),`
+`,(0,n.jsxs)(e.p,{children:["使用本地协议与 Home Assistant 通信的设备，例如 ",(0,n.jsx)(e.a,{href:"/home-assistant/integrations/zha/index.html",children:"Zigbee"}),"、",(0,n.jsx)(e.a,{href:"/home-assistant/integrations/zwave_js/index.html",children:"Z-Wave"}),"、",(0,n.jsx)(e.a,{href:"/home-assistant/integrations/matter/index.html",children:"Matter"}),"、",(0,n.jsx)(e.a,{href:"/home-assistant/integrations/thread/index.html",children:"Thread"})," 和 ",(0,n.jsx)(e.a,{href:"/home-assistant/integrations/esphome/index.html",children:"ESPHome"}),"，完全不需要互联网连接。你的灯具、开关、传感器和自动化会像往常一样继续响应。"]}),`
+`,(0,n.jsx)(e.p,{children:"仍有一些功能需要互联网，这取决于你的选择："}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:"只与厂商云通信的设备。如果某个品牌需要其自己的云服务才能工作，那么当你的互联网中断时，该集成（integration）就无法连接到设备。只要有本地替代方案，Home Assistant 都会优先使用它。"}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.a,{href:"https://www.nabucasa.com",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Link"})," 的功能，例如远程访问，以及 Apple Home、Google Home 和 Amazon Alexa 集成。"]}),`
+`,(0,n.jsx)(e.li,{children:"更新以及访问应用商店。"}),`
+`]}),`
+`,(0,n.jsxs)(e.p,{children:["选择能与 Home Assistant 本地协作的设备，是让你的智能家居在任何互联网中断期间都能持续运行的最可靠方式。",(0,n.jsx)(e.a,{href:"https://works-with.home-assistant.io",rel:"noopener noreferrer",target:"_blank",children:"Works with Home Assistant"})," 计划重点推荐经过本地控制测试的设备。"]}),`
+`,(0,n.jsx)(e.p,{children:"了解更多："}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/home-assistant/faq/is-it-reliable/index.html",children:"Home Assistant 可靠吗？"})}),`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/home-assistant/faq/is-my-data-private/index.html",children:"使用 Home Assistant 时，我的智能家居数据是私密的吗？"})}),`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"https://works-with.home-assistant.io",rel:"noopener noreferrer",target:"_blank",children:"Works with Home Assistant"})}),`
+`]})]})}function r(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,n.jsx)(e,{...s,children:(0,n.jsx)(a,{...s})}):a(s)}r.__RSPRESS_PAGE_META={},r.__RSPRESS_PAGE_META["home-assistant%2Ffaq%2Fworks-without-internet.md"]={toc:[],title:"Home Assistant 能在没有互联网连接的情况下工作吗？",headingTitle:"Home Assistant 能在没有互联网连接的情况下工作吗？",frontmatter:{title:"Home Assistant 能在没有互联网连接的情况下工作吗？",description:"可以。Home Assistant 运行在你自己的硬件上，即使没有互联网连接也能继续工作。使用本地协议的设备会继续响应，你的自动化也会继续运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"可以。Home Assistant 运行在你自己的硬件上，即使没有互联网连接也能继续工作。使用本地协议的设备会继续响应，你的自动化也会继续运行。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(e,{},{default:r})}}]);

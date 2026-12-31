@@ -1,0 +1,17 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["y5"],{Dw(e,s,t){t.N(s);var n=t.r("X1"),r=t.r("l"),i=t.r("A");function h(e){let s={a:"a",code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...r.R(),...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(s.h1,{id:"select",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#select",children:"#"}),"Select"]}),`
+`,(0,n.jsxs)(s.p,{children:[(0,n.jsx)(s.strong,{children:"Select"})," 集成 管理选择实体的状态，并允许您对其进行控制。此集成允许其他集成为实体提供一组有限的可选选项。"]}),`
+`,(0,n.jsxs)(i.P,{type:"note",title:"Note",children:[(0,n.jsxs)(s.p,{children:[`
+`,(0,n.jsx)(s.strong,{children:"构建块集成"})]}),(0,n.jsx)(s.p,{children:"此 select 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。"}),(0,n.jsx)(s.p,{children:"构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 select 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。"}),(0,n.jsx)(s.p,{children:"如果您的某个集成具有此构建块，本页面将记录 select 构建块所提供的功能。"})]}),`
+`,(0,n.jsxs)(s.h2,{id:"选择状态",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#选择状态",children:"#"}),"选择状态"]}),`
+`,(0,n.jsx)(s.p,{children:"选择实体的 状态 是当前选中的选项。Home Assistant 界面显示该选项的标签。如果集成对其选项进行了翻译，标签可能与存储的选项不同。如果您编写模板或在 YAML 中编辑自动化，请使用存储的选项。"}),`
+`,(0,n.jsx)(s.p,{children:"此外，实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态："}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"不可用"}),"（",(0,n.jsx)(s.code,{children:"unavailable"}),"）：实体当前不可用。"]}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"未知"}),"（",(0,n.jsx)(s.code,{children:"unknown"}),"）：状态尚不清楚。"]}),`
+`]}),`
+`,(0,n.jsxs)(s.h2,{id:"触发器列表",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#触发器列表",children:"#"}),"触发器列表"]}),`
+`,(0,n.jsxs)(s.p,{children:["该集成目前尚未提供任何已记录在案的触发器。请参阅",(0,n.jsx)(s.a,{href:"/home-assistant/triggers/index.html",children:"触发器参考"}),"以查看来自其他集成的触发器。"]}),`
+`,(0,n.jsxs)(s.h2,{id:"条件列表",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#条件列表",children:"#"}),"条件列表"]}),`
+`,(0,n.jsxs)(s.p,{children:["此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅",(0,n.jsx)(s.a,{href:"/home-assistant/conditions/index.html",children:"条件参考"}),"。"]}),`
+`,(0,n.jsxs)(s.h2,{id:"动作列表",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#动作列表",children:"#"}),"动作列表"]}),`
+`,(0,n.jsxs)(s.p,{children:["此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅",(0,n.jsx)(s.a,{href:"/home-assistant/actions/index.html",children:"动作参考"}),"。"]})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...r.R(),...e.components};return s?(0,n.jsx)(s,{...e,children:(0,n.jsx)(h,{...e})}):h(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Fselect.md"]={toc:[{id:"选择状态",text:"选择状态",depth:2},{id:"触发器列表",text:"触发器列表",depth:2},{id:"条件列表",text:"条件列表",depth:2},{id:"动作列表",text:"动作列表",depth:2}],title:"Select",headingTitle:"Select",frontmatter:{title:"Select",ha_release:2021.7,ha_domain:"select",ha_integration_type:"entity",ha_quality_scale:"internal",ha_codeowners:["@home-assistant/core"],description:"有关如何使用 Home Assistant 管理选择（Select）实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"有关如何使用 Home Assistant 管理选择（Select）实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(s,{},{default:a})}}]);

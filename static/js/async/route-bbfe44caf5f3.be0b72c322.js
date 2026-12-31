@@ -1,0 +1,12 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["xul"],{Q7(s,e,t){t.N(e);var a=t.r("X1"),i=t.r("l");function n(s){let e={a:"a",div:"div",h1:"h1",iframe:"iframe",img:"img",p:"p",...i.R(),...s.components};return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsxs)(e.h1,{id:"home-assistant-cast-preview",children:[(0,a.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#home-assistant-cast-preview",children:"#"}),"Home Assistant Cast (preview)"]}),`
+`,(0,a.jsx)(e.p,{children:"今天是我的生日。我 33 岁了。为了庆祝，我想分享一个我一直在开发的项目预览：Home Assistant Cast。它是 Home Assistant 的 Lovelace 界面，但面向支持 Cast 的设备，例如 Chromecast 或带屏幕的 Google Assistant 设备。"}),`
+`,(0,a.jsxs)(e.p,{className:"img",children:[`
+`,(0,a.jsx)(e.img,{src:"/home-assistant/images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.jpg",alt:"Photo of a Google Nest Hub running the Home Assistant Cast interface."}),`
+运行 Home Assistant Cast 界面的 Google Nest Hub 照片。
+`]}),`
+`,(0,a.jsx)(e.p,{children:"它适用于任何支持 Cast 的设备，如果设备配备触摸屏，用户还可以通过触摸屏与界面进行交互。该界面基于 Lovelace 构建，因此具备你如今已经习惯的同样强大的功能和实时交互体验。"}),`
+`,(0,a.jsx)(e.p,{children:"Chromecast 应用通常从浏览器或 Android 或 iOS 上的移动应用启动。但如果只有一种解决方案，那就不像 Home Assistant 了。Home Assistant 与 Chromecast 的集成已经超过 5 年。这意味着你将能够在自动化中启动 Home Assistant Cast。例如，当前门检测到访客时，你可以在电视上显示信息。很棒吧！"}),`
+`,(0,a.jsx)(e.p,{children:"有关其工作原理的完整演示讲解，请观看下面的视频："}),`
+`,(0,a.jsxs)(e.div,{className:"videoWrapper",children:[`
+  `,(0,a.jsx)(e.iframe,{width:"853",height:"480",src:"https://www.youtube-nocookie.com/embed/Y1IcFukTuPY",frameBorder:"0",allow:"autoplay; encrypted-media",allowFullScreen:!0}),`
+`]})]})}function o(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,a.jsx)(e,{...s,children:(0,a.jsx)(n,{...s})}):n(s)}o.__RSPRESS_PAGE_META={},o.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2019-07-09-home-assistant-cast-preview.md"]={toc:[],title:"Home Assistant Cast (preview)",headingTitle:"Home Assistant Cast (preview)",frontmatter:{title:"Home Assistant Cast (preview)",description:"Home Assistant Cast 首次抢先预览，这一全新用户界面将运行在支持 Cast 的设备上。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Home Assistant Cast 首次抢先预览，这一全新用户界面将运行在支持 Cast 的设备上。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},t.d(e,{},{default:o})}}]);

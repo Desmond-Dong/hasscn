@@ -1,0 +1,112 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 区域清扫
+
+使用此动作清扫一个矩形区域，而不是整个楼层。您通过两个相对的角来定义区域，每个角以扫地机器人地图上的 X 和 Y 坐标给出。
+
+可以用它来在晚餐后清扫餐桌下方的区域，或者在有人穿着沾满泥的鞋子进来后清扫走廊。
+
+## 从用户界面使用此动作
+
+如果您更喜欢以可视化方式构建自动化和脚本，Home Assistant 会逐步引导您完成此动作。您选择目标对象，微调几个选项，然后保存。 无需 YAML 知识。
+
+要从自动化或脚本中清扫一个区域：
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要用来清扫的 Roborock 扫地机器人。
+6. 在该目标显示的动作中，在 **Roborock** 下，选择 **Clean zone**。
+7. 输入区域一个角的 **X1-coordinate** 和 **Y1-coordinate**，以及相对角的 **X2-coordinate** 和 **Y2-coordinate**。
+8. 将 **Repeats** 设置为您想要的额外清扫次数。`0` 表示清扫该区域一次。
+9. 选择 **Save**。
+
+### 界面中的选项
+
+- **`X1-coordinate`**：区域第一个角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`Y1-coordinate`**：区域第一个角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`X2-coordinate`**：区域相对角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`Y2-coordinate`**：区域相对角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`Repeats`**：扫地机器人在该区域上额外清扫的次数。`0` 清扫一次，`1` 清扫两次，`2` 清扫三次。
+
+## 在 YAML 中使用此动作
+
+如果你直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必需的。有关如何在 YAML 中构建自动化或脚本，请参阅 [YAML 中的自动化](/home-assistant/docs/automation/yaml/index.md) 和 [脚本](/home-assistant/docs/script/index.md)。
+
+在 YAML 中，此动作写作 `roborock.set_vacuum_zoned_cleaning`。一个基本示例如下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  action: roborock.set_vacuum_zoned_cleaning
+  target:
+    entity_id: vacuum.roborock_s7
+  data:
+    x1: 28582
+    y1: 21363
+    x2: 27425
+    y2: 22816
+    # Clean the zone once, then go over it a second time.
+    repeats: 1
+```
+
+</details>
+
+### YAML 中的选项
+
+- **`x1`**（`integer`，必需）：区域第一个角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`y1`**（`integer`，必需）：区域第一个角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`x2`**（`integer`，必需）：区域相对角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`y2`**（`integer`，必需）：区域相对角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。
+- **`repeats`**（`integer`，必需）：扫地机器人在该区域上额外清扫的次数。`0` 清扫一次，`1` 清扫两次，`2` 清扫三次。
+
+<a id="targets"></a>
+<a id="targets-of-the-action"></a>
+
+## 动作的目标
+
+此动作需要一个目标。目标是动作的作用对象。你可以将动作指向单个 实体、设备、区域、楼层或标签，Home Assistant 将对该目标背后的每个匹配的 vacuum 实体 运行动作。
+
+- **实体**：一个特定的 vacuum 实体，例如 `{{ target_example }}`。
+- **设备**：属于某设备的所有 vacuum 实体。
+- **区域**：某个房间或区域中的所有 vacuum 实体。
+- **楼层**：某个楼层上的所有 vacuum 实体。
+- **标签**：共享某个标签的所有 vacuum 实体。
+
+你也可以在一个动作中选择不同的目标类型。例如，你可以在同一个动作中添加一个特定实体和一个区域作为目标，从而同时对两者运行动作。
+
+要了解 Home Assistant 会为设备、区域、楼层或标签包含哪些实体，以及它如何处理多个实体，请参阅[自动化目标](/home-assistant/docs/automation/targets/index.md)。
+
+要排除其中某些实体，请参阅[排除目标](/home-assistant/docs/automation/targets/index.md#excluding-targets)。例如，你可以排除某个区域中的一个 vacuum 实体。
+
+## 了解更多
+
+- 这些坐标使用扫地机器人自己的地图，与[获取当前位置](/home-assistant/actions/roborock.get_vacuum_current_position/index.md)和[前往位置](/home-assistant/actions/roborock.set_vacuum_goto_position/index.md)使用的地图相同。充电座位于大约 x=25500, y=25500 处。
+- 要找到某个位置的坐标，可以让扫地机器人开到那里，然后使用[获取当前位置](/home-assistant/actions/roborock.get_vacuum_current_position/index.md)。
+
+## 亲自试一试
+
+准备好测试了吗？打开 [![Open Settings > Tools > Actions in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_actions.svg)](https://my.home-assistant.io/redirect/tools_actions/)，搜索此动作，填写各字段，然后选择 **执行动作**。无需编写一行 YAML，即可看到您的实际 实体 上会发生什么。
+
+## 仍然卡住了？
+
+要单独测试动作，可在自动化编辑器中使用 **Run action** 运行它，并查看它显示的消息。要查看自动化运行时该动作做了什么，请打开该次运行的追踪。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/index.md)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/index.md)。
+
+如果这些都没有帮助，Home Assistant 社区会很快提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你正在调用的动作以及你期望发生的结果，或在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant) 上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也可以解释动作，或者当你用日常语言描述需求时，为你推荐合适的动作。
+:::
+
+## 相关动作
+
+探索相关动作：
+
+- [获取当前位置](/home-assistant/actions/roborock.get_vacuum_current_position/index.md)：获取 Roborock 扫地机器人的当前位置。
+
+- [前往指定位置](/home-assistant/actions/roborock.set_vacuum_goto_position/index.md)：将 Roborock 扫地机器人发送到指定位置。
+
+- [获取地图](/home-assistant/actions/roborock.get_maps/index.md)：获取 Roborock 扫地机器人的地图和房间信息。

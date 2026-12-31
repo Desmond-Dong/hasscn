@@ -1,0 +1,164 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Airzone Cloud
+
+此集成与 [Airzone 设备](https://www.airzone.es/en/)的 Cloud API 交互。
+
+:::important
+Airzone 对从家庭外部控制某些设备收取订阅费用。本地控制仍然免费。当 Home Assistant 与您的 Airzone 设备处于同一网络时，此集成无需订阅即可工作。哪些设备需要订阅取决于您的设备。详情请参阅 [Airzone 支持](https://support.airzonecontrol.com/aa/en/faqs/wird-sich-die-integration-mit-drittanbietersystemen-alexa-google-home-knx-bacnet-modbus-usw-mit-dem-neuen-modell-andern/)。
+
+如果您的设备支持本地 API，您也可以使用 [Airzone](/home-assistant/integrations/airzone/index.md) 集成，它不使用云端。
+:::
+
+Airzone 设备有两种主要类型：
+
+- [Aidoo](https://www.airzonecontrol.com/aa/en/control-solutions/aidoo/wi-fi/) / [Aidoo Pro](https://www.airzonecontrol.com/aa/en/control-solutions/aidoo/pro/)
+- [Easyzone（美国）](https://www.airzonecontrol.com/aa/en/control-solutions/easyzone/) / [Flexa（欧洲）](https://www.airzonecontrol.com/ib/es/soluciones-de-control/flexa/)
+
+## Aidoo / Aidoo Pro
+
+这些设备是 Wi-Fi 控制器，通常连接到单个分体式空调系统。
+
+## Easyzone（美国）/ Flexa（欧洲）
+
+这些设备连接到管道式空调、电动风口以及每个房间（区域）的独立恒温器。因此，通过单个管道式空调系统，用户可以开关空调，并在每个房间设置不同的期望温度。
+
+典型的 Airzone HVAC 系统由一个父设备和多个子设备组成。[HVAC 模式](/home-assistant/integrations/climate/index.md#action-set-hvac-mode)只能在父设备上更改。在子设备上，您只能启用或禁用 HVAC，并调整该特定设备的期望温度。
+
+请注意，多个 HVAC 系统可以连接到同一个 Airzone Web 服务器。在这种情况下，每个 HVAC 系统将有一&#x4E2A;_&#x7236;区域_，并且每个 HVAC 系统还可能&#x6709;_&#x5B50;区域_。
+
+## 配置
+
+要将 Airzone Cloud hub 添加到您的 Home Assistant 实例，请使用此 My 按钮：
+
+[![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=airzone_cloud)
+
+<details>
+<summary>手动配置步骤</summary>
+
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
+
+- 浏览到您的 Home Assistant 实例。
+
+- 转到 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/)。
+
+- 在右下角，选择
+  [![Open Add integration in your Home Assistant instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=airzone_cloud) 按钮。
+
+- 搜索 **Airzone Cloud** 并选择它。
+
+- 按照屏幕上的说明完成设置。
+
+</details>
+
+- **`Username`**：Cloud API 用户名
+- **`Password`**：Cloud API 密码
+
+## 二元传感器
+
+对于每个 Airzone 系统（HVAC 机器），将创建以&#x4E0B;_&#x4E8C;元传感器_：
+
+| 条件 | 描述 |
+| :- | :- |
+| problems | 指示当前系统存在错误或警告。 |
+
+对于每个 Airzone 区域（恒温器），将创建以&#x4E0B;_&#x4E8C;元传感器_：
+
+| 条件 | 描述 |
+| :- | :- |
+| air_quality_active | 指示空气质量控制正在运行。 |
+| problems | 指示当前区域存在错误或警告。 |
+
+## Climate
+
+对于每个 Airzone Aidoo（HVAC Wi-Fi 控制器），将创建一个 climate 实体。
+
+对于每个 Airzone 区域（恒温器），将创建一个 climate 实体。
+
+**HVAC 模式只能&#x5728;_&#x7236;区&#x57DF;_&#x4E0A;更改。**
+
+_子区&#x57DF;_&#x53EA;能启用/禁用相&#x5E94;_&#x7236;区&#x57DF;_&#x4E0A;选择的当前 HVAC 模式。尝试&#x5728;_&#x5B50;区&#x57DF;_&#x4E0A;更改 HVAC 模式将导致 Home Assistant 报错。
+
+## Select
+
+对于每个 Airzone 区域（恒温器），将创建以&#x4E0B;_&#x9009;择器_：
+
+| 条件 | 描述 |
+| :- | :- |
+| air_quality | 选择所需的空气质量工作模式。 |
+
+## 传感器
+
+对于每个 Airzone Aidoo（HVAC Wi-Fi 控制器），将创建以&#x4E0B;_&#x4F20;感器_：
+
+| 条件 | 描述 |
+| :- | :- |
+| temperature | 测量 HVAC 恒温器的温度。 |
+
+对于每个 Airzone 区域（恒温器），将创建以&#x4E0B;_&#x4F20;感器_：
+
+| 条件 | 描述 |
+| :- | :- |
+| air_quality_index | 指示当前区域的空气质量指数。 |
+| humidity | 测量当前区域的相对湿度。 |
+| pm1 | 直径小于 1 µm 的颗粒物浓度。 |
+| pm2_5 | 直径小于 2.5 µm 的颗粒物浓度。 |
+| pm10 | 直径小于 10 µm 的颗粒物浓度。 |
+| temperature | 测量当前区域的温度。 |
+
+对于每个 Airzone WebServer（HVAC Wi-Fi 控制器），将创建以&#x4E0B;_&#x4F20;感器_：
+
+| 条件 | 描述 |
+| :- | :- |
+| rssi | Wi-Fi RSSI。 |
+
+## Switch
+
+对于每个 Airzone 区域（恒温器），将创建一个 switch 实体，用于打开或关闭恒温器（不更改 HVAC 模式）。
+
+## 热水器
+
+对于每个支持的 Airzone 设备，将创建一&#x4E2A;_&#x70ED;水器实体_。
+
+## 故障排除
+
+<details>
+<summary>设置失败并出现 402 Payment Required 错误</summary>
+
+### 症状："402 Payment Required"
+
+集成无法连接到 Airzone Cloud API，并报告 HTTP `402 Payment Required` 错误。
+
+### 描述
+
+在没有订阅的情况下，只有当 Home Assistant 和 Airzone 设备处于同一网络时，Airzone 才允许使用此集成。如果您的网络使用 IPv6，Airzone Cloud API 可能无法识别它们处于同一网络，从而返回此错误。
+
+### 解决方案
+
+- 确保 Home Assistant 和 Airzone 设备处于同一网络。
+- 如果您的网络使用 IPv6，请让 Home Assistant 通过 IPv4 连接到 `m.airzonecloud.com`，例如在路由器中设置一条 DNS 规则，使该主机名不返回 IPv6 地址。不要在 Home Assistant 主机上关闭 IPv6，因为其他集成（如 Matter）需要它。
+- 如果您的设备支持本地 API，请改用 [Airzone](/home-assistant/integrations/airzone/index.md) 集成。
+- 如果错误仍然存在，请联系 Airzone 支持以检查您的订阅。
+
+</details>
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
+
+### 从 Home Assistant 中移除集成实例
+
+1. 前往 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 并选择集成卡片。
+2. 在要删除的条目旁边，选择三个点 \[mdi:dots-vertical] 菜单。然后，选择**删除**。
+   - 根据集成的不同，条目会列在以下标题之一下方：
+     - **设备**
+     - **集线器**
+     - **服务**
+     - **集成条目**
+3. 要确认，请选择**删除**。
+   - Home Assistant 还会删除该条目的设备和实体。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/index.md#restarting-home-assistant)。
+5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
+   - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/index.md#deleting-application-credentials)。

@@ -1,0 +1,16 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["nwy"],{uTD(s,e,r){r.N(e);var a=r.r("X1"),n=r.r("l");function i(s){let e={a:"a",code:"code",h1:"h1",img:"img",p:"p",pre:"pre",span:"span",...n.R(),...s.components};return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsxs)(e.h1,{id:"瀑布流视图",children:[(0,a.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#瀑布流视图",children:"#"}),"瀑布流视图"]}),`
+`,(0,a.jsx)(e.p,{children:"瀑布流视图根据卡片大小将卡片按列排序。"}),`
+`,(0,a.jsxs)(e.p,{className:"img",children:[`
+`,(0,a.jsx)(e.img,{src:"/home-assistant/images/getting-started/lovelace.png",alt:"瀑布流视图的截图"}),`
+瀑布流视图的截图。
+`]}),`
+`,(0,a.jsx)(e.p,{children:"瀑布流根据大小将卡片按列排序，并将下一张卡片放在仪表盘上最小的卡片下方。"}),`
+`,(0,a.jsxs)(e.p,{className:"img",children:[`
+`,(0,a.jsx)(e.img,{src:"/home-assistant/images/dashboards/masonry.png",alt:"展示瀑布流如何根据大小排列卡片的图片。"}),`
+瀑布流根据大小排列卡片。
+`]}),`
+`,(0,a.jsxs)(e.p,{children:["要对卡片进行分组，您必须使用",(0,a.jsx)(e.a,{href:"/home-assistant/dashboards/horizontal-stack/index.html",children:"水平堆叠"}),"、",(0,a.jsx)(e.a,{href:"/home-assistant/dashboards/vertical-stack/index.html",children:"垂直堆叠"}),"或",(0,a.jsx)(e.a,{href:"/home-assistant/dashboards/grid/index.html",children:"网格"}),"卡片。"]}),`
+`,(0,a.jsx)(a.Fragment,{children:(0,a.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,a.jsxs)(e.code,{children:[(0,a.jsxs)(e.span,{className:"line",children:[(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"type"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,a.jsxs)(e.span,{className:"line",children:[(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,a.jsxs)(e.span,{className:"line",children:[(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "`masonry`"'})]}),`
+`,(0,a.jsxs)(e.span,{className:"line",children:[(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,a.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" string"})]})]})})})]})}function l(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...n.R(),...s.components};return e?(0,a.jsx)(e,{...s,children:(0,a.jsx)(i,{...s})}):i(s)}l.__RSPRESS_PAGE_META={},l.__RSPRESS_PAGE_META["home-assistant%2Fdashboards%2Fmasonry.md"]={toc:[],title:"瀑布流视图",headingTitle:"瀑布流视图",frontmatter:{type:"view",title:"瀑布流视图",sidebar_label:"瀑布流",description:"默认的面板布局使用瀑布流算法。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",related:[{docs:"/dashboards/panel/"},{title:"面板视图"},{docs:"/dashboards/sidebar/"},{title:"侧边栏视图"}],search:!1},description:"默认的面板布局使用瀑布流算法。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},r.d(e,{},{default:l})}}]);

@@ -1,0 +1,10 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["vox"],{xz(e,n,r){r.N(n);var t=r.r("X1"),s=r.r("l");function i(e){let n={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...s.R(),...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(n.h1,{id:"clt-2017-工作坊",children:[(0,t.jsx)(n.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#clt-2017-工作坊",children:"#"}),"CLT 2017 工作坊"]}),`
+`,(0,t.jsxs)(n.p,{children:["在 ",(0,t.jsx)(n.a,{href:"https://chemnitzer.linux-tage.de/2017/",rel:"noopener noreferrer",target:"_blank",children:"Chemnitzer Linux-Tage 2017"})," 上将举办一场 Home Assistant 工作坊。首先我会讲解安装、设置和配置过程。第二部分将全部围绕自动化展开。最后，我们还会讨论新平台/组件（component）的集成。"]}),`
+`,(0,t.jsxs)(n.p,{children:["详情请查看工作坊",(0,t.jsx)(n.a,{href:"https://chemnitzer.linux-tage.de/2017/en/programm/beitrag/356",rel:"noopener noreferrer",target:"_blank",children:"概览"}),"。"]}),`
+`,(0,t.jsxs)(n.p,{children:["由于房间座位有限，需要",(0,t.jsx)(n.a,{href:"https://chemnitzer.linux-tage.de/2017/en/programm/anmeldung/workshop/356",rel:"noopener noreferrer",target:"_blank",children:"报名"}),"。报名截止日期为 2017 年 3 月 8 日。"]}),`
+`,(0,t.jsxs)(n.ul,{children:[`
+`,(0,t.jsx)(n.li,{children:"地点：Technische Universität Chemnitz, Reichenhainer Straße 90, 09126 Chemnitz, Germany"}),`
+`,(0,t.jsx)(n.li,{children:"日期：2017 年 3 月 12 日"}),`
+`,(0,t.jsx)(n.li,{children:"时间：10:00，W2 教室"}),`
+`,(0,t.jsx)(n.li,{children:"语言：德语"}),`
+`]})]})}function h(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:n}={...s.R(),...e.components};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2017-02-14-clt-workshop.md"]={toc:[],title:"CLT 2017 工作坊",headingTitle:"CLT 2017 工作坊",frontmatter:{title:"CLT 2017 工作坊",description:"2017 年 Chemnitzer Linux-Tage 上的 Home Assistant 工作坊 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"2017 年 Chemnitzer Linux-Tage 上的 Home Assistant 工作坊 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},r.d(n,{},{default:h})}}]);

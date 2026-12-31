@@ -1,0 +1,35 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["fprc"],{C7L(e,r,t){t.N(r);var s=t.r("X1"),a=t.r("l");function n(e){let r={a:"a",blockquote:"blockquote",div:"div",h1:"h1",h2:"h2",iframe:"iframe",img:"img",li:"li",p:"p",script:"script",ul:"ul",...a.R(),...e.components};return(0,s.jsxs)(s.Fragment,{children:[(0,s.jsxs)(r.h1,{id:"社区亮点第13期",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#社区亮点第13期",children:"#"}),"社区亮点：第13期"]}),`
+`,(0,s.jsx)(r.p,{children:"Home Assistant 社区精选第 13 期！我们的社区里出现了一些有趣的东西，我们认为值得分享。"}),`
+`,(0,s.jsxs)(r.p,{children:[`你想为下一期分享一些内容吗？
+请参阅`,(0,s.jsx)(r.a,{href:"#got-a-tip-for-the-next-edition",children:"如何分享"}),"的信息。"]}),`
+`,(0,s.jsx)(r.p,{children:"./Klaas"}),`
+`,(0,s.jsxs)(r.h2,{id:"本周蓝图",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#本周蓝图",children:"#"}),"本周蓝图"]}),`
+`,(0,s.jsxs)(r.p,{children:["这种情况可能发生在每个人身上：你忘记把垃圾桶放到街上，结果又得等上几周才能再次清空。已经有一些自定义集成可以帮你记录收垃圾的日期。但也许 ",(0,s.jsx)(r.a,{href:"https://community.home-assistant.io/u/westenberg",rel:"noopener noreferrer",target:"_blank",children:"westenberg"})," 的这个",(0,s.jsx)(r.a,{href:"https://community.home-assistant.io/t/garbage-reminder/284213",rel:"noopener noreferrer",target:"_blank",children:"蓝图"}),"也能帮到你，让你每次都收到通知，从而不再忘记。"]}),`
+`,(0,s.jsx)(r.p,{children:(0,s.jsx)(r.a,{href:"https://my.home-assistant.io/redirect/blueprint_import/",rel:"noopener noreferrer",target:"_blank",children:(0,s.jsx)(r.img,{src:"https://my.home-assistant.io/badges/blueprint_import.svg",alt:"Open Import blueprint in your Home Assistant instance."})})}),`
+`,(0,s.jsxs)(r.h2,{id:"这是一种魔法",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#这是一种魔法",children:"#"}),"这是一种魔法"]}),`
+`,(0,s.jsxs)(r.p,{children:["本周我们在",(0,s.jsx)(r.a,{href:"https://www.reddit.com/r/homeassistant",rel:"noopener noreferrer",target:"_blank",children:"subreddit"}),"页面上又发现了 ",(0,s.jsx)(r.a,{href:"https://www.reddit.com/user/redphx/",rel:"noopener noreferrer",target:"_blank",children:"redphx"})," 分享的一个非常酷的项目。对于还在寻找想把哪些动作绑定到 Aqara Magic Cube 的人来说，这里有很多灵感。"]}),`
+`,(0,s.jsxs)(r.blockquote,{className:"reddit-card","data-card-created":"1616149831",children:[(0,s.jsx)(r.a,{href:"https://www.reddit.com/r/homeassistant/comments/m45tca/my_aqara_magic_cube_setup_is_a_bit_different/",rel:"noopener noreferrer",target:"_blank",children:"My Aqara Magic Cube setup is a bit different (pet-proof). Details in comment."})," from ",(0,s.jsx)(r.a,{href:"http://www.reddit.com/r/homeassistant",rel:"noopener noreferrer",target:"_blank",children:"r/homeassistant"})]}),`
+`,(0,s.jsx)(r.script,{async:!0,src:"/home-assistant//embed.redditmedia.com/widgets/platform.js",charSet:"UTF-8"}),`
+`,(0,s.jsxs)(r.h2,{id:"复古唱片机",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#复古唱片机",children:"#"}),"复古唱片机"]}),`
+`,(0,s.jsx)(r.p,{children:"对于那些想在 Lovelace 中以稍微不同的风格搭建媒体播放器的人来说，这真是一个非常酷的项目。Edwin 把它做成了 LP 唱片机的形式，非常特别。这有多酷啊！？❤️"}),`
+`,(0,s.jsxs)(r.div,{style:{margin:"0 auto",textAlign:"center"},children:[`
+    `,(0,s.jsx)(r.iframe,{width:"560",height:"315",src:"https://www.youtube.com/embed/erKzF6NFixY",frameBorder:"0",allow:"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",allowFullScreen:!0}),`
+`]}),`
+`,(0,s.jsxs)(r.p,{children:["在",(0,s.jsx)(r.a,{href:"https://automata.id/record-player/",rel:"noopener noreferrer",target:"_blank",children:"这个网站"}),"上，你可以找到关于这个项目的所有信息，以及如何自己动手搭建。"]}),`
+`,(0,s.jsxs)(r.h2,{id:"homelab-监控仪表盘",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#homelab-监控仪表盘",children:"#"}),"HomeLab 监控仪表盘"]}),`
+`,(0,s.jsxs)(r.p,{children:["还在寻找如何搭建自己的系统仪表盘的方法吗？也许 ",(0,s.jsx)(r.a,{href:"https://www.reddit.com/user/Akmantainman/",rel:"noopener noreferrer",target:"_blank",children:"Akmantainman"})," 的这张照片能给你一些灵感，让你做出自己的版本。"]}),`
+`,(0,s.jsxs)(r.blockquote,{className:"reddit-card","data-card-created":"1616150627",children:[(0,s.jsx)(r.a,{href:"https://www.reddit.com/r/homeassistant/comments/m6f23i/homelab_monitor_setup/",rel:"noopener noreferrer",target:"_blank",children:"Homelab Monitor Setup"})," from ",(0,s.jsx)(r.a,{href:"http://www.reddit.com/r/homeassistant",rel:"noopener noreferrer",target:"_blank",children:"r/homeassistant"})]}),`
+`,(0,s.jsx)(r.script,{async:!0,src:"/home-assistant//embed.redditmedia.com/widgets/platform.js",charSet:"UTF-8"}),`
+`,(0,s.jsx)(r.p,{children:"也请看看 Reddit 上的评论，因为已经有许多人在这个帖子下分享了自己的版本。"}),`
+`,(0,s.jsxs)(r.h2,{id:"有下一期的建议吗",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#有下一期的建议吗",children:"#"}),"有下一期的建议吗？"]}),`
+`,(0,s.jsx)(r.p,{children:"你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？"}),`
+`,(0,s.jsxs)(r.p,{children:[(0,s.jsx)(r.a,{href:"https://www.home-assistant.io/suggest-community-highlight",rel:"noopener noreferrer",target:"_blank",children:"点击这里向我们发送你的社区精选建议"}),"。"]}),`
+`,(0,s.jsx)(r.p,{children:"另外，别忘了通过社交媒体与我们分享你的作品："}),`
+`,(0,s.jsxs)(r.ul,{children:[`
+`,(0,s.jsxs)(r.li,{children:["发推！记得提及 ",(0,s.jsx)(r.a,{href:"https://www.twitter.com/home_assistant",rel:"noopener noreferrer",target:"_blank",children:"@home_assistant"})]}),`
+`,(0,s.jsxs)(r.li,{children:["在我们的 ",(0,s.jsx)(r.a,{href:"https://www.facebook.com/groups/HomeAssistant/",rel:"noopener noreferrer",target:"_blank",children:"Facebook 群组"}),"上分享"]}),`
+`,(0,s.jsxs)(r.li,{children:["发布到我们的 ",(0,s.jsx)(r.a,{href:"https://www.reddit.com/r/homeassistant",rel:"noopener noreferrer",target:"_blank",children:"subreddit"})]}),`
+`,(0,s.jsxs)(r.li,{children:["在 Instagram 上标记 ",(0,s.jsx)(r.a,{href:"https://www.instagram.com/homeassistant/",rel:"noopener noreferrer",target:"_blank",children:"@homeassistant"})]}),`
+`,(0,s.jsxs)(r.li,{children:["或者通过聊天，在 ",(0,s.jsx)(r.a,{href:"https://www.home-assistant.io/join-chat",rel:"noopener noreferrer",target:"_blank",children:"#lounge at Discord"})," 给我们留言"]}),`
+`]}),`
+`,(0,s.jsx)(r.p,{children:"下期再见！"})]})}function i(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...a.R(),...e.components};return r?(0,s.jsx)(r,{...e,children:(0,s.jsx)(n,{...e})}):n(e)}i.__RSPRESS_PAGE_META={},i.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2021-03-19-community-highlights.md"]={toc:[{id:"本周蓝图",text:"本周蓝图",depth:2},{id:"这是一种魔法",text:"这是一种魔法",depth:2},{id:"复古唱片机",text:"复古唱片机",depth:2},{id:"homelab-监控仪表盘",text:"HomeLab 监控仪表盘",depth:2},{id:"有下一期的建议吗",text:"有下一期的建议吗？",depth:2}],title:"社区亮点：第13期",headingTitle:"社区亮点：第13期",frontmatter:{title:"社区亮点：第13期",description:"从此再也不忘把带轮垃圾桶放到街上，将各种操作绑定到您的 Aqara 魔方，并在 Lovelace 中打造您自己的 LP 唱片播放器 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"从此再也不忘把带轮垃圾桶放到街上，将各种操作绑定到您的 Aqara 魔方，并在 Lovelace 中打造您自己的 LP 唱片播放器 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},t.d(r,{},{default:i})}}]);

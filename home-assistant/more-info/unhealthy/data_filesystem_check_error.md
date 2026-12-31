@@ -1,0 +1,31 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 数据分区上的文件系统检查失败
+
+## 问题所在
+
+每次启动时，Home Assistant 都会检查其存储分区的完整性。此次检查在数据分区上未能成功完成。这可能意味着文件系统已损坏，在这种情况下，文件可能会丢失、无法读取或处于不一致的状态。在意外断电后，该检查也可能在启动过程中被中断，而没有任何内容受到损坏。
+
+数据分区存储着您的配置、自动化、应用和备份。这种情况最常见的原因是意外断电或存储设备（如 SD 卡、USB 驱动器或 eMMC）出现故障。
+
+## 解决方法
+
+请先尝试重启您的系统。如果检查只是被中断了，它会再次运行，问题就会消失。文件系统检查也可能在下次启动尝试时自动修复轻微的损坏。您可以通过前往 [![Open Settings > System > Hardware in your Home Assistant instance.](https://my.home-assistant.io/badges/hardware.svg)](https://my.home-assistant.io/redirect/hardware/)，打开右上角的菜单并选择 **Reboot system** 来重启系统。
+
+如果重启后系统仍然可以访问，请立即创建完整的[备份][backups]，并在执行任何其他操作之前将其下载到另一台设备上。
+
+[![Open Backups in your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_backups.svg)](https://my.home-assistant.io/redirect/supervisor_backups/)
+
+如果问题仍然存在，您可以从本地终端（连接到 Home Assistant 设备的显示器和键盘）运行以下命令来擦除并重新格式化数据磁盘。请注意，这会删除所有用户数据、自动重启您的系统并重新安装 Home Assistant 组件，因此之后您需要从备份中恢复。如果根本原因是存储设备出现故障，这可能无法永久解决问题。
+
+```bash
+ha os datadisk wipe
+```
+
+如果数据分区所在的物理设备出现故障，请在恢复备份之前将其迁移到新设备上。您可以通过 [![Open Settings > System > Storage in your Home Assistant instance.](https://my.home-assistant.io/badges/storage.svg)](https://my.home-assistant.io/redirect/storage/) 来完成此操作。
+
+数据分区准备就绪后，即可从备份中恢复。
+
+[backups]: /common-tasks/general/backups/
+
+为了降低将来发生这种情况的风险，请始终以正常方式关闭 Home Assistant 而不是直接切断电源，并定期将备份保存在单独的设备上。

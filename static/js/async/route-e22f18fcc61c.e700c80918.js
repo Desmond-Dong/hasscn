@@ -1,0 +1,14 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["ggv"],{wD(e,s,i){i.N(s);var n=i.r("X1"),t=i.r("l"),r=i.r("A");function h(e){let s={a:"a",code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...t.R(),...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(s.h1,{id:"time",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#time",children:"#"}),"Time"]}),`
+`,(0,n.jsxs)(s.p,{children:[(0,n.jsx)(s.strong,{children:"Time"}),"（时间）集成 用于控制和监测设备上的时间。"]}),`
+`,(0,n.jsxs)(r.P,{type:"note",title:"Note",children:[(0,n.jsxs)(s.p,{children:[`
+`,(0,n.jsx)(s.strong,{children:"构建块集成"})]}),(0,n.jsx)(s.p,{children:"此 time 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。"}),(0,n.jsx)(s.p,{children:"构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 time 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。"}),(0,n.jsx)(s.p,{children:"如果您的某个集成具有此构建块，本页面将记录 time 构建块所提供的功能。"})]}),`
+`,(0,n.jsxs)(s.p,{children:["如果您想创建类似的实体，请查看",(0,n.jsx)(s.a,{href:"/home-assistant/integrations/input_datetime.html",children:"日期/时间辅助元素"}),"。"]}),`
+`,(0,n.jsxs)(s.h2,{id:"时间状态",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#时间状态",children:"#"}),"时间状态"]}),`
+`,(0,n.jsxs)(s.p,{children:["时间实体的状态是一个时间，以 HH:MM:SS 格式存储，例如 ",(0,n.jsx)(s.code,{children:"07:30:00"}),"。如果时间包含秒的小数部分，则跟在秒之后，例如 ",(0,n.jsx)(s.code,{children:"07:30:00.500000"}),"。Home Assistant 界面会以您的本地时间格式显示时间。"]}),`
+`,(0,n.jsx)(s.p,{children:"此外，该实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态："}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"不可用"}),"（",(0,n.jsx)(s.code,{children:"unavailable"}),"）：实体当前不可用。"]}),`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.strong,{children:"未知"}),"（",(0,n.jsx)(s.code,{children:"unknown"}),"）：状态尚不清楚。"]}),`
+`]}),`
+`,(0,n.jsxs)(s.h2,{id:"动作列表",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#动作列表",children:"#"}),"动作列表"]}),`
+`,(0,n.jsxs)(s.p,{children:["此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅",(0,n.jsx)(s.a,{href:"/home-assistant/actions/index.html",children:"动作参考"}),"。"]})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...t.R(),...e.components};return s?(0,n.jsx)(s,{...e,children:(0,n.jsx)(h,{...e})}):h(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Ftime.md"]={toc:[{id:"时间状态",text:"时间状态",depth:2},{id:"动作列表",text:"动作列表",depth:2}],title:"Time",headingTitle:"Time",frontmatter:{title:"Time",ha_release:2022.12,ha_domain:"time",ha_integration_type:"entity",ha_quality_scale:"internal",ha_codeowners:["@home-assistant/core"],description:"在 Home Assistant 中设置时间实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"在 Home Assistant 中设置时间实体的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},i.d(s,{},{default:a})}}]);

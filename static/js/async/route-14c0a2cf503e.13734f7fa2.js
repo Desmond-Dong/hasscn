@@ -1,0 +1,15 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["k9"],{mdB(e,s,t){t.N(s);var n=t.r("X1"),r=t.r("l");function i(e){let s={a:"a",h1:"h1",li:"li",p:"p",ul:"ul",...r.R(),...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(s.h1,{id:"运行-home-assistant-需要什么硬件",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#运行-home-assistant-需要什么硬件",children:"#"}),"运行 Home Assistant 需要什么硬件？"]}),`
+`,(0,n.jsx)(s.p,{children:"Home Assistant 运行在家中一台始终保持开启的小型设备上。根据你想要自己动手的程度，有几种选择："}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsxs)(s.li,{children:[(0,n.jsx)(s.a,{href:"https://www.home-assistant.io/green/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Green"})," 是大多数人的推荐选项。它是一个即插即用的智能家居中枢，已预装 Home Assistant。只需将其连接到网络，即可开始使用。"]}),`
+`,(0,n.jsxs)(s.li,{children:["如果你已经拥有合适的硬件，或者想让 Home Assistant 与其他服务一起运行，",(0,n.jsx)(s.a,{href:"/home-assistant/installation/raspberrypi/index.html",children:"Raspberry Pi"}),"、迷你电脑、NUC 或",(0,n.jsx)(s.a,{href:"/home-assistant/installation/index.html",children:"虚拟机"}),"都是不错的选择。"]}),`
+`]}),`
+`,(0,n.jsx)(s.p,{children:"你可能听说过运行 Home Assistant 需要 Raspberry Pi。这曾经是最常见的选择，但如今已不再是唯一的选择。对于不想自己采购和组装硬件的人来说，Home Assistant Green 现在提供了真正的即插即用体验。"}),`
+`,(0,n.jsxs)(s.p,{children:["你还可以添加配件，例如支持 Zigbee、Thread 和 Matter 的 ",(0,n.jsx)(s.a,{href:"https://www.home-assistant.io/connect/zbt-2/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Connect ZBT-2"}),"，或用于本地语音控制的 ",(0,n.jsx)(s.a,{href:"https://www.home-assistant.io/voice-pe/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Voice Preview Edition"}),"。"]}),`
+`,(0,n.jsx)(s.p,{children:"了解更多："}),`
+`,(0,n.jsxs)(s.ul,{children:[`
+`,(0,n.jsx)(s.li,{children:(0,n.jsx)(s.a,{href:"https://www.home-assistant.io/green/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Green"})}),`
+`,(0,n.jsx)(s.li,{children:(0,n.jsx)(s.a,{href:"https://www.home-assistant.io/voice-pe/",rel:"noopener noreferrer",target:"_blank",children:"Home Assistant Voice Preview Edition"})}),`
+`,(0,n.jsx)(s.li,{children:(0,n.jsx)(s.a,{href:"/home-assistant/installation/how-home-assistant-runs/index.html",children:"Home Assistant 的运行方式"})}),`
+`,(0,n.jsx)(s.li,{children:(0,n.jsx)(s.a,{href:"/home-assistant/installation/index.html",children:"安装"})}),`
+`]})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...r.R(),...e.components};return s?(0,n.jsx)(s,{...e,children:(0,n.jsx)(i,{...e})}):i(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Ffaq%2Fwhat-hardware-do-i-need.md"]={toc:[],title:"运行 Home Assistant 需要什么硬件？",headingTitle:"运行 Home Assistant 需要什么硬件？",frontmatter:{title:"运行 Home Assistant 需要什么硬件？",description:"Home Assistant 需要一台小型、始终在线的设备。Home Assistant Green 是推荐的即插即用选项，但你也可以在 Raspberry Pi、迷你电脑或虚拟机上运行它。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"Home Assistant 需要一台小型、始终在线的设备。Home Assistant Green 是推荐的即插即用选项，但你也可以在 Raspberry Pi、迷你电脑或虚拟机上运行它。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(s,{},{default:a})}}]);

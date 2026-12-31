@@ -1,0 +1,113 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 自定义侧边栏
+
+侧边栏是 Home Assistant 左侧的菜单。
+它列出了你的仪表盘，并让你可以访问**设置**、通知和用户个人资料。
+本页介绍如何按你喜欢的顺序排列项目、隐藏不使用的项目，以及更改侧边栏占用的空间。
+
+每个人都可以更改自己的侧边栏。
+要决定所有用户的侧边栏中显示哪些仪表盘，你需要是管理员。
+
+## 重新排列侧边栏中的项目
+
+## 侧边栏更改的保存方式
+
+不同的更改会应用到不同的位置：
+
+- 项目的顺序以及隐藏了哪些项目，会保存在你的用户账户中。它们会应用于你使用该用户登录的每台设备。其他用户保留他们自己的侧边栏。
+- 侧边栏是否折叠，以及**始终隐藏侧边栏**设置，仅应用于你正在使用的浏览器或应用。
+- 仪表盘是否在侧边栏中提供，由管理员决定，并应用于所有用户。
+
+如果某台设备需要与其他设备不同的侧边栏，请在该设备上使用单独的用户登录。
+例如，为壁挂平板电脑使用单独的用户。
+
+## 重新排列和隐藏侧边栏项目
+
+1. 通过以下任一方式打开**编辑侧边栏**对话框：
+
+   - 按住侧边栏标题，即显示 **Home Assistant** 的位置。
+   - 前往 [![Open User profile > Appearance in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_preferences.svg)](https://my.home-assistant.io/redirect/profile_preferences/)。在**更改顺序并从侧边栏隐藏项目**旁边，选择**编辑**。
+
+   ![编辑侧边栏对话框。每个项目都有一个拖动手柄。除默认仪表盘外，每个项目还有一个隐藏按钮。](/home-assistant/images/dashboards/sidebar-edit-dialog.png)
+2. 要移动项目，请通过其手柄 \[mdi:drag-horizontal-variant] 将其拖动到新位置。
+3. 要隐藏项目，请选择其旁边的隐藏 \[mdi:eye] 按钮。
+   - 结果：该项目变灰并移到列表末尾。
+   - 你无法隐藏默认仪表盘。它标&#x6709;**（默认）**。
+4. 要显示隐藏的项目，请选择其旁边的显示 \[mdi:eye-off] 按钮。
+   - 某些内置仪表盘在管理员将其添加到侧边栏之前不会出现在列表中。例如**灯光**、**气候**、**安全**和**维护**。要添加一个，请参阅[将仪表盘添加到侧边栏](#adding-a-dashboard-to-the-sidebar)。
+5. 选择**保存**。
+   - 结果：侧边栏会在你登录的所有设备上按新顺序显示你的项目。
+
+**设置**、**通知**和你的用户个人资料不在列表中。
+它们始终位于侧边栏底部。
+
+## 使用键盘重新排列侧边栏项目
+
+你可以在没有鼠标的情况下移动项目。
+
+1. 前往 [![Open User profile > Appearance in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_preferences.svg)](https://my.home-assistant.io/redirect/profile_preferences/)。在**更改顺序并从侧边栏隐藏项目**旁边，选择**编辑**。
+2. 按 `Tab`，直到列表中的某个项目获得焦点。
+3. 按 `↓` 或 `↑` 转到要移动的项目。
+4. 通过以下任一方式移动项目：
+   - 按 `Alt` + `↑` 或 `Alt` + `↓`。在 macOS 上，按 `Option` + `↑` 或 `Option` + `↓`。
+   - 按 `Space` 拾取项目，按 `↑` 或 `↓` 直到它位于正确位置，然后再次按 `Space` 将其放下。
+     - 移动项目时，它会被高亮显示。
+     - 要停止移动项目，请按 `Esc`。项目会留在原处。
+5. 按 `Tab`，直到**保存**获得焦点，然后按 `Enter`。
+
+只有可见的项目才能被移动。
+
+## 将侧边栏重置为默认值
+
+如果你想重新开始，可以恢复原始顺序，并按初始状态显示或隐藏项目。
+
+1. 打开**编辑侧边栏**对话框，如[重新排列和隐藏侧边栏项目](#reordering-and-hiding-sidebar-items)中所述。
+2. 选择菜单 \[mdi:dots-vertical]，然后选择**重置为默认值**。
+3. 确认你要重置侧边栏。
+   - 结果：对话框关闭，侧边栏恢复为默认配置。
+
+## 折叠和展开侧边栏
+
+在宽屏幕上，你可以折叠侧边栏，为仪表盘腾出更多空间。
+
+1. 在侧边栏标题中，选择**侧边栏切换** \[mdi:menu-open]。
+   - 结果：侧边栏仅显示图标。要查看项目名称，请将鼠标悬停在其图标上。
+2. 要再次展开侧边栏，请选择**侧边栏切换** \[mdi:menu]。
+
+在窄屏幕上（例如手机），侧边栏是隐藏的。
+要打开它，请选择左上角的**侧边栏切换** \[mdi:menu]。
+要在不打开其他页面的情况下关闭它，请选择侧边栏外的任意位置。
+
+## 在一台设备上隐藏侧边栏
+
+在侧边栏碍事的设备上，你可以将其隐藏。
+例如，在壁挂平板电脑上隐藏它。
+
+1. 在该设备上，前往 [![Open User profile > This browser in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_browser.svg)](https://my.home-assistant.io/redirect/profile_browser/)。
+   - 在 Home Assistant Companion 应用中，此部分称为**此移动应用**。
+2. 打开**始终隐藏侧边栏**。
+   - 结果：侧边栏被隐藏，就像在手机上一样。要打开它，请选择左上角的**侧边栏切换** \[mdi:menu]。
+
+## 将仪表盘添加到侧边栏
+
+管理员决定所有用户的侧边栏中提供哪些仪表盘。
+要添加或移除仪表盘，请参阅[从侧边栏添加或移除仪表盘](/home-assistant/dashboards/dashboards/index.md#adding-or-removing-a-dashboard-from-the-sidebar)。
+每个用户仍可以在自己的侧边栏中隐藏它。
+
+## 使用键盘打开侧边栏项目
+
+没有用于打开、折叠或编辑侧边栏的键盘快捷键。
+要在没有鼠标的情况下打开其中的项目，请使用[快速搜索](/home-assistant/docs/tools/quick-search/index.md)。
+
+前提条件：
+
+- 在 [![Open User profile > This browser in your Home Assistant instance.](https://my.home-assistant.io/badges/profile_browser.svg)](https://my.home-assistant.io/redirect/profile_browser/) 下已打开**键盘快捷键**。
+
+要从键盘打开侧边栏项目：
+
+1. 按 `Ctrl`+`K`，或在 Mac 上按 `Cmd`+`K`。
+   - 结果：快速搜索打开。它在**导航**下列出侧边栏项目。
+   - 如果你是管理员，也可以按 `c` 直接打开命令面板。
+2. 输入项目名称。例如，输入 `Energy`。
+3. 当该项目位于列表顶部时，按 `Enter`。

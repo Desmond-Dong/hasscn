@@ -1,0 +1,235 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 自动化编辑器
+
+自动化编辑器可让您创建和编辑自动化。您可以直接在 Home Assistant 用户界面的可视化编辑器中操作，无需编写任何 YAML，也可以在 YAML 编辑器中进行编辑。可视化编辑器会引导您逐步选择触发器、可选的条件以及要运行的动作。
+
+如果您是自动化新手，请从[教程：创建你的第一个自动化](/home-assistant/getting-started/automation/index.md)开始。它会一步一步地引导您在可视化编辑器中创建您的第一个自动化。
+
+## 查找和整理自动化
+
+您的所有自动化都列在 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/) 下的表格中。在此表格中，您可以：
+
+- 搜索自动化。搜索会匹配名称、实体 ID 以及区域、类别和标签的名称。
+- 使用**筛选器**按区域和楼层、设备、实体、标签、类别、语音助手或蓝图筛选表格。例如，按设备筛选可查看使用该设备的所有自动化。
+- 使用**分组依据**按类别、区域或状态对自动化进行分组。默认情况下，自动化按类别分组。
+- 一次更改多个自动化。选择**进入选择模式**，选择自动化，然后选择以下选项之一：
+
+  - **移动到类别**
+  - **添加标签**
+  - **移动到区域**
+  - 在**操作** \[mdi:dots-vertical] 菜单中选择**启用**或**禁用**
+  - 在**操作** \[mdi:dots-vertical] 菜单中选择**删除所选**
+
+  在窄屏幕上，**移动到类别**、**添加标签**和**移动到区域**也位于**操作**菜单中。
+
+没有 `id` 的自动化无法被选中。只有您在 YAML 文件中编写的自动化才可能缺少 `id`。
+
+此表格的使用方式与 Home Assistant 中的其他表格相同。具体步骤请参阅[使用表格](/home-assistant/docs/organizing/tables/index.md)。要在表格中使用类别，请参阅[类别](/home-assistant/docs/organizing/categories/index.md)。
+
+## 在可视化编辑器中编辑自动化
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+   - 结果：可视化编辑器打开，您可以编辑该自动化。
+3. 可选：要添加 YAML 示例（例如文档中的示例），请复制 YAML，然后在编辑器中按 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。
+   - 示例可以是一个完整的自动化、单个触发器、条件或动作。有关可尝试的示例，请参阅[自动化：Home Assistant 启动时发送通知](/home-assistant/integrations/homeassistant/index.md#automation-send-a-notification-when-home-assistant-starts)。
+   - 如果您先选中了触发器、条件或动作，则粘贴的触发器、条件或动作会添加到其后。
+   - 否则，如果自动化已有内容或未保存的更改，**粘贴的自动化**对话框会询问是**追加**粘贴的 YAML 还是**替换**现有内容。
+4. 选择**保存**。
+
+## 在 YAML 中编辑自动化
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在右上角，选择**菜单** \[mdi:dots-vertical]，然后选择**在 YAML 中编辑**。
+   - 结果：YAML 编辑器打开，您可以修改 YAML 代码。
+   - 如果您只想编辑自动化中某个触发器、条件或动作的 YAML，请选择相应元素右侧的**菜单** \[mdi:dots-vertical]，然后选择**在 YAML 中编辑**。
+4. 可选：要添加 YAML 示例（例如文档中的示例），请复制 YAML，并将其粘贴到 YAML 编辑器中的正确位置。例如，将触发器粘贴到 `triggers:` 下方，并确保其缩进与其他触发器一致。
+5. 选择**保存**。
+6. 如果想返回可视化编辑器，请再次选择**菜单** \[mdi:dots-vertical]，然后选择**在可视化编辑器中编辑**。
+
+## 撤销和重做更改
+
+在可视化编辑器中，您可以撤销和重做更改，即使在保存之后也可以。
+
+- 要撤销更改，请在顶部栏中选择**撤销** \[mdi:undo]。
+- 要重做更改，请在顶部栏中选择**重做** \[mdi:redo]。
+
+在窄屏幕上，**撤销**和**重做**位于编辑器的**菜单** \[mdi:dots-vertical] 中。您也可以使用[键盘快捷键](#list-of-keyboard-shortcuts)。
+
+## 重命名自动化并添加详细信息
+
+保存新自动化时，您需要为其命名。您可以稍后更改名称，并添加描述、[类别](/home-assistant/docs/organizing/categories/index.md)、[标签](/home-assistant/docs/organizing/labels/index.md)和[区域](/home-assistant/docs/organizing/areas/index.md)。
+
+1. 打开自动化。
+2. 在顶部栏中，选择**菜单** \[mdi:dots-vertical]，然后选择**重命名**。
+3. 更改名称。
+4. 可选：要添加更多详细信息，请选择以下选项之一：
+   - **添加描述**：输入描述。
+   - **添加类别**：从列表中选择一个类别，或选择**添加新类别**来创建一个。
+   - **添加标签**：选择**添加标签**，然后选择一个标签。
+   - **添加区域**：选择一个区域。
+5. 选择**重命名**。
+6. 重命名自动化不会更改其实体 ID。要更改实体 ID，请选择**菜单** \[mdi:dots-vertical] > **设置**，然后更改**实体 ID**。
+
+## 更改自动化的模式
+
+[模式](/home-assistant/docs/automation/modes/index.md)决定了当自动化仍在运行时再次启动会发生什么。
+
+使用蓝图的自动化没有模式选项。
+
+1. 打开自动化。
+2. 在顶部栏中，选择**菜单** \[mdi:dots-vertical]，然后选择**更改模式**。
+3. 选择一种模式：
+   - **单一**：自动化运行期间不会启动新的运行，并记录警告。这是默认值。
+   - **重启**：停止当前运行，并开始新的运行。
+   - **排队**：在之前的运行完成后开始每个新的运行。在**队列长度**下，设置运行中和排队中的运行总数上限。默认值为 10。
+   - **并行**：立即启动新的运行，与正在运行的运行同时进行。在**最大并行运行数**下，设置可以同时运行的运行数量。默认值为 10。
+4. 选择**更改模式**，然后保存自动化。
+
+## 复制、关闭或删除自动化
+
+打开自动化，在顶部栏中选择**菜单** \[mdi:dots-vertical]。然后选择以下选项之一：
+
+- **复制**：在新编辑器中打开自动化的副本。只有保存后副本才会保留。
+- **禁用**：关闭自动化，使其不再响应其触发器。要重新开启，请选择**启用**。
+- **删除**：确认后删除自动化。此操作无法撤销。
+
+要一次删除多个自动化：
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 选择 \[mdi:format-list-checks] **进入选择模式**按钮。
+3. 选择要删除的自动化。
+4. 选择**操作** \[mdi:dots-vertical] > **删除所选**。
+5. 要确认，请选择**删除**。
+   - 结果：所选自动化被永久删除。
+   - 只有存储在 `automations.yaml` 中的自动化才能被删除。您在 UI 中创建的自动化都存储在那里。如果某些自动化无法删除，**删除失败**对话框会告诉您有多少个。其他自动化仍会被删除。
+
+## 使用触发器、条件和动作
+
+每个触发器、条件和动作在其所在行的右侧都有自己的**菜单** \[mdi:dots-vertical]。
+
+更改触发器、条件或动作后，选择**保存**以将更改应用到自动化。
+
+### 重命名触发器、条件或动作
+
+名称可以让您在长自动化以及[追踪](/home-assistant/docs/automation/testing/index.md#traces)中更容易找到触发器、条件或动作。
+
+1. 在行的右侧，选择**菜单** \[mdi:dots-vertical]，然后选择**重命名**。
+2. 输入名称，然后选择**提交**。
+
+在 YAML 中，名称存储在 `alias` 中。
+
+### 复制、移动和复制触发器、条件和动作
+
+- 要在同一自动化中添加副本，请在所在行的**菜单** \[mdi:dots-vertical] 中选择**复制**。
+- 要复制或移动它，请在所在行的**菜单** \[mdi:dots-vertical] 中选择**复制**或**剪切**。然后，在同一类型的另一行的**菜单** \[mdi:dots-vertical] 中选择**粘贴**。副本会插入到该行之后。您也可以将其粘贴到在同一浏览器标签页中打开的另一个自动化中。
+- 如果误剪切了某一行，请在出现的消息中选择**撤销**，或[撤销更改](#undoing-and-redoing-changes)。
+- 要更改顺序，请通过其手柄 \[mdi:drag-horizontal-variant] 拖动该行。
+
+### 替换触发器、条件或动作
+
+要将触发器、条件或动作换成另一个，请替换它。新的会占据自动化中相同的位置，并保留其可用的设置。例如，如果一个动作会打开灯，而您希望它改为关闭灯，请将其替换为关闭动作。灯仍保持选中状态。
+
+1. 在行的右侧，选择**菜单** \[mdi:dots-vertical]，然后选择**替换**。
+   - 结果：**替换触发器**、**替换条件**或**替换动作**对话框会在与您要替换的对象相同的类别中打开。
+2. 选择新的触发器、条件或动作。
+   - 结果：它会取代旧的位置。
+3. 检查新的项目，并填写任何缺失的设置。
+
+以下设置会被保留：
+
+- 目标。但是，不适用于新触发器、条件或动作的实体、设备、区域、楼层和标签会从中移除。
+- 名称相同且输入类型相同的每个选项。
+- 触发器 ID、触发器变量、备注、**出错时继续**以及是否已关闭。
+- 响应变量（如果新动作返回响应）。
+
+名称不会被保留，因为它描述的是旧项目。新项目没有的选项，或以不同形式存在的选项，也会被省略，即使其值可能仍然有效。
+
+要恢复到旧项目，请在出现的消息中选择**撤销**，或[撤销更改](#undoing-and-redoing-changes)。
+
+您无法替换包含其他触发器、条件或动作的构建块，例如**选择**、**如果-那么**、**重复**、**并行运行**、**顺序运行**、**等待触发器**、**与**、**或**和**非**。替换它们会移除其中的所有内容。
+
+### 关闭触发器、条件或动作
+
+要在不使用某个触发器、条件或动作的情况下测试自动化，请将其关闭而不是删除。
+
+1. 在行的右侧，选择**菜单** \[mdi:dots-vertical]，然后选择**禁用**。
+   - 结果：该行显示**已禁用**。Home Assistant 会跳过它，直到您重新开启。
+2. 要重新开启，请选择**菜单** \[mdi:dots-vertical]，然后选择**启用**。
+
+### 在动作失败后继续
+
+默认情况下，当动作失败时自动化会停止。要在出错后继续执行下一个动作，请在动作的**菜单** \[mdi:dots-vertical] 中选择**出错时继续**。该动作随后会显示 \[mdi:alert-circle-check]。此选项不会忽略自动化配置中的错误，例如损坏的模板。仅将其用于其失败对自动化其余部分没有影响的动作。此选项不适用于**那么执行**下的条件。
+
+目标不可用或不存在的动作不会失败。Home Assistant 会跳过该目标并记录警告，因此即使没有**出错时继续**，下一个动作也会运行。但如果您直接选择的实体不支持该动作，或者该动作应返回响应数据而其目标都不匹配，则该动作会失败。
+
+### 删除触发器、条件或动作
+
+在所在行的**菜单** \[mdi:dots-vertical] 中，选择**删除**。要恢复它，请在出现的消息中选择**撤销**，或[撤销更改](#undoing-and-redoing-changes)。
+
+## 键盘快捷键列表
+
+可视化编辑器支持以下键盘快捷键。在 Mac 上，请使用 <kbd>Cmd</kbd> 代替 <kbd>Ctrl</kbd>。大多数快捷键在文本框中输入时不起作用。
+
+- <kbd>Ctrl</kbd>+<kbd>S</kbd>：保存自动化。
+- <kbd>Ctrl</kbd>+<kbd>Z</kbd>：撤销。
+- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> 或 <kbd>Ctrl</kbd>+<kbd>Y</kbd>：重做。
+- <kbd>Ctrl</kbd>+<kbd>C</kbd>：复制所选的触发器、条件或动作。
+- <kbd>Ctrl</kbd>+<kbd>X</kbd>：剪切所选的触发器、条件或动作。
+- <kbd>Ctrl</kbd>+<kbd>V</kbd>：粘贴到所选的触发器、条件或动作之后。
+- <kbd>Ctrl</kbd>+<kbd>Delete</kbd> 或 <kbd>Ctrl</kbd>+<kbd>Backspace</kbd>：删除所选的触发器、条件或动作。
+- <kbd>Esc</kbd>：关闭所选触发器、条件或动作的设置侧边栏。此快捷键在脚本编辑器中也可用。
+- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>：在可视化编辑器和 YAML 编辑器之间切换。此快捷键在脚本和场景编辑器、卡片和仪表盘编辑器以及**Settings** > **Tools** > **Actions** 中也可用。在文本框中输入时也可使用。
+
+要查看所有快捷键，请使用 <kbd>Shift</kbd>+<kbd>?</kbd> 打开键盘快捷键对话框。
+
+## 检查自动化的目标实体
+
+创建自动化并添加以楼层、区域、设备或标签为目标的触发器、条件或动作后，您可以查看包含多少实体，以及它们的名称、状态和其他详细信息。
+
+### 检查触发器、条件或动作的目标实体数量
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 添加一个以楼层、区域、设备或标签为目标的触发器、条件或动作。
+   - 结果：实体数量会显示在触发器、条件或动作行的括号中。
+
+### 查看目标实体并检查其详细信息
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 添加一个以楼层、区域、设备或标签为目标的触发器、条件或动作。
+4. 在触发器、条件或动作行中，选择包含您要检查的实体的目标。
+   - 结果：**目标详细信息**对话框打开，您可以在其中查看按父目标分组的实体名称和状态列表。
+5. 从实体列表中选择一个实体以查看其详细信息。
+   - 结果：会打开一个对话框，显示有关该实体的更多信息。
+
+如果触发器、条件或动作的目标是单个实体，而不是楼层、区域、设备或标签，请从该行中选择它以打开该实体的 更多信息对话框。
+
+## 为自动化添加备注
+
+您可以为自动化中的触发器、条件或动作添加备注。使用备注来解释某个步骤存在的原因，或提供额外的上下文。
+
+要为触发器、条件或动作添加备注：
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 向自动化中添加触发器、条件或动作。
+4. 在触发器、条件或动作行的右侧，选择**菜单** \[mdi:dots-vertical]，然后选择**添加备注**。
+5. 在**添加备注**对话框中，输入备注文本并选择**提交**。
+   - 结果：您可以通过悬停或选择 \[mdi:comment-text-outline] 按钮来查看您的备注。
+
+## 编辑自动化中的备注
+
+如果您想更改触发器、条件或动作上的备注：
+
+1. 选择备注所在的触发器、条件或动作行。
+   - 结果：触发器、条件或动作的选项会打开。
+2. 在**备注**部分，选择**编辑**。
+3. 输入新文本或更改现有文本，然后选择**提交**。
+
+## 排查自动化缺失问题
+
+如果您看不到您的自动化，请参阅[我的自动化未出现在 UI 中](/home-assistant/docs/automation/troubleshooting/index.md#my-automation-doesnt-appear-in-the-ui)。

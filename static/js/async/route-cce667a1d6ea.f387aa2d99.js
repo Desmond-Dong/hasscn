@@ -1,0 +1,20 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["5k"],{RLp(e,t,s){s.N(t);var r=s.r("X1"),n=s.r("l");function o(e){let t={a:"a",blockquote:"blockquote",h1:"h1",h2:"h2",hr:"hr",img:"img",p:"p",strong:"strong",...n.R(),...e.components};return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)(t.h1,{id:"更新仅限新用户nest-将关闭其-api",children:[(0,r.jsx)(t.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#更新仅限新用户nest-将关闭其-api",children:"#"}),"【更新：仅限新用户】Nest 将关闭其 API"]}),`
+`,(0,r.jsxs)(t.p,{children:[(0,r.jsx)(t.strong,{children:"5 月 16 日更新："})," Nest 刚刚",(0,r.jsx)(t.a,{href:"https://blog.google/products/google-nest/updates-works-with-nest/",rel:"noopener noreferrer",target:"_blank",children:"在博客文章中"}),"宣布，他们改变了计划。Nest 仍将在 8 月底淘汰 Works with Nest 计划，但不会再切断该 API 的现有用户。不过，它仍将在 8 月底停止接受新用户。"]}),`
+`,(0,r.jsx)(t.p,{children:"目前，每位 Home Assistant 用户都需要创建自己的开发者账户才能配置 Nest 集成。我们将联系 Nest，看看能否成为合作伙伴，以便 8 月之后加入 Home Assistant 的用户仍然可以使用 Nest。"}),`
+`,(0,r.jsx)(t.hr,{}),`
+`,(0,r.jsx)(t.p,{children:"唉。又来一个。而且这次还不是个小角色：Nest 正在停用他们的 API。"}),`
+`,(0,r.jsxs)(t.p,{children:["我们早在 1 月就",(0,r.jsx)(t.a,{href:"/home-assistant/blog/2019-01-24-nest-cannot-access-data/index.html",children:"看到了不祥之兆"}),"，而现在",(0,r.jsx)(t.a,{href:"https://developers.nest.com/",rel:"noopener noreferrer",target:"_blank",children:"官方已经证实"}),"：Google 宣布 Nest API 将于 2019 年 8 月底关闭。这意味着，再过三个多月，你就无法再获取 Google 在你家中收集的、属于你自己的数据，也无法再按自己的意愿使用它。"]}),`
+`,(0,r.jsxs)(t.p,{className:"img",children:[`
+`,(0,r.jsx)(t.img,{src:"/home-assistant/images/blog/2019-05-nest-data-bye-bye/notice.png",alt:"Screenshot of the Nest developer website."}),`
+发布在 Nest 开发者网站上的公告。
+`]}),`
+`,(0,r.jsxs)(t.p,{children:['关闭 API 的原因在于，Nest 团队正专注于把"Works with Google Assistant"打造成对家庭而言最有帮助、最智能的生态系统。然而，这一点至关重要：Google Assistant 生态系统是一条单行道。你可以把数据放进去，却永远无法把数据取出来。他们在',(0,r.jsx)(t.a,{href:"https://nest.com/whats-happening/",rel:"noopener noreferrer",target:"_blank",children:"自己的 FAQ"})," 中也承认了这一点："]}),`
+`,(0,r.jsxs)(t.p,{className:"img",children:[`
+`,(0,r.jsx)(t.img,{src:"/home-assistant/images/blog/2019-05-nest-data-bye-bye/faq.png",alt:"Screenshot of the FAQ on the Nest developer website."}),`
+Nest 开发者网站上的 FAQ。
+`]}),`
+`,(0,r.jsxs)(t.h2,{id:"锦上添花",children:[(0,r.jsx)(t.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#锦上添花",children:"#"}),"锦上添花"]}),`
+`,(0,r.jsxs)(t.p,{children:["Google 还",(0,r.jsx)(t.a,{href:"https://nest.com/blog/2019/05/07/introducing-google-nest/",rel:"noopener noreferrer",target:"_blank",children:"宣布"}),"，他们正在把 Nest 生态系统过渡到 Google 的世界里，要求你将所有 Nest 设备都关联到你的 Google 账户。这将如何运作？我们只想把",(0,r.jsx)(t.a,{href:"https://www.ft.com/content/d8cbd5e6-70de-11e9-bf5c-6eeb837566c5",rel:"noopener noreferrer",target:"_blank",children:"这篇《金融时报》文章"}),"中的这段文字放在这里："]}),`
+`,(0,r.jsxs)(t.blockquote,{className:"twitter-tweet","data-lang":"en",children:[(0,r.jsxs)(t.p,{lang:"en",dir:"ltr",children:["嗯，这真让人放心 ",(0,r.jsx)(t.a,{href:"https://t.co/SKFkE8cAyR",rel:"noopener noreferrer",target:"_blank",children:"https://t.co/SKFkE8cAyR"})," ",(0,r.jsx)(t.a,{href:"https://t.co/zmjMjm23h0",rel:"noopener noreferrer",target:"_blank",children:"pic.twitter.com/zmjMjm23h0"})]}),"— David Meyer (@superglaze) ",(0,r.jsx)(t.a,{href:"https://twitter.com/superglaze/status/1126043166031994880?ref_src=twsrc%5Etfw",rel:"noopener noreferrer",target:"_blank",children:"2019 年 5 月 8 日"}),`
+`]}),`
+`,(0,r.jsx)(t.p,{children:"我们的建议（一如既往）：购买能够本地通信的设备。"})]})}function a(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:t}={...n.R(),...e.components};return t?(0,r.jsx)(t,{...e,children:(0,r.jsx)(o,{...e})}):o(e)}a.__RSPRESS_PAGE_META={},a.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2019-05-08-nest-data-bye-bye.md"]={toc:[{id:"锦上添花",text:"锦上添花",depth:2}],title:"【更新：仅限新用户】Nest 将关闭其 API",headingTitle:"【更新：仅限新用户】Nest 将关闭其 API",frontmatter:{title:"【更新：仅限新用户】Nest 将关闭其 API",description:"Nest 宣布将于 8 月关闭其 API，不再允许您访问自己的数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Nest 宣布将于 8 月关闭其 API，不再允许您访问自己的数据。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},s.d(t,{},{default:a})}}]);

@@ -1,0 +1,73 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 添加跟踪
+
+**AfterShip: Add tracking** 动作会向您的 AfterShip 账户添加一个新的跟踪号，其配送状态将开始显示在 Home Assistant 中。
+
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。您只需提供跟踪号，以及可选的承运商和友好的标题。
+
+## 从用户界面使用此动作
+
+如果您更喜欢以可视化方式构建自动化和脚本，Home Assistant 会逐步引导您完成此动作。您选择目标对象，微调几个选项，然后保存。 无需 YAML 知识。
+
+要从自动化或脚本中添加跟踪号：
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **AfterShip: Add tracking**。
+6. 输入 **Tracking number**，并根据需要设置任意选项。
+7. 选择 **Save**。
+
+### 用户界面中的选项
+
+- **`Tracking number`**（必需）：要添加的跟踪号。
+- **`Slug`**（可选）：该跟踪的承运商（slug），例如 `usps` 或 `fedex`。留空时，AfterShip 会尝试自动检测承运商。
+- **`Title`**（可选）：该跟踪的自定义标题，用作包裹的友好名称。
+
+## 在 YAML 中使用此动作
+
+如果你直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必需的。有关如何在 YAML 中构建自动化或脚本，请参阅 [YAML 中的自动化](/home-assistant/docs/automation/yaml/index.md) 和 [脚本](/home-assistant/docs/script/index.md)。
+
+在 YAML 中，此动作引用为 `aftership.add_tracking`。一个基本示例如下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  action: aftership.add_tracking
+  data:
+    tracking_number: "123456789"
+```
+
+</details>
+
+这会将跟踪号添加到您的 AfterShip 账户中。
+
+### YAML 中的选项
+
+- **`tracking_number`**（`string`，必需）：要添加的跟踪号。
+- **`slug`**（`string`，可选）：该跟踪的承运商（slug），例如 `usps` 或 `fedex`。留空时， AfterShip 会尝试自动检测承运商。
+- **`title`**（`string`，可选）：该跟踪的自定义标题，用作包裹的友好名称。
+
+## 亲自试一试
+
+准备好测试了吗？打开 [![Open Settings > Tools > Actions in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_actions.svg)](https://my.home-assistant.io/redirect/tools_actions/)，搜索此动作，填写各字段，然后选择 **执行动作**。无需编写一行 YAML，即可看到您的实际 实体 上会发生什么。
+
+## 仍然卡住了？
+
+要单独测试动作，可在自动化编辑器中使用 **Run action** 运行它，并查看它显示的消息。要查看自动化运行时该动作做了什么，请打开该次运行的追踪。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/index.md)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/index.md)。
+
+如果这些都没有帮助，Home Assistant 社区会很快提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你正在调用的动作以及你期望发生的结果，或在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant) 上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也可以解释动作，或者当你用日常语言描述需求时，为你推荐合适的动作。
+:::
+
+## 相关动作
+
+探索相关动作：
+
+- [移除包裹追踪](/home-assistant/actions/aftership.remove_tracking/index.md)：从 AfterShip 中移除一个追踪单号。

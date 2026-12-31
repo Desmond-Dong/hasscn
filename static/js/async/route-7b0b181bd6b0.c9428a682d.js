@@ -1,0 +1,21 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["jdj"],{zE3(e,r,i){i.N(r);var t=i.r("X1"),s=i.r("l");function n(e){let r={a:"a",h1:"h1",h3:"h3",li:"li",p:"p",ul:"ul",...s.R(),...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(r.h1,{id:"为语音计划做贡献",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#为语音计划做贡献",children:"#"}),"为语音计划做贡献"]}),`
+`,(0,t.jsx)(r.p,{children:"Home Assistant Voice 依赖不同的技术、模型和数据源来处理各种语言的唤醒词和命令。我们和其他社区的项目都依靠志愿者贡献他们的时间、声音或语言知识来不断改进。"}),`
+`,(0,t.jsx)(r.p,{children:"请注意，模型需要大量数据进行训练，因此您的贡献可能需要一段时间才能看到效果。"}),`
+`,(0,t.jsxs)(r.h3,{id:"向-wake-word-collective-贡献样本",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#向-wake-word-collective-贡献样本",children:"#"}),"向 Wake Word Collective 贡献样本"]}),`
+`,(0,t.jsxs)(r.p,{children:["请花一分钟时间，",(0,t.jsx)(r.a,{href:"https://ohf-voice.github.io/wake-word-collective/",rel:"noopener noreferrer",target:"_blank",children:"用您自己的样本"}),"来改进样本数据库。"]}),`
+`,(0,t.jsxs)(r.h3,{id:"向-piper-捐赠您的声音",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#向-piper-捐赠您的声音",children:"#"}),"向 Piper 捐赠您的声音"]}),`
+`,(0,t.jsxs)(r.p,{children:["创建一个 Piper 语音并不需要大量志愿者。您只需要一位母语人士来创建数据集，然后将其训练成 Piper 模型，并由该母语人士再次验证。",(0,t.jsx)(r.a,{href:"https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/TRAINING.md",rel:"noopener noreferrer",target:"_blank",children:"查看训练指南"}),"。"]}),`
+`,(0,t.jsxs)(r.p,{children:["缺少您使用的语言？如果您想提供帮助，请给我们发邮件！为了帮助有兴趣的人贡献语言，我们开放了邮箱地址 ",(0,t.jsx)(r.a,{href:"mailto:voice@nabucasa.com",children:"voice@nabucasa.com"}),"。"]}),`
+`,(0,t.jsxs)(r.h3,{id:"其他贡献样本的方式",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#其他贡献样本的方式",children:"#"}),"其他贡献样本的方式"]}),`
+`,(0,t.jsx)(r.p,{children:"您也可以参与公开数据集。Commonvoice 和 Librivox 被许多语音转文本（speech-to-text）项目用来训练模型。"}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"https://commonvoice.mozilla.org/en",rel:"noopener noreferrer",target:"_blank",children:"向 Mozilla Commonvoice 贡献样本"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"https://librivox.org/",rel:"noopener noreferrer",target:"_blank",children:"向 Librivox 贡献样本"})}),`
+`]}),`
+`,(0,t.jsxs)(r.h3,{id:"成为活跃的贡献者",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#成为活跃的贡献者",children:"#"}),"成为活跃的贡献者"]}),`
+`,(0,t.jsx)(r.p,{children:"还有几种方式可以积极参与语音计划的开发："}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"https://contributors.home-assistant.io/translate/voice/contributing/",rel:"noopener noreferrer",target:"_blank",children:"用您的语言贡献句子意图（intent）"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"https://contributors.home-assistant.io/translate/voice/language-leaders/",rel:"noopener noreferrer",target:"_blank",children:"成为语言负责人"})}),`
+`,(0,t.jsx)(r.li,{children:(0,t.jsx)(r.a,{href:"https://github.com/home-assistant/core/tree/dev/homeassistant/components/assist_pipeline",rel:"noopener noreferrer",target:"_blank",children:"为 Assist 贡献代码"})}),`
+`]})]})}function o(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...s.R(),...e.components};return r?(0,t.jsx)(r,{...e,children:(0,t.jsx)(n,{...e})}):n(e)}o.__RSPRESS_PAGE_META={},o.__RSPRESS_PAGE_META["home-assistant%2Fvoice_control%2Fcontribute-voice.md"]={toc:[{id:"向-wake-word-collective-贡献样本",text:"向 Wake Word Collective 贡献样本",depth:3},{id:"向-piper-捐赠您的声音",text:"向 Piper 捐赠您的声音",depth:3},{id:"其他贡献样本的方式",text:"其他贡献样本的方式",depth:3},{id:"成为活跃的贡献者",text:"成为活跃的贡献者",depth:3}],title:"为语音计划做贡献",headingTitle:"为语音计划做贡献",frontmatter:{title:"为语音计划做贡献",related:[{docs:"/voice_control/best_practices/"},{title:"Assist 最佳实践"},{docs:"/voice_control/builtin_sentences/"},{title:"句子入门套件"},{url:"https://www.nabucasa.com/config/"},{title:"Home Assistant Link"}],description:"Home Assistant Voice 依赖不同的技术、模型和数据源来处理各种语言的唤醒词和命令。我们和其他社区的项目都依靠志愿者贡献他们的时间、声音或语言知识来不断改进。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"Home Assistant Voice 依赖不同的技术、模型和数据源来处理各种语言的唤醒词和命令。我们和其他社区的项目都依靠志愿者贡献他们的时间、声音或语言知识来不断改进。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},i.d(r,{},{default:o})}}]);

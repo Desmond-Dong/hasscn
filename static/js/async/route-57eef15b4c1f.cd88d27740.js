@@ -1,0 +1,139 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["6lp"],{gI(s,e,r){r.N(e);var n=r.r("X1"),i=r.r("l");function a(s){let e={a:"a",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",img:"img",li:"li",p:"p",pre:"pre",span:"span",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",ul:"ul",...i.R(),...s.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(e.h1,{id:"用-mqtt-和-home-assistant-让-smartthings-更智能",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#用-mqtt-和-home-assistant-让-smartthings-更智能",children:"#"}),"用 MQTT 和 Home Assistant 让 SmartThings 更智能"]}),`
+`,(0,n.jsx)(e.p,{children:(0,n.jsxs)(e.em,{children:["这是一篇由 Home Assistant 用户 ",(0,n.jsx)(e.a,{href:"https://github.com/jer",rel:"noopener noreferrer",target:"_blank",children:"Jeremiah Wuenschel"})," 和 ",(0,n.jsx)(e.a,{href:"https://github.com/stjohnjohnson",rel:"noopener noreferrer",target:"_blank",children:"St. John Johnson"})," 撰写的客座文章。"]})}),`
+`,(0,n.jsxs)(e.p,{children:["假设你拥有一个 ",(0,n.jsx)(e.a,{href:"http://smartthings.com",rel:"noopener noreferrer",target:"_blank",children:"SmartThings"})," Hub。你很可能是在想进入家庭自动化这个爱好领域时购买了它，因为它几乎兼容所有设备，并让你能够自动化__任何东西。__拥有它一周之后，你发现构建仪表盘和实现自动化需要编写的 Groovy 代码远超你的预期。然后某一天，你在浏览 ",(0,n.jsx)(e.a,{href:"https://www.reddit.com/r/homeautomation",rel:"noopener noreferrer",target:"_blank",children:"reddit"})," 时发现了 Home Assistant 的神奇之处！一个提供仪表盘、图表、对 Nest 的可用支持，以及真正简单的自动化的解决方案！"]}),`
+`,(0,n.jsx)(e.p,{children:"你花了一个周末把一切设置好，并向你的另一半炫耀，但最后在集成你现有的所有 SmartThings 设备时卡住了。现在该怎么办？我应该再买一个 Hub 吗？还是直接买一个 Z-Wave 适配器？"}),`
+`,(0,n.jsx)(e.p,{children:"这就是我们介入的地方。我们想要一个解决方案，把 Home Assistant 的强大功能与几乎兼容所有设备的 SmartThings Hub 桥接起来。"}),`
+`,(0,n.jsxs)(e.p,{className:"img",children:[`
+  `,(0,n.jsx)(e.img,{src:"/home-assistant/images/blog/2016-02-smartthings/splash.png"}),`
+`]}),`
+`,`
+`,(0,n.jsxs)(e.h2,{id:"术语表",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#术语表",children:"#"}),"术语表"]}),`
+`,(0,n.jsx)(e.p,{children:"这将是一篇关于设置我们的 SmartThings 桥接器的相当详细的教程。不过，有几个关键术语你_可能_还不熟悉："}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.a,{href:"https://en.wikipedia.org/wiki/MQTT",rel:"noopener noreferrer",target:"_blank",children:"MQTT"}),"：一种轻量级消息协议，用于监听和发布发生的事件。许多家庭自动化平台都内置了对它的支持",(0,n.jsx)(e.a,{href:"/integrations/mqtt/",children:"（尤其是 Home Assistant）"}),"。"]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.a,{href:"https://www.docker.com/",rel:"noopener noreferrer",target:"_blank",children:"Docker"}),"：一种用于运行自包含应用程序的工具。无需安装任何依赖项，也无需担心冲突问题。在 Linux 和 macOS 上可以轻松安装。"]}),`
+`]}),`
+`,(0,n.jsxs)(e.h2,{id:"设置桥接器",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#设置桥接器",children:"#"}),"设置桥接器"]}),`
+`,(0,n.jsxs)(e.h3,{id:"mqtt",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#mqtt",children:"#"}),"MQTT"]}),`
+`,(0,n.jsxs)(e.p,{children:["假设你已经让 Home Assistant 和 SmartThings 运行起来了，你首先需要运行一个 MQTT broker。开源领域有不少 ",(0,n.jsx)(e.a,{href:"http://mosquitto.org/",rel:"noopener noreferrer",target:"_blank",children:"MQTT"})," ",(0,n.jsx)(e.a,{href:"https://github.com/emqtt/emqttd",rel:"noopener noreferrer",target:"_blank",children:"broker"})," 可供选择。我们选择了 ",(0,n.jsx)(e.a,{href:"http://www.mosca.io/",rel:"noopener noreferrer",target:"_blank",children:"Mosca"}),"，因为它简单。"]}),`
+`,(0,n.jsxs)(e.p,{children:["让 Mosca 运行起来几乎不需要做什么。最简单的方法是使用 ",(0,n.jsx)(e.a,{href:"https://www.docker.com/",rel:"noopener noreferrer",target:"_blank",children:"Docker"}),"，运行如下命令："]}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,n.jsxs)(e.code,{children:[(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"$"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" docker"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" run"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    -d"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    --name="}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:'"mqtt"'}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    -v"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" /opt/mosca:/db"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    -p"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" 1883:1883"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    matteocollina/mosca"})})]})})}),`
+`,(0,n.jsxs)(e.p,{children:["这会在 Docker 容器内启动 Mosca，同时将 Mosca 的持久化存储保存在 ",(0,n.jsx)(e.code,{children:"/opt/mosca"})," 中。默认配置就足以让一切启动并运行起来。"]}),`
+`,(0,n.jsxs)(e.p,{children:["如果你不想折腾 Docker，并且能够顺利安装 node.js，那么",(0,n.jsx)(e.a,{href:"https://github.com/mcollina/mosca#standalone",rel:"noopener noreferrer",target:"_blank",children:"独立运行"}),"的说明就是你所需要的全部内容。"]}),`
+`,(0,n.jsxs)(e.h3,{id:"mqtt-桥接器",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#mqtt-桥接器",children:"#"}),"MQTT 桥接器"]}),`
+`,(0,n.jsx)(e.p,{children:"这是连接 MQTT 和 SmartThings 之间鸿沟的一小段魔法。它是一个 node.js 应用，与 Mosca 一样，使用 Docker 安装可能是最简单的方式："}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,n.jsxs)(e.code,{children:[(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"$"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" docker"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" run"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    -d"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    --name="}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:'"mqtt-bridge"'}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    -v"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" /opt/mqtt-bridge:/config"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    -p"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" 8080:8080"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" \\"})]}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:"    stjohnjohnson/smartthings-mqtt-bridge"})})]})})}),`
+`,(0,n.jsxs)(e.p,{children:["如果你想独立启动它，这个桥接器的代码",(0,n.jsx)(e.a,{href:"https://github.com/stjohnjohnson/smartthings-mqtt-bridge",rel:"noopener noreferrer",target:"_blank",children:"在 Github 上"}),"。"]}),`
+`,(0,n.jsxs)(e.p,{children:["MQTT 桥接器只需要知道你的 MQTT broker 的位置。如果你按原样使用这些 Docker 命令，请编辑 ",(0,n.jsx)(e.code,{children:"/opt/mqtt-bridge/config.yml"}),"，使其如下所示："]}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,n.jsxs)(e.code,{children:[(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"---"})}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"mqtt"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    host"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" <IP of the host>"})]})]})})}),`
+`,(0,n.jsx)(e.p,{children:"重启桥接器，你就准备好了："}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,n.jsx)(e.code,{children:(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"docker"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" restart"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" mqtt-bridge"})]})})})}),`
+`,(0,n.jsxs)(e.h3,{id:"smartthings-设备",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#smartthings-设备",children:"#"}),"SmartThings 设备"]}),`
+`,(0,n.jsxs)(e.p,{children:["下一步（也可能是最令人困惑的一步）是设备类型。前往 ",(0,n.jsx)(e.a,{href:"https://graph.api.smartthings.com/ide/devices",rel:"noopener noreferrer",target:"_blank",children:"Smart Things Device IDE"})," 并 ",(0,n.jsx)(e.code,{children:"Create New Device Handler"}),"。选择 ",(0,n.jsx)(e.code,{children:"From Code"})," 并粘贴 ",(0,n.jsx)(e.a,{href:"https://github.com/stjohnjohnson/smartthings-mqtt-bridge/blob/master/devicetypes/stj/mqtt-bridge.src/mqtt-bridge.groovy",rel:"noopener noreferrer",target:"_blank",children:"MQTT Bridge Device Code"}),"。点击 ",(0,n.jsx)(e.code,{children:"Save"}),"、",(0,n.jsx)(e.code,{children:"Publish"}),"，然后 ",(0,n.jsx)(e.code,{children:"For Me"}),"。"]}),`
+`,(0,n.jsxs)(e.p,{children:["现在安装你的新 Device Handler。回到 IDE 中的 ",(0,n.jsx)(e.code,{children:"My Devices"}),"，点击 ",(0,n.jsx)(e.code,{children:"New Device"}),"。输入一个名称，并为 Device Network Id 填入任意随机字符（稍后会自动更新）。对于 Type，滚动到列表底部，找到你刚创建的 ",(0,n.jsx)(e.code,{children:"MQTT Bridge"}),"。其他框随意填写即可。"]}),`
+`,(0,n.jsxs)(e.p,{children:["回到 ",(0,n.jsx)(e.code,{children:"My Devices"}),"，在列表中点击你的新设备。这会打开一个页面，允许你编辑设备的 Preferences。点击 ",(0,n.jsx)(e.code,{children:"edit"})," 并填写它要求的 3 项信息。"]}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:"MQTT Bridge IP Address：<上一步中 MQTT 桥接器的 IP 地址>"}),`
+`,(0,n.jsx)(e.li,{children:"MQTT Bridge Port：<如果你没有更改之前的命令，则为 8080>"}),`
+`,(0,n.jsx)(e.li,{children:"MQTT Bridge MAC Address：<运行桥接器代码的机器的 MAC 地址>"}),`
+`]}),`
+`,(0,n.jsx)(e.p,{children:"这将在 SmartThings 和 MQTT 桥接器之间建立连接。"}),`
+`,(0,n.jsxs)(e.h3,{id:"smartthings-应用",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#smartthings-应用",children:"#"}),"SmartThings 应用"]}),`
+`,(0,n.jsx)(e.p,{children:"最后一步是设置 SmartApp。完成之后，任何已注册的设备都会开始将它们的事件发送到 MQTT。"}),`
+`,(0,n.jsxs)(e.p,{children:["前往 ",(0,n.jsx)(e.a,{href:"https://graph.api.smartthings.com/ide/apps",rel:"noopener noreferrer",target:"_blank",children:"Smart App IDE"}),"。点击 ",(0,n.jsx)(e.code,{children:"New SmartApp"}),"，然后 ",(0,n.jsx)(e.code,{children:"From Code"}),"。粘贴 ",(0,n.jsx)(e.a,{href:"https://github.com/stjohnjohnson/smartthings-mqtt-bridge/blob/master/smartapps/stj/mqtt-bridge.src/mqtt-bridge.groovy",rel:"noopener noreferrer",target:"_blank",children:"MQTT Bridge SmartApp code"})," 并点击 ",(0,n.jsx)(e.code,{children:"Save"}),"。点击 ",(0,n.jsx)(e.code,{children:"Publish"}),"，然后 ",(0,n.jsx)(e.code,{children:"For Me"}),"。在 SmartThings 移动应用中，添加新的 SmartApp，并用你的设备和 MQTT 桥接器设备进行配置。点击 ",(0,n.jsx)(e.code,{children:"done"})," 将使 SmartThings 订阅你的 MQTT broker，并开始事件的双向传播。"]}),`
+`,(0,n.jsxs)(e.h3,{id:"配置-home-assistant",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#配置-home-assistant",children:"#"}),"配置 Home Assistant"]}),`
+`,(0,n.jsx)(e.p,{children:"要通过 MQTT 将 SmartThings 设备添加到 Home Assistant，首先在 Home Assistant 中启用 MQTT："}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,n.jsxs)(e.code,{children:[(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"mqtt"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  broker"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" localhost"})]})]})})}),`
+`,(0,n.jsxs)(e.p,{children:["将 ",(0,n.jsx)(e.code,{children:"localhost"})," 替换为正在运行的 MQTT broker 的位置。来自 MQTT 桥接器的设备会发布到路径 ",(0,n.jsx)(e.code,{children:"smartthings/<Device Name>/<Attribute>"})]}),`
+`,(0,n.jsx)(e.p,{children:'例如，我的 Z-Wave 调光台灯在 SmartThings 中名为 "Fireplace Lights"。会发布以下主题：'}),`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+`,(0,n.jsxs)(e.table,{children:[(0,n.jsx)(e.thead,{children:(0,n.jsxs)(e.tr,{children:[(0,n.jsx)(e.th,{children:"主题"}),(0,n.jsx)(e.th,{children:"描述"})]})}),(0,n.jsxs)(e.tbody,{children:[(0,n.jsxs)(e.tr,{children:[(0,n.jsx)(e.td,{children:"smartthings/Fireplace Lights/level"}),(0,n.jsx)(e.td,{children:"亮度（0-99）"})]}),(0,n.jsxs)(e.tr,{children:[(0,n.jsx)(e.td,{children:"smartthings/Fireplace Lights/switch"}),(0,n.jsx)(e.td,{children:"开关状态（on/off）"})]})]})]}),`
+`,(0,n.jsx)(e.p,{children:"下面是一个 Home Assistant 配置示例："}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,n.jsxs)(e.code,{children:[(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"switch"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  platform"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" mqtt"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  name"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "Fireplace Lights"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  state_topic"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "smartthings/Fireplace Lights/switch"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  command_topic"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "smartthings/Fireplace Lights/switch"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  brightness_state_topic"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "smartthings/Fireplace Lights/level"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  brightness_command_topic"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "smartthings/Fireplace Lights/level"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  payload_on"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "on"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  payload_off"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "off"'})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  retain"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" true"})]})]})})}),`
+`,(0,n.jsxs)(e.p,{children:["我们建议为每个 MQTT 设备设置 ",(0,n.jsx)(e.code,{children:"retain: true"}),"，以便在连接断开时保持状态同步。"]}),`
+`,(0,n.jsxs)(e.p,{children:["开始翻阅 Home Assistant 中的 ",(0,n.jsx)(e.a,{href:"/integrations/mqtt/",children:"MQTT 组件"}),"，找出哪些组件可以映射到发布到 MQTT 的新事件。"]}),`
+`,(0,n.jsxs)(e.h3,{id:"使用-docker-compose-进行配置",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#使用-docker-compose-进行配置",children:"#"}),"使用 Docker-Compose 进行配置"]}),`
+`,(0,n.jsxs)(e.p,{children:["我们个人更倾向于使用单个 Docker-Compose 文件来启动整套软件。只需创建一个名为 ",(0,n.jsx)(e.code,{children:"docker-compose.yml"})," 的文件，如下所示："]}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,n.jsxs)(e.code,{children:[(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"mqtt"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    image"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" matteocollina/mosca"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    ports"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"1883:1883"})]}),`
+`,(0,n.jsx)(e.span,{className:"line"}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"mqttbridge"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    image"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" stjohnjohnson/smartthings-mqtt-bridge"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    volumes"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"./mqtt-bridge:/config"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    ports"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"8080:8080"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    links"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"mqtt"})]}),`
+`,(0,n.jsx)(e.span,{className:"line"}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"homeassistant"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    image"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" homeassistant/home-assistant:latest"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    ports"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"80:80"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    volumes"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"./home-assistant:/config"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"/etc/localtime:/etc/localtime:ro"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    links"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"        - "}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"mqtt"})]})]})})}),`
+`,(0,n.jsx)(e.p,{children:"这会按依赖顺序启动 home-assistant、MQTT 和桥接器。所有配置都可以引用 Docker 容器的名称，而无需使用 IP 地址（例如，在 Home Assistant 中 broker 主机使用 MQTT）。"}),`
+`,(0,n.jsxs)(e.h3,{id:"工作原理",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#工作原理",children:"#"}),"工作原理"]}),`
+`,(0,n.jsxs)(e.p,{children:[(0,n.jsx)(e.strong,{children:"HTTP 端点"}),"：我们所能找到的与 SmartThings Hub 通信的方式实际上只有 2 种。最简单的方法是创建一个通过 OAuth 认证的 RESTful SmartApp，通过 HTTP 直接提供状态变更。这种方法实现起来相当简单，但它需要与 SmartThings 云服务通信，无法完全在你的局域网内完成。我们希望所有通信都保持在内部，因此想出了第二种方法。"]}),`
+`,(0,n.jsxs)(e.p,{children:[(0,n.jsx)(e.strong,{children:"自定义设备类型："})," SmartThings 的自定义设备类型允许开发者为 SmartThings Hub 直接通过本地网络接收的 HTTP 事件定义处理器。接收到的消息通过 MAC 地址进行认证，并且其载荷中可以包含任意字符串。由于一个设备类型（Device Type）只能绑定到单个设备，我们需要加入一个 SmartApp，以便在各个设备与我们特殊的 Home Assistant 桥接器设备之间转换事件。以下是我们目前所拥有的："]}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"text",children:(0,n.jsxs)(e.code,{children:[(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{children:"Z-Wave Switch        |"})}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{children:"Zigbee motion sensor |<---\x3e Bridge App <---\x3e Bridge Device Type <---\x3e <Local network>"})}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{children:"Z-Wave light bulb    |"})})]})})}),`
+`,(0,n.jsx)(e.p,{children:"在 Home Assistant 这边，有一个基于 MQTT 轻量级消息总线协议的强大平台可用。从灯到开关再到温度传感器，一切都可以在 Home Assistant 中定义为 MQTT 组件，因此它是一个方便的集成点。这需要一个 MQTT broker 来处理消息总线，以及最后一块用于在 SmartThings 支持的 HTTP 和 MQTT 之间进行转换的组件。"}),`
+`,(0,n.jsx)(e.p,{children:"以下是最终的事件序列："}),`
+`,(0,n.jsxs)(e.p,{className:"img",children:[`
+  `,(0,n.jsxs)(e.a,{href:"/home-assistant/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png",children:[`
+    `,(0,n.jsx)(e.img,{src:"/home-assistant/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png",alt:"SmartThings Bridge Sequence"}),`
+  `]}),`
+  SmartThings 桥接器事件序列
+`]}),`
+`,(0,n.jsx)(e.p,{children:"这些事件在途中要经过很多环节，但每一部分都只是一个在系统之间传递事件的简单转换层。"}),`
+`,(0,n.jsxs)(e.h3,{id:"未来的改进",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#未来的改进",children:"#"}),"未来的改进"]}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Raspberry Pi"}),"：很多人希望让它在 Raspberry Pi 上运行。它只需要为 ARM 编译的二进制文件，因此我们计划在某个时候推出 ARM 兼容版本的容器。"]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"MQTT 认证"}),"：目前，MQTT 桥接器不知道如何向 MQTT 进行认证，因此仅支持无认证的 MQTT。如果你使用我们的 Docker Compose 配置，这个问题在一定程度上得到了缓解，因为 MQTT 的端口实际上并未公开共享。"]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"MQTT 桥接器的认证"}),"：目前，桥接器假定任何订阅者都是 SmartThings Hub。这需要加入适当的认证。"]}),`
+`]})]})}function l(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,n.jsx)(e,{...s,children:(0,n.jsx)(a,{...s})}):a(s)}l.__RSPRESS_PAGE_META={},l.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2016-02-09-Smarter-Smart-Things-with-MQTT-and-Home-Assistant.md"]={toc:[{id:"术语表",text:"术语表",depth:2},{id:"设置桥接器",text:"设置桥接器",depth:2},{id:"mqtt",text:"MQTT",depth:3},{id:"mqtt-桥接器",text:"MQTT 桥接器",depth:3},{id:"smartthings-设备",text:"SmartThings 设备",depth:3},{id:"smartthings-应用",text:"SmartThings 应用",depth:3},{id:"配置-home-assistant",text:"配置 Home Assistant",depth:3},{id:"使用-docker-compose-进行配置",text:"使用 Docker-Compose 进行配置",depth:3},{id:"工作原理",text:"工作原理",depth:3},{id:"未来的改进",text:"未来的改进",depth:3}],title:"用 MQTT 和 Home Assistant 让 SmartThings 更智能",headingTitle:"用 MQTT 和 Home Assistant 让 SmartThings 更智能",frontmatter:{title:"用 MQTT 和 Home Assistant 让 SmartThings 更智能",description:"Jer 和 St. John 介绍了他们如何将 SmartThings 与 Home Assistant 连接起来。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"Jer 和 St. John 介绍了他们如何将 SmartThings 与 Home Assistant 连接起来。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},r.d(e,{},{default:l})}}]);

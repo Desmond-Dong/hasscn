@@ -1,0 +1,17 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 使用 Home Assistant，我的智能家居数据是私密的吗？
+
+是的。隐私是 Home Assistant 的创立原则之一。
+
+Home Assistant 运行在你家中的自有硬件上，你的数据存储在本地。没有云端 Home Assistant 账户，也没有任何第三方能够访问你的设备或数据。
+
+只要设备支持，Home Assistant 就会通过你的本地网络直接与它通信，而不是经由厂商的云端。像 [Zigbee](/home-assistant/integrations/zha/index.md)、[Z-Wave](/home-assistant/integrations/zwave_js/index.md)、[Matter](/home-assistant/integrations/matter/index.md)、[Thread](/home-assistant/integrations/thread/index.md) 和 [ESPHome](/home-assistant/integrations/esphome/index.md) 这样的本地协议完全不需要互联网连接。
+
+可选服务（例如 [Home Assistant Link](https://www.nabucasa.com)）只执行你明确启用的功能，例如远程访问，或将 Home Assistant 连接到 Apple Home、Google Home 和 Amazon Alexa。
+
+了解更多：
+
+- [隐私政策](https://www.home-assistant.io/privacy/)
+- [Home Assistant Link](https://www.nabucasa.com)
+- [浏览所有集成](/home-assistant/integrations/index.md)

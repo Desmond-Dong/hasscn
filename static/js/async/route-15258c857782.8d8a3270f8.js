@@ -1,0 +1,11 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["y9k"],{s8(e,r,t){t.N(r);var n=t.r("X1"),s=t.r("l"),o=t.r("A");function a(e){let r={a:"a",h1:"h1",li:"li",p:"p",strong:"strong",ul:"ul",...s.R(),...e.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(r.h1,{id:"configurator",children:[(0,n.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#configurator",children:"#"}),"Configurator"]}),`
+`,(0,n.jsx)(o.P,{type:"caution",title:"Caution",children:(0,n.jsx)(r.p,{children:`
+此集成面向开发者。`})}),`
+`,(0,n.jsxs)(r.p,{children:[(0,n.jsx)(r.strong,{children:"Configurator"})," 集成 允许集成向用户请求信息。它目前以最小可行产品的形式实现："]}),`
+`,(0,n.jsxs)(r.ul,{children:[`
+`,(0,n.jsx)(r.li,{children:"它支持向用户显示文本、图像和按钮。"}),`
+`,(0,n.jsx)(r.li,{children:"输入字段可以定义描述以及可选的类型。"}),`
+`,(0,n.jsx)(r.li,{children:"当按钮被按下时，它会触发回调。"}),`
+`]}),`
+`,(0,n.jsxs)(r.p,{children:[(0,n.jsx)(r.a,{href:"https://demo.home-assistant.io/",rel:"noopener noreferrer",target:"_blank",children:"演示"})," 中的 Hue 集成和 Plex 都是使用 configurator 实现的。有关简单示例，请参见",(0,n.jsx)(r.a,{href:"https://github.com/home-assistant/home-assistant/tree/dev/homeassistant/components/demo",rel:"noopener noreferrer",target:"_blank",children:"演示集成的源代码"}),"。"]}),`
+`,(0,n.jsxs)(r.p,{children:["有关如何使用 configurator 集成的更多详细信息，请参见",(0,n.jsx)(r.a,{href:"https://github.com/home-assistant/home-assistant/tree/dev/homeassistant/components/configurator",rel:"noopener noreferrer",target:"_blank",children:"源代码"}),"。"]})]})}function i(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...s.R(),...e.components};return r?(0,n.jsx)(r,{...e,children:(0,n.jsx)(a,{...e})}):a(e)}i.__RSPRESS_PAGE_META={},i.__RSPRESS_PAGE_META["home-assistant%2Fintegrations%2Fconfigurator.md"]={toc:[],title:"Configurator",headingTitle:"Configurator",frontmatter:{title:"Configurator",ha_release:.7,ha_domain:"configurator",ha_integration_type:"system",ha_quality_scale:"internal",ha_codeowners:["@home-assistant/core"],description:"关于如何将 configurator 集成到你的集成中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"关于如何将 configurator 集成到你的集成中的说明。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(r,{},{default:i})}}]);

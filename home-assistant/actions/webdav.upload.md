@@ -1,0 +1,231 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 上传文件
+
+使用此动作将一个或多个文件从 Home Assistant 上传到您的 WebDAV 服务器，例如保存摄像头快照的副本。
+
+目标文件夹是相对于您为该集成（integration）配置的 URL 的路径，而不是相对于备份路径。如果该文件夹尚不存在，则会自动创建。目标位置已存在的文件将被覆盖。
+
+Home Assistant 只能上传其可读取文件夹中的文件。默认情况下，这些文件夹包括您的媒体文件夹和配置文件夹中的 `www` 文件夹。`www` 文件夹中的文件可以被任何能够访问您的 Home Assistant 的人在未登录的情况下打开。请将私密文件（如摄像头快照）存储在媒体文件夹中。要从其他文件夹上传文件，请将其添加到 `configuration.yaml` 文件中的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/index.md#allowlist_external_dirs)。
+
+此动作可以返回数据，供您在同一自动化或脚本的后续步骤中使用。
+
+## 从用户界面使用此动作
+
+如果您更喜欢以可视化方式构建自动化和脚本，Home Assistant 会逐步引导您完成此动作。您选择目标对象，微调几个选项，然后保存。 无需 YAML 知识。
+
+要从自动化（automation）或脚本（script）中上传文件：
+
+1. 前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **WebDAV: Upload files**。
+6. 在 **Config entry ID** 中选择 WebDAV 服务器，输入要上传的 **Filenames** 以及 **Destination folder**。
+7. 选择 **Save**。
+
+此动作不支持目标（target）。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签。
+
+### 用户界面中的选项
+
+- **`Config entry ID`**（必需）：要将文件上传到的 WebDAV 服务器。
+- **`Filenames`**（必需）：要上传的文件的一个或多个路径。
+- **`Destination folder`**（必需）：WebDAV 服务器上用于上传文件的目标文件夹，相对于已配置的 URL。如果该文件夹不存在，则会自动创建。
+
+## 在 YAML 中使用此动作
+
+如果你直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必需的。有关如何在 YAML 中构建自动化或脚本，请参阅 [YAML 中的自动化](/home-assistant/docs/automation/yaml/index.md) 和 [脚本](/home-assistant/docs/script/index.md)。
+
+在 YAML 中，此动作称为 `webdav.upload`。一个基本示例如下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  action: webdav.upload
+  data:
+    config_entry_id: a1bee602deade2b09bc522749bbce48e
+    filename: /media/image.jpg
+    destination_folder: Snapshots/2025
+```
+
+</details>
+
+这会将单个文件上传到 WebDAV 服务器上的 `Snapshots/2025` 文件夹。
+
+### YAML 中的选项
+
+- **`config_entry_id`**（`string`，必需）：要将文件上传到的 WebDAV 服务器。
+- **`filename`**（`[string, list]`，必需）：要上传的文件的一个或多个路径。每个文件必须位于 Home Assistant 有权读取的文件夹中：配置文件夹中的 `www` 文件夹、媒体文件夹，或 `allowlist_external_dirs` 中列出的文件夹。支持通配符（glob 模式），因此 您可以一次上传多个文件。使用通配符时，第一个通配符之前的文件夹部分 必须是允许的文件夹。
+- **`destination_folder`**（`string`，必需）：WebDAV 服务器上用于上传文件的目标文件夹，相对于为该集成配置的 URL。支持子文件夹，如果文件夹不存在则会自动创建。使用 `/` 可上传到根目录。 路径中不能包含 `..`。
+
+## 响应数据
+
+此动作可以返回数据。响应变量是可选的。如果设置了它，可以在同一自动化或脚本的后续步骤中使用这些数据。详情请参阅[动作响应数据](/home-assistant/docs/automation/action/index.md#action-response-data)。
+
+当您提供响应变量时，该动作会返回一个 `files` 列表。每个条目都包含一个 `path`，即上传文件在 WebDAV 服务器上的完整路径。
+
+## 其他须知
+
+- 只有管理员才能运行此动作。
+- 每个文件在服务器上必须位于不同的路径。如果两个文件被上传到同一路径，例如来自不同文件夹但名称相同的两个文件，该动作将报错停止，且不会上传任何文件。
+
+## 亲自试一试
+
+准备好测试了吗？打开 [![Open Settings > Tools > Actions in your Home Assistant instance.](https://my.home-assistant.io/badges/tools_actions.svg)](https://my.home-assistant.io/redirect/tools_actions/)，搜索此动作，填写各字段，然后选择 **执行动作**。无需编写一行 YAML，即可看到您的实际 实体 上会发生什么。
+
+## 更多示例
+
+此动作出现在自动化和脚本中的真实场景。复制任意示例并根据你的设置进行调整。在可视化编辑器中，选择示例中列出的 UI 选项，或粘贴 YAML 代码。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：检测到移动时上传快照
+
+当前门检测到移动时，拍摄快照并将其上传到您的 WebDAV 服务器，这样即使 Home Assistant 离线，您也有一份副本。快照每次使用相同的文件名，因此每次上传都会替换服务器上的上一个快照。
+
+- **触发器**：状态改变
+  - **实体**：前门移动传感器
+  - **To**：Detected
+- **动作**：Take camera snapshot
+  - **目标**：前门摄像头
+  - **Filename**：`/media/snapshots/front_door.jpg`
+- **动作**：Upload files
+  - **Config entry**：您的 WebDAV 服务器
+  - **Filenames**：`/config/www/snapshots/front_door.jpg`
+  - **Destination folder**：`Snapshots`
+
+<details>
+<summary>检测到移动时上传快照的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Upload a snapshot when motion is detected"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.front_door_motion
+      to: "on"
+  actions:
+    - action: camera.snapshot
+      target:
+        entity_id: camera.front_door
+      data:
+        filename: /config/www/snapshots/front_door.jpg
+    - action: webdav.upload
+      data:
+        config_entry_id: a1bee602deade2b09bc522749bbce48e
+        filename: /config/www/snapshots/front_door.jpg
+        destination_folder: Snapshots
+```
+
+</details>
+
+</details>
+
+### 自动化：每晚上传所有快照
+
+每晚将 `snapshots` 文件夹中的所有快照上传到您的 WebDAV 服务器。通配符会匹配文件夹中的每个 JPG 文件，因此您无需逐个列出文件。
+
+- **触发器**：时间
+  - **At time**：`23:00`
+- **动作**：Upload files
+  - **Config entry**：您的 WebDAV 服务器
+  - **Filenames**：`/config/www/snapshots/*.jpg`
+  - **Destination folder**：`Snapshots/Archive`
+
+<details>
+<summary>每晚上传所有快照的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Upload all snapshots every night"
+  triggers:
+    - trigger: time
+      at: "23:00:00"
+  actions:
+    - action: webdav.upload
+      data:
+        config_entry_id: a1bee602deade2b09bc522749bbce48e
+        filename: /config/www/snapshots/*.jpg
+        destination_folder: Snapshots/Archive
+```
+
+</details>
+
+</details>
+
+### 上传多个文件
+
+您可以通过传入路径列表来一次上传多个文件。
+
+<details>
+<summary>上传多个文件</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  action: webdav.upload
+  data:
+    config_entry_id: a1bee602deade2b09bc522749bbce48e
+    filename:
+      - /media/image_1.jpg
+      - /media/image_2.jpg
+    destination_folder: Snapshots/2025
+```
+
+</details>
+
+</details>
+
+### 使用通配符上传文件
+
+`filename` 选项支持通配符（glob 模式），因此您无需逐个列出文件即可上传多个文件：
+
+- `*` 匹配单个文件夹层级内的任意数量字符。例如，`/media/snapshots/*.jpg` 会上传 `snapshots` 文件夹中的每个 JPG 文件。
+- `**` 递归匹配文件夹。例如，`/media/snapshots/**/*.jpg` 会上传 `snapshots` 文件夹及其所有子文件夹中的每个 JPG 文件。
+- `?` 匹配单个字符。
+- `[` 开始一个字符范围，例如 `[0-9]`。
+
+当通配符匹配到子文件夹中的文件时，这些子文件夹会在 WebDAV 服务器上的 `destination_folder` 中重新创建，并保留原始结构。
+
+如果通配符模式未匹配到任何文件，该动作将失败并报错，列出没有匹配项的模式。字符 `*`、`?` 和 `[` 会被视为通配符，除非存在具有该确切名称的文件。在这种情况下，该文件将按原样上传。
+
+<details>
+<summary>使用通配符上传文件</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+action: |
+  action: webdav.upload
+  data:
+    config_entry_id: a1bee602deade2b09bc522749bbce48e
+    filename: /media/snapshots/**/*.jpg
+    destination_folder: Snapshots/2025
+```
+
+</details>
+
+</details>
+
+## 仍然卡住了？
+
+要单独测试动作，可在自动化编辑器中使用 **Run action** 运行它，并查看它显示的消息。要查看自动化运行时该动作做了什么，请打开该次运行的追踪。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/index.md)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/index.md)。
+
+如果这些都没有帮助，Home Assistant 社区会很快提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你正在调用的动作以及你期望发生的结果，或在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant) 上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也可以解释动作，或者当你用日常语言描述需求时，为你推荐合适的动作。
+:::

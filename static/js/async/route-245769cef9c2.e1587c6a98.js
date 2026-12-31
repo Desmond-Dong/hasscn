@@ -1,0 +1,50 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["dat"],{VcP(e,r,n){n.N(r);var t=n.r("X1"),i=n.r("l");function s(e){let r={a:"a",code:"code",h1:"h1",h3:"h3",h5:"h5",img:"img",li:"li",p:"p",ul:"ul",...i.R(),...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(r.h1,{id:"021改进的-web-体验并支持-enoceanlirc-和-osram-lightify",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#021改进的-web-体验并支持-enoceanlirc-和-osram-lightify",children:"#"}),"0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify"]}),`
+`,(0,t.jsx)(r.p,{children:"0.21 版本来了，它包含大量核心改进：用标准化的 WSGI 技术栈替换了我们自研的 HTTP 技术栈。这将提升性能、速度、安全性，并让未来开发高级 HTTP 功能变得轻而易举。"}),`
+`,(0,t.jsx)(r.p,{children:"这项工作由出色的 Josh Wright 推动。自他开始帮忙以来，他的知识、高标准以及对安全的追求极大地帮助了 Home Assistant 的改进。为 Josh 欢呼！"}),`
+`,(0,t.jsx)(r.p,{children:"好了，来看看变更内容："}),`
+`,(0,t.jsxs)(r.p,{children:[(0,t.jsx)(r.img,{src:"/home-assistant/images/supported_brands/enocean.png",style:{clear:"right",marginLeft:"5px",border:"none",boxShadow:"none",float:"right",marginBottom:"16px"},width:"150"}),(0,t.jsx)(r.img,{src:"/home-assistant/images/supported_brands/osramlightify.png",style:{clear:"right",marginLeft:"5px",border:"none",boxShadow:"none",float:"right",marginBottom:"16px"},width:"150"}),(0,t.jsx)(r.img,{src:"/home-assistant/images/supported_brands/lirc.gif",style:{clear:"right",marginLeft:"5px",border:"none",boxShadow:"none",float:"right",marginBottom:"16px"},width:"150"})]}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:["基于 WSGI 的新 HTTP 技术栈（",(0,t.jsx)(r.a,{href:"https://github.com/JshWright",rel:"noopener noreferrer",target:"_blank",children:"@JshWright"}),"、",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["前端：大量性能改进（",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["新增对 EnOcean ",(0,t.jsx)(r.a,{href:"/integrations/enocean#light",children:"灯"}),"、",(0,t.jsx)(r.a,{href:"/integrations/enocean#sensor",children:"传感器"})," 和 ",(0,t.jsx)(r.a,{href:"/integrations/enocean#switch",children:"开关"})," 的初步支持（",(0,t.jsx)(r.a,{href:"https://github.com/rubund",rel:"noopener noreferrer",target:"_blank",children:"@rubund"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["灯：现在支持 ",(0,t.jsx)(r.a,{href:"/integrations/osramlightify",children:"Osram Lightify"}),"（",(0,t.jsx)(r.a,{href:"https://github.com/olimpiurob",rel:"noopener noreferrer",target:"_blank",children:"@olimpiurob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["灯：",(0,t.jsx)(r.a,{href:"/integrations/insteon/",children:"Insteon Hub"})," 现在支持亮度（",(0,t.jsx)(r.a,{href:"https://github.com/wkonkel",rel:"noopener noreferrer",target:"_blank",children:"@wkonkel"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["新增将 HA 添加为 Windows 10 磁贴的支持（",(0,t.jsx)(r.a,{href:"https://github.com/fabaff",rel:"noopener noreferrer",target:"_blank",children:"@fabaff"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["条件：",(0,t.jsx)(r.a,{href:"/getting-started/scripts-conditions/#time-condition",children:"时间条件"})," 现在可以跨午夜（",(0,t.jsx)(r.a,{href:"https://github.com/jaharkes",rel:"noopener noreferrer",target:"_blank",children:"@jaharkes"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["基于模板的传感器现在应会抛出更少警告（",(0,t.jsx)(r.a,{href:"https://github.com/Bart274",rel:"noopener noreferrer",target:"_blank",children:"@Bart274"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["新的 ",(0,t.jsx)(r.a,{href:"/integrations/lirc/",children:"LIRC 组件"})," 可接收红外命令（",(0,t.jsx)(r.a,{href:"https://github.com/partofthething",rel:"noopener noreferrer",target:"_blank",children:"@partofthething"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:[(0,t.jsx)(r.a,{href:"/integrations/feedreader/",children:"Feedreader"})," 组件现在会将数据持久化到磁盘，以防止重复事件（",(0,t.jsx)(r.a,{href:"https://github.com/shaftoe",rel:"noopener noreferrer",target:"_blank",children:"@shaftoe"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["太阳：新增方位角属性（",(0,t.jsx)(r.a,{href:"https://github.com/fabaff",rel:"noopener noreferrer",target:"_blank",children:"@fabaff"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["新的 ",(0,t.jsx)(r.a,{href:"/integrations/flux",children:"类似 Flux 的开关平台"})," 可在晚间改变灯光强度（",(0,t.jsx)(r.a,{href:"https://github.com/nkgilley",rel:"noopener noreferrer",target:"_blank",children:"@nkgilley"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["即使你生活在太阳永不落下的地区，程序也不会再崩溃（",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["卷帘：现在支持 ",(0,t.jsx)(r.a,{href:"/integrations/rfxtrx/",children:"RFXTRX"}),"（",(0,t.jsx)(r.a,{href:"https://github.com/jacobtomlinson",rel:"noopener noreferrer",target:"_blank",children:"@jacobtomlinson"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["开关：",(0,t.jsx)(r.a,{href:"/integrations/switch.template/",children:"模板开关"})," 现在可以执行脚本（",(0,t.jsx)(r.a,{href:"https://github.com/kellerza",rel:"noopener noreferrer",target:"_blank",children:"@kellerza"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["Z-Wave：在午夜自动修复网络（",(0,t.jsx)(r.a,{href:"https://github.com/infamy",rel:"noopener noreferrer",target:"_blank",children:"@infamy"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["传感器：现在支持 ",(0,t.jsx)(r.a,{href:"/integrations/dte_energy_bridge",children:"DTE Energy Bridge"}),"（",(0,t.jsx)(r.a,{href:"https://github.com/kylehendricks",rel:"noopener noreferrer",target:"_blank",children:"@kylehendricks"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["媒体播放器：",(0,t.jsx)(r.a,{href:"/integrations/kodi",children:"Kodi"})," 现在支持不同的关闭命令（",(0,t.jsx)(r.a,{href:"https://github.com/armills",rel:"noopener noreferrer",target:"_blank",children:"@armills"}),"）"]}),`
+`]}),`
+`,(0,t.jsxs)(r.h3,{id:"向后不兼容的变更",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#向后不兼容的变更",children:"#"}),"向后不兼容的变更"]}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsx)(r.li,{children:'我们在 WSGI 技术栈上的工作尚未完全完成。我们仍有一个小问题：在"关于"界面中获取错误日志时可能引发编码错误'}),`
+`,(0,t.jsxs)(r.li,{children:["API 过去会错误地接受带有 form-url-encoded 标头的 JSON 正文。我们网站上的 cURL 示例过去有误，现已",(0,t.jsx)(r.a,{href:"/developers/rest_api/",children:"更新"}),"。"]}),`
+`,(0,t.jsxs)(r.li,{children:["请确保你的 configuration.yaml 文件包含 ",(0,t.jsx)(r.code,{children:"frontend:"}),"，以便提供前端服务"]}),`
+`]}),`
+`,(0,t.jsxs)(r.h3,{id:"热修复-0211-和-0212",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#热修复-0211-和-0212",children:"#"}),"热修复 0.21.1 和 0.21.2"]}),`
+`,(0,t.jsx)(r.p,{children:"我们发布了两个热修复，以解决一些无法等到下个版本的问题。"}),`
+`,(0,t.jsxs)(r.h5,{id:"0211---6-月-12-日",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#0211---6-月-12-日",children:"#"}),"0.21.1 - 6 月 12 日"]}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:["将 eventlet 添加到基础依赖中，以解决一些安装问题（",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["GTFS 将过滤掉方向错误的路线（",(0,t.jsx)(r.a,{href:"https://github.com/imrehg",rel:"noopener noreferrer",target:"_blank",children:"@imrehg"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["从 LIRC 的罕见错误状况中恢复（",(0,t.jsx)(r.a,{href:"https://github.com/partofthething",rel:"noopener noreferrer",target:"_blank",children:"@partofthething"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["Z-Wave 自动修复将不再引发异常（",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["Alexa 现在会在回复之前执行脚本（",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["修复 MJPEG 摄像头流传输（",(0,t.jsx)(r.a,{href:"https://github.com/stjohnjohnson",rel:"noopener noreferrer",target:"_blank",children:"@stjohnjohnson"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["修复旧版浏览器中的前端（",(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:['修复"更多信息"对话框中历史记录被截断的问题（',(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`]}),`
+`,(0,t.jsxs)(r.h5,{id:"0212---6-月-15-日",children:[(0,t.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#0212---6-月-15-日",children:"#"}),"0.21.2 - 6 月 15 日"]}),`
+`,(0,t.jsxs)(r.ul,{children:[`
+`,(0,t.jsxs)(r.li,{children:["修复 input_select 在更改时再次调用 set_option 服务的问题（",(0,t.jsx)(r.a,{href:"https://github.com/persandstrom",rel:"noopener noreferrer",target:"_blank",children:"@persandstrom"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:['修复"更多信息"对话框在 Safari 上无法打开的问题（',(0,t.jsx)(r.a,{href:"https://github.com/balloob",rel:"noopener noreferrer",target:"_blank",children:"@balloob"}),"）"]}),`
+`,(0,t.jsxs)(r.li,{children:["新增对 OPTIONS HTTP 命令的支持，以使 CORS 正常工作（",(0,t.jsx)(r.a,{href:"https://github.com/JshWright",rel:"noopener noreferrer",target:"_blank",children:"@JshWright"}),"）"]}),`
+`]})]})}function h(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:r}={...i.R(),...e.components};return r?(0,t.jsx)(r,{...e,children:(0,t.jsx)(s,{...e})}):s(e)}h.__RSPRESS_PAGE_META={},h.__RSPRESS_PAGE_META["home-assistant%2Fblog%2F2016-06-08-super-fast-web-enocean-lirc.md"]={toc:[{id:"向后不兼容的变更",text:"向后不兼容的变更",depth:3},{id:"热修复-0211-和-0212",text:"热修复 0.21.1 和 0.21.2",depth:3}],title:"0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify",headingTitle:"0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify",frontmatter:{title:"0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify",description:"这个新的 Home Assistant 版本借助新的 Web 技术栈和渐进式 Web 应用，速度飞快。此外，还新增了若干组件和平台，以支持 EnOcean、LIRC 和 Osram Lightify。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。",search:!1},description:"这个新的 Home Assistant 版本借助新的 Web 技术栈和渐进式 Web 应用，速度飞快。此外，还新增了若干组件和平台，以支持 EnOcean、LIRC 和 Osram Lightify。 本页属于 Home Assistant 中文博客与更新记录，适合了解版本演进、功能变更与社区动态。"},n.d(r,{},{default:h})}}]);

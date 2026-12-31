@@ -1,0 +1,55 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["hctq"],{z71(s,e,r){r.N(e),r.d(e,{default:()=>g});var n=r.r("X1"),i=r.r("l"),t=r.p+"static/image/4357-1.a836f7aab0.png",l=r.p+"static/image/terminal.8a7c52901b.png",a=r.p+"static/image/4357.19424f5e92.png",o=r.p+"static/image/hacs-install.9500286ecc.png",c=r.p+"static/image/addons.c0e7f398b6.png",h=r.p+"static/image/mirrow.8c588c06a0.png",d=r.p+"static/image/store.fd2f378303.png",p=r.p+"static/image/grub.e4200afd2e.png",x=r.r("A");function j(s){let e={a:"a",blockquote:"blockquote",code:"code",h1:"h1",h2:"h2",h3:"h3",hr:"hr",img:"img",li:"li",p:"p",pre:"pre",span:"span",strong:"strong",table:"table",th:"th",thead:"thead",tr:"tr",ul:"ul",...i.R(),...s.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(e.h1,{id:"和官方原版互转无忧",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#和官方原版互转无忧",children:"#"}),"和官方原版互转无忧"]}),`
+`,(0,n.jsxs)(e.h2,{id:"如何与官方系统互转",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#如何与官方系统互转",children:"#"}),"如何与官方系统互转"]}),`
+`,(0,n.jsxs)(e.blockquote,{children:[`
+`,(0,n.jsx)(e.p,{children:"最推荐的方式还是先备份，然后重新安装，再还原，这样系统最干净。"}),`
+`]}),`
+`,(0,n.jsxs)(e.h3,{id:"保留配置从官方系统切换至-home-assistant-os-极速版-",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#保留配置从官方系统切换至-home-assistant-os-极速版-",children:"#"}),(0,n.jsx)(e.strong,{children:"保留配置从官方系统切换至 Home Assistant OS 极速版"})," 🌟"]}),`
+`,(0,n.jsxs)(x.P,{type:"warning",title:"重要提示：",children:[(0,n.jsxs)(e.p,{children:["📖 ",(0,n.jsx)(e.strong,{children:"强烈建议您在操作前先通读全文，以便对整个过程有一个全面的了解，然后按照步骤逐一进行操作。"})]}),(0,n.jsxs)(e.p,{children:["📖 ",(0,n.jsxs)(e.strong,{children:["如果您觉得手册过于繁琐，且家中设备不多，您也可以选择简单直接的",(0,n.jsx)(e.a,{href:"https://ha-doc.hasscn.top/installation/",rel:"noopener noreferrer",target:"_blank",children:"重装"}),"方式。"]})]}),(0,n.jsxs)(e.p,{children:["🖥️ ",(0,n.jsx)(e.strong,{children:"所有操作均需在系统终端中进行，请注意，这不是网页上的 Terminal。"})]}),(0,n.jsxs)(e.p,{children:["💻 ",(0,n.jsx)(e.strong,{children:"请使用连接显示器的界面；如果您在虚拟机中，请使用虚拟机控制台的界面。"})]}),(0,n.jsxs)(e.p,{children:["🌐 ",(0,n.jsx)(e.strong,{children:"如果你的Home Assistant在翻墙状态，切换之前一定要换成普通网络"})]}),(0,n.jsxs)(e.p,{children:["🔒 ",(0,n.jsx)(e.strong,{children:"在执行命令之前，请务必做好备份，以防万一，并在备份配置的底部妥善保存恢复密码。"})]}),`
+
+
+
+
+
+
+`,(0,n.jsx)(e.table,{children:(0,n.jsx)(e.thead,{children:(0,n.jsxs)(e.tr,{children:[(0,n.jsx)(e.th,{children:(0,n.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/backup/",rel:"noopener noreferrer",target:"_blank",children:(0,n.jsx)(e.img,{src:"https://img.shields.io/badge/Backup-My%20Home%20Assistant-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white",alt:"备份"})})}),(0,n.jsx)(e.th,{children:(0,n.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/backup_config/",rel:"noopener noreferrer",target:"_blank",children:(0,n.jsx)(e.img,{src:"https://img.shields.io/badge/Backup%20Conf%20Of-My%20Home%20Assistant-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white",alt:"备份配置"})})})]})})})]}),`
+`,(0,n.jsxs)(x.P,{type:"note",title:"请注意",children:[(0,n.jsx)(e.p,{children:"🔄 迁移完成后，有可能会出现部分应用需重新安装，而其他数据将保持不变。"}),(0,n.jsx)(e.p,{children:"请运行以下命令（若命令执行成功，系统将自动重启；若失败，则不会对系统造成任何更改）："})]}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,n.jsxs)(e.code,{children:[(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"login"})}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"curl"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" -fsSL"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" https://ota.hasscn.top/upgrade.sh"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:" |"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:" bash"})]})]})})}),`
+`,(0,n.jsxs)(x.P,{type:"note",title:"系统重启后，请通过浏览器访问以下地址：",children:[(0,n.jsxs)(e.p,{children:[`
+`,(0,n.jsx)(e.a,{href:"http://homeassistant.local:4357",rel:"noopener noreferrer",target:"_blank",children:"http://homeassistant.local:4357"})]}),(0,n.jsx)(e.p,{children:(0,n.jsx)(e.a,{href:"http://HA_IP:4357",rel:"noopener noreferrer",target:"_blank",children:"http://HA_IP:4357"})})]}),`
+`,(0,n.jsx)(x.P,{type:"note",title:"初始状态可能会显示如下，请耐心等待，系统将自动完成初始化。",children:(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"状态监控",src:t})})}),`
+`,(0,n.jsx)(x.P,{type:"note",title:"终端界面可能会显示类似状态，这属于正常现象。",children:(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"terminal",src:l})})}),`
+`,(0,n.jsxs)(x.P,{type:"note",title:"请持续等待，直到所有状态指示变为绿色（可能需要刷新浏览器以查看状态更新）。",children:[(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"状态监控",src:a})}),(0,n.jsx)(e.p,{children:"一旦所有状态均为绿色，您便可以通过以下地址访问系统："}),(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"http://homeassistant.local:8123",rel:"noopener noreferrer",target:"_blank",children:"http://homeassistant.local:8123"})}),`
+`]})]}),`
+`,(0,n.jsxs)(x.P,{type:"tip",title:"HACS 极速版",children:[(0,n.jsxs)(e.p,{children:[`
+`,(0,n.jsx)(e.strong,{children:"自动："})," 如果您之前未安装HACS，系统将在此次切换中默认为您安装HACS极速版；如果您已安装，系统将自动跳过此步骤（无论您使用的是原版还是极速版）。"]}),"💡 如果您之前安装了普通版 HACS，并希望在无特殊网络环境下充分体验其功能，建议您覆盖安装 HACS 极速版，以确保最佳性能和兼容性。🔄 ",(0,n.jsx)(e.a,{href:"https://gitee.com/hacs-china/",rel:"noopener noreferrer",target:"_blank",children:"点击此处查看安装方式"})]}),`
+`,(0,n.jsxs)(x.P,{type:"note",title:"安装完成后，您可以在集成中直接手动添加 HACS 极速版或者一键快速添加。",children:[(0,n.jsx)(e.p,{children:(0,n.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/config_flow_start/?domain=hacs",rel:"noopener noreferrer",target:"_blank",children:(0,n.jsx)(e.code,{children:"一键快速添加"})})}),(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"HACS 安装",src:o})})]}),`
+`,(0,n.jsxs)(x.P,{type:"note",title:"可能会出现的情况",children:[(0,n.jsxs)(e.p,{children:["此问题在最新版的",(0,n.jsx)(e.code,{children:"upgrade.sh"}),"里已经得到了极大的优化，可能不会出现这个问题，或者只有少量的应用会有这个问题"]}),(0,n.jsx)(e.p,{children:"🛠️ 最后，请删除这些应用，并在加速源中重新安装即可。"}),(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"应用修复",src:c})})]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsxs)(e.h3,{id:"常见问题",children:[(0,n.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#常见问题",children:"#"}),"常见问题"]}),`
+`,(0,n.jsx)(x.P,{type:"tip",title:"如何验证切换是否成功？",children:(0,n.jsx)(e.p,{children:"如果系统启动界面看到了下面这句话"})}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"txt",children:(0,n.jsxs)(e.code,{children:[(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{children:"OTA service kindly sponsored by Coolkit: https://www.coolkit.cn/"})}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{children:"Official Website: https://www.hasscn.top"})})]})})}),`
+`,(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"mirrow",src:h})}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:"并且看到的官方商店变成了这样全中文的"}),`
+`]}),`
+`,(0,n.jsxs)(e.blockquote,{children:[`
+`,(0,n.jsx)(e.p,{children:"点击下面这个按钮，进入到你的应用商店"}),`
+`]}),`
+`,(0,n.jsx)(e.p,{children:(0,n.jsx)(e.a,{href:"https://my.home-assistant.io/redirect/supervisor_store/",rel:"noopener noreferrer",target:"_blank",children:(0,n.jsx)(e.img,{src:"https://img.shields.io/badge/App%20Store-Home%20Assistant-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white",alt:"应用商店"})})}),`
+`,(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"商店截图",src:d})}),`
+`,(0,n.jsx)(x.P,{type:"tip",title:"发现我还在原系统怎么办？",children:(0,n.jsx)(e.p,{children:`首先不要怕，系统肯定刷进去了，因为Home Assistant是A/B 轮流启动的，所以很有可能正好你把系统刷在了B区，结果启动是A区
+第一行与第二行都试一下`})}),`
+`,(0,n.jsx)(e.p,{children:(0,n.jsx)(e.img,{alt:"启动界面",src:p})}),`
+`,(0,n.jsxs)(e.p,{children:["如果这个界面一闪而过你没有机会选择,甚至都",(0,n.jsx)(e.code,{children:"没有看清"}),"在哪个slot启动的，在系统启动成功后可以通过命令切换A分区还是B"]}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,n.jsxs)(e.code,{children:[(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"#下面这个命令可以查看当前slot"})}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"ha"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" os"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" info"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:" "})]}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"#----------------------------"})}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"#boot: B 找到这一行看现在是A还是B"})}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"#------------------------------------------"})}),`
+`,(0,n.jsx)(e.span,{className:"line",children:(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-comment)"},children:"#然后下面的命令就反着来，上面显示A，下面就B，上面显示B，下面就A"})}),`
+`,(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"ha"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" os"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" boot-slot"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" A"})]})]})})}),`
+`,(0,n.jsx)(e.p,{children:"然后再重启系统"}),`
+`,(0,n.jsx)(n.Fragment,{children:(0,n.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"bash",children:(0,n.jsx)(e.code,{children:(0,n.jsxs)(e.span,{className:"line",children:[(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-function)"},children:"ha"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" host"}),(0,n.jsx)(e.span,{style:{color:"var(--shiki-token-string)"},children:" reboot"})]})})})})]})}function g(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...i.R(),...s.components};return e?(0,n.jsx)(e,{...s,children:(0,n.jsx)(j,{...s})}):j(s)}g.__RSPRESS_PAGE_META={},g.__RSPRESS_PAGE_META["how-to.md"]={toc:[{id:"如何与官方系统互转",text:"如何与官方系统互转",depth:2},{id:"保留配置从官方系统切换至-home-assistant-os-极速版-",text:"**保留配置从官方系统切换至 Home Assistant OS 极速版** 🌟",depth:3},{id:"常见问题",text:"常见问题",depth:3}],title:"和官方原版互转无忧",headingTitle:"和官方原版互转无忧",frontmatter:{layout:"doc",description:"Home Assistant OS 极速版与官方原版系统互转的完整教程。 本页属于 Home Assistant 中文网文档内容，适合继续浏览相关安装、使用与进阶说明。"},description:"Home Assistant OS 极速版与官方原版系统互转的完整教程。 本页属于 Home Assistant 中文网文档内容，适合继续浏览相关安装、使用与进阶说明。"}}}]);

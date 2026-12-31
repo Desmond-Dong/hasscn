@@ -1,0 +1,168 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# 燃料不足
+
+当 [Fumis](/home-assistant/integrations/fumis/index.md) 木质颗粒炉报告其燃料即将耗尽时，**燃料不足**触发器就会触发。炉子会发出燃料不足警报（A001），此触发器会将这一时刻传递给你的自动化。
+
+使用**燃料不足**可以在手机上收到通知、将木质颗粒加入购物清单，或提醒家中所有人在火熄灭前给料仓加料。它适用于所有会发出燃料不足警报的炉子，包括没有燃料液位传感器的炉子。
+
+## 在用户界面中使用此触发器
+
+如果您更喜欢以可视化方式构建自动化，Home Assistant 会逐步引导您完成此触发器的配置。您只需选择要监视的对象，调整几个选项，然后保存即可。无需任何 YAML 知识。
+
+要在自动化中使用**燃料不足**：
+
+1. 前往 [![Open 设置 > 自动化与场景 in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 搜索**燃料不足**并选择它。
+5. 在**炉子**下，选择一台或多台你的炉子。
+6. 选择**保存**。
+
+### UI 中的选项
+
+- **`Stoves`**（必需）：要监控的 Fumis 炉子。每台报告燃料不足的炉子都会触发该触发器。
+
+## 在 YAML 中使用此触发器
+
+如果您直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了您在 YAML 中使用的字段名称、它们的类型，以及哪些是必填项。有关如何在 YAML 中构建自动化，请参阅 [YAML 中的自动化](/home-assistant/docs/automation/yaml/index.md)。
+
+在 YAML 中，将此触发器特有的设置放在 `options` 下。如果触发器使用了 `target`，请将其与 `id`、`alias`、`enabled` 和 `variables` 等常规设置一起保留在顶层，紧邻 `trigger`。
+
+当此触发器启动自动化时，它会将所发生事件的相关数据传递给自动化。您可以在条件和动作的模板中使用这些触发器数据。要查看哪些数据可用，请参阅 [模板中的触发器数据](/home-assistant/docs/automation/trigger-data/index.md#trigger-properties)。
+
+在 YAML 中，此触发器写作 `fumis.fuel_became_low`。一个基本示例如下：
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+trigger: |
+  trigger: fumis.fuel_became_low
+  options:
+    device_id: 0123456789abcdef0123456789abcdef
+```
+
+</details>
+
+当该设备 ID 对应的炉子报告燃料即将耗尽时，此触发器会立即触发。在自动化编辑器中创建自动化时，它会自动为你填入炉子的设备 ID。
+
+### YAML 中的选项
+
+这些选项放在 `options` 之下。
+
+- **`device_id`**（`[string, list]`，必需）：要监控的 Fumis 炉子的一个或多个设备 ID。
+
+## 了解更多
+
+- 此触发器使用与你炉子的**警报**传感器相同的燃料不足警报，因此不需要燃料液位传感器。
+- 你的炉子一次只显示一个警报，因此其他警报（例如炉门未关）可能会掩盖燃料不足警报。此触发器已考虑这一点。它在燃料变少时触发一次，而在燃料仍然不足期间其他警报出现又消失时不会再次触发。
+- 在集成重新加载、更新失败或炉子报告无法识别的警报之后，第一个有效更新会建立新的基准。如果该更新已经报告燃料不足，触发器不会触发。
+- Home Assistant 每 30 秒检查一次你的炉子，因此在炉子发出警报后，触发器最多可能需要 30 秒才会触发。
+- 如果你想自己选择时机，并且你的炉子有燃料液位传感器，请改用**燃料液位**传感器上的[数值状态](/home-assistant/triggers/numeric_state/index.md)触发器。
+
+### 触发器变量
+
+除了[所有触发器都包含的数据](/home-assistant/docs/automation/trigger-data/index.md#properties-of-all-triggers)之外，此触发器还包含以下数据：
+
+- `trigger.device_id`：报告燃料不足的炉子的设备 ID。
+
+## 自己动手试试
+
+准备好测试了吗？前往 [![Open Settings > Automations & scenes in your Home Assistant instance.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)，创建一个新的自动化，并添加此触发器。保存自动化，然后让触发器产生反应。例如，更改目标 实体 的状态，打开触发器监控的灯，或更改其亮度。要检查自动化是否已运行，请[打开其跟踪](/home-assistant/docs/automation/testing/index.md#viewing-the-traces-of-an-automation)。
+
+## 更多示例
+
+此触发器在自动化和脚本中触发的实际场景。复制任意示例，并根据你的设置进行调整。在可视化编辑器中，如果示例中列出的 UI 选项可用，请选择这些选项，或者粘贴 YAML 代码。
+
+:::tip
+使用这些示例无需编辑 YAML。从本页面复制一段 YAML 片段，打开 Home Assistant 中的可视化自动化编辑器，然后按下 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。Home Assistant 会自动将粘贴的 YAML 转换为可视化编辑器格式，无论是完整的自动化、单个触发器、条件还是动作。
+:::
+
+### 自动化：木质颗粒不足时收到通知
+
+永远不要意外耗尽木质颗粒。当你的炉子报告燃料即将耗尽时，此自动化会向你的手机发送通知，以便你在火熄灭前给料仓加料。
+
+- **触发器**：燃料不足
+  - **炉子**：客厅炉子
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+
+<details>
+<summary>燃料不足通知的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Notify when the pellet stove runs low on fuel"
+  triggers:
+    - trigger: fumis.fuel_became_low
+      options:
+        device_id: 0123456789abcdef0123456789abcdef
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Pellet stove"
+        message: >
+          The stove reports its fuel is running low. Time to refill the
+          hopper.
+```
+
+</details>
+
+</details>
+
+### 自动化：将木质颗粒加入购物清单
+
+当炉子报告燃料即将耗尽时，可能也是时候购买一批新的木质颗粒了。此自动化会将它们加入你的购物清单，这样下次去商店时就不会忘记。
+
+- **触发器**：燃料不足
+  - **炉子**：客厅炉子
+- **动作**：添加待办列表项
+  - **目标**：Shopping list（`todo.shopping_list`）
+  - **项目**：木质颗粒
+
+<details>
+<summary>将木质颗粒加入购物清单的 YAML 示例</summary>
+
+<details>
+<summary>示例 YAML 配置</summary>
+
+```yaml
+automation: |
+  alias: "Add pellets to the shopping list when the stove runs low"
+  triggers:
+    - trigger: fumis.fuel_became_low
+      options:
+        device_id: 0123456789abcdef0123456789abcdef
+  actions:
+    - action: todo.add_item
+      target:
+        entity_id: todo.shopping_list
+      data:
+        item: "Pellets"
+```
+
+</details>
+
+</details>
+
+## 仍然没有解决？
+
+要找出触发器没有反应的原因，请进行它应该响应的更改，然后打开该自动化的跟踪信息。如果自动化没有运行，通常不会有跟踪记录，但某些触发器会记录一条 **未触发** 的跟踪信息。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/index.md)。有关常见问题及其解决方法，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/index.md)。
+
+如果这些方法都没有帮助，Home Assistant 社区能快速提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发帖，说明你正在使用的触发器以及期望发生的情况，或者在[我们的 subreddit /r/homeassistant](https://reddit.com/r/homeassistant)上分享。
+
+:::tip
+像 ChatGPT 或 Claude 这样的 AI 助手也能解释触发器，或者在你用通俗语言描述需求时，为你推荐合适的触发器。
+:::
+
+## 相关触发器
+
+探索相关触发器：
+
+- [数值状态越过阈值](/home-assistant/triggers/numeric_state/index.md)：当数值越过阈值时触发。

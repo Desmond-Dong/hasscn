@@ -1,0 +1,15 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["qsn"],{oB(e,s,t){t.N(s);var i=t.r("X1"),n=t.r("l");function r(e){let s={a:"a",h1:"h1",img:"img",li:"li",ol:"ol",p:"p",strong:"strong",...n.R(),...e.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)(s.h1,{id:"在自动化中使用-piper-tts",children:[(0,i.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#在自动化中使用-piper-tts",children:"#"}),"在自动化中使用 Piper TTS"]}),`
+`,(0,i.jsx)(s.p,{children:"This procedure shows you how to create a text-to-speech action. For this, we use our local text-to-speech engine, Piper, and the media player entity. Home Assistant can then speak to you over your media player as part of an automation."}),`
+`,(0,i.jsxs)(s.ol,{children:[`
+`,(0,i.jsxs)(s.li,{children:["前往 ",(0,i.jsx)(s.strong,{children:(0,i.jsx)(s.a,{href:"https://my.home-assistant.io/redirect/automations/",rel:"noopener noreferrer",target:"_blank",children:(0,i.jsx)(s.img,{src:"https://my.home-assistant.io/badges/automations.svg",alt:"Open Settings > Automations & Scenes in your Home Assistant instance."})})}),"，然后选择 ",(0,i.jsx)(s.strong,{children:"创建自动化"}),"。"]}),`
+`,(0,i.jsxs)(s.li,{children:["选择 ",(0,i.jsx)(s.strong,{children:"创建新的自动化"}),"，然后选择 ",(0,i.jsx)(s.strong,{children:"添加动作"}),"。"]}),`
+`,(0,i.jsxs)(s.li,{children:["在下拉菜单中，搜索或选择 ",(0,i.jsx)(s.strong,{children:"TTS: Speak"}),`。
+`,(0,i.jsx)(s.img,{src:"/home-assistant/images/assist/speak-action.png",alt:"选择 TTS 动作"})]}),`
+`,(0,i.jsxs)(s.li,{children:["要使用完全本地的文本转语音处理，请在 ",(0,i.jsx)(s.strong,{children:"选择实体"})," 控件中选择 ",(0,i.jsx)(s.strong,{children:"piper"}),`。
+`,(0,i.jsx)(s.img,{src:"/home-assistant/images/assist/select-entity.png",alt:"选择 Piper"})]}),`
+`,(0,i.jsx)(s.li,{children:"选择您希望自动化使用的媒体播放器。"}),`
+`,(0,i.jsxs)(s.li,{children:[`输入您希望在此自动化中听到的文本。
+`,(0,i.jsx)(s.img,{src:"/home-assistant/images/assist/media-message.png",alt:"输入要播报的文本"})]}),`
+`,(0,i.jsx)(s.li,{children:"您的文本转语音动作现在已可以在脚本或自动化中使用了。"}),`
+`,(0,i.jsx)(s.li,{children:"保存您的动作。"}),`
+`]})]})}function o(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:s}={...n.R(),...e.components};return s?(0,i.jsx)(s,{...e,children:(0,i.jsx)(r,{...e})}):r(e)}o.__RSPRESS_PAGE_META={},o.__RSPRESS_PAGE_META["home-assistant%2Fvoice_control%2Fusing_tts_in_automation.md"]={toc:[],title:"在自动化中使用 Piper TTS",headingTitle:"在自动化中使用 Piper TTS",frontmatter:{title:"在自动化中使用 Piper TTS",toc:!1,description:"This procedure shows you how to create a text-to-speech action. For this, we use our local text-to-speech engine, Piper, 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",search:!1},description:"This procedure shows you how to create a text-to-speech action. For this, we use our local text-to-speech engine, Piper, 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},t.d(s,{},{default:o})}}]);

@@ -1,0 +1,59 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# Pencom
+
+[Pencom Design](https://www.pencomdesign.com/) 是一家为商业和工业应用生产计算机控制的继电器、I/O 和定制电路板的制造商。此与 [Pencom 继电器控制板](https://www.pencomdesign.com/relay-boards) 的接口设计为通过以太网转串口适配器（NPort）工作。每个开关（继电器）都可以被打开/关闭，并且可以读取继电器的状态。
+
+## 配置
+
+Pencom 继电器可以菊花链方式连接，最多支持 8 块板。要在你的安装中启用 Pencom，请将其添加到你的 `configuration.yaml` 文件中。
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/index.md#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open Entities in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
+
+```yaml
+# Example configuration.yaml entry
+switch:
+  - platform: pencom
+    host: host.domain.com
+    port: 4001
+    boards: 2
+    relays:
+      - name: "Irrigation"
+        addr: 0
+      - name: "Upper Entry Door"
+        addr: 1
+      - name: "Fountain"
+        addr: 0
+        board: 2
+```
+
+```yaml
+host:
+  description: 以太网转串口适配器的 IP 地址。假定该适配器已预先配置好。
+  required: true
+  type: string
+port:
+  description: 以太网转串口适配器的端口。
+  required: true
+  type: integer
+boards:
+  description: 以菊花链方式连接的板数（默认为 1）。
+  required: false
+  type: integer
+relays:
+  description: 继电器列表。
+  required: true
+  type: list
+  keys:
+    name:
+      description: 开关（组件）的名称。
+      required: true
+      type: string
+    addr:
+      description: 板上的继电器，从 0 开始。
+      required: true
+      type: integer
+    board:
+      description: 板编号（默认为 1）。
+      required: false
+      type: integer
+```

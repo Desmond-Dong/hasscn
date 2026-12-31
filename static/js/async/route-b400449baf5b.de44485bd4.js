@@ -1,0 +1,39 @@
+"use strict";(self.rspackChunkhasscn_top=self.rspackChunkhasscn_top||[]).push([["bt"],{jA(s,e,r){r.N(e);var i=r.r("X1"),n=r.r("l");function a(s){let e={a:"a",code:"code",h1:"h1",h2:"h2",h3:"h3",img:"img",li:"li",ol:"ol",p:"p",pre:"pre",span:"span",strong:"strong",...n.R(),...s.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)(e.h1,{id:"侧边栏视图",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#侧边栏视图",children:"#"}),"侧边栏视图"]}),`
+`,(0,i.jsx)(e.p,{children:"侧边栏视图有 2 列，一列较宽，右侧一列较窄。"}),`
+`,(0,i.jsxs)(e.p,{className:"img",children:[`
+`,(0,i.jsx)(e.img,{src:"/home-assistant/images/dashboards/sidebar_view.png",alt:"侧边栏视图的截图"}),`
+用于能源仪表盘的侧边栏视图截图。
+`]}),`
+`,(0,i.jsx)(e.p,{children:"要将卡片从主列移到侧边栏（右侧）（反之亦然），请选择卡片上的箭头 [mdi:arrow-left-bold] [mdi:arrow-right-bold] 按钮。"}),`
+`,(0,i.jsxs)(e.p,{className:"img",children:[`
+`,(0,i.jsx)(e.img,{src:"/home-assistant/images/dashboards/sidebar_view_move_card.png",alt:"显示如何移动卡片的截图"}),`
+显示用于移动卡片的箭头按钮的截图。
+`]}),`
+`,(0,i.jsx)(e.p,{children:"在移动设备上，所有卡片都以 1 列渲染，并按照 YAML 配置中指示的顺序排列。"}),`
+`,(0,i.jsxs)(e.ol,{children:[`
+`,(0,i.jsx)(e.li,{children:"要查看 YAML 配置，请在视图选项卡上选择 [mdi:pencil] 图标以打开编辑视图。"}),`
+`,(0,i.jsxs)(e.li,{children:["在配置对话框中，选择三点 [mdi:dots-vertical] 菜单，然后选择 ",(0,i.jsx)(e.strong,{children:"Edit in YAML"}),"。"]}),`
+`]}),`
+`,(0,i.jsxs)(e.p,{className:"img",children:[`
+`,(0,i.jsx)(e.img,{src:"/home-assistant/images/dashboards/view_edit_config.png",alt:"显示在哪里编辑视图配置的截图"}),`
+显示在哪里编辑视图配置的截图。
+`]}),`
+`,(0,i.jsxs)(e.h2,{id:"视图配置",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#视图配置",children:"#"}),"视图配置"]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"type"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" true"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "`sidebar`"'})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" string"})]})]})})}),`
+`,(0,i.jsxs)(e.h2,{id:"卡片配置",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#卡片配置",children:"#"}),"卡片配置"]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"view_layout.position"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  required"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-constant)"},children:" false"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  description"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:' "卡片的位置，`main` 或 `sidebar`"'})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"  type"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" string"})]})]})})}),`
+`,(0,i.jsxs)(e.h3,{id:"示例",children:[(0,i.jsx)(e.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#示例",children:"#"}),"示例"]}),`
+`,(0,i.jsxs)(e.p,{children:["卡片的位置通过 ",(0,i.jsx)(e.code,{children:"view_layout"})," 选项在 YAML 中配置："]}),`
+`,(0,i.jsx)(i.Fragment,{children:(0,i.jsx)(e.pre,{className:"shiki css-variables",style:{backgroundColor:"var(--shiki-background)",color:"var(--shiki-foreground)"},tabIndex:"0",lang:"yaml",children:(0,i.jsxs)(e.code,{children:[(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"type"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" sidebar"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"cards"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"  - "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"type"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" entities"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    entities"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-foreground)"},children:"      - "}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:"media_player.lounge_room"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"    view_layout"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"})]}),`
+`,(0,i.jsxs)(e.span,{className:"line",children:[(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:"      position"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-keyword)"},children:":"}),(0,i.jsx)(e.span,{style:{color:"var(--shiki-token-string-expression)"},children:" sidebar"})]})]})})})]})}function l(){let s=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:e}={...n.R(),...s.components};return e?(0,i.jsx)(e,{...s,children:(0,i.jsx)(a,{...s})}):a(s)}l.__RSPRESS_PAGE_META={},l.__RSPRESS_PAGE_META["home-assistant%2Fdashboards%2Fsidebar.md"]={toc:[{id:"视图配置",text:"视图配置",depth:2},{id:"卡片配置",text:"卡片配置",depth:2},{id:"示例",text:"示例",depth:3}],title:"侧边栏视图",headingTitle:"侧边栏视图",frontmatter:{type:"view",title:"侧边栏视图",sidebar_label:"Sidebar",description:"侧边栏视图有 2 列，一列较宽，右侧一列较窄。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。",related:[{docs:"/dashboards/masonry/"},{title:"Masonry view"},{docs:"/dashboards/panel/"},{title:"Panel view"},{docs:"/dashboards/sections/"},{title:"Sections view (default)"},{docs:"/dashboards/views/"},{title:"About views"}],search:!1},description:"侧边栏视图有 2 列，一列较宽，右侧一列较窄。 本页属于 Home Assistant 中文文档，适合查阅安装部署、集成、自动化与日常使用说明。"},r.d(e,{},{default:l})}}]);

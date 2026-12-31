@@ -1,0 +1,176 @@
+> For AI agents: the complete documentation index is available at /llms.txt, the full documentation bundle is available at /llms-full.txt.
+
+# MQTT 日期
+
+**MQTT 日期** 集成 允许您集成暴露用于设置日期的控件的设备。
+
+## 配置
+
+MQTT date entity 可以通过以下方式设置：
+
+- 通过在 UI 中[将 MQTT 设备添加为子条目](/home-assistant/integrations/mqtt/index.md#configuration-via-subentries)。
+
+- 通过[设备发现](/home-assistant/integrations/mqtt/index.md#device-discovery-payload)，作为在设备的发现有效载荷中包含 `"platform": "{{ include.platform }}"`(`p`)的组件。
+
+- 通过[单个组件发现](/home-assistant/integrations/mqtt/index.md#single-component-discovery-payload)，在发现主题 `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config` 上。
+
+- [在 YAML 中手动配置](/home-assistant/integrations/mqtt/index.md#manual-configured-mqtt-items)，将配置添加到您的 `configuration.yaml` 文件中，如下例所示。
+
+以下配置变量适用于发现和 YAML。设备信息的设置方式取决于配置方法。请参阅 [MQTT 设备配置](/home-assistant/integrations/mqtt/index.md#mqtt-device-configuration)。
+
+更改 `configuration.yaml` 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/index.md#reloading-the-configuration-to-apply-changes) 以应用更改。  该集成现在显示在集成页面的 [![Open Settings > Devices & services in your Home Assistant instance.](https://my.home-assistant.io/badges/integrations.svg)](https://my.home-assistant.io/redirect/integrations/) 下方。其实体列在集成卡片本身以及 [![Open Entities in your Home Assistant instance.](https://my.home-assistant.io/badges/entities.svg)](https://my.home-assistant.io/redirect/entities/) 标签页上。
+
+```yaml
+# Example configuration.yaml entry
+mqtt:
+  - date:
+      command_topic: command-topic
+```
+
+```yaml
+availability:
+  description: 用于订阅接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
+  required: false
+  type: list
+  keys:
+    payload_available:
+      description: 表示可用状态的载荷。
+      required: false
+      type: string
+      default: online
+    payload_not_available:
+      description: 表示不可用状态的载荷。
+      required: false
+      type: string
+      default: offline
+    topic:
+      description: 订阅以接收可用性（在线/离线）更新的 MQTT 主题。
+      required: true
+      type: string
+    value_template:
+      description: "定义[模板](/home-assistant/docs/templating/#using-value-templates-with-mqtt)，用于从 `topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      required: false
+      type: template
+availability_topic:
+  description: 订阅以接收可用性（在线/离线）更新的 MQTT 主题。不得与 `availability` 一起使用。
+  required: false
+  type: string
+availability_mode:
+   description:  当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上接收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则必须在至少一个已配置的可用性主题上接收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最近接收到的 `payload_available` 或 `payload_not_available` 决定可用性。
+   required: false
+   type: string
+   default: latest
+availability_template:
+  description: "定义[模板](/home-assistant/docs/templating/#using-value-templates-with-mqtt)，用于从 `availability_topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  required: false
+  type: template
+command_template:
+  description: 定义[模板](/home-assistant/docs/templating/#using-command-templates-with-mqtt)，用于生成要发送到 `command_topic` 的载荷。
+  required: false
+  type: template
+command_topic:
+  description: 用于发布以 ISO 格式设置的日期值的 MQTT 主题。
+  required: true
+  type: string
+default_entity_id:
+  description: 使用 `default_entity_id` 代替名称来自动生成实体 ID。例如，`date.foobar`。在没有 `unique_id` 的情况下使用时，如果实体 ID 可用，实体 ID 将在重启或重新加载期间更新。如果实体 ID 已存在，则将通过附加数字来创建。与 `unique_id` 一起使用时，`default_entity_id` 仅在首次添加实体时使用。设置后，如果实体被删除并再次添加，这将覆盖用户自定义的实体 ID。
+  required: false
+  type: string
+{% include integrations/mqtt_device.md %}
+enabled_by_default:
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体将立即启用并可用。设置为 `false` 时，Home Assistant 会将实体添加为已禁用。已禁用的实体没有状态，并且在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
+  required: false
+  type: boolean
+  default: true
+encoding:
+  description: 用于接收载荷和发布消息的编码。设置为 `""` 以禁用对传入载荷的解码。
+  required: false
+  type: string
+  default: "utf-8"
+entity_category:
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
+  required: false
+  type: string
+entity_picture:
+  description: "实体的图片 URL。"
+  required: false
+  type: string
+json_attributes_template:
+  description: "定义[模板](/home-assistant/docs/templating/#using-value-templates-with-mqtt)，用于从 `json_attributes_topic` 上接收的消息中提取 JSON 字典。"
+  required: false
+  type: template
+json_attributes_topic:
+  description: 订阅以接收设置实体属性的 JSON 字典载荷的 MQTT 主题。当在此主题上收到消息时，会隐含对当前日期状态的 `force_update`。
+  required: false
+  type: string
+message_expiry_interval:
+  description: "控制从 Home Assistant 发送的排队或保留消息在代理（broker）中为离线订阅者保留多长时间。此选项可防止代理保留过期消息。此选项的预期值是 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
+  required: false
+  type: map
+  keys:
+    days:
+      description: "已发布消息为离线订阅者排队或保留的天数。"
+      required: false
+      type: integer
+    hours:
+      description: "已发布消息为离线订阅者排队或保留的小时数。"
+      required: false
+      type: integer
+    minutes:
+      description: "已发布消息为离线订阅者排队或保留的分钟数。"
+      required: false
+      type: integer
+    seconds:
+      description: "已发布消息为离线订阅者排队或保留的秒数。"
+      required: false
+      type: integer
+name:
+  description: 日期实体的名称。如果仅设备名称相关，可设置为 `null`。
+  required: false
+  type: string
+  default: "MQTT Date"
+platform:
+  description: 必须为 `date`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  required: true
+  type: string
+qos:
+  description: 接收和发布消息时要使用的最大 QoS 级别。
+  required: false
+  type: integer
+  default: 0
+retain:
+  description: 发布的消息是否应带有保留标志。
+  required: false
+  type: boolean
+  default: false
+state_topic:
+  description: "订阅以接收日期状态更新的 MQTT 主题。日期状态更新应包含可解析的日期字符串，例如 '2025-12-01' 或 '1 March 2025'。如果传递的是日期/时间结构，则仅使用日期部分。可与 `value_template` 一起使用，将传入载荷渲染为可解析的日期字符串。"
+  required: false
+  type: string
+unique_id:
+  description: 唯一标识此日期实体的 ID。如果两个日期实体具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时为必需。
+  required: false
+  type: string
+value_template:
+  description: "定义[模板](/home-assistant/docs/templating/#using-value-templates-with-mqtt)，用于从 `state_topic` 上接收的载荷中提取日期状态值。"
+  required: false
+  type: template
+```
+
+:::important
+请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
+:::
+
+## 示例
+
+这是一个手动配置的 MQTT `date` 条目的示例。
+
+```yaml
+# Example configuration.yaml entry
+mqtt:
+  - date:
+      name: "Scheduled task"
+      icon: mdi:ab-testing
+      command_topic: "date_selector/set"
+      state_topic: "date_selector/state"
+```
